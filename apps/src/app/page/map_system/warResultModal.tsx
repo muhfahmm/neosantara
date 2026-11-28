@@ -79,13 +79,13 @@ export default function ResultModal({
         }
         return (
             <Image
-                src={`https://flagcdn.com/w80/${effectiveIso}.png`}
+                src={`/images/flags/.png`}
                 alt={countryName || effectiveIso}
                 width={28}
                 height={20}
                 className="h-4 w-6 rounded-sm object-cover shadow"
                 onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = 'https://flagcdn.com/w80/un.png';
+                    (e.currentTarget as HTMLImageElement).src = '/images/flags/un.png';
                 }}
             />
         );

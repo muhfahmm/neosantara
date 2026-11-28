@@ -190,13 +190,13 @@ export default function BerikanWilayahModal({
 										{/* Bendera via flagcdn dengan fallback */}
 										{iso ? (
 											<img
-												src={`https://flagcdn.com/w40/${iso.toLowerCase()}.png`}
+												src={`/images/flags/.png`}
 												alt={getLocalizedCountryName(iso || territory, language)}
 												className="w-7 h-5 rounded-sm object-cover border border-root-accent/20 shrink-0"
 												loading="lazy"
 												decoding="async"
 												onError={(e) => {
-													(e.target as HTMLImageElement).src = 'https://flagcdn.com/w40/un.png';
+													(e.target as HTMLImageElement).src = '/images/flags/un.png';
 												}}
 											/>
 										) : (

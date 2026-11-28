@@ -37,12 +37,12 @@ const renderFlag = (iso?: string, fallbackName?: string) => {
   const code = iso.toLowerCase();
   return (
     <img
-      src={`https://flagcdn.com/w20/${code}.png`}
+      src={`/images/flags/.png`}
       alt={fallbackName || code}
       className="h-4 w-6 rounded-sm object-cover"
       onError={(event) => {
         const img = event.currentTarget as HTMLImageElement;
-        img.src = "https://flagcdn.com/w20/un.png";
+        img.src = "/images/flags/un.png";
       }}
     />
   );

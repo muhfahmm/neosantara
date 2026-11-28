@@ -46,10 +46,10 @@ export function LoadGameView({ saves, isLoading, onBack, onLoad, onDelete }: Loa
                     >
                         <div className="flex min-w-0 items-start gap-2.5">
                             <img
-                                src={`https://flagcdn.com/w80/${save.country_iso?.toLowerCase() || 'un'}.png`}
+                                src={`/images/flags/.png`}
                                 className="mt-0.5 h-5 w-8 rounded-sm border border-root-accent/20 object-cover"
                                 alt="flag"
-                                onError={event => { event.currentTarget.src = 'https://flagcdn.com/w80/un.png'; }}
+                                onError={event => { event.currentTarget.src = '/images/flags/un.png'; }}
                             />
                             <div className="min-w-0">
                                 <p className="truncate text-xs font-black text-root-text group-hover:text-root-accent">{save.save_name}</p>

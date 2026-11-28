@@ -43,7 +43,7 @@ const renderCountryFlag = (iso: string, name: string) => {
   return (
     <div className="w-6 h-4 rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-[#051111] relative flex items-center justify-center">
       <Image
-        src={`https://flagcdn.com/w80/${flagCode}.png`}
+        src={`/images/flags/.png`}
         alt={`Bendera ${name}`}
         width={24}
         height={16}

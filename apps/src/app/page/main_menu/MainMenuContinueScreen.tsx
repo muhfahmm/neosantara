@@ -96,12 +96,12 @@ export function MainMenuContinueScreen({
                     className="flex min-w-0 flex-1 items-start gap-4 text-left"
                   >
                     <img
-                      src={`https://flagcdn.com/w80/${save.country_iso?.toLowerCase() || 'un'}.png`}
+                      src={`/images/flags/.png`}
                       className="mt-0.5 h-8 w-12 shrink-0 rounded border border-white/10 object-cover"
                       alt=""
                       aria-hidden="true"
                       onError={(event) => {
-                        event.currentTarget.src = 'https://flagcdn.com/w80/un.png';
+                        event.currentTarget.src = '/images/flags/un.png';
                       }}
                     />
                     <span className="min-w-0 flex-1">

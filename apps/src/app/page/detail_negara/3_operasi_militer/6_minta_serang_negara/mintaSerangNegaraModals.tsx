@@ -156,11 +156,11 @@ export default function MintaSerangNegaraModal({
 		}
 		return (
 			<img
-				src={`https://flagcdn.com/w40/${iso.toLowerCase()}.png`}
+				src={`/images/flags/.png`}
 				alt={name || iso}
 				className="w-6 h-4 rounded-sm object-cover border border-root-accent/20 shadow-sm shrink-0"
 				onError={(e) => {
-					(e.target as HTMLImageElement).src = "https://flagcdn.com/w40/un.png";
+					(e.target as HTMLImageElement).src = "/images/flags/un.png";
 				}}
 			/>
 		);

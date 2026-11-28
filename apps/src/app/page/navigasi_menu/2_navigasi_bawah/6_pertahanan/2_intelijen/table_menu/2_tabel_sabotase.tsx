@@ -235,7 +235,7 @@ export default function Sabotase({ prefetchedAllCountries, countryDetail, update
                       <div className="flex items-center gap-2 min-h-[20px] min-w-0">
                         {row.iso && row.iso.length === 2 ? (
                           <img
-                            src={`https://flagcdn.com/w20/${row.iso.toLowerCase()}.png`}
+                            src={`/images/flags/.png`}
                             alt={displayName}
                             className="w-5 h-4 object-cover rounded-sm border border-root-accent/20 shadow-sm shrink-0"
                             onError={(e) => (e.target as HTMLImageElement).style.display = "none"}

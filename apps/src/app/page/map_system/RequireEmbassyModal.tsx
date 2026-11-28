@@ -56,7 +56,7 @@ export function RequireEmbassyModal({
             <div className="w-10 h-7 rounded overflow-hidden border border-root-accent/30 bg-[#051111] shrink-0 shadow">
               {iso ? (
                 <img
-                  src={`https://flagcdn.com/w80/${iso}.png`}
+                  src={`/images/flags/.png`}
                   alt={partnerName}
                   className="w-full h-full object-cover"
                 />

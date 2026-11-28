@@ -588,7 +588,7 @@ export default function JualModalsMenu({
                         return (
                           <div className="w-8 h-5 rounded-sm overflow-hidden border border-root-accent/30 flex-shrink-0 bg-root-surface relative">
                             <img
-                              src={`https://flagcdn.com/w80/${iso.toLowerCase()}.png`}
+                              src={`/images/flags/.png`}
                               alt={effectiveSelectedCountry}
                               className="w-full h-full object-cover absolute inset-0"
                             />

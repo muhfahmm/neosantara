@@ -128,7 +128,7 @@ export default function WilayahDirebutModal({
                   >
                     {territory.iso ? (
                       <img
-                        src={`https://flagcdn.com/w40/${territory.iso}.png`}
+                        src={`/images/flags/.png`}
                         alt=""
                         className="h-6 w-9 shrink-0 rounded border border-root-accent/20 object-cover"
                       />

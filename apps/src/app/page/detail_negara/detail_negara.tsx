@@ -872,7 +872,7 @@ export function CountryDetailModal({
   const headerFlagIcon = displayIso && displayIso.length === 2 ? (
     <div className="flex shrink-0 items-center gap-2">
       <Image
-        src={`https://flagcdn.com/w80/${displayIso.toLowerCase()}.png`}
+        src={`/images/flags/.png`}
         alt={displayCountryName}
         width={80}
         height={53}
@@ -882,7 +882,7 @@ export function CountryDetailModal({
       />
       {territoryOriginalIso && (
         <Image
-          src={`https://flagcdn.com/w80/${territoryOriginalIso}.png`}
+          src={`/images/flags/.png`}
           alt={countryName || ''}
           width={80}
           height={53}

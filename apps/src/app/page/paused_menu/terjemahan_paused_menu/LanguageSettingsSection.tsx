@@ -48,12 +48,12 @@ export function LanguageSettingsSection() {
             >
               <div className="flex items-center gap-2.5 min-w-0 pr-1">
                 <img
-                  src={`https://flagcdn.com/w40/${item.flagCode}.png`}
+                  src={`/images/flags/${item.flagCode.toLowerCase()}.png`}
                   alt=""
                   aria-hidden="true"
                   className="w-5 h-4 shrink-0 rounded-[2px] object-cover shadow-[0_0_0_1px_rgba(255,255,255,0.12)]"
                   onError={(event) => {
-                    event.currentTarget.style.display = 'none';
+                    event.currentTarget.src = `/images/flags/.png`;
                   }}
                 />
                 <div className="flex flex-col min-w-0">

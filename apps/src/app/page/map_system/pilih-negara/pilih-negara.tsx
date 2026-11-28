@@ -481,11 +481,11 @@ export default function PilihNegaraPage() {
           <div className="bg-root-surface border border-root-accent/30 px-2 lg:px-3 xl:px-5 py-1 lg:py-1.5 xl:py-2.5 rounded-xl xl:rounded-2xl min-w-[110px] lg:min-w-[150px] xl:min-w-[200px] flex items-center">
             {hasInteracted && filteredCountries[currentIndex] ? (
               <img
-                src={`https://flagcdn.com/w80/${filteredCountries[currentIndex]?.iso?.toLowerCase()}.png`}
+                src={`/images/flags/.png`}
                 className="w-4.5 h-3 lg:w-5.5 lg:h-3.5 xl:w-8 xl:h-5 rounded-sm object-cover border border-root-accent/30 shrink-0"
                 alt="flag"
                 onError={(e) => {
-                  (e.target as HTMLImageElement).src = 'https://flagcdn.com/w80/un.png';
+                  (e.target as HTMLImageElement).src = '/images/flags/un.png';
                 }}
               />
             ) : (
@@ -708,11 +708,11 @@ export default function PilihNegaraPage() {
                     }`}
                   >
                     <img
-                      src={`https://flagcdn.com/w80/${(item as any).iso}.png`}
+                      src={`/images/flags/.png`}
                       alt={getLocalizedCountryName(item.iso || item.country, language)}
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = 'https://flagcdn.com/w80/un.png';
+                        (e.target as HTMLImageElement).src = '/images/flags/un.png';
                       }}
                     />
                   </div>
