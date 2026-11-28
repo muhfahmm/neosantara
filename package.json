@@ -20,7 +20,7 @@
     "appId": "com.neosantara.game",
     "productName": "Neosantara",
     "directories": {
-      "output": "dist"
+      "output": "apps/dist"
     },
     "win": {
       "target": [
@@ -40,7 +40,7 @@
     ],
     "extraResources": [
       {
-        "from": "standalone-bundle",
+        "from": "apps/.next/standalone",
         "to": "standalone",
         "filter": [
           "**/*"

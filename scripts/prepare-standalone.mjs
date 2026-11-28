@@ -6,7 +6,6 @@ const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, "..");
 const appsDir = path.join(rootDir, "apps");
 const standaloneDir = path.join(appsDir, ".next", "standalone");
-const bundleDir = path.join(rootDir, "standalone-bundle");
 
 const targetAppDir = existsSync(path.join(standaloneDir, "apps", "server.js"))
   ? path.join(standaloneDir, "apps")
@@ -30,8 +29,10 @@ if (existsSync(staticSrc)) {
   cpSync(staticSrc, staticDst, { recursive: true });
 }
 
-// 3. Salin data/ (database SQLite master)
-const dataSrc = path.join(rootDir, "data");
+// 3. Salin apps/data/ (database SQLite master)
+const dataSrc = existsSync(path.join(appsDir, "data"))
+  ? path.join(appsDir, "data")
+  : path.join(rootDir, "data");
 const dataDst = path.join(standaloneDir, "data");
 if (existsSync(dataSrc)) {
   console.log(`Menyalin ${dataSrc} -> ${dataDst}`);
@@ -57,9 +58,5 @@ const iconDst = path.join(rootDir, "app-icon.ico");
 if (existsSync(faviconSrc)) {
   cpSync(faviconSrc, iconDst);
 }
-
-// 6. Buat bundle di standalone-bundle (di luar folder .next agar tidak diabaikan electron-builder)
-console.log(`Menyalin ${standaloneDir} -> ${bundleDir}`);
-cpSync(standaloneDir, bundleDir, { recursive: true });
 
 console.log("Persiapan standalone Next.js selesai.");

@@ -7,7 +7,9 @@ import { fileURLToPath } from "node:url";
 const appDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const databasePath = process.env.SQLITE_DB_PATH
   ? path.resolve(process.env.SQLITE_DB_PATH)
-  : path.resolve(appDirectory, "..", "data", "neosantara_master.db");
+  : (fs.existsSync(path.resolve(appDirectory, "data", "neosantara_master.db"))
+      ? path.resolve(appDirectory, "data", "neosantara_master.db")
+      : path.resolve(appDirectory, "..", "data", "neosantara_master.db"));
 const outputPath = path.join(appDirectory, "out", "local-master-data.json");
 
 if (!fs.existsSync(databasePath)) {
