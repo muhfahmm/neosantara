@@ -1,5 +1,5 @@
 {
-  "name": "presiden-simulator",
+  "name": "neosantara",
   "version": "1.0.0",
   "private": true,
   "workspaces": [
@@ -17,8 +17,8 @@
     "electron:pack": "npm run build -w frontend && node scripts/prepare-standalone.mjs && electron-builder --dir"
   },
   "build": {
-    "appId": "com.neosantara.presidensimulator",
-    "productName": "Presiden Simulator",
+    "appId": "com.neosantara.game",
+    "productName": "Neosantara",
     "directories": {
       "output": "dist"
     },

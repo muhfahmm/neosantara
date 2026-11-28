@@ -135,7 +135,7 @@ function createMainWindow(startUrl) {
     height: 720,
     minWidth: 960,
     minHeight: 540,
-    title: "Presiden Simulator",
+    title: "Neosantara",
     icon: fs.existsSync(iconPath) ? iconPath : undefined,
     show: false,
     backgroundColor: "#0b1320",

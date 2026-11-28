@@ -5,7 +5,7 @@ const http = require("node:http");
 const { fork } = require("node:child_process");
 
 const appDataBase = process.env.LOCALAPPDATA || process.env.APPDATA || path.join(process.env.USERPROFILE || "", "AppData", "Roaming");
-const writableAppData = path.join(appDataBase, "PresidenSimulator");
+const writableAppData = path.join(appDataBase, "Neosantara");
 fs.mkdirSync(writableAppData, { recursive: true });
 app.setPath("userData", writableAppData);
 
@@ -137,7 +137,7 @@ function createMainWindow(startUrl) {
     height: 720,
     minWidth: 960,
     minHeight: 540,
-    title: "Presiden Simulator",
+    title: "Neosantara",
     icon: fs.existsSync(iconPath) ? iconPath : undefined,
     show: false,
     backgroundColor: "#0b1320",

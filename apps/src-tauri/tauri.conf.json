@@ -1,8 +1,8 @@
 {
   "$schema": "../../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Presiden Simulator",
+  "productName": "Neosantara",
   "version": "0.1.0",
-  "identifier": "com.presiden.simulator",
+  "identifier": "com.neosantara.game",
   "build": {
     "frontendDist": "../out",
     "devUrl": "http://localhost:3000",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "Presiden Simulator",
+        "title": "Neosantara",
         "userAgent": "NeosantaraClient-Desktop/1.0 (Windows; Tauri)",
         "width": 1280,
         "height": 720,
