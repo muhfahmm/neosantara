@@ -551,7 +551,7 @@ export default function SerangNegaraModal({
                                 <div className="flex items-center gap-2">
                                   {row.iso ? (
                                     <img
-                                      src={`/images/flags/.png`}
+                                      src={`/images/flags/${row.iso.toLowerCase()}.png`}
                                       alt={row.countryName}
                                       className="w-5 h-4 object-cover rounded-sm border border-root-accent/20 shadow-sm flex-shrink-0"
                                       onError={(e) => (e.target as HTMLImageElement).style.display = "none"}

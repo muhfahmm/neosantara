@@ -37,7 +37,7 @@ const renderFlag = (iso?: string, fallbackName?: string) => {
   const code = iso.toLowerCase();
   return (
     <img
-      src={`/images/flags/.png`}
+      src={`/images/flags/${code}.png`}
       alt={fallbackName || code}
       className="h-4 w-6 rounded-sm object-cover"
       onError={(event) => {

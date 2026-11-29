@@ -80,7 +80,7 @@ export default function TawaranPembelianTable({ offers, onAcceptOffer, onClose, 
                       return (
                         <div className="w-8 h-5 rounded-sm overflow-hidden border border-root-accent/30 flex-shrink-0 bg-root-canvas relative">
                           <img
-                            src={`/images/flags/.png`}
+                            src={`/images/flags/${iso.toLowerCase()}.png`}
                             alt={getLocalizedCountryName(offer.partnerName, language)}
                             className="w-full h-full object-cover absolute inset-0"
                           />

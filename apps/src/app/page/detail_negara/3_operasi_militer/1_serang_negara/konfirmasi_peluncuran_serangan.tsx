@@ -45,7 +45,7 @@ export default function KonfirmasiPeluncuranSerangan({
 					<div className="flex items-center justify-between bg-[#111e24] border border-root-accent/20 rounded-xl p-5 sm:p-6">
 						<div className="flex flex-col items-center gap-2 flex-1 min-w-0">
 							<img
-								src={`/images/flags/.png`}
+								src={`/images/flags/${playerIso}.png`}
 								alt={playerName}
 								className="w-16 h-10 rounded object-cover border border-black/30 shadow-md"
 							/>
@@ -59,7 +59,7 @@ export default function KonfirmasiPeluncuranSerangan({
 
 						<div className="flex flex-col items-center gap-2 flex-1 min-w-0">
 							<img
-								src={`/images/flags/.png`}
+								src={`/images/flags/${targetIso}.png`}
 								alt={targetName}
 								className="w-16 h-10 rounded object-cover border border-black/30 shadow-md"
 							/>

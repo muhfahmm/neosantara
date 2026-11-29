@@ -868,7 +868,7 @@ export default function TopLeftIcon({
                             <div className="relative shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-root-canvas border border-root-accent/30 overflow-hidden flex items-center justify-center shadow">
                               {countryIso && countryIso !== 'un' ? (
                                 <img
-                                  src={`/images/flags/.png`}
+                                  src={`/images/flags/${countryIso.toLowerCase()}.png`}
                                   alt={notifSender}
                                   className="w-full h-full object-cover"
                                   onError={(e) => {
@@ -892,7 +892,7 @@ export default function TopLeftIcon({
                               <div className="flex items-center gap-1.5 mt-1 text-[9px] text-root-subtle font-semibold min-w-0">
                                 {countryIso && countryIso !== 'un' && (
                                   <img
-                                    src={`/images/flags/.png`}
+                                    src={`/images/flags/${countryIso.toLowerCase()}.png`}
                                     alt=""
                                     className="w-3.5 h-2.5 object-cover rounded-xs shrink-0"
                                   />

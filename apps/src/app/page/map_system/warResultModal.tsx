@@ -79,7 +79,7 @@ export default function ResultModal({
         }
         return (
             <Image
-                src={`/images/flags/.png`}
+                src={`/images/flags/${effectiveIso}.png`}
                 alt={countryName || effectiveIso}
                 width={28}
                 height={20}

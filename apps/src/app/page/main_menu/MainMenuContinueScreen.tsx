@@ -96,7 +96,7 @@ export function MainMenuContinueScreen({
                     className="flex min-w-0 flex-1 items-start gap-4 text-left"
                   >
                     <img
-                      src={`/images/flags/.png`}
+                      src={`/images/flags/${save.country_iso?.toLowerCase() || 'un'}.png`}
                       className="mt-0.5 h-8 w-12 shrink-0 rounded border border-white/10 object-cover"
                       alt=""
                       aria-hidden="true"

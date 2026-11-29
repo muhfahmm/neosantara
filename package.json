@@ -36,6 +36,7 @@
     },
     "files": [
       "scripts/electron-main.js",
+      "scripts/electron-preload.js",
       "package.json"
     ],
     "extraResources": [

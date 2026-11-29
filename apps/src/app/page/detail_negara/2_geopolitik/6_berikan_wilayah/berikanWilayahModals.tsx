@@ -190,7 +190,7 @@ export default function BerikanWilayahModal({
 										{/* Bendera via flagcdn dengan fallback */}
 										{iso ? (
 											<img
-												src={`/images/flags/.png`}
+												src={`/images/flags/${iso.toLowerCase()}.png`}
 												alt={getLocalizedCountryName(iso || territory, language)}
 												className="w-7 h-5 rounded-sm object-cover border border-root-accent/20 shrink-0"
 												loading="lazy"

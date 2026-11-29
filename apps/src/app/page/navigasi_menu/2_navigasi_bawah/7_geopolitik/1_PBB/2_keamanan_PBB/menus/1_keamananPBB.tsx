@@ -79,7 +79,7 @@ const renderFlag = (iso: string | undefined, altName: string, size: "sm" | "md" 
   return (
     <div className={`${wClass} rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-[#051111] relative flex items-center justify-center`}>
       <img
-        src={`/images/flags/.png`}
+        src={`/images/flags/${flagCode}.png`}
         alt={altName}
         className="w-full h-full object-cover absolute inset-0"
         onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}

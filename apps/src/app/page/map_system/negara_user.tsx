@@ -216,7 +216,7 @@ export default function NegaraUserModal({ isOpen, onClose, selectedCountry, coun
             <span className="inline-flex items-center gap-2 text-[10px] font-semibold text-root-subtle sm:text-xs">
               {iso && iso.length === 2 && (
                 <img
-                  src={`/images/flags/.png`}
+                  src={`/images/flags/${iso}.png`}
                   alt={countryName}
                   className="h-3.5 w-5 rounded-sm border border-root-accent/30 object-cover sm:h-5 sm:w-8"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}

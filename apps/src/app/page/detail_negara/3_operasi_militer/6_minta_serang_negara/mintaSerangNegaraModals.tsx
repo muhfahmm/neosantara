@@ -156,7 +156,7 @@ export default function MintaSerangNegaraModal({
 		}
 		return (
 			<img
-				src={`/images/flags/.png`}
+				src={`/images/flags/${iso.toLowerCase()}.png`}
 				alt={name || iso}
 				className="w-6 h-4 rounded-sm object-cover border border-root-accent/20 shadow-sm shrink-0"
 				onError={(e) => {

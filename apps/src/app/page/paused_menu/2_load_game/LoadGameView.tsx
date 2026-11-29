@@ -46,7 +46,7 @@ export function LoadGameView({ saves, isLoading, onBack, onLoad, onDelete }: Loa
                     >
                         <div className="flex min-w-0 items-start gap-2.5">
                             <img
-                                src={`/images/flags/.png`}
+                                src={`/images/flags/${save.country_iso?.toLowerCase() || 'un'}.png`}
                                 className="mt-0.5 h-5 w-8 rounded-sm border border-root-accent/20 object-cover"
                                 alt="flag"
                                 onError={event => { event.currentTarget.src = '/images/flags/un.png'; }}

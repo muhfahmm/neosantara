@@ -69,7 +69,7 @@ export default function OrganisasiRegional({ orgName, orgIcon: Icon, selectedCou
     return (
       <div className="w-6 h-4 rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-[#051111] relative">
         <img
-          src={`/images/flags/.png`}
+          src={`/images/flags/${iso.toLowerCase()}.png`}
           alt={altName}
           className="w-full h-full object-cover absolute inset-0"
           onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}

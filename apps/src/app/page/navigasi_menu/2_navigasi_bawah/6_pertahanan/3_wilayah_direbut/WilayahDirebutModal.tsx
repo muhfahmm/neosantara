@@ -128,7 +128,7 @@ export default function WilayahDirebutModal({
                   >
                     {territory.iso ? (
                       <img
-                        src={`/images/flags/.png`}
+                        src={`/images/flags/${territory.iso}.png`}
                         alt=""
                         className="h-6 w-9 shrink-0 rounded border border-root-accent/20 object-cover"
                       />

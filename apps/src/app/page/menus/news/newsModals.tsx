@@ -255,7 +255,7 @@ export default function TopRightNewsIcon({
         >
           {flags.length === 1 ? (
             <img
-              src={`/images/flags/.png`}
+              src={`/images/flags/${flags[0].iso}.png`}
               alt={flags[0].name}
               className="w-8 h-5 rounded-sm object-cover"
             />
@@ -264,7 +264,7 @@ export default function TopRightNewsIcon({
               {flags.map(flag => (
                 <img
                   key={flag.iso}
-                  src={`/images/flags/.png`}
+                  src={`/images/flags/${flag.iso}.png`}
                   alt={flag.name}
                   className="w-4 h-3 rounded-sm object-cover"
                 />

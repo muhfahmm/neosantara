@@ -119,7 +119,7 @@ export default function MitraModalsMenu({
                           return (
                             <div className="w-8 h-5 rounded-sm overflow-hidden border border-root-accent/30 flex-shrink-0 bg-root-surface relative">
                               <img
-                                src={`/images/flags/.png`}
+                                src={`/images/flags/${iso.toLowerCase()}.png`}
                                 alt={partner.nama_negara}
                                 className="w-full h-full object-cover absolute inset-0"
                               />

@@ -10,7 +10,6 @@ import {
   ChevronRight,
   Search,
   Shield,
-  Globe, 
   Play,
   ArrowLeft,
   User,
@@ -440,8 +439,8 @@ export default function PilihNegaraPage() {
               value={
                 hasInteracted && countryDetail && Object.keys(countryDetail).length > 0
                   ? netBalance >= 0
-                    ? `+ ${netBalance.toLocaleString('id-ID', { maximumFractionDigits: 2 })}`
-                    : `- ${Math.abs(netBalance).toLocaleString('id-ID', { maximumFractionDigits: 2 })}`
+                    ? `+ ${netBalance.toLocaleString('id-ID', { maximumFractionDigits: 0 })}`
+                    : `- ${Math.abs(netBalance).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`
                   : '-'
               }
               color={
@@ -453,7 +452,6 @@ export default function PilihNegaraPage() {
               }
             />
 
-            <StatusItem icon={<Globe className="w-3.5 h-3.5 text-root-accent" />} label={t('pilih_negara.total_countries')} value="207" />
             <StatusItem
               icon={<Home className="w-3.5 h-3.5 text-root-accent" />}
               label={t('pilih_negara.majority_religion')}
@@ -481,7 +479,7 @@ export default function PilihNegaraPage() {
           <div className="bg-root-surface border border-root-accent/30 px-2 lg:px-3 xl:px-5 py-1 lg:py-1.5 xl:py-2.5 rounded-xl xl:rounded-2xl min-w-[110px] lg:min-w-[150px] xl:min-w-[200px] flex items-center">
             {hasInteracted && filteredCountries[currentIndex] ? (
               <img
-                src={`/images/flags/.png`}
+                src={`/images/flags/${String(filteredCountries[currentIndex]?.iso || 'un').toLowerCase()}.png`}
                 className="w-4.5 h-3 lg:w-5.5 lg:h-3.5 xl:w-8 xl:h-5 rounded-sm object-cover border border-root-accent/30 shrink-0"
                 alt="flag"
                 onError={(e) => {
@@ -708,11 +706,14 @@ export default function PilihNegaraPage() {
                     }`}
                   >
                     <img
-                      src={`/images/flags/.png`}
+                      src={`/images/flags/${String((item as any).iso || 'un').toLowerCase()}.png`}
                       alt={getLocalizedCountryName(item.iso || item.country, language)}
                       className="w-full h-full object-cover"
                       onError={(e) => {
-                        (e.target as HTMLImageElement).src = '/images/flags/un.png';
+                        const target = e.target as HTMLImageElement;
+                        if (!target.src.endsWith('/un.png')) {
+                          target.src = '/images/flags/un.png';
+                        }
                       }}
                     />
                   </div>

@@ -287,7 +287,7 @@ export function Navbar({
                         </button>
                         {selectedCountry ? (
                             <img
-                                src={`/images/flags/.png`}
+                                src={`/images/flags/${selectedCountry.iso.toLowerCase()}.png`}
                                 className="w-5 h-3.5 rounded-sm object-cover border border-root-accent/30 shrink-0"
                                 alt={displayCountryName}
                                 onError={(e) => {
@@ -378,7 +378,7 @@ export function Navbar({
                             </button>
                             {selectedCountry && (
                                 <img
-                                    src={`/images/flags/.png`}
+                                    src={`/images/flags/${selectedCountry.iso.toLowerCase()}.png`}
                                     className="w-5 h-3.5 rounded-sm object-cover border border-root-accent/30 shrink-0"
                                     alt={displayCountryName}
                                 />
@@ -491,7 +491,7 @@ export function Navbar({
                             <div data-tutorial="negara-terpilih" className="flex items-center gap-1.5 2xl:gap-2 px-1 2xl:px-2 py-0.5 rounded-xl min-w-[100px] lg:min-w-[115px] 2xl:min-w-[140px]">
                                 {selectedCountry ? (
                                     <img 
-                                        src={`/images/flags/.png`} 
+                                        src={`/images/flags/${selectedCountry.iso.toLowerCase()}.png`} 
                                         className="w-5 h-3.5 lg:w-6 lg:h-4 2xl:w-7 2xl:h-4.5 rounded-sm object-cover border border-root-accent/30"
                                         alt="flag"
                                         onError={(e) => {

@@ -70,7 +70,7 @@ export const renderFlag = (iso: string | undefined, altName: string, size: "sm" 
         🏳️
       </span>
       <img
-        src={`/images/flags/.png`}
+        src={`/images/flags/${flagCode}.png`}
         alt={altName}
         className="w-full h-full object-cover absolute inset-0"
         onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}

@@ -1,7 +1,8 @@
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, ipcMain, shell } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const http = require("node:http");
+const { createHash, randomBytes, timingSafeEqual } = require("node:crypto");
 const { fork } = require("node:child_process");
 
 const appDataBase = process.env.LOCALAPPDATA || process.env.APPDATA || path.join(process.env.USERPROFILE || "", "AppData", "Roaming");
@@ -17,6 +18,219 @@ app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 
 let serverProcess = null;
 let mainWindow = null;
+
+function writeOAuthResponse(response, statusCode, message) {
+  const body = Buffer.from(`<!doctype html><html><head><meta charset="utf-8"><title>Neosantara</title></head><body><main><h1>${message}</h1><p>Silakan tutup tab ini dan kembali ke Neosantara.</p></main></body></html>`);
+  response.writeHead(statusCode, {
+    "Content-Type": "text/html; charset=utf-8",
+    "Content-Length": body.length,
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    Connection: "close",
+  });
+  response.end(body);
+}
+
+function waitForGoogleCallback(server, expectedState) {
+  let resolveCallback;
+  let rejectCallback;
+  let settled = false;
+  const callback = new Promise((resolve, reject) => {
+    resolveCallback = resolve;
+    rejectCallback = reject;
+  });
+  const finish = (handler, value) => {
+    if (settled) return;
+    settled = true;
+    clearTimeout(timeout);
+    handler(value);
+  };
+  const timeout = setTimeout(() => {
+    finish(rejectCallback, new Error("Waktu login Google habis. Silakan coba lagi."));
+  }, 180000);
+
+  const onRequest = (request, response) => {
+    if (!request.socket.remoteAddress || !request.socket.remoteAddress.startsWith("127.")) {
+      writeOAuthResponse(response, 403, "Permintaan login tidak valid.");
+      return;
+    }
+
+    let callbackUrl;
+    try {
+      callbackUrl = new URL(request.url || "/", "http://127.0.0.1");
+    } catch {
+      writeOAuthResponse(response, 400, "Callback login tidak valid.");
+      return;
+    }
+
+    if (request.method !== "GET" || callbackUrl.pathname !== "/callback") {
+      writeOAuthResponse(response, 404, "Callback login tidak ditemukan.");
+      return;
+    }
+
+    const state = callbackUrl.searchParams.get("state") || "";
+    const receivedState = Buffer.from(state);
+    const expectedStateBuffer = Buffer.from(expectedState);
+    if (
+      receivedState.length !== expectedStateBuffer.length ||
+      !timingSafeEqual(receivedState, expectedStateBuffer)
+    ) {
+      writeOAuthResponse(response, 400, "Verifikasi login gagal.");
+      return;
+    }
+
+    const oauthError = callbackUrl.searchParams.get("error");
+    if (oauthError) {
+      writeOAuthResponse(response, 200, "Login Google dibatalkan.");
+      finish(rejectCallback, new Error("Login Google dibatalkan atau ditolak."));
+      return;
+    }
+
+    const code = callbackUrl.searchParams.get("code");
+    if (!code) {
+      writeOAuthResponse(response, 400, "Kode login Google tidak ditemukan.");
+      finish(rejectCallback, new Error("Google tidak mengirim kode login."));
+      return;
+    }
+
+    writeOAuthResponse(response, 200, "Login Google berhasil.");
+    finish(resolveCallback, code);
+  };
+
+  server.on("request", onRequest);
+  return {
+    callback,
+    cancel: (error) => finish(rejectCallback, error),
+    dispose: () => {
+      clearTimeout(timeout);
+      server.removeListener("request", onRequest);
+    },
+  };
+}
+
+function validateGoogleIdToken(idToken, clientId, expectedNonce) {
+  const parts = idToken.split(".");
+  if (parts.length !== 3) throw new Error("Token identitas Google tidak valid.");
+
+  let payload;
+  try {
+    payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+  } catch {
+    throw new Error("Data token identitas Google tidak dapat dibaca.");
+  }
+
+  if (!["https://accounts.google.com", "accounts.google.com"].includes(payload.iss)) {
+    throw new Error("Penerbit token identitas Google tidak valid.");
+  }
+  if (payload.aud !== clientId) {
+    throw new Error("Token identitas Google ditujukan untuk aplikasi lain.");
+  }
+  if (payload.nonce !== expectedNonce) {
+    throw new Error("Verifikasi nonce token Google gagal.");
+  }
+  if (!Number.isFinite(payload.exp) || payload.exp <= Math.floor(Date.now() / 1000)) {
+    throw new Error("Token identitas Google sudah kedaluwarsa.");
+  }
+}
+
+async function signInWithGoogleInSystemBrowser(clientId) {
+  if (typeof clientId !== "string" || !clientId.trim()) {
+    throw new Error("Google Desktop Client ID belum dikonfigurasi.");
+  }
+
+  const server = http.createServer();
+  const state = randomBytes(32).toString("base64url");
+  const nonce = randomBytes(32).toString("base64url");
+  const verifier = randomBytes(64).toString("base64url");
+  const challenge = createHash("sha256").update(verifier).digest("base64url");
+  const callbackWaiter = waitForGoogleCallback(server, state);
+  const callbackOutcome = callbackWaiter.callback.then(
+    (code) => ({ code }),
+    (error) => ({ error }),
+  );
+
+  try {
+    await new Promise((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolve);
+    });
+
+    const address = server.address();
+    if (!address || typeof address === "string") {
+      throw new Error("Tidak dapat menyiapkan callback login Google.");
+    }
+    const redirectUri = `http://127.0.0.1:${address.port}/callback`;
+    const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+    authUrl.search = new URLSearchParams({
+      client_id: clientId.trim(),
+      redirect_uri: redirectUri,
+      response_type: "code",
+      scope: "openid email profile",
+      code_challenge: challenge,
+      code_challenge_method: "S256",
+      state,
+      nonce,
+      access_type: "offline",
+      prompt: "select_account",
+    }).toString();
+
+    await shell.openExternal(authUrl.toString());
+    const callbackResult = await callbackOutcome;
+    if (callbackResult.error) throw callbackResult.error;
+
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code: callbackResult.code,
+        client_id: clientId.trim(),
+        code_verifier: verifier,
+        redirect_uri: redirectUri,
+        grant_type: "authorization_code",
+      }),
+    });
+    const tokenPayload = await tokenResponse.json();
+    if (!tokenResponse.ok) {
+      throw new Error(
+        tokenPayload.error_description ||
+          tokenPayload.error ||
+          `Pertukaran token Google gagal (HTTP ${tokenResponse.status}).`,
+      );
+    }
+    if (typeof tokenPayload.id_token !== "string") {
+      throw new Error("Google tidak mengirim token identitas.");
+    }
+
+    validateGoogleIdToken(tokenPayload.id_token, clientId.trim(), nonce);
+    return {
+      idToken: tokenPayload.id_token,
+      accessToken: typeof tokenPayload.access_token === "string" ? tokenPayload.access_token : undefined,
+    };
+  } catch (error) {
+    callbackWaiter.cancel(error);
+    throw error;
+  } finally {
+    callbackWaiter.dispose();
+    if (server.listening) {
+      await new Promise((resolve) => server.close(resolve));
+    }
+  }
+}
+
+ipcMain.handle("neosantara:google-oauth-login", async (event, clientId) => {
+  const senderUrl = event.senderFrame?.url || "";
+  let sender;
+  try {
+    sender = new URL(senderUrl);
+  } catch {
+    throw new Error("Permintaan login berasal dari halaman yang tidak dikenal.");
+  }
+  if (sender.protocol !== "http:" || sender.hostname !== "localhost" || !/^3\d{3}$/.test(sender.port)) {
+    throw new Error("Permintaan login berasal dari halaman yang tidak diizinkan.");
+  }
+
+  return signInWithGoogleInSystemBrowser(clientId);
+});
 
 function probeUrl(targetUrl) {
   return new Promise((resolve) => {
@@ -143,36 +357,26 @@ function createMainWindow(startUrl) {
     backgroundColor: "#0b1320",
     autoHideMenuBar: true,
     webPreferences: {
-      contextIsolation: false,
+      contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,
       zoomFactor: 1.0,
       nativeWindowOpen: true,
+      preload: path.join(__dirname, "electron-preload.js"),
     },
-    // User-agent Chrome standar agar Google Login tidak mendeteksi webview embedded yang dibatasi
-    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36 NeosantaraClient-Electron/1.0",
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    // Tangani popup Google OAuth dan Firebase Auth secara khusus
     if (
       url.startsWith("https://accounts.google.com") ||
       url.startsWith("https://neosantara-auth.firebaseapp.com") ||
       url.startsWith("https://neosantara-auth.web.app")
     ) {
-      return {
-        action: "allow",
-        overrideBrowserWindowOptions: {
-          width: 520,
-          height: 680,
-          autoHideMenuBar: true,
-          webPreferences: {
-            contextIsolation: false,
-            nodeIntegration: false,
-            sandbox: false,
-          },
-        },
-      };
+      void shell.openExternal(url).catch((error) => {
+        fs.appendFileSync(logFile, `[AUTH] Gagal membuka browser sistem: ${error.message}\n`);
+      });
+      return { action: "deny" };
     }
     return { action: "allow" };
   });

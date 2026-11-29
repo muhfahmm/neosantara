@@ -16,6 +16,15 @@ import {
 } from 'firebase/auth';
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { setGameStateActiveUser } from '@/app/logic/gameStateStorage';
+import { isDesktopOrAppEnvironment } from './clientEnv';
+
+declare global {
+    interface Window {
+        neosantaraDesktopAuth?: {
+            signInWithGoogle: (clientId: string) => Promise<{ idToken: string; accessToken?: string }>;
+        };
+    }
+}
 
 const desktopGoogleClientId = process.env.NEXT_PUBLIC_GOOGLE_DESKTOP_CLIENT_ID?.trim() ||
     process.env.GOOGLE_DESKTOP_CLIENT_ID?.trim() ||
@@ -142,6 +151,35 @@ export async function signInWithGoogle(): Promise<void> {
                 throw new Error('Proses login dibatalkan oleh pengguna.');
             }
             throw new Error(`Login Google Desktop gagal: ${msg}`);
+        }
+    }
+
+    if (isDesktopOrAppEnvironment()) {
+        if (!desktopGoogleClientId) {
+            throw new Error('Konfigurasi Google Desktop Client ID belum diatur.');
+        }
+
+        const desktopAuth = typeof window !== 'undefined' ? window.neosantaraDesktopAuth : undefined;
+        if (!desktopAuth) {
+            throw new Error('Layanan login browser desktop belum siap. Silakan mulai ulang aplikasi.');
+        }
+
+        try {
+            const result = await desktopAuth.signInWithGoogle(desktopGoogleClientId);
+            if (!result?.idToken) {
+                throw new Error('Google tidak mengirim token identitas.');
+            }
+
+            const credential = GoogleAuthProvider.credential(result.idToken, result.accessToken);
+            await signInWithCredential(auth, credential);
+            return;
+        } catch (error) {
+            console.error('Electron Google Sign-In error:', error);
+            const message = error instanceof Error ? error.message : String(error || '');
+            if (message.toLowerCase().includes('timeout') || message.toLowerCase().includes('habis')) {
+                throw new Error('Waktu login di browser telah habis. Silakan coba lagi.');
+            }
+            throw new Error(`Login Google Desktop gagal: ${message}`);
         }
     }
 
