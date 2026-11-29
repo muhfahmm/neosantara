@@ -63,17 +63,7 @@ export type LanguageCode =
   | 'de'
   | 'ja'
   | 'ko'
-  | 'ar'
-  | 'ru'
-  | 'tr'
-  | 'pt-BR'
-  | 'it'
-  | 'vi'
-  | 'th'
-  | 'ms'
-  | 'pl'
-  | 'fr'
-  | 'nl';
+  | 'ar';
 
 export interface LanguageMeta {
   code: LanguageCode;
@@ -92,16 +82,6 @@ export const SUPPORTED_LANGUAGES: readonly LanguageMeta[] = [
   { code: 'ja', nativeName: '日本語', nameEn: 'Japanese', flagCode: 'jp', dir: 'ltr' },
   { code: 'ko', nativeName: '한국어', nameEn: 'Korean', flagCode: 'kr', dir: 'ltr' },
   { code: 'ar', nativeName: 'العربية', nameEn: 'Arabic', flagCode: 'sa', dir: 'rtl' },
-  { code: 'ru', nativeName: 'Русский', nameEn: 'Russian', flagCode: 'ru', dir: 'ltr' },
-  { code: 'tr', nativeName: 'Türkçe', nameEn: 'Turkish', flagCode: 'tr', dir: 'ltr' },
-  { code: 'pt-BR', nativeName: 'Português (Brasil)', nameEn: 'Brazilian Portuguese', flagCode: 'br', dir: 'ltr' },
-  { code: 'it', nativeName: 'Italiano', nameEn: 'Italian', flagCode: 'it', dir: 'ltr' },
-  { code: 'vi', nativeName: 'Tiếng Việt', nameEn: 'Vietnamese', flagCode: 'vn', dir: 'ltr' },
-  { code: 'th', nativeName: 'ไทย', nameEn: 'Thai', flagCode: 'th', dir: 'ltr' },
-  { code: 'ms', nativeName: 'Bahasa Melayu', nameEn: 'Malay', flagCode: 'my', dir: 'ltr' },
-  { code: 'pl', nativeName: 'Polski', nameEn: 'Polish', flagCode: 'pl', dir: 'ltr' },
-  { code: 'fr', nativeName: 'Français', nameEn: 'French', flagCode: 'fr', dir: 'ltr' },
-  { code: 'nl', nativeName: 'Nederlands', nameEn: 'Dutch', flagCode: 'nl', dir: 'ltr' },
 ] as const;
 
 export const DEFAULT_LANGUAGE: LanguageCode = 'id';

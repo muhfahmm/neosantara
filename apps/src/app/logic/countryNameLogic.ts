@@ -49,7 +49,6 @@ for (const [sourceName, indonesianName] of Object.entries(INDONESIAN_COUNTRY_NAM
 const COUNTRY_DISPLAY_NAME_CANDIDATES = new Map<string, Set<string>>();
 const COUNTRY_DISPLAY_NAME_LOCALES = [
   'id', 'en', 'ar', 'de', 'es', 'ja', 'ko', 'zh-CN',
-  'ru', 'tr', 'pt-BR', 'it', 'vi', 'th', 'ms', 'pl', 'fr', 'nl',
 ];
 const COUNTRY_DISPLAY_NAME_FORMATTERS = COUNTRY_DISPLAY_NAME_LOCALES.map(
   locale => new Intl.DisplayNames([locale], { type: 'region' })
