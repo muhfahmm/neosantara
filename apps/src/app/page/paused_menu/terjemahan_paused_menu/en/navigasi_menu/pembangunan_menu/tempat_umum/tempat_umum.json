@@ -13,17 +13,35 @@
     "satisfactionIndex": "Satisfaction Index · {sector}",
     "perCapitaRatio": "Per Capita Ratio",
     "fulfillment": "Fulfillment Percentage",
-    "summarySufficient": "✅ {sector} facilities are highly sufficient for the population.",
-    "summaryLimited": "⚠️ {sector} facilities are limited and need further construction.",
-    "summaryCrisis": "🔴 {sector} facilities are in crisis, with very low fulfillment."
+    "summarySufficient": "{sector} facilities are highly sufficient for the population.",
+    "summaryLimited": " {sector} facilities are limited and need further construction.",
+    "summaryCrisis": "{sector} facilities are in crisis, with very low fulfillment."
   },
   "groups": {
-    "infrastruktur": { "label": "Infrastructure", "description": "Transport networks and essential public facilities." },
-    "pendidikan": { "label": "Education", "description": "Learning facilities from preschool to research centers." },
-    "kesehatan": { "label": "Healthcare", "description": "Medical facilities and public health services." },
-    "penegakan_hukum": { "label": "Law Enforcement", "description": "Justice and public safety facilities." },
-    "olahraga_hiburan": { "label": "Sports & Entertainment", "description": "Public recreation and sports facilities." },
-    "komersial": { "label": "Commercial", "description": "Businesses and hospitality venues." }
+    "infrastruktur": {
+      "label": "Infrastructure",
+      "description": "Transport networks and essential public facilities."
+    },
+    "pendidikan": {
+      "label": "Education",
+      "description": "Learning facilities from preschool to research centers."
+    },
+    "kesehatan": {
+      "label": "Healthcare",
+      "description": "Medical facilities and public health services."
+    },
+    "penegakan_hukum": {
+      "label": "Law Enforcement",
+      "description": "Justice and public safety facilities."
+    },
+    "olahraga_hiburan": {
+      "label": "Sports & Entertainment",
+      "description": "Public recreation and sports facilities."
+    },
+    "komersial": {
+      "label": "Commercial",
+      "description": "Businesses and hospitality venues."
+    }
   },
   "facilities": {
     "jalur_sepeda": "Bike Lane",

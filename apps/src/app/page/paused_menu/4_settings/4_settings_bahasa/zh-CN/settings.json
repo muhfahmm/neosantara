@@ -25,7 +25,7 @@
   "language": {
     "title": "语言设置",
     "subtitle": "LANGUAGE SELECTOR",
-    "selectDesc": "选择界面与游戏文本的显示语言。",
+    "selectDesc": "选择界面与游戏文本的显示语言",
     "current": "当前语言",
     "saved": "语言设置已保存"
   }

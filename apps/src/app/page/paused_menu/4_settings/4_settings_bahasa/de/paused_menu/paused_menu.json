@@ -44,7 +44,7 @@
     "title": "Spiel Laden",
     "loading": "Lade Speicherdaten...",
     "emptyTitle": "KEINE SPEICHERDATEN GEFUNDEN",
-    "emptyDesc": "Speichern Sie zuerst Ihr Spiel über die Schaltfläche „Spiel Speichern“.",
+    "emptyDesc": "Speichern Sie zuerst Ihr Spiel über die Schaltfläche Spiel Speichern.",
     "deleteTitle": "Spielstand Löschen",
     "confirmDelete": "Möchten Sie diesen Spielstand wirklich dauerhaft löschen?"
   },

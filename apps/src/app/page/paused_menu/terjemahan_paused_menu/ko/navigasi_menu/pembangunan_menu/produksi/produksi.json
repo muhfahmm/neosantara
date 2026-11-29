@@ -28,8 +28,8 @@
     "metadataUnavailable": "건물 정보를 불러오는 중이거나 날짜를 사용할 수 없습니다.",
     "budgetOrMaterials": "건설 수량이 예산 또는 사용 가능한 자재 한도를 초과합니다(최대 {max}).",
     "insufficientFunds": "{count}개의 {building}을(를) 건설할 국고 자금이 부족합니다!",
-    "builtInstantly": "✅ 건설 완료! {building} {count}개를 즉시 건설했습니다.",
-    "scheduled": "✅ {building} {count}개 건설이 예약되었습니다!",
+    "builtInstantly": "건설 완료! {building} {count}개를 즉시 건설했습니다.",
+    "scheduled": "{building} {count}개 건설이 예약되었습니다!",
     "unavailable": "{building}은(는) 이 국가에서 사용할 수 없습니다."
   },
   "tabs": {
@@ -115,13 +115,13 @@
     "noSanctions": "국가 {country}에는 현재 UN 제재 또는 금수 조치가 적용되지 않습니다.",
     "sanctionEffect": "활성 생산 결의안의 효과는 누적됩니다. 영향받는 분야의 현재 총 생산 감소율: {percent}%",
     "nonGoldIncomeEffect": "금 이외 수입이 {percent}% 감소합니다.",
-    "assemblyEmbargo": "경제 금수 조치 — UN 총회:",
+    "assemblyEmbargo": "경제 금수 조치 UN 총회:",
     "assemblyEmbargoDetail": "{count}개 결의안 적용 중. 각 결의안은 광물 및 에너지(금 제외), 제조업, 축산업, 농업, 수산업, 식품 가공의 생산량과 금 이외 수입을 60% 감소시킵니다. 금은 영향을 받지 않습니다.",
-    "economicBlockade": "경제 봉쇄 — UN 안전보장이사회:",
+    "economicBlockade": "경제 봉쇄 UN 안전보장이사회:",
     "economicBlockadeDetail": "{count}개 결의안 적용 중. 각 결의안은 광물 및 에너지(금 제외), 제조업, 축산업, 농업, 수산업, 식품 가공의 생산량을 50% 감소시킵니다. 금은 영향을 받지 않습니다.",
-    "navalBlockade": "해상 봉쇄 — UN 안전보장이사회:",
+    "navalBlockade": "해상 봉쇄 UN 안전보장이사회:",
     "navalBlockadeDetail": "{count}개 결의안 적용 중. 각 결의안은 광물 및 에너지(금 제외), 제조업, 축산업, 농업, 수산업, 식품 가공의 생산량을 25% 감소시킵니다. 금은 영향을 받지 않습니다.",
-    "fullBlockade": "전면 봉쇄 — UN 안전보장이사회:",
+    "fullBlockade": "전면 봉쇄 UN 안전보장이사회:",
     "fullBlockadeDetail": "결의안이 활성화된 동안 세계 무역 시장, 대출 및 부채, 무역, 계약 체결이 제한됩니다.",
     "sanctionExpiry": "결의안이 종료되거나 만료되면 효과가 자동으로 해제됩니다."
   },
@@ -154,7 +154,7 @@
     "totalBalance": "순수지(생산 - 소비):",
     "deficitFuel": "(연료 부족)",
     "deficitRawMaterial": "(원자재 부족)",
-    "sector": "{sector} 분야 열기 →",
+    "sector": "{sector} 분야 열기",
     "productionBonus": "관련 생산 라인이 {bonuses} 증가합니다."
   },
   "confirmation": {

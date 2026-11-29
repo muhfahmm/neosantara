@@ -51,16 +51,16 @@
     "countryFallback": "Land"
   },
   "warOutcomes": {
-    "armyLossTitle": "💥 VERLUSTE DER KAMPFTRUPPEN ({lossRate})",
+    "armyLossTitle": "VERLUSTE DER KAMPFTRUPPEN ({lossRate})",
     "armyCommandSender": "Oberkommando der Streitkräfte ({country})",
     "armyLossVictory": "Die Truppen zogen sich nach dem Sieg in der Schlacht bei {target} zurück. Taktische Kampfverluste: {lossRate}: {losses}. Die Flottendaten wurden aktualisiert.",
     "armyLossDefeat": "Die Truppen zogen sich aus {target} zurück. Kampfverluste: {lossRate} der eingesetzten Einheiten: {losses}. Die Flottendaten unter Verteidigung und Sicherheit wurden aktualisiert.",
-    "relationsDeclinedTitle": "📉 DIPLOMATISCHE BEZIEHUNGEN VERSCHLECHTERT",
+    "relationsDeclinedTitle": "DIPLOMATISCHE BEZIEHUNGEN VERSCHLECHTERT",
     "foreignMinistrySender": "Außenministerium",
     "relationsDeclined": "Die diplomatischen Beziehungen von {attacker} zu anderen Ländern sanken nach der Militäroperation gegen {target} um {penalty} Punkte.",
-    "lootAndCasualtiesTitle": "⚠️ PRODUKTION GEPLÜNDERT & BEVÖLKERUNGSVERLUSTE (80 %)",
+    "lootAndCasualtiesTitle": " PRODUKTION GEPLÜNDERT & BEVÖLKERUNGSVERLUSTE (80 %)",
     "lootAndCasualties": "Die Verteidigung konnte {attacker}s Aggression nicht aufhalten! Sämtliche nationalen Produktionsvorräte wurden auf 0 geplündert. Kriegsopfer: {lostPopulation} Personen ({lossPercent} % der Bevölkerung). Flottenverluste: {losses}.",
-    "defenseFailedTitle": "Verteidigung gescheitert — Produktion geplündert!",
+    "defenseFailedTitle": "Verteidigung gescheitert Produktion geplündert!",
     "defenseFailed": "Die Verteidigung Ihres Landes konnte {attacker}s militärische Aggression nicht aufhalten. Eine vollständige Annexion wurde verhindert (80 % Überlebenschance), aber alle Produktionsvorräte wurden auf 0 geplündert. Bevölkerungsfolgen: {lostPopulation} Personen ({lossPercent} % der Bevölkerung). Ausrüstungsverluste sind unten aufgeführt.",
     "defenseSucceededTitle": "Verteidigung erfolgreich!",
     "defenseMinistrySender": "Verteidigungsministerium",
@@ -74,14 +74,14 @@
     "occupyingCountry": "Besatzungsland",
     "description": "Die letzte Verteidigungsfestung von {country} ist vollständig gefallen und von {attacker} besetzt worden. Ihre nationale Souveränität ist offiziell beendet.",
     "nextAction": "Nächste Aktion",
-    "restartSameCountry": "Neustart — Gleiches Land",
+    "restartSameCountry": "Neustart Gleiches Land",
     "chooseNewCountry": "Neues Land wählen",
     "finePrint": "Die Gebietsannexion beendet Ihre Führung. Ein Neustart stellt den Ausgangszustand aus den Standarddaten wieder her."
   },
   "coupModal": {
     "country": "Land",
     "chooseAction": "Aktion wählen",
-    "restartSameCountry": "Neustart — Gleiches Land",
+    "restartSameCountry": "Neustart Gleiches Land",
     "startDifferentCountry": "Mit anderem Land starten",
     "finePrint": "Ein Neustart löscht den gesamten Fortschritt dieses Landes.",
     "peringkat": {
@@ -104,7 +104,7 @@
     }
   },
   "warningModal": {
-    "criticalBadge": "⚠️ KRITISCH ⚠️",
+    "criticalBadge": " KRITISCH ",
     "acknowledge": "Verstanden",
     "satisfaction": {
       "title": "Krise der Volkszufriedenheit",

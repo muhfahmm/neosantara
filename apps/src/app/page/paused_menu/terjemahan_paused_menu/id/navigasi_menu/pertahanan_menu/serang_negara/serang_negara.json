@@ -127,18 +127,18 @@
     "subtitle": "Analisis Operasi Tempur Intelijen Militer",
     "attackerYou": "Pasukan Penyerang (Anda)",
     "coalition": "Pasukan Gabungan PBB",
-    "attackerAI": "Pasukan Penyerang (AI)",
+    "attackerAI": "Pasukan Penyerang (Musuh)",
     "targetYou": "Pasukan Target (Anda)",
     "targetCountry": "Pasukan Target ({country})",
     "defenderYou": "Pasukan Pertahanan (Anda)",
     "targetEnemy": "Pasukan Target (Musuh)",
     "carriedPower": "Kekuatan pasukan yang dikerahkan:",
     "balance": "Keseimbangan Pasukan yang Dikerahkan:",
-    "defenseSuperior": "🟢 Pertahanan Unggul",
-    "defenseThreatened": "🔴 Pertahanan Terancam",
-    "balanced": "⚖️ Seimbang",
-    "superior": "🟢 Unggul",
-    "behind": "🔴 Tertinggal",
+    "defenseSuperior": "Pertahanan Unggul",
+    "defenseThreatened": "Pertahanan Terancam",
+    "balanced": " Seimbang",
+    "superior": "Unggul",
+    "behind": "Tertinggal",
     "attacker": "Penyerang",
     "target": "Target",
     "automaticResult": "Hasil Otomatis",
@@ -148,7 +148,7 @@
       "opponent": "Peluang {country} (lawan) menang",
       "draw": "Peluang seri",
       "simulations": "Berdasarkan {count} simulasi",
-      "balanced": "⚖️ Imbang: belum ada pihak yang unggul jelas"
+      "balanced": " Imbang: belum ada pihak yang unggul jelas"
     }
   },
   "warResult": {

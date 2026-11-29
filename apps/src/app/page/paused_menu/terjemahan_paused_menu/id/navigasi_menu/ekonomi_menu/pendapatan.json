@@ -14,9 +14,9 @@
     "infoTitle": "Informasi Produk Domestik Bruto",
     "infoDescription": "PDB mengukur kekuatan ekonomi makro negara {country}. Daftar merangking negara berdasarkan netto PDB.",
     "rankCategories": "Kategori Peringkat Negara",
-    "rankRich": "Kaya (1–30)",
-    "rankDeveloping": "Berkembang (31–130)",
-    "rankPoor": "Miskin (131–207)",
+    "rankRich": "Kaya (130)",
+    "rankDeveloping": "Berkembang (31130)",
+    "rankPoor": "Miskin (131207)",
     "incomeTitle": "Pemasukan",
     "tax": "Total Pajak",
     "taxDescription": "pemasukan dari pajak negara.",
@@ -32,13 +32,13 @@
     "cabinetOutcome": "Pengeluaran Kabinet",
     "cabinetOutcomeDescription": "biaya kementerian dan kabinet.",
     "netTitle": "Netto PDB",
-    "netDescription": "Netto PDB = total pemasukan (pajak + emas + komersial + wisata) − total pengeluaran (subsidi + kabinet). Nilai positif ditampilkan hijau, sedangkan nilai negatif ditampilkan merah.",
+    "netDescription": "Netto PDB = total pemasukan (pajak + emas + komersial + wisata) total pengeluaran (subsidi + kabinet). Nilai positif ditampilkan hijau, sedangkan nilai negatif ditampilkan merah.",
     "noResults": "Tidak ada data yang cocok dengan pencarian \"{query}\".",
     "you": "Anda",
     "rank": "No",
     "country": "Nama Negara",
     "netGdp": "Netto PDB",
-    "rowBreakdown": "Total Pemasukan: {totalIncome} NEO (Pajak: {tax} + Emas: {gold} + Komersial: {commercial} + Wisata: {tourism}) − Total Pengeluaran: {totalOutcome} NEO = Netto: {net} NEO"
+    "rowBreakdown": "Total Pemasukan: {totalIncome} NEO (Pajak: {tax} + Emas: {gold} + Komersial: {commercial} + Wisata: {tourism}) Total Pengeluaran: {totalOutcome} NEO = Netto: {net} NEO"
   },
   "tabs": {
     "summary": "Ringkasan PDB",

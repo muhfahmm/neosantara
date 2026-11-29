@@ -28,8 +28,8 @@
     "metadataUnavailable": "Gebäudedaten werden noch geladen oder das Datum ist nicht verfügbar.",
     "budgetOrMaterials": "Die Bauanzahl überschreitet das verfügbare Budget oder Material (Maximum {max}).",
     "insufficientFunds": "Die Staatskasse hat nicht genügend Mittel, um {count} {building} zu bauen!",
-    "builtInstantly": "✅ Erfolgreich! {count} {building} wurden sofort gebaut.",
-    "scheduled": "✅ Der Bau von {count} {building} wurde eingeplant!",
+    "builtInstantly": "Erfolgreich! {count} {building} wurden sofort gebaut.",
+    "scheduled": "Der Bau von {count} {building} wurde eingeplant!",
     "unavailable": "{building} ist für dieses Land nicht verfügbar."
   },
   "tabs": {
@@ -115,13 +115,13 @@
     "noSanctions": "Land {country} ist derzeit nicht von UN-Sanktionen oder Embargos betroffen.",
     "sanctionEffect": "Die Auswirkungen aktiver Produktionsresolutionen addieren sich. Aktuelle Produktionsminderung in betroffenen Sektoren: {percent}%",
     "nonGoldIncomeEffect": "Einnahmen außerhalb von Gold sinken um {percent}%.",
-    "assemblyEmbargo": "Wirtschaftsembargo — UN-Generalversammlung:",
+    "assemblyEmbargo": "Wirtschaftsembargo UN-Generalversammlung:",
     "assemblyEmbargoDetail": "{count} aktive Resolutionen; jede senkt die Produktion in Mineralien & Energie (außer Gold), Produktion, Viehzucht, Landwirtschaft, Fischerei und Lebensmittelverarbeitung um 60% sowie die Einnahmen außerhalb von Gold. Gold ist nicht betroffen.",
-    "economicBlockade": "Wirtschaftsblockade — UN-Sicherheitsrat:",
+    "economicBlockade": "Wirtschaftsblockade UN-Sicherheitsrat:",
     "economicBlockadeDetail": "{count} aktive Resolutionen; jede senkt die Produktion in Mineralien & Energie (außer Gold), Produktion, Viehzucht, Landwirtschaft, Fischerei und Lebensmittelverarbeitung um 50%. Gold ist nicht betroffen.",
-    "navalBlockade": "Seeblockade — UN-Sicherheitsrat:",
+    "navalBlockade": "Seeblockade UN-Sicherheitsrat:",
     "navalBlockadeDetail": "{count} aktive Resolutionen; jede senkt die Produktion in Mineralien & Energie (außer Gold), Produktion, Viehzucht, Landwirtschaft, Fischerei und Lebensmittelverarbeitung um 25%. Gold ist nicht betroffen.",
-    "fullBlockade": "Vollständige Blockade — UN-Sicherheitsrat:",
+    "fullBlockade": "Vollständige Blockade UN-Sicherheitsrat:",
     "fullBlockadeDetail": "Der Zugang zum globalen Handelsmarkt, Krediten und Schulden, Handel sowie Vertragsunterzeichnungen ist während der Resolution eingeschränkt.",
     "sanctionExpiry": "Die Auswirkungen enden automatisch mit Ablauf oder Aufhebung der Resolution."
   },
@@ -154,7 +154,7 @@
     "totalBalance": "NETTOBILANZ (PRODUKTION - VERBRAUCH):",
     "deficitFuel": "(Brennstoffmangel)",
     "deficitRawMaterial": "(Rohstoffmangel)",
-    "sector": "Sektor {sector} öffnen →",
+    "sector": "Sektor {sector} öffnen",
     "productionBonus": "Die Produktion dieser Linie steigt um {bonuses}."
   },
   "confirmation": {

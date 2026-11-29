@@ -14,7 +14,7 @@
     "subsidies": "补贴",
     "supportDetail": "支持度 {value}/100",
     "monthly": "{value} / 月",
-    "limit": "综合修正值上限为每月 ±0.75%。",
+    "limit": "综合修正值上限为每月 ±0.75%",
     "dailyEstimate": "每日影响估算",
     "monthlyEstimate": "每月影响估算"
   },
@@ -36,13 +36,13 @@
   "espionageTitle": "间谍行动效果生效中",
   "remainingGameDays": "剩余 {days} 个游戏日",
   "militaryStrengthHp": "军事实力与生命值 ×{multiplier}",
-  "espionageDescription": "军队和装备数量不会改变。效果将在持续时间结束后自动恢复。",
+  "espionageDescription": "军队和装备数量不会改变效果将在持续时间结束后自动恢复",
   "activePandemicAria": "疫情进行中",
   "pandemicActive": "疫情进行中",
   "globalPandemic": "全球疫情",
-  "treatNow": "立即处理：救治 {count} 人。",
+  "treatNow": "立即处理：救治 {count} 人",
   "handle": "处理 · {cost} NEO",
-  "insufficientTreasury": "国库资金不足。",
+  "insufficientTreasury": "国库资金不足",
   "infoTitle": "人口信息",
   "countryTable": {
     "ariaLabel": "国家人口表",
@@ -52,14 +52,14 @@
     "searchPlaceholder": "搜索国家...",
     "searchAria": "搜索国家",
     "loadingData": "正在获取人口数据...",
-    "fetchError": "国家数据请求失败 (HTTP {status})。",
-    "invalidFormat": "国家人口数据格式无效。",
-    "genericError": "加载人口数据时出错。",
+    "fetchError": "国家数据请求失败 (HTTP {status})",
+    "invalidFormat": "国家人口数据格式无效",
+    "genericError": "加载人口数据时出错",
     "colNo": "序号",
     "colCountry": "国家",
     "colDailyGrowth": "日增长",
     "colMonthlyEstimate": "月预估",
     "unitPeople": "人",
-    "noMatch": "没有符合搜索条件的国家。"
+    "noMatch": "没有符合搜索条件的国家"
   }
 }

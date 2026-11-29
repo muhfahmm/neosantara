@@ -73,11 +73,11 @@
     "whoBonus": "OMS -5%",
     "scale": "Escala de salud y brotes:",
     "tiers": {
-      "critical": "¡Crítico! 75–100%",
-      "high": "¡Alto! 60–74%",
-      "moderate": "Moderado: 35–59%",
-      "good": "Bueno: 20–34%",
-      "excellent": "¡Excelente! 0–19%"
+      "critical": "¡Crítico! 75100%",
+      "high": "¡Alto! 6074%",
+      "moderate": "Moderado: 3559%",
+      "good": "Bueno: 2034%",
+      "excellent": "¡Excelente! 019%"
     },
     "points": "{range} puntos",
     "guidance": "Guía:",

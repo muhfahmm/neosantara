@@ -10,50 +10,6 @@
   "statsTitle": "电网统计",
   "totalProduction": "总发电量",
   "estimatedConsumption": "预计用电量",
-  "detail": "详情",
-  "powerBalance": "电力平衡",
-  "sourcesTitle": "电源概览",
-  "fuelShortage": "燃料不足 — 停止发电",
-  "unit": "座",
-  "unavailable": "不可用",
-  "noPlants": "没有可用的发电设施数据。",
-  "table": {
-    "number": "序号",
-    "country": "国家",
-    "production": "发电量 (MW)",
-    "consumption": "用电量 (MW)",
-    "powerBalance": "电力平衡",
-    "loading": "正在加载国家数据...",
-    "userCountry": "你的国家",
-    "noResults": "没有符合搜索条件的国家。"
-  },
-  "infoTitle": "国家电网信息",
-  "infoDescription": "查看本国电力平衡，或与其他国家比较发电量、用电量和电力平衡。",
-  "satisfactionIndex": "民众满意度指数（电力）",
-  "plantLabels": {
-    "pembangkit_listrik_tenaga_nuklir": "核电",
-    "pembangkit_listrik_tenaga_air": "水电",
-    "pembangkit_listrik_tenaga_surya": "光伏",
-    "pembangkit_listrik_tenaga_uap": "蒸汽火电",
-    "pembangkit_listrik_tenaga_gas": "燃气发电",
-    "pembangkit_listrik_tenaga_angin": "风电",
-    "pembangkit_listrik_tenaga_panas_bumi": "地热",
-    "pembangkit_listrik_tenaga_hidrogen": "氢能",
-    "pembangkit_listrik_tenaga_gelombang_laut": "波浪能",
-    "pembangkit_listrik_tenaga_fusi_nuklir": "核聚变"
-  },
-  "plantDescriptions": {
-    "pembangkit_listrik_tenaga_nuklir": "核电站",
-    "pembangkit_listrik_tenaga_air": "水力发电站",
-    "pembangkit_listrik_tenaga_surya": "太阳能发电站",
-    "pembangkit_listrik_tenaga_uap": "蒸汽发电站",
-    "pembangkit_listrik_tenaga_gas": "燃气发电站",
-    "pembangkit_listrik_tenaga_angin": "风力发电站",
-    "pembangkit_listrik_tenaga_panas_bumi": "地热发电站",
-    "pembangkit_listrik_tenaga_hidrogen": "氢能发电站",
-    "pembangkit_listrik_tenaga_gelombang_laut": "海浪发电站",
-    "pembangkit_listrik_tenaga_fusi_nuklir": "核聚变发电站"
-  },
   "detail": {
     "title": "预计用电量详情",
     "activePlants": "运行中的发电设施",
@@ -81,7 +37,7 @@
     "unit": "个",
     "consumptionPerUnit": "单位耗电量：",
     "totalLoad": "总负荷：",
-    "noFacilities": "没有符合搜索条件的设施。",
+    "noFacilities": "没有符合搜索条件的设施",
     "sectors": {
       "productionManufacturing": "生产与制造",
       "infrastructure": "基础设施",
@@ -103,5 +59,48 @@
       "gas_alam": "天然气井",
       "garam": "盐矿"
     }
+  },
+  "powerBalance": "电力平衡",
+  "sourcesTitle": "电源概览",
+  "fuelShortage": "燃料不足 停止发电",
+  "unit": "座",
+  "unavailable": "不可用",
+  "noPlants": "没有可用的发电设施数据",
+  "table": {
+    "number": "序号",
+    "country": "国家",
+    "production": "发电量 (MW)",
+    "consumption": "用电量 (MW)",
+    "powerBalance": "电力平衡",
+    "loading": "正在加载国家数据...",
+    "userCountry": "你的国家",
+    "noResults": "没有符合搜索条件的国家"
+  },
+  "infoTitle": "国家电网信息",
+  "infoDescription": "查看本国电力平衡，或与其他国家比较发电量用电量和电力平衡",
+  "satisfactionIndex": "民众满意度指数（电力）",
+  "plantLabels": {
+    "pembangkit_listrik_tenaga_nuklir": "核电",
+    "pembangkit_listrik_tenaga_air": "水电",
+    "pembangkit_listrik_tenaga_surya": "光伏",
+    "pembangkit_listrik_tenaga_uap": "蒸汽火电",
+    "pembangkit_listrik_tenaga_gas": "燃气发电",
+    "pembangkit_listrik_tenaga_angin": "风电",
+    "pembangkit_listrik_tenaga_panas_bumi": "地热",
+    "pembangkit_listrik_tenaga_hidrogen": "氢能",
+    "pembangkit_listrik_tenaga_gelombang_laut": "波浪能",
+    "pembangkit_listrik_tenaga_fusi_nuklir": "核聚变"
+  },
+  "plantDescriptions": {
+    "pembangkit_listrik_tenaga_nuklir": "核电站",
+    "pembangkit_listrik_tenaga_air": "水力发电站",
+    "pembangkit_listrik_tenaga_surya": "太阳能发电站",
+    "pembangkit_listrik_tenaga_uap": "蒸汽发电站",
+    "pembangkit_listrik_tenaga_gas": "燃气发电站",
+    "pembangkit_listrik_tenaga_angin": "风力发电站",
+    "pembangkit_listrik_tenaga_panas_bumi": "地热发电站",
+    "pembangkit_listrik_tenaga_hidrogen": "氢能发电站",
+    "pembangkit_listrik_tenaga_gelombang_laut": "海浪发电站",
+    "pembangkit_listrik_tenaga_fusi_nuklir": "核聚变发电站"
   }
 }

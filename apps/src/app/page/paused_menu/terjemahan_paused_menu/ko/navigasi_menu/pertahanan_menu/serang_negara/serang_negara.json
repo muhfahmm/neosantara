@@ -134,11 +134,11 @@
     "targetEnemy": "대상 부대 (적)",
     "carriedPower": "투입 부대 전력:",
     "balance": "투입 부대 전력 균형:",
-    "defenseSuperior": "🟢 방어 우세",
-    "defenseThreatened": "🔴 방어 위기",
-    "balanced": "⚖️ 균형",
-    "superior": "🟢 우세",
-    "behind": "🔴 열세",
+    "defenseSuperior": "방어 우세",
+    "defenseThreatened": "방어 위기",
+    "balanced": " 균형",
+    "superior": "우세",
+    "behind": "열세",
     "attacker": "공격",
     "target": "대상",
     "automaticResult": "자동 결과",
@@ -148,7 +148,7 @@
       "opponent": "{country}(상대)의 승리 확률",
       "draw": "무승부 확률",
       "simulations": "{count}회 시뮬레이션 기준",
-      "balanced": "⚖️ 팽팽함: 어느 쪽도 뚜렷한 우위가 없습니다"
+      "balanced": " 팽팽함: 어느 쪽도 뚜렷한 우위가 없습니다"
     }
   },
   "warResult": {

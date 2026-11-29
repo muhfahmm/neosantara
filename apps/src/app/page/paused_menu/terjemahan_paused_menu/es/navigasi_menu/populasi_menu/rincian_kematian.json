@@ -12,7 +12,7 @@
   "homelessCount": "{count} personas ({ratio}%)",
   "homelessDescription": "Cada 1% de personas sin hogar aumenta las muertes un 5%.",
   "healthFacilities": "Centros de salud",
-  "open": "Abrir →",
+  "open": "Abrir",
   "points": "PUNTOS",
   "ratio": "(proporción {value})",
   "healthDescription": "La disponibilidad de hospitales reduce las muertes por enfermedades tratables.",

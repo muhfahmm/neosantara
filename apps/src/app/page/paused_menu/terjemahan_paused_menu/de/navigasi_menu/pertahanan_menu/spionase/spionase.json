@@ -78,11 +78,11 @@
     "close": "Schließen"
   },
   "report": {
-    "fiscalTitle": "Finanzbericht — {country}",
+    "fiscalTitle": "Finanzbericht {country}",
     "budget": "Staatshaushalt",
     "dailyTax": "Geschätzte tägliche Steuereinnahmen",
     "daily": "Tag",
-    "militaryTitle": "Bericht zur Militärstärke — {country}",
+    "militaryTitle": "Bericht zur Militärstärke {country}",
     "land": "Landstreitkräfte",
     "air": "Luftwaffe",
     "sea": "Marine",

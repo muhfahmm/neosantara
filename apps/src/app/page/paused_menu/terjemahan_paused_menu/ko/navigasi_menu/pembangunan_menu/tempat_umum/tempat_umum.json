@@ -13,17 +13,35 @@
     "satisfactionIndex": "만족도 지수 · {sector}",
     "perCapitaRatio": "1인당 비율",
     "fulfillment": "충족 비율",
-    "summarySufficient": "✅ {sector} 시설은 국민 수요를 충분히 충족합니다.",
-    "summaryLimited": "⚠️ {sector} 시설이 부족하여 추가 건설이 필요합니다.",
-    "summaryCrisis": "🔴 {sector} 시설 위기 상태이며 충족 비율이 매우 낮습니다."
+    "summarySufficient": "{sector} 시설은 국민 수요를 충분히 충족합니다.",
+    "summaryLimited": " {sector} 시설이 부족하여 추가 건설이 필요합니다.",
+    "summaryCrisis": "{sector} 시설 위기 상태이며 충족 비율이 매우 낮습니다."
   },
   "groups": {
-    "infrastruktur": { "label": "인프라", "description": "교통망과 기본 공공 시설입니다." },
-    "pendidikan": { "label": "교육", "description": "유치원부터 연구 센터까지의 교육 시설입니다." },
-    "kesehatan": { "label": "보건", "description": "의료 시설과 공중 보건 서비스입니다." },
-    "penegakan_hukum": { "label": "법 집행", "description": "사법 및 공공 안전 시설입니다." },
-    "olahraga_hiburan": { "label": "스포츠 및 엔터테인먼트", "description": "공공 여가 및 스포츠 시설입니다." },
-    "komersial": { "label": "상업", "description": "사업장 및 숙박 시설입니다." }
+    "infrastruktur": {
+      "label": "인프라",
+      "description": "교통망과 기본 공공 시설입니다."
+    },
+    "pendidikan": {
+      "label": "교육",
+      "description": "유치원부터 연구 센터까지의 교육 시설입니다."
+    },
+    "kesehatan": {
+      "label": "보건",
+      "description": "의료 시설과 공중 보건 서비스입니다."
+    },
+    "penegakan_hukum": {
+      "label": "법 집행",
+      "description": "사법 및 공공 안전 시설입니다."
+    },
+    "olahraga_hiburan": {
+      "label": "스포츠 및 엔터테인먼트",
+      "description": "공공 여가 및 스포츠 시설입니다."
+    },
+    "komersial": {
+      "label": "상업",
+      "description": "사업장 및 숙박 시설입니다."
+    }
   },
   "facilities": {
     "jalur_sepeda": "자전거 도로",

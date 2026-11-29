@@ -1,6 +1,6 @@
 {
   "title": "設定",
-  "backToPausedMenu": "ポーズメニューに戻る",
+  "backToPausedMenu": "戻",
   "audio": {
     "musicVolume": "BGM音量 ({value}%)",
     "sfxVolume": "効果音 ({value}%)"
@@ -9,26 +9,26 @@
     "resolution": "画面解像度"
   },
   "theme": {
-    "title": "表示テーマ",
-    "dark": "ダーク",
-    "light": "ライト",
-    "storageError": "この端末ではテーマ設定の読み込みまたは保存ができません。"
+    "title": "表示",
+    "dark": "",
+    "light": "",
+    "storageError": "端末設定読込保存"
   },
   "map": {
-    "title": "地図の境界線と都市表示",
+    "title": "地図境界線都市表示",
     "subtitle": "MAP DISPLAY",
-    "bordersOnly": "国境線のみ",
-    "all": "すべての詳細",
-    "showProvinceBorders": "州・県境線",
+    "bordersOnly": "国境線",
+    "all": "詳細",
+    "showProvinceBorders": "州県境線",
     "showMajorCities": "主要都市",
     "showCapitals": "首都"
   },
   "language": {
     "title": "言語設定",
     "subtitle": "LANGUAGE SELECTOR",
-    "selectDesc": "インターフェースと言語を選択してください。",
-    "current": "現在の言語",
-    "saved": "言語設定が保存されました"
+    "selectDesc": "言語選択",
+    "current": "現在言語",
+    "saved": "言語設定保存"
   },
-  "themeStorageError": "この端末ではテーマ設定の読み込みまたは保存ができません。"
+  "themeStorageError": "端末設定読込保存"
 }

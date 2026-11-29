@@ -11,9 +11,9 @@
   "attacker": "Angreifer",
   "target": "Ziel",
   "time": "Zeit",
-  "openConstruction": "Bau- / Politikmenü öffnen →",
-  "openCountry": "Länderprofil öffnen →",
-  "openOperation": "Einsatzdetails öffnen →",
+  "openConstruction": "Bau- / Politikmenü öffnen",
+  "openCountry": "Länderprofil öffnen",
+  "openOperation": "Einsatzdetails öffnen",
   "unOperationTitle": "UN-Gemeinschaftseinsatzkräfte",
   "noUnMembers": "Keine Mitglieder des Sicherheitsrats für diesen Einsatz verfügbar.",
   "unParticipantsNotice": "Klicken, um die beteiligten {count} Mitgliedsstaaten des Sicherheitsrats anzuzeigen.",
@@ -65,6 +65,6 @@
     "pajak_baru": "{actor} kündigte neue Steueranpassungen als Teil der Wirtschaftsstrategie an.",
     "program_nuklir": "{actor} gab den Start eines nationalen Nuklearprogramms offiziell bekannt.",
     "toastTitle": "Neue Geopolitische Nachricht!",
-    "openMenu": "Menü öffnen →"
+    "openMenu": "Menü öffnen"
   }
 }

@@ -44,7 +44,7 @@
     "title": "Load Game",
     "loading": "Loading save data...",
     "emptyTitle": "NO SAVED GAMES FOUND",
-    "emptyDesc": "Save your game first using the “Save Game” button.",
+    "emptyDesc": "Save your game first using the Save Game button.",
     "deleteTitle": "Delete Save File",
     "confirmDelete": "Are you sure you want to permanently delete this save file?"
   },

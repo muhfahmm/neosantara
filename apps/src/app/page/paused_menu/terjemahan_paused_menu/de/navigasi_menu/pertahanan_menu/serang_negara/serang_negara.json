@@ -134,11 +134,11 @@
     "targetEnemy": "Zielstreitkräfte (Feind)",
     "carriedPower": "Stärke der eingesetzten Truppen:",
     "balance": "Kräfteverhältnis der eingesetzten Truppen:",
-    "defenseSuperior": "🟢 Verteidigung überlegen",
-    "defenseThreatened": "🔴 Verteidigung bedroht",
-    "balanced": "⚖️ Ausgeglichen",
-    "superior": "🟢 Überlegen",
-    "behind": "🔴 Unterlegen",
+    "defenseSuperior": "Verteidigung überlegen",
+    "defenseThreatened": "Verteidigung bedroht",
+    "balanced": " Ausgeglichen",
+    "superior": "Überlegen",
+    "behind": "Unterlegen",
     "attacker": "Angreifer",
     "target": "Ziel",
     "automaticResult": "Automatisches Ergebnis",
@@ -148,7 +148,7 @@
       "opponent": "Siegchance für {country} (Gegner)",
       "draw": "Unentschieden",
       "simulations": "Basierend auf {count} Simulationen",
-      "balanced": "⚖️ Ausgeglichen: Keine Seite hat einen klaren Vorteil"
+      "balanced": " Ausgeglichen: Keine Seite hat einen klaren Vorteil"
     }
   },
   "warResult": {

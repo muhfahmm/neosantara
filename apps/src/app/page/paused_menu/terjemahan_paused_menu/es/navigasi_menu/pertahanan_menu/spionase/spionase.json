@@ -78,11 +78,11 @@
     "close": "Cerrar"
   },
   "report": {
-    "fiscalTitle": "Informe fiscal — {country}",
+    "fiscalTitle": "Informe fiscal {country}",
     "budget": "Presupuesto nacional",
     "dailyTax": "Recaudación fiscal diaria estimada",
     "daily": "día",
-    "militaryTitle": "Informe de poderío militar — {country}",
+    "militaryTitle": "Informe de poderío militar {country}",
     "land": "Tierra",
     "air": "Aire",
     "sea": "Mar",

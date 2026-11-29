@@ -56,8 +56,8 @@
     "insult": "侮辱"
   },
   "tooltips": {
-    "diplomacyBlocked": "双边战争或联合国禁运期间无法采取外交行动。",
-    "tradeIdeologyRestricted": "共产主义或社会主义意识形态下无法签订贸易协定。",
+    "diplomacyBlocked": "双边战争或联合国禁运期间无法采取外交行动",
+    "tradeIdeologyRestricted": "共产主义或社会主义意识形态下无法签订贸易协定",
     "attackInProgress": "针对 {country} 的攻击已在进行中"
   },
   "common": {
@@ -79,66 +79,66 @@
     "afterBuildBudget": "建设完成后，国库预算将为",
     "destroyTitle": "确认关闭大使馆",
     "destroyConfirm": "关闭大使馆",
-    "destroyPrompt": "确定要关闭{country}的大使馆吗？此操作无法撤销。",
+    "destroyPrompt": "确定要关闭{country}的大使馆吗？此操作无法撤销",
     "destroyPromptPrefix": "确定要关闭以下国家的大使馆吗：",
-    "cannotUndo": "此操作无法撤销。",
+    "cannotUndo": "此操作无法撤销",
     "relationReqTitle": "暂时无法建造大使馆",
     "understood": "知道了",
     "relationReqPrefix": "要建造大使馆，您与",
     "relationReqMid": "的关系至少要达到",
-    "relationReqSuffix": "。当前关系值："
+    "relationReqSuffix": "当前关系值："
   },
   "pact": {
     "destroyTitle": "确认终止互不侵犯条约",
     "destroyPromptPrefix": "确定要终止与",
-    "destroyPromptSuffix": "的互不侵犯条约吗？此操作可能影响外交关系。",
+    "destroyPromptSuffix": "的互不侵犯条约吗？此操作可能影响外交关系",
     "destroyConfirm": "终止条约",
     "buildTitle": "确认互不侵犯条约",
     "buildPromptPrefix": "是否向以下国家提议互不侵犯条约：",
-    "buildDescription": "如果获得批准，双方将在约定期限内承诺不互相攻击。",
+    "buildDescription": "如果获得批准，双方将在约定期限内承诺不互相攻击",
     "buildConfirm": "签订条约"
   },
   "alliance": {
     "buildTitle": "确认防御同盟",
     "buildPromptPrefix": "是否与以下国家提议建立防御同盟：",
-    "buildPromptSuffix": "如果获得批准，双方在遭受攻击时将互相支援。",
+    "buildPromptSuffix": "如果获得批准，双方在遭受攻击时将互相支援",
     "buildConfirm": "提议结盟",
     "destroyTitle": "确认终止防御同盟",
     "destroyPromptPrefix": "确定要终止与",
-    "destroyPromptSuffix": "的防御同盟吗？这可能影响未来的军事支援。",
+    "destroyPromptSuffix": "的防御同盟吗？这可能影响未来的军事支援",
     "destroyConfirm": "终止同盟"
   },
   "trade": {
     "buildTitle": "确认贸易协定",
     "buildPromptPrefix": "是否向以下国家提议贸易协定：",
-    "buildPromptSuffix": "如果获得批准，两国之间将开通贸易路线。",
+    "buildPromptSuffix": "如果获得批准，两国之间将开通贸易路线",
     "buildConfirm": "签订协定",
     "destroyTitle": "确认终止贸易关系",
     "destroyPromptPrefix": "确定要终止与",
-    "destroyPromptSuffix": "的贸易关系吗？您可以通过伙伴菜单重新建立关系。",
+    "destroyPromptSuffix": "的贸易关系吗？您可以通过伙伴菜单重新建立关系",
     "destroyConfirm": "终止关系"
   },
   "research": {
     "destroyTitle": "确认终止研究合同",
     "destroyPromptPrefix": "确定要终止与",
-    "destroyPromptSuffix": "的研究合同吗？终止后将停止双方的研究合作。",
+    "destroyPromptSuffix": "的研究合同吗？终止后将停止双方的研究合作",
     "destroyConfirm": "终止合同",
     "buildTitle": "确认研究合同",
     "buildPromptPrefix": "是否与以下国家开始研究合作：",
     "buildPromptMid": "此合作可使所有国家研究所需时间缩短",
-    "buildPromptSuffix": "。",
+    "buildPromptSuffix": "",
     "buildConfirm": "开始合作"
   },
   "sendTroops": {
     "title": "确认派遣军队",
     "promptPrefix": "向以下国家派遣军队：",
-    "promptSuffix": "此行动可能影响外交关系并引发军事回应。",
+    "promptSuffix": "此行动可能影响外交关系并引发军事回应",
     "confirm": "派遣军队"
   },
   "callAlly": {
     "title": "确认请求盟友支援",
     "promptPrefix": "是否请求盟友协助对抗以下国家：",
-    "promptSuffix": "盟友可能会提供军事支援或其他援助。",
+    "promptSuffix": "盟友可能会提供军事支援或其他援助",
     "confirm": "请求盟友支援"
   },
   "sanction": {
@@ -154,31 +154,31 @@
     "actionOptions": {
       "beri_kemerdekaan": {
         "label": "给予独立",
-        "description": "结束吞并并恢复该地区的独立。"
+        "description": "结束吞并并恢复该地区的独立"
       },
       "tugaskan_misionaris": {
         "label": "派遣传教士",
-        "description": "将该地区的多数宗教改为与贵国相同。国际宗教传教研究可提高成功率。"
+        "description": "将该地区的多数宗教改为与贵国相同国际宗教传教研究可提高成功率"
       },
       "wajibkan_pajak": {
         "label": "强制缴税",
-        "description": "征收税款，使省预算增加3%，并使贵国的正净现金收入增加3%。"
+        "description": "征收税款，使省预算增加3%，并使贵国的正净现金收入增加3%"
       },
       "kirim_bantuan": {
         "label": "提供援助",
-        "description": "从该省的生产部门选择援助。援助最多可降低25点紧张度，即使紧张度为0也可以发送。"
+        "description": "从该省的生产部门选择援助援助最多可降低25点紧张度，即使紧张度为0也可以发送"
       },
       "tanamkan_ideologi": {
         "label": "推行意识形态",
-        "description": "在该省推行贵国的意识形态。意识形态传播研究可提高成功率。"
+        "description": "在该省推行贵国的意识形态意识形态传播研究可提高成功率"
       },
       "jarah_provinsi": {
         "label": "掠夺省份",
-        "description": "掠夺该省，并随机提高10至30点紧张度。"
+        "description": "掠夺该省，并随机提高10至30点紧张度"
       },
       "intimidasi": {
         "label": "威吓",
-        "description": "威吓该省，并随机提高10至30点紧张度。"
+        "description": "威吓该省，并随机提高10至30点紧张度"
       }
     },
     "liberateLabel": "Liberate Country",
@@ -214,15 +214,15 @@
     "requestHelpTitle": "确认请求援助",
     "requestHelpConfirm": "请求援助",
     "requestHelpPromptPrefix": "是否向以下国家请求援助：",
-    "requestHelpPromptSuffix": "援助可能包括军事、经济或人道支持。",
+    "requestHelpPromptSuffix": "援助可能包括军事经济或人道支持",
     "aidRequestInProgressTitle": "援助请求正在处理中",
-    "aidRequestInProgressMessage": "您向{country}提出的请求正在处理中，或援助已在途中。请等待援助抵达后，再次向该国请求帮助。",
+    "aidRequestInProgressMessage": "您向{country}提出的请求正在处理中，或援助已在途中请等待援助抵达后，再次向该国请求帮助",
     "aidRelationTooLowTitle": "外交关系不足",
-    "aidRelationTooLowMessage": "您与{country}的关系目前为{relation}/100。关系至少达到41才能请求援助。",
+    "aidRelationTooLowMessage": "您与{country}的关系目前为{relation}/100关系至少达到41才能请求援助",
     "giveTerritoryTitle": "确认移交领土",
     "recipient": "接收方",
     "noAnnexedTerritories": "没有已吞并的领土",
-    "territoryTransferError": "无法移交该领土。请确认仍在控制该领土。",
+    "territoryTransferError": "无法移交该领土请确认仍在控制该领土",
     "give": "移交",
     "improveRelationTitle": "改善外交关系",
     "targetCountry": "目标国家",
@@ -240,8 +240,8 @@
     "afterGiving": "赠送后",
     "insufficientNeoBudget": "NEO 预算不足",
     "available": "可用",
-    "minAidWarning": "每提升 1 级关系至少需要提供 10,000 NEO。",
-    "maxRelationReached": "与该国的关系已达到最高值（100）。",
+    "minAidWarning": "每提升 1 级关系至少需要提供 10,000 NEO",
+    "maxRelationReached": "与该国的关系已达到最高值（100）",
     "improve": "提升",
     "giveGiftTitle": "赠送资源礼物",
     "recipientCountry": "接收国家",
@@ -268,15 +268,15 @@
     "totalUnitsToSend": "待发送单位总数",
     "processing": "处理中...",
     "resetAll": "全部重置",
-    "commodityGiftSummary": "向{country}提供资源援助，每达到{threshold}资源价值可提升1级关系。",
+    "commodityGiftSummary": "向{country}提供资源援助，每达到{threshold}资源价值可提升1级关系",
     "stock": "库存",
     "estimatedDiplomaticValue": "预计外交价值（{quantity} × {unitValue}）",
-    "giftBelowThreshold": "当前资源价值（{value}）未达到提升1级关系所需的最低值{threshold}。",
+    "giftBelowThreshold": "当前资源价值（{value}）未达到提升1级关系所需的最低值{threshold}",
     "globalEffectAllCountries": "对所有国家的整体影响：",
     "relationIncreasePerCountry": "每个国家关系提升 +{levels} 级",
-    "relationAmountRemainder": "{amount} NEO 可提升 +{levels} 级关系（剩余的 {remainder} NEO 不计入）。",
-    "improveRelationSummary": "向{country}提供{amount} NEO可提升1级关系。",
-    "transferSuccessToast": "已向{country}转移{units}个军事单位。关系提升 +{bonus}。",
+    "relationAmountRemainder": "{amount} NEO 可提升 +{levels} 级关系（剩余的 {remainder} NEO 不计入）",
+    "improveRelationSummary": "向{country}提供{amount} NEO可提升1级关系",
+    "transferSuccessToast": "已向{country}转移{units}个军事单位关系提升 +{bonus}",
     "yourStock": "你的库存",
     "currentAllyForces": "盟友当前部队",
     "remainingAllySlots": "盟友{infrastructure}剩余容量",
@@ -284,7 +284,7 @@
     "usedCapacity": "已使用",
     "decreaseUnits": "减少 {count} 个单位",
     "increaseUnits": "增加 {count} 个单位",
-    "infrastructureFull": "{country}的{infrastructure}容量已满。盟友需要先建造更多设施才能容纳新部队。",
+    "infrastructureFull": "{country}的{infrastructure}容量已满盟友需要先建造更多设施才能容纳新部队",
     "relationTiers": {
       "sangat_buruk": "极差",
       "buruk": "较差",
@@ -296,18 +296,18 @@
   "military": {
     "attackInProgressTitle": "攻击仍在进行",
     "attackInProgressPrefix": "你的国家目前正在对以下国家执行军事行动：",
-    "attackInProgressMid": "该行动结束前，无法再次攻击同一国家。",
-    "attackInProgressSub": "请等待战争结果确定，然后选择操作结束当前行动。",
+    "attackInProgressMid": "该行动结束前，无法再次攻击同一国家",
+    "attackInProgressSub": "请等待战争结果确定，然后选择操作结束当前行动",
     "attackBlockedTitle": "无法发动攻击",
     "selfAttackPrefix": "目标",
-    "selfAttackSuffix": "是你的国家。国家不能攻击自己。",
+    "selfAttackSuffix": "是你的国家国家不能攻击自己",
     "pactAttackPrefix": "无法攻击",
     "pactAttackMid": "因为该国仍与本国签订了",
-    "pactAttackSuffix": "。",
-    "pactAttackNote": "请先在国家详情菜单中结束互不侵犯条约，再发动攻击。",
+    "pactAttackSuffix": "",
+    "pactAttackNote": "请先在国家详情菜单中结束互不侵犯条约，再发动攻击",
     "coupTitle": "确认发动政变",
     "coupPromptPrefix": "是否在以下国家发动政变：",
-    "coupPromptSuffix": "这是一项可能严重危及政府稳定的秘密行动。",
+    "coupPromptSuffix": "这是一项可能严重危及政府稳定的秘密行动",
     "coupConfirm": "发动",
     "coupSuccessChance": "成功率",
     "coupFactorBase": "基础概率",
@@ -315,34 +315,34 @@
     "coupFactorIntel": "情报与科研能力",
     "coupFactorMilitary": "军事与防御力量",
     "coupFactorIdeology": "意识形态与外交关系",
-    "coupRiskWarning": "* 若政变失败，双方外交关系将急剧恶化（-30），且目标国将强化反间谍防御。",
+    "coupRiskWarning": "* 若政变失败，双方外交关系将急剧恶化（-30），且目标国将强化反间谍防御",
     "attackMandateActiveTitle": "攻击授权进行中",
     "attackMandatePrefix": "你已指示以下国家的军事指挥部：",
     "thisCountry": "该国",
-    "attackMandateSuffix": "发动军事行动。行动目前正在前线执行。",
+    "attackMandateSuffix": "发动军事行动行动目前正在前线执行",
     "estimatedArrival": "预计到达 / 行动完成时间",
-    "attackMandateNote": "当前军事行动完成或撤回前，该国无法收到新的攻击授权。",
+    "attackMandateNote": "当前军事行动完成或撤回前，该国无法收到新的攻击授权",
     "insultTitle": "确认侮辱",
     "insultPromptPrefix": "侮辱以下国家的公众或领导人：",
-    "insultPromptSuffix": "不当外交行为可能恶化国际关系。",
+    "insultPromptSuffix": "不当外交行为可能恶化国际关系",
     "selectCountry": "选择国家",
     "paymentAmount": "支付金额 (NEO)",
     "targetCity": "目标城市",
     "noCityData": "该国没有可用的城市数据",
-    "paymentChanceNote": "支付金额越高，成功率越高。有效最低金额：20,000 NEO。",
+    "paymentChanceNote": "支付金额越高，成功率越高有效最低金额：20,000 NEO",
     "suggest": "提交请求",
     "requestAttackPromptPrefix": "请求",
-    "requestAttackPromptSuffix": "攻击你选择的目标。请设置你愿意为此请求支付的金额。",
+    "requestAttackPromptSuffix": "攻击你选择的目标请设置你愿意为此请求支付的金额",
     "requestAttackTitle": "请求发动军事攻击",
     "militaryDiplomacyTarget": "军事外交 · 目标：{country}",
-    "requestAttackPrompt": "请求{country}攻击你选择的目标。请设置你愿意为此请求支付的金额。",
+    "requestAttackPrompt": "请求{country}攻击你选择的目标请设置你愿意为此请求支付的金额",
     "addOneThousand": "增加 1,000",
-    "insufficientPersonnel": "可用人员：{available}；该行动需要：{required}。",
+    "insufficientPersonnel": "可用人员：{available}；该行动需要：{required}",
     "icbmFailureTitle": "ICBM 发射失败",
     "icbmLaunchTitle": "ICBM 攻击已发射",
     "icbmCommandCenter": "战略核导弹指挥部",
-    "icbmFailureMessage": "无法发动导弹攻击。请确认攻击国和目标国信息有效且不是同一个国家。",
-    "icbmLaunchMessage": "一枚携带核弹头的洲际弹道导弹（ICBM）已发射至{country}。由于使用大规模杀伤性武器，全球210个国家将对外交关系施加5点惩罚。"
+    "icbmFailureMessage": "无法发动导弹攻击请确认攻击国和目标国信息有效且不是同一个国家",
+    "icbmLaunchMessage": "一枚携带核弹头的洲际弹道导弹（ICBM）已发射至{country}由于使用大规模杀伤性武器，全球210个国家将对外交关系施加5点惩罚"
   },
   "building": {
     "tabs": {
@@ -391,7 +391,7 @@
     },
     "subsidi": {
       "title": "政府补贴政策",
-      "desc": "社会安全垫、基本物资与能源价格干预以及民众援助",
+      "desc": "社会安全垫基本物资与能源价格干预以及民众援助",
       "totalBudgetBurden": "国家总预算负担:",
       "activePrograms": "生效项目",
       "open": "开启",
@@ -451,23 +451,23 @@
       "regimes": {
         "autarki": {
           "label": "完全孤立国 (封闭自守)",
-          "desc": "切断与外界一切联系，严厉控制新闻、宗教、示威、互联网及对外贸易。"
+          "desc": "切断与外界一切联系，严厉控制新闻宗教示威互联网及对外贸易"
         },
         "proteksionis": {
           "label": "贸易保护与受限国",
-          "desc": "政府限制移民入境并审查公众媒体，严格限制示威集会许可。"
+          "desc": "政府限制移民入境并审查公众媒体，严格限制示威集会许可"
         },
         "moderat": {
           "label": "温和混合型国家",
-          "desc": "在公民自由、法律秩序与国际经贸开放之间保持审慎平衡。"
+          "desc": "在公民自由法律秩序与国际经贸开放之间保持审慎平衡"
         },
         "terbuka": {
           "label": "开放民主型国家",
-          "desc": "新闻与宗教自由受保障，边界开放，网络自由，政府透明度极高。"
+          "desc": "新闻与宗教自由受保障，边界开放，网络自由，政府透明度极高"
         },
         "globalis": {
           "label": "全球化全面开放国",
-          "desc": "全面保障新闻自由，无障碍免签入境，完全中立网络，深度融入全球市场。"
+          "desc": "全面保障新闻自由，无障碍免签入境，完全中立网络，深度融入全球市场"
         }
       },
       "indexTitle": "开放度指数",
@@ -489,7 +489,7 @@
       "indicators": {
         "speechScore": {
           "name": "言论与表达自由",
-          "desc": "对建设性批评、言论自由及公众表达的法律保护水平",
+          "desc": "对建设性批评言论自由及公众表达的法律保护水平",
           "lowLabel": "严格审查 (威权)",
           "highLabel": "充分自由 (民主)"
         },
@@ -501,19 +501,19 @@
         },
         "demoScore": {
           "name": "和平示威与集会结社权利",
-          "desc": "和平抗议集会、工会及民间社会组织组建的法定权利",
+          "desc": "和平抗议集会工会及民间社会组织组建的法定权利",
           "lowLabel": "全面禁止",
           "highLabel": "受宪法充分保护"
         },
         "transparencyScore": {
           "name": "政务透明与公众问责",
-          "desc": "国家财政预算公开、政策文书公布及官员财产公开审计",
+          "desc": "国家财政预算公开政策文书公布及官员财产公开审计",
           "lowLabel": "绝对国家机密",
           "highLabel": "开放政府数据"
         },
         "mediaScore": {
           "name": "新闻出版与广播自由",
-          "desc": "记者、电视台和独立印刷媒体不受单方面干涉的自由",
+          "desc": "记者电视台和独立印刷媒体不受单方面干涉的自由",
           "lowLabel": "国家垄断媒体",
           "highLabel": "独立自由新闻"
         },
@@ -525,19 +525,19 @@
         },
         "borderScore": {
           "name": "移民与边境出入境政策",
-          "desc": "外籍人士、国际旅客入境及签证审批的便利度",
+          "desc": "外籍人士国际旅客入境及签证审批的便利度",
           "lowLabel": "严密闭关锁国",
           "highLabel": "全球免签入境"
         },
         "tradeScore": {
           "name": "对外贸易开放度",
-          "desc": "低关税、出口便利及国际企业投资环境的包容性",
+          "desc": "低关税出口便利及国际企业投资环境的包容性",
           "lowLabel": "自给自足保护主义",
           "highLabel": "多边自由贸易"
         },
         "diplomacyScore": {
           "name": "外交与国际深度合作",
-          "desc": "积极参与国际公约组织、和平条约及多边全球公约",
+          "desc": "积极参与国际公约组织和平条约及多边全球公约",
           "lowLabel": "自主孤立主义",
           "highLabel": "深度全球一体化"
         }
@@ -546,7 +546,7 @@
     "hunian": {
       "badge": "住宅与定居点基础设施部门",
       "title": "国家住房与定居点",
-      "desc": "监测保障性经济适用房、高层公寓大厦及豪华庄园的供应情况，满足全民住房需求。",
+      "desc": "监测保障性经济适用房高层公寓大厦及豪华庄园的供应情况，满足全民住房需求",
       "housingCapacity": "住房总承载力",
       "people": "人",
       "unit": "套/栋",
@@ -567,19 +567,19 @@
           "label": "保障性经济房",
           "categoryLabel": "普惠保障房",
           "desc": "面向低收入家庭的政府补贴落地住房",
-          "detailDesc": "政府提供购房补贴与利息减免，确保所有家庭均能享有体面住房。"
+          "detailDesc": "政府提供购房补贴与利息减免，确保所有家庭均能享有体面住房"
         },
         "apartemen": {
           "label": "高层公寓",
           "categoryLabel": "垂直高密住宅",
           "desc": "高密度城市一体化垂直住宅综合体",
-          "detailDesc": "高层公寓楼宇建设，极大提升城市土地利用效率，容纳庞大人口。"
+          "detailDesc": "高层公寓楼宇建设，极大提升城市土地利用效率，容纳庞大人口"
         },
         "mansion": {
           "label": "高档庄园豪宅",
           "categoryLabel": "高品质豪宅",
           "desc": "面向中高阶层专属配套的高端封闭式住宅区",
-          "detailDesc": "占地辽阔的高档私家庄园，配有私密花园及奢华专属社区设施。"
+          "detailDesc": "占地辽阔的高档私家庄园，配有私密花园及奢华专属社区设施"
         }
       }
     },
@@ -590,7 +590,7 @@
       "load": "用电负荷:",
       "totalSupply": "电网总装机出力",
       "satisfactionTitle": "公众满意度（电力部门）",
-      "satisfactionDesc": "公共设施、住宅和工业的电力供应可用性",
+      "satisfactionDesc": "公共设施住宅和工业的电力供应可用性",
       "activeUnits": "{count} 个运转机组",
       "operatingAtCapacity": "电厂按装机容量正常运转",
       "totalNationalLoad": "全社会总用电负荷",
@@ -604,13 +604,13 @@
       "publicAccessLevel": "供电可靠性与公众通电水平",
       "consumptionBreakdown": "全国各行业用电负荷明细",
       "sectorHousing": "居民住宅与生活部门",
-      "sectorHousingDesc": "保障房、公寓楼宇、独栋别墅",
+      "sectorHousingDesc": "保障房公寓楼宇独栋别墅",
       "sectorPublic": "公共设施与市政服务",
-      "sectorPublicDesc": "学校、医院、机关办公、文体娱乐",
+      "sectorPublicDesc": "学校医院机关办公文体娱乐",
       "sectorProduction": "工业制造与生产中心",
-      "sectorProductionDesc": "制造业工厂、矿山采掘、冶炼加工",
+      "sectorProductionDesc": "制造业工厂矿山采掘冶炼加工",
       "sectorMilitary": "国防军工与军事基地",
-      "sectorMilitaryDesc": "军营、机库、海空军基地",
+      "sectorMilitaryDesc": "军营机库海空军基地",
       "detailLoadAnalysis": "用电负荷详细分析",
       "activePowerPlants": "运行电厂 ({count} 座设施)",
       "unitProductionLabel": "{prod} MW / 台",
@@ -649,7 +649,7 @@
         },
         "pangan": {
           "name": "粮食供给",
-          "desc": "农作物耕种、畜牧养殖、水产捕捞及食品加工产出充裕度"
+          "desc": "农作物耕种畜牧养殖水产捕捞及食品加工产出充裕度"
         },
         "listrik": {
           "name": "电力供给",
@@ -657,30 +657,30 @@
         },
         "hunian": {
           "name": "住房安居",
-          "desc": "保障性住房、城市公寓及各类住宅的普惠供给"
+          "desc": "保障性住房城市公寓及各类住宅的普惠供给"
         },
         "layananPublik": {
           "name": "公共服务与市政",
-          "desc": "教育、医疗卫生、司法治安及文体娱乐设施的普惠可及性"
+          "desc": "教育医疗卫生司法治安及文体娱乐设施的普惠可及性"
         },
         "keterbukaan": {
           "name": "社会学说与开放",
-          "desc": "言论与新闻自由、信仰包容度及政务公开透明度"
+          "desc": "言论与新闻自由信仰包容度及政务公开透明度"
         },
         "sistem_ekonomi": {
           "name": "经济体制与政策",
-          "desc": "自由市场规范、劳工权益保障与商业投资环境平衡"
+          "desc": "自由市场规范劳工权益保障与商业投资环境平衡"
         },
         "subsidi": {
           "name": "补贴与社会保障",
-          "desc": "民生安全网、粮食平抑、能源补贴等财政支持覆盖面"
+          "desc": "民生安全网粮食平抑能源补贴等财政支持覆盖面"
         }
       }
     },
     "produksiPangan": {
       "badge": "国家综合粮食农业部门",
       "title": "粮食综合生产能力",
-      "desc": "监测大宗农作物耕种、畜牧养殖基地、水产捕捞养殖及农产品深加工工业产能。",
+      "desc": "监测大宗农作物耕种畜牧养殖基地水产捕捞养殖及农产品深加工工业产能",
       "totalCapacity": "总装机设计产能",
       "unitFacility": "座 / 处设施",
       "facilitiesActive": "各类生产设施运转良好",
@@ -698,7 +698,7 @@
         },
         "agrikultur": {
           "title": "种植农业",
-          "desc": "主粮粮食作物、旱粮杂粮及经济作物种植田"
+          "desc": "主粮粮食作物旱粮杂粮及经济作物种植田"
         },
         "perikanan": {
           "title": "渔业水产",
@@ -720,7 +720,7 @@
       "militaryInfraBases": "军事基地与国防要塞 ({count} 类设施)",
       "basesSuffix": "座基地",
       "underConstruction": "在建中 · 预计竣工 {date}",
-      "underConstructionDays": " · 还需 {days} 天",
+      "underConstructionDays": "· 还需 {days} 天",
       "inProduction": "生产建造中 · 预计完成 {date}",
       "inProductionCount": "+{count} 单位制造中",
       "inConstructionCount": "+{count} 处设施在建中",

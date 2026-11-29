@@ -2,7 +2,7 @@
   "title": "Produksi & Pembangunan",
   "ariaLabel": "Kategori produksi dan pembangunan",
   "aiSuggestions": {
-    "title": "Rekomendasi & Analisis AI Sektor {sector}",
+    "title": "Rekomendasi & Analisis Strategis Sektor {sector}",
     "subtitle": "Evaluasi kebutuhan dan pasokan komoditas",
     "sectionTitle": "Rincian Analisis Komoditas",
     "itemCount": "{count} komoditas",
@@ -28,9 +28,9 @@
     "metadataUnavailable": "Metadata bangunan masih dimuat atau tanggal tidak tersedia.",
     "budgetOrMaterials": "Jumlah pembangunan melebihi batas anggaran atau material tersedia (maksimal {max}).",
     "insufficientFunds": "Kas negara tidak mencukupi untuk membangun {count} {building}!",
-    "builtInstantly": "✅ Berhasil! {count} {building} dibangun secara instan.",
-    "scheduled": "✅ Pembangunan {count} {building} telah dijadwalkan!",
-    "unavailable": "❌ {building} tidak tersedia untuk negara ini"
+    "builtInstantly": "Berhasil! {count} {building} dibangun secara instan.",
+    "scheduled": "Pembangunan {count} {building} telah dijadwalkan!",
+    "unavailable": "{building} tidak tersedia untuk negara ini"
   },
   "tabs": {
     "kelistrikan": "Kelistrikan",
@@ -54,7 +54,7 @@
     "fuelRequired": "Pembangkit Membutuhkan Bahan Bakar",
     "fuelNotRequired": "Pembangkit Tidak Membutuhkan Bahan Bakar",
     "infoBuilding": "Info bangunan",
-    "aiAnalysis": "Analisis AI untuk sektor {sector}",
+    "aiAnalysis": "Analisis Strategis untuk sektor {sector}",
     "blocked": "Diblokir oleh resolusi PBB yang sedang berlaku",
     "blockedByResolution": "Diblokir resolusi PBB: {building}",
     "fuelDeficit": "(bahan bakar defisit)",
@@ -115,13 +115,13 @@
     "noSanctions": "Negara {country} tidak sedang terkena sanksi atau embargo PBB.",
     "sanctionEffect": "Dampak setiap resolusi produksi aktif diakumulasikan. Total pengurangan produksi sektor terdampak saat ini: {percent}%",
     "nonGoldIncomeEffect": "Pendapatan non-emas berkurang {percent}%.",
-    "assemblyEmbargo": "Embargo ekonomi — Sidang Umum PBB:",
+    "assemblyEmbargo": "Embargo ekonomi Sidang Umum PBB:",
     "assemblyEmbargoDetail": "{count} resolusi aktif; masing-masing mengurangi produksi 60% di Mineral & Energi (selain emas), Manufaktur, Peternakan, Agrikultur, Perikanan, dan Olahan Pangan serta pendapatan non-emas. Emas tidak terkena pemotongan.",
-    "economicBlockade": "Blokade ekonomi — Dewan Keamanan PBB:",
+    "economicBlockade": "Blokade ekonomi Dewan Keamanan PBB:",
     "economicBlockadeDetail": "{count} resolusi aktif; masing-masing mengurangi produksi 50% di Mineral & Energi (selain emas), Manufaktur, Peternakan, Agrikultur, Perikanan, dan Olahan Pangan. Emas tidak terkena pemotongan.",
-    "navalBlockade": "Blokade laut — Dewan Keamanan PBB:",
+    "navalBlockade": "Blokade laut Dewan Keamanan PBB:",
     "navalBlockadeDetail": "{count} resolusi aktif; masing-masing mengurangi produksi 25% di Mineral & Energi (selain emas), Manufaktur, Peternakan, Agrikultur, Perikanan, dan Olahan Pangan. Emas tidak terkena pemotongan.",
-    "fullBlockade": "Blokade penuh — Dewan Keamanan PBB:",
+    "fullBlockade": "Blokade penuh Dewan Keamanan PBB:",
     "fullBlockadeDetail": "Akses Pasar Perdagangan Global, Pinjaman & Hutang, perdagangan, dan penandatanganan kontrak dibatasi selama resolusi aktif.",
     "sanctionExpiry": "Dampak berakhir otomatis saat resolusi berakhir atau masa berlakunya habis."
   },
@@ -154,7 +154,7 @@
     "totalBalance": "SALDO / NETTO (PROD - KONSUMSI):",
     "deficitFuel": "(bahan bakar defisit)",
     "deficitRawMaterial": "(bahan baku defisit)",
-    "sector": "Buka Sektor {sector} →",
+    "sector": "Buka Sektor {sector}",
     "productionBonus": "Produksi lini terkait ditingkatkan {bonuses}."
   },
   "confirmation": {

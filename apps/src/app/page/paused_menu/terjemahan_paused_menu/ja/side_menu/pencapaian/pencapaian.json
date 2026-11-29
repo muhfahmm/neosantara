@@ -1,38 +1,38 @@
 {
-  "title": "大統領の実績",
+  "title": "大統領実績",
   "tabMisi": "任務",
   "tabPencapaian": "実績",
-  "totalUnlocked": "解放済み",
-  "filterAll": "すべて",
+  "totalUnlocked": "解放済",
+  "filterAll": "",
   "filterLocked": "未達成",
-  "filterUnlocked": "解放済み",
-  "filterCategory": "カテゴリー",
+  "filterUnlocked": "解放済",
+  "filterCategory": "",
   "rewardClaimed": "受取済",
-  "rewardLocked": "ロック中",
+  "rewardLocked": "中",
   "progress": "進捗",
-  "claimedToast": "🎉 おめでとうございます！実績「{title}」の報酬を受け取りました: {reward}！",
+  "claimedToast": "！実績{title}報酬受取: {reward}！",
   "categories": {
-    "all": "全カテゴリー",
-    "kepuasan": "満足度と福祉",
+    "all": "全",
+    "kepuasan": "満足度福祉",
     "populasi": "人口",
-    "produksi": "生産と消費",
+    "produksi": "生産消費",
     "ekonomi": "経済",
     "pembangunan": "建設",
     "penelitian": "研究開発",
-    "kementerian": "省庁・内閣",
-    "geopolitik": "地政学・外交",
-    "sosial_budaya": "社会・文化",
+    "kementerian": "省庁内閣",
+    "geopolitik": "地政学外交",
+    "sosial_budaya": "社会文化",
     "pertahanan": "防衛",
     "tanggap_darurat": "緊急対応"
   },
   "items": {
     "negara_sejahtera": {
-      "title": "繁栄する国家",
-      "description": "国家福利指数を前回の目標から+10ずつ引き上げ、最終目標100/100を目指します。"
+      "title": "繁栄国家",
+      "description": "国家福利指数前回目標+10引上最終目標100/100目指"
     },
     "kebahagiaan_merata": {
-      "title": "万民の幸福",
-      "description": "国民満足度を段階的に+10ずつ高め、最大100%を目指します。"
+      "title": "万民幸福",
+      "description": "国民満足度段階的+10高最大100%目指"
     },
     "rumah_untuk_semua": {
       "title": "Homes for All",
@@ -43,12 +43,12 @@
       "description": "Fulfill fundamental population needs such as food, electricity, housing, and public spaces."
     },
     "penduduk_sehat": {
-      "title": "健やかな国民",
-      "description": "公衆衛生を保ち、感染症や疫病による死亡率を20%未満に抑えます。"
+      "title": "健国民",
+      "description": "公衆衛生保感染症疫病死亡率20%未満抑"
     },
     "pertumbuhan_terjaga": {
-      "title": "持続的な成長",
-      "description": "人口増加率を6ヶ月連続で黒字（+）に維持してください（赤字不可）。ヒント: 食料、住宅、治安を維持し人口減少を防ぎます。"
+      "title": "持続的成長",
+      "description": "人口増加率6月連続黒字（+）維持（赤字不可）: 食料住宅治安維持人口減少防"
     },
     "mandiri_energi": {
       "title": "Energy Independence",
@@ -59,20 +59,20 @@
       "description": "Fulfill national food requirements and maintain a production surplus."
     },
     "anggaran_sehat": {
-      "title": "健全な財政",
-      "description": "{periodText}間にわたり国家予算の黒字と国庫の安定を達成（評価期日: {targetDate}）。"
+      "title": "健全財政",
+      "description": "{periodText}間国家予算黒字国庫安定達成（評価期日: {targetDate}）"
     },
     "bebas_utang": {
       "title": "Debt Free",
       "description": "Repay all active sovereign loans and debts in full."
     },
     "mitra_dagang_dunia": {
-      "title": "国際貿易パートナー",
-      "description": "世界貿易市場で「売却」「購入」「一括売却」を実行して国庫を潤します。"
+      "title": "国際貿易",
+      "description": "世界貿易市場売却購入一括売却実行国庫潤"
     },
     "daya_beli_terjaga": {
-      "title": "守られた購買力",
-      "description": "必需品価格の国民満足度を段階目標（65、75、80）以上に維持。報酬受取で次の段階が解禁！"
+      "title": "守購買力",
+      "description": "必需品価格国民満足度段階目標（657580）以上維持報酬受取次段階解禁！"
     },
     "pembangun_bangsa": {
       "title": "Nation Builder",
@@ -104,225 +104,225 @@
     },
     "tanggap_bencana": {
       "title": "災害緊急対応",
-      "description": "ガイド: 国内で発生した100件の自然災害に支援を提供し復旧を完了させてください。"
+      "description": ": 国内発生100件自然災害支援提供復旧完了"
     },
     "bangun_kelistrikan": {
-      "title": "電力インフラの建設",
-      "description": "ヒント：電力インフラ施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "電力建設",
+      "description": "：電力施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_mineral_energi": {
-      "title": "鉱物・エネルギーの建設",
-      "description": "ヒント：鉱物・エネルギー施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "鉱物建設",
+      "description": "：鉱物施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_manufaktur": {
-      "title": "製造業施設の建設",
-      "description": "ヒント：製造業施設施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "製造業施設建設",
+      "description": "：製造業施設施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_peternakan": {
-      "title": "畜産施設の建設",
-      "description": "ヒント：畜産施設施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "畜産施設建設",
+      "description": "：畜産施設施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_agrikultur": {
-      "title": "農業施設の建設",
-      "description": "ヒント：農業施設施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "農業施設建設",
+      "description": "：農業施設施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_perikanan": {
-      "title": "水産業施設の建設",
-      "description": "ヒント：水産業施設施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "水産業施設建設",
+      "description": "：水産業施設施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_olahan_pangan": {
-      "title": "食品加工施設の建設",
-      "description": "ヒント：食品加工施設施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "食品加工施設建設",
+      "description": "：食品加工施設施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_infrastruktur": {
-      "title": "公共インフラの建設",
-      "description": "ヒント：公共インフラ施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "公共建設",
+      "description": "：公共施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_pendidikan": {
-      "title": "教育施設の建設",
-      "description": "ヒント：教育施設施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "教育施設建設",
+      "description": "：教育施設施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_kesehatan": {
-      "title": "医療機関の建設",
-      "description": "ヒント：医療機関施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "医療機関建設",
+      "description": "：医療機関施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_penegakan_hukum": {
-      "title": "法執行施設の建設",
-      "description": "ヒント：法執行施設施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "法執行施設建設",
+      "description": "：法執行施設施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_olahraga_hiburan": {
-      "title": "スポーツ・娯楽施設の建設",
-      "description": "ヒント：スポーツ・娯楽施設施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "娯楽施設建設",
+      "description": "：娯楽施設施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_komersial": {
-      "title": "商業施設の建設",
-      "description": "ヒント：商業施設施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "商業施設建設",
+      "description": "：商業施設施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_rumah_subsidi": {
-      "title": "公営助成住宅の建設",
-      "description": "ヒント：公営助成住宅施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "公営助成住宅建設",
+      "description": "：公営助成住宅施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_apartemen": {
-      "title": "集合アパートの建設",
-      "description": "ヒント：集合アパート施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "集合建設",
+      "description": "：集合施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_mansion": {
-      "title": "高級邸宅・マンションの建設",
-      "description": "ヒント：高級邸宅・マンション施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "高級邸宅建設",
+      "description": "：高級邸宅施設建設全国累計100棟目標達成国家基盤強化"
     },
     "bangun_infrastruktur_militer": {
-      "title": "軍事インフラの建設",
-      "description": "ヒント：軍事インフラ施設を建設し、全国累計100棟の目標を達成して国家の基盤を強化しましょう。"
+      "title": "軍事建設",
+      "description": "：軍事施設建設全国累計100棟目標達成国家基盤強化"
     },
     "riset_ekonomi_industri": {
-      "title": "経済・産業研究",
-      "description": "ヒント：国立研究開発センターの「経済・産業研究」分野にある全12件の研究プロジェクトをすべて完了させてください。"
+      "title": "経済産業研究",
+      "description": "：国立研究開発経済産業研究分野全12件研究完了"
     },
     "riset_militer_pertahanan": {
-      "title": "軍事・防衛研究",
-      "description": "ヒント：国立研究開発センターの「軍事・防衛研究」分野にある全18件の研究プロジェクトをすべて完了させてください。"
+      "title": "軍事防衛研究",
+      "description": "：国立研究開発軍事防衛研究分野全18件研究完了"
     },
     "riset_diplomasi_intelijen": {
-      "title": "外交・諜報研究",
-      "description": "ヒント：国立研究開発センターの「外交・諜報研究」分野にある全25件の研究プロジェクトをすべて完了させてください。"
+      "title": "外交諜報研究",
+      "description": "：国立研究開発外交諜報研究分野全25件研究完了"
     },
     "kementerian_sempurna": {
-      "title": "省庁機能の極致",
-      "description": "ヒント：「省庁」タブにある全15の省庁をすべてレベル20/20（20マス全点灯）まで強化してください。"
+      "title": "省庁機能極致",
+      "description": "：省庁全15省庁20/20（20全点灯）強化"
     },
     "keamanan_sempurna": {
-      "title": "鉄壁の治安体制",
-      "description": "ヒント：「治安」タブにある全4つの治安・軍事部門をすべてレベル20/20（20マス全点灯）まで強化してください。"
+      "title": "鉄壁治安体制",
+      "description": "：治安全4治安軍事部門20/20（20全点灯）強化"
     },
     "layanan_sempurna": {
-      "title": "至高の公共サービス",
-      "description": "ヒント：「公共サービス」タブにある全2つの主要機関をすべてレベル20/20（20マス全点灯）まで強化してください。"
+      "title": "至高公共",
+      "description": "：公共全2主要機関20/20（20全点灯）強化"
     },
     "membangun_kedutaan_besar": {
-      "title": "大使館の設立",
-      "description": "ヒント：世界の全{target}カ国のパートナー国すべてに公式大使館を開設してください。"
+      "title": "大使館設立",
+      "description": "：世界全{target}国国公式大使館開設"
     },
     "pakta_non_agresi": {
-      "title": "不可侵条約の締結",
-      "description": "ヒント：世界の全{target}カ国のパートナー国すべてと不可侵条約を締結してください。"
+      "title": "不可侵条約締結",
+      "description": "：世界全{target}国国不可侵条約締結"
     },
     "aliansi_pertahanan": {
       "title": "軍事防衛同盟",
-      "description": "ヒント：世界の全{target}カ国のパートナー国すべてと軍事防衛同盟を結成してください。"
+      "description": "：世界全{target}国国軍事防衛同盟結成"
     },
     "perjanjian_dagang": {
       "title": "通商貿易協定",
-      "description": "ヒント：世界の全{target}カ国のパートナー国すべてと通商貿易協定を批准してください。"
+      "description": "：世界全{target}国国通商貿易協定批准"
     },
     "kontrak_penelitian": {
       "title": "共同研究契約",
-      "description": "ヒント：世界の全{target}カ国のパートナー国すべてと共同研究契約を締結してください。"
+      "description": "：世界全{target}国国共同研究契約締結"
     },
     "beri_tentara": {
-      "title": "軍隊部隊の供与",
-      "description": "ヒント：世界の全{target}カ国のパートナー国すべてに軍隊部隊支援を供与してください。"
+      "title": "軍隊部隊供与",
+      "description": "：世界全{target}国国軍隊部隊支援供与"
     },
     "beri_hadiah": {
-      "title": "外交親善の贈呈",
-      "description": "ヒント：世界の全{target}カ国のパートナー国すべてに外交親善の資金を贈呈してください。"
+      "title": "外交親善贈呈",
+      "description": "：世界全{target}国国外交親善資金贈呈"
     },
     "tingkatkan_hubungan": {
-      "title": "友好関係の向上",
-      "description": "ヒント：世界の全{target}カ国のパートナー国すべてとの二国間関係を向上させてください。"
+      "title": "友好関係向上",
+      "description": "：世界全{target}国国二国間関係向上"
     },
     "minta_bantuan": {
-      "title": "同盟支援の要請",
-      "description": "ヒント：世界の全{target}カ国のパートナー国すべてに外交援助を要請してください。"
+      "title": "同盟支援要請",
+      "description": "：世界全{target}国国外交援助要請"
     },
     "berikan_wilayah": {
-      "title": "領土の割譲・移管",
-      "description": "ヒント：世界の{target}カ国のパートナー国と領土移管合意を結んでください。"
+      "title": "領土割譲移管",
+      "description": "：世界{target}国国領土移管合意結"
     },
     "kesamaan_agama": {
-      "title": "世界の宗教的連帯",
-      "description": "あなたの国と同じ宗教を信仰する世界各国との調和を深めましょう。"
+      "title": "世界宗教的連帯",
+      "description": "国同宗教信仰世界各国調和深"
     },
     "kesamaan_ideologi": {
-      "title": "世界のイデオロギー同盟",
-      "description": "あなたの国と同じイデオロギーを掲げる世界各国との連帯を築きましょう。"
+      "title": "世界同盟",
+      "description": "国同掲世界各国連帯築"
     },
     "tanggap_pandemi": {
-      "title": "パンデミック封じ込め",
-      "description": "ガイド: 100件の世界規模パンデミックに対応し隔離措置と公衆衛生回復を行ってください。"
+      "title": "封込",
+      "description": ": 100件世界規模対応隔離措置公衆衛生回復行"
     },
     "tanggap_epidemi": {
-      "title": "エピデミック対策",
-      "description": "ガイド: 緊急医療支援を実施し100件の地域的エピデミック感染拡大を鎮静化させてください。"
+      "title": "対策",
+      "description": ": 緊急医療支援実施100件地域的感染拡大鎮静化"
     }
   },
   "dynamicBadges": {
     "welfareTarget": "福祉目標：{target}/100",
     "satisfactionTarget": "満足度目標：{target}%",
     "diseaseMortality": "疾病死亡率：{rate}%",
-    "estimatedLivesAtRisk": "危険にさらされる推定人数：{count}",
-    "currentSurplusMonths": "現在の黒字：{current} / 6か月",
-    "targetDuration": "目標期間：1年（{date}まで）",
-    "recordedSurplusMonths": "記録済み黒字：{current} / 12か月",
+    "estimatedLivesAtRisk": "危険推定人数：{count}",
+    "currentSurplusMonths": "現在黒字：{current} / 6月",
+    "targetDuration": "目標期間：1年（{date}）",
+    "recordedSurplusMonths": "記録済黒字：{current} / 12月",
     "marketComplete": "世界市場取引：完了",
-    "marketPending": "世界市場での取引はまだありません",
-    "priceTierTarget": "段階{stage}の目標：{target}/100",
-    "priceSatisfactionIndex": "生活必需品価格の満足度：{value}/100",
+    "marketPending": "世界市場取引",
+    "priceTierTarget": "段階{stage}目標：{target}/100",
+    "priceSatisfactionIndex": "生活必需品価格満足度：{value}/100",
     "totalFacilities": "施設合計：{count}",
-    "researchComplete": "セクター完了（{current}/{target}）",
-    "researchTarget": "目標：研究プロジェクトを{target}件完了",
-    "researchProgress": "研究の進捗：{current} / {target}完了",
-    "allSlotsComplete": "20枠すべて入力済み（{current}/{target}）",
-    "managementTarget": "目標：{unit}を{count}件、レベル20/20にする",
-    "departmentsMaxed": "レベル20/20：{current} / {total}部門",
+    "researchComplete": "完了（{current}/{target}）",
+    "researchTarget": "目標：研究{target}件完了",
+    "researchProgress": "研究進捗：{current} / {target}完了",
+    "allSlotsComplete": "20枠入力済（{current}/{target}）",
+    "managementTarget": "目標：{unit}{count}件20/20",
+    "departmentsMaxed": "20/20：{current} / {total}部門",
     "goalComplete": "完了（{current}/{target}）",
     "transferComplete": "領土移転完了（{current}/{target}）",
-    "targetCountries": "目標：{target}か国",
-    "countryProgress": "進捗：{current} / {target}か国",
+    "targetCountries": "目標：{target}国",
+    "countryProgress": "進捗：{current} / {target}国",
     "religion": "宗教：{name}",
-    "sameReligion": "同じ宗教：{current} / {target}か国",
-    "ideology": "イデオロギー：{name}",
-    "sameIdeology": "同じイデオロギー：{current} / {target}か国",
+    "sameReligion": "同宗教：{current} / {target}国",
+    "ideology": "：{name}",
+    "sameIdeology": "同：{current} / {target}国",
     "disasterComplete": "災害対応完了（{current}/{target}）",
     "disasterTarget": "目標：災害{target}件",
-    "pandemicComplete": "パンデミック対応完了（{current}/{target}）",
-    "pandemicTarget": "目標：パンデミック{target}件",
+    "pandemicComplete": "対応完了（{current}/{target}）",
+    "pandemicTarget": "目標：{target}件",
     "epidemicComplete": "伝染病対応完了（{current}/{target}）",
     "epidemicTarget": "目標：伝染病{target}件",
     "progress": "進捗：{current} / {target}",
     "managementUnits": {
       "ministries": "省庁",
       "security": "保安部門",
-      "services": "サービス機関"
+      "services": "機関"
     }
   },
   "building_achievements": {
-    "title_template": "{name}の建設",
-    "desc_template": "ヒント：新たに国家{name}施設を+{target}棟建設してください（新規に建設された建物のみカウントされます）。",
-    "badge_template": "第{stage}段階目標: +{target}棟の新設",
+    "title_template": "{name}建設",
+    "desc_template": "：新国家{name}施設+{target}棟建設（新規建設建物）",
+    "badge_template": "第{stage}段階目標: +{target}棟新設",
     "progress_badge": "新規建設: {current} / {target}",
-    "finished_desc": "おめでとうございます！国家{name}の拡張全段階（新規+{target}棟）をすべて達成しました。",
+    "finished_desc": "！国家{name}拡張全段階（新規+{target}棟）達成",
     "finished_badge": "建設完了（+5,000棟）",
     "names": {
-      "kelistrikan": "電力インフラ",
-      "mineral_energi": "鉱物・エネルギー",
+      "kelistrikan": "電力",
+      "mineral_energi": "鉱物",
       "manufaktur": "製造業施設",
       "peternakan": "畜産施設",
       "agrikultur": "農業施設",
       "perikanan": "水産業施設",
       "olahan_pangan": "食品加工施設",
-      "infrastruktur": "公共インフラ",
+      "infrastruktur": "公共",
       "pendidikan": "教育施設",
       "kesehatan": "医療機関",
       "penegakan_hukum": "法執行施設",
-      "olahraga_hiburan": "スポーツ・娯楽施設",
+      "olahraga_hiburan": "娯楽施設",
       "komersial": "商業施設",
       "rumah_subsidi": "公営助成住宅",
-      "apartemen": "集合アパート",
-      "mansion": "高級邸宅・マンション",
-      "infrastruktur_militer": "軍事インフラ"
+      "apartemen": "集合",
+      "mansion": "高級邸宅",
+      "infrastruktur_militer": "軍事"
     },
     "total_facilities": "全国総施設数: {total}棟"
   },
-  "noAchievements": "選択したフィルターに一致する実績はありません。",
+  "noAchievements": "選択一致実績",
   "oneYear": "1年間"
 }

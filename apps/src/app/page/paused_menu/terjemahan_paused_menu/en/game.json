@@ -51,16 +51,16 @@
     "countryFallback": "Country"
   },
   "warOutcomes": {
-    "armyLossTitle": "💥 BATTLE FORCE LOSSES ({lossRate})",
+    "armyLossTitle": "BATTLE FORCE LOSSES ({lossRate})",
     "armyCommandSender": "Armed Forces Headquarters ({country})",
     "armyLossVictory": "The forces withdrew after winning the battle in {target}. Tactical combat losses were {lossRate}: {losses}. Fleet data has been updated.",
     "armyLossDefeat": "The forces retreated from {target}. Combat losses were {lossRate} of deployed units: {losses}. Defense and Security fleet data has been updated.",
-    "relationsDeclinedTitle": "📉 DIPLOMATIC RELATIONS DECLINED",
+    "relationsDeclinedTitle": "DIPLOMATIC RELATIONS DECLINED",
     "foreignMinistrySender": "Ministry of Foreign Affairs",
     "relationsDeclined": "Diplomatic relations between {attacker} and other countries fell by {penalty} points after the military operation against {target}.",
-    "lootAndCasualtiesTitle": "⚠️ PRODUCTION LOOTED & POPULATION CASUALTIES (80%)",
+    "lootAndCasualtiesTitle": " PRODUCTION LOOTED & POPULATION CASUALTIES (80%)",
     "lootAndCasualties": "The defense failed to stop {attacker}'s aggression! All national production reserves were looted down to 0. War casualties: {lostPopulation} people ({lossPercent}% of the population). Fleet losses: {losses}.",
-    "defenseFailedTitle": "Defense Failed — Production Looted!",
+    "defenseFailedTitle": "Defense Failed Production Looted!",
     "defenseFailed": "Your country's defense failed to stop {attacker}'s military aggression. Total annexation was avoided (80% survival chance), but all production reserves were looted to 0. Population impact: {lostPopulation} people ({lossPercent}% of the population). Equipment losses are detailed below.",
     "defenseSucceededTitle": "Defense Successful!",
     "defenseMinistrySender": "Ministry of Defense",
@@ -74,14 +74,14 @@
     "occupyingCountry": "Occupying Country",
     "description": "The last defense fortress of {country} has completely fallen and been occupied by {attacker} military aggression. Your national sovereignty has officially ended and all territory has been annexed.",
     "nextAction": "Next Action",
-    "restartSameCountry": "Restart — Same Country Simulation",
+    "restartSameCountry": "Restart Same Country Simulation",
     "chooseNewCountry": "Choose New Country",
     "finePrint": "Territory annexation ends your leadership. Restarting will restore the country initial status from default data."
   },
   "coupModal": {
     "country": "Country",
     "chooseAction": "Choose Action",
-    "restartSameCountry": "Restart — Same Country",
+    "restartSameCountry": "Restart Same Country",
     "startDifferentCountry": "Start with Different Country",
     "finePrint": "Restarting will erase all progress for this country and restart from default data.",
     "peringkat": {
@@ -104,7 +104,7 @@
     }
   },
   "warningModal": {
-    "criticalBadge": "⚠️ CRITICAL ⚠️",
+    "criticalBadge": " CRITICAL ",
     "acknowledge": "I Understand",
     "satisfaction": {
       "title": "Public Satisfaction Crisis",

@@ -63,7 +63,7 @@
     "upgradeButton": "Upgrade Lv.{level}",
     "nextEffect": "Next Effect: {effect}",
     "noResults": "No research matches \"{query}\"",
-    "startResearchLevelOne": "Start Research — Level 1",
+    "startResearchLevelOne": "Start Research Level 1",
     "researchCost": "Research Cost",
     "duration": "Duration",
     "daysUnit": "days",

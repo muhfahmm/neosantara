@@ -63,7 +63,7 @@
     "upgradeButton": "Upgrade Lv.{level}",
     "nextEffect": "Efek Berikutnya: {effect}",
     "noResults": "Tidak ada riset yang cocok dengan \"{query}\"",
-    "startResearchLevelOne": "Mulai Riset — Level 1",
+    "startResearchLevelOne": "Mulai Riset Level 1",
     "researchCost": "Biaya Riset",
     "duration": "Durasi",
     "daysUnit": "hari",

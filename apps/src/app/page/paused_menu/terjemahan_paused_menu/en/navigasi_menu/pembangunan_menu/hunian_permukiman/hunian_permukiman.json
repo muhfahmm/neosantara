@@ -41,7 +41,7 @@
     "unit": "units",
     "people": "people",
     "person": "people",
-    "shortage": "⚠️ There are still {count} homeless people (not enough housing). {percent}% of the population is not housed."
+    "shortage": " There are still {count} homeless people (not enough housing). {percent}% of the population is not housed."
   },
   "info": {
     "day": "day",
@@ -96,7 +96,7 @@
     "satisfactionImpact": "Satisfaction Impact:"
   },
   "warning": {
-    "built": "✅ Success! {count} {building} built.",
+    "built": "Success! {count} {building} built.",
     "budgetOrMaterials": "Construction quantity exceeds the available budget or materials (maximum {max}).",
     "insufficientFunds": "The national treasury does not have enough funds to build {count} {building}!",
     "materialTabMissing": "Material {material} has no registered production tab.",

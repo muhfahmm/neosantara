@@ -10,7 +10,7 @@
   "rewardClaimed": "تم الاستلام",
   "rewardLocked": "مقفل",
   "progress": "التقدم",
-  "claimedToast": "🎉 تهانينا! تم استلام مكافأة الإنجاز \"{title}\": {reward}!",
+  "claimedToast": "تهانينا! تم استلام مكافأة الإنجاز \"{title}\": {reward}!",
   "categories": {
     "all": "جميع الفئات",
     "kepuasan": "الرضا والرفاهية",

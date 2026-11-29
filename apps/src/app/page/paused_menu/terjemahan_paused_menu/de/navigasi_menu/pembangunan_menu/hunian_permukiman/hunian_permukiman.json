@@ -41,7 +41,7 @@
     "unit": "Einheiten",
     "people": "Personen",
     "person": "Personen",
-    "shortage": "⚠️ Es gibt noch {count} Obdachlose (Wohnraummangel). {percent}% der Bevölkerung sind nicht untergebracht."
+    "shortage": " Es gibt noch {count} Obdachlose (Wohnraummangel). {percent}% der Bevölkerung sind nicht untergebracht."
   },
   "info": {
     "day": "Tag",
@@ -96,7 +96,7 @@
     "satisfactionImpact": "Auswirkung auf Zufriedenheit:"
   },
   "warning": {
-    "built": "✅ Erfolgreich! {count} {building} gebaut.",
+    "built": "Erfolgreich! {count} {building} gebaut.",
     "budgetOrMaterials": "Die Bauanzahl übersteigt das verfügbare Budget oder Material (Maximum {max}).",
     "insufficientFunds": "Der Staatshaushalt reicht für den Bau von {count} {building} nicht aus!",
     "materialTabMissing": "Für Material {material} ist kein Produktionstab registriert.",

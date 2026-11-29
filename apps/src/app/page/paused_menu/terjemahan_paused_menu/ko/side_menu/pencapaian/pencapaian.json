@@ -10,7 +10,7 @@
   "rewardClaimed": "수령 완료",
   "rewardLocked": "잠김",
   "progress": "진행도",
-  "claimedToast": "🎉 축하합니다! 업적 \"{title}\"의 보상을 수령했습니다: {reward}!",
+  "claimedToast": "축하합니다! 업적 \"{title}\"의 보상을 수령했습니다: {reward}!",
   "categories": {
     "all": "모든 카테고리",
     "kepuasan": "만족도 및 복지",

@@ -47,7 +47,7 @@
     "beras": "Reisverarbeitung"
   },
   "ai": {
-    "title": "KI-Sektoranalyse – {sector}",
+    "title": "KI-Sektoranalyse {sector}",
     "subtitle": "Produktion und Bedarf der Waren bewerten",
     "sectionTitle": "Warenübersicht",
     "totalDeficit": "Gesamtdefizit",
@@ -77,7 +77,7 @@
     "shinto": "{percent}% durch den Bonus der Shinto-Religion",
     "islam": "{percent}% durch den Bonus der islamischen Religion",
     "fao": "{percent}% durch die FAO-Mitgliedschaft",
-    "conjunction": " und ",
+    "conjunction": "und",
     "summary": "Die Produktion wird um {bonuses} gesteigert."
   }
 }

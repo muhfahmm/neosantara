@@ -60,7 +60,7 @@
     "penalty": "Niedriges Bildungsniveau! Forschung dauert {value}% länger.",
     "buildToThreshold": "Baue Einrichtungen, bis die Punktzahl über 65 liegt.",
     "bonus": "Gute Bildung! Forschungseffizienz: {value}%.",
-    "maximize": "Erreiche 81–100 Punkte für das beste Ergebnis.",
+    "maximize": "Erreiche 81100 Punkte für das beste Ergebnis.",
     "buildButton": "Bildungseinrichtungen bauen"
   },
   "healthInfo": {
@@ -73,18 +73,18 @@
     "whoBonus": "WHO -5%",
     "scale": "Skala für Gesundheit & Ausbrüche:",
     "tiers": {
-      "critical": "Kritisch! 75–100%",
-      "high": "Hoch! 60–74%",
-      "moderate": "Mittel: 35–59%",
-      "good": "Gut: 20–34%",
-      "excellent": "Sehr gut! 0–19%"
+      "critical": "Kritisch! 75100%",
+      "high": "Hoch! 6074%",
+      "moderate": "Mittel: 3559%",
+      "good": "Gut: 2034%",
+      "excellent": "Sehr gut! 019%"
     },
     "points": "{range} Punkte",
     "guidance": "Hinweis:",
     "penalty": "Verwundbares Gesundheitswesen! Hohes Ausbruchsrisiko.",
     "buildToThreshold": "Baue Gesundheitseinrichtungen, bis die Punktzahl über 65 liegt.",
     "bonus": "Gute Gesundheitsversorgung! Geringes Ausbruchsrisiko.",
-    "maximize": "Halte den Wert und erreiche 81–100 Punkte.",
+    "maximize": "Halte den Wert und erreiche 81100 Punkte.",
     "buildButton": "Gesundheitseinrichtungen bauen"
   },
   "lawInfo": {
@@ -105,7 +105,7 @@
     "penalty": "Schwache Rechtsdurchsetzung! Hohe Kriminalität.",
     "buildToThreshold": "Baue Polizeiwachen und Gerichte, bis der Wert über 65 liegt.",
     "bonus": "Gute Rechtsdurchsetzung! Geringes Kriminalitätsrisiko.",
-    "maximize": "Halte den Wert und erreiche 81–100 Punkte.",
+    "maximize": "Halte den Wert und erreiche 81100 Punkte.",
     "buildButton": "Sicherheitseinrichtungen bauen"
   }
 }

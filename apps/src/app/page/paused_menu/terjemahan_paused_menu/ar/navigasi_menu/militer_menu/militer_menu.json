@@ -241,7 +241,7 @@
   },
   "constructionSupport": {
     "unit": "وحدة",
-    "missingMaterials": "⚠️ مواد غير كافية",
+    "missingMaterials": " مواد غير كافية",
     "noMaterialsRequired": "لا توجد مواد مطلوبة لهذا المبنى.",
     "materialsRequired": "المواد المطلوبة",
     "moreMaterials": "+{count} مواد أخرى",

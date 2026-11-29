@@ -79,7 +79,7 @@
     "quantity": "الكمية:",
     "build": "إنشاء",
     "days": "{count} يوماً",
-    "notificationTitle": "🚀 بدء إنتاج صواريخ ICBM: {count} وحدة",
+    "notificationTitle": "بدء إنتاج صواريخ ICBM: {count} وحدة",
     "notificationSender": "القيادة النووية الاستراتيجية الوطنية",
     "notificationMessage": "تقرير إلى الرئيس! بدأ رسمياً تجميع {count} من الصواريخ الباليستية العابرة للقارات (ICBM) لصالح {country} في {startDate}. موعد الاكتمال المتوقع: {endDate}.",
     "notificationEffect": "موعد الاكتمال المتوقع: {date}"
@@ -250,7 +250,7 @@
     "targetResult": "وصل اختبار إطلاق صاروخ ICBM الاستراتيجي لدى {country} بنجاح إلى هدف التدريب في {target}.",
     "diplomacyLabel": "انخفاض العلاقات الدبلوماسية:",
     "relationPenalty": "{country}: -{penalty} نقطة علاقة",
-    "notificationTitle": "💥 اختبار إطلاق ICBM: {target}",
+    "notificationTitle": "اختبار إطلاق ICBM: {target}",
     "notificationSender": "مركز القيادة النووية الاستراتيجية الوطنية",
     "notificationMessage": "أيها الرئيس والقائد الأعلى! نُفّذ اختبار إطلاق صاروخ ICBM الاستراتيجي لدى {country} في {date}. أُطلق الصاروخ بنجاح وأصاب {target}. مخزون صواريخ ICBM المتبقي: {count} وحدة.{neighborSummary}",
     "notificationEffect": "صواريخ ICBM المتبقية: {count} وحدة"

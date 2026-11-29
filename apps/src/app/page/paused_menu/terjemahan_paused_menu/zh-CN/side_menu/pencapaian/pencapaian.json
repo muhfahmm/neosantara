@@ -10,7 +10,7 @@
   "rewardClaimed": "已领取",
   "rewardLocked": "未达成",
   "progress": "进度",
-  "claimedToast": "🎉 恭喜！已领取成就“{title}”的奖励：{reward}！",
+  "claimedToast": "恭喜！已领取成就{title}的奖励：{reward}！",
   "categories": {
     "all": "全部分类",
     "kepuasan": "民意与福祉",
@@ -28,11 +28,11 @@
   "items": {
     "negara_sejahtera": {
       "title": "繁荣国家",
-      "description": "将国家福祉指数在前一目标基础上提升+10，直至达到最高目标100/100。"
+      "description": "将国家福祉指数在前一目标基础上提升+10，直至达到最高目标100/100"
     },
     "kebahagiaan_merata": {
       "title": "普天同庆",
-      "description": "将民众满意度指数在前一目标基础上提升+10，直至达到最高满意度100%。"
+      "description": "将民众满意度指数在前一目标基础上提升+10，直至达到最高满意度100%"
     },
     "rumah_untuk_semua": {
       "title": "Homes for All",
@@ -44,11 +44,11 @@
     },
     "penduduk_sehat": {
       "title": "健康国民",
-      "description": "维护公共卫生，将疫情或疾病死亡率控制在20%以下。"
+      "description": "维护公共卫生，将疫情或疾病死亡率控制在20%以下"
     },
     "pertumbuhan_terjaga": {
       "title": "持续增长",
-      "description": "保持人口连续6个月维持正增长（+）且无赤字（-）。提示：确保充足的粮食供应、住房和安全保障，以防止人口下降。"
+      "description": "保持人口连续6个月维持正增长（+）且无赤字（-）提示：确保充足的粮食供应住房和安全保障，以防止人口下降"
     },
     "mandiri_energi": {
       "title": "Energy Independence",
@@ -60,7 +60,7 @@
     },
     "anggaran_sehat": {
       "title": "稳健预算",
-      "description": "在{periodText}期间保持国家预算盈余与国库稳定（评估截止日期：{targetDate}）。"
+      "description": "在{periodText}期间保持国家预算盈余与国库稳定（评估截止日期：{targetDate}）"
     },
     "bebas_utang": {
       "title": "Debt Free",
@@ -68,11 +68,11 @@
     },
     "mitra_dagang_dunia": {
       "title": "全球贸易伙伴",
-      "description": "通过全球贸易市场执行出售、购买或全部出售交易，充实国家金库。"
+      "description": "通过全球贸易市场执行出售购买或全部出售交易，充实国家金库"
     },
     "daya_beli_terjaga": {
       "title": "购买力保障",
-      "description": "将基本商品价格民众满意度指数维持在阶梯目标之上：65、75和80。领取当前奖励即可激活下一阶梯目标！"
+      "description": "将基本商品价格民众满意度指数维持在阶梯目标之上：6575和80领取当前奖励即可激活下一阶梯目标！"
     },
     "pembangun_bangsa": {
       "title": "Nation Builder",
@@ -104,155 +104,155 @@
     },
     "tanggap_bencana": {
       "title": "灾难应急响应",
-      "description": "指南：向遭受自然灾害的地区输送紧急援助，妥善化解100次自然灾害。"
+      "description": "指南：向遭受自然灾害的地区输送紧急援助，妥善化解100次自然灾害"
     },
     "bangun_kelistrikan": {
       "title": "电力设施建设",
-      "description": "指南：建设国家电力设施设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家电力设施设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_mineral_energi": {
       "title": "矿产与能源建设",
-      "description": "指南：建设国家矿产与能源设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家矿产与能源设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_manufaktur": {
       "title": "制造业建设",
-      "description": "指南：建设国家制造业设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家制造业设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_peternakan": {
       "title": "畜牧业建设",
-      "description": "指南：建设国家畜牧业设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家畜牧业设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_agrikultur": {
       "title": "农业设施建设",
-      "description": "指南：建设国家农业设施设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家农业设施设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_perikanan": {
       "title": "渔业设施建设",
-      "description": "指南：建设国家渔业设施设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家渔业设施设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_olahan_pangan": {
       "title": "食品加工建设",
-      "description": "指南：建设国家食品加工设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家食品加工设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_infrastruktur": {
       "title": "公共基础设施建设",
-      "description": "指南：建设国家公共基础设施设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家公共基础设施设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_pendidikan": {
       "title": "教育设施建设",
-      "description": "指南：建设国家教育设施设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家教育设施设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_kesehatan": {
       "title": "医疗卫生建设",
-      "description": "指南：建设国家医疗卫生设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家医疗卫生设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_penegakan_hukum": {
       "title": "执法机构建设",
-      "description": "指南：建设国家执法机构设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家执法机构设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_olahraga_hiburan": {
       "title": "体育与娱乐建设",
-      "description": "指南：建设国家体育与娱乐设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家体育与娱乐设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_komersial": {
       "title": "商业设施建设",
-      "description": "指南：建设国家商业设施设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家商业设施设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_rumah_subsidi": {
       "title": "保障房与廉租房建设",
-      "description": "指南：建设国家保障房与廉租房设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家保障房与廉租房设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_apartemen": {
       "title": "住宅公寓建设",
-      "description": "指南：建设国家住宅公寓设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家住宅公寓设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_mansion": {
       "title": "高级庄园府邸建设",
-      "description": "指南：建设国家高级庄园府邸设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家高级庄园府邸设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "bangun_infrastruktur_militer": {
       "title": "军事基础设施建设",
-      "description": "指南：建设国家军事基础设施设施，累计达到100座建筑，以巩固国家主权与实力。"
+      "description": "指南：建设国家军事基础设施设施，累计达到100座建筑，以巩固国家主权与实力"
     },
     "riset_ekonomi_industri": {
       "title": "经济与工业研究",
-      "description": "指南：在国家研究与研发中心完成经济与工业研究领域的全部12项研发课题。"
+      "description": "指南：在国家研究与研发中心完成经济与工业研究领域的全部12项研发课题"
     },
     "riset_militer_pertahanan": {
       "title": "军事与国防研究",
-      "description": "指南：在国家研究与研发中心完成军事与国防研究领域的全部18项研发课题。"
+      "description": "指南：在国家研究与研发中心完成军事与国防研究领域的全部18项研发课题"
     },
     "riset_diplomasi_intelijen": {
       "title": "外交与情报研究",
-      "description": "指南：在国家研究与研发中心完成外交与情报研究领域的全部25项研发课题。"
+      "description": "指南：在国家研究与研发中心完成外交与情报研究领域的全部25项研发课题"
     },
     "kementerian_sempurna": {
       "title": "巅峰部委",
-      "description": "指南：将“部委”标签页下的全部15个部委升至满级20/20（填满全部20个方格）。"
+      "description": "指南：将部委标签页下的全部15个部委升至满级20/20（填满全部20个方格）"
     },
     "keamanan_sempurna": {
       "title": "铜墙铁壁",
-      "description": "指南：将“安全”标签页下的全部4个安全部门升至满级20/20（填满全部20个方格）。"
+      "description": "指南：将安全标签页下的全部4个安全部门升至满级20/20（填满全部20个方格）"
     },
     "layanan_sempurna": {
       "title": "卓越公共服务",
-      "description": "指南：将“服务”标签页下的全部2个公共服务机构升至满级20/20（填满全部20个方格）。"
+      "description": "指南：将服务标签页下的全部2个公共服务机构升至满级20/20（填满全部20个方格）"
     },
     "membangun_kedutaan_besar": {
       "title": "建立大使馆",
-      "description": "指南：在全球全部{target}个伙伴国家建立正式大使馆。"
+      "description": "指南：在全球全部{target}个伙伴国家建立正式大使馆"
     },
     "pakta_non_agresi": {
       "title": "互不侵犯条约",
-      "description": "指南：与全球全部{target}个伙伴国家缔结并批准互不侵犯条约。"
+      "description": "指南：与全球全部{target}个伙伴国家缔结并批准互不侵犯条约"
     },
     "aliansi_pertahanan": {
       "title": "军事防御同盟",
-      "description": "指南：与全球全部{target}个伙伴国家建立共同军事防御同盟。"
+      "description": "指南：与全球全部{target}个伙伴国家建立共同军事防御同盟"
     },
     "perjanjian_dagang": {
       "title": "双边贸易协定",
-      "description": "指南：与全球全部{target}个伙伴国家批准双边贸易协定。"
+      "description": "指南：与全球全部{target}个伙伴国家批准双边贸易协定"
     },
     "kontrak_penelitian": {
       "title": "科研合作协议",
-      "description": "指南：与全球全部{target}个伙伴国家签署双边科研合作协议。"
+      "description": "指南：与全球全部{target}个伙伴国家签署双边科研合作协议"
     },
     "beri_tentara": {
       "title": "派遣部队援助",
-      "description": "指南：向全球全部{target}个伙伴国家派遣军事部队援助。"
+      "description": "指南：向全球全部{target}个伙伴国家派遣军事部队援助"
     },
     "beri_hadiah": {
       "title": "赠送外交礼金",
-      "description": "指南：向全球全部{target}个伙伴国家赠送外交礼金。"
+      "description": "指南：向全球全部{target}个伙伴国家赠送外交礼金"
     },
     "tingkatkan_hubungan": {
       "title": "增进双边关系",
-      "description": "指南：采取积极外交举措，增进与全球全部{target}个伙伴国家的双边关系。"
+      "description": "指南：采取积极外交举措，增进与全球全部{target}个伙伴国家的双边关系"
     },
     "minta_bantuan": {
       "title": "请求盟友援助",
-      "description": "指南：向全球全部{target}个伙伴国家申请并获得外交援助。"
+      "description": "指南：向全球全部{target}个伙伴国家申请并获得外交援助"
     },
     "berikan_wilayah": {
       "title": "移交领土区域",
-      "description": "指南：落实领土外交条约，向全球{target}个伙伴国家移交领土区域。"
+      "description": "指南：落实领土外交条约，向全球{target}个伙伴国家移交领土区域"
     },
     "kesamaan_agama": {
       "title": "全球宗教团结",
-      "description": "与世界上和本国拥有相同宗教信仰的国家建立和谐关系。"
+      "description": "与世界上和本国拥有相同宗教信仰的国家建立和谐关系"
     },
     "kesamaan_ideologi": {
       "title": "全球意识形态同盟",
-      "description": "与世界上和本国拥有相同意识形态的国家建立团结与合作。"
+      "description": "与世界上和本国拥有相同意识形态的国家建立团结与合作"
     },
     "tanggap_pandemi": {
       "title": "全球大流行防控",
-      "description": "指南：应对100次全球大流行危机，推行隔离措施并恢复国民健康安全。"
+      "description": "指南：应对100次全球大流行危机，推行隔离措施并恢复国民健康安全"
     },
     "tanggap_epidemi": {
       "title": "地方流行病控制",
-      "description": "指南：发放应急医疗援助，控制并遏制100次地方流行病疫情蔓延。"
+      "description": "指南：发放应急医疗援助，控制并遏制100次地方流行病疫情蔓延"
     }
   },
   "dynamicBadges": {
@@ -297,10 +297,10 @@
   },
   "building_achievements": {
     "title_template": "{name}建设",
-    "desc_template": "指南：新建+{target}座国家{name}设施（仅累计新开工建成的设施）。",
+    "desc_template": "指南：新建+{target}座国家{name}设施（仅累计新开工建成的设施）",
     "badge_template": "第{stage}阶段目标：+{target}座新建建筑",
     "progress_badge": "新建建筑：{current} / {target}",
-    "finished_desc": "恭喜！您已完成国家{name}扩建的所有阶段（累计新建+{target}座建筑）。",
+    "finished_desc": "恭喜！您已完成国家{name}扩建的所有阶段（累计新建+{target}座建筑）",
     "finished_badge": "建设工程竣工（+5,000座新建筑）",
     "names": {
       "kelistrikan": "电力设施",
@@ -323,6 +323,6 @@
     },
     "total_facilities": "全国现有总设施：{total}座"
   },
-  "noAchievements": "没有符合所选成就筛选条件的内容。",
+  "noAchievements": "没有符合所选成就筛选条件的内容",
   "oneYear": "1年"
 }

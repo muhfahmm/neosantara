@@ -13,17 +13,35 @@
     "satisfactionIndex": "满意度指数 · {sector}",
     "perCapitaRatio": "人均比例",
     "fulfillment": "满足率",
-    "summarySufficient": "✅ {sector}设施足以满足民众需求。",
-    "summaryLimited": "⚠️ {sector}设施有限，需要继续建设。",
-    "summaryCrisis": "🔴 {sector}设施短缺严重，满足率很低。"
+    "summarySufficient": "{sector}设施足以满足民众需求",
+    "summaryLimited": " {sector}设施有限，需要继续建设",
+    "summaryCrisis": "{sector}设施短缺严重，满足率很低"
   },
   "groups": {
-    "infrastruktur": { "label": "基础设施", "description": "交通网络和基础公共设施。" },
-    "pendidikan": { "label": "教育", "description": "从学前教育到研究中心的教育设施。" },
-    "kesehatan": { "label": "医疗", "description": "医疗设施和公共卫生服务。" },
-    "penegakan_hukum": { "label": "执法", "description": "司法与公共安全设施。" },
-    "olahraga_hiburan": { "label": "体育与娱乐", "description": "公共休闲和体育设施。" },
-    "komersial": { "label": "商业", "description": "商业场所和住宿设施。" }
+    "infrastruktur": {
+      "label": "基础设施",
+      "description": "交通网络和基础公共设施"
+    },
+    "pendidikan": {
+      "label": "教育",
+      "description": "从学前教育到研究中心的教育设施"
+    },
+    "kesehatan": {
+      "label": "医疗",
+      "description": "医疗设施和公共卫生服务"
+    },
+    "penegakan_hukum": {
+      "label": "执法",
+      "description": "司法与公共安全设施"
+    },
+    "olahraga_hiburan": {
+      "label": "体育与娱乐",
+      "description": "公共休闲和体育设施"
+    },
+    "komersial": {
+      "label": "商业",
+      "description": "商业场所和住宿设施"
+    }
   },
   "facilities": {
     "jalur_sepeda": "自行车道",
@@ -79,7 +97,7 @@
     "satisfactionIndex": "满意度指数（{group}）",
     "emptyMaterials": "材料库存为空",
     "cannotContinue": "以下材料库存为零，无法继续建设{building}：",
-    "clickMaterial": "点击材料名称查看其生产信息。",
+    "clickMaterial": "点击材料名称查看其生产信息",
     "closeAndRestock": "关闭并补充库存"
   },
   "info": {
@@ -115,7 +133,7 @@
     "materials": "所需材料",
     "hide": "隐藏",
     "show": "显示",
-    "noMaterials": "该建筑不需要材料。",
+    "noMaterials": "该建筑不需要材料",
     "balance": "当前国库：",
     "cancel": "取消",
     "materialShortage": "材料不足",
@@ -128,9 +146,9 @@
     "satisfactionImpact": "满意度影响："
   },
   "warning": {
-    "budgetOrMaterials": "建设数量超过预算或可用材料上限（{max}）。",
+    "budgetOrMaterials": "建设数量超过预算或可用材料上限（{max}）",
     "insufficientFunds": "国库资金不足，无法建设{count}个{building}！",
-    "materialTabMissing": "材料{material}尚未关联生产行业。",
-    "materialProducedInTab": "{material}可在{tab}标签生产。"
+    "materialTabMissing": "材料{material}尚未关联生产行业",
+    "materialProducedInTab": "{material}可在{tab}标签生产"
   }
 }

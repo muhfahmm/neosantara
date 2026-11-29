@@ -134,11 +134,11 @@
     "targetEnemy": "Fuerza objetivo (enemigo)",
     "carriedPower": "Poder de las tropas desplegadas:",
     "balance": "Equilibrio de fuerzas desplegadas:",
-    "defenseSuperior": "🟢 Defensa superior",
-    "defenseThreatened": "🔴 Defensa en peligro",
-    "balanced": "⚖️ Equilibrado",
-    "superior": "🟢 Superior",
-    "behind": "🔴 En desventaja",
+    "defenseSuperior": "Defensa superior",
+    "defenseThreatened": "Defensa en peligro",
+    "balanced": " Equilibrado",
+    "superior": "Superior",
+    "behind": "En desventaja",
     "attacker": "Atacante",
     "target": "Objetivo",
     "automaticResult": "Resultado automático",
@@ -148,7 +148,7 @@
       "opponent": "Probabilidad de victoria de {country} (oponente)",
       "draw": "Probabilidad de empate",
       "simulations": "Basado en {count} simulaciones",
-      "balanced": "⚖️ Igualado: ningún bando tiene una ventaja clara"
+      "balanced": " Igualado: ningún bando tiene una ventaja clara"
     }
   },
   "warResult": {

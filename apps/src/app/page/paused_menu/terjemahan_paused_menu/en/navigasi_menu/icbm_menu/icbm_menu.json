@@ -79,7 +79,7 @@
     "quantity": "Quantity:",
     "build": "Build",
     "days": "{count} days",
-    "notificationTitle": "🚀 ICBM PRODUCTION STARTED: {count} Units",
+    "notificationTitle": "ICBM PRODUCTION STARTED: {count} Units",
     "notificationSender": "National Strategic Nuclear Command",
     "notificationMessage": "Report to the President! Assembly of {count} Intercontinental Ballistic Missiles (ICBMs) for {country} officially began on {startDate}. Estimated completion: {endDate}.",
     "notificationEffect": "Estimated Completion: {date}"
@@ -250,7 +250,7 @@
     "targetResult": "{country}'s strategic ICBM test launch successfully reached the training target at {target}.",
     "diplomacyLabel": "DIPLOMATIC RELATIONS DECREASE:",
     "relationPenalty": "{country}: -{penalty} relation points",
-    "notificationTitle": "💥 ICBM TEST LAUNCH: {target}",
+    "notificationTitle": "ICBM TEST LAUNCH: {target}",
     "notificationSender": "National Strategic Nuclear Command Center",
     "notificationMessage": "President and Supreme Commander! {country}'s strategic ICBM test launch took place on {date}. The missile launched successfully and struck {target}. Remaining ICBM stock: {count} units.{neighborSummary}",
     "notificationEffect": "Remaining ICBMs: {count} Units"

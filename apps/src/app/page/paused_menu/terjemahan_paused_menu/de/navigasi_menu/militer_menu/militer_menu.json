@@ -108,8 +108,8 @@
     "day": "Tage",
     "research": "Forschung",
     "infrastructureImproved": "Diese Infrastruktur wurde verbessert: {details}.",
-    "timeBonus": "Die Bauzeit wird durch die Forschung „{research}“ um {percent}% reduziert",
-    "capacityBonus": "Die Kapazität wird durch die Forschung „{research}“ um {percent}% erhöht",
+    "timeBonus": "Die Bauzeit wird durch die Forschung {research} um {percent}% reduziert",
+    "capacityBonus": "Die Kapazität wird durch die Forschung {research} um {percent}% erhöht",
     "and": "und"
   },
   "researchNames": {
@@ -241,7 +241,7 @@
   },
   "constructionSupport": {
     "unit": "Einheit",
-    "missingMaterials": "⚠️ Unzureichende Materialien",
+    "missingMaterials": " Unzureichende Materialien",
     "noMaterialsRequired": "Für dieses Gebäude sind keine Materialien erforderlich.",
     "materialsRequired": "Benötigte Materialien",
     "moreMaterials": "+{count} weitere Materialien",

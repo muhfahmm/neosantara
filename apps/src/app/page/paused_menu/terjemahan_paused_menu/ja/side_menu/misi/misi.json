@@ -1,73 +1,73 @@
 {
-  "title": "大統領ミッション",
-  "mainMissions": "進行中のミッション",
-  "claimReward": "報酬を受け取る",
+  "title": "大統領",
+  "mainMissions": "進行中",
+  "claimReward": "報酬受取",
   "completed": "完了",
-  "dailyMissions": "デイリーミッション",
+  "dailyMissions": "",
   "progress": "進捗",
-  "noActiveMissions": "現在進行中のミッションはありません。",
+  "noActiveMissions": "現在進行中",
   "expTotal": "総経験値",
   "suggestedReward": "提示報酬",
   "start": "開始",
-  "previousRewards": "過去のミッション報酬",
-  "unclaimed": "未受け取り",
+  "previousRewards": "過去報酬",
+  "unclaimed": "未受取",
   "instructions": {
-    "kepuasan_target": "イベントや政策を通じて、国民満足度を80％以上に引き上げてください。",
-    "event": "国民満足度メニューを開き、イベント「{title}」を開催して国民を喜ばせましょう。",
-    "kesejahteraan": "人口と福祉メニューを開き、「{title}」プログラムを開始して生活水準を向上させます。",
-    "pinjam_negara": "財政と国債メニューを開き、パートナー国に二国間融資を申請してください。",
-    "pinjam_bank": "財政と国債メニューを開き、国際銀行に緊急資金の融資を申請してください。",
-    "hutang_lunas": "財政と国債メニューを開き、返済中の国家借款を完済してください。",
-    "pajak": "国家税制メニューを開き、指示に従って税率調整を行ってください。",
-    "ekonomi_default": "国家経済・予算メニューを開き、政策措置「{title}」を適用してください。",
-    "plt_target": "電力生産メニューを開き、{title}発電所を少なくとも {target} 基建設してください。",
-    "sda_target": "資源生産メニューを開き、{title}施設を少なくとも {target} 基建設してください。",
-    "pabrik_target": "工業・製造メニューを開き、{title}を少なくとも {target} 棟建設してください。",
-    "peternakan_target": "畜産セクターを開き、{title}施設を少なくとも {target} 棟建設してください。",
-    "agrikultur_target": "農業セクターを開き、{title}を少なくとも {target} 区画整備してください。",
-    "perikanan_target": "水産セクターを開き、{title}施設を少なくとも {target} 基建設してください。",
-    "pangan_target": "食品生産メニューを開き、{title}を少なくとも {target} 棟建設してください。",
-    "plt": "電力生産メニューを開き、{title}発電所を建設してください。",
-    "produksi_default": "国家生産メニューを開き、{title}施設を建設してください。",
-    "infra": "公共施設メニューを開き、{targetText}交通インフラ「{title}」を建設・整備してください。",
-    "hukum": "治安・法執行メニューを開き、秩序維持のため{targetText}「{title}」を設置してください。",
-    "sport": "スポーツ・娯楽メニューを開き、国民向けに{targetText}「{title}」を建設してください。",
-    "komersial": "商業セクターを開き、{targetText}ビジネス拠点「{title}」を開発してください。",
-    "layanan_default": "公共施設メニューを開き、{targetText}「{title}」を整備してください。",
-    "hunian": "住宅・居住メニューを開き、住宅プロジェクト「{title}」を少なくとも {target} 戸建設してください。",
-    "penelitian": "研究技術研究所を開き、イノベーションプロジェクト「{title}」を開発してください。",
-    "pertahanan": "防衛・軍事メニューを開き、戦略作戦「{title}」を実行してください。",
-    "geopolitik": "外交・大使館メニューを開き、二国間協力「{title}」を締結してください。",
-    "pbb": "国連総会フォーラムを開き、決議議題「{title}」に提案または投票してください。",
-    "organisasi_pbb": "国際関係メニューを開き、{title}との協力や加盟手続きを進めてください。",
-    "organisasi_regional": "地域機関メニューを開き、{title}との外交・協力関係を強化してください。",
-    "ideologi": "国家理念・価値観メニューを開き、指導理念の強化または刷新を行ってください。",
-    "agama": "宗教問題メニューを開き、宗教間の融和と信仰政策を管理してください。",
-    "sosial_default": "社会文化メニューを開き、「{title}」政策を推進してください。",
-    "kementerian": "内閣・省庁メニューを開き、{title}の任命または能力強化を行ってください。",
-    "krisis": "緊急対策本部を開き、危機「{title}」に対する救済措置を実施してください。",
-    "populasi": "人口動態メニューを開き、{title}に関する政策プログラムを策定してください。",
-    "default": "関連メニューから「{title}」のアクションを実行してミッションを完了してください。",
-    "unitMin": "少なくとも {target} 基の"
+    "kepuasan_target": "政策通国民満足度80％以上引上",
+    "event": "国民満足度開{title}開催国民喜",
+    "kesejahteraan": "人口福祉開{title}開始生活水準向上",
+    "pinjam_negara": "財政国債開国二国間融資申請",
+    "pinjam_bank": "財政国債開国際銀行緊急資金融資申請",
+    "hutang_lunas": "財政国債開返済中国家借款完済",
+    "pajak": "国家税制開指示従税率調整行",
+    "ekonomi_default": "国家経済予算開政策措置{title}適用",
+    "plt_target": "電力生産開{title}発電所少 {target} 基建設",
+    "sda_target": "資源生産開{title}施設少 {target} 基建設",
+    "pabrik_target": "工業製造開{title}少 {target} 棟建設",
+    "peternakan_target": "畜産開{title}施設少 {target} 棟建設",
+    "agrikultur_target": "農業開{title}少 {target} 区画整備",
+    "perikanan_target": "水産開{title}施設少 {target} 基建設",
+    "pangan_target": "食品生産開{title}少 {target} 棟建設",
+    "plt": "電力生産開{title}発電所建設",
+    "produksi_default": "国家生産開{title}施設建設",
+    "infra": "公共施設開{targetText}交通{title}建設整備",
+    "hukum": "治安法執行開秩序維持{targetText}{title}設置",
+    "sport": "娯楽開国民向{targetText}{title}建設",
+    "komersial": "商業開{targetText}拠点{title}開発",
+    "layanan_default": "公共施設開{targetText}{title}整備",
+    "hunian": "住宅居住開住宅{title}少 {target} 戸建設",
+    "penelitian": "研究技術研究所開{title}開発",
+    "pertahanan": "防衛軍事開戦略作戦{title}実行",
+    "geopolitik": "外交大使館開二国間協力{title}締結",
+    "pbb": "国連総会開決議議題{title}提案投票",
+    "organisasi_pbb": "国際関係開{title}協力加盟手続進",
+    "organisasi_regional": "地域機関開{title}外交協力関係強化",
+    "ideologi": "国家理念価値観開指導理念強化刷新行",
+    "agama": "宗教問題開宗教間融和信仰政策管理",
+    "sosial_default": "社会文化開{title}政策推進",
+    "kementerian": "内閣省庁開{title}任命能力強化行",
+    "krisis": "緊急対策本部開危機{title}対救済措置実施",
+    "populasi": "人口動態開{title}関政策策定",
+    "default": "関連{title}実行完了",
+    "unitMin": "少 {target} 基"
   },
   "missions": {
     "aliansi_pertahanan": {
-      "title": "軍事防衛同盟の締結"
+      "title": "軍事防衛同盟締結"
     },
     "angka_kelahiran": {
-      "title": "出生率向上・少子化対策"
+      "title": "出生率向上少子化対策"
     },
     "bangun_barak": {
       "title": "軍事兵舎"
     },
     "bangun_gudang_senjata": {
-      "title": "兵器庫・弾薬補給庫"
+      "title": "兵器庫弾薬補給庫"
     },
     "bangun_hangar_tank": {
       "title": "戦車格納庫"
     },
     "bangun_kedubes": {
-      "title": "二国間大使館の開設"
+      "title": "二国間大使館開設"
     },
     "bangun_pangkalan_laut": {
       "title": "海軍軍港基地"
@@ -79,16 +79,16 @@
       "title": "水力発電所 (PLTA)"
     },
     "bangun_pltb": {
-      "title": "風力発電ファーム (PLTB)"
+      "title": "風力発電 (PLTB)"
     },
     "bangun_pltfn": {
       "title": "制御型核融合発電所 (PLTFN)"
     },
     "bangun_pltg": {
-      "title": "ガスタービン複合発電所 (PLTG)"
+      "title": "複合発電所 (PLTG)"
     },
     "bangun_pltgl": {
-      "title": "海洋波力・潮力発電所 (PLTGL)"
+      "title": "海洋波力潮力発電所 (PLTGL)"
     },
     "bangun_plth": {
       "title": "水素燃料電池発電所 (PLTH)"
@@ -100,7 +100,7 @@
       "title": "地熱発電所 (PLTP)"
     },
     "bangun_plts": {
-      "title": "太陽光発電所 (メガソーラー)"
+      "title": "太陽光発電所 ()"
     },
     "bangun_pltu": {
       "title": "火力蒸気発電所 (PLTU)"
@@ -109,7 +109,7 @@
       "title": "真珠養殖場"
     },
     "dk_bantuan_logistik": {
-      "title": "国連後方支援・兵站補給決議"
+      "title": "国連後方支援兵站補給決議"
     },
     "dk_blokade_ekonomi": {
       "title": "包括的経済封鎖決議"
@@ -127,7 +127,7 @@
       "title": "国連安保理共同軍事介入決議"
     },
     "doktrin_keterbukaan": {
-      "title": "国家対外開放ドクトリンの改定"
+      "title": "国家対外開放改定"
     },
     "edukasi_dasar": {
       "title": "公立小学校"
@@ -148,10 +148,10 @@
       "title": "国立天文台"
     },
     "edukasi_prasekolah": {
-      "title": "幼児園・保育園"
+      "title": "幼児園保育園"
     },
     "edukasi_pusat_kembang": {
-      "title": "先端技術開発センター"
+      "title": "先端技術開発"
     },
     "edukasi_pusat_riset": {
       "title": "国立学術研究機構"
@@ -160,49 +160,49 @@
       "title": "国立総合大学"
     },
     "ekspor_perdagangan": {
-      "title": "貿易物資・商品の輸出"
+      "title": "貿易物資商品輸出"
     },
     "event_balap_f1": {
-      "title": "F1グランプリレース"
+      "title": "F1"
     },
     "event_festival": {
-      "title": "文化フェスティバル"
+      "title": "文化"
     },
     "event_karnaval": {
-      "title": "カーニバルパレード"
+      "title": ""
     },
     "event_konser": {
-      "title": "大型コンサート"
+      "title": "大型"
     },
     "event_olimpiade": {
-      "title": "オリンピック競技大会"
+      "title": "競技大会"
     },
     "event_piala_davis": {
-      "title": "デビスカップ"
+      "title": ""
     },
     "event_piala_fifa": {
-      "title": "FIFAワールドカップ"
+      "title": "FIFA"
     },
     "event_piala_rugbi": {
-      "title": "ラグビーワールドカップ"
+      "title": ""
     },
     "ganti_agama": {
-      "title": "国教・公式信仰の選定"
+      "title": "国教公式信仰選定"
     },
     "ganti_ideologi": {
-      "title": "国家体制・イデオロギー転換"
+      "title": "国家体制転換"
     },
     "hapus_tunawisma": {
-      "title": "ホームレス根絶・住宅支援の徹底"
+      "title": "根絶住宅支援徹底"
     },
     "harga_pokok": {
-      "title": "生活必需品価格の調整"
+      "title": "生活必需品価格調整"
     },
     "hukum_akademi_polisi": {
       "title": "警察大学校"
     },
     "hukum_bantuan": {
-      "title": "法テラス・法律相談所"
+      "title": "法法律相談所"
     },
     "hukum_kejaksaan": {
       "title": "最高検察庁"
@@ -211,37 +211,37 @@
       "title": "地方裁判所"
     },
     "hukum_pos_polisi": {
-      "title": "警察署・交番"
+      "title": "警察署交番"
     },
     "hunian_apartemen": {
-      "title": "近代高層タワーマンション"
+      "title": "近代高層"
     },
     "hunian_mansion": {
-      "title": "高級邸宅・ヴィラ街区"
+      "title": "高級邸宅街区"
     },
     "hunian_subsidi": {
       "title": "公営助成住宅"
     },
     "hutang_lunas": {
-      "title": "国債・対外債務の返済"
+      "title": "国債対外債務返済"
     },
     "ideologi_negara": {
-      "title": "国家指導思想の確立と結束"
+      "title": "国家指導思想確立結束"
     },
     "impor_perdagangan": {
-      "title": "生活必需品の輸入"
+      "title": "生活必需品輸入"
     },
     "indeks_kesejahteraan": {
-      "title": "国民総合福祉指数75%の達成"
+      "title": "国民総合福祉指数75%達成"
     },
     "infra_bandara": {
       "title": "国際空港"
     },
     "infra_helipad": {
-      "title": "ヘリポート・民間飛行場"
+      "title": "民間飛行場"
     },
     "infra_jalan_raya": {
-      "title": "国道・高速道路幹線"
+      "title": "国道高速道路幹線"
     },
     "infra_jalur_sepeda": {
       "title": "自転車専用道路"
@@ -256,163 +256,163 @@
       "title": "鉄道駅舎"
     },
     "infra_terminal_bus": {
-      "title": "バスターミナル"
+      "title": ""
     },
     "kebijakan_bank_sentral": {
-      "title": "中央銀行準備率の最適化"
+      "title": "中央銀行準備率最適化"
     },
     "kebun_kakao": {
-      "title": "カカオ農園"
+      "title": "農園"
     },
     "kebun_karet": {
-      "title": "天然ゴム農園"
+      "title": "天然農園"
     },
     "kebun_kopi": {
-      "title": "高品質コーヒー農園"
+      "title": "高品質農園"
     },
     "kebun_sawit": {
-      "title": "アブラヤシ農園"
+      "title": "農園"
     },
     "kebun_sayur": {
       "title": "有機野菜農園"
     },
     "kebun_tebu": {
-      "title": "サトウキビ農園"
+      "title": "農園"
     },
     "kebun_teh": {
-      "title": "緑茶・紅茶茶園"
+      "title": "緑茶紅茶茶園"
     },
     "kepuasan_target": {
       "title": "国民支持率80%到達"
     },
     "kes_bantuan_pendidikan": {
-      "title": "就学支援金・奨学金制度"
+      "title": "就学支援金奨学金制度"
     },
     "kes_bantuan_tunai": {
-      "title": "定額給付金支給プログラム"
+      "title": "定額給付金支給"
     },
     "kes_jaminan_kesehatan": {
-      "title": "国民皆保険制度の整備"
+      "title": "国民皆保険制度整備"
     },
     "kes_pasar_murah": {
-      "title": "公営直売フェアマーケット"
+      "title": "公営直売"
     },
     "kes_perbaikan_rumah": {
-      "title": "老朽住宅改修・再生支援"
+      "title": "老朽住宅改修再生支援"
     },
     "kes_subsidi_pangan": {
       "title": "主要食糧価格補助金"
     },
     "kilang_gas_alam": {
-      "title": "液化天然ガス (LNG) プラント"
+      "title": "液化天然 (LNG)"
     },
     "kilang_minyak_bumi": {
-      "title": "原油精製石油コンビナート"
+      "title": "原油精製石油"
     },
     "komersial_grosir": {
-      "title": "繊維卸売センター"
+      "title": "繊維卸売"
     },
     "komersial_hotel": {
-      "title": "高級スターホテル"
+      "title": "高級"
     },
     "komersial_mall": {
-      "title": "大型ショッピングモール"
+      "title": "大型"
     },
     "komersial_restoran": {
-      "title": "グルメ・レストラン街"
+      "title": "街"
     },
     "kontrak_penelitian": {
-      "title": "国際共同研究協定の締結"
+      "title": "国際共同研究協定締結"
     },
     "krisis_bencana_alam": {
-      "title": "自然災害緊急支援物資の配備"
+      "title": "自然災害緊急支援物資配備"
     },
     "krisis_klaim_hadiah": {
-      "title": "デイリー国家戦略物資配給の受領"
+      "title": "国家戦略物資配給受領"
     },
     "krisis_operasi_polisi": {
-      "title": "組織犯罪一斉摘発作戦の実施"
+      "title": "組織犯罪一斉摘発作戦実施"
     },
     "krisis_separatisme": {
-      "title": "地方分離主義の緊張緩和"
+      "title": "地方分離主義緊張緩和"
     },
     "krisis_wabah_penyakit": {
-      "title": "感染症流行阻止とワクチン供給"
+      "title": "感染症流行阻止供給"
     },
     "ladang_gandum": {
       "title": "小麦畑"
     },
     "ladang_jagung": {
-      "title": "トウモロコシ畑"
+      "title": "畑"
     },
     "ladang_kedelai": {
       "title": "大豆畑"
     },
     "ladang_umbi": {
-      "title": "根菜・芋類農地"
+      "title": "根菜芋類農地"
     },
     "layanan_darurat": {
-      "title": "救急医療対応体制の整備"
+      "title": "救急医療対応体制整備"
     },
     "medis_pusat_diagnostik": {
-      "title": "医療診断センター"
+      "title": "医療診断"
     },
     "medis_rs_besar": {
       "title": "総合医療病院"
     },
     "medis_rs_kecil": {
-      "title": "地域診療所・医院"
+      "title": "地域診療所医院"
     },
     "menteri_rekrut_kesehatan": {
-      "title": "厚生労働大臣の任命"
+      "title": "厚生労働大臣任命"
     },
     "menteri_rekrut_keuangan": {
-      "title": "財務大臣の任命"
+      "title": "財務大臣任命"
     },
     "menteri_rekrut_pendidikan": {
-      "title": "文部科学大臣の任命"
+      "title": "文部科学大臣任命"
     },
     "menteri_rekrut_pertahanan": {
-      "title": "防衛大臣の任命"
+      "title": "防衛大臣任命"
     },
     "menteri_rekrut_polisi": {
-      "title": "警察庁長官の任命"
+      "title": "警察庁長官任命"
     },
     "menteri_rekrut_tier_tinggi": {
-      "title": "優秀な閣僚の登用 (Tier IV / V)"
+      "title": "優秀閣僚登用 (Tier IV / V)"
     },
     "naikkan_hubungan": {
-      "title": "二国間友好関係の強化"
+      "title": "二国間友好関係強化"
     },
     "operasi_sabotase": {
-      "title": "敵国インフラ破壊工作作戦"
+      "title": "敵国破壊工作作戦"
     },
     "operasi_serang_negara": {
-      "title": "軍事侵略作戦の発令"
+      "title": "軍事侵略作戦発令"
     },
     "operasi_spionase": {
-      "title": "秘密スパイ諜報作戦"
+      "title": "秘密諜報作戦"
     },
     "pabrik_air_mineral": {
-      "title": "天然ミネラルウォーター精製工場"
+      "title": "天然精製工場"
     },
     "pabrik_beras": {
-      "title": "米穀精米プラント"
+      "title": "米穀精米"
     },
     "pabrik_besi": {
-      "title": "高炉製鉄・鉄鋼コンビナート"
+      "title": "高炉製鉄鉄鋼"
     },
     "pabrik_daging": {
-      "title": "食肉加工センター"
+      "title": "食肉加工"
     },
     "pabrik_gula": {
       "title": "製糖精製工場"
     },
     "pabrik_kayu": {
-      "title": "木材製材・加工プラント"
+      "title": "木材製材加工"
     },
     "pabrik_mesin": {
-      "title": "自動車・産業機械製造工場"
+      "title": "自動車産業機械製造工場"
     },
     "pabrik_mie_instan": {
       "title": "即席麺製造工場"
@@ -421,28 +421,28 @@
       "title": "食用油精製工場"
     },
     "pabrik_roti": {
-      "title": "大型製パン食品工場"
+      "title": "大型製食品工場"
     },
     "pabrik_semen_beton": {
-      "title": "セメント・コンクリート製造工場"
+      "title": "製造工場"
     },
     "pabrik_semikonduktor": {
-      "title": "最先端半導体ファブ工場"
+      "title": "最先端半導体工場"
     },
     "pabrik_susu": {
-      "title": "乳製品・生乳加工工場"
+      "title": "乳製品生乳加工工場"
     },
     "pajak_kelola": {
       "title": "税制管理政策"
     },
     "pajak_naik": {
-      "title": "税率引き上げ"
+      "title": "税率引上"
     },
     "pajak_turun": {
-      "title": "税率引き下げ"
+      "title": "税率引下"
     },
     "pakta_non_agresi": {
-      "title": "不可侵条約の批准"
+      "title": "不可侵条約批准"
     },
     "pbb_fao": {
       "title": "国連食糧農業機関 (FAO)"
@@ -457,13 +457,13 @@
       "title": "国際海事機関 (IMO)"
     },
     "pbb_interpol": {
-      "title": "国際刑事警察機構 (インターポール)"
+      "title": "国際刑事警察機構 ()"
     },
     "pbb_itu": {
       "title": "国際電気通信連合 (ITU)"
     },
     "pbb_unesco": {
-      "title": "ユネスコ (UNESCO) - 教育科学文化機関"
+      "title": "(UNESCO) - 教育科学文化機関"
     },
     "pbb_unhcr": {
       "title": "国連難民高等弁務官事務所 (UNHCR)"
@@ -484,19 +484,19 @@
       "title": "世界貿易機関 (WTO)"
     },
     "pdb_ranking": {
-      "title": "国家GDP世界ランキング上昇"
+      "title": "国家GDP世界上昇"
     },
     "perikanan_ikan": {
-      "title": "遠洋漁業船団・魚類養殖場"
+      "title": "遠洋漁業船団魚類養殖場"
     },
     "pertahankan_wilayah": {
-      "title": "占領・併合地域の統治管理"
+      "title": "占領併合地域統治管理"
     },
     "peternakan_ayam": {
-      "title": "養鶏・家禽飼育場"
+      "title": "養鶏家禽飼育場"
     },
     "peternakan_domba": {
-      "title": "羊・山羊放牧場"
+      "title": "羊山羊放牧場"
     },
     "peternakan_sapi_perah": {
       "title": "酪農乳牛牧場"
@@ -505,22 +505,22 @@
       "title": "肥育肉牛牧場"
     },
     "pinjam_bank": {
-      "title": "国際銀行からの融資借入"
+      "title": "国際銀行融資借入"
     },
     "pinjam_negara": {
-      "title": "他国からの二国間借款"
+      "title": "他国二国間借款"
     },
     "program_icbm": {
-      "title": "大陸間弾道ミサイル (ICBM) 配備計画"
+      "title": "大陸間弾道 (ICBM) 配備計画"
     },
     "reg_arab_league": {
-      "title": "アラブ連盟"
+      "title": "連盟"
     },
     "reg_asean": {
-      "title": "東南アジア諸国連合 (ASEAN)"
+      "title": "東南諸国連合 (ASEAN)"
     },
     "reg_au": {
-      "title": "アフリカ連合 (AU)"
+      "title": "連合 (AU)"
     },
     "reg_brics": {
       "title": "BRICS (新興経済国連合)"
@@ -529,10 +529,10 @@
       "title": "欧州連合 (EU)"
     },
     "reg_g20": {
-      "title": "主要20カ国・地域首脳会議 (G20)"
+      "title": "主要20国地域首脳会議 (G20)"
     },
     "reg_liga_arab": {
-      "title": "アラブ連盟"
+      "title": "連盟"
     },
     "reg_nato": {
       "title": "北大西洋条約機構 (NATO)"
@@ -541,16 +541,16 @@
       "title": "米州機構 (OAS)"
     },
     "reg_oki": {
-      "title": "イスラム協力機構 (OIC)"
+      "title": "協力機構 (OIC)"
     },
     "reg_opec": {
       "title": "石油輸出国機構 (OPEC)"
     },
     "reg_uni_afrika": {
-      "title": "アフリカ連合 (AU)"
+      "title": "連合 (AU)"
     },
     "resolusi_embargo_ekonomi": {
-      "title": "多国間経済制裁・禁輸決議"
+      "title": "多国間経済制裁禁輸決議"
     },
     "resolusi_embargo_senjata": {
       "title": "武器売買全面禁輸決議"
@@ -565,112 +565,112 @@
       "title": "特定物資生産禁止決議"
     },
     "riset_agrikultur_cerdas": {
-      "title": "スマート多品目アグリカルチャー研究"
+      "title": "多品目研究"
     },
     "riset_aliansi_tahan": {
-      "title": "集団安全保障防衛プロトコル研究"
+      "title": "集団安全保障防衛研究"
     },
     "riset_diplomasi_kedubes": {
       "title": "在外公館外交便益最大化研究"
     },
     "riset_drone_otonom": {
-      "title": "自律型戦術偵察ドローン開発"
+      "title": "自律型戦術偵察開発"
     },
     "riset_eksplorasi_sda": {
-      "title": "鉱物・エネルギー資源探査技術開発"
+      "title": "鉱物資源探査技術開発"
     },
     "riset_harmonisasi_fiskal": {
-      "title": "グローバル財政・税制調和研究"
+      "title": "財政税制調和研究"
     },
     "riset_jet_tempur": {
-      "title": "制空戦闘機ステルス航空力学研究"
+      "title": "制空戦闘機航空力学研究"
     },
     "riset_mitigasi_bencana": {
-      "title": "地球規模自然災害減災テクノロジー研究"
+      "title": "地球規模自然災害減災研究"
     },
     "riset_otomasi": {
-      "title": "半導体・ファブリケーション自動化研究"
+      "title": "半導体自動化研究"
     },
     "riset_pangan_dasar": {
-      "title": "基礎食品加工・バイオ保存技術研究"
+      "title": "基礎食品加工保存技術研究"
     },
     "riset_perikanan_terpadu": {
-      "title": "複合統合養殖・水産技術研究"
+      "title": "複合統合養殖水産技術研究"
     },
     "riset_peternakan_presisi": {
-      "title": "スマート精密畜産テクノロジー研究"
+      "title": "精密畜産研究"
     },
     "riset_pos_perbatasan": {
-      "title": "国境防衛拠点・警戒システム研究"
+      "title": "国境防衛拠点警戒研究"
     },
     "riset_radar_pesisir": {
-      "title": "沿岸早期警戒レーダーシステム研究"
+      "title": "沿岸早期警戒研究"
     },
     "riset_rekayasa_material": {
-      "title": "先端工業材料エンジニアリング研究"
+      "title": "先端工業材料研究"
     },
     "riset_senjata_presisi": {
-      "title": "精密アサルトライフル火器開発"
+      "title": "精密火器開発"
     },
     "riset_tank_gen5": {
-      "title": "第5世代主力戦車開発プロジェクト"
+      "title": "第5世代主力戦車開発"
     },
     "riset_tank_komposit": {
       "title": "複合装甲主力戦車開発"
     },
     "riset_upgrade_card": {
-      "title": "研究カードをLevel II / IIIへ強化"
+      "title": "研究Level II / III強化"
     },
     "sawah_padi": {
       "title": "水田稲作農場"
     },
     "silo_nuklir": {
-      "title": "核弾頭サイロ発射待機態勢の確立"
+      "title": "核弾頭発射待機態勢確立"
     },
     "sistem_ekonomi": {
       "title": "経済体制改革"
     },
     "sport_bioskop": {
-      "title": "シネマコンプレックス・映画館"
+      "title": "映画館"
     },
     "sport_esports": {
-      "title": "eスポーツアリーナ"
+      "title": "e"
     },
     "sport_gokart": {
-      "title": "ゴーカート場"
+      "title": "場"
     },
     "sport_golf": {
-      "title": "ゴルフ場"
+      "title": "場"
     },
     "sport_gym": {
-      "title": "フィットネスジム"
+      "title": ""
     },
     "sport_kolam_renang": {
-      "title": "市民プール"
+      "title": "市民"
     },
     "sport_sirkuit_balap": {
-      "title": "モータースポーツサーキット"
+      "title": ""
     },
     "sport_stadion": {
       "title": "国立競技場"
     },
     "sport_stadion_intl": {
-      "title": "国際競技アリーナ"
+      "title": "国際競技"
     },
     "sport_teater": {
-      "title": "劇場・芸術ホール"
+      "title": "劇場芸術"
     },
     "subsidi": {
       "title": "国家補助金政策配分"
     },
     "surplus_apbn": {
-      "title": "国家財政黒字の達成"
+      "title": "国家財政黒字達成"
     },
     "tambak_udang": {
-      "title": "エビ養殖池"
+      "title": "養殖池"
     },
     "tambang_batu_bara": {
-      "title": "炭鉱・石炭採掘場"
+      "title": "炭鉱石炭採掘場"
     },
     "tambang_bijih_besi": {
       "title": "鉄鉱石採掘鉱山"
@@ -679,120 +679,120 @@
       "title": "金鉱石採掘鉱山"
     },
     "tambang_garam": {
-      "title": "塩鉱山・製塩施設"
+      "title": "塩鉱山製塩施設"
     },
     "tambang_litium": {
-      "title": "リチウム採掘プラント"
+      "title": "採掘"
     },
     "tambang_ltj": {
-      "title": "希土類 (レアアース) 採掘鉱山"
+      "title": "希土類 () 採掘鉱山"
     },
     "tambang_uranium": {
-      "title": "ウラン鉱山"
+      "title": "鉱山"
     },
     "tekan_kematian": {
-      "title": "死亡率抑制と感染症対策"
+      "title": "死亡率抑制感染症対策"
     },
     "toleransi_agama": {
-      "title": "宗教調和と信教の自由"
+      "title": "宗教調和信教自由"
     },
     "upgrade_darat": {
-      "title": "陸上戦力の強化"
+      "title": "陸上戦力強化"
     },
     "upgrade_garda_nasional": {
-      "title": "国家警備隊の戦力増強"
+      "title": "国家警備隊戦力増強"
     },
     "upgrade_kemendag": {
-      "title": "経済産業・通商省の拡充"
+      "title": "経済産業通商省拡充"
     },
     "upgrade_kemendikbud": {
-      "title": "文部科学省の拡充"
+      "title": "文部科学省拡充"
     },
     "upgrade_kemenhan": {
-      "title": "防衛省の機能強化"
+      "title": "防衛省機能強化"
     },
     "upgrade_kemenkes": {
-      "title": "厚生労働省の拡充"
+      "title": "厚生労働省拡充"
     },
     "upgrade_kemenkeu": {
-      "title": "財務省の改修拡充"
+      "title": "財務省改修拡充"
     },
     "upgrade_kemenkumham": {
-      "title": "法務省の司法機能拡充"
+      "title": "法務省司法機能拡充"
     },
     "upgrade_kemenlh": {
-      "title": "環境省の機能拡充"
+      "title": "環境省機能拡充"
     },
     "upgrade_kemenpar": {
-      "title": "観光庁・観光省の拡充"
+      "title": "観光庁観光省拡充"
     },
     "upgrade_kemensains": {
-      "title": "科学技術振興省の拡充"
+      "title": "科学技術振興省拡充"
     },
     "upgrade_laut": {
-      "title": "海上戦力の強化"
+      "title": "海上戦力強化"
     },
     "upgrade_polisi": {
-      "title": "警察治安維持能力の強化"
+      "title": "警察治安維持能力強化"
     },
     "upgrade_udara": {
-      "title": "航空戦力の強化"
+      "title": "航空戦力強化"
     }
   },
   "categories": {
-    "ekonomi": "経済・税制",
-    "event": "イベント開催",
-    "geopolitik": "地政学・外交",
-    "hunian": "住宅・居住区",
-    "kabinet": "内閣・閣僚",
-    "kementerian": "省庁・治安機構",
-    "kesejahteraan": "社会福祉・支援",
-    "krisis": "危機管理・緊急対応",
-    "layanan_publik": "公共サービス・インフラ",
-    "organisasi_pbb": "国連機関・組織",
+    "ekonomi": "経済税制",
+    "event": "開催",
+    "geopolitik": "地政学外交",
+    "hunian": "住宅居住区",
+    "kabinet": "内閣閣僚",
+    "kementerian": "省庁治安機構",
+    "kesejahteraan": "社会福祉支援",
+    "krisis": "危機管理緊急対応",
+    "layanan_publik": "公共",
+    "organisasi_pbb": "国連機関組織",
     "organisasi_regional": "地域国際機関",
-    "pangan": "食料・農業・水産",
-    "penelitian": "科学研究・ラボ",
-    "pertahanan": "防衛・軍事作戦",
-    "populasi": "人口・人口動態",
-    "produksi": "資源生産・エネルギー",
+    "pangan": "食料農業水産",
+    "penelitian": "科学研究",
+    "pertahanan": "防衛軍事作戦",
+    "populasi": "人口人口動態",
+    "produksi": "資源生産",
     "resolusi_dk_pbb": "国連安全保障理事会",
     "resolusi_pbb": "国際連合総会",
-    "sosial_budaya": "社会文化・思想"
+    "sosial_budaya": "社会文化思想"
   },
   "labels": {
-    "Agama": "宗教・信仰",
-    "Agrikultur": "農業・農作物",
+    "Agama": "宗教信仰",
+    "Agrikultur": "農業農作物",
     "Armada Aktif": "現役戦力",
     "Badan PBB": "国連機関",
     "Bank Sentral": "中央銀行",
     "Bantuan Sosial": "社会扶助",
     "Dewan Keamanan": "安保理決議",
     "Diplomasi": "外交",
-    "Gelar Acara": "イベント開催",
+    "Gelar Acara": "開催",
     "Hunian": "住宅",
     "Ideologi": "国家思想",
-    "Infrastruktur": "交通インフラ",
-    "Infrastruktur Militer": "軍事インフラ",
-    "Intelijen": "情報・諜報",
-    "Keamanan": "治安・警察",
+    "Infrastruktur": "交通",
+    "Infrastruktur Militer": "軍事",
+    "Intelijen": "情報諜報",
+    "Keamanan": "治安警察",
     "Keamanan Nasional": "国家安全保障",
     "Kedutaan Besar": "大使館",
-    "Kelistrikan": "電力・発電",
+    "Kelistrikan": "電力発電",
     "Kementerian": "政府省庁",
-    "Kesehatan": "医療・健康",
+    "Kesehatan": "医療健康",
     "Keterbukaan": "国家開放度",
     "Komersial": "商業施設",
     "Layanan Darurat": "救急対応",
-    "Logistik": "兵站・物流",
+    "Logistik": "兵站物流",
     "Manufaktur": "工業製造",
-    "Mineral & Energi": "鉱物・エネルギー",
+    "Mineral & Energi": "鉱物",
     "Olahan Pangan": "食品加工",
-    "Olahraga & Hiburan": "スポーツ・娯楽",
+    "Olahraga & Hiburan": "娯楽",
     "Operasi Militer": "軍事作戦",
-    "Pendidikan": "教育・学術",
-    "Penegakan Hukum": "司法・警察",
-    "Perikanan": "水産業・養殖",
+    "Pendidikan": "教育学術",
+    "Penegakan Hukum": "司法警察",
+    "Perikanan": "水産業養殖",
     "Peternakan": "畜産業",
     "Populasi": "人口統計",
     "Regional": "地域連合",
@@ -806,7 +806,7 @@
     "Sistem Ekonomi": "経済体制",
     "Tanggap Darurat": "緊急救援",
     "Tingkat Hubungan": "友好度",
-    "Wilayah Kependudukan": "占領・統治地域"
+    "Wilayah Kependudukan": "占領統治地域"
   },
-  "claimSuccess": "🎉 おめでとうございます！ミッション「{title}」の報酬を獲得しました：{reward}！"
+  "claimSuccess": "！{title}報酬獲得：{reward}！"
 }

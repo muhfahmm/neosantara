@@ -57,10 +57,10 @@
       "excellent": "时间 -10%"
     },
     "guidance": "提示：",
-    "penalty": "教育水平偏低！研究时间增加 {value}%。",
-    "buildToThreshold": "尽快建设设施，使评分超过 65 分。",
-    "bonus": "教育水平良好！研究效率：{value}%。",
-    "maximize": "达到 81–100 分以获得最佳效果。",
+    "penalty": "教育水平偏低！研究时间增加 {value}%",
+    "buildToThreshold": "尽快建设设施，使评分超过 65 分",
+    "bonus": "教育水平良好！研究效率：{value}%",
+    "maximize": "达到 81100 分以获得最佳效果",
     "buildButton": "建设教育设施"
   },
   "healthInfo": {
@@ -73,18 +73,18 @@
     "whoBonus": "WHO -5%",
     "scale": "健康与疫情风险等级：",
     "tiers": {
-      "critical": "危急！75–100%",
-      "high": "较高！60–74%",
-      "moderate": "中等：35–59%",
-      "good": "良好：20–34%",
-      "excellent": "优秀！0–19%"
+      "critical": "危急！75100%",
+      "high": "较高！6074%",
+      "moderate": "中等：3559%",
+      "good": "良好：2034%",
+      "excellent": "优秀！019%"
     },
     "points": "{range} 分",
     "guidance": "提示：",
-    "penalty": "医疗体系薄弱！疫情风险较高。",
-    "buildToThreshold": "建设医疗设施，使评分超过 65 分。",
-    "bonus": "医疗状况良好！疫情风险较低。",
-    "maximize": "保持现状并达到 81–100 分。",
+    "penalty": "医疗体系薄弱！疫情风险较高",
+    "buildToThreshold": "建设医疗设施，使评分超过 65 分",
+    "bonus": "医疗状况良好！疫情风险较低",
+    "maximize": "保持现状并达到 81100 分",
     "buildButton": "建设医疗设施"
   },
   "lawInfo": {
@@ -102,10 +102,10 @@
     },
     "points": "{range} 分",
     "guidance": "提示：",
-    "penalty": "执法能力薄弱！犯罪率较高。",
-    "buildToThreshold": "建设警察局和法院，使评分超过 65 分。",
-    "bonus": "执法状况良好！犯罪风险较低。",
-    "maximize": "保持现状并达到 81–100 分。",
+    "penalty": "执法能力薄弱！犯罪率较高",
+    "buildToThreshold": "建设警察局和法院，使评分超过 65 分",
+    "bonus": "执法状况良好！犯罪风险较低",
+    "maximize": "保持现状并达到 81100 分",
     "buildButton": "建设执法设施"
   }
 }

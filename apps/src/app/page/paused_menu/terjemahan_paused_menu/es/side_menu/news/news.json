@@ -11,9 +11,9 @@
   "attacker": "Atacante",
   "target": "Objetivo",
   "time": "Hora",
-  "openConstruction": "Abrir Menú de Construcción / Políticas →",
-  "openCountry": "Abrir Perfil del País →",
-  "openOperation": "Abrir Detalles de la Operación →",
+  "openConstruction": "Abrir Menú de Construcción / Políticas",
+  "openCountry": "Abrir Perfil del País",
+  "openOperation": "Abrir Detalles de la Operación",
   "unOperationTitle": "Fuerzas de Operación Conjunta de la ONU",
   "noUnMembers": "No hay miembros del Consejo de Seguridad disponibles para esta operación.",
   "unParticipantsNotice": "Haga clic para ver {count} estados miembros del Consejo de Seguridad involucrados.",
@@ -65,6 +65,6 @@
     "pajak_baru": "{actor} anunció ajustes a la política fiscal como parte de la estrategia económica.",
     "program_nuklir": "{actor} anunció formalmente el inicio de un programa nuclear nacional estratégico.",
     "toastTitle": "¡Nueva Noticia Geopolítica!",
-    "openMenu": "Abrir Menú →"
+    "openMenu": "Abrir Menú"
   }
 }

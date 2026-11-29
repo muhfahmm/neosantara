@@ -48,7 +48,7 @@
     "krisis": "Open Emergency Response panel and deploy emergency aid for crisis \"{title}\".",
     "populasi": "Open Demographics indicator and formulate policy program for {title}.",
     "default": "Perform action \"{title}\" via the corresponding menu to fulfill this mission.",
-    "unitMin": "at least {target} units of "
+    "unitMin": "at least {target} units of"
   },
   "missions": {
     "aliansi_pertahanan": {
@@ -808,5 +808,5 @@
     "Tingkat Hubungan": "Relations Level",
     "Wilayah Kependudukan": "Occupied Territory"
   },
-  "claimSuccess": "🎉 Congratulations! Mission \"{title}\" reward claimed: {reward}!"
+  "claimSuccess": "Congratulations! Mission \"{title}\" reward claimed: {reward}!"
 }

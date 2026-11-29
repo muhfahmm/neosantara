@@ -42,14 +42,14 @@
     "viewOpponents": "View opposing countries",
     "resolutionTitle": "UN General Assembly Resolution",
     "councilResolutionTitle": "UN Security Council Resolution",
-    "resolutionProposed": "Proposal: {title} — {count} countries total",
-    "councilProposed": "Proposal: {title} — {count} Council members total",
-    "voteCountAssembly": "UN General Assembly — {count} {kind} votes",
-    "voteCountCouncil": "UN Security Council — {count} {kind} votes",
+    "resolutionProposed": "Proposal: {title} {count} countries total",
+    "councilProposed": "Proposal: {title} {count} Council members total",
+    "voteCountAssembly": "UN General Assembly {count} {kind} votes",
+    "voteCountCouncil": "UN Security Council {count} {kind} votes",
     "statusSupport": "Status: Supporting the proposal",
     "statusReject": "Status: Rejecting the proposal",
     "statusNeutral": "Status: Neutral / Abstaining",
-    "proposerBadge": "★ RESOLUTION PROPOSER",
+    "proposerBadge": "RESOLUTION PROPOSER",
     "registeredCouncil": "{count} members listed"
   },
   "resolution": {
@@ -76,7 +76,7 @@
     "statusVoting": "STATUS: VOTING",
     "statusPassed": "STATUS: PASSED",
     "statusRejected": "STATUS: REJECTED",
-    "annexedVote": "Annexed country — no voting rights",
+    "annexedVote": "Annexed country no voting rights",
     "targetPlaceholder": "-- Select Country --",
     "voteClosed": "Voting closed:",
     "yourVote": "Your vote:",
@@ -116,13 +116,13 @@
     "militaryBanMessage": "Military invasions cannot be proposed while a global war ban is active.",
     "vetoPermanent": "Use permanent veto power",
     "vetoLimited": "Use one limited veto during the term",
-    "annexedVote": "Annexed country — no voting rights",
+    "annexedVote": "Annexed country no voting rights",
     "emptyTitle": "No Active Resolutions Yet",
     "remainingDays": "Remaining: {count} days"
   },
   "election": {
     "title": "UN Security Council Non-Permanent Member Election",
-    "details": "{year} election — Cohort {cohort} — 5 seats this year — 2-year term",
+    "details": "{year} election Cohort {cohort} 5 seats this year 2-year term",
     "activeMembers": "10 non-permanent members serve at a time; 5 seats rotate each year.",
     "location": "June · UN Headquarters, New York · UN General Assembly",
     "phaseWaiting": "Waiting for election",
@@ -151,13 +151,13 @@
     "currentMemberIneligible": "Permanent or current Security Council members, and countries that served as non-permanent members in the previous year, cannot run.",
     "campaign": "Contribution campaign ({count}/3)",
     "completeVote": "Complete voting",
-    "nextSchedule": "Election schedule: June {year}\nNominations: June 1–14\nCampaign: June 15–24\nVoting: June 25–30 (results on June 30)\nNew members take office: January 1, {startYear}.",
+    "nextSchedule": "Election schedule: June {year}\nNominations: June 114\nCampaign: June 1524\nVoting: June 2530 (results on June 30)\nNew members take office: January 1, {startYear}.",
     "nominationSchedule": "Nominations are open through June 14. Campaigning starts automatically on June 15.",
     "votingSchedule": "Voting starts automatically today; official results are scheduled for June 30.",
     "score": "Score {score}",
     "votes": "{count} votes",
     "contribution": "Contribution {score}",
-    "winners": "Elected members — term January 1, {startYear} to December 31, {endYear}",
+    "winners": "Elected members term January 1, {startYear} to December 31, {endYear}",
     "electedCandidates": "Elected",
     "notElectedCandidates": "Not elected",
     "savedResults": "Election results saved",
@@ -188,10 +188,10 @@
       "statusVeto": "Status: Veto Exercised"
     },
     "totalCountries": "Total {count} countries",
-    "playerVote": "★ YOUR VOTE ({country})",
-    "targetCountry": "⌖ TARGET COUNTRY",
+    "playerVote": "YOUR VOTE ({country})",
+    "targetCountry": "TARGET COUNTRY",
     "bribeTitle": "Bribe {country} ({amount})",
-    "bribeButton": "💰 Bribe ({amount})"
+    "bribeButton": "Bribe ({amount})"
   },
   "duration": {
     "month1": "1 month",
@@ -202,14 +202,14 @@
     "days30": "30 days"
   },
   "notifications": {
-    "bribeErrorTitle": "❌ BRIBE CANNOT BE PROCESSED",
+    "bribeErrorTitle": "BRIBE CANNOT BE PROCESSED",
     "bribeSender": "United Nations Delegation",
     "bribeNeedVote": "Cast your vote on this resolution first so other countries can follow your position.",
     "bribeNoBudgetData": "National treasury data is unavailable to pay the bribe.",
-    "insufficientFundsTitle": "❌ INSUFFICIENT NATIONAL TREASURY",
+    "insufficientFundsTitle": "INSUFFICIENT NATIONAL TREASURY",
     "financeSender": "Ministry of Finance",
     "bribeInsufficientFunds": "Bribing {country} requires {required} NEO. Available treasury: {available} NEO.",
-    "bribeSuccessTitle": "💰 UN RESOLUTION BRIBE SUCCEEDED",
+    "bribeSuccessTitle": "UN RESOLUTION BRIBE SUCCEEDED",
     "bribeSuccess": "{country} now follows your vote ({vote}) on resolution \"{resolution}\". Cost: {cost} NEO."
   },
   "products": {

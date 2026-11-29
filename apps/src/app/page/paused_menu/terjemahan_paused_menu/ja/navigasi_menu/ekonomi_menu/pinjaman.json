@@ -1,48 +1,83 @@
 {
-  "title": "融資・債務",
-  "infoButton": "融資と債務の情報",
+  "title": "融資債務",
+  "infoButton": "融資債務情報",
   "dayUnit": "日",
-  "monthUnit": "か月",
-  "tabs": { "bilateral": "他国", "multilateral": "国際機関", "history": "履歴" },
-  "search": { "placeholder": "貸付国を検索...", "ariaLabel": "貸付国を検索" },
-  "summary": { "debtRatio": "債務対GDP比率", "safeLimit": "安全上限：", "totalDebt": "債務総額" },
-  "institutions": { "imf": "国際通貨基金 (IMF)", "worldBank": "世界銀行" },
-  "bilateral": { "noResults": "検索に一致する国はありません。", "maximum": "融資上限", "gracePeriod": "返済期間", "borrow": "借りる" },
+  "monthUnit": "月",
+  "tabs": {
+    "bilateral": "他国",
+    "multilateral": "国際機関",
+    "history": "履歴"
+  },
+  "search": {
+    "placeholder": "貸付国検索...",
+    "ariaLabel": "貸付国検索"
+  },
+  "summary": {
+    "debtRatio": "債務対GDP比率",
+    "safeLimit": "安全上限：",
+    "totalDebt": "債務総額"
+  },
+  "institutions": {
+    "imf": "国際通貨基金 (IMF)",
+    "worldBank": "世界銀行"
+  },
+  "bilateral": {
+    "noResults": "検索一致国",
+    "maximum": "融資上限",
+    "gracePeriod": "返済期間",
+    "borrow": "借"
+  },
   "institution": {
-    "restrictedBanner": "平均セクター国有化率が50%を超える共産主義国は、IMFと世界銀行から融資を受けられません。",
+    "restrictedBanner": "平均国有化率50%超共産主義国IMF世界銀行融資受",
     "blocked": "申請停止中",
     "available": "現在申請可能",
-    "cooldownRemaining": "{date}に再申請できます",
+    "cooldownRemaining": "{date}再申請",
     "interest": "金利：{percent}%",
     "amount": "融資額",
-    "decreaseAmount": "100万減らす",
-    "setMaximumAmount": "1,500万に設定",
+    "decreaseAmount": "100万減",
+    "setMaximumAmount": "1,500万設定",
     "repaymentTerm": "返済期間",
-    "submit": "融資を申請",
+    "submit": "融資申請",
     "errors": {
-      "restricted": "平均国有化率が50%を超える共産主義国は、IMFと世界銀行に融資を申請できません。",
-      "cooldown": "{date}以降に再度申請できます。",
-      "invalidAmount": "有効な融資額を入力してください。",
-      "maximum": "{institution}の融資上限は{amount} NEOです。",
-      "termRange": "180日から1825日の期間を選択してください。"
+      "restricted": "平均国有化率50%超共産主義国IMF世界銀行融資申請",
+      "cooldown": "{date}以降再度申請",
+      "invalidAmount": "有効融資額入力",
+      "maximum": "{institution}融資上限{amount} NEO",
+      "termRange": "180日1825日期間選択"
     }
   },
   "terms": {
-    "title": "返済期間を選択",
+    "title": "返済期間選択",
     "selected": "選択中",
-    "shortDefault": "6か月",
-    "options": { "sixMonths": "6か月", "nineMonths": "9か月", "oneYear": "1年", "twoYears": "2年", "threeYears": "3年", "fourYears": "4年", "fiveYears": "5年" }
+    "shortDefault": "6月",
+    "options": {
+      "sixMonths": "6月",
+      "nineMonths": "9月",
+      "oneYear": "1年",
+      "twoYears": "2年",
+      "threeYears": "3年",
+      "fourYears": "4年",
+      "fiveYears": "5年"
+    }
   },
   "history": {
     "active": "返済中（{count}）",
     "paid": "完済（{count}）",
-    "emptyActive": "返済中の債務はありません。",
-    "emptyPaid": "完済した融資はありません。",
-    "paymentAria": "{source}からの融資の返済を確認",
-    "headers": { "source": "貸付元", "principal": "元金", "interest": "当初金利", "paid": "返済済み", "penalty": "遅延金", "currentTotal": "現在の合計", "dueDate": "返済期限" }
+    "emptyActive": "返済中債務",
+    "emptyPaid": "完済融資",
+    "paymentAria": "{source}融資返済確認",
+    "headers": {
+      "source": "貸付元",
+      "principal": "元金",
+      "interest": "当初金利",
+      "paid": "返済済",
+      "penalty": "遅延金",
+      "currentTotal": "現在合計",
+      "dueDate": "返済期限"
+    }
   },
   "confirmation": {
-    "title": "融資の確認",
+    "title": "融資確認",
     "source": "融資元",
     "amount": "融資額",
     "interest": "金利",
@@ -51,34 +86,34 @@
     "summary": "融資概要",
     "cashBalance": "国庫残高",
     "outstanding": "未返済総額",
-    "ready": "融資を確定できます",
-    "approvalNote": "承認されると融資額が国庫に加算されます。",
-    "cancel": "キャンセル",
-    "confirm": "融資を確定"
+    "ready": "融資確定",
+    "approvalNote": "承認融資額国庫加算",
+    "cancel": "",
+    "confirm": "融資確定"
   },
   "payment": {
-    "title": "返済の確認",
-    "amountDue": "{amount}を支払います",
+    "title": "返済確認",
+    "amountDue": "{amount}支払",
     "sourceLabel": "融資元：",
-    "insufficientAlert": "国庫の残高が不足しているため、支払いを実行できません。",
-    "insufficient": "融資を全額返済するための資金が不足しています",
-    "payNow": "今すぐ支払う"
+    "insufficientAlert": "国庫残高不足支払実行",
+    "insufficient": "融資全額返済資金不足",
+    "payNow": "今支払"
   },
   "penalties": {
-    "generalTitle": "返済遅延のペナルティ",
-    "detailTitle": "遅延ペナルティの詳細",
-    "loanData": "融資データ",
-    "accumulated": "累積ペナルティ",
+    "generalTitle": "返済遅延",
+    "detailTitle": "遅延詳細",
+    "loanData": "融資",
+    "accumulated": "累積",
     "missed": "延滞期間",
     "general": {
-      "paragraphOne": "返済期限に全額を支払えない場合、システムは国庫から可能な限り返済します。",
-      "paragraphTwo": "残額がある場合は延滞扱いとなり、毎月ペナルティが加算されます。",
-      "paragraphThree": "この計算は二国間融資と多国間融資の両方に適用されます。"
+      "paragraphOne": "返済期限全額支払場合国庫可能限返済",
+      "paragraphTwo": "残額場合延滞扱毎月加算",
+      "paragraphThree": "計算二国間融資多国間融資両方適用"
     }
   },
   "info": {
-    "title": "融資・債務情報",
-    "paragraphOne": "他国や国際機関からの融資は、国庫と国家債務を同時に増やします。各融資には金利と返済期限があるため、承認前に条件を確認してください。",
-    "paragraphTwo": "債務対GDP比率は、総債務と国家経済の規模を比較します。基本の安全上限は60%ですが、有効なボーナスによって変わる場合があります。履歴を確認し、遅延ペナルティを避けるため期限前に返済してください。"
+    "title": "融資債務情報",
+    "paragraphOne": "他国国際機関融資国庫国家債務同時増各融資金利返済期限承認前条件確認",
+    "paragraphTwo": "債務対GDP比率総債務国家経済規模比較基本安全上限60%有効変場合履歴確認遅延避期限前返済"
   }
 }

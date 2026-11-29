@@ -10,7 +10,7 @@
   "rewardClaimed": "Eingelöst",
   "rewardLocked": "Gesperrt",
   "progress": "Fortschritt",
-  "claimedToast": "🎉 Glückwunsch! Belohnung für \"{title}\" eingelöst: {reward}!",
+  "claimedToast": "Glückwunsch! Belohnung für \"{title}\" eingelöst: {reward}!",
   "categories": {
     "all": "Alle Kategorien",
     "kepuasan": "Zufriedenheit & Wohlstand",

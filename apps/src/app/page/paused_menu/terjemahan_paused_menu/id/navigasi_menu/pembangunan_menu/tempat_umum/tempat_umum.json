@@ -2,7 +2,7 @@
   "title": "Tempat Umum & Layanan Publik",
   "ariaLabel": "Kategori tempat umum dan layanan publik",
   "aiSuggestions": {
-    "title": "Rekomendasi & Analisis AI Sektor {sector}",
+    "title": "Rekomendasi & Analisis Strategis Sektor {sector}",
     "subtitle": "Evaluasi kebutuhan dan ketersediaan fasilitas publik",
     "sectionTitle": "Rincian Analisis Fasilitas",
     "itemCount": "{count} fasilitas",
@@ -13,17 +13,35 @@
     "satisfactionIndex": "Indeks Kepuasan · {sector}",
     "perCapitaRatio": "Rasio per Kapita",
     "fulfillment": "Persentase Keterpenuhan",
-    "summarySufficient": "✅ Ketersediaan fasilitas {sector} sangat mencukupi bagi seluruh rakyat.",
-    "summaryLimited": "⚠️ Fasilitas {sector} masih terbatas, perlu pembangunan lebih lanjut.",
-    "summaryCrisis": "🔴 Krisis fasilitas {sector}, tingkat keterpenuhan sangat rendah."
+    "summarySufficient": "Ketersediaan fasilitas {sector} sangat mencukupi bagi seluruh rakyat.",
+    "summaryLimited": " Fasilitas {sector} masih terbatas, perlu pembangunan lebih lanjut.",
+    "summaryCrisis": "Krisis fasilitas {sector}, tingkat keterpenuhan sangat rendah."
   },
   "groups": {
-    "infrastruktur": { "label": "Infrastruktur", "description": "Jaringan transportasi dan fasilitas publik dasar." },
-    "pendidikan": { "label": "Pendidikan", "description": "Fasilitas pembelajaran dari prasekolah hingga pusat penelitian." },
-    "kesehatan": { "label": "Kesehatan", "description": "Sarana medis dan indeks kesehatan masyarakat." },
-    "penegakan_hukum": { "label": "Penegakan Hukum", "description": "Fasilitas keadilan dan keamanan." },
-    "olahraga_hiburan": { "label": "Olahraga & Hiburan", "description": "Fasilitas rekreasi dan olahraga publik." },
-    "komersial": { "label": "Komersial", "description": "Tempat usaha dan perhotelan." }
+    "infrastruktur": {
+      "label": "Infrastruktur",
+      "description": "Jaringan transportasi dan fasilitas publik dasar."
+    },
+    "pendidikan": {
+      "label": "Pendidikan",
+      "description": "Fasilitas pembelajaran dari prasekolah hingga pusat penelitian."
+    },
+    "kesehatan": {
+      "label": "Kesehatan",
+      "description": "Sarana medis dan indeks kesehatan masyarakat."
+    },
+    "penegakan_hukum": {
+      "label": "Penegakan Hukum",
+      "description": "Fasilitas keadilan dan keamanan."
+    },
+    "olahraga_hiburan": {
+      "label": "Olahraga & Hiburan",
+      "description": "Fasilitas rekreasi dan olahraga publik."
+    },
+    "komersial": {
+      "label": "Komersial",
+      "description": "Tempat usaha dan perhotelan."
+    }
   },
   "facilities": {
     "jalur_sepeda": "Jalur Sepeda",
@@ -68,11 +86,11 @@
     "pusat_grosir_tekstil": "Pusat Grosir Tekstil"
   },
   "actions": {
-    "aiSuggestions": "Buka rekomendasi AI fasilitas publik",
+    "aiSuggestions": "Buka rekomendasi strategis fasilitas publik",
     "build": "Bangun {building}",
     "buildingInfo": "Info bangunan",
     "groupInfo": "Informasi {group}",
-    "standardAICapacity": "Kapasitas Standar AI",
+    "standardAICapacity": "Kapasitas Standar Nasional",
     "oneBuilding": "1 Bangunan: {capacity} Jiwa",
     "averageSatisfaction": "Indeks Kepuasan Rata-rata",
     "publicSatisfaction": "Kepuasan Rakyat ({group})",
@@ -95,7 +113,7 @@
     "day": "hari",
     "days": "hari",
     "buildingCount": "Jumlah Bangunan Saat Ini:",
-    "capacityStandard": "Kapasitas Standar AI",
+    "capacityStandard": "Kapasitas Standar Nasional",
     "oneBuildingCapacity": "1 Bangunan: {capacity}",
     "averageSatisfaction": "Indeks Kepuasan Rata-rata",
     "publicSatisfaction": "Kepuasan Rakyat ({group})",

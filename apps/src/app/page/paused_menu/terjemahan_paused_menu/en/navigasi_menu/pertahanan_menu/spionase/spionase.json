@@ -78,11 +78,11 @@
     "close": "Close"
   },
   "report": {
-    "fiscalTitle": "Fiscal Report — {country}",
+    "fiscalTitle": "Fiscal Report {country}",
     "budget": "National Budget",
     "dailyTax": "Estimated Daily Tax Revenue",
     "daily": "day",
-    "militaryTitle": "Military Strength Report — {country}",
+    "militaryTitle": "Military Strength Report {country}",
     "land": "Land",
     "air": "Air",
     "sea": "Sea",

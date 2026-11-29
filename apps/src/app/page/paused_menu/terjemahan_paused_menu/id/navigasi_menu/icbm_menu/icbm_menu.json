@@ -79,7 +79,7 @@
     "quantity": "Kuantitas:",
     "build": "Bangun",
     "days": "{count} hari",
-    "notificationTitle": "🚀 PRODUKSI RUDAL ICBM DIMULAI: {count} Unit",
+    "notificationTitle": "PRODUKSI RUDAL ICBM DIMULAI: {count} Unit",
     "notificationSender": "Komando Strategis Nuklir Nasional",
     "notificationMessage": "Lapor Presiden! Perakitan {count} unit Rudal Balistik Antar-Benua (ICBM) untuk negara {country} resmi dimulai pada {startDate}. Estimasi rampung pada {endDate}.",
     "notificationEffect": "Estimasi Rampung: {date}"
@@ -250,7 +250,7 @@
     "targetResult": "Uji coba peluncuran rudal ICBM strategis {country} berhasil mencapai sasaran latihan di {target}.",
     "diplomacyLabel": "PENURUNAN DIPLOMASI:",
     "relationPenalty": "{country}: -{penalty} poin hubungan",
-    "notificationTitle": "💥 UJI COBA PELUNCURAN ICBM: {target}",
+    "notificationTitle": "UJI COBA PELUNCURAN ICBM: {target}",
     "notificationSender": "Pusat Komando Strategis Nuklir Nasional",
     "notificationMessage": "Presiden dan Panglima Tertinggi! Uji coba peluncuran rudal ICBM strategis {country} telah dilaksanakan pada {date}. Rudal berhasil meluncur dan tepat menghantam {target}. Sisa persediaan rudal ICBM: {count} unit.{neighborSummary}",
     "notificationEffect": "Sisa Rudal ICBM: {count} Unit"

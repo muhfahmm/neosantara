@@ -1,16 +1,16 @@
 {
-  "title": "主要研究フォーカス",
+  "title": "主要研究",
   "subtitle": "研究開発 (R&D)",
-  "activeResearch": "進行中の研究",
-  "completedResearch": "完了した技術",
-  "points": "研究ポイント",
+  "activeResearch": "進行中研究",
+  "completedResearch": "完了技術",
+  "points": "研究",
   "speedUp": "短縮",
   "startResearch": "研究開始",
-  "branchCivilian": "民間・産業",
-  "branchEconomy": "経済・産業研究",
-  "branchMilitary": "軍事・防衛研究",
-  "branchDiplomacy": "外交・諜報研究",
-  "tagEconomy": "生産・税制",
-  "tagMilitary": "装備・サイバー",
-  "tagDiplomacy": "地政学・スパイ"
+  "branchCivilian": "民間産業",
+  "branchEconomy": "経済産業研究",
+  "branchMilitary": "軍事防衛研究",
+  "branchDiplomacy": "外交諜報研究",
+  "tagEconomy": "生産税制",
+  "tagMilitary": "装備",
+  "tagDiplomacy": "地政学"
 }

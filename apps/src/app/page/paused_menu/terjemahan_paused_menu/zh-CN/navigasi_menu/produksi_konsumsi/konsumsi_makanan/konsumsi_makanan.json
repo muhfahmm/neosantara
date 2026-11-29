@@ -10,7 +10,7 @@
   "buildCommodity": "建造{commodity}",
   "satisfactionIndex": "民众满意度指数（食品）",
   "infoTitle": "食品产业与民众消费信息",
-  "infoDescription": "按部门查看食品商品的产量、消费量和净额。点击商品的信息按钮查看详情，或点击添加按钮前往生产菜单。",
+  "infoDescription": "按部门查看食品商品的产量消费量和净额点击商品的信息按钮查看详情，或点击添加按钮前往生产菜单",
   "sectors": {
     "peternakan": "畜牧业",
     "agrikultur": "农业",
@@ -69,7 +69,7 @@
     "buildingsNeeded": "所需建筑",
     "unitCount": "{count}个",
     "conclusion": "AI 结论：",
-    "conclusionText": "为弥补 {deficit} 的缺口并达到至少 +1 的盈余，建议建造 {buildings} 个{label}设施。",
+    "conclusionText": "为弥补 {deficit} 的缺口并达到至少 +1 的盈余，建议建造 {buildings} 个{label}设施",
     "buildButton": "建造 {buildings} 个"
   },
   "bonuses": {
@@ -78,6 +78,6 @@
     "islam": "伊斯兰教加成 {percent}%",
     "fao": "FAO 成员加成 {percent}%",
     "conjunction": "和",
-    "summary": "产量提升{bonuses}。"
+    "summary": "产量提升{bonuses}"
   }
 }

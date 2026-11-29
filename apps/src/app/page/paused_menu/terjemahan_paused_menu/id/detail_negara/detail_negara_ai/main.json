@@ -174,11 +174,11 @@
       },
       "jarah_provinsi": {
         "label": "Jarah Provinsi",
-        "description": "Menjarah provinsi dan meningkatkan ketegangan secara acak 10–30 poin."
+        "description": "Menjarah provinsi dan meningkatkan ketegangan secara acak 1030 poin."
       },
       "intimidasi": {
         "label": "Intimidasi",
-        "description": "Mengintimidasi provinsi dan meningkatkan ketegangan secara acak 10–30 poin."
+        "description": "Mengintimidasi provinsi dan meningkatkan ketegangan secara acak 1030 poin."
       }
     },
     "liberateLabel": "Bebaskan Negara",
@@ -720,7 +720,7 @@
       "militaryInfraBases": "Infrastruktur Militer & Pangkalan ({count} Fasilitas)",
       "basesSuffix": "Pangkalan",
       "underConstruction": "Dalam pembangunan · selesai {date}",
-      "underConstructionDays": " · {days} hari",
+      "underConstructionDays": "· {days} hari",
       "inProduction": "Dalam pembuatan · selesai {date}",
       "inProductionCount": "+{count} dalam pembuatan",
       "inConstructionCount": "+{count} dalam pembangunan",

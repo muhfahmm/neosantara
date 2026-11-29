@@ -7,7 +7,7 @@
     "housingUpgrade": "Verbesserung des öffentlichen Wohnraums",
     "nationalMarket": "Nationaler Markt für günstige Waren"
   },
-  "success": "Die Initiative „{title}“ wurde gestartet! Voraussichtlicher Abschluss: {date}.",
+  "success": "Die Initiative {title} wurde gestartet! Voraussichtlicher Abschluss: {date}.",
   "running": "Läuft",
   "welfareBoost": "Wohlergehensbonus: +{value}%",
   "cost": "Kosten:",

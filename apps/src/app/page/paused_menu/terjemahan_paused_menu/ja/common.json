@@ -1,37 +1,37 @@
 {
   "save": "保存",
-  "cancel": "キャンセル",
-  "yes": "はい",
-  "no": "いいえ",
-  "loading": "読み込み中...",
-  "back": "戻る",
+  "cancel": "",
+  "yes": "",
+  "no": "",
+  "loading": "読込中...",
+  "back": "戻",
   "confirm": "確認",
-  "close": "閉じる",
-  "error": "エラーが発生しました",
+  "close": "閉",
+  "error": "発生",
   "success": "成功",
   "search": "検索...",
-  "infoTitle": "{title} の情報",
+  "infoTitle": "{title} 情報",
   "understand": "了解",
   "errorBoundary": {
-    "title": "NEOSANTARA リカバリーモード",
-    "description": "システム画面の読み込み中に問題が発生しました。ページを再読み込みするか、直接シミュレーションを開始してください。",
-    "startSimulation": "シミュレーション開始",
-    "reload": "再読み込み"
+    "title": "NEOSANTARA",
+    "description": "画面読込中問題発生再読込直接開始",
+    "startSimulation": "開始",
+    "reload": "再読込"
   },
   "rootConfirmModal": {
     "confirm": "確認",
     "understand": "了解",
-    "cancel": "キャンセル"
+    "cancel": ""
   },
   "travelCostPanel": {
     "title": "移動費用",
     "calculating": "計算中...",
-    "barrels": "バレルの石油",
+    "barrels": "石油",
     "stock": "在庫",
     "remaining": "残量",
-    "fallback": "データベースの料金を取得できないため、推定費用を使用しています。",
-    "insufficient": "原油の在庫が不足しています。",
-    "warning": "石油の残量が発電所の日次必要量（{amount}バレル）を下回っています。"
+    "fallback": "料金取得推定費用使用",
+    "insufficient": "原油在庫不足",
+    "warning": "石油残量発電所日次必要量（{amount}）下回"
   },
   "rootConstructionModal": {
     "title": "建設確認",
@@ -42,18 +42,18 @@
     "materialsNeeded": "必要資材",
     "hide": "非表示",
     "show": "表示",
-    "noMaterials": "この建物に必要な資材はありません。",
-    "currentBalance": "現在の国庫残高：",
-    "cancel": "キャンセル",
+    "noMaterials": "建物必要資材",
+    "currentBalance": "現在国庫残高：",
+    "cancel": "",
     "materialShortage": "資材不足",
-    "quantityOverStock": "利用可能上限を超えています",
+    "quantityOverStock": "利用可能上限超",
     "insufficientFunds": "資金不足",
     "startConstruction": "建設開始"
   },
   "rootAISuggestionsModal": {
-    "title": "{sector}セクターのAI推奨および分析",
-    "subtitle": "セクターの需要と状態の評価",
+    "title": "{sector}AI推奨分析",
+    "subtitle": "需要状態評価",
     "itemCount": "{count} 項目",
-    "openItem": "{item} を開く"
+    "openItem": "{item} 開"
   }
 }

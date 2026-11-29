@@ -10,7 +10,7 @@
   "rewardClaimed": "Diraih",
   "rewardLocked": "Terkunci",
   "progress": "Progres",
-  "claimedToast": "🎉 Selamat! Hadiah pencapaian \"{title}\" berhasil diklaim: {reward}!",
+  "claimedToast": "Selamat! Hadiah pencapaian \"{title}\" berhasil diklaim: {reward}!",
   "categories": {
     "all": "Semua Kategori",
     "kepuasan": "Kepuasan & Kesejahteraan",

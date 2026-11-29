@@ -13,17 +13,35 @@
     "satisfactionIndex": "Índice de satisfacción · {sector}",
     "perCapitaRatio": "Proporción per cápita",
     "fulfillment": "Porcentaje de cobertura",
-    "summarySufficient": "✅ Las instalaciones de {sector} son suficientes para la población.",
-    "summaryLimited": "⚠️ Las instalaciones de {sector} son limitadas y requieren más construcciones.",
-    "summaryCrisis": "🔴 Hay una crisis de instalaciones de {sector}, con una cobertura muy baja."
+    "summarySufficient": "Las instalaciones de {sector} son suficientes para la población.",
+    "summaryLimited": " Las instalaciones de {sector} son limitadas y requieren más construcciones.",
+    "summaryCrisis": "Hay una crisis de instalaciones de {sector}, con una cobertura muy baja."
   },
   "groups": {
-    "infrastruktur": { "label": "Infraestructura", "description": "Redes de transporte e instalaciones públicas básicas." },
-    "pendidikan": { "label": "Educación", "description": "Centros educativos desde preescolar hasta centros de investigación." },
-    "kesehatan": { "label": "Salud", "description": "Instalaciones médicas y servicios de salud pública." },
-    "penegakan_hukum": { "label": "Aplicación de la ley", "description": "Instalaciones de justicia y seguridad pública." },
-    "olahraga_hiburan": { "label": "Deportes y entretenimiento", "description": "Instalaciones públicas de recreación y deporte." },
-    "komersial": { "label": "Comercial", "description": "Negocios y establecimientos hoteleros." }
+    "infrastruktur": {
+      "label": "Infraestructura",
+      "description": "Redes de transporte e instalaciones públicas básicas."
+    },
+    "pendidikan": {
+      "label": "Educación",
+      "description": "Centros educativos desde preescolar hasta centros de investigación."
+    },
+    "kesehatan": {
+      "label": "Salud",
+      "description": "Instalaciones médicas y servicios de salud pública."
+    },
+    "penegakan_hukum": {
+      "label": "Aplicación de la ley",
+      "description": "Instalaciones de justicia y seguridad pública."
+    },
+    "olahraga_hiburan": {
+      "label": "Deportes y entretenimiento",
+      "description": "Instalaciones públicas de recreación y deporte."
+    },
+    "komersial": {
+      "label": "Comercial",
+      "description": "Negocios y establecimientos hoteleros."
+    }
   },
   "facilities": {
     "jalur_sepeda": "Carril bici",

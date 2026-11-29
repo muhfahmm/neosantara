@@ -229,7 +229,7 @@
       },
       "gdp": {
         "eligible": "Negara Anda ({country}) masuk 20 besar Netto PDB dunia.",
-        "ineligible": "Negara Anda ({country}) berada di peringkat {rank}; syaratnya peringkat 1–20.",
+        "ineligible": "Negara Anda ({country}) berada di peringkat {rank}; syaratnya peringkat 120.",
         "unknown": "Peringkat PDB negara belum dapat dihitung dari data seluruh negara.",
         "details": "Peringkat Netto PDB: {rank} dari {total} negara."
       },
@@ -273,7 +273,7 @@
     "processingTime": "Waktu Proses:",
     "simulationDays": "{days} Hari Simulasi",
     "estimatedAcceptance": "Estimasi Penerimaan:",
-    "highChance": "Tinggi (65%–90%)",
+    "highChance": "Tinggi (65%90%)",
     "fee": "Biaya Pengajuan:",
     "sending": "Mengirim...",
     "submit": "Kirim Permohonan"

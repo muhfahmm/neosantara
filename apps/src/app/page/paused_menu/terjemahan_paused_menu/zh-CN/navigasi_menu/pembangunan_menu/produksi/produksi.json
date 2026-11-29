@@ -9,8 +9,8 @@
     "recommendation": "建议",
     "totalDeficit": "部门总缺口",
     "totalSurplus": "部门总盈余",
-    "summaryWithDeficit": "{sector}部门有{count}种商品供应不足。选择缺口商品的建议可查看推荐建设数量。",
-    "summaryBalanced": "根据供应量估算，{sector}部门目前满足国内需求。",
+    "summaryWithDeficit": "{sector}部门有{count}种商品供应不足选择缺口商品的建议可查看推荐建设数量",
+    "summaryBalanced": "根据供应量估算，{sector}部门目前满足国内需求",
     "buildingLabels": {
       "air_mineral": "矿泉水工厂",
       "gula": "制糖厂",
@@ -25,12 +25,12 @@
   "tabInfo": "{category}信息",
   "status": {
     "noCard": "没有{building}卡片",
-    "metadataUnavailable": "建筑数据仍在加载，或日期不可用。",
-    "budgetOrMaterials": "建设数量超过可用预算或材料上限（最多{max}）。",
+    "metadataUnavailable": "建筑数据仍在加载，或日期不可用",
+    "budgetOrMaterials": "建设数量超过可用预算或材料上限（最多{max}）",
     "insufficientFunds": "国库资金不足，无法建造{count}个{building}！",
-    "builtInstantly": "✅ 建设成功！已立即建造{count}个{building}。",
-    "scheduled": "✅ 已安排建造{count}个{building}！",
-    "unavailable": "该国家无法使用{building}。"
+    "builtInstantly": "建设成功！已立即建造{count}个{building}",
+    "scheduled": "已安排建造{count}个{building}！",
+    "unavailable": "该国家无法使用{building}"
   },
   "tabs": {
     "kelistrikan": "电力",
@@ -42,13 +42,13 @@
     "olahanPangan": "食品加工"
   },
   "descriptions": {
-    "kelistrikan": "管理发电设施建设。发电能力和燃料供应决定国家电力供应。",
-    "mineral": "建设矿产和能源开采设施，以增加收入并为工业提供材料。",
-    "manufaktur": "发展工厂，将原材料加工成工业产品和材料。",
-    "peternakan": "管理畜牧产品生产，满足民众消费需求。",
-    "agrikultur": "建设农业设施，生产粮食和种植园作物。",
-    "perikanan": "发展捕捞和水产养殖，供应海产品。",
-    "olahanPangan": "建设食品加工设施，将原材料转化为消费品。"
+    "kelistrikan": "管理发电设施建设发电能力和燃料供应决定国家电力供应",
+    "mineral": "建设矿产和能源开采设施，以增加收入并为工业提供材料",
+    "manufaktur": "发展工厂，将原材料加工成工业产品和材料",
+    "peternakan": "管理畜牧产品生产，满足民众消费需求",
+    "agrikultur": "建设农业设施，生产粮食和种植园作物",
+    "perikanan": "发展捕捞和水产养殖，供应海产品",
+    "olahanPangan": "建设食品加工设施，将原材料转化为消费品"
   },
   "grid": {
     "fuelRequired": "需要燃料的发电设施",
@@ -60,7 +60,7 @@
     "fuelDeficit": "（燃料短缺）",
     "rawMaterialDeficit": "（原材料短缺）",
     "travelConsumption": "本月旅行消耗：{amount}桶",
-    "noData": "此类别暂无数据。"
+    "noData": "此类别暂无数据"
   },
   "buildingLabels": {
     "emas": "金矿",
@@ -76,58 +76,58 @@
     "pembangkit_listrik_tenaga_fusi_nuklir": "核聚变电站"
   },
   "bonus": {
-    "buttonTitle": "查看宗教、意识形态、部委、制裁和禁运加成",
-    "title": "宗教、意识形态、部委与制裁加成",
-    "ministryEducation": "食品和自然资源产量加成取决于内阁等级（每级1%）及部长加成。适用于矿产与能源、畜牧业、农业、渔业和食品加工。",
+    "buttonTitle": "查看宗教意识形态部委制裁和禁运加成",
+    "title": "宗教意识形态部委与制裁加成",
+    "ministryEducation": "食品和自然资源产量加成取决于内阁等级（每级1%）及部长加成适用于矿产与能源畜牧业农业渔业和食品加工",
     "educationMinistry": "教育部：",
-    "religionCurrent": "当前宗教：{religion}。",
-    "ideologyCurrent": "当前意识形态：{ideology}。",
-    "noReligion": "没有记录特殊宗教加成。",
-    "noIdeology": "没有记录特殊意识形态加成。",
+    "religionCurrent": "当前宗教：{religion}",
+    "ideologyCurrent": "当前意识形态：{ideology}",
+    "noReligion": "没有记录特殊宗教加成",
+    "noIdeology": "没有记录特殊意识形态加成",
     "faoMembership": "国际组织成员资格（FAO）：",
-    "faoBonus": "畜牧业、农业、渔业和食品加工的全国总产量 +10%。",
+    "faoBonus": "畜牧业农业渔业和食品加工的全国总产量 +10%",
     "faoInactive": "未生效（非联合国粮食及农业组织 FAO 成员）",
-    "noSpecialBonus": "没有特殊加成。",
+    "noSpecialBonus": "没有特殊加成",
     "unavailable": "暂无",
     "religions": {
-      "islam": "矿产与能源、畜牧业、农业、渔业和食品加工中的非黄金自然资源产量 +10%。",
-      "catholic": "联合国国家投票影响力 +10。",
-      "protestant": "商品售价 +5%，商品购买价格优惠5%。",
-      "orthodox": "个人所得税收入 +5%。",
-      "hindu": "人口增长率 +8%。",
-      "buddhist": "环境税收入 +10%。",
-      "jewish": "工厂和矿山建设时间缩短10%；黄金除外。",
-      "shinto": "电力产量 +10%。",
-      "atheism": "科学研究速度 +15%。"
+      "islam": "矿产与能源畜牧业农业渔业和食品加工中的非黄金自然资源产量 +10%",
+      "catholic": "联合国国家投票影响力 +10",
+      "protestant": "商品售价 +5%，商品购买价格优惠5%",
+      "orthodox": "个人所得税收入 +5%",
+      "hindu": "人口增长率 +8%",
+      "buddhist": "环境税收入 +10%",
+      "jewish": "工厂和矿山建设时间缩短10%；黄金除外",
+      "shinto": "电力产量 +10%",
+      "atheism": "科学研究速度 +15%"
     },
     "ideologies": {
-      "democracy": "所有税收收入 +{percent}%。",
-      "monarchy": "军事实力 +15%。",
-      "capitalism": "所有税收收入 +{percent}%。",
-      "socialism": "出生率 +10%。",
+      "democracy": "所有税收收入 +{percent}%",
+      "monarchy": "军事实力 +15%",
+      "capitalism": "所有税收收入 +{percent}%",
+      "socialism": "出生率 +10%",
       "communism": "所有生产线：+{percent}%",
-      "nationalism": "食品生产速度 +10%。",
-      "conservatism": "税收收入 +{percent}%。",
-      "liberalism": "税收收入 +{percent}%。",
-      "authoritarianism": "军事实力 +25%。"
+      "nationalism": "食品生产速度 +10%",
+      "conservatism": "税收收入 +{percent}%",
+      "liberalism": "税收收入 +{percent}%",
+      "authoritarianism": "军事实力 +25%"
     },
     "activeSanctions": "国家 {country} 正受到以下联合国决议影响：",
-    "noSanctions": "国家 {country} 当前未受到联合国制裁或禁运。",
-    "sanctionEffect": "生效中的生产决议效果会累积。受影响行业当前总产量降幅：{percent}%",
-    "nonGoldIncomeEffect": "非黄金收入减少 {percent}%。",
-    "assemblyEmbargo": "经济禁运 — 联合国大会：",
-    "assemblyEmbargoDetail": "{count}项决议生效；每项将矿产与能源（黄金除外）、制造业、畜牧业、农业、渔业和食品加工的产量及非黄金收入降低60%。黄金不受影响。",
-    "economicBlockade": "经济封锁 — 联合国安理会：",
-    "economicBlockadeDetail": "{count}项决议生效；每项将矿产与能源（黄金除外）、制造业、畜牧业、农业、渔业和食品加工的产量降低50%。黄金不受影响。",
-    "navalBlockade": "海上封锁 — 联合国安理会：",
-    "navalBlockadeDetail": "{count}项决议生效；每项将矿产与能源（黄金除外）、制造业、畜牧业、农业、渔业和食品加工的产量降低25%。黄金不受影响。",
-    "fullBlockade": "全面封锁 — 联合国安理会：",
-    "fullBlockadeDetail": "决议生效期间，全球贸易市场、贷款与债务、贸易和合同签署将受到限制。",
-    "sanctionExpiry": "决议结束或到期后，相关影响将自动终止。"
+    "noSanctions": "国家 {country} 当前未受到联合国制裁或禁运",
+    "sanctionEffect": "生效中的生产决议效果会累积受影响行业当前总产量降幅：{percent}%",
+    "nonGoldIncomeEffect": "非黄金收入减少 {percent}%",
+    "assemblyEmbargo": "经济禁运 联合国大会：",
+    "assemblyEmbargoDetail": "{count}项决议生效；每项将矿产与能源（黄金除外）制造业畜牧业农业渔业和食品加工的产量及非黄金收入降低60%黄金不受影响",
+    "economicBlockade": "经济封锁 联合国安理会：",
+    "economicBlockadeDetail": "{count}项决议生效；每项将矿产与能源（黄金除外）制造业畜牧业农业渔业和食品加工的产量降低50%黄金不受影响",
+    "navalBlockade": "海上封锁 联合国安理会：",
+    "navalBlockadeDetail": "{count}项决议生效；每项将矿产与能源（黄金除外）制造业畜牧业农业渔业和食品加工的产量降低25%黄金不受影响",
+    "fullBlockade": "全面封锁 联合国安理会：",
+    "fullBlockadeDetail": "决议生效期间，全球贸易市场贷款与债务贸易和合同签署将受到限制",
+    "sanctionExpiry": "决议结束或到期后，相关影响将自动终止"
   },
   "info": {
     "title": "建筑信息 - {building}",
-    "productionReduction": "生效中的联合国决议使产量降低{percent}%。",
+    "productionReduction": "生效中的联合国决议使产量降低{percent}%",
     "productionElectricityTotal": "总发电量：",
     "productionTotalPerDay": "{building}每日总产量：",
     "productionPerUnit": "单体总产量：",
@@ -154,8 +154,8 @@
     "totalBalance": "净结余（产量 - 消耗）：",
     "deficitFuel": "（燃料短缺）",
     "deficitRawMaterial": "（原材料短缺）",
-    "sector": "打开{sector}行业 →",
-    "productionBonus": "该生产线产量增加{bonuses}。"
+    "sector": "打开{sector}行业",
+    "productionBonus": "该生产线产量增加{bonuses}"
   },
   "confirmation": {
     "title": "确认建设",
@@ -167,7 +167,7 @@
     "materials": "所需材料",
     "hide": "隐藏",
     "show": "显示",
-    "noMaterials": "该建筑不需要材料。",
+    "noMaterials": "该建筑不需要材料",
     "balance": "当前国库：",
     "cancel": "取消",
     "materialShortage": "材料不足",
@@ -187,7 +187,7 @@
   "warning": {
     "emptyMaterials": "材料库存为空",
     "cannotContinue": "以下材料库存为零，无法继续建设{building}：",
-    "clickMaterial": "点击上方材料名称以补充库存（返回相关行业标签）。",
+    "clickMaterial": "点击上方材料名称以补充库存（返回相关行业标签）",
     "closeAndRestock": "关闭并补充库存"
   }
 }

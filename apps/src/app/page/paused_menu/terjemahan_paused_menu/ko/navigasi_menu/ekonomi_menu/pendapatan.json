@@ -14,9 +14,9 @@
     "infoTitle": "국내총생산 정보",
     "infoDescription": "GDP는 {country}의 거시경제 규모를 나타냅니다. 국가는 순 GDP를 기준으로 순위가 매겨집니다.",
     "rankCategories": "국가 순위 구분",
-    "rankRich": "고소득 국가 (1–30위)",
-    "rankDeveloping": "개발도상국 (31–130위)",
-    "rankPoor": "저소득 국가 (131–207위)",
+    "rankRich": "고소득 국가 (130위)",
+    "rankDeveloping": "개발도상국 (31130위)",
+    "rankPoor": "저소득 국가 (131207위)",
     "incomeTitle": "수입",
     "tax": "총 세금",
     "taxDescription": "국가 세금 수입입니다.",
@@ -32,13 +32,13 @@
     "cabinetOutcome": "내각 지출",
     "cabinetOutcomeDescription": "부처와 내각 운영 비용입니다.",
     "netTitle": "순 GDP",
-    "netDescription": "순 GDP = 총수입(세금 + 금 + 상업 + 관광) − 총지출(보조금 + 내각). 양수는 초록색, 음수는 빨간색으로 표시됩니다.",
+    "netDescription": "순 GDP = 총수입(세금 + 금 + 상업 + 관광) 총지출(보조금 + 내각). 양수는 초록색, 음수는 빨간색으로 표시됩니다.",
     "noResults": "\"{query}\" 검색 결과가 없습니다.",
     "you": "내 국가",
     "rank": "순위",
     "country": "국가",
     "netGdp": "순 GDP",
-    "rowBreakdown": "총수입: {totalIncome} NEO (세금: {tax} + 금: {gold} + 상업: {commercial} + 관광: {tourism}) − 총지출: {totalOutcome} NEO = 순액: {net} NEO"
+    "rowBreakdown": "총수입: {totalIncome} NEO (세금: {tax} + 금: {gold} + 상업: {commercial} + 관광: {tourism}) 총지출: {totalOutcome} NEO = 순액: {net} NEO"
   },
   "tabs": {
     "summary": "GDP 요약",

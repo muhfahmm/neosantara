@@ -14,9 +14,9 @@
     "infoTitle": "Informationen zum Bruttoinlandsprodukt",
     "infoDescription": "Das BIP misst die makroökonomische Stärke von {country}. Die Länder werden nach ihrem Netto-BIP sortiert.",
     "rankCategories": "Länderranglisten-Kategorien",
-    "rankRich": "Hoheinkommen (1–30)",
-    "rankDeveloping": "Entwicklungsländer (31–130)",
-    "rankPoor": "Niedrigeinkommen (131–207)",
+    "rankRich": "Hoheinkommen (130)",
+    "rankDeveloping": "Entwicklungsländer (31130)",
+    "rankPoor": "Niedrigeinkommen (131207)",
     "incomeTitle": "Einnahmen",
     "tax": "Gesamtsteuern",
     "taxDescription": "Einnahmen aus nationalen Steuern.",
@@ -32,13 +32,13 @@
     "cabinetOutcome": "Kabinettsausgaben",
     "cabinetOutcomeDescription": "Kosten der Ministerien und des Kabinetts.",
     "netTitle": "Netto-BIP",
-    "netDescription": "Netto-BIP = Gesamteinnahmen (Steuern + Gold + Handel + Tourismus) − Gesamtausgaben (Subventionen + Kabinett). Positive Werte werden grün, negative rot dargestellt.",
+    "netDescription": "Netto-BIP = Gesamteinnahmen (Steuern + Gold + Handel + Tourismus) Gesamtausgaben (Subventionen + Kabinett). Positive Werte werden grün, negative rot dargestellt.",
     "noResults": "Keine Ergebnisse für \"{query}\".",
     "you": "Du",
     "rank": "Rang",
     "country": "Land",
     "netGdp": "Netto-BIP",
-    "rowBreakdown": "Gesamteinnahmen: {totalIncome} NEO (Steuern: {tax} + Gold: {gold} + Handel: {commercial} + Tourismus: {tourism}) − Gesamtausgaben: {totalOutcome} NEO = Netto: {net} NEO"
+    "rowBreakdown": "Gesamteinnahmen: {totalIncome} NEO (Steuern: {tax} + Gold: {gold} + Handel: {commercial} + Tourismus: {tourism}) Gesamtausgaben: {totalOutcome} NEO = Netto: {net} NEO"
   },
   "tabs": {
     "summary": "BIP-Übersicht",

@@ -82,8 +82,8 @@
     "inflationUnit": "التضخم",
     "revocationRisk": "مخاطر الإلغاء",
     "currentAllocationStatus": "حالة التخصيص الحالية",
-    "statusActive": "✓ الدعم نشط",
-    "statusInactive": "✗ غير نشط",
+    "statusActive": "الدعم نشط",
+    "statusInactive": "غير نشط",
     "revokeSubsidy": "إلغاء الدعم",
     "activateSubsidy": "تفعيل الدعم"
   }

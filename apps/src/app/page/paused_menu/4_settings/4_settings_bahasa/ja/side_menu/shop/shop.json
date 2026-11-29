@@ -1,10 +1,10 @@
 {
-  "title": "ゲームショップ",
-  "coins": "NEOアイテム (コイン)",
-  "gems": "GEMSアイテム (宝石)",
-  "premium": "その他のカテゴリー",
+  "title": "",
+  "coins": "NEO ()",
+  "gems": "GEMS (宝石)",
+  "premium": "他",
   "buy": "購入",
   "insufficientFunds": "残高不足",
-  "discounts": "期間限定セール",
+  "discounts": "期間限定",
   "inDevelopment": "開発中"
 }

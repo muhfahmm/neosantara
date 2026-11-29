@@ -63,7 +63,7 @@
     "upgradeButton": "Verbessern auf Lv. {level}",
     "nextEffect": "Nächster Effekt: {effect}",
     "noResults": "Keine passende Forschung für \"{query}\"",
-    "startResearchLevelOne": "Forschung starten — Level 1",
+    "startResearchLevelOne": "Forschung starten Level 1",
     "researchCost": "Forschungskosten",
     "duration": "Dauer",
     "daysUnit": "Tage",
@@ -77,7 +77,7 @@
     "upgradeCost": "Verbesserungskosten",
     "newEffect": "Neuer Effekt (Level {level} +{bonus}%):",
     "upgrade": "Verbessern",
-    "hoursUnit": " Std.",
+    "hoursUnit": "Std.",
     "education": {
       "penalty": "+{value}% Forschungszeit",
       "bonus": "-{value}% Forschungszeit",

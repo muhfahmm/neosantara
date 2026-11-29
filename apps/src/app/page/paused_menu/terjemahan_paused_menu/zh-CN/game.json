@@ -13,58 +13,58 @@
     "tensions": "地区紧张局势"
   },
   "notification": {
-    "gameSaved": "游戏保存成功。",
-    "gameLoaded": "游戏加载成功。",
-    "autosave": "自动保存完成。",
+    "gameSaved": "游戏保存成功",
+    "gameLoaded": "游戏加载成功",
+    "autosave": "自动保存完成",
     "exportFailedTitle": "出口未能完成",
-    "exportFailedStock": "您的 {product} 库存不足（需 {required} 单位，当前仅有 {stock} 单位）。",
+    "exportFailedStock": "您的 {product} 库存不足（需 {required} 单位，当前仅有 {stock} 单位）",
     "importFailedTitle": "进口未能完成",
-    "importFailedBudget": "国库预算不足以进行本次进口。（可用：{available} NEO，需：{required} NEO）。",
+    "importFailedBudget": "国库预算不足以进行本次进口（可用：{available} NEO，需：{required} NEO）",
     "sendTroopsFailedTitle": "派遣部队失败",
-    "sendTroopsFailedBudget": "国库预算不足以派遣维安部队（可用：{available} NEO，需：{required} NEO）。",
+    "sendTroopsFailedBudget": "国库预算不足以派遣维安部队（可用：{available} NEO，需：{required} NEO）",
     "policeOperationFailedTitle": "警察行动失败",
     "sendAidFailedTitle": "运送援助失败",
-    "actionBudgetInsufficient": "国库预算不足以{action}（可用：{available} NEO，需：{required} NEO）。",
+    "actionBudgetInsufficient": "国库预算不足以{action}（可用：{available} NEO，需：{required} NEO）",
     "actionPolice": "资助警察行动",
     "actionAid": "运送援助",
-    "saveGameFailed": "未能保存游戏。",
+    "saveGameFailed": "未能保存游戏",
     "errorOccurred": "发生错误：{error}"
   },
   "requireEmbassy": {
     "title": "需要大使馆",
     "badge": "外交条件",
     "proposingCountry": "提议国家",
-    "description": "报告总统！要正式接受来自 {country} 的贸易关系提议，我国政府必须在该国设有大使馆。",
-    "redirectNotice": "您将被重定向到 {country} 国家详情菜单以建立大使馆。",
+    "description": "报告总统！要正式接受来自 {country} 的贸易关系提议，我国政府必须在该国设有大使馆",
+    "redirectNotice": "您将被重定向到 {country} 国家详情菜单以建立大使馆",
     "openDetail": "打开国家详情"
   },
   "warResultModal": {
     "lossesAria": "军事装备损失明细",
     "lossesTitle": "军事装备损失明细",
-    "noLosses": "未记录军事装备损失。",
+    "noLosses": "未记录军事装备损失",
     "defeatTitle": "战斗失败报告",
     "victoryTitle": "战斗与战争结果报告",
     "militaryAidSuccessTitle": "军事援助成功",
     "militaryAidFailureTitle": "军事援助失败",
-    "militaryAidSuccess": "{target}与来自{supportCountry}的援军成功击退了{attacker}的进攻。与{target}的关系提升了{relationBonus}点。援军损失：{losses}。",
-    "militaryAidFailure": "{target}未能抵挡{attacker}的进攻。接受援助后，与{target}的关系提升了{relationBonus}点。援军损失：{losses}。",
+    "militaryAidSuccess": "{target}与来自{supportCountry}的援军成功击退了{attacker}的进攻与{target}的关系提升了{relationBonus}点援军损失：{losses}",
+    "militaryAidFailure": "{target}未能抵挡{attacker}的进攻接受援助后，与{target}的关系提升了{relationBonus}点援军损失：{losses}",
     "countryFallback": "国家"
   },
   "warOutcomes": {
-    "armyLossTitle": "💥 战斗部队损失（{lossRate}）",
+    "armyLossTitle": "战斗部队损失（{lossRate}）",
     "armyCommandSender": "武装部队司令部（{country}）",
-    "armyLossVictory": "部队在{target}赢得战斗后撤退。战术损失为{lossRate}：{losses}。舰队数据已更新。",
-    "armyLossDefeat": "部队从{target}撤退。已部署部队的损失为{lossRate}：{losses}。国防与安全舰队数据已更新。",
-    "relationsDeclinedTitle": "📉 外交关系下降",
+    "armyLossVictory": "部队在{target}赢得战斗后撤退战术损失为{lossRate}：{losses}舰队数据已更新",
+    "armyLossDefeat": "部队从{target}撤退已部署部队的损失为{lossRate}：{losses}国防与安全舰队数据已更新",
+    "relationsDeclinedTitle": "外交关系下降",
     "foreignMinistrySender": "外交部",
-    "relationsDeclined": "针对{target}的军事行动后，{attacker}与其他国家的外交关系下降了{penalty}点。",
-    "lootAndCasualtiesTitle": "⚠️ 生产储备遭掠夺及人口伤亡（80%）",
-    "lootAndCasualties": "未能阻止{attacker}的侵略！所有国家生产储备均被掠夺至 0。战争伤亡：{lostPopulation} 人（占人口的 {lossPercent}%）。舰队损失：{losses}。",
-    "defenseFailedTitle": "防御失败——生产储备遭掠夺！",
-    "defenseFailed": "国家防御未能抵挡{attacker}的军事侵略。虽避免了全面吞并（存活概率 80%），但所有生产储备均被掠夺至 0。人口影响：{lostPopulation} 人（占人口的 {lossPercent}%）。装备损失详见下方。",
+    "relationsDeclined": "针对{target}的军事行动后，{attacker}与其他国家的外交关系下降了{penalty}点",
+    "lootAndCasualtiesTitle": " 生产储备遭掠夺及人口伤亡（80%）",
+    "lootAndCasualties": "未能阻止{attacker}的侵略！所有国家生产储备均被掠夺至 0战争伤亡：{lostPopulation} 人（占人口的 {lossPercent}%）舰队损失：{losses}",
+    "defenseFailedTitle": "防御失败生产储备遭掠夺！",
+    "defenseFailed": "国家防御未能抵挡{attacker}的军事侵略虽避免了全面吞并（存活概率 80%），但所有生产储备均被掠夺至 0人口影响：{lostPopulation} 人（占人口的 {lossPercent}%）装备损失详见下方",
     "defenseSucceededTitle": "防御成功！",
     "defenseMinistrySender": "国防部",
-    "defenseSucceeded": "国家防卫部队成功击退{attacker}的军事侵略！防卫舰队战斗损失（25%）：{losses}。"
+    "defenseSucceeded": "国家防卫部队成功击退{attacker}的军事侵略！防卫舰队战斗损失（25%）：{losses}"
   },
   "annexedModal": {
     "defaultAttacker": "侵略国",
@@ -72,39 +72,39 @@
     "gameOver": "游戏结束",
     "victimCountry": "受害国",
     "occupyingCountry": "占领国",
-    "description": "{country} 的最后防线已完全沦陷，被 {attacker} 的军事侵略占领。您的国家主权已正式结束，所有领土已被吞并。",
+    "description": "{country} 的最后防线已完全沦陷，被 {attacker} 的军事侵略占领您的国家主权已正式结束，所有领土已被吞并",
     "nextAction": "下一步行动",
-    "restartSameCountry": "重新开始 — 同一国家模拟",
+    "restartSameCountry": "重新开始 同一国家模拟",
     "chooseNewCountry": "选择新国家",
-    "finePrint": "领土吞并结束了您的领导。重新开始将从默认数据恢复国家初始状态。"
+    "finePrint": "领土吞并结束了您的领导重新开始将从默认数据恢复国家初始状态"
   },
   "coupModal": {
     "country": "国家",
     "chooseAction": "选择行动",
-    "restartSameCountry": "重新开始 — 同一国家",
+    "restartSameCountry": "重新开始 同一国家",
     "startDifferentCountry": "选择不同国家开始",
-    "finePrint": "重新开始将清除该国的所有进度并从默认数据重新开始。",
+    "finePrint": "重新开始将清除该国的所有进度并从默认数据重新开始",
     "peringkat": {
       "title": "您已被政变推翻",
       "subtitle": "总统支持率崩盘",
-      "desc": "人民和议会对您的信任已降至零。议会召开紧急会议并一致弹劾了您的总统职务。您的总统任期正式结束。",
+      "desc": "人民和议会对您的信任已降至零议会召开紧急会议并一致弹劾了您的总统职务您的总统任期正式结束",
       "valueLabel": "最终评分:"
     },
     "kepuasan": {
       "title": "人民革命",
       "subtitle": "民众满意度降至零",
-      "desc": "人民不再信任您的政府。大规模抗议演变为全国革命，您被迫辞职。",
+      "desc": "人民不再信任您的政府大规模抗议演变为全国革命，您被迫辞职",
       "valueLabel": "最终满意度:"
     },
     "kesejahteraan": {
       "title": "全面人道主义危机",
       "subtitle": "人民福利指数为零",
-      "desc": "人民生活质量已降至无法忍受的水平。国际机构宣布您的国家进入人道主义紧急状态。",
+      "desc": "人民生活质量已降至无法忍受的水平国际机构宣布您的国家进入人道主义紧急状态",
       "valueLabel": "最终福利:"
     }
   },
   "warningModal": {
-    "criticalBadge": "⚠️ 危急 ⚠️",
+    "criticalBadge": " 危急 ",
     "acknowledge": "我明白了",
     "satisfaction": {
       "title": "民众满意度危机",
@@ -141,7 +141,7 @@
     "searchPlaceholder": "搜索设施...",
     "consumptionPerUnit": "单位消耗:",
     "totalLoad": "总负荷:",
-    "noMatchingFacilities": "没有符合搜索条件的设施。"
+    "noMatchingFacilities": "没有符合搜索条件的设施"
   },
   "selectCountry": {
     "startSimulation": "开始模拟"
@@ -151,28 +151,28 @@
     "ariaLabel": "查看驻扎在{country}的维和部队",
     "combatPower": "战斗力",
     "deployedAt": "派驻日期：{date}",
-    "noData": "暂无该分队的单位详情。",
+    "noData": "暂无该分队的单位详情",
     "close": "关闭维和部队窗口",
     "withdrawButton": "撤回部队",
     "withdrawTitle": "要撤回维和部队吗？",
-    "withdrawMessage": "驻扎在{country}的维和部队将返回本国。是否继续？",
+    "withdrawMessage": "驻扎在{country}的维和部队将返回本国是否继续？",
     "withdrawConfirm": "撤回部队",
     "withdrawCancel": "取消"
   },
   "attackerForces": {
     "movementInfo": "军事调动信息",
     "unitsBrought": "本次进攻调动的单位数量",
-    "notAvailable": "进攻部队数量数据暂不可用。",
+    "notAvailable": "进攻部队数量数据暂不可用",
     "noteTitle": "备注：",
-    "unitsAdjust": "单位数量根据您选择的部署百分比调整。",
-    "deploymentDesc": "{force}为此次行动部署了其舰队的 {percent}%。部署比例在 50% 至 75% 之间随机抽取。",
+    "unitsAdjust": "单位数量根据您选择的部署百分比调整",
+    "deploymentDesc": "{force}为此次行动部署了其舰队的 {percent}%部署比例在 50% 至 75% 之间随机抽取",
     "pbbCoalition": "联合国联合部队",
     "attackingCountry": "进攻国"
   },
-  "embargoBanner": "当禁运决议不再有效时，限制即告结束。当前生效的禁运与制裁将在重新加载页面后消除。",
+  "embargoBanner": "当禁运决议不再有效时，限制即告结束当前生效的禁运与制裁将在重新加载页面后消除",
   "embargoTitle": "访问受经济禁运限制",
-  "embargoCountryDesc": "在经济禁运生效期间，{country}无法进入全球贸易市场或申请国家借贷。",
-  "embargoNotice": "当禁运决议不再有效时，限制即告结束。重新加载页面后，当前适用的禁运和制裁将消失。",
+  "embargoCountryDesc": "在经济禁运生效期间，{country}无法进入全球贸易市场或申请国家借贷",
+  "embargoNotice": "当禁运决议不再有效时，限制即告结束重新加载页面后，当前适用的禁运和制裁将消失",
   "embargoUnderstand": "明白",
   "calendar": {
     "simulationCalendar": "模拟日历",
@@ -181,7 +181,7 @@
     "changeSpeed": "将速度更改为 {speed} 倍",
     "holidayTitle": "国家假日",
     "militaryTitle": "军事与国家安全",
-    "holidayActivated": "总统假期模式已启动！民众正在享受休息时光。",
-    "militaryActivated": "总统信息与积极军事关系。"
+    "holidayActivated": "总统假期模式已启动！民众正在享受休息时光",
+    "militaryActivated": "总统信息与积极军事关系"
   }
 }

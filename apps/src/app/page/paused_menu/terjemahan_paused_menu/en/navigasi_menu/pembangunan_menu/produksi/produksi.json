@@ -28,8 +28,8 @@
     "metadataUnavailable": "Building data is still loading or the date is unavailable.",
     "budgetOrMaterials": "The construction quantity exceeds the available budget or materials (maximum {max}).",
     "insufficientFunds": "The national treasury does not have enough funds to build {count} {building}!",
-    "builtInstantly": "✅ Success! {count} {building} built instantly.",
-    "scheduled": "✅ Construction of {count} {building} has been scheduled!",
+    "builtInstantly": "Success! {count} {building} built instantly.",
+    "scheduled": "Construction of {count} {building} has been scheduled!",
     "unavailable": "{building} is unavailable for this country."
   },
   "tabs": {
@@ -115,13 +115,13 @@
     "noSanctions": "Country {country} is not currently affected by UN sanctions or embargoes.",
     "sanctionEffect": "Effects from active production resolutions are cumulative. Current total production reduction in affected sectors: {percent}%",
     "nonGoldIncomeEffect": "Non-gold income is reduced by {percent}%.",
-    "assemblyEmbargo": "Economic embargo — UN General Assembly:",
+    "assemblyEmbargo": "Economic embargo UN General Assembly:",
     "assemblyEmbargoDetail": "{count} active resolutions; each reduces production by 60% in Minerals & Energy (excluding gold), Manufacturing, Livestock, Agriculture, Fisheries, and Food Processing, as well as non-gold income. Gold is unaffected.",
-    "economicBlockade": "Economic blockade — UN Security Council:",
+    "economicBlockade": "Economic blockade UN Security Council:",
     "economicBlockadeDetail": "{count} active resolutions; each reduces production by 50% in Minerals & Energy (excluding gold), Manufacturing, Livestock, Agriculture, Fisheries, and Food Processing. Gold is unaffected.",
-    "navalBlockade": "Naval blockade — UN Security Council:",
+    "navalBlockade": "Naval blockade UN Security Council:",
     "navalBlockadeDetail": "{count} active resolutions; each reduces production by 25% in Minerals & Energy (excluding gold), Manufacturing, Livestock, Agriculture, Fisheries, and Food Processing. Gold is unaffected.",
-    "fullBlockade": "Full blockade — UN Security Council:",
+    "fullBlockade": "Full blockade UN Security Council:",
     "fullBlockadeDetail": "Access to the Global Trade Market, loans and debt, trade, and contract signing is restricted while the resolution is active.",
     "sanctionExpiry": "Effects end automatically when the resolution ends or expires."
   },
@@ -154,7 +154,7 @@
     "totalBalance": "NET BALANCE (PRODUCTION - CONSUMPTION):",
     "deficitFuel": "(fuel deficit)",
     "deficitRawMaterial": "(raw material deficit)",
-    "sector": "Open {sector} Sector →",
+    "sector": "Open {sector} Sector",
     "productionBonus": "Production in this line is increased by {bonuses}."
   },
   "confirmation": {

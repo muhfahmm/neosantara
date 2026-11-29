@@ -41,7 +41,7 @@
     "unit": "وحدات",
     "people": "أشخاص",
     "person": "شخص",
-    "shortage": "⚠️ لا يزال هناك {count} شخص بلا مأوى (نقص في المساكن). لم يحصل {percent}% من السكان على سكن."
+    "shortage": " لا يزال هناك {count} شخص بلا مأوى (نقص في المساكن). لم يحصل {percent}% من السكان على سكن."
   },
   "info": {
     "day": "يوم",
@@ -96,7 +96,7 @@
     "satisfactionImpact": "الأثر على الرضا:"
   },
   "warning": {
-    "built": "✅ تم البناء بنجاح! تم بناء {count} من {building}.",
+    "built": "تم البناء بنجاح! تم بناء {count} من {building}.",
     "budgetOrMaterials": "عدد المباني يتجاوز الميزانية أو المواد المتاحة (الحد الأقصى {max}).",
     "insufficientFunds": "لا تكفي الخزينة الوطنية لبناء {count} من {building}!",
     "materialTabMissing": "لا توجد علامة تبويب إنتاج مسجلة للمادة {material}.",

@@ -48,7 +48,7 @@
     "krisis": "Buka panel Tanggap Darurat lalu salurkan tindakan penanganan krisis \"{title}\".",
     "populasi": "Buka indikator Kependudukan lalu buat program kebijakan untuk {title}.",
     "default": "Lakukan tindakan \"{title}\" melalui menu terkait untuk menyelesaikan misi ini.",
-    "unitMin": "minimal {target} unit "
+    "unitMin": "minimal {target} unit"
   },
   "missions": {
     "aliansi_pertahanan": {
@@ -808,5 +808,5 @@
     "Tingkat Hubungan": "Tingkat Hubungan",
     "Wilayah Kependudukan": "Wilayah Kependudukan"
   },
-  "claimSuccess": "🎉 Selamat! Hadiah misi \"{title}\" berhasil diklaim: {reward}!"
+  "claimSuccess": "Selamat! Hadiah misi \"{title}\" berhasil diklaim: {reward}!"
 }

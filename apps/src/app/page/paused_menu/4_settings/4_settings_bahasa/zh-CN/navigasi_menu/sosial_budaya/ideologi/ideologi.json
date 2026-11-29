@@ -13,7 +13,7 @@
   "instantCostNotice": "即时推行费用: {cost} NEO",
   "colCountry": "国家",
   "colIdeology": "官方体制",
-  "noData": "暂无意识形态数据。",
+  "noData": "暂无意识形态数据",
   "ideologies": {
     "demokrasi": "民主体制",
     "monarki": "君主体制",
@@ -48,14 +48,14 @@
     "titleInfo": "意识形态政体效能",
     "titleConfirm": "确认调整国家官方意识形态",
     "activeEffects": "当前生效的政体战略加成",
-    "warningText": "重塑国家意识形态纲领需要7天的政局适应期，或拨发紧急财政资金实现政体平稳即时过渡。",
+    "warningText": "重塑国家意识形态纲领需要7天的政局适应期，或拨发紧急财政资金实现政体平稳即时过渡",
     "btnGradual": "渐进过渡转型 (7天)",
     "btnInstant": "闪电立即推行 ({cost} NEO)",
     "btnCancel": "取消"
   },
   "fundsModal": {
     "title": "国家财政资金不足！",
-    "desc": "推行本次闪电政体转型需要储备 {cost} NEO。",
+    "desc": "推行本次闪电政体转型需要储备 {cost} NEO",
     "currentTreasury": "当前国家财政国库余额: {money} NEO",
     "btnTakeLoan": "申请国家贷款",
     "btnClose": "关闭"

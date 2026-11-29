@@ -1,26 +1,26 @@
 {
-  "title": "国家の哲学と政治イデオロギー",
+  "title": "国家哲学政治",
   "tabCountry": "国家体制",
-  "tabWorld": "世界の政治体制",
-  "searchPlaceholder": "イデオロギーや国名を検索...",
-  "sortDefault": "デフォルト順",
+  "tabWorld": "世界政治体制",
+  "searchPlaceholder": "国名検索...",
+  "sortDefault": "順",
   "sortAvailableFirst": "利用可能順",
   "sortAZ": "名称 A-Z",
   "sortZA": "名称 Z-A",
   "currentIdeologyBadge": "現在採用中",
   "scheduledBadge": "体制移行予定",
-  "scheduledFinishNotice": "{days}日後に完了予定 ({date})",
+  "scheduledFinishNotice": "{days}日後完了予定 ({date})",
   "instantCostNotice": "即時移行費用: {cost} NEO",
   "colCountry": "国名",
-  "colIdeology": "公式イデオロギー",
-  "noData": "イデオロギーのデータがありません。",
+  "colIdeology": "公式",
+  "noData": "",
   "ideologies": {
     "demokrasi": "民主主義",
     "monarki": "君主制",
     "kapitalisme": "資本主義",
     "sosialisme": "社会主義",
     "komunisme": "共産主義",
-    "nasionalisme": "ナショナリズム",
+    "nasionalisme": "",
     "konservatisme": "保守主義",
     "liberalisme": "自由主義",
     "otoritarianisme": "権威主義 / 全体主義"
@@ -29,7 +29,7 @@
     "demokrasi": "税収総額: +10%",
     "monarki": "軍事戦闘力: +15%",
     "kapitalisme": "税収総額: +50%",
-    "sosialisme": "出生率ボーナス: +10%",
+    "sosialisme": "出生率: +10%",
     "komunisme": "全産業総合生産力: +10%",
     "nasionalisme": "食料生産量: +10%",
     "konservatisme": "税収総額: +5%",
@@ -37,102 +37,102 @@
     "otoritarianisme": "軍事戦闘力: +25%"
   },
   "infoModal": {
-    "title": "イデオロギー詳細百科",
-    "sectionCharacteristics": "主な体制特徴",
-    "sectionPros": "利点と国家恩恵",
-    "sectionCons": "課題と潜在的リスク",
-    "sectionBonuses": "国家主要戦略ボーナス",
-    "btnClose": "閉じる",
+    "title": "詳細百科",
+    "sectionCharacteristics": "主体制特徴",
+    "sectionPros": "利点国家恩恵",
+    "sectionCons": "課題潜在的",
+    "sectionBonuses": "国家主要戦略",
+    "btnClose": "閉",
     "details": {
       "demokrasi": {
-        "description": "最高権力を国民が持ち、定期的な選挙を通じて行使する政治体制です。",
+        "description": "最高権力国民持定期的選挙通行使政治体制",
         "characteristics": {
-          "first": "複数政党制と市民の自由",
-          "second": "高い公的説明責任",
-          "third": "人権の保護"
+          "first": "複数政党制市民自由",
+          "second": "高公的説明責任",
+          "third": "人権保護"
         }
       },
       "monarki": {
-        "description": "王や女王、または世襲の国家元首が統治する伝統的な政治体制です。",
+        "description": "王女王世襲国家元首統治伝統的政治体制",
         "characteristics": {
-          "first": "家系によって受け継がれる指導体制",
-          "second": "長期的な指導体制の安定",
-          "third": "根強い文化的伝統"
+          "first": "家系受継指導体制",
+          "second": "長期的指導体制安定",
+          "third": "根強文化的伝統"
         }
       },
       "kapitalisme": {
-        "description": "民間の所有者が利益を目的として貿易や産業を管理する経済・政治体制です。",
+        "description": "民間所有者利益目的貿易産業管理経済政治体制",
         "characteristics": {
-          "first": "自由市場と激しい競争",
-          "second": "民間による資産所有",
-          "third": "金銭的な動機に基づく革新"
+          "first": "自由市場激競争",
+          "second": "民間資産所有",
+          "third": "金銭的動機基革新"
         }
       },
       "sosialisme": {
-        "description": "公共の福祉のため、生産と流通の手段を共同で管理する社会・経済体制です。",
+        "description": "公共福祉生産流通手段共同管理社会経済体制",
         "characteristics": {
-          "first": "幅広い社会保障",
-          "second": "経済的な平等",
-          "third": "低価格または無料の公共サービス"
+          "first": "幅広社会保障",
+          "second": "経済的平等",
+          "third": "低価格無料公共"
         }
       },
       "komunisme": {
-        "description": "生産手段の共有を基盤とする、階級のない社会を目指す思想です。",
+        "description": "生産手段共有基盤階級社会目指思想",
         "characteristics": {
-          "first": "国家による全面的な計画経済",
-          "second": "一党制の政府",
-          "third": "物資の共同配分"
+          "first": "国家全面的計画経済",
+          "second": "一党制政府",
+          "third": "物資共同配分"
         }
       },
       "nasionalisme": {
-        "description": "主権、団結、文化、国益を最優先する思想です。",
+        "description": "主権団結文化国益最優先思想",
         "characteristics": {
-          "first": "経済と食料の自立",
-          "second": "国家のアイデンティティへの誇り",
-          "third": "外国からの影響を防ぐ"
+          "first": "経済食料自立",
+          "second": "国家誇",
+          "third": "外国影響防"
         }
       },
       "konservatisme": {
-        "description": "伝統的価値観、法、秩序、確立された制度の維持を重視する考え方です。",
+        "description": "伝統的価値観法秩序確立制度維持重視考方",
         "characteristics": {
-          "first": "文化的・宗教的価値観の安定",
-          "second": "強固な社会秩序",
-          "third": "段階的な変化"
+          "first": "文化的宗教的価値観安定",
+          "second": "強固社会秩序",
+          "third": "段階的変化"
         }
       },
       "liberalisme": {
-        "description": "個人の自由、市民権、友好的な国際関係、自由市場を重視する思想です。",
+        "description": "個人自由市民権友好的国際関係自由市場重視思想",
         "characteristics": {
-          "first": "個人と市場の自由",
-          "second": "グローバル化の推進",
-          "third": "限定的な経済規制"
+          "first": "個人市場自由",
+          "second": "化推進",
+          "third": "限定的経済規制"
         }
       },
       "otoritarianisme": {
-        "description": "有効な野党の監視を受けず、支配者に権力が集中する政治体制です。",
+        "description": "有効野党監視受支配者権力集中政治体制",
         "characteristics": {
-          "first": "中央集権的で断固とした指導",
-          "second": "迅速な資源動員",
-          "third": "厳格な国家規律"
+          "first": "中央集権的断固指導",
+          "second": "迅速資源動員",
+          "third": "厳格国家規律"
         }
       }
     }
   },
   "confirmModal": {
-    "titleInfo": "イデオロギー効果と恩恵",
-    "titleConfirm": "国家体制の変革確認",
-    "activeEffects": "現在有効な体制ボーナス",
-    "warningText": "国家指導方針の転換には7日間の政治的適応期間、または政権安定のための即時断行予算が必要です。",
+    "titleInfo": "効果恩恵",
+    "titleConfirm": "国家体制変革確認",
+    "activeEffects": "現在有効体制",
+    "warningText": "国家指導方針転換7日間政治的適応期間政権安定即時断行予算必要",
     "btnGradual": "段階的移行 (7日間)",
     "btnInstant": "即時移行 ({cost} NEO)",
-    "btnCancel": "キャンセル"
+    "btnCancel": ""
   },
   "fundsModal": {
     "title": "国庫資金不足！",
-    "desc": "即時体制改革には {cost} NEO の資金が必要です。",
-    "currentTreasury": "現在の国庫残高: {money} NEO",
-    "btnTakeLoan": "国家借款を受ける",
-    "btnClose": "閉じる"
+    "desc": "即時体制改革 {cost} NEO 資金必要",
+    "currentTreasury": "現在国庫残高: {money} NEO",
+    "btnTakeLoan": "国家借款受",
+    "btnClose": "閉"
   },
-  "noSpecificBonus": "特定のボーナスなし"
+  "noSpecificBonus": "特定"
 }

@@ -11,12 +11,12 @@
   "attacker": "进攻方",
   "target": "目标方",
   "time": "时间",
-  "openConstruction": "打开建设 / 政策菜单 →",
-  "openCountry": "查看国家概况 →",
-  "openOperation": "查看军事行动详情 →",
+  "openConstruction": "打开建设 / 政策菜单",
+  "openCountry": "查看国家概况",
+  "openOperation": "查看军事行动详情",
   "unOperationTitle": "联合国联合行动特遣部队",
-  "noUnMembers": "当前行动暂无安理会成员国参与。",
-  "unParticipantsNotice": "点击查看参与行动的 {count} 个联合国安理会理事国。",
+  "noUnMembers": "当前行动暂无安理会成员国参与",
+  "unParticipantsNotice": "点击查看参与行动的 {count} 个联合国安理会理事国",
   "mapUpdatedAnnexation": "地图已更新：{target} 的领土色块已调整为 {attacker} 属国颜色！",
   "assetLootTransfer": "资产划转：国库 +{cash} NEO 且所有资源全数缴获",
   "categories": {
@@ -56,15 +56,15 @@
     "update_geopolitik": "地缘战略动态"
   },
   "contents": {
-    "pakta_non_agresi": "在地缘政治局势发展中，{actor} 与 {partner} 正式达成互不侵犯条约，以有效缓解双边紧张局势。",
-    "aliansi_pertahanan": "{actor} 与 {partner} 缔结共同防御同盟，标志着区域安全架构发生深刻调整。",
-    "perjanjian_dagang": "{actor} 与 {partner} 正式签署双边经贸协定，旨在全方位深化两国经济合作。",
-    "kontrak_penelitian": "{actor} 与 {partner} 联合启动重大前沿科技研究合作，促进双方尖端技术共享。",
-    "sanksi_ekonomi": "鉴于双边对立升级，{actor} 正式对 {partner} 实施严厉的单边经济制裁措施。",
-    "krisis_ekonomi": "{actor} 当前正遭遇严峻的国家财政承压，政府已启动全面紧急财政审查程序。",
-    "pajak_baru": "{actor} 正式发布全新国家税收调整法令，作为国家长远经济战略的重要一环。",
-    "program_nuklir": "{actor} 正式向外界宣布启动国家级战略核力量研发工程。",
+    "pakta_non_agresi": "在地缘政治局势发展中，{actor} 与 {partner} 正式达成互不侵犯条约，以有效缓解双边紧张局势",
+    "aliansi_pertahanan": "{actor} 与 {partner} 缔结共同防御同盟，标志着区域安全架构发生深刻调整",
+    "perjanjian_dagang": "{actor} 与 {partner} 正式签署双边经贸协定，旨在全方位深化两国经济合作",
+    "kontrak_penelitian": "{actor} 与 {partner} 联合启动重大前沿科技研究合作，促进双方尖端技术共享",
+    "sanksi_ekonomi": "鉴于双边对立升级，{actor} 正式对 {partner} 实施严厉的单边经济制裁措施",
+    "krisis_ekonomi": "{actor} 当前正遭遇严峻的国家财政承压，政府已启动全面紧急财政审查程序",
+    "pajak_baru": "{actor} 正式发布全新国家税收调整法令，作为国家长远经济战略的重要一环",
+    "program_nuklir": "{actor} 正式向外界宣布启动国家级战略核力量研发工程",
     "toastTitle": "突发地缘快讯！",
-    "openMenu": "查看详情 →"
+    "openMenu": "查看详情"
   }
 }

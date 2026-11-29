@@ -1,184 +1,184 @@
 {
-  "unavailable": "データがありません",
+  "unavailable": "",
   "city": "都市",
   "capital": "首都",
   "annexedProvinceName": "{name}州",
-  "originalTerritory": "元の領土: {country}",
-  "ideology": "イデオロギー",
+  "originalTerritory": "元領土: {country}",
+  "ideology": "",
   "religion": "宗教",
   "relation": "関係",
   "tension": "緊張度",
-  "demonstrationChance": "デモ {value}%",
+  "demonstrationChance": "{value}%",
   "rebellionChance": "反乱 {value}%",
-  "referendumPending": "住民投票は{date}まで実施中",
-  "referendumFailed": "住民投票の結果を処理できませんでした",
+  "referendumPending": "住民投票{date}実施中",
+  "referendumFailed": "住民投票結果処理",
   "tabs": {
     "general": "一般情報",
     "geopolitics": "地政学",
     "military": "軍事作戦",
-    "constructionProgress": "建設の進捗"
+    "constructionProgress": "建設進捗"
   },
   "tensionLevels": {
-    "veryStable": "非常に安定",
+    "veryStable": "非常安定",
     "stable": "安定",
     "neutral": "中立",
     "hot": "緊張",
-    "veryHot": "非常に緊張"
+    "veryHot": "非常緊張"
   },
   "actions": {
     "embassyBuilding": "建設中",
-    "destroyEmbassy": "大使館を閉鎖",
-    "buildEmbassy": "大使館を建設",
+    "destroyEmbassy": "大使館閉鎖",
+    "buildEmbassy": "大使館建設",
     "ratifying": "批准中",
     "nonAggressionPact": "不可侵条約",
-    "endNonAggressionPact": "不可侵条約を終了",
+    "endNonAggressionPact": "不可侵条約終了",
     "defenseAlliance": "防衛同盟",
-    "endDefenseAlliance": "防衛同盟を終了",
+    "endDefenseAlliance": "防衛同盟終了",
     "trade": "貿易協定",
-    "endTrade": "貿易関係を終了",
+    "endTrade": "貿易関係終了",
     "researchContract": "研究契約",
-    "endResearchContract": "研究契約を終了",
-    "sendTroops": "部隊を派遣",
-    "callAlly": "同盟国を呼ぶ",
-    "imposeSanction": "制裁を科す",
-    "removeSanction": "制裁を解除",
-    "giveTroops": "部隊を提供",
-    "giveGift": "贈り物を贈る",
-    "improveRelation": "関係を改善",
-    "requestHelp": "支援を要請",
-    "transferTerritory": "領土を譲渡",
-    "attack": "国を攻撃",
-    "espionage": "スパイ活動",
+    "endResearchContract": "研究契約終了",
+    "sendTroops": "部隊派遣",
+    "callAlly": "同盟国呼",
+    "imposeSanction": "制裁科",
+    "removeSanction": "制裁解除",
+    "giveTroops": "部隊提供",
+    "giveGift": "贈物贈",
+    "improveRelation": "関係改善",
+    "requestHelp": "支援要請",
+    "transferTerritory": "領土譲渡",
+    "attack": "国攻撃",
+    "espionage": "活動",
     "sabotage": "破壊工作",
     "nuclearWar": "核戦争",
-    "coup": "クーデターを起こす",
-    "requestAttack": "攻撃を要請",
+    "coup": "起",
+    "requestAttack": "攻撃要請",
     "insult": "侮辱"
   },
   "tooltips": {
-    "diplomacyBlocked": "二国間戦争中または国連の禁輸措置中は外交行動を実行できません。",
-    "tradeIdeologyRestricted": "共産主義または社会主義の国とは貿易協定を結べません。",
-    "attackInProgress": "{country}への攻撃はすでに進行中です"
+    "diplomacyBlocked": "二国間戦争中国連禁輸措置中外交行動実行",
+    "tradeIdeologyRestricted": "共産主義社会主義国貿易協定結",
+    "attackInProgress": "{country}攻撃進行中"
   },
   "common": {
-    "cancel": "キャンセル",
+    "cancel": "",
     "confirm": "確認",
-    "close": "閉じる"
+    "close": "閉"
   },
   "embassy": {
-    "otherContinent": "その他",
-    "buildTitle": "大使館建設の確認",
-    "buildConfirm": "大使館を建設",
+    "otherContinent": "他",
+    "buildTitle": "大使館建設確認",
+    "buildConfirm": "大使館建設",
     "insufficientBudget": "予算不足",
-    "buildPromptPrefix": "次の国に大使館を建設しますか：",
-    "buildCostIn": "建設費用は",
-    "is": "です",
-    "withBuildTime": "建設期間は",
-    "days": "日です",
-    "currentBudget": "現在の国家予算：",
-    "afterBuildBudget": "建設後の予算：",
-    "destroyTitle": "大使館閉鎖の確認",
-    "destroyConfirm": "大使館を閉鎖",
-    "destroyPrompt": "{country}の大使館を閉鎖しますか？この操作は取り消せません。",
-    "destroyPromptPrefix": "次の国の大使館を閉鎖しますか：",
-    "cannotUndo": "この操作は取り消せません。",
-    "relationReqTitle": "大使館を建設できません",
+    "buildPromptPrefix": "次国大使館建設：",
+    "buildCostIn": "建設費用",
+    "is": "",
+    "withBuildTime": "建設期間",
+    "days": "日",
+    "currentBudget": "現在国家予算：",
+    "afterBuildBudget": "建設後予算：",
+    "destroyTitle": "大使館閉鎖確認",
+    "destroyConfirm": "大使館閉鎖",
+    "destroyPrompt": "{country}大使館閉鎖？操作取消",
+    "destroyPromptPrefix": "次国大使館閉鎖：",
+    "cannotUndo": "操作取消",
+    "relationReqTitle": "大使館建設",
     "understood": "了解",
-    "relationReqPrefix": "大使館を建設するには、",
-    "relationReqMid": "との関係値が少なくとも",
-    "relationReqSuffix": "必要です。現在の関係値："
+    "relationReqPrefix": "大使館建設",
+    "relationReqMid": "関係値少",
+    "relationReqSuffix": "必要現在関係値："
   },
   "pact": {
-    "destroyTitle": "不可侵条約終了の確認",
-    "destroyPromptPrefix": "本当に",
-    "destroyPromptSuffix": "との不可侵条約を終了しますか？外交関係に影響する可能性があります。",
-    "destroyConfirm": "条約を終了",
-    "buildTitle": "不可侵条約の確認",
-    "buildPromptPrefix": "次の国に不可侵条約を提案しますか：",
-    "buildDescription": "承認されると、この条約により両国は合意した期間、互いに攻撃しないことを約束します。",
-    "buildConfirm": "条約を締結"
+    "destroyTitle": "不可侵条約終了確認",
+    "destroyPromptPrefix": "本当",
+    "destroyPromptSuffix": "不可侵条約終了？外交関係影響可能性",
+    "destroyConfirm": "条約終了",
+    "buildTitle": "不可侵条約確認",
+    "buildPromptPrefix": "次国不可侵条約提案：",
+    "buildDescription": "承認条約両国合意期間互攻撃約束",
+    "buildConfirm": "条約締結"
   },
   "alliance": {
-    "buildTitle": "防衛同盟の確認",
-    "buildPromptPrefix": "次の国と防衛同盟を提案しますか：",
-    "buildPromptSuffix": "承認された場合、攻撃を受けた際に両国が互いに支援します。",
-    "buildConfirm": "同盟を提案",
-    "destroyTitle": "防衛同盟終了の確認",
-    "destroyPromptPrefix": "本当に",
-    "destroyPromptSuffix": "との防衛同盟を終了しますか？今後の軍事支援に影響する可能性があります。",
-    "destroyConfirm": "同盟を終了"
+    "buildTitle": "防衛同盟確認",
+    "buildPromptPrefix": "次国防衛同盟提案：",
+    "buildPromptSuffix": "承認場合攻撃受際両国互支援",
+    "buildConfirm": "同盟提案",
+    "destroyTitle": "防衛同盟終了確認",
+    "destroyPromptPrefix": "本当",
+    "destroyPromptSuffix": "防衛同盟終了？今後軍事支援影響可能性",
+    "destroyConfirm": "同盟終了"
   },
   "trade": {
-    "buildTitle": "貿易協定の確認",
-    "buildPromptPrefix": "次の国に貿易協定を提案しますか：",
-    "buildPromptSuffix": "承認されると、両国間に貿易ルートが開設されます。",
-    "buildConfirm": "協定を締結",
-    "destroyTitle": "貿易関係終了の確認",
-    "destroyPromptPrefix": "本当に",
-    "destroyPromptSuffix": "との貿易関係を終了しますか？パートナーメニューから再開できます。",
-    "destroyConfirm": "関係を終了"
+    "buildTitle": "貿易協定確認",
+    "buildPromptPrefix": "次国貿易協定提案：",
+    "buildPromptSuffix": "承認両国間貿易開設",
+    "buildConfirm": "協定締結",
+    "destroyTitle": "貿易関係終了確認",
+    "destroyPromptPrefix": "本当",
+    "destroyPromptSuffix": "貿易関係終了？再開",
+    "destroyConfirm": "関係終了"
   },
   "research": {
-    "destroyTitle": "研究契約終了の確認",
-    "destroyPromptPrefix": "本当に",
-    "destroyPromptSuffix": "との研究契約を終了しますか？研究協力も終了します。",
-    "destroyConfirm": "契約を終了",
-    "buildTitle": "研究契約の確認",
-    "buildPromptPrefix": "次の国と研究契約を開始しますか：",
-    "buildPromptMid": "この協力により、国内研究の所要期間が",
-    "buildPromptSuffix": "短縮されます。",
-    "buildConfirm": "契約を開始"
+    "destroyTitle": "研究契約終了確認",
+    "destroyPromptPrefix": "本当",
+    "destroyPromptSuffix": "研究契約終了？研究協力終了",
+    "destroyConfirm": "契約終了",
+    "buildTitle": "研究契約確認",
+    "buildPromptPrefix": "次国研究契約開始：",
+    "buildPromptMid": "協力国内研究所要期間",
+    "buildPromptSuffix": "短縮",
+    "buildConfirm": "契約開始"
   },
   "sendTroops": {
-    "title": "部隊派遣の確認",
-    "promptPrefix": "次の国に部隊を派遣します：",
-    "promptSuffix": "この行動は外交関係に影響し、軍事的な反応を招く可能性があります。",
-    "confirm": "部隊を派遣"
+    "title": "部隊派遣確認",
+    "promptPrefix": "次国部隊派遣：",
+    "promptSuffix": "行動外交関係影響軍事的反応招可能性",
+    "confirm": "部隊派遣"
   },
   "callAlly": {
-    "title": "同盟国への支援要請の確認",
-    "promptPrefix": "次の国との戦闘で同盟国に支援を要請しますか：",
-    "promptSuffix": "同盟国は軍事支援やその他の援助を送る場合があります。",
-    "confirm": "同盟国に要請"
+    "title": "同盟国支援要請確認",
+    "promptPrefix": "次国戦闘同盟国支援要請：",
+    "promptSuffix": "同盟国軍事支援他援助送場合",
+    "confirm": "同盟国要請"
   },
   "sanction": {
-    "title": "制裁実施の確認",
-    "promptPrefix": "次の国に制裁を実施します：",
-    "promptMid": "制裁を科すと、この国との外交関係が低下します",
-    "currentNetBalance": "現在の純収支",
-    "impactPerSanction": "制裁ごとの影響",
-    "afterSanctionNetBalance": "制裁後の純収支",
-    "confirm": "制裁を実施"
+    "title": "制裁実施確認",
+    "promptPrefix": "次国制裁実施：",
+    "promptMid": "制裁科国外交関係低下",
+    "currentNetBalance": "現在純収支",
+    "impactPerSanction": "制裁影響",
+    "afterSanctionNetBalance": "制裁後純収支",
+    "confirm": "制裁実施"
   },
   "province": {
     "actionOptions": {
       "beri_kemerdekaan": {
-        "label": "独立を認める",
-        "description": "併合を終了し、この地域の独立を回復します。"
+        "label": "独立認",
+        "description": "併合終了地域独立回復"
       },
       "tugaskan_misionaris": {
-        "label": "宣教師を派遣",
-        "description": "地域の多数派宗教を自国の宗教に変更します。国際宗教宣教の研究により成功率が上がります。"
+        "label": "宣教師派遣",
+        "description": "地域多数派宗教自国宗教変更国際宗教宣教研究成功率上"
       },
       "wajibkan_pajak": {
-        "label": "納税を義務化",
-        "description": "税を課し、州予算を3%増加させ、自国のプラスの純現金収支を3%増加させます。"
+        "label": "納税義務化",
+        "description": "税課州予算3%増加自国純現金収支3%増加"
       },
       "kirim_bantuan": {
-        "label": "支援を送る",
-        "description": "州の生産部門から支援を選びます。緊張度を最大25ポイント下げ、緊張度が0でも送ることができます。"
+        "label": "支援送",
+        "description": "州生産部門支援選緊張度最大25下緊張度0送"
       },
       "tanamkan_ideologi": {
-        "label": "イデオロギーを浸透させる",
-        "description": "この州に自国のイデオロギーを浸透させます。イデオロギー普及の研究により成功率が上がります。"
+        "label": "浸透",
+        "description": "州自国浸透普及研究成功率上"
       },
       "jarah_provinsi": {
-        "label": "州を略奪",
-        "description": "州を略奪し、緊張度をランダムに10～30ポイント上昇させます。"
+        "label": "州略奪",
+        "description": "州略奪緊張度10～30上昇"
       },
       "intimidasi": {
         "label": "威圧",
-        "description": "州を威圧し、緊張度をランダムに10～30ポイント上昇させます。"
+        "description": "州威圧緊張度10～30上昇"
       }
     },
     "liberateLabel": "Liberate Country",
@@ -211,138 +211,138 @@
     "sendAid": "Send Aid"
   },
   "geopolitics": {
-    "requestHelpTitle": "支援要請の確認",
-    "requestHelpConfirm": "要請する",
-    "requestHelpPromptPrefix": "次の国に支援を要請しますか：",
-    "requestHelpPromptSuffix": "支援には軍事・経済・人道的な援助が含まれる場合があります。",
-    "aidRequestInProgressTitle": "支援要請を処理中",
-    "aidRequestInProgressMessage": "{country}への支援要請を処理中か、支援がすでに向かっています。到着するまで、この国への再要請はお待ちください。",
-    "aidRelationTooLowTitle": "関係が不十分です",
-    "aidRelationTooLowMessage": "{country}との関係は現在{relation}/100です。支援を要請するには、関係を41以上にする必要があります。",
-    "giveTerritoryTitle": "領土譲渡の確認",
+    "requestHelpTitle": "支援要請確認",
+    "requestHelpConfirm": "要請",
+    "requestHelpPromptPrefix": "次国支援要請：",
+    "requestHelpPromptSuffix": "支援軍事経済人道的援助含場合",
+    "aidRequestInProgressTitle": "支援要請処理中",
+    "aidRequestInProgressMessage": "{country}支援要請処理中支援向到着国再要請待",
+    "aidRelationTooLowTitle": "関係不十分",
+    "aidRelationTooLowMessage": "{country}関係現在{relation}/100支援要請関係41以上必要",
+    "giveTerritoryTitle": "領土譲渡確認",
     "recipient": "譲渡先",
-    "noAnnexedTerritories": "併合した領土はありません",
-    "territoryTransferError": "領土を譲渡できません。引き続き支配していることを確認してください。",
+    "noAnnexedTerritories": "併合領土",
+    "territoryTransferError": "領土譲渡引続支配確認",
     "give": "譲渡",
-    "improveRelationTitle": "外交関係の改善",
+    "improveRelationTitle": "外交関係改善",
     "targetCountry": "対象国",
-    "giveAidPrefix": "支援として",
-    "to": "を次の国へ",
-    "every10kNeo": "10,000ごとに",
-    "level": "レベル",
-    "relationLower": "関係が改善",
+    "giveAidPrefix": "支援",
+    "to": "次国",
+    "every10kNeo": "10,000",
+    "level": "",
+    "relationLower": "関係改善",
     "yourNeoBudget": "NEO予算",
-    "inputAidNominal": "支援額を入力 (NEO)",
-    "inputAidPlaceholder": "NEO金額を入力（10,000単位）",
+    "inputAidNominal": "支援額入力 (NEO)",
+    "inputAidPlaceholder": "NEO金額入力（10,000単位）",
     "max": "最大",
-    "relationCalcTitle": "関係改善の計算",
+    "relationCalcTitle": "関係改善計算",
     "current": "現在",
     "afterGiving": "支援後",
-    "insufficientNeoBudget": "NEO予算が不足しています",
+    "insufficientNeoBudget": "NEO予算不足",
     "available": "利用可能",
-    "minAidWarning": "関係レベル1つにつき、最低10,000 NEOの支援が必要です。",
-    "maxRelationReached": "この国との関係は最大値（100）に達しています。",
+    "minAidWarning": "関係1最低10,000 NEO支援必要",
+    "maxRelationReached": "国関係最大値（100）達",
     "improve": "改善",
-    "giveGiftTitle": "資源の贈呈",
+    "giveGiftTitle": "資源贈呈",
     "recipientCountry": "受取国",
-    "sendCommodityAidPrefix": "次の国への資源支援：",
-    "every10kValue": "資源価値が",
+    "sendCommodityAidPrefix": "次国資源支援：",
+    "every10kValue": "資源価値",
     "commodityValue": "相当",
-    "willIncrease": "ごとに",
-    "relationLevel": "関係レベルが上昇",
-    "availableCommodityStock": "利用可能な資源在庫",
+    "willIncrease": "",
+    "relationLevel": "関係上昇",
+    "availableCommodityStock": "利用可能資源在庫",
     "unit": "単位",
     "unitLower": "単位",
-    "selectCommodityProduct": "資源を選択",
+    "selectCommodityProduct": "資源選択",
     "commodityAmount": "資源量（単位）",
-    "insufficientCommodityStock": "資源在庫が不足しています",
-    "giveGift": "贈呈する",
-    "giveTroopsTitle": "軍事部隊の支援を送る",
+    "insufficientCommodityStock": "資源在庫不足",
+    "giveGift": "贈呈",
+    "giveTroopsTitle": "軍事部隊支援送",
     "ally": "同盟国",
     "militaryPower": "軍事力",
     "you": "自国",
-    "transferAid": "支援を移転",
+    "transferAid": "支援移転",
     "army": "陸軍",
     "navy": "海軍",
     "airForce": "空軍",
-    "totalUnitsToSend": "送信する部隊の合計",
-    "processing": "処理中…",
-    "resetAll": "すべてリセット",
-    "commodityGiftSummary": "{country}への資源支援は、資源価値{threshold}ごとに関係レベルを1上昇させます。",
+    "totalUnitsToSend": "送信部隊合計",
+    "processing": "処理中",
+    "resetAll": "",
+    "commodityGiftSummary": "{country}資源支援資源価値{threshold}関係1上昇",
     "stock": "在庫",
     "estimatedDiplomaticValue": "推定外交価値（{quantity} × {unitValue}）",
-    "giftBelowThreshold": "現在の資源価値（{value}）は、関係を1レベル上げる最低値{threshold}に達していません。",
-    "globalEffectAllCountries": "すべての国への全体効果：",
-    "relationIncreasePerCountry": "各国の関係レベル +{levels}",
-    "relationAmountRemainder": "{amount} NEOで関係レベルが+{levels}上がります（残りの{remainder} NEOは加算されません）。",
-    "improveRelationSummary": "{country}に{amount} NEOを提供すると、関係レベルが1上昇します。",
-    "transferSuccessToast": "{units}部隊を{country}に移転しました。関係が+{bonus}改善しました。",
-    "yourStock": "自国の在庫",
-    "currentAllyForces": "同盟国の現在の部隊",
-    "remainingAllySlots": "同盟国の{infrastructure}残り収容数",
-    "slotsRemaining": "残り{count}枠",
+    "giftBelowThreshold": "現在資源価値（{value}）関係1上最低値{threshold}達",
+    "globalEffectAllCountries": "国全体効果：",
+    "relationIncreasePerCountry": "各国関係 +{levels}",
+    "relationAmountRemainder": "{amount} NEO関係+{levels}上（残{remainder} NEO加算）",
+    "improveRelationSummary": "{country}{amount} NEO提供関係1上昇",
+    "transferSuccessToast": "{units}部隊{country}移転関係+{bonus}改善",
+    "yourStock": "自国在庫",
+    "currentAllyForces": "同盟国現在部隊",
+    "remainingAllySlots": "同盟国{infrastructure}残収容数",
+    "slotsRemaining": "残{count}枠",
     "usedCapacity": "使用中",
-    "decreaseUnits": "{count}ユニット減らす",
-    "increaseUnits": "{count}ユニット増やす",
-    "infrastructureFull": "{country}の{infrastructure}は満員です。同盟国は新しい部隊を受け入れるため、施設を増設する必要があります。",
+    "decreaseUnits": "{count}減",
+    "increaseUnits": "{count}増",
+    "infrastructureFull": "{country}{infrastructure}満員同盟国新部隊受入施設増設必要",
     "relationTiers": {
-      "sangat_buruk": "非常に悪い",
-      "buruk": "悪い",
+      "sangat_buruk": "非常悪",
+      "buruk": "悪",
       "netral": "中立",
       "baik": "良好",
-      "sangat_baik": "非常に良好"
+      "sangat_baik": "非常良好"
     }
   },
   "military": {
-    "attackInProgressTitle": "攻撃作戦が進行中",
-    "attackInProgressPrefix": "自国は現在、次の国に対して軍事作戦を実施しています：",
-    "attackInProgressMid": "この作戦が終了するまで、同じ国への二度目の攻撃は実行できません。",
-    "attackInProgressSub": "戦争の結果が確定するまで待ち、進行中の作戦を終了する操作を選択してください。",
-    "attackBlockedTitle": "攻撃を開始できません",
-    "selfAttackPrefix": "対象国の",
-    "selfAttackSuffix": "は自国です。自国を攻撃することはできません。",
-    "pactAttackPrefix": "次の国を攻撃できません：",
-    "pactAttackMid": "その国は現在、自国との",
-    "pactAttackSuffix": "を締結しています。",
-    "pactAttackNote": "攻撃前に国の詳細メニューから不可侵条約を終了してください。",
-    "coupTitle": "クーデター開始の確認",
-    "coupPromptPrefix": "次の国でクーデターを実行しますか：",
-    "coupPromptSuffix": "政府の安定を大きく損なう危険のある秘密作戦です。",
+    "attackInProgressTitle": "攻撃作戦進行中",
+    "attackInProgressPrefix": "自国現在次国対軍事作戦実施：",
+    "attackInProgressMid": "作戦終了同国二度目攻撃実行",
+    "attackInProgressSub": "戦争結果確定待進行中作戦終了操作選択",
+    "attackBlockedTitle": "攻撃開始",
+    "selfAttackPrefix": "対象国",
+    "selfAttackSuffix": "自国自国攻撃",
+    "pactAttackPrefix": "次国攻撃：",
+    "pactAttackMid": "国現在自国",
+    "pactAttackSuffix": "締結",
+    "pactAttackNote": "攻撃前国詳細不可侵条約終了",
+    "coupTitle": "開始確認",
+    "coupPromptPrefix": "次国実行：",
+    "coupPromptSuffix": "政府安定大損危険秘密作戦",
     "coupConfirm": "開始",
     "coupSuccessChance": "成功率",
     "coupFactorBase": "基本確率",
-    "coupFactorStability": "対象国の政情不安",
-    "coupFactorIntel": "諜報・研究能力",
-    "coupFactorMilitary": "軍事・防衛力",
-    "coupFactorIdeology": "イデオロギーと外交",
-    "coupRiskWarning": "※ クーデターが失敗した場合、外交関係が大幅に悪化し(-30)、対象国の防諜体制が強化されます。",
-    "attackMandateActiveTitle": "攻撃指令が進行中",
-    "attackMandatePrefix": "次の国の軍司令部に攻撃を指示しました：",
-    "thisCountry": "この国",
-    "attackMandateSuffix": "で軍事作戦が開始され、現在現地で進行中です。",
-    "estimatedArrival": "到着 / 作戦完了までの予想時間",
-    "attackMandateNote": "現在の作戦が完了または撤回されるまで、新しい攻撃指令は発行できません。",
-    "insultTitle": "侮辱の確認",
-    "insultPromptPrefix": "次の国の国民または指導者を侮辱しますか：",
-    "insultPromptSuffix": "侮辱的な外交行為は国際関係を悪化させる可能性があります。",
-    "selectCountry": "国を選択",
+    "coupFactorStability": "対象国政情不安",
+    "coupFactorIntel": "諜報研究能力",
+    "coupFactorMilitary": "軍事防衛力",
+    "coupFactorIdeology": "外交",
+    "coupRiskWarning": "失敗場合外交関係大幅悪化(-30)対象国防諜体制強化",
+    "attackMandateActiveTitle": "攻撃指令進行中",
+    "attackMandatePrefix": "次国軍司令部攻撃指示：",
+    "thisCountry": "国",
+    "attackMandateSuffix": "軍事作戦開始現在現地進行中",
+    "estimatedArrival": "到着 / 作戦完了予想時間",
+    "attackMandateNote": "現在作戦完了撤回新攻撃指令発行",
+    "insultTitle": "侮辱確認",
+    "insultPromptPrefix": "次国国民指導者侮辱：",
+    "insultPromptSuffix": "侮辱的外交行為国際関係悪化可能性",
+    "selectCountry": "国選択",
     "paymentAmount": "支払額 (NEO)",
-    "targetCity": "攻撃対象の都市",
-    "noCityData": "この国の都市データはありません",
-    "paymentChanceNote": "支払額が大きいほど成功率が上がります。実効最低額：20,000 NEO。",
-    "suggest": "依頼する",
-    "requestAttackPromptPrefix": "次の国に依頼：",
-    "requestAttackPromptSuffix": "選択した目標への攻撃を依頼します。支払う金額を設定してください。",
-    "requestAttackTitle": "軍事攻撃を依頼",
+    "targetCity": "攻撃対象都市",
+    "noCityData": "国都市",
+    "paymentChanceNote": "支払額大成功率上実効最低額：20,000 NEO",
+    "suggest": "依頼",
+    "requestAttackPromptPrefix": "次国依頼：",
+    "requestAttackPromptSuffix": "選択目標攻撃依頼支払金額設定",
+    "requestAttackTitle": "軍事攻撃依頼",
     "militaryDiplomacyTarget": "軍事外交 · 対象：{country}",
-    "requestAttackPrompt": "{country}に選択した目標への攻撃を依頼します。依頼に支払う金額を設定してください。",
-    "addOneThousand": "1,000を追加",
-    "insufficientPersonnel": "利用可能な人員は{available}人ですが、作戦には{required}人必要です。",
-    "icbmFailureTitle": "ICBMを発射できませんでした",
-    "icbmLaunchTitle": "ICBM攻撃を開始",
-    "icbmCommandCenter": "戦略核ミサイル司令部",
-    "icbmFailureMessage": "攻撃を開始できませんでした。攻撃側と対象国のデータが有効で、異なる国であることを確認してください。",
-    "icbmLaunchMessage": "核弾頭を搭載した大陸間弾道ミサイル（ICBM）が{country}に向けて発射されました。大量破壊兵器の使用により、世界210か国との外交関係が5ポイント低下します。"
+    "requestAttackPrompt": "{country}選択目標攻撃依頼依頼支払金額設定",
+    "addOneThousand": "1,000追加",
+    "insufficientPersonnel": "利用可能人員{available}人作戦{required}人必要",
+    "icbmFailureTitle": "ICBM発射",
+    "icbmLaunchTitle": "ICBM攻撃開始",
+    "icbmCommandCenter": "戦略核司令部",
+    "icbmFailureMessage": "攻撃開始攻撃側対象国有効異国確認",
+    "icbmLaunchMessage": "核弾頭搭載大陸間弾道（ICBM）{country}向発射大量破壊兵器使用世界210国外交関係5低下"
   },
   "building": {
     "tabs": {
@@ -354,7 +354,7 @@
       "economy": "Economic Policy & System",
       "subsidy": "Subsidies",
       "construction": "建設",
-      "ariaLabel": "国家詳細カテゴリー"
+      "ariaLabel": "国家詳細"
     },
     "subtabs": {
       "militaryFacilities": "Facilities & Military",
@@ -362,18 +362,18 @@
       "housing": "Housing"
     },
     "hargaBarang": {
-      "title": "基本生活物資の価格と国民の負担感",
-      "desc": "国内市場における基本生活必需品価格指数のモニタリング",
-      "foodSubsidyActive": "食料補助金適用中 (+5ポイント)",
+      "title": "基本生活物資価格国民負担感",
+      "desc": "国内市場基本生活必需品価格指数",
+      "foodSubsidyActive": "食料補助金適用中 (+5)",
       "average": "平均:",
       "avgMarketPrice": "平均市場価格",
-      "basedOnCommodities": "{count}の主要食料品に基づく",
-      "affordabilityStatus": "購入しやすさの状態",
-      "consumerPurchasingPower": "消費者の購買力",
+      "basedOnCommodities": "{count}主要食料品基",
+      "affordabilityStatus": "購入状態",
+      "consumerPurchasingPower": "消費者購買力",
       "priceSatisfactionIndex": "価格満足度指数",
-      "statusVeryAffordable": "非常に手頃",
+      "statusVeryAffordable": "非常手頃",
       "statusModerate": "適正 / 良好",
-      "statusHighInflation": "高インフレ",
+      "statusHighInflation": "高",
       "statusCheap": "安価",
       "statusFair": "適正",
       "statusExpensive": "高額",
@@ -391,27 +391,27 @@
     },
     "subsidi": {
       "title": "政府補助金政策",
-      "desc": "セーフティネット、生活必需品・エネルギー価格介入、国民支援策",
-      "totalBudgetBurden": "国家財政の総負担:",
-      "activePrograms": "適用中のプログラム",
+      "desc": "生活必需品価格介入国民支援策",
+      "totalBudgetBurden": "国家財政総負担:",
+      "activePrograms": "適用中",
       "open": "開放",
-      "subsidiesActive": "{count}件の補助金施策が購買力を保護中",
-      "dailyBudgetCost": "1日あたりの財政支出",
-      "dailyBudgetExpense": "国家予算の1日あたり支出額",
-      "publicSatisfactionBonus": "国民満足度ボーナス",
-      "positiveImpact": "国民支持率に対する好影響",
-      "searchPlaceholder": "補助金プログラムを検索...",
-      "all": "すべて",
+      "subsidiesActive": "{count}件補助金施策購買力保護中",
+      "dailyBudgetCost": "1日財政支出",
+      "dailyBudgetExpense": "国家予算1日支出額",
+      "publicSatisfactionBonus": "国民満足度",
+      "positiveImpact": "国民支持率対好影響",
+      "searchPlaceholder": "補助金検索...",
+      "all": "",
       "active": "有効",
       "inactive": "無効",
       "costAllocation": "予算配分:",
       "perDay": "NEO/日",
-      "points": "ポイント"
+      "points": ""
     },
     "sistemEkonomi": {
-      "title": "経済体制と政策スペクトラム",
-      "desc": "自由市場に対する国家介入と構造的経済政策のバランス",
-      "spectrumPosition": "スペクトラム位置:",
+      "title": "経済体制政策",
+      "desc": "自由市場対国家介入構造的経済政策",
+      "spectrumPosition": "位置:",
       "categoryCentralized": "中央統制型",
       "categoryFreeMarket": "自由市場型",
       "categoryMixed": "混合型",
@@ -419,22 +419,22 @@
       "labelMixed": "混合",
       "labelFreeMarket": "自由市場",
       "economicGrowth": "経済成長率",
-      "inflation": "インフレ率",
+      "inflation": "率",
       "workerSatisfaction": "労働者満足度",
       "investorSatisfaction": "投資家満足度",
       "structuralPoliciesTitle": "構造的経済政策 (7項目)",
-      "nationalizationTitle": "戦略的セクターの国有化・支配水準",
+      "nationalizationTitle": "戦略的国有化支配水準",
       "stateShare": "国家持分: {percent}%"
     },
     "pajak": {
-      "title": "租税・財政政策構造",
-      "desc": "国内5つの税制手段による国家予算歳入率",
+      "title": "租税財政政策構造",
+      "desc": "国内5税制手段国家予算歳入率",
       "totalRevenue": "総歳入:",
       "perDaySuffix": "NEO / 日",
       "avgTaxRate": "平均税率",
-      "fiscalBurden5Sectors": "主要5セクターの複合財政負担",
+      "fiscalBurden5Sectors": "主要5複合財政負担",
       "estDailyCash": "推定日次歳入",
-      "nationalBudgetIncome": "国家予算の現金歳入",
+      "nationalBudgetIncome": "国家予算現金歳入",
       "taxSatisfactionIndex": "納税満足度指数",
       "rateRangeLimit": "税率許容範囲: {min}% - {max}% (標準 {base}%)",
       "estimatedRevenue": "推定税収:",
@@ -442,122 +442,122 @@
         "income_tax": "個人所得税",
         "corporate_tax": "法人税",
         "vat": "付加価値税 (消費税)",
-        "cigarette_tax": "たばこ・贅沢品物品税",
-        "environment_tax": "炭素税・環境税"
+        "cigarette_tax": "贅沢品物品税",
+        "environment_tax": "炭素税環境税"
       }
     },
     "doktrin": {
-      "badge": "国家ドクトリンと開放性",
+      "badge": "国家開放性",
       "regimes": {
         "autarki": {
           "label": "完全孤立国 (自給自足型鎖国)",
-          "desc": "対外関係を断絶し、報道・宗教・デモ・ネット・貿易を厳しく統制。"
+          "desc": "対外関係断絶報道宗教貿易厳統制"
         },
         "proteksionis": {
-          "label": "保護主義・制限国",
-          "desc": "政府が入国を制限し、報道を検閲し、デモや団体の結成を厳しく制限。"
+          "label": "保護主義制限国",
+          "desc": "政府入国制限報道検閲団体結成厳制限"
         },
         "moderat": {
-          "label": "穏健・混合型国家",
-          "desc": "市民の自由、法秩序の維持、国際経済の開放性のバランスを維持。"
+          "label": "穏健混合型国家",
+          "desc": "市民自由法秩序維持国際経済開放性維持"
         },
         "terbuka": {
-          "label": "開放・民主主義国家",
-          "desc": "報道と信教の自由が保障され、開かれた国境と高い政府透明性を確保。"
+          "label": "開放民主主義国家",
+          "desc": "報道信教自由保障開国境高政府透明性確保"
         },
         "globalis": {
-          "label": "グローバリスト・完全開放国家",
-          "desc": "報道の自由、ビザなし渡航、完全に中立なインターネット、世界市場統合を実現。"
+          "label": "完全開放国家",
+          "desc": "報道自由渡航完全中立世界市場統合実現"
         }
       },
       "indexTitle": "開放度指数",
       "categories": {
         "all": "全指標 (9)",
-        "civil": "市民の自由と人権 (4)",
-        "media": "メディアと情報 (2)",
-        "global": "国境と地政学 (3)"
+        "civil": "市民自由人権 (4)",
+        "media": "情報 (2)",
+        "global": "国境地政学 (3)"
       },
       "categoryTags": {
-        "civil": "市民・人権",
-        "media": "メディア・デジタル",
-        "global": "地政学・国境"
+        "civil": "市民人権",
+        "media": "",
+        "global": "地政学国境"
       },
       "regulationStatus": "規制状態",
-      "statusOpenFree": "開放・自由",
-      "statusModerate": "適正なバランス",
+      "statusOpenFree": "開放自由",
+      "statusModerate": "適正",
       "statusRestricted": "規制強化",
       "indicators": {
         "speechScore": {
-          "name": "言論・表現の自由",
-          "desc": "政府批判、言論の自由、公の意見に対する法的保護水準",
-          "lowLabel": "厳しい検閲 (権威主義)",
-          "highLabel": "完全な自由 (民主的)"
+          "name": "言論表現自由",
+          "desc": "政府批判言論自由公意見対法的保護水準",
+          "lowLabel": "厳検閲 (権威主義)",
+          "highLabel": "完全自由 (民主的)"
         },
         "religionScore": {
-          "name": "寛容と信教の自由",
-          "desc": "信仰の自由の保障、少数派宗教信者の権利平等",
-          "lowLabel": "単一宗教の強制",
-          "highLabel": "多元主義と世俗的開放"
+          "name": "寛容信教自由",
+          "desc": "信仰自由保障少数派宗教信者権利平等",
+          "lowLabel": "単一宗教強制",
+          "highLabel": "多元主義世俗的開放"
         },
         "demoScore": {
-          "name": "デモ・集会結社の権利",
-          "desc": "平和的な抗議デモ、労働組合や市民団体の結成の自由",
+          "name": "集会結社権利",
+          "desc": "平和的抗議労働組合市民団体結成自由",
           "lowLabel": "全面禁止",
-          "highLabel": "憲法で保護"
+          "highLabel": "憲法保護"
         },
         "transparencyScore": {
-          "name": "透明性と公的アカウンタビリティ",
-          "desc": "国家予算の開示、公文書の公開、高官の資産監査",
+          "name": "透明性公的",
+          "desc": "国家予算開示公文書公開高官資産監査",
           "lowLabel": "絶対的国家機密",
-          "highLabel": "オープンデータ政府"
+          "highLabel": "政府"
         },
         "mediaScore": {
-          "name": "報道と放送の自由",
-          "desc": "ジャーナリストや民間メディアの独立性と検閲の不在",
-          "lowLabel": "国営独占メディア",
-          "highLabel": "独立した自由な報道"
+          "name": "報道放送自由",
+          "desc": "民間独立性検閲不在",
+          "lowLabel": "国営独占",
+          "highLabel": "独立自由報道"
         },
         "internetScore": {
-          "name": "インターネットとデジタルの開放性",
-          "desc": "不当な遮断のないネット接続とデジタルプラットフォームの自由",
-          "lowLabel": "閉鎖的イントラネット (検閲)",
-          "highLabel": "中立で開かれたネット"
+          "name": "開放性",
+          "desc": "不当遮断接続自由",
+          "lowLabel": "閉鎖的 (検閲)",
+          "highLabel": "中立開"
         },
         "borderScore": {
-          "name": "出入国・国境管理政策",
-          "desc": "外国人観光客やビジネス渡航者の受け入れとビザ取得の容易さ",
-          "lowLabel": "厳重に閉ざされた国境",
-          "highLabel": "世界ビザ免除"
+          "name": "出入国国境管理政策",
+          "desc": "外国人観光客渡航者受入取得容易",
+          "lowLabel": "厳重閉国境",
+          "highLabel": "世界免除"
         },
         "tradeScore": {
-          "name": "対外貿易の開放度",
-          "desc": "低関税、円滑な輸出、グローバル企業の投資環境",
+          "name": "対外貿易開放度",
+          "desc": "低関税円滑輸出企業投資環境",
           "lowLabel": "自給自足型保護主義",
           "highLabel": "多国間自由貿易"
         },
         "diplomacyScore": {
-          "name": "外交と国際協力",
-          "desc": "国際機関、平和協定、国際条約への積極的な参加",
+          "name": "外交国際協力",
+          "desc": "国際機関平和協定国際条約積極的参加",
           "lowLabel": "自立的孤立主義",
-          "highLabel": "積極的な国際協調"
+          "highLabel": "積極的国際協調"
         }
       }
     },
     "hunian": {
-      "badge": "住宅・都市定住基盤部門",
-      "title": "国家住宅・居住環境",
-      "desc": "全国民の居住ニーズを満たす公的助成住宅、高層アパート、高級邸宅の供給状況モニタリング。",
+      "badge": "住宅都市定住基盤部門",
+      "title": "国家住宅居住環境",
+      "desc": "全国民居住満公的助成住宅高層高級邸宅供給状況",
       "housingCapacity": "総居住収容力",
       "people": "人",
       "unit": "戸/棟",
       "perUnit": "人/戸",
       "surplus": "余剰 +{count} 人",
       "deficit": "不足 {count} 人",
-      "searchPlaceholder": "住宅タイプを検索...",
+      "searchPlaceholder": "住宅検索...",
       "all": "全住宅",
       "portion": "{percent}% 割合",
       "buildingCount": "建物総数",
-      "capacityPerUnit": "1戸/棟あたりの収容力",
+      "capacityPerUnit": "1戸/棟収容力",
       "totalCapacity": "総収容可能人口",
       "availabilityStatus": "供給状況",
       "statusActive": "供給中",
@@ -565,164 +565,164 @@
       "items": {
         "rumah_subsidi": {
           "label": "公的助成住宅",
-          "categoryLabel": "手頃な価格の住宅",
-          "desc": "低所得世帯向けの政府補助金付き一戸建て住宅",
-          "detailDesc": "全世帯が適切な住居を持てるよう、価格優遇と金利補助を国が提供。"
+          "categoryLabel": "手頃価格住宅",
+          "desc": "低所得世帯向政府補助金付一戸建住宅",
+          "detailDesc": "全世帯適切住居持価格優遇金利補助国提供"
         },
         "apartemen": {
           "label": "高層集合住宅",
           "categoryLabel": "高層集合住宅",
-          "desc": "過密都市空間と統合された高層垂直居住施設",
-          "detailDesc": "都市の土地利用効率を最大化し大人口を収容するための高層タワーマンション群。"
+          "desc": "過密都市空間統合高層垂直居住施設",
+          "detailDesc": "都市土地利用効率最大化大人口収容高層群"
         },
         "mansion": {
-          "label": "高級邸宅・邸宅街",
-          "categoryLabel": "プレミアム住宅",
-          "desc": "中上位〜富裕層向けの排他的高級住宅エリア",
-          "detailDesc": "プライベートガーデンや専用施設を備えた、高所得層向けの広大な一戸建て邸宅。"
+          "label": "高級邸宅邸宅街",
+          "categoryLabel": "住宅",
+          "desc": "中上位富裕層向排他的高級住宅",
+          "detailDesc": "専用施設備高所得層向広大一戸建邸宅"
         }
       }
     },
     "kelistrikan": {
-      "title": "国家電力グリッド統計",
-      "desc": "総発電設備容量と全国各セクターの電力消費負荷のバランス",
+      "title": "国家電力統計",
+      "desc": "総発電設備容量全国各電力消費負荷",
       "production": "発電量:",
       "load": "消費負荷:",
       "totalSupply": "総発電供給量",
       "satisfactionTitle": "国民満足度（電力部門）",
-      "satisfactionDesc": "公共施設、住宅、産業向け電力供給の可用性",
-      "activeUnits": "{count}基が稼働中",
-      "operatingAtCapacity": "設備容量通りに稼働中",
+      "satisfactionDesc": "公共施設住宅産業向電力供給可用性",
+      "activeUnits": "{count}基稼働中",
+      "operatingAtCapacity": "設備容量通稼働中",
       "totalNationalLoad": "全社会総消費電力負荷",
       "servedPopulation": "給電人口: 約{population}百万人",
-      "electricityBalance": "電力需給バランス",
-      "surplusCapacity": "安全な電力余剰",
-      "deficitRisk": "不足 / 停電リスク",
-      "surplusNote": "予備電力は需要を十分に満たしています",
-      "deficitNote": "需要が発電設備容量を超過しています",
+      "electricityBalance": "電力需給",
+      "surplusCapacity": "安全電力余剰",
+      "deficitRisk": "不足 / 停電",
+      "surplusNote": "予備電力需要十分満",
+      "deficitNote": "需要発電設備容量超過",
       "electricitySatisfaction": "電力満足度",
-      "publicAccessLevel": "電力の信頼性と公共アクセスの水準",
-      "consumptionBreakdown": "主要セクター別消費電力の内訳",
-      "sectorHousing": "住宅・居住セクター",
-      "sectorHousingDesc": "助成住宅、アパート、高級邸宅",
-      "sectorPublic": "公共施設・行政サービス",
-      "sectorPublicDesc": "学校、病院、オフィス、娯楽施設",
-      "sectorProduction": "工場・産業生産拠点",
-      "sectorProductionDesc": "製造工場、鉱山、加工処理プラント",
-      "sectorMilitary": "軍事基盤施設・基地",
-      "sectorMilitaryDesc": "兵舎、格納庫、海空軍基地",
+      "publicAccessLevel": "電力信頼性公共水準",
+      "consumptionBreakdown": "主要別消費電力内訳",
+      "sectorHousing": "住宅居住",
+      "sectorHousingDesc": "助成住宅高級邸宅",
+      "sectorPublic": "公共施設行政",
+      "sectorPublicDesc": "学校病院娯楽施設",
+      "sectorProduction": "工場産業生産拠点",
+      "sectorProductionDesc": "製造工場鉱山加工処理",
+      "sectorMilitary": "軍事基盤施設基地",
+      "sectorMilitaryDesc": "兵舎格納庫海空軍基地",
       "detailLoadAnalysis": "詳細電力消費負荷分析",
-      "activePowerPlants": "稼働中の発電所 ({count}施設)",
+      "activePowerPlants": "稼働中発電所 ({count}施設)",
       "unitProductionLabel": "{prod} MW / 基",
-      "unitsActiveCount": "{count}基が稼働中",
+      "unitsActiveCount": "{count}基稼働中",
       "fuelShortageWarning": "燃料不足"
     },
     "spektrumKepuasan": {
-      "title": "国民満足度スペクトラム",
-      "desc": "国家の重要全分野における国民支持率と満足度指標",
+      "title": "国民満足度",
+      "desc": "国家重要全分野国民支持率満足度指標",
       "socialStatus": "社会状況:",
-      "statusVeryStable": "非常に安定",
-      "statusStable": "おおむね安定",
+      "statusVeryStable": "非常安定",
+      "statusStable": "安定",
       "statusCritical": "危機的 / 動揺",
-      "publicApproval": "国民の総合的支持度",
-      "publicApprovalDesc": "国家の指導力と公共サービスに対する国民の総合評価",
+      "publicApproval": "国民総合的支持度",
+      "publicApprovalDesc": "国家指導力公共対国民総合評価",
       "stable": "安定",
       "highestSector": "最高評価分野",
-      "lowestSector": "改善が必要な分野",
-      "mainSectors": "主要セクター",
-      "spectrumLegend": "満足度スペクトラム:",
+      "lowestSector": "改善必要分野",
+      "mainSectors": "主要",
+      "spectrumLegend": "満足度:",
       "grades": {
-        "veryPoor": "極めて低い",
-        "poor": "低い",
+        "veryPoor": "極低",
+        "poor": "低",
         "neutral": "普通",
         "good": "良好",
-        "veryGood": "極めて良好"
+        "veryGood": "極良好"
       },
       "sectors": {
         "pajak": {
           "name": "税負担",
-          "desc": "国民および事業者に対する税制負担の適正さ"
+          "desc": "国民事業者対税制負担適正"
         },
         "harga": {
           "name": "生活物資価格",
-          "desc": "主要8品目の基本的食料品価格の安定性と購入しやすさ"
+          "desc": "主要8品目基本的食料品価格安定性購入"
         },
         "pangan": {
           "name": "食料生産供給",
-          "desc": "農業、畜産業、水産業、加工食品の生産収穫の充足度"
+          "desc": "農業畜産業水産業加工食品生産収穫充足度"
         },
         "listrik": {
           "name": "電力生産供給",
-          "desc": "ピーク時消費負荷に対する発電所の安定供給能力"
+          "desc": "時消費負荷対発電所安定供給能力"
         },
         "hunian": {
-          "name": "住宅・居住環境",
-          "desc": "助成住宅、アパート、一戸建ての供給充足度"
+          "name": "住宅居住環境",
+          "desc": "助成住宅一戸建供給充足度"
         },
         "layananPublik": {
-          "name": "公共サービス施設",
-          "desc": "教育、医療、治安法務、文化娯楽施設へのアクセス性"
+          "name": "公共施設",
+          "desc": "教育医療治安法務文化娯楽施設性"
         },
         "keterbukaan": {
-          "name": "ドクトリンと開放",
-          "desc": "表現の自由、報道の自由、信教の寛容性、行政の透明性"
+          "name": "開放",
+          "desc": "表現自由報道自由信教寛容性行政透明性"
         },
         "sistem_ekonomi": {
-          "name": "経済体制・政策",
-          "desc": "自由市場の適正規制、労働者保護、投資促進のバランス"
+          "name": "経済体制政策",
+          "desc": "自由市場適正規制労働者保護投資促進"
         },
         "subsidi": {
-          "name": "補助金・社会保障",
-          "desc": "セーフティネット、食料・エネルギー補助金の適用範囲"
+          "name": "補助金社会保障",
+          "desc": "食料補助金適用範囲"
         }
       }
     },
     "produksiPangan": {
       "badge": "総合国家食料部門",
       "title": "食料総合生産力",
-      "desc": "農産物収穫、畜産拠点、漁業・養殖場、食品加工工場の生産能力モニタリング。",
+      "desc": "農産物収穫畜産拠点漁業養殖場食品加工工場生産能力",
       "totalCapacity": "総設備能力",
       "unitFacility": "施設 / 拠点",
-      "facilitiesActive": "稼働中の生産施設",
-      "allSubsectors": "全サブセクター ({count})",
-      "searchPlaceholder": "食料品目を検索...",
-      "activeFacilitiesCount": "{count}施設が稼働中",
-      "totalProductionUnits": "合計{count}件の食料生産施設",
+      "facilitiesActive": "稼働中生産施設",
+      "allSubsectors": "全 ({count})",
+      "searchPlaceholder": "食料品目検索...",
+      "activeFacilitiesCount": "{count}施設稼働中",
+      "totalProductionUnits": "合計{count}件食料生産施設",
       "statusActive": "稼働中",
       "statusUnbuilt": "未建設",
       "unit": "件",
       "subcategories": {
         "peternakan": {
           "title": "畜産業",
-          "desc": "家畜牛・豚・鶏等の繁殖・肥育拠点"
+          "desc": "家畜牛豚鶏等繁殖肥育拠点"
         },
         "agrikultur": {
-          "title": "農耕・農業",
-          "desc": "主要主食穀物、農作物、農園・プランテーション"
+          "title": "農耕農業",
+          "desc": "主要主食穀物農作物農園"
         },
         "perikanan": {
-          "title": "水産・漁業",
-          "desc": "海洋沿岸・遠洋漁業および淡水養殖拠点"
+          "title": "水産漁業",
+          "desc": "海洋沿岸遠洋漁業淡水養殖拠点"
         },
         "olahan_pangan": {
           "title": "食品加工",
-          "desc": "農水産原料を加工し最終食料品を製造する近代工場群"
+          "desc": "農水産原料加工最終食料品製造近代工場群"
         }
       }
     },
     "pembangunanSipilMiliter": {
       "tabCivil": "民生施設",
-      "categoryTitle": "セクターカテゴリ",
-      "tabMilitary": "軍事・防衛インフラ",
-      "searchPlaceholder": "建設項目を検索...",
-      "civilianCategories": "民生部門カテゴリ",
+      "categoryTitle": "",
+      "tabMilitary": "軍事防衛",
+      "searchPlaceholder": "建設項目検索...",
+      "civilianCategories": "民生部門",
       "activeFleetUnits": "現役戦闘部隊 ({count}種類)",
-      "militaryInfraBases": "軍事インフラ・軍事基地 ({count}施設)",
+      "militaryInfraBases": "軍事軍事基地 ({count}施設)",
       "basesSuffix": "基地",
       "underConstruction": "建設中 · 完成予定 {date}",
-      "underConstructionDays": " · 残り{days}日",
+      "underConstructionDays": "· 残{days}日",
       "inProduction": "建造中 · 完成予定 {date}",
-      "inProductionCount": "+{count}ユニット製造中",
+      "inProductionCount": "+{count}製造中",
       "inConstructionCount": "+{count}施設建設中",
       "infantryCapacity": "兵力 / 収容能力",
       "infantryUnitLabel": "兵力 / 収容能力",

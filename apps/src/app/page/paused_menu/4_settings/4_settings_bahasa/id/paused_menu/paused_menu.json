@@ -44,7 +44,7 @@
     "title": "Muat Permainan",
     "loading": "Memuat data simpanan...",
     "emptyTitle": "TIDAK ADA DATA SIMPANAN",
-    "emptyDesc": "Simpan permainan Anda melalui tombol “Simpan Permainan” terlebih dahulu.",
+    "emptyDesc": "Simpan permainan Anda melalui tombol Simpan Permainan terlebih dahulu.",
     "deleteTitle": "Hapus Save File",
     "confirmDelete": "Apakah Anda yakin ingin menghapus save file ini secara permanen?"
   },

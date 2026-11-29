@@ -7,7 +7,7 @@
     "housingUpgrade": "改善公共住房",
     "nationalMarket": "全国平价市场"
   },
-  "success": "“{title}”计划已成功启动！预计完成日期：{date}。",
+  "success": "{title}计划已成功启动！预计完成日期：{date}",
   "running": "进行中",
   "welfareBoost": "福利提升：+{value}%",
   "cost": "费用：",

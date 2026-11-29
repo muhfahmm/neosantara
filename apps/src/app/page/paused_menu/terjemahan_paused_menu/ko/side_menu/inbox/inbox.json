@@ -2,13 +2,13 @@
   "notificationMessages": {
     "securityCouncilElection": {
       "sender": "유엔 총회 사무국",
-      "nominationTitle": "🗳️ 유엔 안전보장이사회 비상임이사국 후보 등록 시작",
+      "nominationTitle": " 유엔 안전보장이사회 비상임이사국 후보 등록 시작",
       "nominationMessage": "{year}년 유엔 안전보장이사회 비상임이사국 10개국 중 5개국을 선출하기 위한 후보 등록이 시작되었습니다. 등록은 6월 1일부터 14일까지 뉴욕 유엔 본부에서 진행됩니다.",
-      "campaignTitle": "📣 유엔 안전보장이사회 선거 캠페인 시작",
+      "campaignTitle": "유엔 안전보장이사회 선거 캠페인 시작",
       "campaignMessage": "{year}년 선거를 위한 외교 캠페인은 6월 15일부터 24일까지 진행됩니다. 투표는 6월 25일에 시작됩니다.",
-      "votingTitle": "🗳️ 유엔 안전보장이사회 비상임이사국 투표 시작",
+      "votingTitle": " 유엔 안전보장이사회 비상임이사국 투표 시작",
       "votingMessage": "유엔 총회가 {year}년 안전보장이사회 비상임이사국 5개국 선출 투표를 시작했습니다. 투표는 6월 25일부터 30일까지 진행됩니다.",
-      "resultsTitle": "🏛️ 유엔 안전보장이사회 선거 결과",
+      "resultsTitle": " 유엔 안전보장이사회 선거 결과",
       "resultsMessage": "{year}년 유엔 안전보장이사회 선거 결과: {winners}. 당선국의 임기는 {startYear}년 1월 1일부터 {endYear}년 12월 31일까지입니다.",
       "noResults": "결과를 확인할 수 없습니다"
     },
@@ -33,7 +33,7 @@
       "testReport": "글로벌 정보 보고: {tester}가 {target}을 향해 핵탄두 탑재 대륙간탄도미사일(ICBM) 시험 발사를 실시했습니다. 지진 센서와 정찰 위성이 시험 지역의 강력한 폭발 진동을 기록했습니다!"
     },
     "resolution": {
-      "cardTitle": "🏛️ 유엔 결의안: {proposer} — {resolutionType}",
+      "cardTitle": " 유엔 결의안: {proposer} {resolutionType}",
       "worldWarBan": "유엔 외교 소식! {proposer}가 {duration} 동안 전 세계에 적용되는 '전쟁 금지'안을 공식 발의했습니다. 지정된 국가에 대한 공격을 선택 기간 동안 금지하는 내용입니다. 유엔 총회 표결이 곧 진행됩니다!",
       "worldProductionBan": "유엔 외교 소식! {proposer}가 {duration} 동안 전 세계에 적용되는 '생산 금지'안을 공식 발의했습니다. 선택 기간 동안 {product} 생산을 중단하는 내용입니다. 유엔 총회 표결이 곧 진행됩니다!",
       "targeted": {
@@ -83,13 +83,13 @@
     "tradeRelationSender": "{partner} 외교통상부"
   },
   "ratingWarning": {
-    "title": "⚠️ 조기 경보: 국민 만족도가 하락하고 있습니다!",
+    "title": " 조기 경보: 국민 만족도가 하락하고 있습니다!",
     "sender": "내무부",
     "launchFestival": "사회 축제 개최",
     "increaseSatisfaction": "만족도 높이기",
-    "rankingTitle": "⚠️ 조기 경보: 국민의 신뢰가 하락하고 있습니다!",
+    "rankingTitle": " 조기 경보: 국민의 신뢰가 하락하고 있습니다!",
     "rankingSender": "대통령 비서실장",
-    "welfareTitle": "⚠️ 조기 경보: 국민 복지 위기!",
+    "welfareTitle": " 조기 경보: 국민 복지 위기!",
     "welfareSender": "인간개발문화부",
     "demonstratorsDispersed": "시위대가 해산되었습니다",
     "disperseDemonstration": "시위대 해산"
@@ -103,8 +103,8 @@
     "dismiss": "닫기"
   },
   "toastTitle": "새로운 외교 공문 도착",
-  "openInbox": "수신함 열기 ({count}) →",
-  "nonAggressionOfferTitle": "🕊️ 불가침 조약 체결 제안: {partner}",
+  "openInbox": "수신함 열기 ({count})",
+  "nonAggressionOfferTitle": " 불가침 조약 체결 제안: {partner}",
   "nonAggressionRecipient": "대통령",
   "nonAggressionSender": "{partner} 외교부 및 외교사절단",
   "nonAggressionMessage": "{user} 대통령 각하, {partner} 정부에서 양자 불가침 조약 체결을 공식 제안했습니다. 양국은 무력 행사를 금지하고 국경 안정을 유지할 것을 서약합니다. 조약을 비준하시겠습니까?",
@@ -124,7 +124,7 @@
   "acceptPact": "불가침 조약 비준",
   "pactRejected": "{partner}과의 불가침 조약 체결이 거부되었습니다",
   "pactAccepted": "{partner}과의 불가침 조약이 공식 발효되었습니다",
-  "pbbSecurityCouncilTitle": "🛡️ 유엔 안보리 긴급: {proposer} ➔ {target}",
+  "pbbSecurityCouncilTitle": " 유엔 안보리 긴급: {proposer} {target}",
   "pbbSecurityCouncilSender": "유엔 최고 안전보장이사회",
   "pbbSecurityCouncilEmergency": "유엔 안보리 긴급 통보! {proposer}은(는) 관계 악화(점수: {score}/100)를 이유로 {target}에 대한 핵심 작전 \"{actionTitle}\"(기간: {duration}) 결의안을 공식 제출했습니다. 조치 내용: {actionDesc}!",
   "pbbActions": {
@@ -206,7 +206,7 @@
     "researchContract": "연구 계약 제안: {partner}",
     "hubunganPanas": "외교적 긴장 고조: {partner}",
     "resolusiPBB": "유엔 결의안: {title}",
-    "keamananPBB": "유엔 안전보장이사회: {proposer} ➔ {target}",
+    "keamananPBB": "유엔 안전보장이사회: {proposer} {target}",
     "bencana": "자연재해: {province}의 {name}",
     "wabah": "전염병 발생: {province}의 {name}",
     "listrik": "에너지 위기: 전력 부족",
@@ -232,14 +232,14 @@
     "kesejahteraan": "국가 번영 지수"
   },
   "trade": {
-    "jualTitle": "💰 시장 수요: {partner}에서 {product} 구매 희망",
+    "jualTitle": "시장 수요: {partner}에서 {product} 구매 희망",
     "jualBadge": "AI 수입",
     "jualSender": "{partner} 경제 사절단",
     "jualMessage": "대통령 각하! 교역국 {partner}에서 {product}이(가) 부족해 우리나라로부터 수입을 희망합니다. {product} {quantity}개를 개당 {price} NEO에 구매하는 계약을 제안했습니다(총 수출액: {total} NEO). 국가 재정을 늘릴 절호의 기회입니다!",
     "exportQty": "수출 수량",
     "offerPrice": "제안 가격",
     "totalRevenue": "총수익",
-    "beliTitle": "💼 무역 제안: {partner}에서 {product} 구매",
+    "beliTitle": "무역 제안: {partner}에서 {product} 구매",
     "beliBadge": "AI 수출",
     "beliSender": "{partner} 무역부",
     "beliMessage": "대통령 각하, 안녕하십니까. 교역국 {partner}에서 특별 수출 제안을 보내왔습니다. {product} {quantity}개를 경쟁력 있는 가격인 개당 {price} NEO에 공급하겠다고 합니다(총액: {total} NEO). 국내 산업 수요를 충족하는 데 매우 유리한 제안입니다. 구매를 승인하시겠습니까?",
@@ -249,13 +249,13 @@
     "reject": "거부",
     "acceptSell": "승인 및 판매",
     "acceptBuy": "승인 및 구매",
-    "tradeRelationTitle": "🤝 양자 무역 협정 제안",
+    "tradeRelationTitle": "양자 무역 협정 제안",
     "tradeRelationBadge": "무역 관계",
     "tradeRelationSuccess": "{partner}와의 무역 협정이 비준되었습니다",
     "signPact": "협정 서명"
   },
   "defense": {
-    "sabotaseTitle": "⚡ 기반 시설 파괴 공작: {partner}",
+    "sabotaseTitle": "기반 시설 파괴 공작: {partner}",
     "sabotaseBadge": "파괴 공작",
     "sabotaseSuccess": "파괴 공작 성공",
     "sabotaseFailed": "파괴 공작 저지",
@@ -263,13 +263,13 @@
     "facility": "시설: {target}",
     "evacuated": "파괴 공작팀 철수",
     "completed": "파괴 공작 임무 완료",
-    "spionaseTitle": "🕵️ 첩보 작전 보고서: {partner}",
+    "spionaseTitle": " 첩보 작전 보고서: {partner}",
     "spionaseBadge": "정보 및 첩보 활동",
     "spionaseSuccess": "임무 성공",
     "spionaseFailed": "요원 체포",
     "spionaseArchived": "정보 보고서를 보관했습니다",
     "agentUpdated": "요원 상태를 업데이트했습니다",
-    "pemberontakanTitle": "🔥 {country}에서 무장 반란 발생",
+    "pemberontakanTitle": "{country}에서 무장 반란 발생",
     "pemberontakanSender": "{country} 보안 당국",
     "pemberontakanBadge": "지역 반란",
     "pemberontakanEffect": "분리주의 위험 (연간 / 월간 / 일간): {risk} | 국가 불안정 위험",
@@ -279,17 +279,17 @@
     "recoveryCost": "복구 작전 비용: {cost} NEO",
     "stabilized": "안정 회복",
     "quellRebellion": "무장 반란 강경 진압",
-    "diserangTitle": "⚔️ 주권 영토에 대한 군사 공격!",
+    "diserangTitle": " 주권 영토에 대한 군사 공격!",
     "diserangBadge": "군사 침공",
-    "icbmTitle": "🚀 대륙간 탄도미사일(ICBM) 경보!",
+    "icbmTitle": "대륙간 탄도미사일(ICBM) 경보!",
     "icbmBadge": "핵 및 탄도미사일 위협",
     "attackSender": "국군 사령부",
     "attackTitles": {
-      "threat": "🪖 국경 위협: 적군 동원 감지",
-      "borderAttack": "⚔️ 국경 공격: 적 대대가 사격 개시!",
-      "warDeclaration": "📜 적국의 공식 선전포고!",
-      "invasion": "🚨 전면 침공: 영토 점령 시도!",
-      "invasionWithoutTerritories": "🚨 전면 침공: 국가 방어 위협!"
+      "threat": "국경 위협: 적군 동원 감지",
+      "borderAttack": " 국경 공격: 적 대대가 사격 개시!",
+      "warDeclaration": "적국의 공식 선전포고!",
+      "invasion": "전면 침공: 영토 점령 시도!",
+      "invasionWithoutTerritories": "전면 침공: 국가 방어 위협!"
     },
     "attackEffects": {
       "threat": "외교 / 긴급 동원",
@@ -299,10 +299,10 @@
       "invasionWithoutTerritories": "잃을 합병 영토가 없습니다"
     },
     "icbmTitles": {
-      "incoming": "☢️ 핵탄두 탑재 대륙간 탄도미사일(ICBM) 발사 감지!",
-      "programStarted": "☢️ 기밀 계획: 국가 핵 프로그램 시작!",
-      "programCompleted": "⚛️ 핵 보유 능력 확보: 국가 핵 프로그램 가동!",
-      "testReport": "🚀 핵 ICBM 시험 발사: {tester}"
+      "incoming": " 핵탄두 탑재 대륙간 탄도미사일(ICBM) 발사 감지!",
+      "programStarted": " 기밀 계획: 국가 핵 프로그램 시작!",
+      "programCompleted": " 핵 보유 능력 확보: 국가 핵 프로그램 가동!",
+      "testReport": "핵 ICBM 시험 발사: {tester}"
     },
     "icbmSenders": {
       "incoming": "국가 항공우주 방위 사령부",
@@ -327,14 +327,14 @@
       "requested": "동맹군이 이동 중입니다",
       "noAllies": "활성화된 방위 동맹이 없습니다",
       "sender": "국군 사령부",
-      "requestSentTitle": "🛡️ 동맹국 지원 요청",
+      "requestSentTitle": " 동맹국 지원 요청",
       "requestSentMessage": "{attacker}의 공격을 받은 {target}의 방어 지원을 {count}개 동맹국에 요청했습니다. 동맹군이 수도로 이동 중입니다.",
-      "arrivalTitle": "🛡️ 동맹군 도착",
+      "arrivalTitle": " 동맹군 도착",
       "arrivalMessage": "{ally}의 병력이 {attacker}에 맞서 방어를 지원하기 위해 {target}에 도착했습니다."
     }
   },
   "disaster": {
-    "naturalTitle": "🚨 자연재해: {province}의 {name}",
+    "naturalTitle": "자연재해: {province}의 {name}",
     "naturalBadge": "자연재해",
     "victims": "피해자",
     "financialLoss": "금전적 손실",
@@ -347,7 +347,7 @@
     "policeOperationSuccessTitle": "경찰 작전 성공",
     "policeOperationSuccessMessage": "{cost} NEO를 투입해 경찰 작전을 수행했습니다. 대통령 평점이 +2 상승했고 치안, 만족도, 복지가 개선되었습니다.",
     "handled": "구호품 파견 완료",
-    "wabahTitle": "☣️ 전염병 발생: {province}의 {name}",
+    "wabahTitle": " 전염병 발생: {province}의 {name}",
     "wabahBadge": "전염병 발생",
     "infected": "확진자",
     "quarantineCost": "격리 관리 비용",
@@ -368,30 +368,30 @@
     }
   },
   "geopolitics": {
-    "allianceTitle": "🛡️ 방위 동맹 제안: {partner}",
+    "allianceTitle": " 방위 동맹 제안: {partner}",
     "allianceBadge": "군사 동맹",
     "allianceSigned": "{partner}와의 방위 동맹이 발효되었습니다",
     "acceptAlliance": "방위 동맹 체결",
-    "researchContractTitle": "🔬 연구 계약 제안: {partner}",
+    "researchContractTitle": "연구 계약 제안: {partner}",
     "researchContractBadge": "과학 및 혁신",
     "researchContractSigned": "{partner}와의 연구 계약이 발효되었습니다",
     "acceptResearch": "공동 연구 시작",
-    "hotRelationTitle": "⚠️ 외교적 긴장 고조: {partner}",
+    "hotRelationTitle": " 외교적 긴장 고조: {partner}",
     "hotRelationSender": "외교부 및 외교정보기관",
-    "hotRelationTitle20": "🚨 관계 악화: {partner} ({score}/100)",
+    "hotRelationTitle20": "관계 악화: {partner} ({score}/100)",
     "hotRelationMessage20": "외교 경보! {partner}와의 양자 관계가 위기 수준({score}/100)으로 악화되었습니다. 지정학적 긴장이 고조되어 경제 제재, 외교관 추방, 군사적 대치로 이어질 수 있습니다.",
-    "hotRelationTitle15": "⚠️ 긴장 고조: {partner}와의 관계가 {score}/100으로 하락",
+    "hotRelationTitle15": " 긴장 고조: {partner}와의 관계가 {score}/100으로 하락",
     "hotRelationMessage15": "{partner}와의 외교 관계가 안전 기준인 20 아래인 {score}/100으로 하락했습니다. 평화 사절단이나 외교 지원 파견을 고려하십시오.",
-    "hotRelationTitle10": "🔥 분쟁 위협: {partner}와의 관계가 심각하게 악화 ({score}/100)",
+    "hotRelationTitle10": "분쟁 위협: {partner}와의 관계가 심각하게 악화 ({score}/100)",
     "hotRelationMessage10": "{partner}와의 긴장이 고조되고 있습니다(점수: {score}/100). 대사관은 협력 감소와 대중의 적대감 증가를 보고했습니다.",
-    "hotRelationTitle5": "💣 국경 위협: {partner}와의 관계 위기 ({score}/100)",
+    "hotRelationTitle5": "국경 위협: {partner}와의 관계 위기 ({score}/100)",
     "hotRelationMessage5": "{partner}와의 외교 관계가 {score}/100까지 급락했습니다. 상대 측 정치권과 군대가 국경에 무기를 배치하기 시작했습니다.",
-    "hotRelationTitle1": "⚔️ 전쟁 직전: {partner}와의 관계 붕괴 ({score}/100)",
+    "hotRelationTitle1": " 전쟁 직전: {partner}와의 관계 붕괴 ({score}/100)",
     "hotRelationMessage1": "국가 비상사태입니다! {partner}와의 외교 관계가 최저점({score}/100)에 도달했습니다. 외교 연락이 거의 단절되었고 상대 군대는 최고 경계 태세입니다. 즉시 긴급 외교 조치를 취하십시오!",
     "hotRelationBadge": "외교 위기",
-    "embassyTitle": "🏛️ 대사관 외교 사절단: {partner}",
+    "embassyTitle": " 대사관 외교 사절단: {partner}",
     "embassyBadge": "대사관",
-    "unResolutionTitle": "🏛️ 유엔 결의안: {title}",
+    "unResolutionTitle": " 유엔 결의안: {title}",
     "resolutionSender": "유엔 총회 사무국",
     "proposalLabel": "제안",
     "targetLabel": "대상",
@@ -405,29 +405,29 @@
       "production_ban": "생산 금지"
     },
     "unResolutionBadge": "유엔 총회 결의안",
-    "openResolution": "유엔 결의안 세부 정보 보기 →",
-    "openEmbassy": "대사관 열기 →",
-    "openBilateralDiplomacy": "양자 외교 개시 →",
+    "openResolution": "유엔 결의안 세부 정보 보기",
+    "openEmbassy": "대사관 열기",
+    "openBilateralDiplomacy": "양자 외교 개시",
     "openCountryDetails": "국가 상세 정보 열기"
   },
   "basicNeeds": {
-    "electricTitle": "⚡ 에너지 위기: 국가 전력 부족",
+    "electricTitle": "에너지 위기: 국가 전력 부족",
     "electricBadge": "에너지 수요",
-    "housingTitle": "🏠 주택 위기: 주거 공간 부족",
+    "housingTitle": "주택 위기: 주거 공간 부족",
     "housingBadge": "주택 행정",
-    "foodTitle": "🌾 국가 식량 안보 위기",
+    "foodTitle": "국가 식량 안보 위기",
     "foodBadge": "식량 안보",
-    "publicTitle": "🏥 공공 기반 시설 및 서비스 부족",
+    "publicTitle": "공공 기반 시설 및 서비스 부족",
     "publicBadge": "공공 시설",
-    "populationTitle": "👥 인구 및 인구 구성 위기",
+    "populationTitle": "인구 및 인구 구성 위기",
     "populationBadge": "시민 인구 통계",
     "solveNow": "지금 해결",
     "resolved": "위기 해결",
-    "buildPowerPlant": "발전소 증설 →",
-    "buildHousing": "주거 시설 확충 →",
-    "boostFood": "식량 생산 확대 →",
-    "buildPublicFacilities": "공공시설 확충 →",
-    "manageDemographics": "인구 정책 관리 →"
+    "buildPowerPlant": "발전소 증설",
+    "buildHousing": "주거 시설 확충",
+    "boostFood": "식량 생산 확대",
+    "buildPublicFacilities": "공공시설 확충",
+    "manageDemographics": "인구 정책 관리"
   },
   "tradeValidation": {
     "closedSystem": {
@@ -507,10 +507,10 @@
   },
   "researchNotification": {
     "sender": "국가 연구·혁신 기관",
-    "focusTitle": "🔬 연구 중점 분야 변경",
+    "focusTitle": "연구 중점 분야 변경",
     "focusMessage": "정부가 국가 연구소와 연구 예산을 {name}({scope})에 우선 배정했습니다. {description}",
-    "startTitle": "🔬 신규 연구 시작",
-    "upgradeTitle": "🔬 연구 업그레이드 시작",
+    "startTitle": "신규 연구 시작",
+    "upgradeTitle": "연구 업그레이드 시작",
     "startMessage": "정부가 연구 프로젝트 \"{research}\"을 시작했습니다. 예상 완료 기간: {duration}일.",
     "upgradeMessage": "정부가 \"{research}\"을(를) 레벨 {level}(으)로 업그레이드하기 시작했습니다. 예상 완료 기간: {duration}일.",
     "activeBadge": "진행 중인 연구",
@@ -572,16 +572,16 @@
     "ignore": "무시"
   },
   "electricityCrisis": {
-    "hideDetail": "▲ 상세 정보 숨기기",
-    "viewDetail": "▼ 전체 상세 정보 보기",
-    "crisisDetail": "📋 위기 상세 정보",
+    "hideDetail": "상세 정보 숨기기",
+    "viewDetail": "전체 상세 정보 보기",
+    "crisisDetail": "위기 상세 정보",
     "deficit": "전력 부족",
     "severity": "심각도",
     "duration": "예상 기간",
     "remainingDays": "남은 일수",
     "startDate": "시작일",
-    "affectedAreas": "📍 피해 지역",
-    "govImpactTitle": "⚠️ 국정 운영에 미치는 영향",
+    "affectedAreas": "피해 지역",
+    "govImpactTitle": " 국정 운영에 미치는 영향",
     "govImpactDesc": "이번 전력 위기는 국민 지지율에 직접적인 악영향을 줍니다. 신속히 대응하면 신뢰를 회복하는 데 도움이 됩니다.",
     "resolveButton": "해결하고 영향 적용",
     "days": "일"
@@ -592,15 +592,15 @@
     "economyUnavailableTitle": "경제 메뉴를 사용할 수 없습니다",
     "economyUnavailableMessage": "정책을 변경하려면 게임 진행 중에 이 대화창을 여십시오.",
     "generated": {
-      "subsidyTitle": "🔥 대규모 시위: {subsidyName} 보조금 삭감 반대",
+      "subsidyTitle": "대규모 시위: {subsidyName} 보조금 삭감 반대",
       "subsidySender": "노동자·학생·시민사회 연합",
       "subsidyMessage": "정부가 {subsidyName} 보조금을 철회하자 시위가 발생했습니다. 약 {demonstratorCount}명이 거리에 모여 지원 복구와 사회 보호를 요구하고 있습니다.",
       "priceSender": "소비자 연합·상인 협회·지역 공동체",
-      "priceextremeTitle": "🔥 긴급 폭동·시위: {itemName} 가격 급등",
+      "priceextremeTitle": "긴급 폭동·시위: {itemName} 가격 급등",
       "priceextremeMessage": "약 {demonstratorCount}명이 {itemName} 가격이 {levelJump}단계 올라 Rp {oldPrice}에서 Rp {newPrice}가 되자 유통 센터를 봉쇄했습니다. 시위대는 정책 철회를 요구합니다.",
-      "pricestandardTitle": "📢 시민 시위: {itemName} 가격 인상 항의",
+      "pricestandardTitle": "시민 시위: {itemName} 가격 인상 항의",
       "pricestandardMessage": "약 {demonstratorCount}명의 주민이 {itemName} 가격이 Rp {oldPrice}에서 Rp {newPrice}로 오른 데 항의했습니다. 소비자 단체는 가격 안정을 촉구합니다.",
-      "taxTitle": "🔥 전국 파업·시위: {taxName} 인상 반대",
+      "taxTitle": "전국 파업·시위: {taxName} 인상 반대",
       "taxSender": "전국 노동조합 연맹 및 산업 협회",
       "taxMessage": "{taxName} 세율이 {oldRate}%에서 {newRate}%로 {rateDifference}포인트 오르자 약 {demonstratorCount}명의 노동자가 파업을 시작했습니다. 시위대는 정책 철회를 요구합니다."
     },
@@ -709,8 +709,8 @@
     "confirmSubtitle": "군중 강제 해산 작전",
     "confirmWarning": "국가의 물리적 강제력을 사용합니다. 물리적 충돌, 인명 피해, 지지율 하락은 불가피합니다!",
     "confirmQuestion": "이 해산 작전의 배치를 확정하시겠습니까?",
-    "reportTitleSuccess": "🚨 군중 해산 작전 결과 보고서",
-    "reportTitleClash": "🔥 충돌 및 폭동 진압 보고서",
+    "reportTitleSuccess": "군중 해산 작전 결과 보고서",
+    "reportTitleClash": "충돌 및 폭동 진압 보고서",
     "injured": "부상자 수",
     "killed": "사망 / 위독 인원",
     "remainingProtesters": "잔여 시위 인원",
@@ -733,28 +733,28 @@
   "economicChange": {
     "tax": {
       "sender": "국세청 및 업계 협회",
-      "increaseTitle": "📢 대중 항의: {taxName} 세율 인상 ({oldRate}% ➔ {newRate}%)",
+      "increaseTitle": "대중 항의: {taxName} 세율 인상 ({oldRate}% {newRate}%)",
       "increaseMessage": "노동조합과 기업이 {taxName} 세율을 {oldRate}%에서 {newRate}%로 인상한 결정에 불만을 표했습니다. 이 정책은 구매력을 낮추고 산업 비용을 높일 것으로 평가됩니다.",
-      "decreaseTitle": "🎉 대중 환영: {taxName} 세율 인하 ({oldRate}% ➔ {newRate}%)",
+      "decreaseTitle": "대중 환영: {taxName} 세율 인하 ({oldRate}% {newRate}%)",
       "decreaseMessage": "대중과 산업계가 {taxName} 세율을 {oldRate}%에서 {newRate}%로 인하한 조치를 환영합니다. 국내 소비와 투자 경쟁력 향상이 기대됩니다."
     },
     "price": {
       "sender": "시장 상인·소비자 협회",
-      "increaseTitle": "💥 가격 급등: {itemName} 가격 상승 (Rp {oldPrice} ➔ Rp {newPrice})",
+      "increaseTitle": "가격 급등: {itemName} 가격 상승 (Rp {oldPrice} Rp {newPrice})",
       "increaseMessage": "가정과 소상공인이 {itemName} 가격이 Rp {oldPrice}에서 Rp {newPrice}로 오른 데 대해 우려를 표했습니다. 이 인상은 저소득층의 구매력을 압박하고 있습니다.",
-      "decreaseTitle": "🛒 가격 하락: {itemName} 가격 인하 (Rp {oldPrice} ➔ Rp {newPrice})",
+      "decreaseTitle": "가격 하락: {itemName} 가격 인하 (Rp {oldPrice} Rp {newPrice})",
       "decreaseMessage": "{itemName} 가격이 Rp {oldPrice}에서 Rp {newPrice}로 내려가 대중의 환영을 받고 있습니다. 식료품 가격 하락은 물가 안정과 만족도 향상에 도움이 됩니다."
     },
     "subsidy": {
       "sender": "재무부 및 시민사회단체",
-      "grantedTitle": "✨ 보조금 배정: {subsidyName} 승인",
+      "grantedTitle": "보조금 배정: {subsidyName} 승인",
       "grantedMessage": "정부의 {subsidyName} 보조금 배정이 대중의 환영을 받고 있습니다. 구매력과 복지에 도움이 되는 조치로 평가됩니다.",
-      "withdrawnTitle": "⚠️ 대중 불만: {subsidyName} 보조금 철회",
+      "withdrawnTitle": " 대중 불만: {subsidyName} 보조금 철회",
       "withdrawnMessage": "정부가 {subsidyName} 보조금을 철회한 뒤 불만과 항의가 확산되고 있습니다. 예산 조정으로 생활비 부담이 커질 우려가 있습니다."
     },
     "system": {
       "sender": "경제부총리실 및 국가경제위원회",
-      "title": "📊 경제 체제 개혁: {systemName} ({sliderValue}%)",
+      "title": "경제 체제 개혁: {systemName} ({sliderValue}%)",
       "message": "정부가 국가 경제 정책 방향을 {systemName}(지표 점수: {sliderValue}%)로 변경했습니다. 가격, 전략 자산 소유, 노동 규제, 대외 무역에 영향을 줍니다.",
       "label": "체계",
       "spectrum": "지표",
@@ -781,18 +781,18 @@
       "message": "{allyCountry}에서 전투가 시작되기 전에 군사 지원이 도착하지 못했습니다. 병력은 귀환했으며 전투에 참여하지 않았습니다."
     },
     "peacekeeperDeparture": {
-      "title": "🕊️ 평화유지군 파견",
+      "title": " 평화유지군 파견",
       "sender": "유엔 평화유지군 사령부",
       "message": "평화유지군 수송대가 {target}의 수도로 이동 중입니다. 도착 예정일: {arrivalDate} (이동 {arrivalDays}일)."
     },
     "npcWar": {
-      "title": "⚔️ 국가 간 전쟁",
-      "sender": "외교부 — {attacker}",
+      "title": " 국가 간 전쟁",
+      "sender": "외교부 {attacker}",
       "message": "{attacker}이(가) {target}을(를) 공격했습니다. 지도에서 병력 이동을 확인할 수 있으며 전황은 계속 보고될 예정입니다."
     },
     "aiWar": {
-      "annexTitle": "⚔️ {attacker}와 {target} 간의 국가 전쟁",
-      "lootTitle": "💰 AI 전쟁: 국가 약탈",
+      "annexTitle": " {attacker}와 {target} 간의 국가 전쟁",
+      "lootTitle": "AI 전쟁: 국가 약탈",
       "sender": "전쟁 보고: {attacker}",
       "annexMessage": "{attacker}이(가) 전쟁에서 승리하고 {target}의 모든 영토를 합병했습니다.",
       "lootMessage": "{attacker}이(가) 전쟁에서 승리하고 {target}의 국고({cash} NEO)와 자원을 약탈했습니다. 국가 영토에는 변동이 없습니다.",
@@ -803,23 +803,23 @@
     },
     "embassyConstruction": {
       "title": "대사관 건설 시작",
-      "sender": "외교부 — {country}",
+      "sender": "외교부 {country}",
       "message": "{target}의 대사관 건설이 시작되었으며 {date}에 완료될 예정입니다."
     },
     "aidDelivery": {
       "title": "동맹국 지원 도착",
-      "sender": "외교부 — {country}",
+      "sender": "외교부 {country}",
       "message": "{country}에서 보낸 지원 수송대가 도착했습니다: {amount} {resource}이(가) 국가 비축분에 추가되었습니다."
     },
     "playerLoot": {
-      "title": "💰 약탈 작전 성공",
+      "title": "약탈 작전 성공",
       "sender": "국군 사령부 ({attacker})",
       "message": "{target} 약탈 작전이 성공했습니다! 국고에서 {cash} NEO와 천연자원을 확보했습니다.{lossNote}",
-      "lossNote": " 투입 부대 전투 손실 ({percent}%): {losses}."
+      "lossNote": "투입 부대 전투 손실 ({percent}%): {losses}."
     },
     "conquest": {
-      "title": "🚩 도시 점령 성공",
-      "pbbTitle": "🏳️ 유엔이 영토를 점령했습니다",
+      "title": "도시 점령 성공",
+      "pbbTitle": " 유엔이 영토를 점령했습니다",
       "noCityTitle": "도시 합병 취소",
       "sender": "군사령부({attacker})",
       "pbbSender": "유엔 연합군",
@@ -829,32 +829,32 @@
       "noCityMessage": "지도 데이터에서 {target}의 목표 도시를 찾지 못했습니다. 영토는 변경되지 않았습니다.",
       "fullCollapse": "수도 또는 기록된 모든 도시가 함락되어 {target}이 붕괴하고 완전히 합병되었습니다.",
       "remainingCities": "{target}의 다른 도시들은 기존 소유국의 영토로 남아 있습니다.",
-      "lossNote": " 투입 부대 전투 손실 ({percent}%): {losses}."
+      "lossNote": "투입 부대 전투 손실 ({percent}%): {losses}."
     },
     "pbb": {
       "sender": "유엔 사무국",
       "securityCouncilSender": "유엔 안전보장이사회",
-      "unauthorizedAttackCancelledTitle": "🕊️ 승인 없는 공격 계획 취소",
+      "unauthorizedAttackCancelledTitle": " 승인 없는 공격 계획 취소",
       "unauthorizedAttackCancelledMessage": "{attacker}의 {target} 공격은 실행되지 않았습니다. 승인 없는 공격의 실행 확률은 {chance}%이며, 이번 시도는 충돌이 시작되기 전에 취소되었습니다.",
-      "unauthorizedAttacksCancelledTitle": "🕊️ 승인 없는 공격 취소",
+      "unauthorizedAttacksCancelledTitle": " 승인 없는 공격 취소",
       "unauthorizedAttacksCancelledMessage": "승인 없는 AI 분쟁 계획 {count}건이 취소되었습니다. 결의안 없는 공격의 실행 확률은 {chance}%이며, 심사를 통과한 AI 공격은 제재 없이 계속될 수 있습니다.",
-      "warBanCancelledTitle": "🕊️ 유엔 전쟁 금지 결의로 공격 중단",
+      "warBanCancelledTitle": " 유엔 전쟁 금지 결의로 공격 중단",
       "warBanCancelledMessage": "AI 국가의 공격 계획 {count}건이 취소되었습니다. 전쟁 금지 결의가 유효합니다. 위임장 심사 또는 위반 확률 판정을 통과한 계획 중 {chance}%만 진행될 수 있습니다."
     },
     "espionage": {
       "incomingSender": "국가정보기관({partner})",
       "incomingEffect": "미처리 시 30~60일 동안 군사력과 HP가 5% 감소합니다.",
       "incomingTitles": {
-        "ringan": "🕵️ 경미한 첩보: {partner}의 국경 침투",
-        "sedang": "⚠️ 첩보 경보: {partner}의 군사기지 침투",
-        "berat": "🚨 심각한 첩보: {partner}의 스파이 네트워크"
+        "ringan": " 경미한 첩보: {partner}의 국경 침투",
+        "sedang": " 첩보 경보: {partner}의 군사기지 침투",
+        "berat": "심각한 첩보: {partner}의 스파이 네트워크"
       },
       "incomingMessages": {
         "ringan": "사령관님, {partner}의 외국 정보요원이 허가 없이 국경 검문소를 통과하려다 발각되었습니다. 국경 경비대가 초기 움직임을 저지했습니다.",
         "sedang": "보안 경보! {partner}의 요원이 동부 지역 군사 시설에 침투했습니다. 무기 효율에 관한 기밀 문서가 유출될 위험이 있습니다.",
         "berat": "정보 비상사태! {partner}의 고위급 스파이 조직이 국가 연구 전략 자료와 군 함대 위치를 유출하고 있습니다!"
       },
-      "activeTitle": "🕵️ 첩보 효과 활성화",
+      "activeTitle": " 첩보 효과 활성화",
       "activeSender": "국가정보기관",
       "activeMessage": "첩보 작전으로 군사력과 군 체력이 게임 내 {remainingDays}일 동안 ×0.95로 감소했습니다. 병력과 장비 수량은 변하지 않았습니다.",
       "extendedMessage": "새로운 첩보 효과가 기존 효과를 연장하거나 유지했습니다. 군사력과 군 체력은 ×0.95로 유지됩니다(효과 중첩 없음). 남은 기간은 {remainingDays}일입니다.",
@@ -863,8 +863,8 @@
         "military": "군사·국방 정보",
         "economy": "경제·예산 정보"
       },
-      "offensiveSuccessTitle": "🕵️ 첩보 임무 성공: {country}",
-      "offensiveFailureTitle": "❌ 첩보 임무 실패: {country}",
+      "offensiveSuccessTitle": " 첩보 임무 성공: {country}",
+      "offensiveFailureTitle": "첩보 임무 실패: {country}",
       "offensiveMilitaryMessage": "정보 작전 보고: 요원이 {country}에서 군사 데이터({target})를 추출했습니다. 총 {totalUnits}개 부대: 지상 {landUnits}, 공중 {airUnits}, 해상 {navalUnits}.",
       "offensiveEconomyMessage": "정보 작전 보고: 요원이 {country}에서 재정 데이터({target})를 확보했습니다. 예산 {budget} NEO, 일일 예상 세수 {dailyTax} NEO입니다.",
       "offensiveGenericMessage": "정보 작전 보고: 요원이 {country}에 침투해 전략 데이터({target})를 추출했습니다. 적의 기밀 문서는 암호화되어 본부로 전송되었습니다.",
@@ -879,7 +879,7 @@
       "incomingMessage": "{partner}와 관련된 {eventName}이 감지되었습니다. 핵심 시설을 보호하고 피해를 즉시 처리하십시오.",
       "incomingSender": "국방·안보부",
       "defaultTarget": "군사 시설",
-      "impactTitle": "💥 사보타주 피해 발생",
+      "impactTitle": "사보타주 피해 발생",
       "impactSender": "국방안보부",
       "infrastructureResultMessage": "사보타주로 발전소와 에너지 광물 시설이 종류별 5%(최소 1) 감소했습니다. 피해: {losses}.",
       "militaryResultMessage": "사보타주로 군사 장비가 범주별 영구 5% 감소했습니다. 손실: {losses}. 병력과 보병 인원은 감소하지 않았습니다.",
@@ -909,8 +909,8 @@
         "siber": "미처리 시 군사 장비 영구 5% 감소",
         "nuklir": "미처리 시 군사 장비 영구 5% 감소"
       },
-      "offensiveSuccessTitle": "💣 파괴 공작 성공: {country}",
-      "offensiveFailureTitle": "❌ 파괴 공작 실패: {country}",
+      "offensiveSuccessTitle": "파괴 공작 성공: {country}",
+      "offensiveFailureTitle": "파괴 공작 실패: {country}",
       "offensiveSuccessMessage": "비밀 작전으로 {country}의 {target}을(를) 파괴했습니다. 적 시설의 피해가 확인되었습니다.",
       "offensiveFailureMessage": "{country}의 {target}을(를) 겨냥한 작전이 방어 체계에 의해 저지되었습니다.",
       "offensiveSuccessEffect": "{target}이(가) 파괴되어 대상의 군사력이 감소했습니다.",
@@ -940,21 +940,21 @@
         "Otoritarianisme": "권위주의"
       },
       "religion": {
-        "title": "☪️ 국교 변경: {from} ➔ {to}",
-        "scheduledTitle": "종교 변경 예정: {from} ➔ {to}",
+        "title": " 국교 변경: {from} {to}",
+        "scheduledTitle": "종교 변경 예정: {from} {to}",
         "message": "정부가 국교를 {from}에서 {to}(으)로 변경했습니다. 이 결정은 사회적 흐름에 영향을 주고 있습니다.",
         "scheduledMessage": "{from}에서 {to}(으)로의 종교 변경은 {completionDate}에 완료될 예정이며 이후 시행됩니다.",
         "sender": "종교 및 국가문화부"
       },
       "ideology": {
-        "title": "🏛️ 국가 이념 변경: {from} ➔ {to}",
-        "scheduledTitle": "이념 변경 예정: {from} ➔ {to}",
+        "title": " 국가 이념 변경: {from} {to}",
+        "scheduledTitle": "이념 변경 예정: {from} {to}",
         "message": "정부가 국가 이념을 {from}에서 {to}(으)로 변경했습니다. 국가의 사회·경제 정책에 영향을 줍니다.",
         "scheduledMessage": "{from}에서 {to}(으)로의 이념 변경은 {completionDate}에 완료될 예정이며 이후 시행됩니다.",
         "sender": "국가 이념 자문위원회"
       },
       "doctrine": {
-        "title": "📜 새로운 정책 원칙: {sliderLabel}",
+        "title": "새로운 정책 원칙: {sliderLabel}",
         "message": "정부가 {sliderLabel} 지표를 {fromValue}%에서 {toValue}%로 변경했습니다.",
         "sender": "법률·인권·국가정책부",
         "stats": {
@@ -985,37 +985,37 @@
     },
     "basicNeeds": {
       "electricity": {
-        "title": "⚡ 전력 부족 경고: 공급 부족 {step}%",
+        "title": "전력 부족 경고: 공급 부족 {step}%",
         "sender": "PT PLN (Persero) 및 국가 전력망",
         "message": "국가 전력망의 공급이 {deficit}MW({step}%의 총수요) 부족합니다. 현재 발전량은 {production}MW이며 예상 소비량은 {consumption}MW입니다. 순환 정전을 막으려면 발전소를 추가 가동하십시오. 이번 위기로 국민 만족도가 {ratingPenalty}포인트 하락합니다."
       },
       "housing": {
-        "title": "🏠 주거 부족 경고: 주거 수요",
-        "criticalTitle": "🏠 심각한 주택 위기: 만족도 지수 {satisfaction}/100!",
+        "title": "주거 부족 경고: 주거 수요",
+        "criticalTitle": "심각한 주택 위기: 만족도 지수 {satisfaction}/100!",
         "sender": "주택 및 정착지부",
         "message": "주거 만족도 지수는 {satisfaction}/100입니다. {shortage}명이 적절한 주거지를 확보하지 못했으며, 총인구 {population}명 중 {percentage}%만 주거 지원을 받고 있습니다. 위기 해결을 위해 공공주택이나 아파트 등을 건설하십시오."
       },
       "food": {
-        "title": "⚠️ 식량 부족: {total}개 범주 중 {count}개 주의 필요",
+        "title": " 식량 부족: {total}개 범주 중 {count}개 주의 필요",
         "sender": "농업부 및 국가식량청",
         "message": "{total}개 핵심 범주 중 {count}개의 식량 수급률이 목표에 미치지 못합니다. 주식, 동물성·식물성 단백질, 채소 및 기본재의 생산·수입·유통을 늘리십시오."
       },
       "publicServices": {
-        "title": "🏛️ 공공 서비스 위기: 서비스 지수 {score}/100!",
+        "title": " 공공 서비스 위기: 서비스 지수 {score}/100!",
         "sender": "개발 및 국가공공서비스부",
         "message": "공공 서비스 만족도 지수는 {score}/100으로 최소 기준인 20/100보다 낮습니다. 인프라, 교육, 의료, 법 집행, 체육 및 상업 서비스가 {population}명의 수요를 충족하지 못합니다. 공공시설을 확충하십시오."
       },
       "population": {
-        "title": "⚠️ 인구 감소 경고",
+        "title": " 인구 감소 경고",
         "sender": "내무부",
         "message": "{country}의 인구가 하루 순감소 {dailyLoss}명입니다. 이 상태가 지속되면 30일 동안 {monthlyLoss}명이 감소할 것으로 예상됩니다. 식량, 주거 및 의료 정책을 재검토하십시오."
       }
     },
     "cabinet": {
       "sender": "내각 사무국 및 국가부처위원회",
-      "upgradeTitle": "🏛️ 내각 강화: {department} (레벨 {oldLevel} ➔ 레벨 {newLevel})",
+      "upgradeTitle": " 내각 강화: {department} (레벨 {oldLevel} 레벨 {newLevel})",
       "upgradeMessage": "대통령과 내각은 {department}의 추가 예산과 운영 역량 강화를 승인했습니다. 레벨이 {oldLevel}에서 {newLevel}로 올라가며 {effect}을 강화합니다.",
-      "restructureTitle": "📉 내각 개편: {department} (레벨 {oldLevel} ➔ 레벨 {newLevel})",
+      "restructureTitle": "내각 개편: {department} (레벨 {oldLevel} 레벨 {newLevel})",
       "restructureMessage": "정부가 {department}의 부처 지출 효율을 조정하여 레벨을 {oldLevel}에서 {newLevel}로 변경했습니다."
     },
     "organization": {
@@ -1049,7 +1049,7 @@
     },
     "security": {
       "category": "경찰 사건",
-      "title": "🚔 경찰 사건: {eventName}",
+      "title": "경찰 사건: {eventName}",
       "sender": "국가경찰 ({country})",
       "message": "{country}에서 {eventName} 사건이 보고되었습니다. 경찰은 피해 주민을 보호하고 사건을 조사하며 공공 안전 회복에 나섰습니다.",
       "risk": "보건 및 법 집행 부문의 치안 위험: {percent}%",
@@ -1079,8 +1079,8 @@
       "customReason": "{partner}와의 무역은 국가 외교 및 규제 요건을 충족하지 못합니다. 현재 경제 체제: {economy}."
     },
     "alliedAid": {
-      "title": "🛡️ 군사 지원 요청: {target}",
-      "sender": "국방부 — {target}",
+      "title": " 군사 지원 요청: {target}",
+      "sender": "국방부 {target}",
       "allyStrength": "동맹군 전력",
       "attackerStrength": "공격 측 전력"
     }
@@ -1130,8 +1130,8 @@
       }
     },
     "outbreak": {
-      "title": "🦠 {outbreakType}: {eventName}",
-      "titleWithVariant": "🦠 {outbreakType}: {eventName} — {variant}",
+      "title": "{outbreakType}: {eventName}",
+      "titleWithVariant": "{outbreakType}: {eventName} {variant}",
       "message": "{country}에서 {eventName}이 확인되었습니다. 감염자는 {infected}명이며 {duration}일 동안 사망자는 {deaths}명으로 추정됩니다. 즉시 공중보건 조치를 시행하십시오.",
       "messageWithVariant": "{country}에서 {eventName}이 확인되었습니다. 감염자는 {infected}명이며 {duration}일 동안 사망자는 {deaths}명으로 추정됩니다. 의료 상태: {variant}. 즉시 공중보건 조치를 시행하십시오.",
       "sender": "{country} 보건부 및 WHO",
@@ -1181,7 +1181,7 @@
       }
     },
     "electricity": {
-      "title": "⚡ 전력 위기: {eventName} [{severity}]",
+      "title": "전력 위기: {eventName} [{severity}]",
       "message": "{country}에서 {eventName}이 발생해 {deficit}MW의 전력 부족이 생겼으며, 약 {areaCount}개 지역에 {duration}일 동안 영향을 줄 것으로 예상됩니다.",
       "sender": "{country} 국영전력회사(PLN)",
       "ratingImpact": "평가가 {impact}포인트 하락했습니다",

@@ -60,7 +60,7 @@
     "penalty": "Low education! Research takes {value}% longer.",
     "buildToThreshold": "Build facilities soon to raise the score above 65!",
     "bonus": "Good education! Research efficiency: {value}%.",
-    "maximize": "Reach 81–100 points for the best result.",
+    "maximize": "Reach 81100 points for the best result.",
     "buildButton": "Build Education Facilities"
   },
   "healthInfo": {
@@ -73,18 +73,18 @@
     "whoBonus": "WHO -5%",
     "scale": "Health & Outbreak Scale:",
     "tiers": {
-      "critical": "Critical! 75–100%",
-      "high": "High! 60–74%",
-      "moderate": "Moderate. 35–59%",
-      "good": "Good. 20–34%",
-      "excellent": "Excellent! 0–19%"
+      "critical": "Critical! 75100%",
+      "high": "High! 6074%",
+      "moderate": "Moderate. 3559%",
+      "good": "Good. 2034%",
+      "excellent": "Excellent! 019%"
     },
     "points": "{range} Points",
     "guidance": "Guidance:",
     "penalty": "Vulnerable healthcare! Outbreak risk is high.",
     "buildToThreshold": "Build healthcare facilities to exceed 65 points.",
     "bonus": "Good healthcare! Outbreak risk is low.",
-    "maximize": "Maintain and reach 81–100 points.",
+    "maximize": "Maintain and reach 81100 points.",
     "buildButton": "Build Healthcare Facilities"
   },
   "lawInfo": {
@@ -105,7 +105,7 @@
     "penalty": "Weak law enforcement! Crime is high.",
     "buildToThreshold": "Build police stations, courts, etc. to exceed 65 points.",
     "bonus": "Good law enforcement! Crime risk is low.",
-    "maximize": "Maintain and reach 81–100 points.",
+    "maximize": "Maintain and reach 81100 points.",
     "buildButton": "Build Law Enforcement Facilities"
   }
 }

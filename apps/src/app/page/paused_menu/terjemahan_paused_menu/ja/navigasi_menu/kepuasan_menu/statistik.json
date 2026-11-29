@@ -1,23 +1,23 @@
 {
   "title": "国民満足度",
-  "infoButton": "満足度統計の情報",
+  "infoButton": "満足度統計情報",
   "civilSatisfaction": "国民満足度:",
   "statisticsTab": "統計",
-  "increaseTab": "満足度を上げる",
+  "increaseTab": "満足度上",
   "sectors": {
     "tax": "税金",
-    "goodsPrices": "生活必需品の価格",
+    "goodsPrices": "生活必需品価格",
     "foodProduction": "食料生産",
     "electricityProduction": "電力生産",
     "housing": "住宅",
-    "publicServices": "公共サービス・施設",
-    "doctrine": "国家方針・開放性",
-    "economicPolicy": "経済政策・制度",
-    "subsidies": "補助金の配分・政策"
+    "publicServices": "公共施設",
+    "doctrine": "国家方針開放性",
+    "economicPolicy": "経済政策制度",
+    "subsidies": "補助金配分政策"
   },
   "info": {
-    "title": "国民満足度の統計",
-    "description": "満足度スコアは、税金、物価、食料、公共サービスなどの全体状況と分野別指標をまとめたものです。「統計」タブでスコアを確認し、関連する分野を開いて影響する政策を確認してください。"
+    "title": "国民満足度統計",
+    "description": "満足度税金物価食料公共全体状況分野別指標統計確認関連分野開影響政策確認"
   },
   "rankingModal": {
     "title": "President Rating",
@@ -29,17 +29,17 @@
     "allDirectSources": "All direct decrease sources",
     "decayFactorsTitle": "Decay factors and implementation notes",
     "satisfactionMultiplierLabel": "Satisfaction multiplier:",
-    "satisfactionMultiplierText": "≤25: 0.10 · ≤40: 0.30 · ≤65: 0.60 · ≤80: 0.85 · >80: 1.00.",
+    "satisfactionMultiplierText": "25: 0.10 · 40: 0.30 · 65: 0.60 · 80: 0.85 · >80: 1.00.",
     "currentDirectionLabel": "Current direction:",
     "currentDirectionText": "low satisfaction/sectors/openness and Culture bonus reduce the multiplier, slowing decay. Sector penalties still apply.",
-    "crisisLabel": "Crisis ≥30 days:",
+    "crisisLabel": "Crisis 30 days:",
     "crisisText": "active disaster/outbreak forces multiplier 1.00, including rejected events.",
     "oldSaveLabel": "Old saves:",
     "oldSaveText": "old thresholds may be read as multipliers and alter counter progress.",
     "distinguishableImpactsTitle": "Impacts to distinguish",
-    "distinguishableImpactsP1": "Electricity penalty of 1–3 points is written in notifications, but its application helper is not connected yet. Indirect impact via satisfaction/sectors is still possible.",
+    "distinguishableImpactsP1": "Electricity penalty of 13 points is written in notifications, but its application helper is not connected yet. Indirect impact via satisfaction/sectors is still possible.",
     "distinguishableImpactsP2": "Diplomatic reputation differs from rating. Lower satisfaction does not directly cut rating.",
-    "rangeNote": "Score range 0–100; score ≤1 may trigger a coup. Bonuses: fulfill protest demands +10, handle disaster/outbreak +5, police response +2.",
+    "rangeNote": "Score range 0100; score 1 may trigger a coup. Bonuses: fulfill protest demands +10, handle disaster/outbreak +5, police response +2.",
     "penalties": [
       {
         "title": "Automatic decay over time",
@@ -48,27 +48,27 @@
       },
       {
         "title": "Low satisfaction sectors",
-        "amount": "−2 per sector, every 6 months (max −10)",
+        "amount": "2 per sector, every 6 months (max 10)",
         "detail": "Threshold <25 for 9 sectors: tax, prices, food, electricity, housing, public services, health, law, openness. Initial public services (11), health (12), and law (5) are already below threshold."
       },
       {
         "title": "Unhandled protests",
-        "amount": "−1 per protest per simulation day",
+        "amount": "1 per protest per simulation day",
         "detail": "Counted while protest is active, ignored, or pending; does not apply to resolved protests/riots."
       },
       {
         "title": "Dispersing protests with security forces",
-        "amount": "−2 / −5 / −5 / −10 / −20; may add −5",
-        "detail": "Method order: water cannon, tear gas, curfew, riot police, military. Failure triggering riots adds −5."
+        "amount": "2 / 5 / 5 / 10 / 20; may add 5",
+        "detail": "Method order: water cannon, tear gas, curfew, riot police, military. Failure triggering riots adds 5."
       },
       {
         "title": "Rejecting disaster or outbreak aid",
-        "amount": "−4 per rejection",
+        "amount": "4 per rejection",
         "detail": "Applied when aid on natural disaster or outbreak notifications is rejected/ignored."
       },
       {
         "title": "Expired disaster or outbreak without handling",
-        "amount": "−1 per incident",
+        "amount": "1 per incident",
         "detail": "Once when an event ends without recorded handling or rejection."
       }
     ]

@@ -43,7 +43,7 @@
   },
   "candidate": {
     "select": "Pilih kandidat menteri",
-    "upgradeNext": "Pilih kandidat menteri • Upgrade 1 level: {cost} NEO",
+    "upgradeNext": "Pilih kandidat menteri Upgrade 1 level: {cost} NEO",
     "selectFor": "Pilih kandidat menteri untuk {name}",
     "title": "Kandidat Menteri",
     "close": "Tutup kandidat menteri",
@@ -58,7 +58,7 @@
   },
   "guide": {
     "title": "Panduan Dewan Kabinet",
-    "description": "Kelola kementerian, keamanan, dan layanan negara melalui penempatan menteri serta peningkatan level departemen. Susunan kabinet memengaruhi anggaran harian, bonus, dan layanan negara. Tekan salah satu kotak level untuk melompat langsung ke level tersebut — biaya akan dijumlahkan dari semua level yang dilewati. Tekan kotak yang sudah terisi untuk menurunkan level dan mengurangi biaya operasional harian.",
+    "description": "Kelola kementerian, keamanan, dan layanan negara melalui penempatan menteri serta peningkatan level departemen. Susunan kabinet memengaruhi anggaran harian, bonus, dan layanan negara. Tekan salah satu kotak level untuk melompat langsung ke level tersebut biaya akan dijumlahkan dari semua level yang dilewati. Tekan kotak yang sudah terisi untuk menurunkan level dan mengurangi biaya operasional harian.",
     "understand": "Mengerti"
   },
   "department": {
@@ -79,7 +79,7 @@
     "totalCost": "Total Biaya:",
     "currentTreasury": "Kas Negara Sekarang:",
     "treasuryAfterUpgrade": "Kas Setelah Upgrade:",
-    "levelTransition": "Level {from} → {to}",
+    "levelTransition": "Level {from} {to}",
     "downgradeDescription": "Anda akan menurunkan level departemen ini dari {from} ke {to}. Biaya operasional harian akan berkurang sesuai level baru.",
     "dailyCostCurrent": "Biaya harian saat ini (level {level}):",
     "dailyCostNew": "Biaya harian baru (level {level}):",
@@ -122,107 +122,150 @@
     "infrastruktur": {
       "name": "Kementerian Infrastruktur",
       "description": "Mengelola pembangunan jalan, jembatan, dan proyek infrastruktur nasional.",
-      "effects": ["Kecepatan Pembangunan: +1% per level"]
+      "effects": [
+        "Kecepatan Pembangunan: +1% per level"
+      ]
     },
     "pendidikan": {
       "name": "Kementerian Pendidikan",
       "description": "Mengatur kurikulum, sekolah, serta peningkatan produktivitas pangan dan sumber daya alam.",
-      "effects": ["Meningkatkan Produksi Pangan dan Sumber Daya Alam: +1% per level"]
+      "effects": [
+        "Meningkatkan Produksi Pangan dan Sumber Daya Alam: +1% per level"
+      ]
     },
     "sains": {
       "name": "Sains dan Penelitian",
       "description": "Mendanai riset teknologi, inovasi nasional, dan efisiensi waktu penelitian.",
-      "effects": ["Mengurangi Kecepatan/Waktu Riset: -1% per level"]
+      "effects": [
+        "Mengurangi Kecepatan/Waktu Riset: -1% per level"
+      ]
     },
     "kesehatan": {
       "name": "Kementerian Kesehatan",
       "description": "Mengelola rumah sakit, vaksinasi, serta penanggulangan wabah dan pandemi.",
-      "effects": ["Mengurangi Kematian Akibat Pandemi dan Epidemi: -1% per level"]
+      "effects": [
+        "Mengurangi Kematian Akibat Pandemi dan Epidemi: -1% per level"
+      ]
     },
     "olahraga": {
       "name": "Kementerian Olahraga",
       "description": "Mengembangkan fasilitas olahraga nasional dan meningkatkan persentase efek program peningkatan kepuasan.",
-      "effects": ["Efektivitas Peningkatan Kepuasan Acara: +1% per level"]
+      "effects": [
+        "Efektivitas Peningkatan Kepuasan Acara: +1% per level"
+      ]
     },
     "kehakiman": {
       "name": "Kementerian Kehakiman",
       "description": "Menjaga penegakan hukum dan sistem peradilan negara.",
-      "effects": ["Tingkat Kriminalitas: -1% per level"]
+      "effects": [
+        "Tingkat Kriminalitas: -1% per level"
+      ]
     },
     "pertahanan": {
       "name": "Kementerian Pertahanan",
       "description": "Mengatur kekuatan militer dan pertahanan nasional.",
-      "effects": ["Kekuatan Militer: +1% per level (darat/laut/udara)"]
+      "effects": [
+        "Kekuatan Militer: +1% per level (darat/laut/udara)"
+      ]
     },
     "luar-negeri": {
       "name": "Kementerian Luar Negeri",
       "description": "Mengatur hubungan diplomatik dan kerja sama antarnegara.",
-      "effects": ["Meningkatkan Peluang Perjanjian dengan Negara Lain: +1% per level"]
+      "effects": [
+        "Meningkatkan Peluang Perjanjian dengan Negara Lain: +1% per level"
+      ]
     },
     "kebudayaan": {
       "name": "Kementerian Kebudayaan",
       "description": "Melestarikan budaya, identitas nasional, dan reputasi kepemimpinan.",
-      "effects": ["Menurunkan Penurunan Peringkat Presiden: -1% per level"]
+      "effects": [
+        "Menurunkan Penurunan Peringkat Presiden: -1% per level"
+      ]
     },
     "pariwisata": {
       "name": "Kementerian Pariwisata",
       "description": "Mengembangkan sektor wisata dan mengoptimalkan devisa destinasi.",
-      "effects": ["Pendapatan dari Tempat Wisata: +1% per level"]
+      "effects": [
+        "Pendapatan dari Tempat Wisata: +1% per level"
+      ]
     },
     "lingkungan": {
       "name": "Kementerian Lingkungan Hidup",
       "description": "Mengelola kelestarian alam dan mitigasi risiko bencana hidrometeorologi serta geologi.",
-      "effects": ["Mengurangi Peluang dan Dampak Kerusakan Bencana Alam: -1% per level"]
+      "effects": [
+        "Mengurangi Peluang dan Dampak Kerusakan Bencana Alam: -1% per level"
+      ]
     },
     "perumahan": {
       "name": "Kementerian Perumahan",
       "description": "Mengatur penyediaan tempat tinggal dan perluasan kapasitas hunian permukiman.",
-      "effects": ["Kapasitas Perumahan: +1% per level"]
+      "effects": [
+        "Kapasitas Perumahan: +1% per level"
+      ]
     },
     "pembangunan": {
       "name": "Kementerian Pembangunan",
       "description": "Mengawasi proyek pembangunan nasional berskala besar dan tata ruang wilayah.",
-      "effects": ["Kecepatan Pembangunan: +1% per level"]
+      "effects": [
+        "Kecepatan Pembangunan: +1% per level"
+      ]
     },
     "perdagangan": {
       "name": "Kementerian Perdagangan",
       "description": "Mengatur kebijakan ekspor-impor dan hubungan dagang antarnegara.",
-      "effects": ["Harga Jual: +1% per level", "Harga Beli: -1% per level"]
+      "effects": [
+        "Harga Jual: +1% per level",
+        "Harga Beli: -1% per level"
+      ]
     },
     "keuangan": {
       "name": "Kementerian Keuangan",
       "description": "Mengelola anggaran negara, pajak, dan kebijakan fiskal nasional.",
-      "effects": ["Penerimaan Pajak: +1% per level"]
+      "effects": [
+        "Penerimaan Pajak: +1% per level"
+      ]
     },
     "polisi": {
       "name": "Polisi",
       "description": "Menjaga ketertiban umum dan penegakan hukum sehari-hari.",
-      "effects": ["Tingkat Kriminalitas: -1% per level"]
+      "effects": [
+        "Tingkat Kriminalitas: -1% per level"
+      ]
     },
     "garda-nasional": {
       "name": "Garda Nasional",
       "description": "Menjaga stabilitas dalam negeri dan menangani separatisme di wilayah kependudukan.",
-      "effects": ["Mengurangi Separatisme di Wilayah Kependudukan: -1% per level"]
+      "effects": [
+        "Mengurangi Separatisme di Wilayah Kependudukan: -1% per level"
+      ]
     },
     "komandan-angkatan-darat": {
       "name": "Komandan Angkatan Darat",
       "description": "Memimpin kekuatan militer darat negara dalam pertahanan wilayah.",
-      "effects": ["Kekuatan Militer Darat: +1% per level"]
+      "effects": [
+        "Kekuatan Militer Darat: +1% per level"
+      ]
     },
     "komandan-armada": {
       "name": "Komandan Armada",
       "description": "Memimpin angkatan laut dan menjaga perairan negara.",
-      "effects": ["Kekuatan Militer Laut: +1% per level"]
+      "effects": [
+        "Kekuatan Militer Laut: +1% per level"
+      ]
     },
     "layanan-darurat": {
       "name": "Layanan Darurat",
       "description": "Menangani respons cepat evakuasi medis dan mitigasi korban jiwa bencana alam.",
-      "effects": ["Mengurangi Jumlah Kematian Akibat Bencana Alam: -1% per level"]
+      "effects": [
+        "Mengurangi Jumlah Kematian Akibat Bencana Alam: -1% per level"
+      ]
     },
     "bank-sentral": {
       "name": "Kepala Bank Sentral",
       "description": "Mengendalikan kebijakan moneter, kapasitas pinjaman nasional, dan batas aman utang negara.",
-      "effects": ["Meningkatkan Batas Aman Pinjaman: +1% per level"]
+      "effects": [
+        "Meningkatkan Batas Aman Pinjaman: +1% per level"
+      ]
     }
   }
 }

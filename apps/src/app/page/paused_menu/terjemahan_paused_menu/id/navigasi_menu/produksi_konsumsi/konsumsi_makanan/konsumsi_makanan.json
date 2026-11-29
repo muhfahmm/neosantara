@@ -5,7 +5,7 @@
   "totalConsumption": "Total Konsumsi",
   "net": "Netto:",
   "commodityCount": "{count} Komoditas",
-  "analyzeSector": "Analisis AI untuk sektor {sector}",
+  "analyzeSector": "Analisis Strategis untuk sektor {sector}",
   "detailCommodity": "Detail konsumsi {commodity}",
   "buildCommodity": "Bangun {commodity}",
   "satisfactionIndex": "Indeks Kepuasan Rakyat (Pangan)",
@@ -47,7 +47,7 @@
     "beras": "Penggilingan Beras"
   },
   "ai": {
-    "title": "Analisis Sektor AI - {sector}",
+    "title": "Analisis Strategis Sektor - {sector}",
     "subtitle": "Evaluasi produksi dan kebutuhan komoditas",
     "sectionTitle": "Rincian Komoditas",
     "totalDeficit": "Total Defisit",
@@ -68,7 +68,7 @@
     "productionPerUnit": "Produksi / Unit",
     "buildingsNeeded": "Bangunan Dibutuhkan",
     "unitCount": "{count} Unit",
-    "conclusion": "Kesimpulan AI:",
+    "conclusion": "Kesimpulan Analisis:",
     "conclusionText": "Untuk menutupi defisit sebesar {deficit} dan mencapai surplus minimal +1, Anda disarankan untuk membangun {buildings} unit fasilitas {label}.",
     "buildButton": "Bangun {buildings} Unit"
   },

@@ -2,13 +2,13 @@
   "notificationMessages": {
     "securityCouncilElection": {
       "sender": "أمانة الجمعية العامة للأمم المتحدة",
-      "nominationTitle": "🗳️ فتح باب الترشيح لعضوية مجلس الأمن غير الدائمة",
+      "nominationTitle": " فتح باب الترشيح لعضوية مجلس الأمن غير الدائمة",
       "nominationMessage": "فُتح باب الترشيح لانتخاب 5 من أصل 10 أعضاء غير دائمين في مجلس الأمن لعام {year}. يستمر الترشيح من 1 إلى 14 يونيو في مقر الأمم المتحدة بنيويورك.",
-      "campaignTitle": "📣 بدء حملة انتخابات مجلس الأمن",
+      "campaignTitle": "بدء حملة انتخابات مجلس الأمن",
       "campaignMessage": "تستمر الحملات الدبلوماسية لانتخابات {year} من 15 إلى 24 يونيو. يبدأ التصويت في 25 يونيو.",
-      "votingTitle": "🗳️ بدء التصويت لعضوية مجلس الأمن غير الدائمة",
+      "votingTitle": " بدء التصويت لعضوية مجلس الأمن غير الدائمة",
       "votingMessage": "بدأت الجمعية العامة للأمم المتحدة التصويت لانتخاب 5 أعضاء غير دائمين في مجلس الأمن لعام {year}. يستمر التصويت من 25 إلى 30 يونيو.",
-      "resultsTitle": "🏛️ نتائج انتخابات مجلس الأمن غير الدائمة",
+      "resultsTitle": " نتائج انتخابات مجلس الأمن غير الدائمة",
       "resultsMessage": "نتائج انتخابات مجلس الأمن لعام {year}: {winners}. تبدأ ولاية الأعضاء المنتخبين في 1 يناير {startYear} وتنتهي في 31 ديسمبر {endYear}.",
       "noResults": "النتائج غير متاحة"
     },
@@ -33,7 +33,7 @@
       "testReport": "تقرير استخباراتي عالمي: أجرت {tester} للتو اختبار إطلاق صاروخ باليستي عابر للقارات (ICBM) برأس نووي باتجاه {target}. وسجلت أجهزة الاستشعار الزلزالية والأقمار الصناعية الاستطلاعية اهتزازات انفجار قوية في موقع الاختبار!"
     },
     "resolution": {
-      "cardTitle": "🏛️ قرار الأمم المتحدة: {resolutionType} — {proposer}",
+      "cardTitle": " قرار الأمم المتحدة: {resolutionType} {proposer}",
       "worldWarBan": "تحديث دبلوماسي للأمم المتحدة! قدمت {proposer} رسميًا مقترح «حظر الحرب» على العالم بأسره لمدة {duration}. ويحظر المقترح مهاجمة الدول المحددة خلال الفترة المختارة. وسيُجرى تصويت الجمعية العامة للأمم المتحدة قريبًا!",
       "worldProductionBan": "تحديث دبلوماسي للأمم المتحدة! قدمت {proposer} رسميًا مقترح «حظر الإنتاج» على العالم بأسره لمدة {duration}. وسيتوقف إنتاج {product} خلال الفترة المختارة. وسيُجرى تصويت الجمعية العامة للأمم المتحدة قريبًا!",
       "targeted": {
@@ -83,13 +83,13 @@
     "tradeRelationSender": "وزارة الخارجية والتجارة في {partner}"
   },
   "ratingWarning": {
-    "title": "⚠️ إنذار مبكر: رضا المواطنين يتراجع!",
+    "title": " إنذار مبكر: رضا المواطنين يتراجع!",
     "sender": "وزارة الداخلية",
     "launchFestival": "أطلق مهرجانًا اجتماعيًا",
     "increaseSatisfaction": "ارفع مستوى الرضا",
-    "rankingTitle": "⚠️ إنذار مبكر: ثقة الجمهور تتراجع!",
+    "rankingTitle": " إنذار مبكر: ثقة الجمهور تتراجع!",
     "rankingSender": "رئيس ديوان الرئاسة",
-    "welfareTitle": "⚠️ إنذار مبكر: أزمة رفاه المواطنين!",
+    "welfareTitle": " إنذار مبكر: أزمة رفاه المواطنين!",
     "welfareSender": "وزارة تنمية الإنسان والثقافة",
     "demonstratorsDispersed": "تم تفريق المتظاهرين",
     "disperseDemonstration": "فرّق المظاهرة"
@@ -103,8 +103,8 @@
     "dismiss": "إغلاق"
   },
   "toastTitle": "رسالة رسمية جديدة واردة",
-  "openInbox": "فتح صندوق الوارد ({count}) ←",
-  "nonAggressionOfferTitle": "🕊️ عرض معاهدة عدم اعتداء: {partner}",
+  "openInbox": "فتح صندوق الوارد ({count})",
+  "nonAggressionOfferTitle": " عرض معاهدة عدم اعتداء: {partner}",
   "nonAggressionRecipient": "الرئيس",
   "nonAggressionSender": "وزارة الخارجية والدبلوماسية في {partner}",
   "nonAggressionMessage": "فخامة رئيس {user}، تقترح حكومة {partner} رسمياً إبرام معاهدة عدم اعتداء ثنائية. يتعهد الطرفان بالحفاظ على السلام وحماية الحدود. هل توافق على التصديق؟",
@@ -124,7 +124,7 @@
   "acceptPact": "التصديق على معاهدة عدم الاعتداء",
   "pactRejected": "تم رفض معاهدة عدم الاعتداء مع {partner}",
   "pactAccepted": "دخلت معاهدة عدم الاعتداء مع {partner} حيز التنفيذ",
-  "pbbSecurityCouncilTitle": "🛡️ مجلس الأمن الدولي: {proposer} ➔ {target}",
+  "pbbSecurityCouncilTitle": " مجلس الأمن الدولي: {proposer} {target}",
   "pbbSecurityCouncilSender": "مجلس الأمن الأعلى للأمم المتحدة",
   "pbbSecurityCouncilEmergency": "طارئ من مجلس الأمن! تقدمت {proposer} بمشروع قرار للعملية \"{actionTitle}\" ضد {target} لمدة {duration} بسبب تدهور العلاقات ({score}/100). الإجراء: {actionDesc}.",
   "pbbActions": {
@@ -206,7 +206,7 @@
     "researchContract": "مقترح عقد بحثي: {partner}",
     "hubunganPanas": "تصاعد التوترات الدبلوماسية: {partner}",
     "resolusiPBB": "قرار الأمم المتحدة: {title}",
-    "keamananPBB": "مجلس الأمن الدولي: {proposer} ➔ {target}",
+    "keamananPBB": "مجلس الأمن الدولي: {proposer} {target}",
     "bencana": "كارثة طبيعية: {name} في {province}",
     "wabah": "تفشي مرض: {name} في {province}",
     "listrik": "أزمة طاقة: عجز كهربائي",
@@ -232,14 +232,14 @@
     "kesejahteraan": "مؤشر الازدهار الوطني"
   },
   "trade": {
-    "jualTitle": "💰 طلب السوق: {partner} يرغب في شراء {product}",
+    "jualTitle": "طلب السوق: {partner} يرغب في شراء {product}",
     "jualBadge": "استيراد بالذكاء الاصطناعي",
     "jualSender": "الوفد الاقتصادي لـ{partner}",
     "jualMessage": "سيادة الرئيس! تواجه دولة شريكة، {partner}، نقصاً في {product} وترغب في استيراده منا. تعرض عقداً لشراء {quantity} وحدة من {product} بسعر {price} NEO للوحدة (إجمالي قيمة الصادرات: {total} NEO). إنها فرصة ممتازة لزيادة احتياطيات خزينة الدولة!",
     "exportQty": "كمية التصدير",
     "offerPrice": "السعر المعروض",
     "totalRevenue": "إجمالي الإيرادات",
-    "beliTitle": "💼 عرض تجاري: شراء {product} من {partner}",
+    "beliTitle": "عرض تجاري: شراء {product} من {partner}",
     "beliBadge": "تصدير بالذكاء الاصطناعي",
     "beliSender": "وزارة التجارة في {partner}",
     "beliMessage": "تحياتنا، سيادة الرئيس. قدم شريكنا التجاري، {partner}، عرض تصدير خاصاً. يعتزم توريد {quantity} وحدة من {product} بسعر تنافسي قدره {price} NEO للوحدة (الإجمالي: {total} NEO). هذا العرض مفيد جداً لتلبية احتياجات صناعتنا المحلية. هل توافق على إتمام عملية الشراء؟",
@@ -249,13 +249,13 @@
     "reject": "رفض",
     "acceptSell": "الموافقة والبيع",
     "acceptBuy": "الموافقة والشراء",
-    "tradeRelationTitle": "🤝 عرض اتفاقية تجارة ثنائية",
+    "tradeRelationTitle": "عرض اتفاقية تجارة ثنائية",
     "tradeRelationBadge": "العلاقات التجارية",
     "tradeRelationSuccess": "تم التصديق على اتفاقية التجارة مع {partner}",
     "signPact": "توقيع الاتفاقية"
   },
   "defense": {
-    "sabotaseTitle": "⚡ تخريب البنية التحتية: {partner}",
+    "sabotaseTitle": "تخريب البنية التحتية: {partner}",
     "sabotaseBadge": "عملية تخريب",
     "sabotaseSuccess": "نجحت عملية التخريب",
     "sabotaseFailed": "تم إحباط عملية التخريب",
@@ -263,13 +263,13 @@
     "facility": "المنشأة: {target}",
     "evacuated": "تم إخلاء فريق التخريب",
     "completed": "اكتملت مهمة التخريب",
-    "spionaseTitle": "🕵️ تقرير عملية التجسس: {partner}",
+    "spionaseTitle": " تقرير عملية التجسس: {partner}",
     "spionaseBadge": "الاستخبارات والتجسس",
     "spionaseSuccess": "نجحت المهمة",
     "spionaseFailed": "أُلقي القبض على العميل",
     "spionaseArchived": "تمت أرشفة تقرير الاستخبارات",
     "agentUpdated": "تم تحديث حالة العميل",
-    "pemberontakanTitle": "🔥 تمرد مسلح في {country}",
+    "pemberontakanTitle": "تمرد مسلح في {country}",
     "pemberontakanSender": "السلطة الأمنية في {country}",
     "pemberontakanBadge": "تمرد إقليمي",
     "pemberontakanEffect": "خطر الانفصال (السنة / الشهر / اليوم): {risk} | خطر عدم الاستقرار الوطني",
@@ -279,17 +279,17 @@
     "recoveryCost": "تكلفة عملية إعادة الإعمار: {cost} NEO",
     "stabilized": "استُعيد الاستقرار",
     "quellRebellion": "قمع التمرد المسلح",
-    "diserangTitle": "⚔️ هجوم عسكري على أرض ذات سيادة!",
+    "diserangTitle": " هجوم عسكري على أرض ذات سيادة!",
     "diserangBadge": "غزو عسكري",
-    "icbmTitle": "🚀 إنذار صاروخ باليستي عابر للقارات (ICBM)!",
+    "icbmTitle": "إنذار صاروخ باليستي عابر للقارات (ICBM)!",
     "icbmBadge": "تهديد نووي وباليستي",
     "attackSender": "القيادة العامة للقوات المسلحة",
     "attackTitles": {
-      "threat": "🪖 تهديد حدودي: تحرك قوات العدو",
-      "borderAttack": "⚔️ هجوم حدودي: كتيبة العدو تطلق النار!",
-      "warDeclaration": "📜 إعلان رسمي للحرب من العدو!",
-      "invasion": "🚨 غزو شامل: الاستيلاء على الأراضي!",
-      "invasionWithoutTerritories": "🚨 غزو شامل: الدفاع عن أراضي الدولة!"
+      "threat": "تهديد حدودي: تحرك قوات العدو",
+      "borderAttack": " هجوم حدودي: كتيبة العدو تطلق النار!",
+      "warDeclaration": "إعلان رسمي للحرب من العدو!",
+      "invasion": "غزو شامل: الاستيلاء على الأراضي!",
+      "invasionWithoutTerritories": "غزو شامل: الدفاع عن أراضي الدولة!"
     },
     "attackEffects": {
       "threat": "الدبلوماسية / التعبئة الطارئة",
@@ -299,10 +299,10 @@
       "invasionWithoutTerritories": "لا توجد أراضٍ ملحقة يمكن فقدانها"
     },
     "icbmTitles": {
-      "incoming": "☢️ رُصد إطلاق صاروخ باليستي نووي عابر للقارات!",
-      "programStarted": "☢️ مشروع سري: بدء البرنامج النووي الوطني!",
-      "programCompleted": "⚛️ أصبحت الدولة نووية: البرنامج النووي الوطني جاهز!",
-      "testReport": "🚀 تجربة صاروخ نووي عابر للقارات: {tester}"
+      "incoming": " رُصد إطلاق صاروخ باليستي نووي عابر للقارات!",
+      "programStarted": " مشروع سري: بدء البرنامج النووي الوطني!",
+      "programCompleted": " أصبحت الدولة نووية: البرنامج النووي الوطني جاهز!",
+      "testReport": "تجربة صاروخ نووي عابر للقارات: {tester}"
     },
     "icbmSenders": {
       "incoming": "قيادة الدفاع الجوي والفضائي الوطنية",
@@ -327,14 +327,14 @@
       "requested": "قوات الحلفاء في الطريق",
       "noAllies": "لا توجد تحالفات دفاعية نشطة",
       "sender": "القيادة العامة للقوات المسلحة",
-      "requestSentTitle": "🛡️ تم طلب دعم الحلفاء",
+      "requestSentTitle": " تم طلب دعم الحلفاء",
       "requestSentMessage": "أُرسل طلب دعم دفاعي لـ{target}، التي هاجمتها {attacker}، إلى {count} من الحلفاء. قواتهم تتجه إلى العاصمة.",
-      "arrivalTitle": "🛡️ وصلت قوات الحلفاء",
+      "arrivalTitle": " وصلت قوات الحلفاء",
       "arrivalMessage": "وصلت قوات {ally} إلى {target} للمساعدة في الدفاع ضد {attacker}."
     }
   },
   "disaster": {
-    "naturalTitle": "🚨 كارثة طبيعية: {name} في {province}",
+    "naturalTitle": "كارثة طبيعية: {name} في {province}",
     "naturalBadge": "كارثة طبيعية",
     "victims": "المتضررون",
     "financialLoss": "الخسائر المالية",
@@ -347,7 +347,7 @@
     "policeOperationSuccessTitle": "نجحت العملية الشرطية",
     "policeOperationSuccessMessage": "تم تمويل العملية الشرطية بمبلغ {cost} NEO. ارتفع تقييم الرئيس بمقدار +2 نقاط وتحسن الأمن والرضا والرفاه.",
     "handled": "تم إرسال الإغاثة بالكامل",
-    "wabahTitle": "☣️ تفشي مرض: {name} في {province}",
+    "wabahTitle": " تفشي مرض: {name} في {province}",
     "wabahBadge": "تفشي مرض",
     "infected": "الإصابات المؤكدة",
     "quarantineCost": "تكلفة إجراءات الحجر الصحي",
@@ -368,30 +368,30 @@
     }
   },
   "geopolitics": {
-    "allianceTitle": "🛡️ مقترح تحالف دفاعي: {partner}",
+    "allianceTitle": " مقترح تحالف دفاعي: {partner}",
     "allianceBadge": "تحالف عسكري",
     "allianceSigned": "دخل التحالف الدفاعي مع {partner} حيز التنفيذ",
     "acceptAlliance": "تشكيل تحالف دفاعي",
-    "researchContractTitle": "🔬 مقترح عقد بحثي: {partner}",
+    "researchContractTitle": "مقترح عقد بحثي: {partner}",
     "researchContractBadge": "العلوم والابتكار",
     "researchContractSigned": "عقد البحث مع {partner} ساري المفعول",
     "acceptResearch": "بدء التعاون البحثي",
-    "hotRelationTitle": "⚠️ تصاعد التوترات الدبلوماسية: {partner}",
+    "hotRelationTitle": " تصاعد التوترات الدبلوماسية: {partner}",
     "hotRelationSender": "وزارة الخارجية والاستخبارات الدبلوماسية",
-    "hotRelationTitle20": "🚨 تدهور العلاقات: {partner} ({score}/100)",
+    "hotRelationTitle20": "تدهور العلاقات: {partner} ({score}/100)",
     "hotRelationMessage20": "تحذير دبلوماسي! تراجعت العلاقات الثنائية مع {partner} إلى مستوى حرج ({score}/100). وقد تؤدي التوترات الجيوسياسية إلى عقوبات اقتصادية أو طرد الدبلوماسيين أو مواجهة عسكرية.",
-    "hotRelationTitle15": "⚠️ تصاعد التوتر: تراجعت علاقات {partner} إلى {score}/100",
+    "hotRelationTitle15": " تصاعد التوتر: تراجعت علاقات {partner} إلى {score}/100",
     "hotRelationMessage15": "تراجعت العلاقات الدبلوماسية مع {partner} إلى {score}/100، دون حد الأمان البالغ 20. يُنصح بإرسال وفد سلام أو تقديم مساعدة دبلوماسية.",
-    "hotRelationTitle10": "🔥 تهديد صراع: العلاقات مع {partner} متوترة بشدة ({score}/100)",
+    "hotRelationTitle10": "تهديد صراع: العلاقات مع {partner} متوترة بشدة ({score}/100)",
     "hotRelationMessage10": "يتصاعد التوتر مع {partner} (الدرجة: {score}/100). وتفيد السفارة بتراجع التعاون وازدياد مشاعر العداء بين السكان.",
-    "hotRelationTitle5": "💣 تهديد حدودي: العلاقات مع {partner} حرجة ({score}/100)",
+    "hotRelationTitle5": "تهديد حدودي: العلاقات مع {partner} حرجة ({score}/100)",
     "hotRelationMessage5": "هبطت العلاقات الدبلوماسية مع {partner} إلى {score}/100. وبدأت القوى السياسية والعسكرية المقابلة نشر الأسلحة على الحدود.",
-    "hotRelationTitle1": "⚔️ على شفا الحرب: انهارت العلاقات مع {partner} ({score}/100)",
+    "hotRelationTitle1": " على شفا الحرب: انهارت العلاقات مع {partner} ({score}/100)",
     "hotRelationMessage1": "حالة طوارئ وطنية! بلغت العلاقات الدبلوماسية مع {partner} أدنى مستوياتها ({score}/100). أوشكت الاتصالات الدبلوماسية على الانقطاع، والقوات المقابلة في أعلى درجات التأهب. تحركوا دبلوماسياً فوراً!",
     "hotRelationBadge": "أزمة دبلوماسية",
-    "embassyTitle": "🏛️ بعثة دبلوماسية وسفارة: {partner}",
+    "embassyTitle": " بعثة دبلوماسية وسفارة: {partner}",
     "embassyBadge": "السفارة",
-    "unResolutionTitle": "🏛️ قرار الأمم المتحدة: {title}",
+    "unResolutionTitle": " قرار الأمم المتحدة: {title}",
     "resolutionSender": "الأمانة العامة للجمعية العامة للأمم المتحدة",
     "proposalLabel": "المقترح",
     "targetLabel": "الهدف",
@@ -405,29 +405,29 @@
       "production_ban": "حظر الإنتاج"
     },
     "unResolutionBadge": "قرار الجمعية العامة للأمم المتحدة",
-    "openResolution": "عرض تفاصيل قرار الأمم المتحدة →",
-    "openEmbassy": "فتح السفارة ←",
-    "openBilateralDiplomacy": "بدء الدبلوماسية الثنائية ←",
+    "openResolution": "عرض تفاصيل قرار الأمم المتحدة",
+    "openEmbassy": "فتح السفارة",
+    "openBilateralDiplomacy": "بدء الدبلوماسية الثنائية",
     "openCountryDetails": "فتح تفاصيل الدولة"
   },
   "basicNeeds": {
-    "electricTitle": "⚡ أزمة طاقة: عجز كهربائي وطني",
+    "electricTitle": "أزمة طاقة: عجز كهربائي وطني",
     "electricBadge": "احتياجات الطاقة",
-    "housingTitle": "🏠 أزمة إسكان: نقص في الوحدات السكنية",
+    "housingTitle": "أزمة إسكان: نقص في الوحدات السكنية",
     "housingBadge": "إدارة الإسكان",
-    "foodTitle": "🌾 أزمة الأمن الغذائي الوطني",
+    "foodTitle": "أزمة الأمن الغذائي الوطني",
     "foodBadge": "الأمن الغذائي",
-    "publicTitle": "🏥 نقص البنية التحتية والخدمات العامة",
+    "publicTitle": "نقص البنية التحتية والخدمات العامة",
     "publicBadge": "المرافق العامة",
-    "populationTitle": "👥 أزمة ديموغرافية وسكانية",
+    "populationTitle": "أزمة ديموغرافية وسكانية",
     "populationBadge": "التركيبة السكانية",
     "solveNow": "حل الآن",
     "resolved": "تم حل الأزمة",
-    "buildPowerPlant": "بناء محطة توليد طاقة ←",
-    "buildHousing": "بناء مجمعات سكنية ←",
-    "boostFood": "زيادة الإنتاج الغذائي ←",
-    "buildPublicFacilities": "بناء مرافق عامة ←",
-    "manageDemographics": "إدارة السياسات السكانية ←"
+    "buildPowerPlant": "بناء محطة توليد طاقة",
+    "buildHousing": "بناء مجمعات سكنية",
+    "boostFood": "زيادة الإنتاج الغذائي",
+    "buildPublicFacilities": "بناء مرافق عامة",
+    "manageDemographics": "إدارة السياسات السكانية"
   },
   "tradeValidation": {
     "closedSystem": {
@@ -507,10 +507,10 @@
   },
   "researchNotification": {
     "sender": "الوكالة الوطنية للبحث والابتكار",
-    "focusTitle": "🔬 تغيير أولويات البحث",
+    "focusTitle": "تغيير أولويات البحث",
     "focusMessage": "وجهت الحكومة المختبرات والتمويل الوطني لإعطاء الأولوية لـ{name} ({scope}). {description}",
-    "startTitle": "🔬 بدء بحث جديد",
-    "upgradeTitle": "🔬 بدء ترقية البحث",
+    "startTitle": "بدء بحث جديد",
+    "upgradeTitle": "بدء ترقية البحث",
     "startMessage": "بدأت الحكومة مشروع البحث \"{research}\". المدة المقدرة للإنجاز: {duration} يومًا.",
     "upgradeMessage": "بدأت الحكومة ترقية \"{research}\" إلى المستوى {level}. المدة المقدرة للإنجاز: {duration} يومًا.",
     "activeBadge": "بحث نشط",
@@ -572,16 +572,16 @@
     "ignore": "تجاهل"
   },
   "electricityCrisis": {
-    "hideDetail": "▲ إخفاء التفاصيل",
-    "viewDetail": "▼ عرض التفاصيل كاملة",
-    "crisisDetail": "📋 تفاصيل الأزمة",
+    "hideDetail": "إخفاء التفاصيل",
+    "viewDetail": "عرض التفاصيل كاملة",
+    "crisisDetail": "تفاصيل الأزمة",
     "deficit": "عجز الطاقة",
     "severity": "مستوى الخطورة",
     "duration": "المدة المقدرة",
     "remainingDays": "الأيام المتبقية",
     "startDate": "تاريخ البدء",
-    "affectedAreas": "📍 المناطق المتضررة",
-    "govImpactTitle": "⚠️ الأثر على الحوكمة",
+    "affectedAreas": "المناطق المتضررة",
+    "govImpactTitle": " الأثر على الحوكمة",
     "govImpactDesc": "تؤثر أزمة الكهرباء هذه سلباً وبشكل مباشر على معدلات رضا الجمهور. تساعد الاستجابة السريعة على استعادة الثقة.",
     "resolveButton": "حل الأزمة وتطبيق الأثر",
     "days": "أيام"
@@ -592,15 +592,15 @@
     "economyUnavailableTitle": "القائمة الاقتصادية غير متاحة",
     "economyUnavailableMessage": "افتح هذا الحوار من جلسة لعبة نشطة لتغيير السياسات.",
     "generated": {
-      "subsidyTitle": "🔥 مظاهرة حاشدة: رفض خفض دعم {subsidyName}",
+      "subsidyTitle": "مظاهرة حاشدة: رفض خفض دعم {subsidyName}",
       "subsidySender": "تحالف العمال والطلاب ومنظمات المجتمع المدني",
       "subsidyMessage": "اندلعت احتجاجات بعد سحب الحكومة دعم {subsidyName}. وملأ نحو {demonstratorCount} شخص الشوارع مطالبين بإعادة المساعدة والحماية الاجتماعية.",
       "priceSender": "اتحاد المستهلكين ورابطة التجار ومجموعات المجتمع",
-      "priceextremeTitle": "🔥 اضطرابات ومظاهرة طارئة: ارتفاع سعر {itemName}",
+      "priceextremeTitle": "اضطرابات ومظاهرة طارئة: ارتفاع سعر {itemName}",
       "priceextremeMessage": "أغلق نحو {demonstratorCount} شخص مراكز التوزيع بعد ارتفاع سعر {itemName} بمقدار {levelJump} مستويات، من {oldPrice} إلى {newPrice} روبية. ويطالب المحتجون بإلغاء السياسة.",
-      "pricestandardTitle": "📢 مظاهرة شعبية: احتجاج على ارتفاع سعر {itemName}",
+      "pricestandardTitle": "مظاهرة شعبية: احتجاج على ارتفاع سعر {itemName}",
       "pricestandardMessage": "احتج نحو {demonstratorCount} من السكان على ارتفاع سعر {itemName} من {oldPrice} إلى {newPrice} روبية. وتطالب جمعيات المستهلكين باستقرار الأسعار.",
-      "taxTitle": "🔥 إضراب ومظاهرة وطنية: رفض زيادة ضريبة {taxName}",
+      "taxTitle": "إضراب ومظاهرة وطنية: رفض زيادة ضريبة {taxName}",
       "taxSender": "الاتحاد الوطني للنقابات العمالية واتحادات الصناعة",
       "taxMessage": "بدأ نحو {demonstratorCount} عامل إضراباً بعد زيادة ضريبة {taxName} بمقدار {rateDifference} نقطة، من {oldRate}% إلى {newRate}%. ويطالب المحتجون بإلغاء القرار."
     },
@@ -628,7 +628,7 @@
         "subtitle": "غاز CS لتفريق الحشود",
         "description": "يطلق غاز CS وسط الحشد مسبباً تهيج العينين والجهاز التنفسي.",
         "effectiveness": "متوسطة (احتمال التفريق 70٪)",
-        "casualties": "إصابات أو ضيق تنفس لدى 1٪–3٪",
+        "casualties": "إصابات أو ضيق تنفس لدى 1٪3٪",
         "impact": "الرضا -10، والتقييم -5. وقد يثير قلقاً محدوداً لدى الأمم المتحدة."
       },
       "jam_malam": {
@@ -644,7 +644,7 @@
         "subtitle": "وحدات مكافحة الشغب المزودة بالدروع",
         "description": "ينشر قوات مكافحة الشغب بالدروع والهراوات لاعتقال المحتجين أو دفعهم إلى الخلف.",
         "effectiveness": "مرتفعة (احتمال التفريق 85٪)",
-        "casualties": "إصابات خطرة أو حرجة لدى 5٪–12٪",
+        "casualties": "إصابات خطرة أو حرجة لدى 5٪12٪",
         "impact": "الرضا -15، والتقييم -10. يؤدي إلى إدانة أممية لحقوق الإنسان وانخفاض العلاقات الدبلوماسية 20 نقطة."
       },
       "militer": {
@@ -652,7 +652,7 @@
         "subtitle": "مركبات مدرعة ودبابات وأفراد مسلحون",
         "description": "ينشر المركبات المدرعة والدبابات والأسلحة النارية لتفريق الحشد بالقوة.",
         "effectiveness": "مرتفعة جداً (احتمال التفريق 95٪)",
-        "casualties": "وفيات بنسبة 20٪–35٪",
+        "casualties": "وفيات بنسبة 20٪35٪",
         "impact": "الرضا -25، والتقييم -20. ومن المرجح جداً أن يعقد مجلس الأمن جلسة طارئة لفرض حظر اقتصادي."
       }
     },
@@ -709,8 +709,8 @@
     "confirmSubtitle": "إجراءات فض المظاهرات",
     "confirmWarning": "يستخدم هذا الإجراء القوة القسرية للدولة. الصدامات والإصابات وتراجع الرضا العام أمور لا مفر منها!",
     "confirmQuestion": "هل أنت متأكد من رغبتك في إرسال قوات الفض؟",
-    "reportTitleSuccess": "🚨 تقرير عملية فض الحشود",
-    "reportTitleClash": "🔥 تقرير الاشتباكات وأعمال الشغب",
+    "reportTitleSuccess": "تقرير عملية فض الحشود",
+    "reportTitleClash": "تقرير الاشتباكات وأعمال الشغب",
     "injured": "عدد المصابين",
     "killed": "الضحايا / الحالات الحرجة",
     "remainingProtesters": "المتظاهرون المتبقون",
@@ -733,28 +733,28 @@
   "economicChange": {
     "tax": {
       "sender": "المديرية العامة للضرائب واتحادات الأعمال",
-      "increaseTitle": "📢 احتجاج شعبي: رفع ضريبة {taxName} من {oldRate}% إلى {newRate}%",
+      "increaseTitle": "احتجاج شعبي: رفع ضريبة {taxName} من {oldRate}% إلى {newRate}%",
       "increaseMessage": "أعربت النقابات والشركات عن استيائها من رفع ضريبة {taxName} من {oldRate}% إلى {newRate}%. ويُعتقد أن السياسة تقلل القدرة الشرائية وترفع تكاليف الصناعة.",
-      "decreaseTitle": "🎉 ترحيب شعبي: خفض ضريبة {taxName} من {oldRate}% إلى {newRate}%",
+      "decreaseTitle": "ترحيب شعبي: خفض ضريبة {taxName} من {oldRate}% إلى {newRate}%",
       "decreaseMessage": "يرحب الجمهور وقطاع الصناعة بخفض ضريبة {taxName} من {oldRate}% إلى {newRate}%. ومن المتوقع أن يعزز ذلك الاستهلاك المحلي وتنافسية الاستثمار."
     },
     "price": {
       "sender": "جمعية تجار الأسواق والمستهلكين",
-      "increaseTitle": "💥 ارتفاع الأسعار: زيادة سعر {itemName} من {oldPrice} إلى {newPrice} روبية",
+      "increaseTitle": "ارتفاع الأسعار: زيادة سعر {itemName} من {oldPrice} إلى {newPrice} روبية",
       "increaseMessage": "تشكو الأسر والتجار الصغار من ارتفاع سعر {itemName} من {oldPrice} إلى {newPrice} روبية. ويضغط هذا الارتفاع على القدرة الشرائية للأسر محدودة الدخل.",
-      "decreaseTitle": "🛒 أسعار أقل: انخفاض سعر {itemName} من {oldPrice} إلى {newPrice} روبية",
+      "decreaseTitle": "أسعار أقل: انخفاض سعر {itemName} من {oldPrice} إلى {newPrice} روبية",
       "decreaseMessage": "يرحب الجمهور بانخفاض سعر {itemName} من {oldPrice} إلى {newPrice} روبية. ويساعد الغذاء الأقل تكلفة على استقرار التضخم وتحسين الرضا العام."
     },
     "subsidy": {
       "sender": "وزارة المالية ومنظمات المجتمع المدني",
-      "grantedTitle": "✨ اعتماد الدعم: إقرار إعانة {subsidyName}",
+      "grantedTitle": "اعتماد الدعم: إقرار إعانة {subsidyName}",
       "grantedMessage": "يرحب الجمهور بقرار الحكومة تخصيص إعانة {subsidyName}، لما لها من دور في دعم القدرة الشرائية ورفاه المجتمع.",
-      "withdrawnTitle": "⚠️ استياء شعبي: سحب إعانة {subsidyName}",
+      "withdrawnTitle": " استياء شعبي: سحب إعانة {subsidyName}",
       "withdrawnMessage": "ظهرت موجة استياء واحتجاجات بعد سحب الحكومة إعانة {subsidyName}. ويُخشى أن يؤدي تعديل الميزانية إلى زيادة تكاليف المعيشة."
     },
     "system": {
       "sender": "وزارة تنسيق الشؤون الاقتصادية والمجلس الاقتصادي الوطني",
-      "title": "📊 إصلاح النظام الاقتصادي: {systemName} ({sliderValue}%)",
+      "title": "إصلاح النظام الاقتصادي: {systemName} ({sliderValue}%)",
       "message": "حدّثت الحكومة توجه السياسة والنظام الاقتصادي الوطني إلى {systemName} (درجة المؤشر: {sliderValue}%). ويؤثر التغيير في الأسعار وملكية الأصول الاستراتيجية والعمل والتجارة الخارجية.",
       "label": "النظام",
       "spectrum": "المؤشر",
@@ -781,18 +781,18 @@
       "message": "لم تصل المساعدة العسكرية قبل بدء المعركة في {allyCountry}. عادت القوات ولم تشارك في المعركة."
     },
     "peacekeeperDeparture": {
-      "title": "🕊️ تم إرسال قوات حفظ السلام",
+      "title": " تم إرسال قوات حفظ السلام",
       "sender": "مقر قوات حفظ السلام التابعة للأمم المتحدة",
       "message": "يتجه موكب قوات حفظ السلام إلى عاصمة {target}. موعد الوصول المتوقع: {arrivalDate} (مدة الرحلة {arrivalDays} أيام)."
     },
     "npcWar": {
-      "title": "⚔️ حرب بين الدول",
-      "sender": "وزارة الخارجية — {attacker}",
+      "title": " حرب بين الدول",
+      "sender": "وزارة الخارجية {attacker}",
       "message": "شنّت {attacker} هجومًا على {target}. يمكن رؤية تحركات القوات على الخريطة وسترد تقارير عن تطورات النزاع."
     },
     "aiWar": {
-      "annexTitle": "⚔️ حرب بين {attacker} و{target}",
-      "lootTitle": "💰 حرب الذكاء الاصطناعي: تم نهب الدولة",
+      "annexTitle": " حرب بين {attacker} و{target}",
+      "lootTitle": "حرب الذكاء الاصطناعي: تم نهب الدولة",
       "sender": "تقرير الحرب: {attacker}",
       "annexMessage": "فازت {attacker} بالحرب وضمّت كامل أراضي {target}.",
       "lootMessage": "فازت {attacker} بالحرب ونهبت خزينة {target} ({cash} NEO) ومواردها. لم تتغير أراضي الدولة.",
@@ -803,23 +803,23 @@
     },
     "embassyConstruction": {
       "title": "بدأ بناء السفارة",
-      "sender": "وزارة الخارجية — {country}",
+      "sender": "وزارة الخارجية {country}",
       "message": "بدأ بناء السفارة في {target} ومن المقرر اكتماله في {date}."
     },
     "aidDelivery": {
       "title": "وصول مساعدات الحليف",
-      "sender": "وزارة الخارجية — {country}",
+      "sender": "وزارة الخارجية {country}",
       "message": "وصلت قافلة المساعدات من {country}: تمت إضافة {amount} {resource} إلى المخزون الوطني."
     },
     "playerLoot": {
-      "title": "💰 نجاح عملية النهب",
+      "title": "نجاح عملية النهب",
       "sender": "القيادة العامة للقوات المسلحة ({attacker})",
       "message": "نجحت عملية نهب {target}! تم تأمين {cash} NEO من خزينة الدولة والموارد الطبيعية.{lossNote}",
-      "lossNote": " خسائر قواتك القتالية ({percent}%): {losses}."
+      "lossNote": "خسائر قواتك القتالية ({percent}%): {losses}."
     },
     "conquest": {
-      "title": "🚩 تم فتح المدينة",
-      "pbbTitle": "🏳️ احتلت الأمم المتحدة المنطقة",
+      "title": "تم فتح المدينة",
+      "pbbTitle": " احتلت الأمم المتحدة المنطقة",
       "noCityTitle": "تم إلغاء ضم المدينة",
       "sender": "مقر القوات المسلحة ({attacker})",
       "pbbSender": "القوات المشتركة للأمم المتحدة",
@@ -829,32 +829,32 @@
       "noCityMessage": "لم يُعثر على المدينة المستهدفة في {target} ضمن بيانات الخريطة. لم تتغير أي أراضٍ.",
       "fullCollapse": "سقطت العاصمة أو جميع المدن المسجلة؛ انهارت {target} وتم ضمها بالكامل.",
       "remainingCities": "تظل المدن الأخرى في {target} تحت ملكية أصحابها الأصليين.",
-      "lossNote": " خسائر قواتك القتالية ({percent}%): {losses}."
+      "lossNote": "خسائر قواتك القتالية ({percent}%): {losses}."
     },
     "pbb": {
       "sender": "أمانة الأمم المتحدة",
       "securityCouncilSender": "مجلس الأمن التابع للأمم المتحدة",
-      "unauthorizedAttackCancelledTitle": "🕊️ إلغاء خطة هجوم بلا تفويض",
+      "unauthorizedAttackCancelledTitle": " إلغاء خطة هجوم بلا تفويض",
       "unauthorizedAttackCancelledMessage": "لم يُشن هجوم {attacker} على {target}. تبلغ فرصة تنفيذ الهجمات بلا تفويض {chance}٪؛ وأُلغيت هذه المحاولة قبل بدء النزاع.",
-      "unauthorizedAttacksCancelledTitle": "🕊️ إلغاء هجمات بلا تفويض",
+      "unauthorizedAttacksCancelledTitle": " إلغاء هجمات بلا تفويض",
       "unauthorizedAttacksCancelledMessage": "أُلغيت {count} خطة نزاع للذكاء الاصطناعي بلا تفويض. تبلغ فرصة تنفيذ الهجمات دون قرار {chance}٪؛ وقد تستمر الهجمات التي تجتاز الفحص دون عقوبات.",
-      "warBanCancelledTitle": "🕊️ حظر الحرب الأممي يوقف الهجمات",
+      "warBanCancelledTitle": " حظر الحرب الأممي يوقف الهجمات",
       "warBanCancelledMessage": "أُلغيت {count} خطة هجوم لدول الذكاء الاصطناعي. حظر الحرب ساري المفعول؛ ولا يمكن أن يستمر سوى {chance}٪ من الخطط التي تجتاز فحص التفويض أو فرصة المخالفة."
     },
     "espionage": {
       "incomingSender": "وكالة الاستخبارات الوطنية ({partner})",
-      "incomingEffect": "انخفاض القوة العسكرية والصحة بنسبة 5% لمدة 30–60 يومًا إذا لم تتم معالجة الأمر.",
+      "incomingEffect": "انخفاض القوة العسكرية والصحة بنسبة 5% لمدة 3060 يومًا إذا لم تتم معالجة الأمر.",
       "incomingTitles": {
-        "ringan": "🕵️ تجسس محدود: تسلل حدودي من {partner}",
-        "sedang": "⚠️ تنبيه تجسس: تسلل {partner} إلى قاعدة عسكرية",
-        "berat": "🚨 تجسس واسع: شبكة جواسيس {partner}"
+        "ringan": " تجسس محدود: تسلل حدودي من {partner}",
+        "sedang": " تنبيه تجسس: تسلل {partner} إلى قاعدة عسكرية",
+        "berat": "تجسس واسع: شبكة جواسيس {partner}"
       },
       "incomingMessages": {
         "ringan": "سيدي القائد، رُصد عميل استخبارات أجنبي من {partner} يحاول عبور نقطة حدودية دون تصريح. وتمكن حرس الحدود من إيقاف تحركه الأولي.",
         "sedang": "تنبيه أمني! تسلل عميل من {partner} إلى منشأة عسكرية في المنطقة الشرقية. وقد تتسرب وثائق سرية عن فعالية الأسلحة.",
         "berat": "حالة طوارئ استخباراتية! تسرب شبكة تجسس رفيعة المستوى من {partner} بيانات الأبحاث الوطنية ومواقع أساطيلنا العسكرية!"
       },
-      "activeTitle": "🕵️ تفعيل أثر التجسس",
+      "activeTitle": " تفعيل أثر التجسس",
       "activeSender": "وكالة الاستخبارات الوطنية",
       "activeMessage": "خفض التجسس القوة العسكرية وصحة الجيش إلى ×0.95 لمدة {remainingDays} يومًا داخل اللعبة. لم يتغير عدد القوات والمعدات.",
       "extendedMessage": "أدى أثر تجسس جديد إلى تمديد الأثر النشط أو الحفاظ عليه. بقيت القوة العسكرية وصحة الجيش عند ×0.95 (لا تتراكم الآثار)، مع بقاء {remainingDays} يومًا.",
@@ -863,8 +863,8 @@
         "military": "استخبارات عسكرية ودفاعية",
         "economy": "استخبارات اقتصادية ومالية"
       },
-      "offensiveSuccessTitle": "🕵️ نجحت مهمة التجسس: {country}",
-      "offensiveFailureTitle": "❌ فشلت مهمة التجسس: {country}",
+      "offensiveSuccessTitle": " نجحت مهمة التجسس: {country}",
+      "offensiveFailureTitle": "فشلت مهمة التجسس: {country}",
       "offensiveMilitaryMessage": "تقرير العمليات الاستخباراتية: استخرج العميل بيانات عسكرية ({target}) من {country}. إجمالي الوحدات {totalUnits}: برية {landUnits}، جوية {airUnits}، وبحرية {navalUnits}.",
       "offensiveEconomyMessage": "تقرير العمليات الاستخباراتية: حصل العميل على بيانات مالية ({target}) من {country}. الميزانية {budget} NEO؛ وإيرادات الضرائب اليومية المقدرة {dailyTax} NEO.",
       "offensiveGenericMessage": "تقرير العمليات الاستخباراتية: تسلل عميلنا إلى {country} واستخرج بيانات استراتيجية ({target}). وتم تشفير وثائق الخصم السرية وإرسالها إلى المقر.",
@@ -879,7 +879,7 @@
       "incomingMessage": "تم رصد {eventName} المرتبط بـ{partner}. احمِ المنشآت الحيوية وعالج الأضرار فورًا.",
       "incomingSender": "وزارة الدفاع والأمن",
       "defaultTarget": "منشأة عسكرية",
-      "impactTitle": "💥 وقوع أضرار تخريبية",
+      "impactTitle": "وقوع أضرار تخريبية",
       "impactSender": "وزارة الدفاع والأمن",
       "infrastructureResultMessage": "أدى التخريب إلى خفض محطات الكهرباء ومنشآت المعادن الطاقة بنسبة 5% لكل نوع (بحد أدنى 1). الأضرار: {losses}.",
       "militaryResultMessage": "أدى التخريب إلى خفض المعدات العسكرية بنسبة 5% لكل فئة بشكل دائم. الخسائر: {losses}. لم ينخفض عدد الأفراد أو المشاة.",
@@ -909,8 +909,8 @@
         "siber": "انخفاض المعدات العسكرية بنسبة 5% بصورة دائمة إذا لم تتم المعالجة",
         "nuklir": "انخفاض المعدات العسكرية بنسبة 5% بصورة دائمة إذا لم تتم المعالجة"
       },
-      "offensiveSuccessTitle": "💣 نجحت مهمة التخريب: {country}",
-      "offensiveFailureTitle": "❌ فشلت مهمة التخريب: {country}",
+      "offensiveSuccessTitle": "نجحت مهمة التخريب: {country}",
+      "offensiveFailureTitle": "فشلت مهمة التخريب: {country}",
       "offensiveSuccessMessage": "أتلفت العملية السرية {target} في {country}. وتم تأكيد الأضرار في منشأة الخصم.",
       "offensiveFailureMessage": "أُحبطت العملية ضد {target} في {country} بواسطة أنظمة دفاع الهدف.",
       "offensiveSuccessEffect": "تضررت منشأة {target} وانخفضت القوة العسكرية للهدف.",
@@ -940,21 +940,21 @@
         "Otoritarianisme": "السلطوية"
       },
       "religion": {
-        "title": "☪️ تغيير دين الدولة الرسمي: {from} ➔ {to}",
-        "scheduledTitle": "تغيير الدين مجدول: {from} ➔ {to}",
+        "title": " تغيير دين الدولة الرسمي: {from} {to}",
+        "scheduledTitle": "تغيير الدين مجدول: {from} {to}",
         "message": "غيرت الحكومة الدين الرسمي للدولة من {from} إلى {to}. ويؤثر القرار في الديناميات الاجتماعية.",
         "scheduledMessage": "من المقرر إكمال تغيير الدين من {from} إلى {to} في {completionDate}. وسيبدأ سريانه بعد ذلك التاريخ.",
         "sender": "وزارة الشؤون الدينية والثقافة الوطنية"
       },
       "ideology": {
-        "title": "🏛️ تغيير أيديولوجية الدولة: {from} ➔ {to}",
-        "scheduledTitle": "تغيير الأيديولوجية مجدول: {from} ➔ {to}",
+        "title": " تغيير أيديولوجية الدولة: {from} {to}",
+        "scheduledTitle": "تغيير الأيديولوجية مجدول: {from} {to}",
         "message": "غيرت الحكومة أيديولوجية الدولة من {from} إلى {to}، مما يؤثر في السياسات الاجتماعية والاقتصادية الوطنية.",
         "scheduledMessage": "من المقرر إكمال تغيير الأيديولوجية من {from} إلى {to} في {completionDate}. وسيبدأ سريانه بعد ذلك التاريخ.",
         "sender": "مجلس استشارات الأيديولوجية الوطنية"
       },
       "doctrine": {
-        "title": "📜 عقيدة سياسة جديدة: {sliderLabel}",
+        "title": "عقيدة سياسة جديدة: {sliderLabel}",
         "message": "حدثت الحكومة مؤشر {sliderLabel} من {fromValue}% إلى {toValue}%.",
         "sender": "وزارة القانون وحقوق الإنسان والسياسة الوطنية",
         "stats": {
@@ -985,37 +985,37 @@
     },
     "basicNeeds": {
       "electricity": {
-        "title": "⚡ تحذير نقص الطاقة: عجز إمداد بنسبة {step}%",
+        "title": "تحذير نقص الطاقة: عجز إمداد بنسبة {step}%",
         "sender": "شركة PLN وشبكة الكهرباء الوطنية",
         "message": "تعاني الشبكة الوطنية من عجز إمداد قدره {deficit} ميغاواط ({step}% من إجمالي الطلب). يبلغ الإنتاج الحالي {production} ميغاواط، بينما يقدر الاستهلاك بـ{consumption} ميغاواط. شغّل محطات إضافية لتجنب انقطاعات التيار المتناوبة. تخفض هذه الأزمة رضا الجمهور بمقدار {ratingPenalty} نقاط."
       },
       "housing": {
-        "title": "🏠 تحذير نقص الإسكان: احتياجات السكن",
-        "criticalTitle": "🏠 أزمة إسكان حرجة: مؤشر الرضا {satisfaction}/100!",
+        "title": "تحذير نقص الإسكان: احتياجات السكن",
+        "criticalTitle": "أزمة إسكان حرجة: مؤشر الرضا {satisfaction}/100!",
         "sender": "وزارة الإسكان والمستوطنات",
         "message": "يبلغ مؤشر الرضا عن الإسكان {satisfaction}/100. لا يملك {shortage} شخصًا مساكن ملائمة (ولا تتوفر الخدمة إلا لـ{percentage}% من إجمالي {population} شخصًا). ابنِ مساكن مدعومة أو شققًا أو وحدات سكنية أخرى لمعالجة الأزمة."
       },
       "food": {
-        "title": "⚠️ نقص الغذاء: {count} من أصل {total} فئات تحتاج إلى اهتمام",
+        "title": " نقص الغذاء: {count} من أصل {total} فئات تحتاج إلى اهتمام",
         "sender": "وزارة الزراعة والهيئة الوطنية للغذاء",
         "message": "تغطية الغذاء في {count} من أصل {total} فئات أساسية دون الهدف. تشمل الفئات الأغذية الأساسية والبروتين الحيواني والنباتي والخضروات والسلع الضرورية. زد الإنتاج أو الواردات أو التوزيع في الفئات التي تعاني نقصًا."
       },
       "publicServices": {
-        "title": "🏛️ أزمة الخدمات العامة: مؤشر الخدمات {score}/100!",
+        "title": " أزمة الخدمات العامة: مؤشر الخدمات {score}/100!",
         "sender": "وزارة التنمية والخدمات العامة الوطنية",
         "message": "يبلغ مؤشر الرضا عن الخدمات العامة {score}/100، وهو دون الحد الأدنى 20/100. لا تكفي البنية التحتية والتعليم والصحة وإنفاذ القانون والرياضة والخدمات التجارية لتلبية احتياجات {population} شخصًا. أنشئ المزيد من المرافق العامة."
       },
       "population": {
-        "title": "⚠️ تحذير انخفاض السكان",
+        "title": " تحذير انخفاض السكان",
         "sender": "وزارة الداخلية",
         "message": "ينخفض عدد سكان {country} بصافي {dailyLoss} شخصًا يوميًا. وإذا استمر الوضع، فمن المتوقع أن يصل الانخفاض إلى {monthlyLoss} شخصًا خلال 30 يومًا. راجع سياسات الغذاء والسكن والرعاية الصحية."
       }
     },
     "cabinet": {
       "sender": "أمانة مجلس الوزراء والمجلس الوطني للوزارات",
-      "upgradeTitle": "🏛️ ترقية مجلس الوزراء: {department} (المستوى {oldLevel} ➔ المستوى {newLevel})",
+      "upgradeTitle": " ترقية مجلس الوزراء: {department} (المستوى {oldLevel} المستوى {newLevel})",
       "upgradeMessage": "وافق الرئيس ومجلس الوزراء على تمويل إضافي وزيادة القدرة التشغيلية لـ{department} من المستوى {oldLevel} إلى المستوى {newLevel}. وتعزز هذه الترقية {effect}.",
-      "restructureTitle": "📉 إعادة هيكلة مجلس الوزراء: {department} (المستوى {oldLevel} ➔ المستوى {newLevel})",
+      "restructureTitle": "إعادة هيكلة مجلس الوزراء: {department} (المستوى {oldLevel} المستوى {newLevel})",
       "restructureMessage": "عدّلت الحكومة كفاءة إنفاق الوزارة لـ{department} من المستوى {oldLevel} إلى المستوى {newLevel}."
     },
     "organization": {
@@ -1049,7 +1049,7 @@
     },
     "security": {
       "category": "حادث أمني",
-      "title": "🚔 حادث أمني: {eventName}",
+      "title": "حادث أمني: {eventName}",
       "sender": "الشرطة الوطنية ({country})",
       "message": "أُبلغ عن حادث {eventName} في {country}. تعمل الشرطة على حماية السكان المتضررين والتحقيق في الواقعة واستعادة الأمن العام.",
       "risk": "مخاطر الأمن في قطاع الصحة وإنفاذ القانون: {percent}%",
@@ -1079,8 +1079,8 @@
       "customReason": "لا تستوفي التجارة مع {partner} المتطلبات الدبلوماسية والتنظيمية الوطنية. النظام الاقتصادي الحالي: {economy}."
     },
     "alliedAid": {
-      "title": "🛡️ طلب مساعدة عسكرية: {target}",
-      "sender": "وزارة الدفاع — {target}",
+      "title": " طلب مساعدة عسكرية: {target}",
+      "sender": "وزارة الدفاع {target}",
       "allyStrength": "قوة الحليف",
       "attackerStrength": "قوة المهاجم"
     }
@@ -1130,8 +1130,8 @@
       }
     },
     "outbreak": {
-      "title": "🦠 {outbreakType}: {eventName}",
-      "titleWithVariant": "🦠 {outbreakType}: {eventName} — {variant}",
+      "title": "{outbreakType}: {eventName}",
+      "titleWithVariant": "{outbreakType}: {eventName} {variant}",
       "message": "رُصد {eventName} في {country}. أُصيب {infected} شخصًا ويُقدّر عدد الوفيات بـ{deaths} خلال {duration} يومًا. اتخذ تدابير الصحة العامة فورًا.",
       "messageWithVariant": "رُصد {eventName} في {country}. أُصيب {infected} شخصًا ويُقدّر عدد الوفيات بـ{deaths} خلال {duration} يومًا. الحالة الطبية: {variant}. اتخذ تدابير الصحة العامة فورًا.",
       "sender": "وزارة الصحة ومنظمة الصحة العالمية ({country})",
@@ -1181,9 +1181,9 @@
       }
     },
     "electricity": {
-      "title": "⚡ أزمة كهرباء: {eventName} [{severity}]",
+      "title": "أزمة كهرباء: {eventName} [{severity}]",
       "message": "تسبب {eventName} في {country} بعجز قدره {deficit} ميغاواط وأثر في {areaCount} مناطق لمدة تقارب {duration} يومًا.",
-      "sender": "شركة الكهرباء الحكومية (PLN) — {country}",
+      "sender": "شركة الكهرباء الحكومية (PLN) {country}",
       "ratingImpact": "انخفض التقييم {impact} نقاط",
       "severities": {
         "ringan": "خفيف",

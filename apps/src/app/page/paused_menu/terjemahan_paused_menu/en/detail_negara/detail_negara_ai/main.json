@@ -174,11 +174,11 @@
       },
       "jarah_provinsi": {
         "label": "Loot Province",
-        "description": "Loot the province and randomly increase tension by 10–30 points."
+        "description": "Loot the province and randomly increase tension by 1030 points."
       },
       "intimidasi": {
         "label": "Intimidate",
-        "description": "Intimidate the province and randomly increase tension by 10–30 points."
+        "description": "Intimidate the province and randomly increase tension by 1030 points."
       }
     },
     "liberateLabel": "Liberate Country",
@@ -720,7 +720,7 @@
       "militaryInfraBases": "Military Infrastructure & Bases ({count} Facilities)",
       "basesSuffix": "Bases",
       "underConstruction": "Under construction · finishes {date}",
-      "underConstructionDays": " · {days} days",
+      "underConstructionDays": "· {days} days",
       "inProduction": "In production · finishes {date}",
       "inProductionCount": "+{count} in production",
       "inConstructionCount": "+{count} under construction",

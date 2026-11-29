@@ -82,8 +82,8 @@
     "inflationUnit": "Inflación",
     "revocationRisk": "Riesgo de Revocación",
     "currentAllocationStatus": "Estado de Asignación Actual",
-    "statusActive": "✓ Subsidio Activo",
-    "statusInactive": "✗ Inactivo",
+    "statusActive": "Subsidio Activo",
+    "statusInactive": "Inactivo",
     "revokeSubsidy": "Revocar Subsidio",
     "activateSubsidy": "Activar Subsidio"
   }

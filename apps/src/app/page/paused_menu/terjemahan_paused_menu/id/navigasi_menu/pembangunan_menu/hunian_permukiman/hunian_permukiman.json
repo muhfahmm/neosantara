@@ -2,7 +2,7 @@
   "title": "Hunian & Permukiman",
   "ariaLabel": "Kategori hunian dan permukiman",
   "aiSuggestions": {
-    "title": "Rekomendasi & Analisis AI Sektor {sector}",
+    "title": "Rekomendasi & Analisis Strategis Sektor {sector}",
     "subtitle": "Evaluasi kapasitas hunian terhadap jumlah penduduk",
     "sectionTitle": "Rincian Analisis Hunian",
     "itemCount": "{count} jenis hunian",
@@ -34,21 +34,21 @@
     "mansion": "Rumah mewah berukuran sangat besar dengan fasilitas premium lengkap bagi kalangan menengah ke atas."
   },
   "actions": {
-    "aiSuggestions": "Buka rekomendasi AI hunian",
+    "aiSuggestions": "Buka rekomendasi strategis hunian",
     "build": "Bangun {building}",
     "buildingInfo": "Info bangunan",
     "groupInfo": "Informasi {building}",
     "unit": "unit",
     "people": "Jiwa",
     "person": "orang",
-    "shortage": "⚠️ Masih terdapat {count} tunawisma (kekurangan tempat hunian). {percent}% populasi belum terakomodasi."
+    "shortage": " Masih terdapat {count} tunawisma (kekurangan tempat hunian). {percent}% populasi belum terakomodasi."
   },
   "info": {
     "day": "hari",
     "days": "hari",
     "totalHousingUnits": "Total Keseluruhan Unit Hunian",
     "population": "Populasi",
-    "standardAICapacity": "Kapasitas Standar AI",
+    "standardAICapacity": "Kapasitas Standar Nasional",
     "bonus": "+{percent}% Bonus",
     "oneUnit": "1 Unit:",
     "capacityVsNeed": "Kapasitas Hunian vs Kebutuhan",
@@ -96,7 +96,7 @@
     "satisfactionImpact": "Dampak ke Kepuasan:"
   },
   "warning": {
-    "built": "✅ Berhasil! {count} {building} dibangun.",
+    "built": "Berhasil! {count} {building} dibangun.",
     "budgetOrMaterials": "Jumlah pembangunan melebihi batas anggaran atau material tersedia (maksimal {max}).",
     "insufficientFunds": "Kas negara tidak mencukupi untuk membangun {count} {building}!",
     "materialTabMissing": "Material {material} tidak memiliki tab produksi yang terdaftar.",

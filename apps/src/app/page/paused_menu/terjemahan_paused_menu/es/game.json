@@ -51,14 +51,14 @@
     "countryFallback": "País"
   },
   "warOutcomes": {
-    "armyLossTitle": "💥 PÉRDIDAS DE LAS FUERZAS ({lossRate})",
+    "armyLossTitle": "PÉRDIDAS DE LAS FUERZAS ({lossRate})",
     "armyCommandSender": "Cuartel General de las Fuerzas Armadas ({country})",
     "armyLossVictory": "Las fuerzas se retiraron tras ganar la batalla en {target}. Las pérdidas tácticas fueron del {lossRate}: {losses}. Se actualizaron los datos de la flota.",
     "armyLossDefeat": "Las fuerzas se retiraron de {target}. Las pérdidas fueron del {lossRate} de las unidades desplegadas: {losses}. Se actualizaron los datos de Defensa y Seguridad.",
-    "relationsDeclinedTitle": "📉 DISMINUYEN LAS RELACIONES DIPLOMÁTICAS",
+    "relationsDeclinedTitle": "DISMINUYEN LAS RELACIONES DIPLOMÁTICAS",
     "foreignMinistrySender": "Ministerio de Asuntos Exteriores",
     "relationsDeclined": "La relación diplomática de {attacker} con otros países cayó {penalty} puntos tras la operación militar contra {target}.",
-    "lootAndCasualtiesTitle": "⚠️ PRODUCCIÓN SAQUEADA Y BAJAS DE POBLACIÓN (80%)",
+    "lootAndCasualtiesTitle": " PRODUCCIÓN SAQUEADA Y BAJAS DE POBLACIÓN (80%)",
     "lootAndCasualties": "La defensa no logró detener la agresión de {attacker}. Se saquearon todas las reservas de producción nacional hasta dejarlas en 0. Víctimas de guerra: {lostPopulation} personas ({lossPercent}% de la población). Pérdidas de la flota: {losses}.",
     "defenseFailedTitle": "Defensa fallida: producción saqueada",
     "defenseFailed": "La defensa del país no logró detener la agresión militar de {attacker}. Se evitó la anexión total (80% de probabilidad de supervivencia), pero se saquearon todas las reservas de producción hasta dejarlas en 0. Impacto poblacional: {lostPopulation} personas ({lossPercent}% de la población). Las pérdidas de equipo se detallan a continuación.",
@@ -74,14 +74,14 @@
     "occupyingCountry": "País Ocupante",
     "description": "La última fortaleza defensiva de {country} ha caído por completo y ha sido ocupada por la agresión militar de {attacker}. Su soberanía nacional ha terminado oficialmente.",
     "nextAction": "Siguiente Acción",
-    "restartSameCountry": "Reiniciar — Mismo País",
+    "restartSameCountry": "Reiniciar Mismo País",
     "chooseNewCountry": "Elegir Nuevo País",
     "finePrint": "La anexión territorial termina su liderazgo. Reiniciar restaurará el estado inicial desde los datos predeterminados."
   },
   "coupModal": {
     "country": "País",
     "chooseAction": "Elegir Acción",
-    "restartSameCountry": "Reiniciar — Mismo País",
+    "restartSameCountry": "Reiniciar Mismo País",
     "startDifferentCountry": "Comenzar con Otro País",
     "finePrint": "Reiniciar borrará todo el progreso de este país y comenzará desde los datos predeterminados.",
     "peringkat": {
@@ -104,7 +104,7 @@
     }
   },
   "warningModal": {
-    "criticalBadge": "⚠️ CRÍTICO ⚠️",
+    "criticalBadge": " CRÍTICO ",
     "acknowledge": "Entendido",
     "satisfaction": {
       "title": "Crisis de Satisfacción Pública",

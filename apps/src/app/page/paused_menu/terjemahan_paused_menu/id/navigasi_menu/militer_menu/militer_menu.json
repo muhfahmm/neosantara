@@ -241,7 +241,7 @@
   },
   "constructionSupport": {
     "unit": "Unit",
-    "missingMaterials": "⚠️ Material Kurang",
+    "missingMaterials": " Material Kurang",
     "noMaterialsRequired": "Tidak ada material yang dibutuhkan untuk bangunan ini.",
     "materialsRequired": "Material Dibutuhkan",
     "moreMaterials": "+{count} material lainnya",

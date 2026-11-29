@@ -134,11 +134,11 @@
     "targetEnemy": "Target Force (Enemy)",
     "carriedPower": "Deployed force strength:",
     "balance": "Deployed Force Balance:",
-    "defenseSuperior": "🟢 Defense Superior",
-    "defenseThreatened": "🔴 Defense at Risk",
-    "balanced": "⚖️ Even",
-    "superior": "🟢 Superior",
-    "behind": "🔴 Behind",
+    "defenseSuperior": "Defense Superior",
+    "defenseThreatened": "Defense at Risk",
+    "balanced": " Even",
+    "superior": "Superior",
+    "behind": "Behind",
     "attacker": "Attacker",
     "target": "Target",
     "automaticResult": "Automatic Result",
@@ -148,7 +148,7 @@
       "opponent": "Chance for {country} (opponent) to win",
       "draw": "Chance of a draw",
       "simulations": "Based on {count} simulations",
-      "balanced": "⚖️ Even: neither side has a clear advantage"
+      "balanced": " Even: neither side has a clear advantage"
     }
   },
   "warResult": {

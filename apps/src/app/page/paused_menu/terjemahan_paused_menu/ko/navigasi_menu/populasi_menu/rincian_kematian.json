@@ -12,7 +12,7 @@
   "homelessCount": "{count}명 ({ratio}%)",
   "homelessDescription": "노숙률이 1% 증가할 때마다 사망률이 5% 증가합니다.",
   "healthFacilities": "의료 시설",
-  "open": "열기 →",
+  "open": "열기",
   "points": "점",
   "ratio": "(비율 {value})",
   "healthDescription": "병원 이용 가능성이 높으면 치료 가능한 질병으로 인한 사망이 줄어듭니다.",

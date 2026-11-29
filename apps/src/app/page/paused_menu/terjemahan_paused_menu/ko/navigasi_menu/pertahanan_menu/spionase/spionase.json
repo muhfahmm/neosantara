@@ -78,11 +78,11 @@
     "close": "닫기"
   },
   "report": {
-    "fiscalTitle": "재정 보고서 — {country}",
+    "fiscalTitle": "재정 보고서 {country}",
     "budget": "국가 예산",
     "dailyTax": "예상 일일 세수",
     "daily": "일",
-    "militaryTitle": "군사력 보고서 — {country}",
+    "militaryTitle": "군사력 보고서 {country}",
     "land": "육군",
     "air": "공군",
     "sea": "해군",

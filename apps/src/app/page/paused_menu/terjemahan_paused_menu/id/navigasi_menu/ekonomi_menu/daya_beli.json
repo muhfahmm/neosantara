@@ -82,8 +82,8 @@
     "inflationUnit": "Inflasi",
     "revocationRisk": "Risiko Cabut",
     "currentAllocationStatus": "Status Alokasi Saat Ini",
-    "statusActive": "✓ Subsidi Aktif",
-    "statusInactive": "✗ Non-Aktif",
+    "statusActive": "Subsidi Aktif",
+    "statusInactive": "Non-Aktif",
     "revokeSubsidy": "Cabut Subsidi",
     "activateSubsidy": "Aktifkan Subsidi"
   }

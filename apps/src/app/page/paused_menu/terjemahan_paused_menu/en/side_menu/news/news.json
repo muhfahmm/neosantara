@@ -11,9 +11,9 @@
   "attacker": "Attacker",
   "target": "Target",
   "time": "Time",
-  "openConstruction": "Open Construction / Policy Menu →",
-  "openCountry": "Open Country Profile →",
-  "openOperation": "Open Operation Details →",
+  "openConstruction": "Open Construction / Policy Menu",
+  "openCountry": "Open Country Profile",
+  "openOperation": "Open Operation Details",
   "unOperationTitle": "UN Joint Operation Forces",
   "noUnMembers": "No Security Council members available for this operation.",
   "unParticipantsNotice": "Click to view {count} Security Council member states involved.",
@@ -65,6 +65,6 @@
     "pajak_baru": "{actor} announced adjustments to national taxation policy as part of economic stabilization.",
     "program_nuklir": "{actor} officially commenced a strategic national nuclear development program.",
     "toastTitle": "New Geopolitical News!",
-    "openMenu": "Open Menu →"
+    "openMenu": "Open Menu"
   }
 }

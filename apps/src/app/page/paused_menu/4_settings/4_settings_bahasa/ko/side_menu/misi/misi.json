@@ -48,7 +48,7 @@
     "krisis": "긴급대응 패널을 열고 위기 \"{title}\"에 대한 대응 조치를 신속히 가동하세요.",
     "populasi": "인구 지표를 열고 {title}을(를) 위한 정책 프로그램을 수립하세요.",
     "default": "관련 메뉴에서 \"{title}\" 작업을 수행하여 이 임무를 완료하세요.",
-    "unitMin": "최소 {target}단위의 "
+    "unitMin": "최소 {target}단위의"
   },
   "missions": {
     "aliansi_pertahanan": {
@@ -808,5 +808,5 @@
     "Tingkat Hubungan": "관계 수준",
     "Wilayah Kependudukan": "점령 및 통치 구역"
   },
-  "claimSuccess": "🎉 축하합니다! \"{title}\" 미션 보상을 성공적으로 수령했습니다: {reward}!"
+  "claimSuccess": "축하합니다! \"{title}\" 미션 보상을 성공적으로 수령했습니다: {reward}!"
 }

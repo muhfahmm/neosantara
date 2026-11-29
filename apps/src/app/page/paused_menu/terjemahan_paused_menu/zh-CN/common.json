@@ -14,7 +14,7 @@
   "understand": "明白",
   "errorBoundary": {
     "title": "NEOSANTARA 恢复模式",
-    "description": "加载系统界面时发生错误。您可以刷新页面或直接进入模拟。",
+    "description": "加载系统界面时发生错误您可以刷新页面或直接进入模拟",
     "startSimulation": "开始模拟",
     "reload": "重新加载"
   },
@@ -29,9 +29,9 @@
     "barrels": "桶石油",
     "stock": "库存",
     "remaining": "剩余",
-    "fallback": "数据库费率不可用，当前使用估算费用。",
-    "insufficient": "原油库存不足。",
-    "warning": "剩余石油低于发电厂的每日需求量（{amount}桶）。"
+    "fallback": "数据库费率不可用，当前使用估算费用",
+    "insufficient": "原油库存不足",
+    "warning": "剩余石油低于发电厂的每日需求量（{amount}桶）"
   },
   "rootConstructionModal": {
     "title": "建造确认",
@@ -42,7 +42,7 @@
     "materialsNeeded": "所需材料",
     "hide": "隐藏",
     "show": "显示",
-    "noMaterials": "此建筑不需要任何材料。",
+    "noMaterials": "此建筑不需要任何材料",
     "currentBalance": "当前国库资金：",
     "cancel": "取消",
     "materialShortage": "材料不足",

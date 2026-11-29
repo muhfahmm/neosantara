@@ -115,7 +115,7 @@
     "buildConfirm": "Abkommen schließen",
     "destroyTitle": "Beendigung der Handelsbeziehungen bestätigen",
     "destroyPromptPrefix": "Möchten Sie die Handelsbeziehungen mit",
-    "destroyPromptSuffix": "Sie können diese im Menü „Partner“ erneut aufnehmen.",
+    "destroyPromptSuffix": "Sie können diese im Menü Partner erneut aufnehmen.",
     "destroyConfirm": "Beziehungen beenden"
   },
   "research": {
@@ -174,11 +174,11 @@
       },
       "jarah_provinsi": {
         "label": "Provinz plündern",
-        "description": "Plündern Sie die Provinz und erhöhen Sie die Spannung zufällig um 10–30 Punkte."
+        "description": "Plündern Sie die Provinz und erhöhen Sie die Spannung zufällig um 1030 Punkte."
       },
       "intimidasi": {
         "label": "Einschüchtern",
-        "description": "Schüchtern Sie die Provinz ein und erhöhen Sie die Spannung zufällig um 10–30 Punkte."
+        "description": "Schüchtern Sie die Provinz ein und erhöhen Sie die Spannung zufällig um 1030 Punkte."
       }
     },
     "liberateLabel": "Liberate Country",
@@ -266,7 +266,7 @@
     "navy": "Seestreitkräfte",
     "airForce": "Luftstreitkräfte",
     "totalUnitsToSend": "Zu sendende Einheiten insgesamt",
-    "processing": "Wird verarbeitet …",
+    "processing": "Wird verarbeitet",
     "resetAll": "Alles zurücksetzen",
     "commodityGiftSummary": "Rohstoffhilfe im Wert von jeweils {threshold}, die an {country} gesendet wird, verbessert die Beziehungen um eine Stufe.",
     "stock": "Bestand",
@@ -720,7 +720,7 @@
       "militaryInfraBases": "Militärische Infrastruktur & Basen ({count} Anlagen)",
       "basesSuffix": "Basen",
       "underConstruction": "Im Bau · fertiggestellt am {date}",
-      "underConstructionDays": " · {days} Tage",
+      "underConstructionDays": "· {days} Tage",
       "inProduction": "In Produktion · fertiggestellt am {date}",
       "inProductionCount": "+{count} in Produktion",
       "inConstructionCount": "+{count} im Bau",

@@ -42,14 +42,14 @@
     "viewOpponents": "Lihat daftar negara penentang",
     "resolutionTitle": "Resolusi Sidang Umum PBB",
     "councilResolutionTitle": "Resolusi Dewan Keamanan PBB",
-    "resolutionProposed": "Usulan: {title} — Total {count} negara",
-    "councilProposed": "Usulan: {title} — Total {count} anggota DK",
-    "voteCountAssembly": "Majelis Umum PBB — {count} suara {kind}",
-    "voteCountCouncil": "Dewan Keamanan PBB — {count} suara {kind}",
+    "resolutionProposed": "Usulan: {title} Total {count} negara",
+    "councilProposed": "Usulan: {title} Total {count} anggota DK",
+    "voteCountAssembly": "Majelis Umum PBB {count} suara {kind}",
+    "voteCountCouncil": "Dewan Keamanan PBB {count} suara {kind}",
     "statusSupport": "Status: Mendukung Usulan",
     "statusReject": "Status: Menolak Usulan",
     "statusNeutral": "Status: Netral / Abstain",
-    "proposerBadge": "★ PENGUSUL RESOLUSI",
+    "proposerBadge": "PENGUSUL RESOLUSI",
     "registeredCouncil": "{count} anggota terdaftar"
   },
   "resolution": {
@@ -76,7 +76,7 @@
     "statusVoting": "STATUS: DALAM PEMUNGUTAN SUARA",
     "statusPassed": "STATUS: DITERIMA",
     "statusRejected": "STATUS: DITOLAK",
-    "annexedVote": "Negara dianeksasi — tidak memiliki hak suara",
+    "annexedVote": "Negara dianeksasi tidak memiliki hak suara",
     "targetPlaceholder": "-- Pilih Negara --",
     "voteClosed": "Voting Ditutup:",
     "yourVote": "Suara Anda:",
@@ -116,13 +116,13 @@
     "militaryBanMessage": "Invasi militer tidak dapat diajukan selama larangan perang global aktif.",
     "vetoPermanent": "Gunakan hak veto tetap",
     "vetoLimited": "Gunakan satu hak veto terbatas masa jabatan",
-    "annexedVote": "Negara dianeksasi — tidak memiliki hak suara",
+    "annexedVote": "Negara dianeksasi tidak memiliki hak suara",
     "emptyTitle": "Belum Ada Resolusi Aktif",
     "remainingDays": "Sisa: {count} Hari"
   },
   "election": {
     "title": "Pemilihan Anggota Tidak Tetap DK PBB",
-    "details": "Pemilihan {year} — Kohor {cohort} — 5 kursi tahun ini — masa jabatan 2 tahun",
+    "details": "Pemilihan {year} Kohor {cohort} 5 kursi tahun ini masa jabatan 2 tahun",
     "activeMembers": "Total 10 anggota tidak tetap aktif; 5 kursi berganti setiap tahun.",
     "location": "Juni · Markas Besar PBB, New York · Sidang Majelis Umum PBB",
     "phaseWaiting": "Menunggu jadwal",
@@ -151,13 +151,13 @@
     "currentMemberIneligible": "Anggota tetap atau anggota DK PBB yang sedang menjabat, serta negara yang menjabat sebagai anggota tidak tetap pada tahun sebelumnya, tidak dapat mencalonkan diri.",
     "campaign": "Kampanye kontribusi ({count}/3)",
     "completeVote": "Selesaikan pemungutan suara",
-    "nextSchedule": "Jadwal pemilu: Juni {year}\nNominasi: 1–14 Juni\nKampanye: 15–24 Juni\nVoting: 25–30 Juni (hasil 30 Juni)\nAnggota baru mulai menjabat: 1 Januari {startYear}.",
+    "nextSchedule": "Jadwal pemilu: Juni {year}\nNominasi: 114 Juni\nKampanye: 1524 Juni\nVoting: 2530 Juni (hasil 30 Juni)\nAnggota baru mulai menjabat: 1 Januari {startYear}.",
     "nominationSchedule": "Nominasi dibuka sampai 14 Juni. Kampanye dimulai otomatis pada 15 Juni.",
     "votingSchedule": "Sidang pemungutan suara dimulai otomatis hari ini; hasil resmi dijadwalkan 30 Juni.",
     "score": "Skor {score}",
     "votes": "{count} suara",
     "contribution": "Kontribusi {score}",
-    "winners": "Anggota terpilih — masa jabatan 1 Januari {startYear} sampai 31 Desember {endYear}",
+    "winners": "Anggota terpilih masa jabatan 1 Januari {startYear} sampai 31 Desember {endYear}",
     "electedCandidates": "Terpilih",
     "notElectedCandidates": "Tidak terpilih",
     "savedResults": "Hasil pemilu tersimpan",
@@ -188,10 +188,10 @@
       "statusVeto": "Status: Hak Veto Diberlakukan"
     },
     "totalCountries": "Total {count} Negara",
-    "playerVote": "★ SUARA ANDA ({country})",
-    "targetCountry": "⌖ NEGARA TARGET",
+    "playerVote": "SUARA ANDA ({country})",
+    "targetCountry": "NEGARA TARGET",
     "bribeTitle": "Suap {country} ({amount})",
-    "bribeButton": "💰 Suap ({amount})"
+    "bribeButton": "Suap ({amount})"
   },
   "duration": {
     "month1": "1 bulan",
@@ -202,14 +202,14 @@
     "days30": "30 hari"
   },
   "notifications": {
-    "bribeErrorTitle": "❌ SUAP TIDAK DAPAT DIPROSES",
+    "bribeErrorTitle": "SUAP TIDAK DAPAT DIPROSES",
     "bribeSender": "Delegasi Perserikatan Bangsa-Bangsa",
     "bribeNeedVote": "Berikan suara pada resolusi ini terlebih dahulu agar negara lain dapat mengikuti posisi Anda.",
     "bribeNoBudgetData": "Data kas negara tidak tersedia untuk membayar suap.",
-    "insufficientFundsTitle": "❌ KAS NEGARA TIDAK MENCUKUPI",
+    "insufficientFundsTitle": "KAS NEGARA TIDAK MENCUKUPI",
     "financeSender": "Kementerian Keuangan",
     "bribeInsufficientFunds": "Suap kepada {country} membutuhkan {required} NEO. Kas negara tersedia {available} NEO.",
-    "bribeSuccessTitle": "💰 SUAP RESOLUSI PBB BERHASIL",
+    "bribeSuccessTitle": "SUAP RESOLUSI PBB BERHASIL",
     "bribeSuccess": "{country} kini mengikuti suara Anda ({vote}) pada resolusi \"{resolution}\". Biaya: {cost} NEO."
   },
   "products": {

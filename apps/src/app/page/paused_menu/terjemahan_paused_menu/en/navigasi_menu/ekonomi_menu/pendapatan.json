@@ -14,9 +14,9 @@
     "infoTitle": "Gross Domestic Product Information",
     "infoDescription": "GDP measures the macroeconomic strength of {country}. Countries are ranked by net GDP.",
     "rankCategories": "Country Ranking Categories",
-    "rankRich": "High-income (1–30)",
-    "rankDeveloping": "Developing (31–130)",
-    "rankPoor": "Low-income (131–207)",
+    "rankRich": "High-income (130)",
+    "rankDeveloping": "Developing (31130)",
+    "rankPoor": "Low-income (131207)",
     "incomeTitle": "Income",
     "tax": "Total Taxes",
     "taxDescription": "income from national taxes.",
@@ -32,13 +32,13 @@
     "cabinetOutcome": "Cabinet Expenditure",
     "cabinetOutcomeDescription": "ministry and cabinet costs.",
     "netTitle": "Net GDP",
-    "netDescription": "Net GDP = total income (taxes + gold + commercial + tourism) − total expenditure (subsidies + cabinet). Positive values appear in green and negative values in red.",
+    "netDescription": "Net GDP = total income (taxes + gold + commercial + tourism) total expenditure (subsidies + cabinet). Positive values appear in green and negative values in red.",
     "noResults": "No results found for \"{query}\".",
     "you": "You",
     "rank": "Rank",
     "country": "Country",
     "netGdp": "Net GDP",
-    "rowBreakdown": "Total income: {totalIncome} NEO (tax: {tax} + gold: {gold} + commercial: {commercial} + tourism: {tourism}) − total expenditure: {totalOutcome} NEO = net: {net} NEO"
+    "rowBreakdown": "Total income: {totalIncome} NEO (tax: {tax} + gold: {gold} + commercial: {commercial} + tourism: {tourism}) total expenditure: {totalOutcome} NEO = net: {net} NEO"
   },
   "tabs": {
     "summary": "GDP Summary",

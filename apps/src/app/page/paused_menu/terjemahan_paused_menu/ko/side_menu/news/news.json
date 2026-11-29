@@ -11,9 +11,9 @@
   "attacker": "공격국",
   "target": "대상국",
   "time": "시간",
-  "openConstruction": "건설 / 정책 메뉴 열기 →",
-  "openCountry": "국가 프로필 열기 →",
-  "openOperation": "작전 상세 보기 →",
+  "openConstruction": "건설 / 정책 메뉴 열기",
+  "openCountry": "국가 프로필 열기",
+  "openOperation": "작전 상세 보기",
   "unOperationTitle": "유엔 합동 작전 부대",
   "noUnMembers": "이 작전에 참여 가능한 안전보장이사회 이사국이 없습니다.",
   "unParticipantsNotice": "참여 중인 안보리 회원국 {count}개국을 보려면 클릭하세요.",
@@ -65,6 +65,6 @@
     "pajak_baru": "{actor}은(는) 국가 경제 전략의 일환으로 새로운 조세 조정 정책을 공표했습니다.",
     "program_nuklir": "{actor}은(는) 국가 전략 핵 개발 프로그램의 본격 착수를 공식 발표했습니다.",
     "toastTitle": "새로운 지정학 속보!",
-    "openMenu": "메뉴 열기 →"
+    "openMenu": "메뉴 열기"
   }
 }

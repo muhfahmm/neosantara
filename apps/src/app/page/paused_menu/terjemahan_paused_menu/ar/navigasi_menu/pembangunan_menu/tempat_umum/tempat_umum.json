@@ -13,17 +13,35 @@
     "satisfactionIndex": "مؤشر الرضا · {sector}",
     "perCapitaRatio": "النسبة للفرد",
     "fulfillment": "نسبة التلبية",
-    "summarySufficient": "✅ مرافق {sector} كافية جدًا لجميع السكان.",
-    "summaryLimited": "⚠️ مرافق {sector} محدودة وتحتاج إلى مزيد من البناء.",
-    "summaryCrisis": "🔴 أزمة في مرافق {sector} مع انخفاض شديد في نسبة التلبية."
+    "summarySufficient": "مرافق {sector} كافية جدًا لجميع السكان.",
+    "summaryLimited": " مرافق {sector} محدودة وتحتاج إلى مزيد من البناء.",
+    "summaryCrisis": "أزمة في مرافق {sector} مع انخفاض شديد في نسبة التلبية."
   },
   "groups": {
-    "infrastruktur": { "label": "البنية التحتية", "description": "شبكات النقل والمرافق العامة الأساسية." },
-    "pendidikan": { "label": "التعليم", "description": "مرافق تعليمية من مرحلة ما قبل المدرسة إلى مراكز الأبحاث." },
-    "kesehatan": { "label": "الصحة", "description": "المرافق الطبية وخدمات الصحة العامة." },
-    "penegakan_hukum": { "label": "إنفاذ القانون", "description": "مرافق العدالة والسلامة العامة." },
-    "olahraga_hiburan": { "label": "الرياضة والترفيه", "description": "مرافق الترفيه والرياضة العامة." },
-    "komersial": { "label": "التجارة", "description": "أماكن الأعمال ومرافق الضيافة." }
+    "infrastruktur": {
+      "label": "البنية التحتية",
+      "description": "شبكات النقل والمرافق العامة الأساسية."
+    },
+    "pendidikan": {
+      "label": "التعليم",
+      "description": "مرافق تعليمية من مرحلة ما قبل المدرسة إلى مراكز الأبحاث."
+    },
+    "kesehatan": {
+      "label": "الصحة",
+      "description": "المرافق الطبية وخدمات الصحة العامة."
+    },
+    "penegakan_hukum": {
+      "label": "إنفاذ القانون",
+      "description": "مرافق العدالة والسلامة العامة."
+    },
+    "olahraga_hiburan": {
+      "label": "الرياضة والترفيه",
+      "description": "مرافق الترفيه والرياضة العامة."
+    },
+    "komersial": {
+      "label": "التجارة",
+      "description": "أماكن الأعمال ومرافق الضيافة."
+    }
   },
   "facilities": {
     "jalur_sepeda": "مسار دراجات",

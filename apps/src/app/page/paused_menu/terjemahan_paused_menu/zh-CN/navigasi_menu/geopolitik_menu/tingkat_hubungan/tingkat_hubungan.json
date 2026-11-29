@@ -2,7 +2,7 @@
   "menu": {
     "title": "外交关系",
     "infoTitle": "关系",
-    "infoDescription": "查看与其他国家的外交关系，按关系浏览国家，并使用可用的外交行动改善关系。关系可能影响双边合作以及其他国家的回应。"
+    "infoDescription": "查看与其他国家的外交关系，按关系浏览国家，并使用可用的外交行动改善关系关系可能影响双边合作以及其他国家的回应"
   },
   "toolbar": {
     "legend": "关系图例",
@@ -22,7 +22,7 @@
     "sortContinent": "按洲排序",
     "sortEmbassies": "按大使馆状态排序",
     "sortRelation": "按关系排序",
-    "emptySearch": "没有符合搜索“{query}”的结果。",
+    "emptySearch": "没有符合搜索{query}的结果",
     "embassyPresent": "设有大使馆",
     "embassyAbsent": "无"
   },
@@ -56,7 +56,7 @@
     "title": "人道主义援助计划",
     "inDevelopmentLine1": "正在",
     "inDevelopmentLine2": "开发中",
-    "description": "国际人道主义援助配送系统目前正在建设中。请持续关注更新，以增强您的人道主义声誉与影响力。",
+    "description": "国际人道主义援助配送系统目前正在建设中请持续关注更新，以增强您的人道主义声誉与影响力",
     "comingSoon": "敬请期待"
   }
 }

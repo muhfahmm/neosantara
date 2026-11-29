@@ -79,7 +79,7 @@
     "quantity": "Menge:",
     "build": "Bauen",
     "days": "{count} Tage",
-    "notificationTitle": "🚀 ICBM-PRODUKTION GESTARTET: {count} Einheiten",
+    "notificationTitle": "ICBM-PRODUKTION GESTARTET: {count} Einheiten",
     "notificationSender": "Nationales Strategisches Nuklearkommando",
     "notificationMessage": "Bericht an den Präsidenten! Der Zusammenbau von {count} Interkontinentalraketen (ICBMs) für {country} begann offiziell am {startDate}. Voraussichtliche Fertigstellung: {endDate}.",
     "notificationEffect": "Voraussichtliche Fertigstellung: {date}"
@@ -230,7 +230,7 @@
     "notSelected": "Nicht ausgewählt (Schaltfläche unten anklicken)",
     "targetLocked": "Ziel festgelegt:",
     "changePoint": "Standort ändern",
-    "selectInstruction": "Wähle „ICBM-Standort auswählen“, um die vollständige Karte zu öffnen. Klicke dann auf Koordinaten oder ein Land, um das Testziel festzulegen.",
+    "selectInstruction": "Wähle ICBM-Standort auswählen, um die vollständige Karte zu öffnen. Klicke dann auf Koordinaten oder ein Land, um das Testziel festzulegen.",
     "emptyStock": "Kein ICBM-Bestand",
     "selectPlace": "ICBM-Standort auswählen",
     "coordinates": "Koordinaten ({x}, {y})",
@@ -250,7 +250,7 @@
     "targetResult": "Der strategische ICBM-Teststart von {country} erreichte erfolgreich das Übungsziel bei {target}.",
     "diplomacyLabel": "RÜCKGANG DER DIPLOMATISCHEN BEZIEHUNGEN:",
     "relationPenalty": "{country}: -{penalty} Beziehungspunkte",
-    "notificationTitle": "💥 ICBM-TESTSTART: {target}",
+    "notificationTitle": "ICBM-TESTSTART: {target}",
     "notificationSender": "Nationales Zentrum des Strategischen Nuklearkommandos",
     "notificationMessage": "Präsident und Oberbefehlshaber! Der strategische ICBM-Test von {country} fand am {date} statt. Die Rakete wurde erfolgreich gestartet und traf {target}. Verbleibender ICBM-Bestand: {count} Einheiten.{neighborSummary}",
     "notificationEffect": "Verbleibende ICBMs: {count} Einheiten"

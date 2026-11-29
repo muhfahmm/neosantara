@@ -134,11 +134,11 @@
     "targetEnemy": "القوات المستهدفة (العدو)",
     "carriedPower": "قوة القوات المعبأة:",
     "balance": "توازن القوات المعبأة:",
-    "defenseSuperior": "🟢 الدفاع متفوق",
-    "defenseThreatened": "🔴 الدفاع مهدد",
-    "balanced": "⚖️ متوازن",
-    "superior": "🟢 متفوق",
-    "behind": "🔴 متأخر",
+    "defenseSuperior": "الدفاع متفوق",
+    "defenseThreatened": "الدفاع مهدد",
+    "balanced": " متوازن",
+    "superior": "متفوق",
+    "behind": "متأخر",
     "attacker": "المهاجم",
     "target": "الهدف",
     "automaticResult": "النتيجة التلقائية",
@@ -148,7 +148,7 @@
       "opponent": "احتمال فوز {country} (الخصم)",
       "draw": "احتمال التعادل",
       "simulations": "استنادًا إلى {count} محاكاة",
-      "balanced": "⚖️ متكافئ: لا يملك أي طرف أفضلية واضحة"
+      "balanced": " متكافئ: لا يملك أي طرف أفضلية واضحة"
     }
   },
   "warResult": {

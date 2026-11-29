@@ -12,7 +12,7 @@
   "homelessCount": "{count} نسمة ({ratio}٪)",
   "homelessDescription": "كل زيادة قدرها 1٪ في التشرد ترفع الوفيات بنسبة 5٪.",
   "healthFacilities": "المرافق الصحية",
-  "open": "افتح ←",
+  "open": "افتح",
   "points": "نقاط",
   "ratio": "(النسبة {value})",
   "healthDescription": "يقلل توفر المستشفيات الوفيات الناجمة عن الأمراض القابلة للعلاج.",

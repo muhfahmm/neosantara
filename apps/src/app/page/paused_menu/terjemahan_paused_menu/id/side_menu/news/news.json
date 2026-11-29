@@ -11,9 +11,9 @@
   "attacker": "Penyerang",
   "target": "Target",
   "time": "Waktu",
-  "openConstruction": "Buka Menu Pembangunan / Kebijakan →",
-  "openCountry": "Buka Profil Negara →",
-  "openOperation": "Buka Detail Operasi →",
+  "openConstruction": "Buka Menu Pembangunan / Kebijakan",
+  "openCountry": "Buka Profil Negara",
+  "openOperation": "Buka Detail Operasi",
   "unOperationTitle": "Pasukan Operasi Gabungan PBB",
   "noUnMembers": "Tidak ada anggota Dewan Keamanan yang tersedia untuk operasi ini.",
   "unParticipantsNotice": "Klik untuk melihat {count} negara anggota Dewan Keamanan yang terlibat.",
@@ -65,6 +65,6 @@
     "pajak_baru": "{actor} mengumumkan penyesuaian kebijakan pajak sebagai bagian dari strategi ekonomi nasional.",
     "program_nuklir": "{actor} mengumumkan dimulainya program nuklir nasional dalam perkembangan pertahanan simulasi.",
     "toastTitle": "Berita Geopolitik Baru!",
-    "openMenu": "Buka Menu →"
+    "openMenu": "Buka Menu"
   }
 }

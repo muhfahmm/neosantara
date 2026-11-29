@@ -12,7 +12,7 @@
   "homelessCount": "{count} people ({ratio}%)",
   "homelessDescription": "Every 1% of homelessness increases deaths by 5%.",
   "healthFacilities": "Healthcare Facilities",
-  "open": "Open →",
+  "open": "Open",
   "points": "POINTS",
   "ratio": "(ratio {value})",
   "healthDescription": "Healthcare availability reduces deaths from treatable diseases.",

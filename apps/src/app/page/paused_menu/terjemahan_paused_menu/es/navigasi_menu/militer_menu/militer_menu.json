@@ -241,7 +241,7 @@
   },
   "constructionSupport": {
     "unit": "Unidad",
-    "missingMaterials": "⚠️ Materiales Insuficientes",
+    "missingMaterials": " Materiales Insuficientes",
     "noMaterialsRequired": "No se requieren materiales para este edificio.",
     "materialsRequired": "Materiales Requeridos",
     "moreMaterials": "+{count} materiales más",

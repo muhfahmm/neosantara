@@ -241,7 +241,7 @@
   },
   "constructionSupport": {
     "unit": "유닛",
-    "missingMaterials": "⚠️ 자재 부족",
+    "missingMaterials": " 자재 부족",
     "noMaterialsRequired": "이 건물에 필요한 자재가 없습니다.",
     "materialsRequired": "필요 자재",
     "moreMaterials": "+{count}개 추가 자재",

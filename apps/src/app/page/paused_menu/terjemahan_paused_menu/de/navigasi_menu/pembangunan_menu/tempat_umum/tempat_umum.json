@@ -13,17 +13,35 @@
     "satisfactionIndex": "Zufriedenheitsindex · {sector}",
     "perCapitaRatio": "Pro-Kopf-Verhältnis",
     "fulfillment": "Deckungsgrad",
-    "summarySufficient": "✅ Die Einrichtungen im Bereich {sector} sind für die Bevölkerung ausreichend.",
-    "summaryLimited": "⚠️ Die Einrichtungen im Bereich {sector} sind begrenzt und müssen ausgebaut werden.",
-    "summaryCrisis": "🔴 Krise bei Einrichtungen im Bereich {sector}; der Deckungsgrad ist sehr niedrig."
+    "summarySufficient": "Die Einrichtungen im Bereich {sector} sind für die Bevölkerung ausreichend.",
+    "summaryLimited": " Die Einrichtungen im Bereich {sector} sind begrenzt und müssen ausgebaut werden.",
+    "summaryCrisis": "Krise bei Einrichtungen im Bereich {sector}; der Deckungsgrad ist sehr niedrig."
   },
   "groups": {
-    "infrastruktur": { "label": "Infrastruktur", "description": "Verkehrsnetze und grundlegende öffentliche Einrichtungen." },
-    "pendidikan": { "label": "Bildung", "description": "Bildungseinrichtungen von der Vorschule bis zu Forschungszentren." },
-    "kesehatan": { "label": "Gesundheit", "description": "Medizinische Einrichtungen und öffentliche Gesundheitsdienste." },
-    "penegakan_hukum": { "label": "Strafverfolgung", "description": "Einrichtungen für Justiz und öffentliche Sicherheit." },
-    "olahraga_hiburan": { "label": "Sport & Unterhaltung", "description": "Öffentliche Freizeit- und Sporteinrichtungen." },
-    "komersial": { "label": "Gewerbe", "description": "Geschäfte und Beherbergungsbetriebe." }
+    "infrastruktur": {
+      "label": "Infrastruktur",
+      "description": "Verkehrsnetze und grundlegende öffentliche Einrichtungen."
+    },
+    "pendidikan": {
+      "label": "Bildung",
+      "description": "Bildungseinrichtungen von der Vorschule bis zu Forschungszentren."
+    },
+    "kesehatan": {
+      "label": "Gesundheit",
+      "description": "Medizinische Einrichtungen und öffentliche Gesundheitsdienste."
+    },
+    "penegakan_hukum": {
+      "label": "Strafverfolgung",
+      "description": "Einrichtungen für Justiz und öffentliche Sicherheit."
+    },
+    "olahraga_hiburan": {
+      "label": "Sport & Unterhaltung",
+      "description": "Öffentliche Freizeit- und Sporteinrichtungen."
+    },
+    "komersial": {
+      "label": "Gewerbe",
+      "description": "Geschäfte und Beherbergungsbetriebe."
+    }
   },
   "facilities": {
     "jalur_sepeda": "Radweg",

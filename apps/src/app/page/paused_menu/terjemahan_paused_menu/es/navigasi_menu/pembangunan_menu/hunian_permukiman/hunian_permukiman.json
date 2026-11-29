@@ -41,7 +41,7 @@
     "unit": "unidades",
     "people": "personas",
     "person": "personas",
-    "shortage": "⚠️ Aún hay {count} personas sin hogar (falta de vivienda). El {percent}% de la población no tiene alojamiento."
+    "shortage": " Aún hay {count} personas sin hogar (falta de vivienda). El {percent}% de la población no tiene alojamiento."
   },
   "info": {
     "day": "día",
@@ -96,7 +96,7 @@
     "satisfactionImpact": "Impacto en la satisfacción:"
   },
   "warning": {
-    "built": "✅ ¡Éxito! Se construyeron {count} {building}.",
+    "built": "¡Éxito! Se construyeron {count} {building}.",
     "budgetOrMaterials": "La cantidad supera el presupuesto o los materiales disponibles (máximo {max}).",
     "insufficientFunds": "La tesorería nacional no tiene fondos suficientes para construir {count} {building}.",
     "materialTabMissing": "El material {material} no tiene una pestaña de producción registrada.",

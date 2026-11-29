@@ -9438,8 +9438,8 @@ export default function MapPage() {
                         setNotifications(previous => [{
                             id: `ai-invasion-decision-${item.id}`,
                             title: isApproved
-                                ? '🏛️ RESOLUSI INVASI DISETUJUI, SERANGAN DIBATALKAN'
-                                : '🕊️ NEGARA AI MENGHORMATI KEPUTUSAN PBB',
+                                ? 'RESOLUSI INVASI DISETUJUI, SERANGAN DIBATALKAN'
+                                : 'NEGARA ANGGOTA MENGHORMATI KEPUTUSAN PBB',
                             sender: 'Sekretariat Perserikatan Bangsa-Bangsa',
                             message: isApproved
                                 ? `Resolusi invasi ${item.proposer.name} terhadap ${item.target.name} disetujui, tetapi negara tersebut tidak melanjutkan serangan.`
@@ -13037,7 +13037,7 @@ export default function MapPage() {
                                     }, ...prev]);
                                     setWarResultModal({
                                         isOpen: true,
-                                        title: 'SERANGAN AI GAGAL',
+                                        title: 'AGRESI MILITER GAGAL',
                                         message: resultMessage,
                                         type: 'error',
                                         compact: true,
@@ -13045,7 +13045,7 @@ export default function MapPage() {
                                 } else if (activeWarAnimation.isNpcWar === true && activeWarAnimation.isPbbCoalition !== true) {
                                     setWarResultModal({
                                         isOpen: true,
-                                        title: 'SERANGAN AI GAGAL',
+                                        title: 'AGRESI MILITER GAGAL',
                                         message: `Pasukan ${activeWarAnimation.attacker} gagal menaklukkan ${activeWarAnimation.target}. Tidak terjadi aneksasi maupun penjarahan.`,
                                         type: 'error',
                                         compact: true,
@@ -13243,7 +13243,7 @@ export default function MapPage() {
                                     setNewsList(previous => [news, ...previous]);
                                     setNotifications(prev => [{
                                         id: `notif-ai-war-annex-${Date.now()}`,
-                                        title: '🚩 PERANG AI: NEGARA DIANEKSASI',
+                                        title: 'KONFLIK INTERNASIONAL: NEGARA DIANEKSASI',
                                         sender: `Laporan Perang ${activeWarAnimation.attacker}`,
                                         message: `${activeWarAnimation.attacker} memenangkan perang dan menganeksasi seluruh wilayah ${activeWarAnimation.target}.`,
                                         titleKey: 'side_inbox.dynamicNotifications.aiWar.annexTitle',
@@ -13303,7 +13303,7 @@ export default function MapPage() {
                                     const formattedLootCash = new Intl.NumberFormat(language).format(lootedCash);
                                     setNotifications(prev => [{
                                         id: `notif-ai-war-loot-${Date.now()}`,
-                                        title: '💰 PERANG AI: NEGARA DIJARAH',
+                                        title: 'KONFLIK INTERNASIONAL: NEGARA DIJARAH',
                                         sender: `Laporan Perang ${activeWarAnimation.attacker}`,
                                         message: `${activeWarAnimation.attacker} memenangkan perang dan menjarah kas negara (${formattedLootCash} NEO) serta sumber daya ${activeWarAnimation.target}. Kepemilikan wilayah negara tersebut tidak berubah.`,
                                         titleKey: 'side_inbox.dynamicNotifications.aiWar.lootTitle',

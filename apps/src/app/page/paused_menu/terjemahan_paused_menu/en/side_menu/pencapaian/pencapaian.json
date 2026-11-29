@@ -10,7 +10,7 @@
   "rewardClaimed": "Claimed",
   "rewardLocked": "Locked",
   "progress": "Progress",
-  "claimedToast": "🎉 Congratulations! Achievement reward for \"{title}\" claimed: {reward}!",
+  "claimedToast": "Congratulations! Achievement reward for \"{title}\" claimed: {reward}!",
   "categories": {
     "all": "All Categories",
     "kepuasan": "Satisfaction & Welfare",

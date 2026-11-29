@@ -78,11 +78,11 @@
     "close": "Tutup"
   },
   "report": {
-    "fiscalTitle": "Laporan Fiskal — {country}",
+    "fiscalTitle": "Laporan Fiskal {country}",
     "budget": "Anggaran Negara",
     "dailyTax": "Estimasi Penerimaan Pajak",
     "daily": "hari",
-    "militaryTitle": "Laporan Kekuatan Militer — {country}",
+    "militaryTitle": "Laporan Kekuatan Militer {country}",
     "land": "Darat",
     "air": "Udara",
     "sea": "Laut",

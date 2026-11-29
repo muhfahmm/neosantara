@@ -10,7 +10,7 @@
   "rewardClaimed": "Reclamado",
   "rewardLocked": "Bloqueado",
   "progress": "Progreso",
-  "claimedToast": "🎉 ¡Felicidades! Recompensa por \"{title}\" reclamada: {reward}!",
+  "claimedToast": "¡Felicidades! Recompensa por \"{title}\" reclamada: {reward}!",
   "categories": {
     "all": "Todas las categorías",
     "kepuasan": "Satisfacción y Bienestar",

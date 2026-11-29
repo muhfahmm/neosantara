@@ -2,14 +2,14 @@
   "menu": {
     "title": "外交関係",
     "infoTitle": "関係",
-    "infoDescription": "他国との外交関係を確認し、関係性で国を検索して、利用可能な外交アクションで関係を改善しましょう。関係は二国間協力や他国の対応に影響することがあります。"
+    "infoDescription": "他国外交関係確認関係性国検索利用可能外交関係改善関係二国間協力他国対応影響"
   },
   "toolbar": {
-    "legend": "関係の凡例",
-    "improveAllAria": "すべての国との関係を改善",
-    "improveAllTitle": "すべての国との関係を改善",
-    "searchAria": "国または大陸を検索",
-    "searchPlaceholder": "国 / 大陸を検索..."
+    "legend": "関係凡例",
+    "improveAllAria": "国関係改善",
+    "improveAllTitle": "国関係改善",
+    "searchAria": "国大陸検索",
+    "searchPlaceholder": "国 / 大陸検索..."
   },
   "table": {
     "number": "番号",
@@ -17,46 +17,46 @@
     "continent": "大陸",
     "embassies": "大使館",
     "relation": "関係",
-    "sortNumber": "番号で並べ替え",
-    "sortCountry": "国名で並べ替え",
-    "sortContinent": "大陸で並べ替え",
-    "sortEmbassies": "大使館の有無で並べ替え",
-    "sortRelation": "関係で並べ替え",
-    "emptySearch": "検索「{query}」に一致するデータはありません。",
-    "embassyPresent": "大使館あり",
-    "embassyAbsent": "なし"
+    "sortNumber": "番号並替",
+    "sortCountry": "国名並替",
+    "sortContinent": "大陸並替",
+    "sortEmbassies": "大使館有無並替",
+    "sortRelation": "関係並替",
+    "emptySearch": "検索{query}一致",
+    "embassyPresent": "大使館",
+    "embassyAbsent": ""
   },
   "legend": {
-    "title": "外交関係の指標",
-    "countryCount": "（{count}か国）"
+    "title": "外交関係指標",
+    "countryCount": "（{count}国）"
   },
   "statuses": {
-    "veryPoor": "非常に悪い",
-    "poor": "悪い",
+    "veryPoor": "非常悪",
+    "poor": "悪",
     "neutral": "中立",
-    "good": "良い",
-    "veryGood": "非常に良い"
+    "good": "良",
+    "veryGood": "非常良"
   },
   "continents": {
-    "asia": "アジア",
-    "africa": "アフリカ",
-    "europe": "ヨーロッパ",
-    "northAmerica": "北アメリカ",
-    "southAmerica": "南アメリカ",
-    "oceania": "オセアニア",
-    "other": "その他"
+    "asia": "",
+    "africa": "",
+    "europe": "",
+    "northAmerica": "北",
+    "southAmerica": "南",
+    "oceania": "",
+    "other": "他"
   },
   "diplomacy": {
-    "choosePath": "外交手段を選択",
-    "moneyPath": "資金ルート（NEO）",
-    "commodityGiftPath": "資源贈呈ルート",
-    "allCountries": "すべての国"
+    "choosePath": "外交手段選択",
+    "moneyPath": "資金（NEO）",
+    "commodityGiftPath": "資源贈呈",
+    "allCountries": "国"
   },
   "humanitarianAid": {
-    "title": "人道支援プログラム",
+    "title": "人道支援",
     "inDevelopmentLine1": "開発",
     "inDevelopmentLine2": "進行中",
-    "description": "国際人道支援配送システムは現在構築中です。人道的な評判と影響力を強化するため、今後のアップデートにご期待ください。",
+    "description": "国際人道支援配送現在構築中人道的評判影響力強化今後期待",
     "comingSoon": "近日公開"
   }
 }

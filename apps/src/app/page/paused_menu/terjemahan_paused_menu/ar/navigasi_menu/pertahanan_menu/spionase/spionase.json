@@ -78,11 +78,11 @@
     "close": "إغلاق"
   },
   "report": {
-    "fiscalTitle": "التقرير المالي — {country}",
+    "fiscalTitle": "التقرير المالي {country}",
     "budget": "ميزانية الدولة",
     "dailyTax": "إيرادات الضرائب اليومية المقدرة",
     "daily": "يوم",
-    "militaryTitle": "تقرير القوة العسكرية — {country}",
+    "militaryTitle": "تقرير القوة العسكرية {country}",
     "land": "البرية",
     "air": "الجوية",
     "sea": "البحرية",

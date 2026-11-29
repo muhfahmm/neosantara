@@ -2,7 +2,7 @@
   "title": "攻击国家",
   "info": {
     "title": "攻击国家信息",
-    "description": "选择目标国家，并在发动军事行动前比较陆军、海军和空军实力。请检查舰队准备情况和正在进行的攻击，因为攻击可能改变外交关系和国家状况。"
+    "description": "选择目标国家，并在发动军事行动前比较陆军海军和空军实力请检查舰队准备情况和正在进行的攻击，因为攻击可能改变外交关系和国家状况"
   },
   "search": {
     "ariaLabel": "搜索国家",
@@ -17,7 +17,7 @@
     "totalPower": "总战力",
     "actions": "操作",
     "loading": "正在加载国家战力排名...",
-    "empty": "暂无国家排名数据。",
+    "empty": "暂无国家排名数据",
     "attackTitle": "攻击该国",
     "attackAria": "攻击{country}"
   },
@@ -47,11 +47,11 @@
   },
   "mandate": {
     "activeTitle": "联合国军事行动授权已生效",
-    "activeMessage": "对{target}的攻击得到联合国安理会决议支持，不会因单方面侵略而受到制裁。",
+    "activeMessage": "对{target}的攻击得到联合国安理会决议支持，不会因单方面侵略而受到制裁",
     "missingTitle": "警告：没有联合国正式授权",
-    "missingMessage": "此次攻击是未经安理会决议的单方面行动，可能导致对贵国实施外交制裁和多边禁运。",
+    "missingMessage": "此次攻击是未经安理会决议的单方面行动，可能导致对贵国实施外交制裁和多边禁运",
     "embargoTitle": "目标国正受到联合国禁运",
-    "embargoMessage": "{target}目前受到联合国决议制裁（{resolution}），其军事补给已被削弱。"
+    "embargoMessage": "{target}目前受到联合国决议制裁（{resolution}），其军事补给已被削弱"
   },
   "groups": {
     "darat": "陆军",
@@ -88,20 +88,20 @@
     "barrels": "桶石油",
     "stock": "库存",
     "remaining": "剩余",
-    "fallback": "数据库费率不可用，当前使用临时估算值。",
+    "fallback": "数据库费率不可用，当前使用临时估算值",
     "insufficient": "石油库存不足",
-    "warning": "警告：剩余石油低于火电厂每日需求（{amount}桶）。"
+    "warning": "警告：剩余石油低于火电厂每日需求（{amount}桶）"
   },
   "blocked": {
     "title": "攻击进行中",
-    "message": "你的部队正在前往{ongoingTarget}。请先完成该次攻击，并等待部队抵达及战斗结果处理完成，再攻击{requestedTarget}。",
+    "message": "你的部队正在前往{ongoingTarget}请先完成该次攻击，并等待部队抵达及战斗结果处理完成，再攻击{requestedTarget}",
     "otherCountry": "其他国家",
     "acknowledge": "知道了"
   },
   "launch": {
     "title": "军事行动指挥部",
     "militaryScore": "军事评分",
-    "warning": "直接攻击{target}属于公开军事侵略。如果获胜，你可以吞并该国并扩大领土！",
+    "warning": "直接攻击{target}属于公开军事侵略如果获胜，你可以吞并该国并扩大领土！",
     "annexation": "吞并",
     "cancel": "取消",
     "launch": "发动攻击"
@@ -112,14 +112,14 @@
     "victory": "大获全胜！",
     "victoryDescription": "{player}的武装部队突破了敌方防线并控制了{country}！",
     "defeat": "进攻受阻！",
-    "defeatDescription": "{country}的军事防御过于强大，前线部队被迫重新整队。",
+    "defeatDescription": "{country}的军事防御过于强大，前线部队被迫重新整队",
     "chooseAction": "选择吞并或战术选项：",
     "annex": "吞并",
-    "annexDescription": "占领并将{country}的全部领土并入{player}。",
+    "annexDescription": "占领并将{country}的全部领土并入{player}",
     "plunder": "掠夺资源",
-    "plunderDescription": "夺取{country}的国库和自然资源，但不吞并其领土。",
+    "plunderDescription": "夺取{country}的国库和自然资源，但不吞并其领土",
     "retreat": "撤退",
-    "retreatDescription": "撤回部队，不采取后续行动。",
+    "retreatDescription": "撤回部队，不采取后续行动",
     "retreatClose": "撤退并关闭报告"
   },
   "analysis": {
@@ -134,11 +134,11 @@
     "targetEnemy": "目标部队（敌方）",
     "carriedPower": "已部署部队战力：",
     "balance": "已部署部队战力平衡：",
-    "defenseSuperior": "🟢 防御占优",
-    "defenseThreatened": "🔴 防御受威胁",
-    "balanced": "⚖️ 势均力敌",
-    "superior": "🟢 占优",
-    "behind": "🔴 落后",
+    "defenseSuperior": "防御占优",
+    "defenseThreatened": "防御受威胁",
+    "balanced": " 势均力敌",
+    "superior": "占优",
+    "behind": "落后",
     "attacker": "进攻方",
     "target": "目标",
     "automaticResult": "自动结算",
@@ -148,17 +148,17 @@
       "opponent": "{country}（对手）的获胜概率",
       "draw": "平局概率",
       "simulations": "基于 {count} 次模拟",
-      "balanced": "⚖️ 势均力敌：双方都没有明显优势"
+      "balanced": " 势均力敌：双方都没有明显优势"
     }
   },
   "warResult": {
     "defenseWon": "防御成功！",
     "defenseLost": "防御失败！",
     "attackerLost": "部队被击退",
-    "defenseVictorySummary": "{defender}的部队击退了{attacker}，国家防线依然坚固。",
-    "defenseDefeatSummary": "{attacker}突破了{defender}的防线，舰队遭受损失。",
+    "defenseVictorySummary": "{defender}的部队击退了{attacker}，国家防线依然坚固",
+    "defenseDefeatSummary": "{attacker}突破了{defender}的防线，舰队遭受损失",
     "attackerVictorySummary": "{attacker}突破了{target}的防线！",
-    "attackerDefeatSummary": "{attacker}未能突破{target}的防线。",
+    "attackerDefeatSummary": "{attacker}未能突破{target}的防线",
     "targetCity": "目标城市",
     "capital": "首都",
     "coalitionScore": "联合国联军得分",
@@ -166,11 +166,11 @@
     "defenseScore": "防御得分（{country}）",
     "defenderScore": "防守方得分（{country}）",
     "lossTitle": "部队损失详情",
-    "lossDescription": "估算损失根据战斗力下降比例分配。",
-    "noLosses": "没有记录到部队损失。",
+    "lossDescription": "估算损失根据战斗力下降比例分配",
+    "noLosses": "没有记录到部队损失",
     "remaining": "剩余 {remaining} / {deployed}",
-    "defenseSuccessAlert": "国家防御行动取得成功！{attacker}被迫撤退。",
-    "defenseFailureAlert": "{attacker}的攻击波及国家领土，防御部队遭受损失。",
+    "defenseSuccessAlert": "国家防御行动取得成功！{attacker}被迫撤退",
+    "defenseFailureAlert": "{attacker}的攻击波及国家领土，防御部队遭受损失",
     "defenseDone": "防御完成",
     "defenseEvaluate": "撤回剩余部队并评估",
     "coalitionActionChoice": "选择联合国部队的战术选项：",
@@ -178,7 +178,7 @@
     "choice": "选项：",
     "occupation": "联合国托管",
     "occupationDescription": "将该领土置于联合国管理之下",
-    "diplomacyWarning": "与{country}的外交关系恶化，国际声誉下降。",
+    "diplomacyWarning": "与{country}的外交关系恶化，国际声誉下降",
     "withdraw": "撤回部队"
   },
   "fallback": {

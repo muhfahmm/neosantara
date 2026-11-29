@@ -82,8 +82,8 @@
     "inflationUnit": "인플레이션",
     "revocationRisk": "철회 위험",
     "currentAllocationStatus": "현재 배정 상태",
-    "statusActive": "✓ 보조금 활성",
-    "statusInactive": "✗ 비활성",
+    "statusActive": "보조금 활성",
+    "statusInactive": "비활성",
     "revokeSubsidy": "보조금 철회",
     "activateSubsidy": "보조금 활성화"
   }

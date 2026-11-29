@@ -12,7 +12,7 @@
   "homelessCount": "{count} jiwa ({ratio}%)",
   "homelessDescription": "Setiap 1% tunawisma meningkatkan kematian sebesar 5%.",
   "healthFacilities": "Fasilitas Kesehatan",
-  "open": "Buka →",
+  "open": "Buka",
   "points": "POIN",
   "ratio": "(rasio {value})",
   "healthDescription": "Ketersediaan RS menurunkan kematian penyakit yang dapat diobati.",

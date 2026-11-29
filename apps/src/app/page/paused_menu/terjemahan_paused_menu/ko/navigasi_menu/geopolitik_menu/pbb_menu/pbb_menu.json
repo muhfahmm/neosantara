@@ -42,14 +42,14 @@
     "viewOpponents": "반대 국가 보기",
     "resolutionTitle": "유엔 총회 결의안",
     "councilResolutionTitle": "유엔 안전보장이사회 결의안",
-    "resolutionProposed": "제안: {title} — 전체 {count}개국",
-    "councilProposed": "제안: {title} — 이사국 전체 {count}개국",
-    "voteCountAssembly": "유엔 총회 — {kind} 표 {count}표",
-    "voteCountCouncil": "유엔 안전보장이사회 — {kind} 표 {count}표",
+    "resolutionProposed": "제안: {title} 전체 {count}개국",
+    "councilProposed": "제안: {title} 이사국 전체 {count}개국",
+    "voteCountAssembly": "유엔 총회 {kind} 표 {count}표",
+    "voteCountCouncil": "유엔 안전보장이사회 {kind} 표 {count}표",
     "statusSupport": "상태: 제안 지지",
     "statusReject": "상태: 제안 반대",
     "statusNeutral": "상태: 중립 / 기권",
-    "proposerBadge": "★ 결의안 제안국",
+    "proposerBadge": "결의안 제안국",
     "registeredCouncil": "등록된 이사국 {count}개국"
   },
   "resolution": {
@@ -76,7 +76,7 @@
     "statusVoting": "상태: 투표 중",
     "statusPassed": "상태: 가결",
     "statusRejected": "상태: 부결",
-    "annexedVote": "병합된 국가 — 투표권 없음",
+    "annexedVote": "병합된 국가 투표권 없음",
     "targetPlaceholder": "-- 국가 선택 --",
     "voteClosed": "투표 종료:",
     "yourVote": "내 투표:",
@@ -116,15 +116,15 @@
     "militaryBanMessage": "전 세계 전쟁 금지 조치가 유효한 동안에는 군사 침공을 제안할 수 없습니다.",
     "vetoPermanent": "상임이사국 거부권 행사",
     "vetoLimited": "임기 중 제한적 거부권 1회 행사",
-    "annexedVote": "병합된 국가 — 투표권 없음",
+    "annexedVote": "병합된 국가 투표권 없음",
     "emptyTitle": "현재 유효한 결의안이 없습니다",
     "remainingDays": "남은 기간: {count}일"
   },
   "election": {
     "title": "유엔 안전보장이사회 비상임이사국 선거",
-    "details": "{year}년 선거 — 그룹 {cohort} — 올해 5석 선출 — 임기 2년",
+    "details": "{year}년 선거 그룹 {cohort} 올해 5석 선출 임기 2년",
     "activeMembers": "비상임이사국은 한 번에 10개국이며 매년 5석이 교체됩니다.",
-    "location": "6월 — 뉴욕 유엔 본부 — 유엔 총회",
+    "location": "6월 뉴욕 유엔 본부 유엔 총회",
     "phaseWaiting": "선거 대기 중",
     "phaseNomination": "후보 등록",
     "phaseCampaign": "외교 캠페인",
@@ -157,7 +157,7 @@
     "score": "점수 {score}",
     "votes": "{count}표",
     "contribution": "기여도 {score}",
-    "winners": "당선 이사국 — 임기: {startYear}년 1월 1일~{endYear}년 12월 31일",
+    "winners": "당선 이사국 임기: {startYear}년 1월 1일~{endYear}년 12월 31일",
     "electedCandidates": "당선",
     "notElectedCandidates": "미당선",
     "savedResults": "선거 결과가 저장되었습니다",
@@ -188,10 +188,10 @@
       "statusVeto": "상태: 거부권 행사"
     },
     "totalCountries": "전체 {count}개국",
-    "playerVote": "🗳️ 내 투표 ({country})",
-    "targetCountry": "🎯 대상 국가",
+    "playerVote": " 내 투표 ({country})",
+    "targetCountry": "대상 국가",
     "bribeTitle": "{country}에 뇌물 제공 ({amount})",
-    "bribeButton": "💰 뇌물 ({amount})"
+    "bribeButton": "뇌물 ({amount})"
   },
   "duration": {
     "month1": "1개월",
@@ -202,14 +202,14 @@
     "days30": "30일"
   },
   "notifications": {
-    "bribeErrorTitle": "❌ 뇌물을 처리할 수 없습니다",
+    "bribeErrorTitle": "뇌물을 처리할 수 없습니다",
     "bribeSender": "국제연합 대표단",
     "bribeNeedVote": "다른 국가가 귀국의 입장을 따를 수 있도록 먼저 이 결의안에 투표하세요.",
     "bribeNoBudgetData": "뇌물 지급에 사용할 국가 예산 정보가 없습니다.",
-    "insufficientFundsTitle": "❌ 국고가 부족합니다",
+    "insufficientFundsTitle": "국고가 부족합니다",
     "financeSender": "재무부",
     "bribeInsufficientFunds": "{country}에 뇌물을 주려면 {required} NEO가 필요합니다. 사용 가능한 국고: {available} NEO.",
-    "bribeSuccessTitle": "💰 UN 결의안 뇌물 제공 성공",
+    "bribeSuccessTitle": "UN 결의안 뇌물 제공 성공",
     "bribeSuccess": "{country}가 결의안 \"{resolution}\"에서 귀하의 투표({vote})를 따릅니다. 비용: {cost} NEO."
   },
   "products": {

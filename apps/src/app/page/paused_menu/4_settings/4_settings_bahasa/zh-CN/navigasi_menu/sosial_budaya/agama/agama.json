@@ -13,7 +13,7 @@
   "instantCostNotice": "即时推行费用: {cost} NEO",
   "colCountry": "国家",
   "colReligion": "主体宗教",
-  "noData": "暂无宗教数据。",
+  "noData": "暂无宗教数据",
   "religions": {
     "islam": "伊斯兰教",
     "katolik": "天主教",
@@ -40,14 +40,14 @@
     "titleInfo": "宗教效能与加成",
     "titleConfirm": "确认调整国家官方宗教",
     "activeEffects": "当前生效的宗教神圣加成",
-    "warningText": "更改国家主流信仰需要7天的社会思想转型过渡期，或支付专项财政经费完成闪电推行。",
+    "warningText": "更改国家主流信仰需要7天的社会思想转型过渡期，或支付专项财政经费完成闪电推行",
     "btnGradual": "渐进过渡推行 (7天)",
     "btnInstant": "闪电立即推行 ({cost} NEO)",
     "btnCancel": "取消"
   },
   "fundsModal": {
     "title": "国家财政资金不足！",
-    "desc": "推行本次闪电宗教改革需要储备 {cost} NEO。",
+    "desc": "推行本次闪电宗教改革需要储备 {cost} NEO",
     "currentTreasury": "当前国家财政国库余额: {money} NEO",
     "btnTakeLoan": "申请国家贷款",
     "btnClose": "关闭"

@@ -48,7 +48,7 @@
     "krisis": "Abra el panel de Respuesta a Emergencias y gestione la crisis \"{title}\".",
     "populasi": "Abra el indicador de Población y cree un programa político para {title}.",
     "default": "Realice la acción \"{title}\" a través del menú correspondiente para completar esta misión.",
-    "unitMin": "al menos {target} unidades de "
+    "unitMin": "al menos {target} unidades de"
   },
   "missions": {
     "aliansi_pertahanan": {
@@ -808,5 +808,5 @@
     "Tingkat Hubungan": "Nivel de Relaciones",
     "Wilayah Kependudukan": "Territorio Ocupado"
   },
-  "claimSuccess": "🎉 ¡Felicitaciones! Recompensa de la misión \"{title}\" reclamada: {reward}!"
+  "claimSuccess": "¡Felicitaciones! Recompensa de la misión \"{title}\" reclamada: {reward}!"
 }

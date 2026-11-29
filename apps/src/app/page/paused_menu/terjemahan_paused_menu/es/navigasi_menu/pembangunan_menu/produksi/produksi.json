@@ -28,8 +28,8 @@
     "metadataUnavailable": "Los datos del edificio aún se están cargando o la fecha no está disponible.",
     "budgetOrMaterials": "La cantidad de construcción supera el presupuesto o los materiales disponibles (máximo {max}).",
     "insufficientFunds": "El tesoro nacional no tiene fondos suficientes para construir {count} {building}.",
-    "builtInstantly": "✅ ¡Éxito! Se construyeron {count} {building} al instante.",
-    "scheduled": "✅ Se programó la construcción de {count} {building}.",
+    "builtInstantly": "¡Éxito! Se construyeron {count} {building} al instante.",
+    "scheduled": "Se programó la construcción de {count} {building}.",
     "unavailable": "{building} no está disponible para este país."
   },
   "tabs": {
@@ -115,13 +115,13 @@
     "noSanctions": "El país {country} no está afectado actualmente por sanciones ni embargos de la ONU.",
     "sanctionEffect": "Los efectos de las resoluciones de producción activas se acumulan. Reducción total actual en los sectores afectados: {percent}%",
     "nonGoldIncomeEffect": "Los ingresos distintos del oro se reducen un {percent}%.",
-    "assemblyEmbargo": "Embargo económico — Asamblea General de la ONU:",
+    "assemblyEmbargo": "Embargo económico Asamblea General de la ONU:",
     "assemblyEmbargoDetail": "{count} resoluciones activas; cada una reduce un 60% la producción en Minerales y energía (excepto oro), Manufactura, Ganadería, Agricultura, Pesca y Procesamiento de alimentos, además de los ingresos distintos del oro. El oro no se ve afectado.",
-    "economicBlockade": "Bloqueo económico — Consejo de Seguridad de la ONU:",
+    "economicBlockade": "Bloqueo económico Consejo de Seguridad de la ONU:",
     "economicBlockadeDetail": "{count} resoluciones activas; cada una reduce un 50% la producción en Minerales y energía (excepto oro), Manufactura, Ganadería, Agricultura, Pesca y Procesamiento de alimentos. El oro no se ve afectado.",
-    "navalBlockade": "Bloqueo naval — Consejo de Seguridad de la ONU:",
+    "navalBlockade": "Bloqueo naval Consejo de Seguridad de la ONU:",
     "navalBlockadeDetail": "{count} resoluciones activas; cada una reduce un 25% la producción en Minerales y energía (excepto oro), Manufactura, Ganadería, Agricultura, Pesca y Procesamiento de alimentos. El oro no se ve afectado.",
-    "fullBlockade": "Bloqueo total — Consejo de Seguridad de la ONU:",
+    "fullBlockade": "Bloqueo total Consejo de Seguridad de la ONU:",
     "fullBlockadeDetail": "El acceso al mercado mundial, los préstamos y la deuda, el comercio y la firma de contratos queda restringido mientras la resolución esté activa.",
     "sanctionExpiry": "Los efectos terminan automáticamente al finalizar o expirar la resolución."
   },
@@ -154,7 +154,7 @@
     "totalBalance": "BALANCE NETO (PRODUCCIÓN - CONSUMO):",
     "deficitFuel": "(déficit de combustible)",
     "deficitRawMaterial": "(déficit de materia prima)",
-    "sector": "Abrir sector {sector} →",
+    "sector": "Abrir sector {sector}",
     "productionBonus": "La producción de esta línea aumenta {bonuses}."
   },
   "confirmation": {

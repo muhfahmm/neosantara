@@ -1,9 +1,9 @@
 {
   "simulation": {
-    "title": "国家シミュレーション",
+    "title": "国家",
     "gdp": "国内総生産 (GDP)",
     "treasury": "国庫",
-    "inflation": "インフレ率",
+    "inflation": "率",
     "stability": "政治的安定"
   },
   "geopolitics": {
@@ -13,8 +13,8 @@
     "tensions": "地域緊張"
   },
   "notification": {
-    "gameSaved": "ゲームを保存しました。",
-    "gameLoaded": "ゲームを読み込みました。",
-    "autosave": "オートセーブが完了しました。"
+    "gameSaved": "保存",
+    "gameLoaded": "読込",
+    "autosave": "完了"
   }
 }

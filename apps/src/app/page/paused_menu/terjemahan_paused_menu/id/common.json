@@ -51,7 +51,7 @@
     "startConstruction": "Mulai Pembangunan"
   },
   "rootAISuggestionsModal": {
-    "title": "Rekomendasi & Analisis AI Sektor {sector}",
+    "title": "Rekomendasi & Analisis Strategis Sektor {sector}",
     "subtitle": "Evaluasi kebutuhan dan kondisi sektor",
     "itemCount": "{count} item",
     "openItem": "Buka {item}"

@@ -41,7 +41,7 @@
     "unit": "개",
     "people": "명",
     "person": "명",
-    "shortage": "⚠️ 아직 노숙자가 {count}명 있습니다(주거 공간 부족). 인구의 {percent}%가 거주지를 확보하지 못했습니다."
+    "shortage": " 아직 노숙자가 {count}명 있습니다(주거 공간 부족). 인구의 {percent}%가 거주지를 확보하지 못했습니다."
   },
   "info": {
     "day": "일",
@@ -96,7 +96,7 @@
     "satisfactionImpact": "만족도 영향:"
   },
   "warning": {
-    "built": "✅ 건설 완료! {building} {count}개를 건설했습니다.",
+    "built": "건설 완료! {building} {count}개를 건설했습니다.",
     "budgetOrMaterials": "건설 수량이 예산 또는 사용 가능한 자재 한도({max})를 초과했습니다.",
     "insufficientFunds": "{count}개의 {building}을 건설하기에 국고가 부족합니다.",
     "materialTabMissing": "{material} 자재의 생산 탭이 등록되어 있지 않습니다.",

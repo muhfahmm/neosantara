@@ -13,8 +13,8 @@
     "tensions": "地区紧张局势"
   },
   "notification": {
-    "gameSaved": "游戏保存成功。",
-    "gameLoaded": "游戏加载成功。",
-    "autosave": "自动保存完成。"
+    "gameSaved": "游戏保存成功",
+    "gameLoaded": "游戏加载成功",
+    "autosave": "自动保存完成"
   }
 }

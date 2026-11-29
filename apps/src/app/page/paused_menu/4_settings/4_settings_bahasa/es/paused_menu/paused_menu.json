@@ -44,7 +44,7 @@
     "title": "Cargar Partida",
     "loading": "Cargando datos guardados...",
     "emptyTitle": "NO HAY PARTIDAS GUARDADAS",
-    "emptyDesc": "Guarda tu juego primero con el botón “Guardar Partida”.",
+    "emptyDesc": "Guarda tu juego primero con el botón Guardar Partida.",
     "deleteTitle": "Eliminar Partida",
     "confirmDelete": "¿Estás seguro de que deseas eliminar este archivo de forma permanente?"
   },

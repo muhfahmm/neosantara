@@ -26,7 +26,7 @@
     "mapCapitals": "首都",
     "languageTitle": "语言设置",
     "languageSubtitle": "LANGUAGE SELECTOR",
-    "languageDesc": "选择界面与游戏文本的显示语言。"
+    "languageDesc": "选择界面与游戏文本的显示语言"
   },
   "saveGameModal": {
     "title": "保存游戏",
@@ -34,17 +34,17 @@
     "backLabel": "返回暂停菜单",
     "newSlotButton": "新槽位",
     "loading": "正在加载存档数据...",
-    "empty": "暂无历史存档。",
+    "empty": "暂无历史存档",
     "saveNamePlaceholder": "输入存档名称...",
     "saveButton": "保存",
     "savingButton": "正在保存...",
-    "overwriteWarning": "该存档将被覆盖。是否继续？"
+    "overwriteWarning": "该存档将被覆盖是否继续？"
   },
   "loadGameModal": {
     "title": "加载游戏",
     "loading": "正在加载存档数据...",
     "emptyTitle": "未找到存档数据",
-    "emptyDesc": "请先通过“保存游戏”按钮保存您的进度。",
+    "emptyDesc": "请先通过保存游戏按钮保存您的进度",
     "deleteTitle": "删除存档文件",
     "confirmDelete": "您确定要永久删除此存档文件吗？"
   },
@@ -52,18 +52,18 @@
     "title": "重置游戏进度？",
     "backLabel": "返回暂停菜单",
     "confirmTitle": "您确定吗？",
-    "description": "所有时间进度、预算和模拟数据将被还原至初始状态。此操作无法撤销。",
+    "description": "所有时间进度预算和模拟数据将被还原至初始状态此操作无法撤销",
     "cancelButton": "取消",
     "confirmButton": "重置"
   },
   "exitModal": {
     "defaultTitle": "结束模拟会话？",
     "defaultSubtitle": "终止协议",
-    "defaultMessage": "您确定要退出 NEOSANTARA 吗？请确保您的模拟进度已保存。",
+    "defaultMessage": "您确定要退出 NEOSANTARA 吗？请确保您的模拟进度已保存",
     "defaultConfirm": "退出游戏",
     "mainMenuTitle": "退出游戏？",
     "mainMenuSubtitle": "退出确认",
-    "mainMenuMessage": "您将返回主菜单。未保存的进度将会丢失。",
+    "mainMenuMessage": "您将返回主菜单未保存的进度将会丢失",
     "mainMenuConfirm": "是，退出游戏",
     "backLabel": "返回暂停菜单"
   },

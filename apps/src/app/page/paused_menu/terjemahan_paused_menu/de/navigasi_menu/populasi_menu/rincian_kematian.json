@@ -12,7 +12,7 @@
   "homelessCount": "{count} Personen ({ratio}%)",
   "homelessDescription": "Jeder Prozentpunkt Obdachlosigkeit erhöht die Todesfälle um 5%.",
   "healthFacilities": "Gesundheitseinrichtungen",
-  "open": "Öffnen →",
+  "open": "Öffnen",
   "points": "PUNKTE",
   "ratio": "(Verhältnis {value})",
   "healthDescription": "Eine gute Krankenhausversorgung senkt Todesfälle durch behandelbare Krankheiten.",

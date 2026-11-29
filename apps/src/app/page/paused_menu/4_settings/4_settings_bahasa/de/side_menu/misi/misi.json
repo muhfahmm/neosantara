@@ -48,7 +48,7 @@
     "krisis": "Öffnen Sie Krisenstab und leiten Sie Hilfsmaßnahmen für \"{title}\" ein.",
     "populasi": "Öffnen Sie Demografie und erstellen Sie Richtlinien für {title}.",
     "default": "Führen Sie die Aktion \"{title}\" im entsprechenden Menü aus, um diese Mission zu erfüllen.",
-    "unitMin": "mindestens {target} Einheiten "
+    "unitMin": "mindestens {target} Einheiten"
   },
   "missions": {
     "aliansi_pertahanan": {
@@ -808,5 +808,5 @@
     "Tingkat Hubungan": "Beziehungsstatus",
     "Wilayah Kependudukan": "Besetzte Gebiete"
   },
-  "claimSuccess": "🎉 Glückwunsch! Belohnung für Mission „{title}“ erhalten: {reward}!"
+  "claimSuccess": "Glückwunsch! Belohnung für Mission {title} erhalten: {reward}!"
 }
