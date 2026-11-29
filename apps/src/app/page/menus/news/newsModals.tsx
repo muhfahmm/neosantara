@@ -357,7 +357,7 @@ export default function TopRightNewsIcon({
               setShowToast(false);
               if (onClick) onClick();
             }}
-            className="flex h-28 w-64 flex-col rounded-xl border-2 border-root-accent bg-root-surface p-2.5 shadow-[0_8px_22px_rgba(0,255,170,0.3)] animate-in fade-in slide-in-from-top-3 duration-300 cursor-pointer hover:bg-root-surface-hover transition-all group"
+            className={`flex ${isLandscapePhone ? 'h-24 w-52' : 'h-[116px] w-[260px]'} flex-col rounded-xl border-2 border-root-accent bg-root-surface p-2.5 shadow-[0_8px_22px_rgba(0,255,170,0.3)] animate-in fade-in slide-in-from-top-3 duration-300 cursor-pointer hover:bg-root-surface-hover transition-all group`}
           >
             <div className="flex items-center justify-between pb-1.5 border-b border-root-accent/30">
               <span className="text-[10px] font-black text-root-accent uppercase tracking-wider flex items-center gap-1.5">

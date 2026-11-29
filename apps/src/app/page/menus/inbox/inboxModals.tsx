@@ -770,7 +770,7 @@ export default function TopLeftIcon({
             className={`transition-[opacity,transform] duration-300 ease-out origin-top-left will-change-[opacity,transform] ${showToast && toastNotification && !isToastBlocked
                 ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto'
                 : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
-              } flex ${isLandscapePhone ? 'h-24 w-52' : 'h-28 w-64'} flex-col rounded-xl border-2 border-root-accent bg-root-surface p-2.5 shadow-lg cursor-pointer group`}
+              } flex ${isLandscapePhone ? 'h-24 w-52' : 'h-[116px] w-[260px]'} flex-col rounded-xl border-2 border-root-accent bg-root-surface p-2.5 shadow-lg cursor-pointer group`}
             onClick={() => {
               if (toastNotification) {
                 dismissedToastIdRef.current = toastNotification.id;

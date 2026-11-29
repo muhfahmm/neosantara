@@ -7777,7 +7777,7 @@ export default function MapPage() {
                 currentListrikStep = 0;
             }
 
-            // 7. Notifikasi Defisit Hunian Permukiman (Setiap Bulan)
+            // 7. Notifikasi Defisit Hunian Permukiman (Maksimal 1 kali sebulan / interval minimal 30 hari)
             const DEFAULT_HUNIAN_CAPACITIES: Record<string, number> = {
                 rumah_subsidi: 5,
                 apartemen: 6000,
@@ -7811,8 +7811,13 @@ export default function MapPage() {
                 ? (totalHousingCap <= 0 ? 1 : Math.min(100, Math.max(1, Math.round((Math.min(totalHousingCap / totalPop, 1)) * 100))))
                 : (countryDetail?.satisfaction?.housing !== undefined ? Number(countryDetail.satisfaction.housing) : 100);
 
-            // Hanya memicu notifikasi defisit hunian jika benar-benar terjadi krisis/kekurangan nyata (defisit > 0 DAN kepuasan perumahan di bawah ambang waspada)
-            if (housingShortage > 0 && housingSatisfaction < 100 && (housingSatisfaction <= 40 || housingShortage >= 1000)) {
+            let nextHunianNotificationDate: string | null = countryDetail?.last_notified_hunian_date || null;
+            const daysSinceLastHunianNotif = nextHunianNotificationDate
+                ? getDaysDifference(nextHunianNotificationDate, currentDateStr)
+                : Number.POSITIVE_INFINITY;
+
+            // Hanya memicu notifikasi defisit hunian jika terjadi krisis nyata dan sudah berselang minimal 30 hari (sebulan sekali)
+            if (daysSinceLastHunianNotif >= 30 && housingShortage > 0 && housingSatisfaction < 100 && (housingSatisfaction <= 40 || housingShortage >= 1000)) {
                 const percentageMet = totalPop > 0 ? Math.min(100, (totalHousingCap / totalPop) * 100) : 0;
                 newNotifsToAdd.push(generateHunianDefisitNotification(
                     totalHousingCap,
@@ -7822,9 +7827,10 @@ export default function MapPage() {
                     housingSatisfaction,
                     currentDateStr
                 ));
+                nextHunianNotificationDate = currentDateStr;
             }
 
-            // 8. Notifikasi defisit kategori pangan inti (diperiksa setiap bulan)
+            // 8. Notifikasi defisit kategori pangan inti (Maksimal 1 kali sebulan / interval minimal 30 hari)
             const foodCoverageGroups = calculateFoodCoverageByGroup(countryDetail, metadata);
             const deficitFoodCategories = foodCoverageGroups
                 .filter(group => group.coverage < 0.95)
@@ -7834,23 +7840,35 @@ export default function MapPage() {
                 0
             );
 
-            if (deficitFoodCategories.length >= 2 || weightedFoodCoverage < 0.85 || foodCoverageGroups.some(group => group.coverage < 0.7)) {
+            let nextPanganNotificationDate: string | null = countryDetail?.last_notified_pangan_date || null;
+            const daysSinceLastPanganNotif = nextPanganNotificationDate
+                ? getDaysDifference(nextPanganNotificationDate, currentDateStr)
+                : Number.POSITIVE_INFINITY;
+
+            if (daysSinceLastPanganNotif >= 30 && (deficitFoodCategories.length >= 2 || weightedFoodCoverage < 0.85 || foodCoverageGroups.some(group => group.coverage < 0.7))) {
                 newNotifsToAdd.push(generatePanganDefisitNotification(
                     deficitFoodCategories.length,
                     foodCoverageGroups.length,
                     deficitFoodCategories,
                     currentDateStr
                 ));
+                nextPanganNotificationDate = currentDateStr;
             }
 
-            // 9. Notifikasi Defisit Tempat Umum & Layanan Publik (Setiap bulan jika skor <= 20)
+            // 9. Notifikasi Defisit Tempat Umum & Layanan Publik (Maksimal 1 kali sebulan / interval minimal 30 hari jika skor <= 20)
             const tempatUmumScore = calculateLayananPublikScore(countryDetail);
-            if (tempatUmumScore <= 20) {
+            let nextTempatUmumNotificationDate: string | null = countryDetail?.last_notified_tempat_umum_date || null;
+            const daysSinceLastTempatUmumNotif = nextTempatUmumNotificationDate
+                ? getDaysDifference(nextTempatUmumNotificationDate, currentDateStr)
+                : Number.POSITIVE_INFINITY;
+
+            if (daysSinceLastTempatUmumNotif >= 30 && tempatUmumScore <= 20) {
                 newNotifsToAdd.push(generateTempatUmumDefisitNotification(
                     tempatUmumScore,
                     totalPop,
                     currentDateStr
                 ));
+                nextTempatUmumNotificationDate = currentDateStr;
             }
 
             // Pisahkan notifikasi critical (bantuan sekutu, diserang, sanksi) agar tidak tersaring generator cap
@@ -8005,6 +8023,9 @@ export default function MapPage() {
                         invasionPendingState.__zeroRelationInvasionSchedulesPending ?? {},
                     world_news_country_cursor: worldNewsResult.nextCursor,
                     last_notified_listrik_step: currentListrikStep,
+                    last_notified_hunian_date: nextHunianNotificationDate,
+                    last_notified_pangan_date: nextPanganNotificationDate,
+                    last_notified_tempat_umum_date: nextTempatUmumNotificationDate,
                     ...(diplomaticOfferStateForSave
                         ? { diplomaticOfferState: diplomaticOfferStateForSave }
                         : {})
