@@ -620,13 +620,11 @@ export default function PlayMenuPage() {
     };
 
     const openContinueScreen = async () => {
-        const isAuth = await checkIsUserAuthenticated();
-        if (!isAuth) {
-            setIsAuthModalOpen(true);
-            return;
-        }
-        fetchSaveFiles();
         setMainMenuScreen('continue');
+        const isAuth = await checkIsUserAuthenticated();
+        if (isAuth) {
+            fetchSaveFiles();
+        }
     };
 
     const handleDeleteSave = async (id: number, e: React.MouseEvent) => {
@@ -662,9 +660,13 @@ export default function PlayMenuPage() {
             <MainMenuContinueScreen
                 saves={saveFiles}
                 isLoading={isLoadingSaves}
+                isAuthenticated={Boolean(currentUser)}
                 onBack={() => setMainMenuScreen('menu')}
                 onLoad={handleLoadSave}
                 onDelete={handleDeleteSave}
+                onLoginSuccess={() => {
+                    fetchSaveFiles();
+                }}
             />
         );
     }

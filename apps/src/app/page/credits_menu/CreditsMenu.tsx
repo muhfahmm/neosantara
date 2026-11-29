@@ -88,28 +88,27 @@ export function CreditsMenu({ onBack }: CreditsMenuProps) {
         }} />
       </div>
       <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden">
-        <div className="z-10 flex shrink-0 items-center justify-between border-b border-root-border bg-root-surface/90 px-4 py-3 sm:px-7 sm:py-4">
+        <header className="relative z-10 flex shrink-0 items-center gap-4 border-b border-root-border bg-root-surface/80 px-4 py-4 sm:px-8 lg:px-12">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border border-root-border bg-root-surface px-3 text-xs font-bold uppercase tracking-wider text-root-muted transition hover:border-root-accent/40 hover:text-root-accent cursor-pointer"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {t('menu_utama.credits.back')}
+          </button>
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <ScrollText className="h-5 w-5 text-root-accent" aria-hidden="true" />
             <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-root-muted">
+              <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-root-accent">
                 {t('menu_utama.credits.terminalLabel')}
               </p>
-              <h1 id="credits-title" className="text-sm font-black uppercase tracking-[0.18em] text-root-accent sm:text-base">
+              <h1 id="credits-title" className="truncate text-base font-black uppercase tracking-[0.16em] sm:text-xl text-root-text">
                 {t('menu_utama.credits.title')}
               </h1>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onBack}
-            aria-label={t('menu_utama.credits.back')}
-            className="ml-3 inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-root-accent/40 bg-root-accent/10 px-2 text-[9px] font-black uppercase tracking-wider text-root-accent transition hover:bg-root-accent/20 sm:gap-2 sm:px-3 sm:text-[10px] cursor-pointer"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-            {t('menu_utama.credits.back')}
-          </button>
-        </div>
+        </header>
 
         <div className={`relative min-h-0 flex-1 overflow-hidden ${styles.viewport}`}>
           <div className={styles.roll}>
