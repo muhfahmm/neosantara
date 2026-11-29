@@ -1,5 +1,5 @@
 {
-  "title": "",
+  "title": "ゲームショップ",
   "coins": "NEO ()",
   "gems": "GEMS (宝石)",
   "premium": "他",
@@ -9,7 +9,7 @@
   "inDevelopment": "開発中",
   "neoBalance": "国家財政",
   "gemBalance": "通貨",
-  "gemUnit": "",
+  "gemUnit": "ジェム",
   "badges": {
     "popular": "人気",
     "bestValue": "得"
@@ -31,7 +31,7 @@
     "gem_pkg_6": "国家金庫"
   },
   "premiumItems": {
-    "title": "",
+    "title": "プレミアムアイテム",
     "description": "限定特別機能利用"
   },
   "discountItems": {

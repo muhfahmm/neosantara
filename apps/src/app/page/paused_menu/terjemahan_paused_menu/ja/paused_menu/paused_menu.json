@@ -5,7 +5,7 @@
     "loadGame": "読込",
     "restart": "直",
     "settings": "設定",
-    "keyboardShortcuts": "",
+    "keyboardShortcuts": "キーボードショートカット",
     "googleLogin": "Google / Play Games",
     "exitGame": "終了"
   },
@@ -33,8 +33,8 @@
     "sfxVolume": "効果音 ({value}%)",
     "resolution": "画面解像度",
     "themeTitle": "表示",
-    "themeDark": "",
-    "themeLight": "",
+    "themeDark": "ダーク",
+    "themeLight": "ライト",
     "mapDisplayTitle": "地図境界線都市表示",
     "mapDisplayBadge": "MAP DISPLAY",
     "mapBordersOnly": "国境線",
@@ -60,14 +60,14 @@
     "overwriteWarning": "上書続行？",
     "overwriteTitle": "{name}上書？",
     "overwriteDesc": "現在進行状況上書",
-    "overwriteCancel": "",
+    "overwriteCancel": "キャンセル",
     "overwriteConfirm": "上書",
     "overwriting": "保存中..."
   },
   "loadGameModal": {
     "title": "読込",
     "loading": "読込中...",
-    "emptyTitle": "",
+    "emptyTitle": "セーブデータが見つかりません",
     "emptyDesc": "最初保存保存",
     "deleteTitle": "削除",
     "confirmDelete": "完全削除？"
@@ -77,8 +77,8 @@
     "backLabel": "戻",
     "confirmTitle": "本当？",
     "description": "時間経過予算初期状態戻操作取消",
-    "cancelButton": "",
-    "confirmButton": ""
+    "cancelButton": "キャンセル",
+    "confirmButton": "リセット"
   },
   "exitModal": {
     "defaultTitle": "終了？",
@@ -92,19 +92,19 @@
     "backLabel": "戻"
   },
   "keyboardModal": {
-    "title": "",
+    "title": "キーボードショートカット",
     "backLabel": "戻",
     "searchPlaceholder": "検索...",
     "searchAria": "検索",
     "clearSearchAria": "検索",
-    "categoryAll": "",
+    "categoryAll": "すべて",
     "emptyTitle": "見",
     "emptyDesc": "検索変更",
     "categories": {
-      "all": "",
-      "mainMenu": "",
+      "all": "すべて",
+      "mainMenu": "メインメニュー",
       "subMenu": "(数字)",
-      "quickMenu": "",
+      "quickMenu": "クイックメニュー",
       "timeController": "時間操作",
       "panelNavigation": "移動",
       "zoomMap": "＆"

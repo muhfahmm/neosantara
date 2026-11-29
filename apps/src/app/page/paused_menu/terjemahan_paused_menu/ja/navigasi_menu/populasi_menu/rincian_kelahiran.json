@@ -11,7 +11,7 @@
   "healthFacilities": "医療施設",
   "educationLevel": "教育水準",
   "open": "開",
-  "points": "",
+  "points": "ポイント",
   "index": "指数",
   "ratio": "(比率 {value})"
 }

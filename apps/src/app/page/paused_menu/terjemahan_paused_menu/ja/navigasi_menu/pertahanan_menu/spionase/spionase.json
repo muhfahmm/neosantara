@@ -31,9 +31,9 @@
     "decrease": "諜報要員減",
     "increase": "諜報要員増",
     "countAria": "諜報要員数",
-    "cancel": "",
+    "cancel": "キャンセル",
     "launch": "任務開始",
-    "depleted": "",
+    "depleted": "諜報員がいません",
     "insufficientPersonnel": "利用可能{available}人作戦{required}人必要",
     "targets": {
       "militer": {
@@ -49,7 +49,7 @@
   "fuel": {
     "label": "移動費用",
     "calculating": "計算中...",
-    "barrels": "",
+    "barrels": "バレルの石油",
     "stock": "備蓄",
     "remaining": "残量",
     "fallback": "料金取得暫定見積使用",

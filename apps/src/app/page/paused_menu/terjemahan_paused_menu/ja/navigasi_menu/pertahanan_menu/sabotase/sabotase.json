@@ -31,7 +31,7 @@
     "decrease": "破壊工作要員減",
     "increase": "破壊工作要員増",
     "countAria": "破壊工作要員数",
-    "cancel": "",
+    "cancel": "キャンセル",
     "launch": "破壊工作開始",
     "depleted": "工作員",
     "insufficientPersonnel": "利用可能工作員{available}人作戦{required}人必要",
@@ -57,7 +57,7 @@
   "fuel": {
     "label": "移動費用",
     "calculating": "計算中...",
-    "barrels": "",
+    "barrels": "バレルの石油",
     "stock": "備蓄",
     "remaining": "残量",
     "fallback": "料金取得暫定見積使用",

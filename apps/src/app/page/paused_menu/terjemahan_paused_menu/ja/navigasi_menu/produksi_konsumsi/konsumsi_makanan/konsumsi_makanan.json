@@ -77,7 +77,7 @@
     "shinto": "神道宗教{percent}%",
     "islam": "教宗教{percent}%",
     "fao": "FAO加盟{percent}%",
-    "conjunction": "",
+    "conjunction": " ? ",
     "summary": "生産量{bonuses}増加"
   }
 }

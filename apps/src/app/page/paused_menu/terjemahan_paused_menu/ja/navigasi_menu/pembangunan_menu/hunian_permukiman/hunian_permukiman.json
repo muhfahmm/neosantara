@@ -25,7 +25,7 @@
   },
   "tabs": {
     "rumah_subsidi": "補助住宅",
-    "apartemen": "",
+    "apartemen": "アパート",
     "mansion": "邸宅"
   },
   "descriptions": {
@@ -86,7 +86,7 @@
     "show": "表示",
     "noMaterials": "建物必要資材",
     "balance": "現在国庫:",
-    "cancel": "",
+    "cancel": "キャンセル",
     "materialShortage": "資材不足",
     "quantityOverStock": "在庫数超過",
     "insufficientFunds": "資金不足",

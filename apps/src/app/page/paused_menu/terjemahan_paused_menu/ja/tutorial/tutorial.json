@@ -7,7 +7,7 @@
   },
   "overlay": {
     "stepCount": "{current} / {total}",
-    "skip": "",
+    "skip": "スキップ",
     "previous": "戻",
     "next": "次",
     "finish": "完了"

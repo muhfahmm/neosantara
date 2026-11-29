@@ -1,10 +1,10 @@
 {
-  "menu": "",
-  "profile": "",
+  "menu": "メニュー",
+  "profile": "プロフィール",
   "statusBar": {
-    "gems": "",
+    "gems": "ジェム",
     "kesejahteraan": "幸福度",
-    "peringkat": "",
+    "peringkat": "ランク",
     "kepuasan": "支持率",
     "kasNegara": "国庫資金",
     "populasi": "総人口",
@@ -24,9 +24,9 @@
     "fps": "FPS詳細開"
   },
   "actions": {
-    "quickSave": "",
+    "quickSave": "クイックセーブ",
     "restart": "直",
     "openMenu": "開",
-    "zoom": ""
+    "zoom": "ズーム"
   }
 }

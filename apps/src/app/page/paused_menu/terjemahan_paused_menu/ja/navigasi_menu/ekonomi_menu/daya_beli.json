@@ -79,7 +79,7 @@
     "approvalBonus": "支持率",
     "approvalUnit": "支持率",
     "inflationReduction": "抑制",
-    "inflationUnit": "",
+    "inflationUnit": "インフレ率",
     "revocationRisk": "廃止",
     "currentAllocationStatus": "現在配分状況",
     "statusActive": "補助金有効",

@@ -24,7 +24,7 @@
     "sortRelation": "関係並替",
     "emptySearch": "検索{query}一致",
     "embassyPresent": "大使館",
-    "embassyAbsent": ""
+    "embassyAbsent": "なし"
   },
   "legend": {
     "title": "外交関係指標",
@@ -38,12 +38,12 @@
     "veryGood": "非常良"
   },
   "continents": {
-    "asia": "",
-    "africa": "",
-    "europe": "",
+    "asia": "アジア",
+    "africa": "アフリカ",
+    "europe": "ヨーロッパ",
     "northAmerica": "北",
     "southAmerica": "南",
-    "oceania": "",
+    "oceania": "オセアニア",
     "other": "他"
   },
   "diplomacy": {

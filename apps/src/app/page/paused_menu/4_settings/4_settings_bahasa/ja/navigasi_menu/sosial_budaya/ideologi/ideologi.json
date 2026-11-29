@@ -13,14 +13,14 @@
   "instantCostNotice": "即時移行費用: {cost} NEO",
   "colCountry": "国名",
   "colIdeology": "公式",
-  "noData": "",
+  "noData": "イデオロギーのデータがありません。",
   "ideologies": {
     "demokrasi": "民主主義",
     "monarki": "君主制",
     "kapitalisme": "資本主義",
     "sosialisme": "社会主義",
     "komunisme": "共産主義",
-    "nasionalisme": "",
+    "nasionalisme": "ナショナリズム",
     "konservatisme": "保守主義",
     "liberalisme": "自由主義",
     "otoritarianisme": "権威主義 / 全体主義"
@@ -51,7 +51,7 @@
     "warningText": "国家指導方針転換7日間政治的適応期間政権安定即時断行予算必要",
     "btnGradual": "段階的移行 (7日間)",
     "btnInstant": "即時移行 ({cost} NEO)",
-    "btnCancel": ""
+    "btnCancel": "キャンセル"
   },
   "fundsModal": {
     "title": "国庫資金不足！",

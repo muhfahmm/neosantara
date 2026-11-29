@@ -88,7 +88,7 @@
     "outstanding": "未返済総額",
     "ready": "融資確定",
     "approvalNote": "承認融資額国庫加算",
-    "cancel": "",
+    "cancel": "キャンセル",
     "confirm": "融資確定"
   },
   "payment": {

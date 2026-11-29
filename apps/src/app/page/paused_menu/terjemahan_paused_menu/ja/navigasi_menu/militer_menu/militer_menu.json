@@ -8,7 +8,7 @@
   },
   "tabs": {
     "activeFleet": "現役部隊",
-    "infrastructure": ""
+    "infrastructure": "インフラ"
   },
   "groups": {
     "land": "陸軍",
@@ -31,7 +31,7 @@
     "kapal_induk": "航空母艦",
     "kapal_induk_nuklir": "原子力航空母艦",
     "kapal_destroyer": "駆逐艦",
-    "kapal_korvet": "",
+    "kapal_korvet": "コルベット艦",
     "kapal_selam_nuklir": "原子力潜水艦",
     "kapal_selam_regular": "通常型潜水艦",
     "kapal_ranjau": "機雷戦艦艇",
@@ -42,10 +42,10 @@
     "helikopter_serang": "攻撃",
     "pesawat_pengintai": "偵察機",
     "drone_intai_uav": "偵察UAV",
-    "drone_kamikaze": "",
+    "drone_kamikaze": "自爆型ドローン",
     "pesawat_angkut": "輸送機",
     "troops": "部隊",
-    "unit": ""
+    "unit": "ユニット"
   },
   "infrastructure": {
     "barak": {
@@ -75,7 +75,7 @@
     "Kapitalisme": "資本主義",
     "Sosialisme": "社会主義",
     "Komunisme": "共産主義",
-    "Nasionalisme": "",
+    "Nasionalisme": "ナショナリズム",
     "Konservatisme": "保守主義",
     "Liberalisme": "自由主義",
     "Otoritarianisme": "権威主義"
@@ -110,11 +110,11 @@
     "infrastructureImproved": "強化：{details}",
     "timeBonus": "研究{research}建設時間{percent}%短縮",
     "capacityBonus": "研究{research}収容能力{percent}%増加",
-    "and": ""
+    "and": "と"
   },
   "researchNames": {
     "barakTime": "国境防衛拠点",
-    "barakCapacity": "",
+    "barakCapacity": "ステルスコルベット",
     "warehouseTime": "精密",
     "warehouseCapacity": "攻勢司令部",
     "hangarTime": "複合装甲戦車",
@@ -164,7 +164,7 @@
     "hide": "非表示",
     "show": "表示",
     "noMaterials": "施設必要資材",
-    "cancel": "",
+    "cancel": "キャンセル",
     "capacityFull": "収容上限",
     "enterQuantity": "数量入力",
     "materialsShortage": "資材不足",
@@ -177,7 +177,7 @@
     "infrastructureTitle": "軍事建設",
     "infrastructureQuantity": "建物数",
     "buildings": "棟",
-    "reset": "",
+    "reset": "リセット",
     "estimatedTotalTime": "合計建設予定時間：",
     "productionPerDay": "1日{production}生産量：",
     "satisfactionImpact": "満足度影響：",
@@ -207,7 +207,7 @@
     "carrier": "航空母艦",
     "nuclearCarrier": "原子力航空母艦",
     "destroyer": "駆逐艦",
-    "corvette": "",
+    "corvette": "コルベット艦",
     "nuclearSubmarine": "原子力潜水艦",
     "regularSubmarine": "通常型潜水艦",
     "minelayer": "機雷戦艦艇",
@@ -220,7 +220,7 @@
     "attackHelicopter": "攻撃",
     "reconAircraft": "偵察機",
     "uav": "偵察UAV",
-    "kamikazeDrone": "",
+    "kamikazeDrone": "自爆型ドローン",
     "transportAircraft": "輸送機",
     "totalAircraft": "航空機合計",
     "airbaseCount": "空軍基地数",
@@ -233,14 +233,14 @@
     "materialsShortage": "次資材不足：\n{materials}"
   },
   "materials": {
-    "semen_beton": "",
+    "semen_beton": "コンクリート",
     "bijih_besi": "鉄鉱石",
     "batu_bara": "石炭",
     "kayu": "木材",
     "em_cost": "生産費（NEO）"
   },
   "constructionSupport": {
-    "unit": "",
+    "unit": "ユニット",
     "missingMaterials": " 素材不足",
     "noMaterialsRequired": "建物必要素材",
     "materialsRequired": "必要素材",

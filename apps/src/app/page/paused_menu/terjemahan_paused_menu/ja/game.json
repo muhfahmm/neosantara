@@ -69,7 +69,7 @@
   "annexedModal": {
     "defaultAttacker": "侵略国",
     "title": "領土併合",
-    "gameOver": "",
+    "gameOver": "ゲームオーバー",
     "victimCountry": "被害国",
     "occupyingCountry": "占領国",
     "description": "{country} 最後防衛拠点完全陥落{attacker} 軍事侵略占領国家主権正式終了",
@@ -157,7 +157,7 @@
     "withdrawTitle": "平和維持部隊撤収？",
     "withdrawMessage": "{country}駐留平和維持部隊自国帰還続行？",
     "withdrawConfirm": "部隊撤収",
-    "withdrawCancel": ""
+    "withdrawCancel": "キャンセル"
   },
   "attackerForces": {
     "movementInfo": "軍事移動情報",
@@ -175,7 +175,7 @@
   "embargoNotice": "禁輸決議無効制限終了現在適用制裁再読込後解除",
   "embargoUnderstand": "了解",
   "calendar": {
-    "simulationCalendar": "",
+    "simulationCalendar": "シミュレーションカレンダー",
     "resumeSimulation": "再開",
     "pauseSimulation": "一時停止",
     "changeSpeed": "速度{speed}倍変更",

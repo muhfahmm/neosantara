@@ -36,7 +36,7 @@
     "unitCount": "部隊数",
     "deployGroup": "兵科展開（100%）",
     "resetGroup": "（0%）",
-    "cancel": "",
+    "cancel": "キャンセル",
     "confirm": "攻撃確認",
     "militaryAidTitle": "軍事支援確認",
     "militaryAidConfirm": "軍事支援派遣",
@@ -69,7 +69,7 @@
     "kapal_induk": "航空母艦",
     "kapal_induk_nuklir": "原子力航空母艦",
     "kapal_destroyer": "駆逐艦",
-    "kapal_korvet": "",
+    "kapal_korvet": "コルベット艦",
     "kapal_selam_nuklir": "原子力潜水艦",
     "kapal_selam_regular": "通常型潜水艦",
     "kapal_ranjau": "機雷戦艦艇",
@@ -80,7 +80,7 @@
     "helikopter_serang": "攻撃",
     "pesawat_pengintai": "偵察機",
     "drone_intai_uav": "偵察UAV",
-    "drone_kamikaze": "",
+    "drone_kamikaze": "自爆型ドローン",
     "pesawat_angkut": "輸送機"
   },
   "fuel": {
@@ -103,7 +103,7 @@
     "militaryScore": "軍事",
     "warning": "{target}直接攻撃公然軍事侵略勝利併合領土拡大",
     "annexation": "併合",
-    "cancel": "",
+    "cancel": "キャンセル",
     "launch": "攻撃開始"
   },
   "result": {

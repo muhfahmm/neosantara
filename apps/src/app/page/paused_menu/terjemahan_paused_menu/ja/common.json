@@ -1,8 +1,8 @@
 {
   "save": "保存",
-  "cancel": "",
-  "yes": "",
-  "no": "",
+  "cancel": "キャンセル",
+  "yes": "はい",
+  "no": "いいえ",
   "loading": "読込中...",
   "back": "戻",
   "confirm": "確認",
@@ -21,7 +21,7 @@
   "rootConfirmModal": {
     "confirm": "確認",
     "understand": "了解",
-    "cancel": ""
+    "cancel": "キャンセル"
   },
   "travelCostPanel": {
     "title": "移動費用",
@@ -44,7 +44,7 @@
     "show": "表示",
     "noMaterials": "建物必要資材",
     "currentBalance": "現在国庫残高：",
-    "cancel": "",
+    "cancel": "キャンセル",
     "materialShortage": "資材不足",
     "quantityOverStock": "利用可能上限超",
     "insufficientFunds": "資金不足",

@@ -1,7 +1,7 @@
 {
   "common": {
     "close": "閉",
-    "cancel": "",
+    "cancel": "キャンセル",
     "understand": "了解"
   },
   "menu": {
@@ -19,7 +19,7 @@
   },
   "organizationNames": {
     "default": "国際機関",
-    "interpol": "",
+    "interpol": "インターポール",
     "who": "世界保健機関（WHO）",
     "unesco": "国連教育科学文化機関（UNESCO）",
     "wto": "世界貿易機関（WTO）",
@@ -251,12 +251,12 @@
     "listTitle": "加盟国（{count}国）",
     "loading": "加盟国読込中...",
     "empty": "機関加盟国",
-    "you": "",
+    "you": "あなた",
     "permanent": "常任加盟国",
     "regular": "加盟国"
   },
   "application": {
-    "defaultCountry": "",
+    "defaultCountry": "インドネシア",
     "title": "加盟申請",
     "pendingTitle": "申請審査中（30日）",
     "pendingDescription": "{country}加盟申請{organization}加盟国評議会処理",

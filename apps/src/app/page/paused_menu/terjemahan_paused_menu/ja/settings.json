@@ -10,8 +10,8 @@
   },
   "theme": {
     "title": "表示",
-    "dark": "",
-    "light": "",
+    "dark": "ダーク",
+    "light": "ライト",
     "storageError": "端末設定読込保存"
   },
   "map": {

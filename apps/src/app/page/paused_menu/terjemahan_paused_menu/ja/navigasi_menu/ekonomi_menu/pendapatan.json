@@ -86,8 +86,8 @@
     "services": "（{count}）",
     "ministryTitle": "省庁",
     "securityTitle": "治安",
-    "servicesTitle": "",
-    "level": "",
+    "servicesTitle": "サービス",
+    "level": "レベル",
     "subtotal": "{category}小計：",
     "totalCabinetCosts": "内閣運営費合計：",
     "modal": {
@@ -157,7 +157,7 @@
   },
   "subsidies": {
     "categories": {
-      "energy": "",
+      "energy": "エネルギー",
       "food": "食料",
       "educationHealth": "教育医療",
       "transportHousing": "交通住宅",

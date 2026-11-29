@@ -1,8 +1,8 @@
 {
   "save": "保存",
-  "cancel": "",
-  "yes": "",
-  "no": "",
+  "cancel": "キャンセル",
+  "yes": "はい",
+  "no": "いいえ",
   "loading": "読込中...",
   "back": "戻",
   "confirm": "確認",

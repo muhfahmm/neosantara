@@ -3,7 +3,7 @@
   "mainMissions": "進行中",
   "claimReward": "報酬受取",
   "completed": "完了",
-  "dailyMissions": "",
+  "dailyMissions": "デイリーミッション",
   "progress": "進捗",
   "noActiveMissions": "現在進行中",
   "expTotal": "総経験値",
@@ -169,7 +169,7 @@
       "title": "文化"
     },
     "event_karnaval": {
-      "title": ""
+      "title": "カーニバル"
     },
     "event_konser": {
       "title": "大型"
@@ -178,13 +178,13 @@
       "title": "競技大会"
     },
     "event_piala_davis": {
-      "title": ""
+      "title": "デビスカップ"
     },
     "event_piala_fifa": {
       "title": "FIFA"
     },
     "event_piala_rugbi": {
-      "title": ""
+      "title": "ラグビーワールドカップ"
     },
     "ganti_agama": {
       "title": "国教公式信仰選定"
@@ -256,7 +256,7 @@
       "title": "鉄道駅舎"
     },
     "infra_terminal_bus": {
-      "title": ""
+      "title": "バスターミナル"
     },
     "kebijakan_bank_sentral": {
       "title": "中央銀行準備率最適化"
@@ -643,13 +643,13 @@
       "title": "場"
     },
     "sport_gym": {
-      "title": ""
+      "title": "フィットネスセンター・ジム"
     },
     "sport_kolam_renang": {
       "title": "市民"
     },
     "sport_sirkuit_balap": {
-      "title": ""
+      "title": "モータースポーツ用サーキット"
     },
     "sport_stadion": {
       "title": "国立競技場"

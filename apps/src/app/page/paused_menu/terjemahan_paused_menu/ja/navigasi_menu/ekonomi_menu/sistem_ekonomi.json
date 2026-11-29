@@ -137,7 +137,7 @@
     }
   },
   "ownership": {
-    "level": "",
+    "level": "レベル",
     "stateShare": "国家収益分：{percent}%",
     "calculatingElectricity": "電力余剰推定値計算中...",
     "electricityEstimate": "余剰電力国家収益推定：{surplus} MW × {price} NEO × {percent}% = {amount} NEO電力売買国家予算含",

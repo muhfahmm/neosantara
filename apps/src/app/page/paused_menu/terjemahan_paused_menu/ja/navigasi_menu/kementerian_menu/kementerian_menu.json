@@ -29,7 +29,7 @@
   "tabs": {
     "kementerian": "省庁",
     "keamanan": "治安",
-    "layanan": ""
+    "layanan": "サービス"
   },
   "level": "{level}/{max}",
   "dailyCost": "1日 {cost} NEO",
@@ -73,8 +73,8 @@
     "effects": "効果"
   },
   "confirm": {
-    "upgrade": "",
-    "cancel": "",
+    "upgrade": "アップグレード",
+    "cancel": "キャンセル",
     "costFromTo": "{from} {to} 強化費用:",
     "totalCost": "合計費用:",
     "currentTreasury": "現在国庫:",
@@ -87,7 +87,7 @@
   },
   "common": {
     "close": "閉",
-    "cancel": "",
+    "cancel": "キャンセル",
     "active": "有効"
   },
   "effects": {

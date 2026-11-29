@@ -10,8 +10,8 @@
   },
   "theme": {
     "title": "表示",
-    "dark": "",
-    "light": ""
+    "dark": "ダーク",
+    "light": "ライト"
   },
   "map": {
     "title": "地図境界線都市表示",

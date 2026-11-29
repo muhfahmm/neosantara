@@ -24,7 +24,7 @@ export function LanguageSettingsSection() {
         {t('paused_menu.settings.languageDesc')}
       </p>
 
-      {/* Grid 8 Bahasa */}
+      {/* Grid bahasa */}
       <div
         role="radiogroup"
         aria-label={t('paused_menu.settings.languageTitle')}

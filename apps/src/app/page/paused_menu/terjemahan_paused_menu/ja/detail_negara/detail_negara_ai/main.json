@@ -1,10 +1,10 @@
 {
-  "unavailable": "",
+  "unavailable": "データを取得できません",
   "city": "都市",
   "capital": "首都",
   "annexedProvinceName": "{name}州",
   "originalTerritory": "元領土: {country}",
-  "ideology": "",
+  "ideology": "イデオロギー",
   "religion": "宗教",
   "relation": "関係",
   "tension": "緊張度",
@@ -61,7 +61,7 @@
     "attackInProgress": "{country}攻撃進行中"
   },
   "common": {
-    "cancel": "",
+    "cancel": "キャンセル",
     "confirm": "確認",
     "close": "閉"
   },
@@ -72,7 +72,7 @@
     "insufficientBudget": "予算不足",
     "buildPromptPrefix": "次国大使館建設：",
     "buildCostIn": "建設費用",
-    "is": "",
+    "is": "は",
     "withBuildTime": "建設期間",
     "days": "日",
     "currentBudget": "現在国家予算：",
@@ -229,7 +229,7 @@
     "giveAidPrefix": "支援",
     "to": "次国",
     "every10kNeo": "10,000",
-    "level": "",
+    "level": "レベル",
     "relationLower": "関係改善",
     "yourNeoBudget": "NEO予算",
     "inputAidNominal": "支援額入力 (NEO)",
@@ -248,7 +248,7 @@
     "sendCommodityAidPrefix": "次国資源支援：",
     "every10kValue": "資源価値",
     "commodityValue": "相当",
-    "willIncrease": "",
+    "willIncrease": "増加します",
     "relationLevel": "関係上昇",
     "availableCommodityStock": "利用可能資源在庫",
     "unit": "単位",
@@ -267,7 +267,7 @@
     "airForce": "空軍",
     "totalUnitsToSend": "送信部隊合計",
     "processing": "処理中",
-    "resetAll": "",
+    "resetAll": "すべてリセット",
     "commodityGiftSummary": "{country}資源支援資源価値{threshold}関係1上昇",
     "stock": "在庫",
     "estimatedDiplomaticValue": "推定外交価値（{quantity} × {unitValue}）",
@@ -401,12 +401,12 @@
       "publicSatisfactionBonus": "国民満足度",
       "positiveImpact": "国民支持率対好影響",
       "searchPlaceholder": "補助金検索...",
-      "all": "",
+      "all": "すべて",
       "active": "有効",
       "inactive": "無効",
       "costAllocation": "予算配分:",
       "perDay": "NEO/日",
-      "points": ""
+      "points": "ポイント"
     },
     "sistemEkonomi": {
       "title": "経済体制政策",
@@ -479,7 +479,7 @@
       },
       "categoryTags": {
         "civil": "市民人権",
-        "media": "",
+        "media": "メディア・デジタル",
         "global": "地政学国境"
       },
       "regulationStatus": "規制状態",
@@ -712,7 +712,7 @@
     },
     "pembangunanSipilMiliter": {
       "tabCivil": "民生施設",
-      "categoryTitle": "",
+      "categoryTitle": "分野カテゴリ",
       "tabMilitary": "軍事防衛",
       "searchPlaceholder": "建設項目検索...",
       "civilianCategories": "民生部門",

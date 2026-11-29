@@ -5,12 +5,12 @@
   "statisticsTab": "統計",
   "increaseTab": "満足度上",
   "events": {
-    "concert": "",
-    "festival": "",
-    "carnival": "",
-    "davisCup": "",
-    "rugbyWorldCup": "",
-    "olympics": "",
+    "concert": "コンサート",
+    "festival": "フェスティバル",
+    "carnival": "カーニバル",
+    "davisCup": "デビスカップ",
+    "rugbyWorldCup": "ラグビーワールドカップ",
+    "olympics": "オリンピック",
     "fifaWorldCup": "FIFA",
     "f1Race": "F1"
   },

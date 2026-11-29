@@ -60,7 +60,7 @@
     "fuelDeficit": "(燃料不足)",
     "rawMaterialDeficit": "(原材料不足)",
     "travelConsumption": "今月移動消費量: {amount}",
-    "noData": ""
+    "noData": "このカテゴリのデータはありません。"
   },
   "buildingLabels": {
     "emas": "金鉱山",
@@ -169,7 +169,7 @@
     "show": "表示",
     "noMaterials": "建物必要資材",
     "balance": "現在国庫:",
-    "cancel": "",
+    "cancel": "キャンセル",
     "materialShortage": "資材不足",
     "quantityOverStock": "在庫数超過",
     "insufficientFunds": "資金不足",

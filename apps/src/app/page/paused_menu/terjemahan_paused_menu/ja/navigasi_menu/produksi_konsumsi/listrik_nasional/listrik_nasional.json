@@ -40,7 +40,7 @@
     "noFacilities": "検索条件一致施設",
     "sectors": {
       "productionManufacturing": "生産製造",
-      "infrastructure": "",
+      "infrastructure": "インフラ",
       "education": "教育",
       "health": "医療",
       "lawSecurity": "法務治安",

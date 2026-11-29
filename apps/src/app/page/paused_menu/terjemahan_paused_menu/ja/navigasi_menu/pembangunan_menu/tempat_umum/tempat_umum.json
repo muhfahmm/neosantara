@@ -19,7 +19,7 @@
   },
   "groups": {
     "infrastruktur": {
-      "label": "",
+      "label": "インフラ",
       "description": "交通網基本的公共施設"
     },
     "pendidikan": {
@@ -46,12 +46,12 @@
   "facilities": {
     "jalur_sepeda": "自転車専用道",
     "jalan_raya": "幹線道路",
-    "terminal_bus": "",
+    "terminal_bus": "バスターミナル",
     "stasiun_kereta_api": "鉄道駅",
     "kereta_bawah_tanah": "地下鉄",
     "pelabuhan": "港",
     "bandara": "空港",
-    "helipad": "",
+    "helipad": "ヘリポート",
     "prasekolah": "幼稚園",
     "dasar": "小学校",
     "menengah": "中学校",
@@ -71,18 +71,18 @@
     "pos_polisi": "警察署",
     "armada_mobil_polisi": "警察車両隊",
     "akademi_polisi": "警察学校",
-    "kolam_renang": "",
-    "sirkuit_balap": "",
-    "stadion": "",
+    "kolam_renang": "プール",
+    "sirkuit_balap": "レーシングサーキット",
+    "stadion": "スタジアム",
     "stadion_internasional": "国際",
-    "gym": "",
+    "gym": "フィットネスセンター",
     "golf": "場",
     "esports": "e",
     "gokart": "場",
     "bioskop": "映画館",
     "teater": "劇場",
-    "mall": "",
-    "hotel": "",
+    "mall": "ショッピングモール",
+    "hotel": "ホテル",
     "pusat_grosir_tekstil": "繊維卸売"
   },
   "actions": {
@@ -135,7 +135,7 @@
     "show": "表示",
     "noMaterials": "建物必要資材",
     "balance": "現在国庫:",
-    "cancel": "",
+    "cancel": "キャンセル",
     "materialShortage": "資材不足",
     "quantityOverStock": "在庫数超過",
     "insufficientFunds": "資金不足",

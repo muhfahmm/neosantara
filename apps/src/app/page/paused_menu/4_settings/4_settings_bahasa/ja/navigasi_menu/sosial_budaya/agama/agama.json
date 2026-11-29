@@ -16,8 +16,8 @@
   "noData": "宗教",
   "religions": {
     "islam": "教",
-    "katolik": "",
-    "protestan": "",
+    "katolik": "カトリック",
+    "protestan": "プロテスタント",
     "kristen_ortodoks": "正教会",
     "hindu": "教",
     "buddha": "仏教",
@@ -43,7 +43,7 @@
     "warningText": "国教改革7日間社会適応期間即時断行予算必要",
     "btnGradual": "段階的移行 (7日間)",
     "btnInstant": "即時移行 ({cost} NEO)",
-    "btnCancel": ""
+    "btnCancel": "キャンセル"
   },
   "fundsModal": {
     "title": "国庫資金不足！",
