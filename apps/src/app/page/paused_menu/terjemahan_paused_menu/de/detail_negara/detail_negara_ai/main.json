@@ -144,8 +144,7 @@
   "sanction": {
     "title": "Verhängung von Sanktionen bestätigen",
     "promptPrefix": "Sanktionen verhängen gegen",
-    "promptMid": "Die diplomatischen Beziehungen sinken zufällig um",
-    "points": "Punkte",
+    "promptMid": "Die Verhängung von Sanktionen wird die diplomatischen Beziehungen zu diesem Land verschlechtern",
     "currentNetBalance": "Aktueller Nettosaldo",
     "impactPerSanction": "Auswirkung je Sanktion",
     "afterSanctionNetBalance": "Nettosaldo nach der Sanktion",

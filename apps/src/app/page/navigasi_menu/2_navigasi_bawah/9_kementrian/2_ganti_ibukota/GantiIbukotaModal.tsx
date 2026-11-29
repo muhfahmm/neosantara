@@ -188,13 +188,13 @@ export default function GantiIbukotaModal({
           <div className="px-4 sm:px-6 py-2.5 sm:py-3 border-b border-root-accent/30 flex items-center justify-between bg-root-canvas relative z-10 shrink-0">
             <div className="flex items-center gap-3 sm:gap-6 flex-wrap">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 bg-[#FFE600]/15 rounded-lg border border-[#FFE600]/30 text-[#FFE600]">
+                <div className="p-1.5 bg-root-warning/15 rounded-lg border border-root-warning/30 text-root-warning">
                   <Landmark className="h-5 w-5 shrink-0" />
                 </div>
                 <div>
                   <h3 className="text-[length:var(--modal-font-title)] font-bold text-root-text tracking-wide uppercase flex items-center gap-2">
                     {tr("capital.relocationTitle")}
-                    <span className="max-w-[40vw] truncate rounded border border-[#FFE600]/30 bg-[#FFE600]/20 px-2 py-0.5 text-[10px] font-bold uppercase text-[#FFE600]">
+                    <span className="max-w-[40vw] truncate rounded border border-root-warning/30 bg-root-warning/20 px-2 py-0.5 text-[10px] font-bold uppercase text-root-warning">
                       {currentCapital}
                     </span>
                   </h3>
@@ -222,7 +222,7 @@ export default function GantiIbukotaModal({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={tr("capital.searchPlaceholder")}
-                className="h-9 w-full rounded-xl border border-root-accent/30 bg-[#051111] py-1 pl-8 pr-3 text-xs text-root-text placeholder-root-subtle transition-colors focus:border-root-accent focus:outline-none"
+                className="h-9 w-full rounded-xl border border-root-accent/30 bg-root-canvas py-1 pl-8 pr-3 text-xs text-root-text placeholder-root-subtle transition-colors focus:border-root-accent focus:outline-none"
               />
             </div>
           </div>
@@ -241,7 +241,7 @@ export default function GantiIbukotaModal({
                     key={city.name}
                     className={`p-4 rounded-xl border transition-all flex items-center justify-between ${
                       isSelected
-                        ? "bg-[#FFE600]/10 border-[#FFE600]/50 shadow-[0_0_15px_rgba(255,230,0,0.1)]"
+                        ? "bg-root-warning/10 border-root-warning/50 shadow-[0_0_15px_rgba(255,184,0,0.15)]"
                         : "bg-root-canvas border-root-accent/15 hover:border-root-accent/40 hover:bg-root-surface"
                     }`}
                   >
@@ -249,7 +249,7 @@ export default function GantiIbukotaModal({
                       <div
                         className={`p-2.5 rounded-xl border ${
                           isSelected
-                            ? "bg-[#FFE600]/20 border-[#FFE600]/40 text-[#FFE600]"
+                            ? "bg-root-warning/20 border-root-warning/40 text-root-warning"
                             : "bg-root-accent/10 border-root-accent/20 text-root-accent"
                         }`}
                       >
@@ -259,13 +259,13 @@ export default function GantiIbukotaModal({
                         <div className="flex items-center gap-2">
                           <span
                             className={`text-sm sm:text-base font-extrabold ${
-                              isSelected ? "text-[#FFE600]" : "text-root-text"
+                              isSelected ? "text-root-warning" : "text-root-text"
                             }`}
                           >
                             {city.name}
                           </span>
                           {isSelected && (
-                            <span className="text-[10px] bg-[#FFE600] text-root-canvas font-black px-2 py-0.5 rounded uppercase tracking-wider">
+                            <span className="text-[10px] bg-root-warning text-root-canvas font-black px-2 py-0.5 rounded uppercase tracking-wider">
                               {tr("capital.current")}
                             </span>
                           )}
@@ -278,7 +278,7 @@ export default function GantiIbukotaModal({
 
                     <div>
                       {isSelected ? (
-                        <span className="text-xs font-bold text-[#FFE600] px-3 py-1.5 flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-root-warning px-3 py-1.5 flex items-center gap-1.5">
                           <CheckCircle className="h-4 w-4" />
                           {tr("common.active")}
                         </span>

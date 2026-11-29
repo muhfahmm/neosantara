@@ -144,8 +144,7 @@
   "sanction": {
     "title": "制裁実施の確認",
     "promptPrefix": "次の国に制裁を実施します：",
-    "promptMid": "外交関係がランダムに",
-    "points": "ポイント低下します",
+    "promptMid": "制裁を科すと、この国との外交関係が低下します",
     "currentNetBalance": "現在の純収支",
     "impactPerSanction": "制裁ごとの影響",
     "afterSanctionNetBalance": "制裁後の純収支",

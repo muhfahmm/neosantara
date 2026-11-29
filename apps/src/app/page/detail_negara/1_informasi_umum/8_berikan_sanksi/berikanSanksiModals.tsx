@@ -30,7 +30,7 @@ export default function BerikanSanksiModal({
 		: 1 + reductionPercent / 100;
 	const reducedNetBalance = currentNetBalance * netBalanceMultiplier;
 	const formatNetBalance = (value: number) =>
-		`${value >= 0 ? '+' : ''}${value.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO`;
+		`${value >= 0 ? '+' : ''}${value.toLocaleString('id-ID', { maximumFractionDigits: 0 })} NEO`;
 
 	const modalContent = (
 		<NotebookModalWrapper compact zIndexClass="z-[100000001]" frameClassName="root-confirm-modal-frame">
@@ -42,22 +42,17 @@ export default function BerikanSanksiModal({
 					<RootInfoModalHeader title={t("detail_negara_ai.sanction.title")} onClose={onClose} size="compact" />
 					
 					<p className="text-sm sm:text-base text-root-text mb-4 leading-relaxed">
-						{t("detail_negara_ai.sanction.promptPrefix")} <strong className="text-white">{countryName}</strong>? {t("detail_negara_ai.sanction.promptMid")} <strong className="text-rose-400">15–30 {t("detail_negara_ai.sanction.points")}</strong>.
+						{t("detail_negara_ai.sanction.promptPrefix")} <strong className="text-white">{countryName}</strong>? {t("detail_negara_ai.sanction.promptMid")}.
 					</p>
 					
-					<div className="mb-6 rounded-xl border border-root-accent/20 bg-root-canvas p-4 text-sm sm:text-base text-root-text">
-						<div className="flex justify-between gap-3">
-							<span className="text-root-subtle">{t("detail_negara_ai.sanction.currentNetBalance")}</span>
-							<strong className="text-right text-root-accent font-mono">{formatNetBalance(currentNetBalance)}</strong>
-						</div>
-						<div className="my-2 border-t border-root-accent/20" />
+					<div
+						className="mb-6 rounded-xl border border-root-accent/20 bg-root-canvas p-4 text-sm sm:text-base text-root-text"
+						data-current-net-balance={formatNetBalance(currentNetBalance)}
+						data-net-balance-after-sanction={formatNetBalance(reducedNetBalance)}
+					>
 						<div className="flex justify-between gap-3">
 							<span className="text-root-subtle">{t("detail_negara_ai.sanction.impactPerSanction")}</span>
 							<strong className="text-rose-400">-{reductionPercent}%</strong>
-						</div>
-						<div className="mt-1 flex justify-between gap-3">
-							<span className="text-root-subtle">{t("detail_negara_ai.sanction.afterSanctionNetBalance")}</span>
-							<strong className="text-right text-rose-400 font-mono">{formatNetBalance(reducedNetBalance)}</strong>
 						</div>
 					</div>
 				</div>

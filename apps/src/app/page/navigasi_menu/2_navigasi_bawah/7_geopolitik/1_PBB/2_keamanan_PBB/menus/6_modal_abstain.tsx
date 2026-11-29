@@ -53,26 +53,26 @@ export default function ModalAbstain({
 
   return createPortal(
     <div className="fixed inset-0 z-[200] flex items-center justify-center pt-[100px] sm:pt-[110px] lg:pt-[115px] pb-[16px] sm:pb-[20px] lg:pb-[20px] px-4 sm:px-8 pointer-events-none">
-      <div className="modal-responsive-shell bg-[#141A24] border border-slate-400/40 rounded-2xl overflow-hidden flex flex-col relative font-sans pointer-events-auto shadow-2xl shadow-slate-950/50">
+      <div className="modal-responsive-shell bg-root-canvas border border-root-border rounded-2xl overflow-hidden flex flex-col relative font-sans pointer-events-auto shadow-2xl shadow-black/50">
         
         {/* Header Modal Abstain */}
-        <div className="px-4 py-2.5 sm:px-6 sm:py-3 border-b border-slate-500/30 flex items-center justify-between bg-[#0F141C] relative z-10 shrink-0">
+        <div className="px-4 py-2.5 sm:px-6 sm:py-3 border-b border-root-border flex items-center justify-between bg-root-surface relative z-10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-slate-500/10 rounded-xl border border-slate-500/30">
-              <MinusCircle className="h-5 w-5 text-slate-300" />
+            <div className="p-2 bg-root-surface-hover rounded-xl border border-root-border">
+              <MinusCircle className="h-5 w-5 text-root-body" />
             </div>
             <div>
-              <h3 className="text-base sm:text-lg font-black text-slate-300 tracking-tight leading-none uppercase flex items-center gap-2">
+              <h3 className="text-base sm:text-lg font-black text-root-text tracking-tight leading-none uppercase flex items-center gap-2">
                 {pbb("vote.council.abstainTitle")}
               </h3>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#6B788A] mt-1">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-root-muted mt-1">
                 {resolutionTitle ? pbb("common.councilProposed", { title: resolutionTitle, count: countries.length }) : pbb("vote.totalCountries", { count: countries.length })}
               </p>
             </div>
           </div>
           <SharedModalCloseButton
             onClick={onClose}
-            className="p-1.5 lg:p-2 rounded-xl border border-slate-500/30 bg-[#141A24] text-[#6B788A] hover:text-slate-200 hover:border-slate-400 transition-all cursor-pointer font-bold text-xs uppercase flex items-center gap-1 shadow-sm"
+            className="p-1.5 lg:p-2 rounded-xl border border-root-border bg-root-canvas text-root-muted hover:text-root-text hover:border-root-border transition-all cursor-pointer font-bold text-xs uppercase flex items-center gap-1 shadow-sm"
            appearance="custom">
             <span className="text-[10px] lg:text-xs font-semibold uppercase tracking-widest pl-1">{pbb("common.close")}</span>
             <X className="h-4 w-4" />
@@ -80,34 +80,34 @@ export default function ModalAbstain({
         </div>
 
         {/* Input Pencarian */}
-        <div className="px-4 sm:px-6 py-2.5 bg-[#0F141C]/80 border-b border-slate-500/20 flex items-center gap-2 shrink-0">
-          <Search className="w-4 h-4 text-[#6B788A]" />
+        <div className="px-4 sm:px-6 py-2.5 bg-root-surface/80 border-b border-root-border flex items-center gap-2 shrink-0">
+          <Search className="w-4 h-4 text-root-muted" />
           <input
             type="text"
             placeholder={pbb("common.searchCountry")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-transparent text-xs text-root-text placeholder-[#6B788A] focus:outline-none w-full"
+            className="bg-transparent text-xs text-root-text placeholder:text-root-muted focus:outline-none w-full"
           />
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#141A24] relative z-10 custom-scrollbar flex flex-col items-center">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-root-canvas relative z-10 custom-scrollbar flex flex-col items-center">
           <div className="w-full">
             {filtered.length === 0 ? (
               <div className="text-center py-12">
-                <p className="text-[#6B788A] font-medium text-sm">{pbb("common.noResults")}</p>
+                <p className="text-root-muted font-medium text-sm">{pbb("common.noResults")}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 w-full">
                 {filtered.map((country, index) => {
                   const borderStyle = country.isProposer
-                    ? "border-2 border-emerald-400 shadow-md shadow-emerald-500/20 bg-[#0F141C]"
+                    ? "border-2 border-root-accent shadow-md shadow-root-accent/20 bg-root-surface"
                     : country.isTarget
-                    ? "border-2 border-rose-500 shadow-md shadow-rose-500/20 bg-[#0F141C]"
+                    ? "border-2 border-root-danger shadow-md shadow-root-danger/20 bg-root-surface"
                     : country.isUser
-                    ? "border-2 border-cyan-400 shadow-md shadow-cyan-500/20 bg-[#0F141C]"
-                    : "border border-slate-500/20 bg-[#0F141C]/60 hover:border-slate-500/40 hover:bg-[#0F141C]";
+                    ? "border-2 border-cyan-400 shadow-md shadow-cyan-500/20 bg-root-surface"
+                    : "border border-root-border bg-root-surface/60 hover:border-root-border hover:bg-root-surface";
 
                   return (
                     <div
@@ -115,7 +115,7 @@ export default function ModalAbstain({
                       className={`p-3 rounded-xl flex items-center justify-between gap-3 transition-all ${borderStyle}`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="text-[11px] font-black text-slate-400/80 w-6 text-right shrink-0">
+                        <span className="text-[11px] font-black text-root-muted w-6 text-right shrink-0">
                           #{index + 1}
                         </span>
                         {renderFlag(country.iso, country.name, "md")}
@@ -125,12 +125,12 @@ export default function ModalAbstain({
                               {country.name}
                             </h4>
                             {country.isProposer && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                              <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-root-accent/20 text-root-accent border border-root-accent/40">
                                 {pbb("common.proposer")}
                               </span>
                             )}
                             {country.isTarget && (
-                              <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-400/40">
+                              <span className="px-1.5 py-0.2 rounded text-[9px] font-black uppercase tracking-wider bg-root-danger/20 text-root-danger border border-root-danger/40">
                                 {pbb("common.target")}
                               </span>
                             )}
@@ -140,7 +140,7 @@ export default function ModalAbstain({
                               </span>
                             )}
                           </div>
-                          <p className="text-[10px] text-[#6B788A] font-medium">
+                          <p className="text-[10px] text-root-muted font-medium">
                             {country.continent}
                           </p>
                         </div>
@@ -150,7 +150,7 @@ export default function ModalAbstain({
                       {!isUserSameAsModal && !country.isUser && (
                         <button
                           onClick={() => onBribeCountry && onBribeCountry(country.iso, targetBribeVote)}
-                          className="px-2.5 py-1.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/40 hover:border-amber-400 text-amber-400 rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all flex items-center gap-1 shrink-0 cursor-pointer"
+                          className="px-2.5 py-1.5 bg-root-warning/10 hover:bg-root-warning/20 border border-root-warning/40 hover:border-root-warning text-root-warning rounded-lg text-[10px] font-bold tracking-wider uppercase transition-all flex items-center gap-1 shrink-0 cursor-pointer"
                         >
                           {pbb("vote.bribeButton", { amount: formatBribeCost(country.name, language) })}
                         </button>
@@ -164,9 +164,9 @@ export default function ModalAbstain({
         </div>
 
         {/* Footer info */}
-        <div className="px-6 py-2.5 bg-[#0F141C] border-t border-slate-500/20 flex items-center justify-between text-[11px] font-bold text-[#6B788A] shrink-0">
+        <div className="px-6 py-2.5 bg-root-surface border-t border-root-border flex items-center justify-between text-[11px] font-bold text-root-muted shrink-0">
           <span>{pbb("common.voteCountCouncil", { count: countries.length, kind: pbb("common.abstain") })}</span>
-          <span className="text-slate-300 uppercase">{pbb("common.statusNeutral")}</span>
+          <span className="text-root-text uppercase">{pbb("common.statusNeutral")}</span>
         </div>
       </div>
     </div>,

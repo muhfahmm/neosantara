@@ -144,8 +144,7 @@
   "sanction": {
     "title": "确认实施制裁",
     "promptPrefix": "对以下国家实施制裁：",
-    "promptMid": "外交关系将随机下降",
-    "points": "点",
+    "promptMid": "实施制裁将降低与该国的外交关系",
     "currentNetBalance": "当前净收支",
     "impactPerSanction": "每次制裁的影响",
     "afterSanctionNetBalance": "制裁后的净收支",

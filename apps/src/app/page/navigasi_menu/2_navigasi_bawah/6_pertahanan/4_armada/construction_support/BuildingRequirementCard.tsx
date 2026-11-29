@@ -36,24 +36,24 @@ export default function BuildingRequirementCard({
 
   return (
     <div
-      className={`relative rounded-2xl overflow-hidden flex flex-col transition-all bg-white/95 border-2 shadow-md hover:shadow-lg cursor-pointer p-5 min-h-[280px] ${
-        highlightBorder ? 'border-emerald-400 shadow-emerald-200 hover:border-emerald-500' : 'border-[#C4B49C]/30 hover:border-[#C4B49C]/50'
+      className={`relative rounded-2xl overflow-hidden flex flex-col transition-all bg-root-surface border shadow-md hover:shadow-lg cursor-pointer p-5 min-h-[280px] ${
+        highlightBorder ? 'border-root-accent shadow-[0_0_15px_rgba(0,255,170,0.2)]' : 'border-root-border hover:border-root-accent/40'
       }`}
     >
       {/* Header dengan Info Button */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex-1 pr-2">
-          <p className="text-[11px] font-black uppercase text-[#8b7e66] tracking-wider">
+          <p className="text-[11px] font-black uppercase text-root-text tracking-wider">
             {buildingLabel}
           </p>
           {buildingDescription && (
-            <p className="text-[9px] text-[#8b7e66] mt-1">{buildingDescription}</p>
+            <p className="text-[9px] text-root-muted mt-1">{buildingDescription}</p>
           )}
         </div>
         {onInfoClick && (
           <button
             onClick={() => onInfoClick(buildingKey)}
-            className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-[#5c3c10]/10 hover:bg-[#5c3c10]/20 text-[#5c3c10] transition-colors cursor-pointer"
+            className="flex-shrink-0 flex items-center justify-center w-6 h-6 rounded-full bg-root-accent/10 hover:bg-root-accent/20 text-root-accent transition-colors cursor-pointer"
           >
             <Info className="w-4 h-4" />
           </button>
@@ -61,15 +61,15 @@ export default function BuildingRequirementCard({
       </div>
 
       {/* Quantity & Cost */}
-      <div className="flex justify-between items-center mb-3 pb-3 border-b border-[#C4B49C]/20">
+      <div className="flex justify-between items-center mb-3 pb-3 border-b border-root-border">
         <div>
-          <div className="text-2xl font-black text-[#2e261a]">{quantity}</div>
-          <p className="text-[9px] font-bold text-[#8b7e66]">{t("navigation_military_menu.constructionSupport.unit")}</p>
+          <div className="text-2xl font-black text-root-text">{quantity}</div>
+          <p className="text-[9px] font-bold text-root-muted">{t("navigation_military_menu.constructionSupport.unit")}</p>
         </div>
         {cost > 0 && (
           <div className="text-right">
-            <div className="text-sm font-black text-[#2e261a]">{cost.toLocaleString(language, { maximumFractionDigits: 2 })}</div>
-            <p className="text-[9px] font-bold text-[#8b7e66]">NEO</p>
+            <div className="text-sm font-black text-root-text">{cost.toLocaleString(language, { maximumFractionDigits: 2 })}</div>
+            <p className="text-[9px] font-bold text-root-muted">NEO</p>
           </div>
         )}
       </div>
@@ -88,8 +88,8 @@ export default function BuildingRequirementCard({
 
       {/* Warning jika ada material yang kurang */}
       {hasMissingMaterials && (
-        <div className="mt-3 pt-3 border-t border-red-200 bg-red-50/50 rounded-lg p-2">
-          <p className="text-[9px] font-bold text-red-700 text-center">{t("navigation_military_menu.constructionSupport.missingMaterials")}</p>
+        <div className="mt-3 pt-3 border-t border-root-danger/30 bg-root-danger/10 rounded-lg p-2">
+          <p className="text-[9px] font-bold text-root-danger text-center">{t("navigation_military_menu.constructionSupport.missingMaterials")}</p>
         </div>
       )}
     </div>

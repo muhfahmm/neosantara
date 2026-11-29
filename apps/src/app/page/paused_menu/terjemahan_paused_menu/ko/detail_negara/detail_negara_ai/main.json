@@ -144,8 +144,7 @@
   "sanction": {
     "title": "제재 부과 확인",
     "promptPrefix": "다음 국가에 제재를 부과합니다:",
-    "promptMid": "외교 관계가 무작위로",
-    "points": "점 하락합니다",
+    "promptMid": "제재를 부과하면 해당 국가와의 외교 관계가 악화됩니다",
     "currentNetBalance": "현재 순수지",
     "impactPerSanction": "제재 1회당 영향",
     "afterSanctionNetBalance": "제재 후 순수지",

@@ -144,8 +144,7 @@
   "sanction": {
     "title": "Confirm Impose Sanction",
     "promptPrefix": "Impose sanctions on",
-    "promptMid": "Diplomatic relations will drop randomly by",
-    "points": "points",
+    "promptMid": "Imposing sanctions will reduce diplomatic relations with this country",
     "currentNetBalance": "Current net balance",
     "impactPerSanction": "Impact per sanction",
     "afterSanctionNetBalance": "Net balance after sanction",

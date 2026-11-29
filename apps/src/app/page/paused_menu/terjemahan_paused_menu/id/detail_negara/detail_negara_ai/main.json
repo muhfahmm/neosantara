@@ -144,8 +144,7 @@
   "sanction": {
     "title": "Konfirmasi Berikan Sanksi",
     "promptPrefix": "Terapkan sanksi terhadap",
-    "promptMid": "Hubungan diplomatik akan turun secara acak sebesar",
-    "points": "poin",
+    "promptMid": "Pemberian sanksi akan menurunkan hubungan diplomatik dengan negara tersebut",
     "currentNetBalance": "Netto kas saat ini",
     "impactPerSanction": "Dampak tiap sanksi",
     "afterSanctionNetBalance": "Netto kas setelah sanksi",

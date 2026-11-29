@@ -105,46 +105,46 @@ export default function ModalsKudeta({ isOpen, kudetaType, currentValue, country
                 aria-labelledby="coup-game-over-title"
             >
                 {/* Outer dark frame */}
-                <div className="modal-responsive-shell bg-[#0e0808] border-4 border-red-900/80 rounded-2xl shadow-2xl shadow-red-900/40 overflow-hidden">
+                <div className="modal-responsive-shell bg-root-canvas border-2 border-root-danger/80 rounded-2xl shadow-2xl shadow-red-900/40 overflow-hidden">
                     <RootInfoModalHeader
                         title={t(`game.coupModal.${kudetaType}.title`)}
                         titleId="coup-game-over-title"
-                        icon={<Skull />}
+                        icon={<Skull className="text-root-danger" />}
                         size="standard"
                         actions={
-                            <span className="text-[10px] font-black uppercase tracking-wider text-red-300/70">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-root-danger">
                                 {t('game.annexedModal.gameOver')} · {t(`game.coupModal.${kudetaType}.subtitle`)}
                             </span>
                         }
                     />
 
-                    {/* Content parchment */}
-                    <div className="bg-[#FAF4F0] p-6 flex flex-col gap-5">
+                    {/* Content Section */}
+                    <div className="bg-root-surface p-6 flex flex-col gap-5">
 
                         {/* Country & Value badge */}
-                        <div className="flex items-center justify-between bg-red-50 border border-red-200 rounded-xl px-4 py-3">
+                        <div className="flex items-center justify-between bg-root-danger/10 border border-root-danger/30 rounded-xl px-4 py-3">
                             <div>
-                                <p className="text-[10px] font-black text-red-400 uppercase tracking-widest">{t('game.coupModal.country')}</p>
-                                <p className="text-sm font-black text-slate-800">{countryName || "—"}</p>
+                                <p className="text-[10px] font-black text-root-danger uppercase tracking-widest">{t('game.coupModal.country')}</p>
+                                <p className="text-sm font-black text-root-text">{countryName || "—"}</p>
                             </div>
                             <div className="text-right">
-                                <p className="text-[10px] font-black text-red-400 uppercase tracking-widest">{t(`game.coupModal.${kudetaType}.valueLabel`)}</p>
-                                <p className={`text-2xl font-black ${content.accentColor}`}>{currentValue}<span className="text-sm text-slate-400">/100</span></p>
+                                <p className="text-[10px] font-black text-root-danger uppercase tracking-widest">{t(`game.coupModal.${kudetaType}.valueLabel`)}</p>
+                                <p className={`text-2xl font-black ${content.accentColor}`}>{currentValue}<span className="text-sm text-root-muted">/100</span></p>
                             </div>
                         </div>
 
                         {/* Description */}
-                        <div className="bg-white/60 border border-slate-200/60 rounded-xl p-4">
-                            <p className="text-[12px] font-medium text-slate-700 leading-relaxed text-center">
+                        <div className="bg-root-canvas/60 border border-root-border rounded-xl p-4">
+                            <p className="text-[12px] font-medium text-root-body leading-relaxed text-center">
                                 {t(`game.coupModal.${kudetaType}.desc`)}
                             </p>
                         </div>
 
                         {/* Divider */}
                         <div className="flex items-center gap-2">
-                            <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent to-red-300/50" />
-                            <span className="text-[9px] font-black text-red-400/60 uppercase tracking-widest">{t('game.coupModal.chooseAction')}</span>
-                            <div className="flex-1 h-[1px] bg-gradient-to-l from-transparent to-red-300/50" />
+                            <div className="flex-1 h-[1px] bg-gradient-to-r from-transparent to-root-danger/50" />
+                            <span className="text-[9px] font-black text-root-danger/80 uppercase tracking-widest">{t('game.coupModal.chooseAction')}</span>
+                            <div className="flex-1 h-[1px] bg-gradient-to-l from-transparent to-root-danger/50" />
                         </div>
 
                         {/* Action Buttons */}
@@ -152,7 +152,7 @@ export default function ModalsKudeta({ isOpen, kudetaType, currentValue, country
                             {/* Restart same country */}
                             <button
                                 onClick={handleRestart}
-                                className="w-full flex items-center justify-center gap-2.5 bg-slate-800 hover:bg-slate-700 active:bg-slate-900 border border-slate-600 rounded-xl py-3.5 text-[#FAF6EE] font-black text-[11px] tracking-widest uppercase transition-all duration-150 cursor-pointer shadow-lg hover:shadow-xl active:scale-[0.98] group"
+                                className="w-full flex items-center justify-center gap-2.5 bg-root-surface hover:bg-root-surface-hover active:bg-root-canvas border border-root-border rounded-xl py-3.5 text-root-text font-black text-[11px] tracking-widest uppercase transition-all duration-150 cursor-pointer shadow-lg hover:shadow-xl active:scale-[0.98] group"
                             >
                                 <RotateCcw className="w-4 h-4 group-hover:rotate-180 transition-transform duration-500" />
                                 {t('game.coupModal.restartSameCountry')}
@@ -161,7 +161,7 @@ export default function ModalsKudeta({ isOpen, kudetaType, currentValue, country
                             {/* Choose different country */}
                             <button
                                 onClick={handlePilihNegara}
-                                className="w-full flex items-center justify-center gap-2.5 bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 active:from-red-800 border border-red-500 rounded-xl py-3.5 text-[#FAF6EE] font-black text-[11px] tracking-widest uppercase transition-all duration-150 cursor-pointer shadow-lg hover:shadow-xl active:scale-[0.98] group"
+                                className="w-full flex items-center justify-center gap-2.5 bg-root-danger hover:brightness-110 active:brightness-95 border border-root-danger/80 rounded-xl py-3.5 text-root-accent-ink font-black text-[11px] tracking-widest uppercase transition-all duration-150 cursor-pointer shadow-lg hover:shadow-xl active:scale-[0.98] group"
                             >
                                 <Globe className="w-4 h-4 group-hover:rotate-12 transition-transform duration-300" />
                                 {t('game.coupModal.startDifferentCountry')}
@@ -169,7 +169,7 @@ export default function ModalsKudeta({ isOpen, kudetaType, currentValue, country
                         </div>
 
                         {/* Fine print */}
-                        <p className="text-center text-[9px] text-slate-400 font-medium">
+                        <p className="text-center text-[9px] text-root-muted font-medium">
                             {t('game.coupModal.finePrint')}
                         </p>
                     </div>

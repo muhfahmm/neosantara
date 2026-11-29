@@ -144,8 +144,7 @@
   "sanction": {
     "title": "Confirmar imposición de sanciones",
     "promptPrefix": "Imponer sanciones a",
-    "promptMid": "Las relaciones diplomáticas disminuirán aleatoriamente entre",
-    "points": "puntos",
+    "promptMid": "Imponer sanciones reducirá las relaciones diplomáticas con este país",
     "currentNetBalance": "Saldo neto actual",
     "impactPerSanction": "Impacto de cada sanción",
     "afterSanctionNetBalance": "Saldo neto después de la sanción",

@@ -77,7 +77,7 @@ const renderFlag = (iso: string | undefined, altName: string, size: "sm" | "md" 
   if (!flagCode) return null;
   const wClass = size === "sm" ? "w-5 h-3.5" : "w-6 h-4";
   return (
-    <div className={`${wClass} rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-[#051111] relative flex items-center justify-center`}>
+    <div className={`${wClass} rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-root-canvas relative flex items-center justify-center`}>
       <img
         src={`/images/flags/${flagCode}.png`}
         alt={altName}
@@ -613,7 +613,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
     <div className="space-y-6 w-full">
       {/* Keanggotaan Dewan Keamanan */}
       <div className="bg-root-canvas border border-root-accent/20 rounded-xl shadow-lg overflow-hidden">
-        <button onClick={() => setIsMembershipOpen(!isMembershipOpen)} className="w-full flex items-center justify-between px-6 py-4 bg-[#051111] border-b border-root-accent/20 cursor-pointer hover:bg-root-accent/5 transition-colors">
+        <button onClick={() => setIsMembershipOpen(!isMembershipOpen)} className="w-full flex items-center justify-between px-6 py-4 bg-root-canvas border-b border-root-accent/20 cursor-pointer hover:bg-root-accent/5 transition-colors">
           <div className="flex items-center gap-3"><Shield className="h-5 w-5 text-root-accent" />          <h4 className="text-sm font-black text-root-text uppercase tracking-wide">{pbb("council.membership")}</h4><div className="flex gap-2 ml-2"><span className="text-[10px] font-bold bg-amber-500/15 text-amber-400 px-2 py-1 rounded-lg border border-amber-500/30">{pbb("council.permanentCount")}</span><span className="text-[10px] font-bold bg-cyan-500/15 text-cyan-400 px-2 py-1 rounded-lg border border-cyan-500/30">{pbb("council.nonPermanentCount")}</span></div></div>
           <ChevronDown className={`h-5 w-5 text-root-accent transition-transform duration-500 ease-in-out ${isMembershipOpen ? 'rotate-180' : 'rotate-0'}`} />
         </button>
@@ -647,7 +647,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
               return (
                 <div className="flex flex-col md:flex-row gap-6">
                   {/* Anggota Tetap */}
-                  <div className="flex-1 bg-[#051111] border border-root-accent/20 rounded-xl p-4 shadow-sm">
+                  <div className="flex-1 bg-root-canvas border border-root-accent/20 rounded-xl p-4 shadow-sm">
                     <div className="flex justify-between items-center border-b border-root-accent/15 pb-2 mb-3">
                       <span className="text-[10px] font-black text-amber-400 uppercase tracking-wider">{pbb("council.permanent")}</span>
                       <span className="text-[8px] font-black text-rose-400 bg-rose-500/15 px-2 py-0.5 rounded border border-rose-500/30">{pbb("council.vetoRight")}</span>
@@ -690,7 +690,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                   </div>
 
                   {/* Anggota Tidak Tetap */}
-                  <div className="flex-1 bg-[#051111] border border-root-accent/20 rounded-xl p-4 shadow-sm">
+                  <div className="flex-1 bg-root-canvas border border-root-accent/20 rounded-xl p-4 shadow-sm">
                     <div className="border-b border-root-accent/15 pb-2 mb-3">
                       <span className="text-[10px] font-black text-cyan-400 uppercase tracking-wider">{pbb("council.nonPermanent")}</span>
                     </div>
@@ -724,7 +724,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                           >
                             {renderFlag(m.iso, m.name)}
                             <span className={`text-[10px] font-bold mt-1 leading-tight ${isUserCountry ? 'text-root-accent' : 'text-root-text'}`}>{m.name}</span>
-                            <span className="mt-1 text-[8px] text-[#789090]">{m.region} · {pbb("council.memberUntil", { year: m.termEndYear })}</span>
+                            <span className="mt-1 text-[8px] text-root-muted">{m.region} · {pbb("council.memberUntil", { year: m.termEndYear })}</span>
                             <span className={`mt-1 text-[8px] font-bold ${m.vetoUsed ? 'text-rose-300' : 'text-amber-300'}`}>
                               {m.vetoUsed ? pbb("council.vetoUsed") : pbb("council.vetoAvailable")}
                             </span>
@@ -810,7 +810,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                 </div>
 
                 {/* Info Pengusul & Target */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#051111] p-3.5 rounded-xl border border-root-accent/15">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-root-canvas p-3.5 rounded-xl border border-root-accent/15">
                   <div className="flex items-center gap-3">
                     <span className="text-[10px] font-bold text-root-subtle uppercase">{pbb("common.proposer")}</span>
                     <div className="flex items-center gap-2">
@@ -839,7 +839,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                 </div>
 
                 {/* Info Durasi & Sisa Hari / Cooldown Penghapusan */}
-                <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[11px] font-bold text-root-subtle bg-[#051111] px-3.5 py-2 rounded-lg border border-root-accent/10">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[11px] font-bold text-root-subtle bg-root-canvas px-3.5 py-2 rounded-lg border border-root-accent/10">
                   <span className="text-root-accent">{pbb("common.duration")} {durationLabel(item.duration || '30 Hari')}</span>
                   <span>•</span>
                   {item.status === 'voting' ? (
@@ -897,10 +897,10 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                         item.status !== 'voting'
                           ? item.userVote === 'yes'
                             ? 'bg-emerald-500/50 text-slate-950 cursor-not-allowed opacity-70'
-                            : 'bg-[#051111]/50 text-emerald-400/40 border border-emerald-500/10 cursor-not-allowed opacity-40'
+                            : 'bg-root-canvas/50 text-emerald-400/40 border border-emerald-500/10 cursor-not-allowed opacity-40'
                           : item.userVote === 'yes'
                             ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/30 cursor-pointer'
-                            : 'bg-[#051111] text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 cursor-pointer'
+                            : 'bg-root-canvas text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 cursor-pointer'
                       }`}
                     >
                       {pbb("common.support")}
@@ -912,10 +912,10 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                         item.status !== 'voting'
                           ? item.userVote === 'no'
                             ? 'bg-rose-500/50 text-white cursor-not-allowed opacity-70'
-                            : 'bg-[#051111]/50 text-rose-400/40 border border-rose-500/10 cursor-not-allowed opacity-40'
+                            : 'bg-root-canvas/50 text-rose-400/40 border border-rose-500/10 cursor-not-allowed opacity-40'
                           : item.userVote === 'no' && !item.userVeto
                             ? 'bg-rose-500 text-white shadow-md shadow-rose-500/30 cursor-pointer'
-                            : 'bg-[#051111] text-rose-400 border border-rose-500/30 hover:bg-rose-500/20 cursor-pointer'
+                            : 'bg-root-canvas text-rose-400 border border-rose-500/30 hover:bg-rose-500/20 cursor-pointer'
                       }`}
                     >
                       {pbb("common.reject")}
@@ -931,8 +931,8 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                           item.userVeto
                             ? 'bg-amber-400 text-slate-950 shadow-md shadow-amber-500/30 cursor-not-allowed'
                             : item.status !== 'voting' || isSelectedCountryAnnexed
-                              ? 'bg-[#051111]/50 text-amber-400/40 border border-amber-500/10 cursor-not-allowed opacity-40'
-                              : 'bg-[#051111] text-amber-400 border border-amber-500/40 hover:bg-amber-500/20 cursor-pointer'
+                              ? 'bg-root-canvas/50 text-amber-400/40 border border-amber-500/10 cursor-not-allowed opacity-40'
+                              : 'bg-root-canvas text-amber-400 border border-amber-500/40 hover:bg-amber-500/20 cursor-pointer'
                         }`}
                       >
                         <span className="inline-flex items-center gap-1"><ShieldAlert className="h-3.5 w-3.5" /> {pbb("council.veto")}</span>
@@ -945,10 +945,10 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                         item.status !== 'voting'
                           ? item.userVote === 'abstain'
                             ? 'bg-slate-400/50 text-slate-950 cursor-not-allowed opacity-70'
-                            : 'bg-[#051111]/50 text-slate-400/40 border border-slate-500/10 cursor-not-allowed opacity-40'
+                            : 'bg-root-canvas/50 text-slate-400/40 border border-slate-500/10 cursor-not-allowed opacity-40'
                           : item.userVote === 'abstain'
                             ? 'bg-slate-400 text-slate-950 shadow-md cursor-pointer'
-                            : 'bg-[#051111] text-slate-400 border border-slate-500/30 hover:bg-slate-500/20 cursor-pointer'
+                            : 'bg-root-canvas text-slate-400 border border-slate-500/30 hover:bg-slate-500/20 cursor-pointer'
                       }`}
                     >
                       {pbb("common.abstain")}
@@ -1029,7 +1029,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                         <div className="flex items-center gap-1"><Clock className="w-4 h-4 text-root-accent" /></div>
                       </button>
                       {isDurationOpen && (
-                        <div className="absolute top-full left-0 right-0 mt-2 bg-[#051111] border border-root-accent/30 rounded-xl shadow-xl z-30 overflow-hidden">
+                        <div className="absolute top-full left-0 right-0 mt-2 bg-root-canvas border border-root-accent/30 rounded-xl shadow-xl z-30 overflow-hidden">
                           {PBB_RESOLUTION_DURATION_OPTIONS.map((dur) => (
                             <button key={dur} onClick={() => { setSelectedDuration(dur); setIsDurationOpen(false); }} className={`w-full px-5 py-3 text-left text-sm font-bold transition-colors cursor-pointer hover:bg-root-accent/10 ${selectedDuration === dur ? 'bg-root-accent/20 text-root-accent' : 'text-root-text'}`}>{durationLabel(dur)}</button>
                           ))}

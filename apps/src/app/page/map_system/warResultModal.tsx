@@ -110,7 +110,7 @@ export default function ResultModal({
             return (
                 <div className="flex flex-col items-center justify-center py-10 text-center">
                     <ShieldAlert className="mb-2 h-10 w-10 text-slate-500/70" />
-                    <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-slate-400">
+                    <p className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-root-muted">
                         {t('game.warResultModal.noLosses')}
                     </p>
                 </div>
@@ -138,7 +138,7 @@ export default function ResultModal({
                                 />
                             )}
                             <div className="min-w-0">
-                                <p className="text-xs lg:text-sm font-bold uppercase leading-tight text-[#A0B0B0] truncate">
+                                <p className="text-xs lg:text-sm font-bold uppercase leading-tight text-root-muted truncate">
                                     {label}
                                 </p>
                                 <p className="text-base lg:text-lg font-black text-rose-400">
@@ -170,7 +170,7 @@ export default function ResultModal({
                     />
                     <div className="flex-1">
                         {Boolean(title && (!isLosses || hideLosses)) && (
-                            <p className="text-sm sm:text-base text-[#A0B0B0] leading-relaxed font-medium whitespace-pre-wrap">
+                            <p className="text-sm sm:text-base text-root-muted leading-relaxed font-medium whitespace-pre-wrap">
                                 {message}
                             </p>
                         )}
@@ -183,7 +183,7 @@ export default function ResultModal({
                                     className={`flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all ${
                                         selectedTab === 'attacker'
                                             ? 'border-root-accent text-root-accent bg-root-accent/10'
-                                            : 'border-transparent text-slate-400 hover:text-slate-200'
+                                            : 'border-transparent text-root-muted hover:text-root-text'
                                     }`}
                                 >
                                     {renderFlag(attackerParty?.iso, attackerParty?.name)}
@@ -195,7 +195,7 @@ export default function ResultModal({
                                     className={`flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-wider border-b-2 transition-all ${
                                         selectedTab === 'target'
                                             ? 'border-rose-400 text-rose-400 bg-rose-400/10'
-                                            : 'border-transparent text-slate-400 hover:text-slate-200'
+                                            : 'border-transparent text-root-muted hover:text-root-text'
                                     }`}
                                 >
                                     {renderFlag(targetParty?.iso, targetParty?.name)}
@@ -211,7 +211,7 @@ export default function ResultModal({
                                         {t('game.warResultModal.lossesTitle')}
                                     </h4>
                                     {hasParties && (
-                                        <span className="text-[10px] sm:text-xs font-bold uppercase text-slate-400">
+                                        <span className="text-[10px] sm:text-xs font-bold uppercase text-root-muted">
                                             {activeParty.name}
                                         </span>
                                     )}
@@ -257,7 +257,7 @@ export default function ResultModal({
                         </h3>
                     )}
                     {Boolean(message && (!isLosses || hideLosses)) && (
-                        <p className="text-xs sm:text-sm lg:text-base text-[#A0B0B0] leading-relaxed font-medium whitespace-pre-wrap">
+                        <p className="text-xs sm:text-sm lg:text-base text-root-muted leading-relaxed font-medium whitespace-pre-wrap">
                             {message}
                         </p>
                     )}
@@ -271,7 +271,7 @@ export default function ResultModal({
                                 className={`flex items-center gap-2.5 rounded-lg px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all cursor-pointer ${
                                     selectedTab === 'attacker'
                                         ? 'border border-root-accent/60 bg-root-accent/20 text-root-accent shadow-[0_0_12px_rgba(0,255,170,0.2)]'
-                                        : 'border border-transparent bg-slate-900/40 text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+                                        : 'border border-transparent bg-root-surface/60 text-root-muted hover:text-root-text hover:bg-slate-800/40'
                                 }`}
                             >
                                 {renderFlag(attackerParty?.iso, attackerParty?.name)}
@@ -288,7 +288,7 @@ export default function ResultModal({
                                 className={`flex items-center gap-2.5 rounded-lg px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider transition-all cursor-pointer ${
                                     selectedTab === 'target'
                                         ? 'border border-rose-500/60 bg-rose-500/20 text-rose-400 shadow-[0_0_12px_rgba(244,63,94,0.2)]'
-                                        : 'border border-transparent bg-slate-900/40 text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+                                        : 'border border-transparent bg-root-surface/60 text-root-muted hover:text-root-text hover:bg-slate-800/40'
                                 }`}
                             >
                                 {renderFlag(targetParty?.iso, targetParty?.name)}

@@ -64,24 +64,24 @@ export default function DanaTidakCukupModals({
               <div className="p-3 rounded-xl bg-root-danger/10 border border-root-danger/40 inline-block mx-auto">
                 <Coins className="w-12 h-12 text-root-danger drop-shadow-[0_0_8px_#FF2D55]" />
               </div>
-              <p className="text-sm font-semibold text-[#D6F5EC]">
+              <p className="text-sm font-semibold text-root-text">
                 {translate("program.insufficientDescription")}
               </p>
-              <p className="text-xs text-[#9CC9BD] leading-relaxed text-justify">
+              <p className="text-xs text-root-muted leading-relaxed text-justify">
                 {translate("program.insufficientGuidance")}
               </p>
             </div>
 
             <div className="bg-root-canvas border border-root-accent/20 p-4 rounded-xl space-y-3">
-              <div className="flex justify-between text-xs font-bold text-[#D6F5EC]">
+              <div className="flex justify-between text-xs font-bold text-root-text">
                 <span>{translate("program.currentBudget")}</span>
-                <span className="text-[#FF6B88]">{currentBudget.toLocaleString(language, { maximumFractionDigits: 0 })} NEO</span>
+                <span className="text-root-danger">{currentBudget.toLocaleString(language, { maximumFractionDigits: 0 })} NEO</span>
               </div>
-              <div className="flex justify-between text-xs font-bold text-[#D6F5EC]">
+              <div className="flex justify-between text-xs font-bold text-root-text">
                 <span>{translate("program.requiredBudget")}</span>
                 <span className="text-root-accent">{requiredBudget.toLocaleString(language, { maximumFractionDigits: 0 })} NEO</span>
               </div>
-              <div className="flex justify-between text-xs font-bold text-[#FF6B88] border-t border-root-danger/20 pt-3">
+              <div className="flex justify-between text-xs font-bold text-root-danger border-t border-root-danger/20 pt-3">
                 <span>{translate("program.totalDeficit")}</span>
                 <span>- {kekurangan.toLocaleString(language, { maximumFractionDigits: 0 })} NEO</span>
               </div>
@@ -91,7 +91,7 @@ export default function DanaTidakCukupModals({
             <div className="flex gap-3 justify-end pt-3 border-t border-root-danger/20">
               <button 
                 onClick={onClose}
-                className="px-5 py-2 rounded-xl border border-root-danger/50 text-[#FF6B88] hover:bg-root-danger/10 transition-all font-black text-xs uppercase tracking-wider cursor-pointer"
+                className="px-5 py-2 rounded-xl border border-root-danger/50 text-root-danger hover:bg-root-danger/10 transition-all font-black text-xs uppercase tracking-wider cursor-pointer"
               >
                 {translate("common.back")}
               </button>

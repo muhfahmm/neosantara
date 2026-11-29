@@ -355,7 +355,7 @@ export default function DiplomacyTracking({
             {/* BODY */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-root-canvas relative z-10 custom-scrollbar flex flex-col gap-3">
               {activePaths.length === 0 && (
-                <div className="rounded-xl border border-root-accent/20 bg-root-surface/70 px-5 py-8 text-center text-sm font-bold text-[#B9D7D1]">
+                <div className="rounded-xl border border-root-accent/20 bg-root-surface/70 px-5 py-8 text-center text-sm font-bold text-root-body">
                   {t('side_pelacakan_aktivitas.empty')}
                 </div>
               )}
@@ -385,7 +385,7 @@ export default function DiplomacyTracking({
                   >
                     <div className="mb-3 flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider sm:text-xs">
                       <span className="min-w-0 truncate" style={{ color: details.accent }}>{path.senderCountry}</span>
-                      <span className="flex min-w-0 items-center justify-center gap-1.5 truncate text-center text-[#B9D7D1]">
+                      <span className="flex min-w-0 items-center justify-center gap-1.5 truncate text-center text-root-body">
                         <svg viewBox="-8 -8 16 16" aria-hidden="true" className="h-4 w-4 shrink-0">
                           <details.Icon accent={details.accent} />
                         </svg>
@@ -394,7 +394,7 @@ export default function DiplomacyTracking({
                       <span className="min-w-0 truncate text-right" style={{ color: details.accent }}>{path.targetCountry}</span>
                     </div>
                     <div
-                      className="h-2 overflow-hidden rounded-full bg-[#021010]"
+                      className="h-2 overflow-hidden rounded-full bg-root-canvas"
                       role="progressbar"
                       aria-label={`${documentLabel}: ${path.senderCountry} → ${path.targetCountry}`}
                       aria-valuemin={0}

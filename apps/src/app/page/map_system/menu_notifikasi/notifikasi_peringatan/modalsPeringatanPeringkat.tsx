@@ -46,45 +46,45 @@ export function ModalsPeringatanPeringkat({ isOpen, onClose, currentRating, warn
     const content = getWarningContent();
 
     return (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4  font-sans select-none animate-fade-in">
+        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm font-sans select-none animate-fade-in">
 
-            {/* Skeuomorphic Confirmation Frame */}
+            {/* Confirmation Frame */}
             <div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="rank-warning-title"
-                className="modal-responsive-shell bg-[#181111] border-[4px] border-red-950 rounded-2xl shadow-2xl relative flex flex-col p-3.5 pl-[52px] animate-scale-up animate-in fade-in duration-300"
+                className="modal-responsive-shell bg-root-canvas border-2 border-root-danger/80 rounded-2xl shadow-2xl relative flex flex-col p-3.5 pl-[52px] animate-scale-up animate-in fade-in duration-300"
             >
                 <RootNotebookDecorations count={7} />
 
-                {/* Parchment Sheet Card */}
-                <div className="flex-1 bg-[#FAF4F4] border-[3px] border-red-200/50 rounded-r-xl shadow-inner relative p-6 flex flex-col justify-between overflow-hidden text-center">
+                {/* Sheet Card */}
+                <div className="flex-1 bg-root-surface border border-root-border rounded-r-xl shadow-inner relative p-6 flex flex-col justify-between overflow-hidden text-center">
                     <RootInfoModalHeader
                         title={content.title}
                         titleId="rank-warning-title"
                         onClose={onClose}
-                        icon={<ShieldAlert />}
+                        icon={<ShieldAlert className="text-root-danger" />}
                         size="compact"
                     />
 
                     {/* Decorative Divider Top */}
-                    <div className="flex items-center justify-center gap-1.5 text-red-800/40 shrink-0">
-                        <div className="h-[1px] w-8 bg-gradient-to-r from-transparent to-red-800/40" />
-                        <span className="text-[8px] tracking-widest font-black text-red-700">{t('game.warningModal.criticalBadge')}</span>
-                        <div className="h-[1px] w-8 bg-gradient-to-l from-transparent to-red-800/40" />
+                    <div className="flex items-center justify-center gap-1.5 text-root-danger/60 shrink-0">
+                        <div className="h-[1px] w-8 bg-gradient-to-r from-transparent to-root-danger/40" />
+                        <span className="text-[8px] tracking-widest font-black text-root-danger">{t('game.warningModal.criticalBadge')}</span>
+                        <div className="h-[1px] w-8 bg-gradient-to-l from-transparent to-root-danger/40" />
                     </div>
 
                     {/* Alert Warning Symbol & Content */}
                     <div className="flex flex-col items-center gap-3.5 my-3">
-                        <div className="w-14 h-14 rounded-full bg-red-100 border-2 border-red-600 flex items-center justify-center text-red-600 shadow-sm animate-bounce">
+                        <div className="w-14 h-14 rounded-full bg-root-danger/10 border-2 border-root-danger flex items-center justify-center text-root-danger shadow-sm animate-bounce">
                             <ShieldAlert className="w-7 h-7" />
                         </div>
 
                         <div className="space-y-2">
-                            <p className="text-[12px] font-extrabold text-slate-800 uppercase tracking-tight">
-                                {content.label} <span className="text-red-600 font-black text-sm">{displayValue}/100</span>
+                            <p className="text-[12px] font-extrabold text-root-text uppercase tracking-tight">
+                                {content.label} <span className="text-root-danger font-black text-sm">{displayValue}/100</span>
                             </p>
-                            <p className="text-[11px] font-bold text-slate-600 leading-relaxed px-1">
+                            <p className="text-[11px] font-medium text-root-body leading-relaxed px-1">
                                 {content.desc}
                             </p>
                         </div>
@@ -94,17 +94,17 @@ export function ModalsPeringatanPeringkat({ isOpen, onClose, currentRating, warn
                     <div className="flex gap-3 shrink-0 pt-2 z-10">
                         <button
                             onClick={onClose}
-                            className="flex-1 bg-red-600 hover:bg-red-700 active:bg-red-800 border border-red-700 rounded py-2.5 text-center text-[#FAF6EE] font-black text-[11px] tracking-widest uppercase transition-all duration-150 cursor-pointer shadow hover:shadow-md active:scale-[0.98]"
+                            className="flex-1 bg-root-danger hover:brightness-110 active:brightness-95 border border-root-danger/80 rounded py-2.5 text-center text-root-accent-ink font-black text-[11px] tracking-widest uppercase transition-all duration-150 cursor-pointer shadow hover:shadow-md active:scale-[0.98]"
                         >
                             {t('game.warningModal.acknowledge')}
                         </button>
                     </div>
 
                     {/* Decorative Divider Bottom */}
-                    <div className="flex items-center justify-center gap-1.5 text-red-800/40 shrink-0 mt-3">
-                        <div className="h-[1px] w-8 bg-gradient-to-r from-transparent to-red-800/40" />
-                        <span className="text-[8px] tracking-widest font-black text-red-700">❖ ❖ ❖</span>
-                        <div className="h-[1px] w-8 bg-gradient-to-l from-transparent to-red-800/40" />
+                    <div className="flex items-center justify-center gap-1.5 text-root-danger/60 shrink-0 mt-3">
+                        <div className="h-[1px] w-8 bg-gradient-to-r from-transparent to-root-danger/40" />
+                        <span className="text-[8px] tracking-widest font-black text-root-danger">❖ ❖ ❖</span>
+                        <div className="h-[1px] w-8 bg-gradient-to-l from-transparent to-root-danger/40" />
                     </div>
                 </div>
             </div>

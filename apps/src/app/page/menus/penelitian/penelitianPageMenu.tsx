@@ -784,36 +784,36 @@ export default function PenelitianPageModal({
             </div>
 
             <div className={`flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold ${educationModifier.isPenalty
-              ? 'bg-[#2A141A] border-rose-500/50 text-rose-300'
-              : 'bg-[#0E2A20] border-emerald-500/50 text-emerald-300'
+              ? 'bg-root-danger/10 border-root-danger/30 text-root-danger'
+              : 'bg-root-success/10 border-root-success/30 text-root-success'
               }`}>
               <span className="font-bold">{t('side_penelitian.page.researchTimeEffect')}</span>
               <span className="font-black">{educationModifierLabel}</span>
             </div>
 
             {hasAtheismResearchBonus && (
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#0E2A20] border border-emerald-500/50 text-emerald-300 text-xs font-bold">
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-root-success/10 border border-root-success/30 text-root-success text-xs font-bold">
                 <span className="font-bold">{t('side_penelitian.page.atheismBonus')}</span>
                 <span className="font-black">{t('side_penelitian.page.researchTimeBonus', { value: ATHEISM_RESEARCH_SPEED_BONUS * 100 })}</span>
               </div>
             )}
 
             {isMemberOfUNESCO(countryDetail?.country || '') && (
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#0E2A20] border border-emerald-500/50 text-emerald-300 text-xs font-bold">
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-root-success/10 border border-root-success/30 text-root-success text-xs font-bold">
                 <span className="font-bold">{t('side_penelitian.page.unescoMembership')}</span>
                 <span className="font-black">{t('side_penelitian.page.researchSpeedBonus', { value: 5 })}</span>
               </div>
             )}
 
             {isMemberOfITU(countryDetail?.country || '') && (
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#0E2A20] border border-emerald-500/50 text-emerald-300 text-xs font-bold">
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-root-success/10 border border-root-success/30 text-root-success text-xs font-bold">
                 <span className="font-bold">{t('side_penelitian.page.ituMembership')}</span>
                 <span className="font-black">{t('side_penelitian.page.researchSpeedBonus', { value: 5 })}</span>
               </div>
             )}
 
             {getSainsPenelitianResearchSpeedBonusPercent(countryDetail) > 0 && (
-              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#0E2A20] border border-emerald-500/50 text-emerald-300 text-xs font-bold">
+              <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-root-success/10 border border-root-success/30 text-root-success text-xs font-bold">
                 <span className="font-bold">{t('side_penelitian.page.scienceResearch')}</span>
                 <span className="font-black">{t('side_penelitian.page.researchTimeBonus', { value: getSainsPenelitianResearchSpeedBonusPercent(countryDetail).toFixed(1) })}</span>
               </div>
@@ -907,13 +907,13 @@ export default function PenelitianPageModal({
 
                           <div
                             className={`relative rounded-xl overflow-visible border transition-all z-10 flex flex-col justify-between min-h-[195px] ${isMaxed
-                              ? 'bg-gradient-to-r from-root-surface via-root-canvas to-[#122E2E] border-amber-500/60 shadow-[0_0_15px_rgba(245,158,11,0.15)]'
+                              ? 'bg-gradient-to-r from-amber-500/10 via-root-surface to-root-canvas border-amber-500/60 shadow-[0_0_15px_rgba(245,158,11,0.15)]'
                               : unlocked
                                 ? 'bg-root-surface border-root-accent/50 shadow-[0_2px_10px_rgba(0,255,170,0.1)]'
                                 : active
                                   ? 'bg-root-surface border-root-accent shadow-[0_0_20px_rgba(0,255,170,0.2)]'
                                   : locked
-                                    ? 'bg-root-canvas/80 border-gray-800 opacity-60'
+                                    ? 'bg-root-canvas/80 border-root-border opacity-70'
                                     : 'bg-root-canvas border-root-accent/25 hover:border-root-accent/60'
                               }`}
                           >
@@ -1030,7 +1030,7 @@ export default function PenelitianPageModal({
                                         ? 'bg-root-accent animate-pulse'
                                         : unlocked
                                           ? 'bg-emerald-400'
-                                          : 'bg-gray-700'
+                                          : 'bg-root-subtle/40'
                                       }`}
                                     style={{
                                       width: `${isMaxed
@@ -1051,7 +1051,7 @@ export default function PenelitianPageModal({
                               <div className="mt-2 min-h-[30px] flex flex-col justify-end">
                                 {!unlocked && !active && (
                                   locked ? (
-                                    <div className="w-full py-1 rounded bg-gray-800/40 border border-gray-700/50 flex items-center justify-center gap-1 text-gray-500 text-[9px] font-black uppercase">
+                                    <div className="w-full py-1 rounded bg-root-surface border border-root-border flex items-center justify-center gap-1 text-root-muted text-[9px] font-black uppercase">
                                       <Lock className="w-2.5 h-2.5" />
                                       {t('side_penelitian.page.locked')}
                                     </div>
@@ -1066,7 +1066,7 @@ export default function PenelitianPageModal({
                                       disabled={!canUnlock}
                                       className={`w-full py-1 rounded border flex items-center justify-center gap-1 text-[9px] font-black uppercase transition-all cursor-pointer ${canUnlock
                                         ? 'bg-root-accent text-root-canvas border-root-accent hover:bg-root-accent/80 active:scale-95 shadow-md'
-                                        : 'bg-gray-800/50 border-gray-700 text-gray-500 cursor-not-allowed'
+                                        : 'bg-root-surface border-root-border text-root-muted cursor-not-allowed'
                                         }`}
                                     >
                                       <Rocket className="w-2.5 h-2.5" />
@@ -1107,7 +1107,7 @@ export default function PenelitianPageModal({
                                         disabled={!canUpgrade}
                                         className={`w-full py-1 rounded border flex items-center justify-center gap-1 text-[9px] font-black uppercase transition-all cursor-pointer ${canUpgrade
                                           ? 'bg-gradient-to-r from-root-accent to-emerald-400 text-root-canvas border-root-accent hover:opacity-90 active:scale-95 shadow-md'
-                                          : 'bg-gray-800/50 border-gray-700 text-gray-500 cursor-not-allowed'
+                                          : 'bg-root-surface border-root-border text-root-muted cursor-not-allowed'
                                           }`}
                                       >
                                         <ChevronUp className="w-2.5 h-2.5" />

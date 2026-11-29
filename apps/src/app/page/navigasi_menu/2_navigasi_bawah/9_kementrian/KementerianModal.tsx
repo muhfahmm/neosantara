@@ -540,15 +540,15 @@ export default function KementerianModal({ isOpen, onClose, countryDetail, setCo
             size="standard"
             actions={
               <>
-                <div className="flex min-w-0 max-w-[25vw] items-center gap-1 rounded-lg border border-[#FFE600]/30 bg-root-surface px-1.5 py-1 shadow-sm sm:max-w-[12rem] sm:gap-1.5 sm:px-2.5">
-                  <span className="min-w-0 truncate whitespace-nowrap text-[10px] font-black uppercase tracking-wide text-[#FFE600] sm:text-xs">
+                <div className="flex min-w-0 max-w-[25vw] items-center gap-1 rounded-lg border border-root-warning/30 bg-root-surface px-1.5 py-1 shadow-sm sm:max-w-[12rem] sm:gap-1.5 sm:px-2.5">
+                  <span className="min-w-0 truncate whitespace-nowrap text-[10px] font-black uppercase tracking-wide text-root-warning sm:text-xs">
                     {countryDetail?.capital || countryDetail?.ibukota || (typeof window !== "undefined" ? (window as any).neosantara_player_capital : null) || "Jakarta"}
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsGantiIbukotaOpen(true)}
                     aria-label={tr("capital.change")}
-                    className="flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-[#FFE600]/40 bg-[#FFE600]/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFE600] transition-all hover:bg-[#FFE600] hover:text-root-canvas sm:px-2"
+                    className="flex shrink-0 cursor-pointer items-center gap-1 rounded-md border border-root-warning/40 bg-root-warning/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-root-warning transition-all hover:bg-root-warning hover:text-root-canvas sm:px-2"
                     title={tr("capital.change")}
                   >
                     <MapPin className="h-3 w-3" />

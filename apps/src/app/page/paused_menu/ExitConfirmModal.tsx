@@ -63,22 +63,22 @@ export function ExitConfirmModal({
                         <div className="relative">
                             <div className={`w-20 h-20 rounded-3xl flex items-center justify-center shadow-lg ${
                                 isExitWindow
-                                    ? 'bg-rose-500/15 border-2 border-rose-500/40 text-rose-400 shadow-[0_0_20px_rgba(244,63,94,0.2)]'
+                                    ? 'bg-root-danger/15 border-2 border-root-danger/40 text-root-danger shadow-[0_0_20px_rgba(255,77,106,0.2)]'
                                     : 'bg-root-accent/15 border-2 border-root-accent/40 text-root-accent shadow-[0_0_20px_rgba(0,255,170,0.2)]'
                             }`}>
                                 <LogOut className="w-10 h-10 stroke-[2.2]" />
                             </div>
-                            <div className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-root-canvas border border-amber-500/60 flex items-center justify-center text-amber-400">
+                            <div className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-root-canvas border border-root-warning/60 flex items-center justify-center text-root-warning">
                                 <AlertTriangle className="w-4 h-4" />
                             </div>
                         </div>
 
                         {/* Teks */}
                         <div className="text-center space-y-3 max-w-lg">
-                            <div className={`text-[11px] font-black uppercase tracking-[0.25em] ${isExitWindow ? 'text-rose-400/80' : 'text-root-accent/70'}`}>
+                            <div className={`text-[11px] font-black uppercase tracking-[0.25em] ${isExitWindow ? 'text-root-danger/80' : 'text-root-accent/70'}`}>
                                 {modalSubtitle}
                             </div>
-                            <h3 className="text-[length:var(--modal-font-title)] font-black text-white tracking-tight">
+                            <h3 className="text-[length:var(--modal-font-title)] font-black text-root-text tracking-tight">
                                 {modalTitle}
                             </h3>
                             <p className="text-sm font-semibold text-root-subtle leading-relaxed">
@@ -87,11 +87,11 @@ export function ExitConfirmModal({
                         </div>
                     </div>
 
-                    <footer className="flex shrink-0 justify-center border-t border-rose-500/20 pt-5">
+                    <footer className="flex shrink-0 justify-center border-t border-root-danger/20 pt-5">
                         <button
                             type="button"
                             onClick={handleExit}
-                            className="inline-flex min-w-56 items-center justify-center gap-2 rounded-lg border border-rose-500/60 bg-rose-600 px-6 py-3 text-sm font-black uppercase tracking-wider text-white shadow-[0_0_18px_rgba(244,63,94,0.2)] transition-all hover:border-rose-400 hover:bg-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 focus-visible:ring-offset-2 focus-visible:ring-offset-root-surface active:scale-[0.98] cursor-pointer"
+                            className="inline-flex min-w-56 items-center justify-center gap-2 rounded-lg border border-root-danger/80 bg-root-danger px-6 py-3 text-sm font-black uppercase tracking-wider text-root-accent-ink shadow-lg transition-all hover:brightness-110 active:scale-[0.98] cursor-pointer"
                         >
                             <LogOut className="h-4 w-4" />
                             {modalConfirmText}

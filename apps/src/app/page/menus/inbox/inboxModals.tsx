@@ -790,12 +790,12 @@ export default function TopLeftIcon({
                   dismissedToastIdRef.current = toastNotification?.id || null;
                   setShowToast(false);
                 }}
-                className="rounded p-0.5 text-slate-400 hover:text-white"
+                className="rounded p-0.5 text-root-subtle hover:text-root-text"
                appearance="custom">
                 <X className="h-3.5 w-3.5 text-root-accent" />
               </SharedModalCloseButton>
             </div>
-            <h5 className="mt-1.5 line-clamp-2 whitespace-normal break-words text-[11px] font-bold leading-snug text-white group-hover:text-root-accent">
+            <h5 className="mt-1.5 line-clamp-2 whitespace-normal break-words text-[11px] font-bold leading-snug text-root-text group-hover:text-root-accent">
               {getLocalizedInboxTitle(toastNotification, t) || toastNotification?.title}
             </h5>
             <div className="mt-auto flex items-center justify-between border-t border-root-accent/10 pt-1">
@@ -846,7 +846,7 @@ export default function TopLeftIcon({
               ) : (
                 <>
                   {/* === KOLOM KIRI: DAFTAR PESAN / MASTER LIST === */}
-                  <div className="w-[42%] sm:w-[40%] lg:w-[36%] min-w-[280px] max-w-[340px] flex flex-col border-r border-root-accent/20 bg-[#081515] overflow-hidden shrink-0">
+                  <div className="w-[42%] sm:w-[40%] lg:w-[36%] min-w-[280px] max-w-[340px] flex flex-col border-r border-root-accent/20 bg-root-surface overflow-hidden shrink-0">
                     <div className="flex-1 overflow-y-auto custom-scrollbar p-2 sm:p-2.5 space-y-1.5">
                       {orderedNotifications.map((notif) => {
                         const isSelected = selectedNotification?.id === notif.id;
@@ -898,7 +898,7 @@ export default function TopLeftIcon({
                                   />
                                 )}
                                 <span className="truncate flex-1">{notifSender}</span>
-                                <span className="shrink-0 flex items-center gap-0.5 text-[8.5px] text-[#557575]">
+                                <span className="shrink-0 flex items-center gap-0.5 text-[8.5px] text-root-subtle">
                                   <Clock className="w-2.5 h-2.5" />
                                   {notif.timestamp}
                                 </span>
@@ -914,7 +914,7 @@ export default function TopLeftIcon({
 
                     {/* Tombol Bersihkan Semua di Footer Kolom Kiri */}
                     {visibleNotifications.length > 0 && onClearAll && (
-                      <div className="p-2 sm:p-2.5 border-t border-root-accent/20 bg-[#051111]">
+                      <div className="p-2 sm:p-2.5 border-t border-root-accent/20 bg-root-canvas">
                         <button
                           onClick={onClearAll}
                           className="w-full py-2 px-3 rounded-lg border border-red-500/40 bg-red-950/30 text-red-400 hover:bg-red-900/50 hover:text-red-300 transition-all cursor-pointer font-bold text-[10px] sm:text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm"
@@ -937,7 +937,7 @@ export default function TopLeftIcon({
                           const imageUrl = getInboxNotificationImage(selectedNotification);
                           if (!imageUrl) return null;
                           return (
-                            <div className="mt-4 rounded-2xl border border-root-accent/25 bg-[#081515] p-3 shadow-lg flex items-center justify-center overflow-hidden">
+                            <div className="mt-4 rounded-2xl border border-root-accent/25 bg-root-surface p-3 shadow-lg flex items-center justify-center overflow-hidden">
                               <img
                                 src={imageUrl}
                                 alt={selectedNotification.title || 'Ilustrasi Notifikasi'}

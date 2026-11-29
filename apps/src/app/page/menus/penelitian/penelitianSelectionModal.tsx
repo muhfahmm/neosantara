@@ -123,8 +123,8 @@ export default function PenelitianSelectionModal({
 
               <div className="space-y-2 text-xs">
                 <div className="flex items-center justify-between gap-2 p-2 sm:p-2.5 rounded-xl bg-root-canvas border border-root-accent/20">
-                  <span className="font-semibold text-gray-300 text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.unescoMembership')}</span>
-                  <span className={`font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] shrink-0 ${isUNESCOMember ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-gray-800 text-gray-400'
+                  <span className="font-semibold text-root-body text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.unescoMembership')}</span>
+                  <span className={`font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] shrink-0 ${isUNESCOMember ? 'bg-root-success/10 text-root-success border border-root-success/30' : 'bg-root-surface text-root-muted border border-root-border'
                     }`}>
                     {isUNESCOMember
                       ? t('side_penelitian.bonusInfo.activeBonus', { effect: t('side_penelitian.bonusInfo.unescoBonus') })
@@ -133,8 +133,8 @@ export default function PenelitianSelectionModal({
                 </div>
 
                 <div className="flex items-center justify-between gap-2 p-2 sm:p-2.5 rounded-xl bg-root-canvas border border-root-accent/20">
-                  <span className="font-semibold text-gray-300 text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.ituMembership')}</span>
-                  <span className={`font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] shrink-0 ${isITUMember ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' : 'bg-gray-800 text-gray-400'
+                  <span className="font-semibold text-root-body text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.ituMembership')}</span>
+                  <span className={`font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] shrink-0 ${isITUMember ? 'bg-root-success/10 text-root-success border border-root-success/30' : 'bg-root-surface text-root-muted border border-root-border'
                     }`}>
                     {isITUMember
                       ? t('side_penelitian.bonusInfo.activeBonus', { effect: t('side_penelitian.bonusInfo.ituBonus') })
@@ -143,20 +143,20 @@ export default function PenelitianSelectionModal({
                 </div>
 
                 <div className="flex items-center justify-between gap-2 p-2 sm:p-2.5 rounded-xl bg-root-canvas border border-root-accent/20">
-                  <span className="font-semibold text-gray-300 text-[11px] sm:text-xs">
+                  <span className="font-semibold text-root-body text-[11px] sm:text-xs">
                     {t('side_penelitian.bonusInfo.educationEffect', { points: educationPoints })}
                   </span>
                   <span className={`font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] shrink-0 ${educationModifier.isPenalty
-                    ? 'bg-rose-500/10 text-rose-300 border border-rose-500/30'
-                    : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30'
+                    ? 'bg-root-danger/10 text-root-danger border border-root-danger/30'
+                    : 'bg-root-success/10 text-root-success border border-root-success/30'
                     }`}>
                     {educationModifierLabel}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-2 p-2 sm:p-2.5 rounded-xl bg-root-canvas border border-root-accent/20">
-                  <span className="font-semibold text-gray-300 text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.atheismReligion')}</span>
-                  <span className={`font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] shrink-0 ${hasAtheismResearchBonus ? 'bg-rose-500/10 text-rose-300 border border-rose-500/30' : 'bg-gray-800 text-gray-400'
+                  <span className="font-semibold text-root-body text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.atheismReligion')}</span>
+                  <span className={`font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] shrink-0 ${hasAtheismResearchBonus ? 'bg-root-danger/10 text-root-danger border border-root-danger/30' : 'bg-root-surface text-root-muted border border-root-border'
                     }`}>
                     {hasAtheismResearchBonus
                       ? t('side_penelitian.bonusInfo.activeBonus', { effect: t('side_penelitian.bonusInfo.atheismBonus') })
@@ -165,8 +165,8 @@ export default function PenelitianSelectionModal({
                 </div>
 
                 <div className="flex items-center justify-between gap-2 p-2 sm:p-2.5 rounded-xl bg-root-canvas border border-root-accent/20">
-                  <span className="font-semibold text-gray-300 text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.researchContracts')}</span>
-                  <span className="font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] bg-sky-500/10 text-sky-300 border border-sky-500/30 shrink-0">
+                  <span className="font-semibold text-root-body text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.researchContracts')}</span>
+                  <span className="font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] bg-root-accent/10 text-root-accent border border-root-accent/30 shrink-0">
                     {t('side_penelitian.bonusInfo.contractCount', {
                       count: contractBonus.count,
                       percentage: contractBonus.percentage.toFixed(1),
@@ -175,10 +175,10 @@ export default function PenelitianSelectionModal({
                 </div>
 
                 <div className="flex items-center justify-between gap-2 p-2 sm:p-2.5 rounded-xl bg-root-canvas border border-root-accent/20">
-                  <span className="font-semibold text-gray-300 text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.scienceResearch')}</span>
+                  <span className="font-semibold text-root-body text-[11px] sm:text-xs">{t('side_penelitian.bonusInfo.scienceResearch')}</span>
                   <span className={`font-bold uppercase px-2 py-0.5 rounded text-[9px] sm:text-[10px] shrink-0 ${sainsPenelitianBonus > 0
-                    ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                    : 'bg-gray-800 text-gray-400'
+                    ? 'bg-root-success/10 text-root-success border border-root-success/30'
+                    : 'bg-root-surface text-root-muted border border-root-border'
                     }`}>
                     {sainsPenelitianBonus > 0
                       ? t('side_penelitian.bonusInfo.scienceBonus', { percentage: sainsPenelitianBonus.toFixed(1) })
@@ -236,7 +236,7 @@ export default function PenelitianSelectionModal({
                       {t('side_penelitian.categories.ekonomi.tag')}
                     </span>
 
-                    <h3 className="text-[10px] sm:text-xs md:text-sm font-black text-white uppercase tracking-wider group-hover:text-root-accent transition-colors leading-tight">
+                    <h3 className="text-[10px] sm:text-xs md:text-sm font-black text-root-text uppercase tracking-wider group-hover:text-root-accent transition-colors leading-tight">
                       {t('side_penelitian.categories.ekonomi.title')}
                     </h3>
                   </div>
@@ -277,7 +277,7 @@ export default function PenelitianSelectionModal({
                       {t('side_penelitian.categories.militer.tag')}
                     </span>
 
-                    <h3 className="text-[10px] sm:text-xs md:text-sm font-black text-white uppercase tracking-wider group-hover:text-root-accent transition-colors leading-tight">
+                    <h3 className="text-[10px] sm:text-xs md:text-sm font-black text-root-text uppercase tracking-wider group-hover:text-root-accent transition-colors leading-tight">
                       {t('side_penelitian.categories.militer.title')}
                     </h3>
                   </div>
@@ -318,7 +318,7 @@ export default function PenelitianSelectionModal({
                       {t('side_penelitian.categories.diplomasi.tag')}
                     </span>
 
-                    <h3 className="text-[10px] sm:text-xs md:text-sm font-black text-white uppercase tracking-wider group-hover:text-root-accent transition-colors leading-tight">
+                    <h3 className="text-[10px] sm:text-xs md:text-sm font-black text-root-text uppercase tracking-wider group-hover:text-root-accent transition-colors leading-tight">
                       {t('side_penelitian.categories.diplomasi.title')}
                     </h3>
                   </div>

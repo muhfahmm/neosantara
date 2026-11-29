@@ -180,7 +180,7 @@ export default function SuaraPBB({ countryDetail }: { countryDetail?: any }) {
               placeholder={pbb("common.search")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#051111] border border-root-accent/30 rounded-lg pl-8 pr-3 py-1 text-xs text-root-text placeholder-root-subtle focus:outline-none focus:border-root-accent transition-colors"
+              className="w-full bg-root-canvas border border-root-accent/30 rounded-lg pl-8 pr-3 py-1 text-xs text-root-text placeholder-root-subtle focus:outline-none focus:border-root-accent transition-colors"
             />
           </div>
           <div className="text-[10px] font-black uppercase tracking-widest text-root-subtle whitespace-nowrap">
@@ -191,13 +191,13 @@ export default function SuaraPBB({ countryDetail }: { countryDetail?: any }) {
 
       <div className="overflow-x-auto max-h-[450px] overflow-y-auto neon-scrollbar">
         <RootTable className="w-full text-xs border-collapse">
-          <thead className="bg-[#051111] border-b border-root-accent/20 sticky top-0 z-10">
+          <thead className="bg-root-canvas border-b border-root-accent/20 sticky top-0 z-10">
             <tr>
               {/* ✅ KOLOM NOMOR BARU */}
-              <th className="sticky top-0 z-10 bg-[#051111] px-3 py-2 text-center text-[9px] sm:text-[10px] font-black text-root-accent uppercase tracking-wider whitespace-nowrap w-12">{pbb("countryVotes.number")}</th>
-              <th className="sticky top-0 z-10 bg-[#051111] px-3 py-2 text-left text-[9px] sm:text-[10px] font-black text-root-accent uppercase tracking-wider whitespace-nowrap">{pbb("countryVotes.country")}</th>
-              <th className="sticky top-0 z-10 bg-[#051111] px-3 py-2 text-left text-[9px] sm:text-[10px] font-black text-root-accent uppercase tracking-wider whitespace-nowrap">{pbb("countryVotes.flag")}</th>
-              <th className="sticky top-0 z-10 bg-[#051111] px-3 py-2 text-left text-[9px] sm:text-[10px] font-black text-root-accent uppercase tracking-wider whitespace-nowrap">{pbb("countryVotes.vote")}</th>
+              <th className="sticky top-0 z-10 bg-root-canvas px-3 py-2 text-center text-[9px] sm:text-[10px] font-black text-root-accent uppercase tracking-wider whitespace-nowrap w-12">{pbb("countryVotes.number")}</th>
+              <th className="sticky top-0 z-10 bg-root-canvas px-3 py-2 text-left text-[9px] sm:text-[10px] font-black text-root-accent uppercase tracking-wider whitespace-nowrap">{pbb("countryVotes.country")}</th>
+              <th className="sticky top-0 z-10 bg-root-canvas px-3 py-2 text-left text-[9px] sm:text-[10px] font-black text-root-accent uppercase tracking-wider whitespace-nowrap">{pbb("countryVotes.flag")}</th>
+              <th className="sticky top-0 z-10 bg-root-canvas px-3 py-2 text-left text-[9px] sm:text-[10px] font-black text-root-accent uppercase tracking-wider whitespace-nowrap">{pbb("countryVotes.vote")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-root-accent/10">

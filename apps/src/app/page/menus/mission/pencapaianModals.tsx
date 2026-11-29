@@ -2208,7 +2208,7 @@ export function PencapaianContent({ countryDetail, setCountryDetail, currentDate
               key={item.id}
               className={`group flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl transition-all ${
                 item.isReadyToClaim
-                  ? 'bg-[#122A26] border-2 border-emerald-400 shadow-[0_0_15px_rgba(0,255,170,0.2)]'
+                  ? 'bg-root-success/10 border-2 border-root-success shadow-[0_0_15px_rgba(0,255,170,0.2)]'
                   : item.isClaimed
                   ? 'border-emerald-500/30 bg-root-surface/60 opacity-90'
                   : 'bg-root-surface border border-root-accent/20 hover:border-root-accent/50'
@@ -2246,7 +2246,7 @@ export function PencapaianContent({ countryDetail, setCountryDetail, currentDate
 
                 {/* BARIS TARGET & PROGRES (FLEX) */}
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-400/10 border border-amber-400/40 text-amber-300 shrink-0">
+                  <span className="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-400/10 border border-amber-400/40 text-root-warning shrink-0">
                     ({item.currentProgress} / {item.maxProgress})
                   </span>
 
@@ -2272,21 +2272,21 @@ export function PencapaianContent({ countryDetail, setCountryDetail, currentDate
                 {/* BADGES HADIAH USULAN */}
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
                   {item.reward.neo !== undefined && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-400/40 text-blue-200 font-black text-[10px]">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-400/40 text-root-body font-black text-[10px]">
                       <Coins className="h-3 w-3 text-blue-300" />
                       {item.reward.neo.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO
                     </span>
                   )}
 
                   {item.reward.gems !== undefined && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-black text-[10px]">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-root-body font-black text-[10px]">
                       <Gem className="h-3 w-3 text-cyan-300" />
                       {item.reward.gems} Gems
                     </span>
                   )}
 
                   {item.reward.xp !== undefined && (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-400/40 text-purple-200 font-black text-[10px]">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-400/40 text-root-body font-black text-[10px]">
                       <Sparkles className="h-3 w-3 text-purple-300" />
                       +{item.reward.xp} XP
                     </span>

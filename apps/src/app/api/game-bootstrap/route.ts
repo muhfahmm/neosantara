@@ -38,6 +38,19 @@ interface BuildingMetadataRow {
   metadata: Record<string, unknown>;
 }
 
+interface KebijakanSubsidiRow {
+  id: number;
+  item_id: string;
+  name: string;
+  category: string;
+  description: string;
+  is_subsidized_default: number | boolean;
+  budget_cost: number;
+  approval_impact: number;
+  inflation_reduction: number;
+  demo_risk: string;
+}
+
 export async function GET(request: Request) {
   try {
     const cached = getCachedResponse(CACHE_KEY, CACHE_TTL);
@@ -45,7 +58,7 @@ export async function GET(request: Request) {
       return buildCachedApiResponse(request, cached);
     }
 
-    const [relations, embassies, tradeAgreements, buildingRows] = await Promise.all([
+    const [relations, embassies, tradeAgreements, buildingRows, subsidyPolicies] = await Promise.all([
       queryDb<RelationRow[]>(
         'SELECT country_slug, target_country, relation FROM database_hubungan_antar_negara ORDER BY country_id, target_country_id'
       ),
@@ -57,6 +70,9 @@ export async function GET(request: Request) {
       ),
       queryDb<BuildingMetadataRow[]>(
         'SELECT source_file, file_order, entry_key, entry_order, metadata FROM database_building_metadata ORDER BY file_order, entry_order'
+      ),
+      queryDb<KebijakanSubsidiRow[]>(
+        'SELECT id, item_id, name, category, description, is_subsidized_default, budget_cost, approval_impact, inflation_reduction, demo_risk FROM database_kebijakan_subsidi ORDER BY id ASC'
       ),
     ]);
 
@@ -78,6 +94,7 @@ export async function GET(request: Request) {
       embassies,
       tradeAgreements,
       buildingMetadata,
+      subsidyPolicies,
     };
 
     const payload = await setCachedResponse(CACHE_KEY, bundle);

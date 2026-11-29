@@ -58,14 +58,14 @@ export const renderFlag = (iso: string | undefined, altName: string, size: "sm" 
       <span
         role="img"
         aria-label={`Bendera ${altName} tidak tersedia`}
-        className={`${wClass} rounded-sm flex-shrink-0 flex items-center justify-center bg-[#051111] text-[10px]`}
+        className={`${wClass} rounded-sm flex-shrink-0 flex items-center justify-center bg-root-canvas text-[10px]`}
       >
         🏳️
       </span>
     );
   }
   return (
-    <div className={`${wClass} rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-[#051111] relative flex items-center justify-center`}>
+    <div className={`${wClass} rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-root-canvas relative flex items-center justify-center`}>
       <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center text-[10px]">
         🏳️
       </span>
@@ -655,7 +655,7 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
                 </div>
 
                 {/* Info Pengusul & Target */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#051111] p-3.5 rounded-xl border border-root-accent/15">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-root-canvas p-3.5 rounded-xl border border-root-accent/15">
                   <div className="flex items-center gap-3">
                     <span className="text-[10px] font-bold text-root-subtle uppercase">{pbb("common.proposer")}</span>
                     <div className="flex items-center gap-2">
@@ -684,7 +684,7 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
                 </div>
 
                 {/* Info Durasi & Sisa Hari / Cooldown Penghapusan */}
-                <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[11px] font-bold text-root-subtle bg-[#051111] px-3.5 py-2 rounded-lg border border-root-accent/10">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[11px] font-bold text-root-subtle bg-root-canvas px-3.5 py-2 rounded-lg border border-root-accent/10">
                   <span className="text-root-accent">{pbb("common.duration")} {durationLabel(res.duration || '30 Hari')}</span>
                   <span>•</span>
                   {res.status === 'voting' ? (
@@ -749,10 +749,10 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
                         res.status !== 'voting'
                           ? res.userVote === 'yes'
                             ? 'bg-emerald-500/50 text-slate-950 cursor-not-allowed opacity-70'
-                            : 'bg-[#051111]/50 text-emerald-400/40 border border-emerald-500/10 cursor-not-allowed opacity-40'
+                            : 'bg-root-canvas/50 text-emerald-400/40 border border-emerald-500/10 cursor-not-allowed opacity-40'
                           : res.userVote === 'yes'
                             ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/30 cursor-pointer'
-                            : 'bg-[#051111] text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 cursor-pointer'
+                            : 'bg-root-canvas text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 cursor-pointer'
                       }`}
                     >
                       {pbb("common.support")}
@@ -764,10 +764,10 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
                         res.status !== 'voting'
                           ? res.userVote === 'no'
                             ? 'bg-rose-500/50 text-white cursor-not-allowed opacity-70'
-                            : 'bg-[#051111]/50 text-rose-400/40 border border-rose-500/10 cursor-not-allowed opacity-40'
+                            : 'bg-root-canvas/50 text-rose-400/40 border border-rose-500/10 cursor-not-allowed opacity-40'
                           : res.userVote === 'no'
                             ? 'bg-rose-500 text-white shadow-md shadow-rose-500/30 cursor-pointer'
-                            : 'bg-[#051111] text-rose-400 border border-rose-500/30 hover:bg-rose-500/20 cursor-pointer'
+                            : 'bg-root-canvas text-rose-400 border border-rose-500/30 hover:bg-rose-500/20 cursor-pointer'
                       }`}
                     >
                       {pbb("common.reject")}
@@ -779,10 +779,10 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
                         res.status !== 'voting'
                           ? res.userVote === 'abstain'
                             ? 'bg-slate-400/50 text-slate-950 cursor-not-allowed opacity-70'
-                            : 'bg-[#051111]/50 text-slate-400/40 border border-slate-500/10 cursor-not-allowed opacity-40'
+                            : 'bg-root-canvas/50 text-slate-400/40 border border-slate-500/10 cursor-not-allowed opacity-40'
                           : res.userVote === 'abstain'
                             ? 'bg-slate-400 text-slate-950 shadow-md cursor-pointer'
-                            : 'bg-[#051111] text-slate-400 border border-slate-500/30 hover:bg-slate-500/20 cursor-pointer'
+                            : 'bg-root-canvas text-slate-400 border border-slate-500/30 hover:bg-slate-500/20 cursor-pointer'
                       }`}
                     >
                       {pbb("common.abstain")}
@@ -856,7 +856,7 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
                         <div className="flex items-center gap-1"><Clock className="w-4 h-4 text-root-accent" /></div>
                       </button>
                       {isDurationOpen && (
-                        <div className="absolute top-full left-0 right-0 mt-2 bg-[#051111] border border-root-accent/30 rounded-xl shadow-xl z-30 overflow-hidden">
+                        <div className="absolute top-full left-0 right-0 mt-2 bg-root-canvas border border-root-accent/30 rounded-xl shadow-xl z-30 overflow-hidden">
                           {PBB_RESOLUTION_DURATION_OPTIONS.map((dur) => (
                             <button key={dur} onClick={() => { setSelectedDuration(dur); setIsDurationOpen(false); }} className={`w-full px-5 py-3 text-left text-sm font-bold transition-colors cursor-pointer hover:bg-root-accent/10 ${selectedDuration === dur ? 'bg-root-accent/20 text-root-accent' : 'text-root-text'}`}>{durationLabel(dur)}</button>
                           ))}

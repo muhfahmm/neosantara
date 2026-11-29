@@ -77,11 +77,11 @@ export default function AgamaConfirmModal({
                 {t('nav_sosial_budaya_agama.confirmModal.activeEffects') || 'Efek agama yang sedang aktif'}
               </span>
             )}
-            <p className="text-[#00D68F] text-sm font-semibold mt-1 text-center">{bonusText}</p>
+            <p className="text-root-accent text-sm font-semibold mt-1 text-center">{bonusText}</p>
 
             {!isInfoMode && (
               <div className="flex items-center gap-2.5 mt-4 text-sm font-bold text-root-text bg-[#051111] px-4 py-2 rounded-xl border border-root-accent/20">
-                <Coins className="w-4 h-4 text-[#00D68F]" />
+                <Coins className="w-4 h-4 text-root-accent" />
                 <span>{cost.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO</span>
               </div>
             )}
@@ -97,14 +97,14 @@ export default function AgamaConfirmModal({
                 <button
                   type="button"
                   onClick={onInstantChange}
-                  className="flex-1 py-2.5 rounded-xl bg-[#00D68F] hover:bg-[#00C282] text-root-canvas font-extrabold text-xs uppercase shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-root-accent hover:brightness-110 text-root-canvas font-extrabold text-xs uppercase shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {t('nav_sosial_budaya_agama.confirmModal.btnInstant', { cost: cost.toLocaleString('id-ID') }) || 'Seketika'}
                 </button>
                 <button
                   type="button"
                   onClick={onConfirm}
-                  className="flex-1 py-2.5 rounded-xl bg-[#00D68F] hover:bg-[#00C282] text-root-canvas font-extrabold text-xs uppercase shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 py-2.5 rounded-xl bg-root-accent hover:brightness-110 text-root-canvas font-extrabold text-xs uppercase shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {t('nav_sosial_budaya_agama.confirmModal.btnGradual') || 'Ubah'}
                 </button>

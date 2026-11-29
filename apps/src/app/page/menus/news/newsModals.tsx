@@ -357,7 +357,7 @@ export default function TopRightNewsIcon({
               setShowToast(false);
               if (onClick) onClick();
             }}
-            className="flex h-28 w-64 flex-col rounded-xl border-2 border-root-accent bg-root-surface p-2.5 shadow-[0_8px_22px_rgba(0,255,170,0.3)] animate-in fade-in slide-in-from-top-3 duration-300 cursor-pointer hover:bg-[#143030] transition-all group"
+            className="flex h-28 w-64 flex-col rounded-xl border-2 border-root-accent bg-root-surface p-2.5 shadow-[0_8px_22px_rgba(0,255,170,0.3)] animate-in fade-in slide-in-from-top-3 duration-300 cursor-pointer hover:bg-root-surface-hover transition-all group"
           >
             <div className="flex items-center justify-between pb-1.5 border-b border-root-accent/30">
               <span className="text-[10px] font-black text-root-accent uppercase tracking-wider flex items-center gap-1.5">
@@ -372,12 +372,12 @@ export default function TopRightNewsIcon({
                   }
                   setShowToast(false);
                 }}
-                className="text-slate-400 hover:text-white p-0.5 rounded"
+                className="text-root-subtle hover:text-root-text p-0.5 rounded"
                appearance="custom">
                 <X className="w-3.5 h-3.5 text-root-accent" />
               </SharedModalCloseButton>
             </div>
-            <h5 className="mt-1.5 line-clamp-2 whitespace-normal break-words text-[11px] font-bold leading-snug text-white group-hover:text-root-accent transition-colors">
+            <h5 className="mt-1.5 line-clamp-2 whitespace-normal break-words text-[11px] font-bold leading-snug text-root-text group-hover:text-root-accent transition-colors">
               {(() => {
                 const tr = toastNews.type ? t(`side_news.headlines.${toastNews.type}`) : '';
                 return (tr && tr !== `side_news.headlines.${toastNews.type}`)

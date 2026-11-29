@@ -44,21 +44,21 @@ export default function IcbmInsufficientFundsModal({
         </div>
 
         <div className="p-4 sm:p-5 bg-root-surface">
-          <div className="space-y-4 text-sm text-[#D6F5EC]">
+          <div className="space-y-4 text-sm text-root-text">
             <div className="rounded-2xl border border-root-danger/40 bg-root-danger/10 p-4">
-              <p className="text-sm font-bold text-[#FF6B88]">{translate("buildFunds.shortageTitle")}</p>
-              <p className="text-xs text-[#9CC9BD] mt-1">{translate("buildFunds.guidance")}</p>
+              <p className="text-sm font-bold text-root-danger">{translate("buildFunds.shortageTitle")}</p>
+              <p className="text-xs text-root-muted mt-1">{translate("buildFunds.guidance")}</p>
             </div>
             <div className="grid grid-cols-1 gap-2">
               <div className="flex justify-between text-xs font-bold">
-                <span className="text-[#9CC9BD]">{translate("buildFunds.currentBudget")}</span>
+                <span className="text-root-muted">{translate("buildFunds.currentBudget")}</span>
                 <span>{currentBudget.toLocaleString(language, { maximumFractionDigits: 0 })} NEO</span>
               </div>
               <div className="flex justify-between text-xs font-bold">
-                <span className="text-[#9CC9BD]">{translate("buildFunds.buildCost")}</span>
+                <span className="text-root-muted">{translate("buildFunds.buildCost")}</span>
                 <span className="text-root-accent">{requiredBudget.toLocaleString(language, { maximumFractionDigits: 0 })} NEO</span>
               </div>
-              <div className="flex justify-between text-xs font-bold text-[#FF6B88] border-t border-root-danger/20 pt-3">
+              <div className="flex justify-between text-xs font-bold text-root-danger border-t border-root-danger/20 pt-3">
                 <span>{translate("buildFunds.deficit")}</span>
                 <span>-{deficit.toLocaleString(language, { maximumFractionDigits: 0 })} NEO</span>
               </div>
@@ -80,7 +80,7 @@ export default function IcbmInsufficientFundsModal({
 
           <button 
             onClick={onClose} 
-            className="flex-1 py-3 rounded-lg border border-root-danger/50 text-[#FF6B88] font-black text-xs uppercase tracking-wider hover:bg-root-danger/10 active:scale-[0.98] transition-all cursor-pointer"
+            className="flex-1 py-3 rounded-lg border border-root-danger/50 text-root-danger font-black text-xs uppercase tracking-wider hover:bg-root-danger/10 active:scale-[0.98] transition-all cursor-pointer"
           >
             {translate("common.back")}
           </button>

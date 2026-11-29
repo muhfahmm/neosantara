@@ -41,45 +41,45 @@ export function getSatisfactionGrade(score: number, t?: (key: any) => string) {
   if (clamped <= 25) {
     return {
       label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.veryPoor") : "Sangat Buruk",
-      textColor: "text-[#EF4444]", // Merah terang
-      barColor: "bg-[#EF4444]",
-      glowColor: "shadow-[0_0_8px_rgba(239,68,68,0.5)]",
-      badgeBg: "bg-[#EF4444]/15 border-[#EF4444]/30 text-[#EF4444]",
+      textColor: "text-root-danger",
+      barColor: "bg-root-danger",
+      glowColor: "shadow-[0_0_8px_rgba(255,77,106,0.5)]",
+      badgeBg: "bg-root-danger/15 border border-root-danger/30 text-root-danger",
     };
   }
   if (clamped <= 40) {
     return {
       label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.poor") : "Buruk",
-      textColor: "text-[#F43F5E]", // Merah raspberry / rose
-      barColor: "bg-[#E11D48]",
-      glowColor: "shadow-[0_0_8px_rgba(225,29,72,0.5)]",
-      badgeBg: "bg-[#881337]/30 border-[#BE123C]/40 text-[#FB7185]",
+      textColor: "text-root-danger/90",
+      barColor: "bg-root-danger/80",
+      glowColor: "shadow-[0_0_8px_rgba(255,77,106,0.35)]",
+      badgeBg: "bg-root-danger/10 border border-root-danger/25 text-root-danger/90",
     };
   }
   if (clamped <= 65) {
     return {
       label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.neutral") : "Netral",
-      textColor: "text-[#EAB308]", // Kuning emas
-      barColor: "bg-[#EAB308]",
-      glowColor: "shadow-[0_0_8px_rgba(234,179,8,0.5)]",
-      badgeBg: "bg-[#CA8A04]/15 border-[#EAB308]/30 text-[#FACC15]",
+      textColor: "text-root-warning",
+      barColor: "bg-root-warning",
+      glowColor: "shadow-[0_0_8px_rgba(255,184,0,0.5)]",
+      badgeBg: "bg-root-warning/15 border border-root-warning/30 text-root-warning",
     };
   }
   if (clamped <= 80) {
     return {
       label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.good") : "Baik",
-      textColor: "text-[#10B981]", // Hijau emerald
-      barColor: "bg-[#10B981]",
-      glowColor: "shadow-[0_0_8px_rgba(16,185,129,0.5)]",
-      badgeBg: "bg-[#064E3B]/40 border-[#059669]/40 text-[#34D399]",
+      textColor: "text-root-success",
+      barColor: "bg-root-success",
+      glowColor: "shadow-[0_0_8px_rgba(34,197,94,0.5)]",
+      badgeBg: "bg-root-success/15 border border-root-success/30 text-root-success",
     };
   }
   return {
     label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.veryGood") : "Sangat Baik",
-    textColor: "text-root-accent", // Hijau neon / mint
+    textColor: "text-root-accent",
     barColor: "bg-root-accent",
     glowColor: "shadow-[0_0_8px_rgba(0,255,170,0.5)]",
-    badgeBg: "bg-[#064E3B]/60 border-root-accent/40 text-root-accent",
+    badgeBg: "bg-root-accent/15 border border-root-accent/40 text-root-accent",
   };
 }
 
@@ -319,23 +319,23 @@ export default function SpektrumKepuasanSection({
               <Percent className="w-3 h-3 text-root-accent" /> {t("detail_negara_ai.building.spektrumKepuasan.spectrumLegend")}
             </span>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#EF4444]/15 border border-[#EF4444]/30 text-[#EF4444]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-root-danger/15 border border-root-danger/30 text-root-danger">
+                <span className="w-1.5 h-1.5 rounded-full bg-root-danger" />
                 0 - 25: {t("detail_negara_ai.building.spektrumKepuasan.grades.veryPoor")}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#881337]/30 border border-[#BE123C]/40 text-[#FB7185]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E11D48]" />
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-root-danger/10 border border-root-danger/25 text-root-danger/90">
+                <span className="w-1.5 h-1.5 rounded-full bg-root-danger/80" />
                 26 - 40: {t("detail_negara_ai.building.spektrumKepuasan.grades.poor")}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#CA8A04]/15 border border-[#EAB308]/30 text-[#FACC15]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EAB308]" />
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-root-warning/15 border border-root-warning/30 text-root-warning">
+                <span className="w-1.5 h-1.5 rounded-full bg-root-warning" />
                 41 - 65: {t("detail_negara_ai.building.spektrumKepuasan.grades.neutral")}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#064E3B]/40 border border-[#059669]/40 text-[#34D399]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-root-success/15 border border-root-success/30 text-root-success">
+                <span className="w-1.5 h-1.5 rounded-full bg-root-success" />
                 66 - 80: {t("detail_negara_ai.building.spektrumKepuasan.grades.good")}
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#064E3B]/60 border border-root-accent/40 text-root-accent">
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-root-accent/15 border border-root-accent/40 text-root-accent">
                 <span className="w-1.5 h-1.5 rounded-full bg-root-accent" />
                 81 - 100: {t("detail_negara_ai.building.spektrumKepuasan.grades.veryGood")}
               </span>
@@ -367,7 +367,7 @@ export default function SpektrumKepuasanSection({
                     ? "border-rose-500/50"
                     : activeAlert?.tingkat === "SEDANG"
                     ? "border-amber-500/40"
-                    : grade.textColor.includes("00FFAA")
+                    : grade.textColor.includes("root-accent") || grade.textColor.includes("00FFAA")
                     ? "border-root-accent/30 hover:border-root-accent"
                     : grade.textColor.includes("10B981")
                     ? "border-emerald-500/30 hover:border-emerald-400"
@@ -388,7 +388,7 @@ export default function SpektrumKepuasanSection({
                       ? "border-red-500 text-red-400"
                       : activeAlert?.tingkat === "TINGGI"
                       ? "border-rose-500 text-rose-400"
-                      : grade.textColor.includes("00FFAA")
+                      : grade.textColor.includes("root-accent") || grade.textColor.includes("00FFAA")
                       ? "border-root-accent/30 text-root-accent"
                       : grade.textColor.includes("10B981")
                       ? "border-emerald-500/30 text-emerald-400"

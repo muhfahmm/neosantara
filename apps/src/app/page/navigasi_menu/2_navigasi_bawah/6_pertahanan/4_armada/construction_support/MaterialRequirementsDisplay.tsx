@@ -32,7 +32,7 @@ export default function MaterialRequirementsDisplay({
 
   if (!requirements || requirements.length === 0) {
     return (
-      <div className="text-xs text-[#8b7e66]">
+      <div className="text-xs text-root-muted">
         {t("navigation_military_menu.constructionSupport.noMaterialsRequired")}
       </div>
     );
@@ -41,8 +41,8 @@ export default function MaterialRequirementsDisplay({
   // 🔥 COMPACT VIEW - Untuk tampilan singkat di card preview
   if (compactView) {
     return (
-      <div className="bg-[#e4dac3]/20 border border-[#C4B49C]/30 rounded-xl p-3 space-y-2">
-        <div className="text-xs font-bold text-[#5c3c10] uppercase tracking-wider">{t("navigation_military_menu.constructionSupport.materialsRequired")}</div>
+      <div className="bg-root-canvas/60 border border-root-border rounded-xl p-3 space-y-2">
+        <div className="text-xs font-bold text-root-accent uppercase tracking-wider">{t("navigation_military_menu.constructionSupport.materialsRequired")}</div>
         <div className="grid grid-cols-3 gap-2">
           {requirements.slice(0, 3).map((material) => {
             const stock = materialStocks[material.resourceKey] ?? 0;
@@ -52,17 +52,17 @@ export default function MaterialRequirementsDisplay({
               <div
                 key={`${material.resourceKey}-${material.group}`}
                 onClick={() => onMaterialClick?.(material.resourceKey, material.label)}
-                className={`flex flex-col items-center justify-center bg-white/80 border rounded-lg p-2 cursor-pointer hover:border-[#5c3c10]/60 transition-all min-h-[60px] ${
-                  isStockZero ? 'border-red-400 bg-red-50/70' : 'border-[#C4B49C]/30'
+                className={`flex flex-col items-center justify-center bg-root-surface border rounded-lg p-2 cursor-pointer hover:border-root-accent/60 transition-all min-h-[60px] ${
+                  isStockZero ? 'border-root-danger/60 bg-root-danger/10' : 'border-root-border'
                 }`}
               >
-                <div className="font-bold text-[9px] text-center text-[#2e261a]">{material.label}</div>
+                <div className="font-bold text-[9px] text-center text-root-text">{material.label}</div>
                 {material.amount !== undefined && (
-                  <div className="text-[8px] uppercase tracking-[0.1em] text-[#5c3c10] mt-0.5">
+                  <div className="text-[8px] uppercase tracking-[0.1em] text-root-muted mt-0.5">
                     x{material.amount}
                   </div>
                 )}
-                <div className={`text-[9px] font-black mt-0.5 ${isStockZero ? 'text-red-600' : 'text-[#8b7e66]'}`}>
+                <div className={`text-[9px] font-black mt-0.5 ${isStockZero ? 'text-root-danger' : 'text-root-accent'}`}>
                   {stock.toLocaleString(language, { maximumFractionDigits: 2 })}
                 </div>
               </div>
@@ -70,7 +70,7 @@ export default function MaterialRequirementsDisplay({
           })}
         </div>
         {requirements.length > 3 && (
-          <div className="text-[9px] text-[#8b7e66] text-center pt-1 border-t border-[#C4B49C]/20">
+          <div className="text-[9px] text-root-muted text-center pt-1 border-t border-root-border">
             {t("navigation_military_menu.constructionSupport.moreMaterials", { count: requirements.length - 3 })}
           </div>
         )}
@@ -83,10 +83,10 @@ export default function MaterialRequirementsDisplay({
     <div className="space-y-3 text-xs">
       {showToggleButton && (
         <div className="flex items-center justify-between">
-          <div className="font-black uppercase tracking-[0.2em] text-[#5c3c10]">{t("navigation_military_menu.constructionSupport.materialsRequired")}</div>
+          <div className="font-black uppercase tracking-[0.2em] text-root-accent">{t("navigation_military_menu.constructionSupport.materialsRequired")}</div>
           <button
             onClick={() => setShowMaterialGrid(!showMaterialGrid)}
-            className="flex items-center gap-1.5 px-2 py-1 bg-white/80 border border-[#C4B49C]/30 rounded-lg text-[#5c3c10] hover:bg-[#5c3c10]/10 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-2 py-1 bg-root-surface border border-root-border rounded-lg text-root-text hover:bg-root-surface-hover transition-all cursor-pointer"
           >
             {showMaterialGrid ? (
               <>
@@ -117,17 +117,17 @@ export default function MaterialRequirementsDisplay({
               key={`${material.resourceKey}-${material.group}`}
               type="button"
               onClick={() => onMaterialClick?.(material.resourceKey, material.label)}
-              className={`flex flex-col items-center justify-center bg-white/80 border rounded-xl p-2.5 min-h-[50px] cursor-pointer hover:border-[#5c3c10]/60 transition-all ${
-                isStockZero ? 'border-red-400 bg-red-50/70 text-red-800' : 'border-[#C4B49C]/30'
+              className={`flex flex-col items-center justify-center bg-root-surface border rounded-xl p-2.5 min-h-[50px] cursor-pointer hover:border-root-accent/60 transition-all ${
+                isStockZero ? 'border-root-danger/60 bg-root-danger/10 text-root-danger' : 'border-root-border text-root-text'
               }`}
             >
               <div className="font-bold text-[10px] text-center">{material.label}</div>
               {material.amount !== undefined && (
-                <div className="text-[9px] uppercase tracking-[0.15em] text-[#5c3c10] mt-1">
+                <div className="text-[9px] uppercase tracking-[0.15em] text-root-muted mt-1">
                   x{material.amount}
                 </div>
               )}
-              <div className={`text-[10px] font-black mt-0.5 ${isStockZero ? 'text-red-600' : 'text-[#8b7e66]'}`}>
+              <div className={`text-[10px] font-black mt-0.5 ${isStockZero ? 'text-root-danger' : 'text-root-accent'}`}>
                 {stock.toLocaleString(language, { maximumFractionDigits: 2 })}
               </div>
             </button>

@@ -144,8 +144,7 @@
   "sanction": {
     "title": "تأكيد فرض العقوبات",
     "promptPrefix": "فرض عقوبات على",
-    "promptMid": "ستنخفض العلاقات الدبلوماسية عشوائيًا بمقدار",
-    "points": "نقطة",
+    "promptMid": "سيؤدي فرض العقوبات إلى تراجع العلاقات الدبلوماسية مع هذه الدولة",
     "currentNetBalance": "صافي الرصيد الحالي",
     "impactPerSanction": "تأثير كل عقوبة",
     "afterSanctionNetBalance": "صافي الرصيد بعد العقوبة",

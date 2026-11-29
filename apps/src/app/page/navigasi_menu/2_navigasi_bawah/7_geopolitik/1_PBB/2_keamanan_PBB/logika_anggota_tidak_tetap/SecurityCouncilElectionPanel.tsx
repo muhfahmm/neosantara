@@ -41,7 +41,7 @@ const renderCountryFlag = (iso: string, name: string) => {
       : "";
   if (!flagCode) return null;
   return (
-    <div className="w-6 h-4 rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-[#051111] relative flex items-center justify-center">
+    <div className="w-6 h-4 rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-root-canvas relative flex items-center justify-center">
       <Image
         src={`/images/flags/${flagCode}.png`}
         alt={`Bendera ${name}`}
@@ -299,12 +299,12 @@ export default function SecurityCouncilElectionPanel({
           <h4 className="text-sm font-black uppercase tracking-wide text-cyan-300">
             {pbb("election.title")}
           </h4>
-          <p className="mt-1 text-[11px] text-[#8AA4A4]">
+          <p className="mt-1 text-[11px] text-root-muted">
             {pbb("election.activeMembers")}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-lg border border-white/10 bg-[#051111] px-2.5 py-1 text-[10px] font-bold text-[#8AA4A4]">
+          <span className="rounded-lg border border-white/10 bg-root-canvas px-2.5 py-1 text-[10px] font-bold text-root-muted">
             {pbb("election.eligibleVoters")}: {profiledVoterCount}/{TOTAL_VOTERS}
           </span>
           <span className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold uppercase text-cyan-300">
@@ -319,8 +319,8 @@ export default function SecurityCouncilElectionPanel({
         </p>
       </div>
 
-      <details className="rounded-lg border border-white/5 bg-[#051111] px-3 py-2">
-        <summary className="cursor-pointer text-[10px] font-bold uppercase tracking-wide text-[#8AA4A4]">
+      <details className="rounded-lg border border-white/5 bg-root-canvas px-3 py-2">
+        <summary className="cursor-pointer text-[10px] font-bold uppercase tracking-wide text-root-muted">
           {pbb("election.scoreBreakdown")}
         </summary>
         <div className="mt-3 grid grid-cols-2 gap-2 md:grid-cols-5">
@@ -337,7 +337,7 @@ export default function SecurityCouncilElectionPanel({
             </div>
           ))}
         </div>
-        <p className="mt-2 text-[10px] leading-relaxed text-[#789090]">
+        <p className="mt-2 text-[10px] leading-relaxed text-root-muted">
           {pbb("election.contributionNote")}
         </p>
       </details>
@@ -347,7 +347,7 @@ export default function SecurityCouncilElectionPanel({
           {error}
         </p>
       )}
-      {!profilesLoaded && <p className="text-xs text-[#8AA4A4]">{pbb("election.waiting")}</p>}
+      {!profilesLoaded && <p className="text-xs text-root-muted">{pbb("election.waiting")}</p>}
       {profilesLoaded && voters.length !== TOTAL_VOTERS && (
         <p role="alert" className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-2 text-xs text-rose-300">
           {pbb("election.memberCountError", { count: voters.length })}
@@ -394,7 +394,7 @@ export default function SecurityCouncilElectionPanel({
           {nomineeGroups.map(group => group.candidates.length > 0 && (
             <div key={group.key} className="space-y-2">
               {group.title && (
-                <h5 className="text-[10px] font-black uppercase tracking-wide text-[#8AA4A4]">
+                <h5 className="text-[10px] font-black uppercase tracking-wide text-root-muted">
                   {group.title}
                 </h5>
               )}
@@ -405,7 +405,7 @@ export default function SecurityCouncilElectionPanel({
                     ? isWinner
                       ? "border-emerald-400/70 bg-emerald-500/10"
                       : "border-rose-500/60 bg-rose-500/5"
-                    : "border-white/5 bg-[#051111]";
+                    : "border-white/5 bg-root-canvas";
                   return (
                     <div
                       key={candidate.slug}
@@ -421,7 +421,7 @@ export default function SecurityCouncilElectionPanel({
                         >
                           {candidate.name}
                         </p>
-                        <p className="break-words text-[8px] text-[#789090]">
+                        <p className="break-words text-[8px] text-root-muted">
                           {candidate.region} · {pbb("election.score", { score: candidate.score.toFixed(1) })}
                         </p>
                       </div>
@@ -447,7 +447,7 @@ export default function SecurityCouncilElectionPanel({
           <p className="text-[10px] font-black uppercase tracking-wide text-emerald-300">
             {pbb("election.winners", { startYear: election.year + 1, endYear: election.year + 2 })}
           </p>
-          <p className="mt-1 text-xs text-[#D0E0E0]">
+          <p className="mt-1 text-xs text-root-body">
             {latestElection?.winners.join(", ") || pbb("election.savedResults")}
           </p>
           {playerWon && (
@@ -456,7 +456,7 @@ export default function SecurityCouncilElectionPanel({
         </div>
       )}
 
-      <p className="text-[10px] text-[#789090]">{pbb("election.memberDuty")}</p>
+      <p className="text-[10px] text-root-muted">{pbb("election.memberDuty")}</p>
     </section>
   );
 }

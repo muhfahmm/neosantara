@@ -718,13 +718,13 @@ export default function PlayMenuPage() {
                 }
             `}</style>
 
-            <div className="landscape-main-shell relative min-h-screen min-h-[100dvh] bg-[#070b14] flex flex-col items-start justify-center p-4 sm:p-8 md:p-10 lg:p-14 overflow-x-hidden overflow-y-auto font-sans pb-14 pt-[max(1rem,env(safe-area-inset-top))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
+            <div className="landscape-main-shell relative min-h-screen min-h-[100dvh] bg-root-canvas text-root-text flex flex-col items-start justify-center p-4 sm:p-8 md:p-10 lg:p-14 overflow-x-hidden overflow-y-auto font-sans pb-14 pt-[max(1rem,env(safe-area-inset-top))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
 
                 {/* Global grid */}
                 <div
-                    className="absolute inset-0 z-0 pointer-events-none opacity-[0.04]"
+                    className="absolute inset-0 z-0 pointer-events-none opacity-[0.06]"
                     style={{
-                        backgroundImage: 'linear-gradient(rgba(16,185,129,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,0.8) 1px, transparent 1px)',
+                        backgroundImage: 'linear-gradient(var(--root-color-accent, #00FFAA) 1px, transparent 1px), linear-gradient(90deg, var(--root-color-accent, #00FFAA) 1px, transparent 1px)',
                         backgroundSize: '60px 60px',
                     }}
                 />
@@ -733,38 +733,38 @@ export default function PlayMenuPage() {
 
                 {/* Background Orbs */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.05)_0%,transparent_70%)]" />
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,255,170,0.05)_0%,transparent_70%)]" />
                     <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]" />
                     <motion.div
                         animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3], x: [0, 50, 0], y: [0, -50, 0] }}
                         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute top-1/4 left-1/4 w-32 sm:w-40 lg:w-48 h-32 sm:h-40 lg:h-48 bg-emerald-500/10 rounded-full "
+                        className="absolute top-1/4 left-1/4 w-32 sm:w-40 lg:w-48 h-32 sm:h-40 lg:h-48 bg-root-accent/10 rounded-full"
                     />
                     <motion.div
                         animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.4, 0.2], x: [0, -70, 0], y: [0, 60, 0] }}
                         transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-                        className="absolute bottom-1/4 right-1/4 w-36 sm:w-48 lg:w-60 h-36 sm:h-48 lg:h-60 bg-blue-500/10 rounded-full "
+                        className="absolute bottom-1/4 right-1/4 w-36 sm:w-48 lg:w-60 h-36 sm:h-48 lg:h-60 bg-blue-500/10 rounded-full"
                     />
                 </div>
 
                 {/* ============================================
                     TOP STATUS NAVBAR (User Auth & System Status)
                     ============================================ */}
-                <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 md:px-8 py-2 sm:py-3 flex items-center justify-between pointer-events-auto backdrop-blur-md bg-slate-950/70 border-b border-emerald-500/20 shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
+                <header className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 md:px-8 py-2 sm:py-3 flex items-center justify-between pointer-events-auto backdrop-blur-md bg-root-surface/80 border-b border-root-border shadow-[0_4px_20px_rgba(0,0,0,0.5)]">
                     {/* Brand Identifier */}
                     <div className="flex items-center gap-2 sm:gap-3">
-                        <div className="relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30">
-                            <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
-                            <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <div className="relative flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-root-accent/10 border border-root-accent/30">
+                            <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-root-accent" />
+                            <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-root-accent animate-pulse" />
                         </div>
                         <div className="flex flex-col">
                             <div className="flex items-center gap-1.5">
-                                <span className="text-[11px] sm:text-xs font-black tracking-[0.2em] text-white">NEO<span className="text-emerald-400">SANTARA</span></span>
-                                <span className="hidden md:inline-block text-[8px] px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 font-mono font-semibold border border-emerald-500/30">
+                                <span className="text-[11px] sm:text-xs font-black tracking-[0.2em] text-root-text">NEO<span className="text-root-accent">SANTARA</span></span>
+                                <span className="hidden md:inline-block text-[8px] px-1.5 py-0.2 rounded bg-root-accent/20 text-root-accent font-mono font-semibold border border-root-accent/30">
                                     SYS.READY
                                 </span>
                             </div>
-                            <span className="hidden sm:inline-block text-[8px] text-slate-400 tracking-wider font-mono">
+                            <span className="hidden sm:inline-block text-[8px] text-root-muted tracking-wider font-mono">
                                 GEOPOLITICAL COMMAND CONSOLE
                             </span>
                         </div>
@@ -773,34 +773,34 @@ export default function PlayMenuPage() {
                     {/* User Auth Status Bar */}
                     <div className="flex items-center gap-2 sm:gap-3">
                         {isAuthLoading ? (
-                            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-400 text-[10px] sm:text-xs font-mono animate-pulse">
-                                <div className="w-2 h-2 rounded-full bg-slate-500 animate-ping" />
+                            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-root-surface border border-root-border text-root-muted text-[10px] sm:text-xs font-mono animate-pulse">
+                                <div className="w-2 h-2 rounded-full bg-root-muted animate-ping" />
                                 <span>MEMERIKSA SESI...</span>
                             </div>
                         ) : currentUser ? (
                             <div className="flex items-center gap-2 sm:gap-3">
                                 {/* User Info Card */}
-                                <div className="flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+                                <div className="flex items-center gap-2 sm:gap-2.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-root-surface border border-root-accent/30 shadow-[0_0_15px_rgba(0,255,170,0.1)]">
                                     {currentUser.photoURL ? (
                                         <img
                                             src={currentUser.photoURL}
                                             alt={currentUser.displayName || 'Akun'}
-                                            className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-emerald-400/50 object-cover"
+                                            className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-root-accent/50 object-cover"
                                         />
                                     ) : (
-                                        <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center">
-                                            <UserIcon className="w-3 h-3 text-emerald-400" />
+                                        <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-root-accent/20 border border-root-accent/50 flex items-center justify-center">
+                                            <UserIcon className="w-3 h-3 text-root-accent" />
                                         </div>
                                     )}
                                     <div className="flex flex-col text-left max-w-[120px] sm:max-w-[180px]">
                                         <div className="flex items-center gap-1.5">
-                                            <span className="text-[10px] sm:text-xs font-bold text-slate-100 truncate">
+                                            <span className="text-[10px] sm:text-xs font-bold text-root-text truncate">
                                                 {currentUser.displayName || currentUser.email?.split('@')[0] || 'Komandan'}
                                             </span>
-                                            <span className="hidden sm:inline-flex w-1.5 h-1.5 rounded-full bg-emerald-400" title="Terhubung" />
+                                            <span className="hidden sm:inline-flex w-1.5 h-1.5 rounded-full bg-root-accent" title="Terhubung" />
                                         </div>
-                                        <span className="text-[8px] text-emerald-400/90 font-mono tracking-wider flex items-center gap-1 truncate">
-                                            <CheckCircle2 className="w-2.5 h-2.5 text-emerald-400 shrink-0" />
+                                        <span className="text-[8px] text-root-accent font-mono tracking-wider flex items-center gap-1 truncate">
+                                            <CheckCircle2 className="w-2.5 h-2.5 text-root-accent shrink-0" />
                                             TERHUBUNG (GOOGLE)
                                         </span>
                                     </div>
@@ -815,23 +815,23 @@ export default function PlayMenuPage() {
                                         }
                                     }}
                                     title="Keluar Akun"
-                                    className="p-1.5 sm:p-2 rounded-lg bg-white/5 hover:bg-rose-500/20 active:bg-rose-500/30 border border-white/10 hover:border-rose-500/40 text-slate-400 hover:text-rose-300 transition-all duration-200 cursor-pointer flex items-center justify-center"
+                                    className="p-1.5 sm:p-2 rounded-lg bg-root-surface hover:bg-root-danger/20 active:bg-root-danger/30 border border-root-border hover:border-root-danger/40 text-root-muted hover:text-root-danger transition-all duration-200 cursor-pointer flex items-center justify-center"
                                 >
                                     <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                                 </button>
                             </div>
                         ) : (
                             <div className="flex items-center gap-2">
-                                <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[9px] font-mono">
-                                    <AlertCircle className="w-3 h-3 text-amber-400" />
+                                <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-root-warning/10 border border-root-warning/20 text-root-warning text-[9px] font-mono">
+                                    <AlertCircle className="w-3 h-3 text-root-warning" />
                                     <span>BELUM LOGIN (FITUR CLOUD SAVE TERKUNCI)</span>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setIsAuthModalOpen(true)}
-                                    className="group relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 active:bg-emerald-500/35 border border-emerald-500/40 hover:border-emerald-400 text-emerald-300 hover:text-emerald-100 font-bold text-[10px] sm:text-xs tracking-wider transition-all duration-200 shadow-[0_0_15px_rgba(16,185,129,0.15)] cursor-pointer"
+                                    className="group relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-root-accent/15 hover:bg-root-accent/25 active:bg-root-accent/35 border border-root-accent/40 hover:border-root-accent text-root-accent hover:brightness-110 font-bold text-[10px] sm:text-xs tracking-wider transition-all duration-200 shadow-[0_0_15px_rgba(0,255,170,0.15)] cursor-pointer"
                                 >
-                                    <LogIn className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
+                                    <LogIn className="w-3.5 h-3.5 text-root-accent group-hover:scale-110 transition-transform" />
                                     <span>LOGIN GOOGLE</span>
                                 </button>
                             </div>
@@ -910,8 +910,8 @@ export default function PlayMenuPage() {
 
                                 const btnClass = `
                                     group relative w-full min-h-[46px] flex items-center gap-2.5 lg:gap-3 pl-3 pr-2 py-2 sm:py-2.5 lg:py-3 rounded-lg sm:rounded-xl
-                                    bg-white/5 border border-white/10 transition-all duration-300
-                                    hover:bg-white/10 hover:border-white/20 active:bg-white/15 active:scale-[0.98]
+                                    bg-root-surface/90 border border-root-border transition-all duration-300
+                                    hover:bg-root-surface-hover hover:border-root-accent/40 active:bg-root-canvas active:scale-[0.98]
                                     overflow-hidden cursor-pointer text-left select-none touch-manipulation
                                 `;
 

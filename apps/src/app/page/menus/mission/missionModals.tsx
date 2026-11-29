@@ -1887,10 +1887,10 @@ export default function MissionModals({
               {previousClaimableCards.length > 0 && (
                 <section className="space-y-2 rounded-xl border border-emerald-400/30 bg-emerald-500/5 p-3">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-[11px] font-black uppercase tracking-wide text-emerald-300">
+                    <h3 className="text-[11px] font-black uppercase tracking-wide text-root-success">
                       {t('side_misi.previousRewards')}
                     </h3>
-                    <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-black text-emerald-200">
+                    <span className="rounded-full border border-root-success/30 bg-root-success/10 px-2 py-0.5 text-[10px] font-black text-root-success">
                       {previousClaimableCards.length} {t('side_misi.unclaimed')}
                     </span>
                   </div>
@@ -1904,7 +1904,7 @@ export default function MissionModals({
                       >
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-root-text">{getLocalizedMissionTitle(card, t)}</p>
-                          <p className="mt-1 text-[10px] font-semibold text-emerald-200">
+                          <p className="mt-1 text-[10px] font-semibold text-root-body">
                             {badges.neo !== undefined && `${badges.neo.toLocaleString('id-ID')} NEO`}
                             {badges.sda && ` · ${badges.sda.amount.toLocaleString('id-ID')} ${t(`side_reward.items.${badges.sda.productKey}`) || formatProductionProductName(badges.sda.productKey)}`}
                             {` · ${badges.diamond} Gems`}
@@ -1937,9 +1937,9 @@ export default function MissionModals({
                     key={card.id}
                     className={`group flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-xl transition-all ${
                       isClaimable
-                        ? 'bg-[#122A26] border-2 border-emerald-400 shadow-[0_0_15px_rgba(0,255,170,0.2)]'
+                        ? 'bg-root-success/10 border-2 border-root-success shadow-[0_0_15px_rgba(0,255,170,0.2)]'
                         : isActiveThis
-                        ? 'bg-[#152824] border border-root-accent/50'
+                        ? 'bg-root-accent/10 border border-root-accent/50'
                         : 'bg-root-surface border border-root-accent/20 hover:border-root-accent/50'
                     }`}
                   >
@@ -1987,25 +1987,25 @@ export default function MissionModals({
 
 
                         {badges.neo !== undefined && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-400/40 text-blue-200 font-black text-[10px]">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-blue-500/15 border border-blue-400/40 text-root-body font-black text-[10px]">
                             <Coins className="h-3 w-3 text-blue-300" />
                             {badges.neo.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO
                           </span>
                         )}
 
                         {badges.sda && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-400/40 text-orange-200 font-black text-[10px]">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-orange-500/15 border border-orange-400/40 text-root-body font-black text-[10px]">
                             <Package className="h-3 w-3 text-orange-300" />
                             {badges.sda.amount.toLocaleString('id-ID', { maximumFractionDigits: 2 })} {t(`side_reward.items.${badges.sda.productKey}`) || formatProductionProductName(badges.sda.productKey)}
                           </span>
                         )}
 
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 font-black text-[10px]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-root-body font-black text-[10px]">
                           <Gem className="h-3 w-3 text-cyan-300" />
                           {badges.diamond} Gems
                         </span>
 
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-400/40 text-purple-200 font-black text-[10px]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-400/40 text-root-body font-black text-[10px]">
                           <Sparkles className="h-3 w-3 text-purple-300" />
                           +{badges.xp} XP
                         </span>

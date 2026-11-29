@@ -56,14 +56,14 @@ export function ConfirmRestartModal({ isOpen, onClose, onConfirm }: ConfirmResta
                         <button 
                             type="button" 
                             onClick={onClose} 
-                            className="rounded border border-root-accent/30 px-5 py-2.5 text-xs font-bold text-root-text hover:bg-root-accent/10 transition-colors cursor-pointer"
+                            className="rounded border border-root-border bg-root-surface px-5 py-2.5 text-xs font-bold text-root-text hover:bg-root-surface-hover transition-colors cursor-pointer"
                         >
                             {t('paused_menu.restartModal.cancelButton')}
                         </button>
                         <button 
                             type="button" 
                             onClick={() => { onConfirm(); onClose(); }} 
-                            className="rounded border border-amber-500 bg-amber-500/25 px-5 py-2.5 text-xs font-extrabold text-amber-300 hover:bg-amber-500/40 transition-colors cursor-pointer"
+                            className="rounded border border-root-warning/80 bg-root-warning/25 px-5 py-2.5 text-xs font-extrabold text-root-warning hover:bg-root-warning/40 transition-colors cursor-pointer"
                         >
                             {t('paused_menu.restartModal.confirmButton')}
                         </button>
