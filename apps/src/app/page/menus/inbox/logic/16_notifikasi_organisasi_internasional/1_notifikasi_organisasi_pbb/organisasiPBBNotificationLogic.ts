@@ -2,9 +2,9 @@ import type { OrgApplication, OrgApplicationResolution } from "@/app/page/naviga
 import { createOrganizationMembershipNotification } from "../organizationMembershipNotificationLogic";
 
 export function createPBBMembershipNotification(
-  application: OrgApplication,
-  outcome: OrgApplicationResolution,
-  evaluatedDate: string
+ application: OrgApplication,
+ outcome: OrgApplicationResolution,
+ evaluatedDate: string
 ) {
-  return createOrganizationMembershipNotification(application, outcome, evaluatedDate, "pbb");
+ return createOrganizationMembershipNotification(application, outcome, evaluatedDate, "pbb");
 }

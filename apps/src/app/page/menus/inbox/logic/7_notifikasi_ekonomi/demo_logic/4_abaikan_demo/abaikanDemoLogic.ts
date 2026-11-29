@@ -2,14 +2,14 @@ import { DemonstrasiNotification } from '../demonstrasiEkonomiLogic';
 import { getDefaultInboxText } from '../../../notificationMessage';
 
 export interface AbaikanDemoResult {
-  success: boolean;
-  message: string;
-  messageKey: string;
-  updatedNotification: DemonstrasiNotification;
+ success: boolean;
+ message: string;
+ messageKey: string;
+ updatedNotification: DemonstrasiNotification;
 }
 
 export const ABAIKAN_DAILY_KEPUASAN_DECAY = 1; // -1 per hari per demo yang diabaikan
-export const ABAIKAN_DAILY_RATING_DECAY = 1;   // -1 per hari per demo yang diabaikan
+export const ABAIKAN_DAILY_RATING_DECAY = 1; // -1 per hari per demo yang diabaikan
 
 /**
  * Logika Mengabaikan Demo:
@@ -18,20 +18,20 @@ export const ABAIKAN_DAILY_RATING_DECAY = 1;   // -1 per hari per demo yang diab
  * - Notifikasi tetap ada di Inbox
  */
 export function executeAbaikanDemo(
-  notification: DemonstrasiNotification
+ notification: DemonstrasiNotification
 ): AbaikanDemoResult {
-  const updatedNotification: DemonstrasiNotification = {
-    ...notification,
-    demo_status: 'ignored',
-  };
-  const messageKey = 'side_inbox.demo.actions.ignored';
+ const updatedNotification: DemonstrasiNotification = {
+ ...notification,
+ demo_status: 'ignored',
+ };
+ const messageKey = 'side_inbox.demo.actions.ignored';
 
-  return {
-    success: true,
-    message: getDefaultInboxText(messageKey),
-    messageKey,
-    updatedNotification,
-  };
+ return {
+ success: true,
+ message: getDefaultInboxText(messageKey),
+ messageKey,
+ updatedNotification,
+ };
 }
 
 /**
@@ -41,13 +41,13 @@ export function executeAbaikanDemo(
  * - Jika Peringkat Presiden mencapai 0 (<= 1), game over kudeta akan terpicu oleh sistem simulasi.
  */
 export function calculateDailyIgnoredDemoPenalties(
-  ignoredDemoCount: number
+ ignoredDemoCount: number
 ): {
-  dailyKepuasanPenalty: number;
-  dailyRatingPenalty: number;
+ dailyKepuasanPenalty: number;
+ dailyRatingPenalty: number;
 } {
-  return {
-    dailyKepuasanPenalty: ignoredDemoCount * ABAIKAN_DAILY_KEPUASAN_DECAY,
-    dailyRatingPenalty: ignoredDemoCount * ABAIKAN_DAILY_RATING_DECAY,
-  };
+ return {
+ dailyKepuasanPenalty: ignoredDemoCount * ABAIKAN_DAILY_KEPUASAN_DECAY,
+ dailyRatingPenalty: ignoredDemoCount * ABAIKAN_DAILY_RATING_DECAY,
+ };
 }

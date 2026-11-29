@@ -9,6 +9,63 @@ import NotebookModalWrapper from '@/app/page/navigasi_menu/2_navigasi_bawah/Note
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import { useViewportMode } from '@/app/hooks/useViewportMode';
 import { getIsoForCountryName } from '@/app/page/navigasi_menu/2_navigasi_bawah/7_geopolitik/1_PBB/pbbCountryIso';
+import { COUNTRIES_DATA } from '@/app/page/map_system/map-data';
+
+function resolveNotificationForeignCountryIso(notif: any): string | null {
+  if (!notif) return null;
+
+  // 1. Cek langsung properti entitas negara asing / rekanan bilateral
+  const directCandidates = [
+    notif.partnerCountry,
+    notif.partnerName,
+    notif.partner,
+    notif.mitra,
+    notif.attackerCountry,
+    notif.alliedCountry,
+    notif.proposerCountry,
+    notif.targetCountry,
+    notif.countryName,
+    notif.testerCountry,
+    notif.senderParams?.partner,
+    notif.senderParams?.attacker,
+    notif.senderParams?.target,
+    notif.senderParams?.proposer,
+    notif.titleParams?.partner,
+    notif.titleParams?.attacker,
+    notif.titleParams?.target,
+    notif.titleParams?.proposer,
+  ];
+
+  for (const candidate of directCandidates) {
+    if (typeof candidate === 'string' && candidate.trim()) {
+      const clean = candidate.trim();
+      const lower = clean.toLowerCase();
+      if (!['mitra', 'target', 'pemerintah', 'un', 'pbb', 'indonesia'].includes(lower)) {
+        const iso = getIsoForCountryName(clean);
+        if (iso && iso !== 'un') return iso;
+      }
+    }
+  }
+
+  // 2. Jika pengirim (sender) atau judul mengandung nama negara (cth: "Delegasi Ekonomi Pakistan")
+  const textToScan = `${notif.sender || ''} ${notif.title || ''}`;
+  if (textToScan && Array.isArray(COUNTRIES_DATA)) {
+    const cleanScan = textToScan.toLowerCase();
+    for (const c of COUNTRIES_DATA) {
+      const cName = c.country?.trim();
+      if (cName && cName.length >= 4) {
+        const lowerName = cName.toLowerCase();
+        // Cek kecocokan kata utuh atau substring jelas
+        if (cleanScan.includes(lowerName)) {
+          const iso = getIsoForCountryName(cName);
+          if (iso && iso !== 'un') return iso;
+        }
+      }
+    }
+  }
+
+  return null;
+}
 import { NotificationMessage } from './logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic';
 import KepuasanNotification from './logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanNotification';
 import PeringkatNotification from './logic/1_notifikasi_kepuasan_dan_peringkat/2_peringkat/peringkatNotification';
@@ -265,7 +322,7 @@ export default function TopLeftIcon({
   const isLandscapePhone = viewportMode === 'landscapePhone';
   const isPortraitPhone = viewportMode === 'portraitPhone';
   const isMobile = isLandscapePhone || isPortraitPhone;
-  const isToastBlocked = isOpen || isWarAnalysisActive;
+  const isToastBlocked = isWarAnalysisActive;
   const orderedNotifications = useMemo(() => {
     return [...visibleNotifications].sort((first, second) => {
       const firstArrivalDate = first.diplomacyArrivalDate;
@@ -850,15 +907,19 @@ export default function TopLeftIcon({
                     <div className="flex-1 overflow-y-auto custom-scrollbar p-2 sm:p-2.5 space-y-1.5">
                       {orderedNotifications.map((notif) => {
                         const isSelected = selectedNotification?.id === notif.id;
-                        const senderCountry = String((notif as any).partnerCountry || (notif as any).proposerCountry || notif.sender || 'Pemerintah');
-                        const notifSender = getInboxNotificationSender(notif, t) || senderCountry;
-                        const countryIso = getIsoForCountryName(senderCountry);
+                        const notifSender = getInboxNotificationSender(notif, t) || notif.sender || 'Pemerintah';
+                        const countryIso = resolveNotificationForeignCountryIso(notif);
                         const isUrgent = notif.title?.toLowerCase().includes('peringatan') || notif.title?.toLowerCase().includes('krisis') || notif.title?.toLowerCase().includes('diserang');
 
                         return (
                           <div
                             key={notif.id}
-                            onClick={() => setSelectedNotificationId(notif.id)}
+                            onClick={() => {
+                              setSelectedNotificationId(notif.id);
+                              if (!notif.isRead) {
+                                notif.isRead = true;
+                              }
+                            }}
                             className={`group relative rounded-xl p-2.5 sm:p-3 transition-all cursor-pointer border flex items-center gap-2.5 sm:gap-3 ${isSelected
                                 ? 'bg-root-accent/15 border-root-accent shadow-[0_0_12px_rgba(0,255,170,0.2)]'
                                 : 'bg-root-surface/60 border-root-accent/15 hover:bg-root-surface hover:border-root-accent/40'

@@ -11525,8 +11525,6 @@ export default function MapPage() {
                     setMissionModalOpen(false);
                     setShopModalOpen(false);
                     setActiveMenu("");
-                    // Mark all notifications as read when opening inbox
-                    setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
                 }}
                 isOpen={inboxModalOpen}
                 isMenuButtonHidden={researchMainPageOpen}
