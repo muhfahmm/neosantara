@@ -75,6 +75,7 @@ interface ModalProps {
   prefetchedAllCountries?: any[];
   inboxNotifications?: NotificationMessage[];
   onRemoveInboxNotification?: (notificationId: string) => void;
+  onOpenCountryDetail?: (countryName: string) => void;
 }
 
 export interface TradeHistoryItem {
@@ -162,7 +163,8 @@ export default function PerdaganganModal({
   resetTrigger,
   prefetchedAllCountries,
   inboxNotifications = [],
-  onRemoveInboxNotification
+  onRemoveInboxNotification,
+  onOpenCountryDetail
 }: ModalProps) {
   const { language, t } = useLanguage();
   const [historyFilter, setHistoryFilter] = useState<"semua" | "jual" | "beli">("semua");
@@ -1213,6 +1215,7 @@ export default function PerdaganganModal({
         onOpenBeli={openBeliModals}
         onOpenJual={openJualModals}
         onRemovePartner={handleRemovePartner}
+        onOpenCountryDetail={onOpenCountryDetail}
         currentUserCountry={countryName}
         countryDetail={countryDetail}
         onAddPartner={(name, region) => {

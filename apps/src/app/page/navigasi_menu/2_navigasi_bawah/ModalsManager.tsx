@@ -571,6 +571,7 @@ function ModalsManager({
           prefetchedAllCountries={prefetchedAllCountries || undefined}
           inboxNotifications={notifications}
           onRemoveInboxNotification={onRemoveNotification}
+          onOpenCountryDetail={onOpenCountryDetail}
         />
       );
     case "Menu:Pajak":

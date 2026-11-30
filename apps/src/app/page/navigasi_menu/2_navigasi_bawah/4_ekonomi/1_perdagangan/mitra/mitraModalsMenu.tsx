@@ -29,6 +29,7 @@ interface MitraModalsMenuProps {
   partners: TradePartner[];
   onOpenBeli?: (partner: TradePartner) => void;
   onOpenJual?: (partner: TradePartner) => void;
+  onOpenCountryDetail?: (countryName: string) => void;
   onRemovePartner?: (partnerId: number) => void;
   onAddPartner?: (countryName: string, region: string) => void;
   currentUserCountry?: string;
@@ -41,6 +42,7 @@ export default function MitraModalsMenu({
   partners,
   onOpenBeli,
   onOpenJual,
+  onOpenCountryDetail,
   onRemovePartner,
   onAddPartner,
   currentUserCountry = "Amerika serikat",
@@ -70,6 +72,11 @@ export default function MitraModalsMenu({
   const handleJual = (partner: TradePartner) => {
     setIsDetailOpen(false);
     if (onOpenJual) onOpenJual(partner);
+  };
+
+  const handleOpenCountryDetail = (partner: TradePartner) => {
+    onClose();
+    onOpenCountryDetail?.(partner.nama_negara);
   };
 
   return (
@@ -170,7 +177,15 @@ export default function MitraModalsMenu({
                           >
                             {t("navigation_economy_trade.partners.remove")}
                           </button>
-                          <ChevronRight className="h-4 w-4 text-root-subtle group-hover:text-root-accent group-hover:translate-x-0.5 transition-all" />
+                          <button
+                            type="button"
+                            aria-label={`${t("navigation_economy_trade.partners.title")}: ${getLocalizedCountryName(partner.nama_negara, language)}`}
+                            title={getLocalizedCountryName(partner.nama_negara, language)}
+                            onClick={() => handleOpenCountryDetail(partner)}
+                            className="rounded p-1 text-root-subtle hover:text-root-accent transition-all cursor-pointer"
+                          >
+                            <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                          </button>
                         </div>
                       </div>
                     </div>
