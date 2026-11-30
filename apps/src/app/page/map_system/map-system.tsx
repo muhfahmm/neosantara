@@ -1796,10 +1796,13 @@ export default function MapPage() {
     const simulationMonthString = simulationDateString.slice(0, 7);
     const updateDiplomacyVersionRef = useRef(0);
 
-    const updateDiplomacyMapColors = useCallback((immediate: boolean = false) => {
+    const updateDiplomacyMapColors = useCallback((
+        immediate: boolean = false,
+        diplomacyActive: boolean = isDiplomacyMapActive
+    ) => {
         if (typeof window === 'undefined') return;
         const gameWindow = window as any;
-        const showDiplomacyMap = isDiplomacyMapActive && !isMenuModalOpen;
+        const showDiplomacyMap = diplomacyActive && !isMenuModalOpen;
         gameWindow.neosantara_diplomacy_map_active = showDiplomacyMap;
 
         if (!showDiplomacyMap) {
@@ -1864,6 +1867,8 @@ export default function MapPage() {
         gameWindow.neosantara_diplomacy_map_feature_colors = featureColors;
         window.dispatchEvent(new Event(immediate ? 'map_feature_colors_now' : 'map_feature_colors_dirty'));
     }, [isDiplomacyMapActive, isMenuModalOpen, playerCountryName, simulationMonthString, currentDate]);
+    const updateDiplomacyMapColorsRef = useRef(updateDiplomacyMapColors);
+    updateDiplomacyMapColorsRef.current = updateDiplomacyMapColors;
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
@@ -1909,66 +1914,8 @@ export default function MapPage() {
     const handleTopNavSelect = useCallback((view: 'map' | 'diplomacy') => {
         const nextDiplomacyActive = view === 'diplomacy';
         setIsDiplomacyMapActive(nextDiplomacyActive);
-
-        if (typeof window !== 'undefined') {
-            const gameWindow = window as any;
-            const showDiplomacyMap = nextDiplomacyActive && !isMenuModalOpen;
-            gameWindow.neosantara_diplomacy_map_active = showDiplomacyMap;
-
-            if (!showDiplomacyMap) {
-                gameWindow.neosantara_diplomacy_map_colors = {};
-                gameWindow.neosantara_diplomacy_map_feature_colors = [];
-                window.dispatchEvent(new Event('map_feature_colors_now'));
-            } else {
-                const features = gameWindow.neosantara_world_geojson_features;
-                if (Array.isArray(features)) {
-                    if (!cachedFeatureCountryMap || cachedFeatureCountryMap.length !== features.length) {
-                        buildFeatureCountryCache(features);
-                    }
-                    const cacheKey = `${playerCountryName}|${simulationMonthString}`;
-                    const cached = relationColorCache.get(cacheKey);
-                    if (cached) {
-                        gameWindow.neosantara_diplomacy_map_colors = cached.colors;
-                        gameWindow.neosantara_diplomacy_map_feature_colors = cached.featureColors;
-                        window.dispatchEvent(new Event('map_feature_colors_now'));
-                    } else {
-                        // Fast synchronous computation using pre-cached feature map
-                        const featureToCountry = cachedFeatureCountryMap || [];
-                        const featureKeys = cachedFeatureKeysMap || [];
-                        const colors: Record<string, string> = {};
-                        const featureColors: Array<string | undefined> = new Array(features.length);
-                        const countryColorMap = new Map<string, string>();
-
-                        for (let i = 0; i < featureToCountry.length; i++) {
-                            const country = featureToCountry[i];
-                            if (!country) {
-                                featureColors[i] = undefined;
-                                continue;
-                            }
-                            let color = countryColorMap.get(country.country);
-                            if (!color) {
-                                const relation = getRelationValue(playerCountryName, country.country, currentDate);
-                                color = getRelationColor(relation);
-                                countryColorMap.set(country.country, color);
-                            }
-                            featureColors[i] = color;
-                            const keys = featureKeys[i];
-                            if (keys) {
-                                for (let k = 0; k < keys.length; k++) {
-                                    colors[keys[k]] = color;
-                                }
-                            }
-                        }
-
-                        relationColorCache.set(cacheKey, { colors, featureColors });
-                        gameWindow.neosantara_diplomacy_map_colors = colors;
-                        gameWindow.neosantara_diplomacy_map_feature_colors = featureColors;
-                        window.dispatchEvent(new Event('map_feature_colors_now'));
-                    }
-                }
-            }
-        }
-    }, [isMenuModalOpen, playerCountryName, simulationMonthString, currentDate]);
+        updateDiplomacyMapColorsRef.current(true, nextDiplomacyActive);
+    }, []);
     const openInbox = useCallback(() => {
         setHasilBubarkanState(prev => ({ ...prev, isOpen: false }));
         setInboxModalOpen(true);
@@ -10877,6 +10824,7 @@ export default function MapPage() {
                     loadMapEngineWasm(),
                     loadWorldGeojson()
                 ]);
+                if (isDisposed) return;
 
                 if (typeof window !== 'undefined') {
                     const features = (window as any).neosantara_world_geojson_features;
@@ -11065,6 +11013,7 @@ export default function MapPage() {
                         };
                     });
                 await ensureSharedMapEngineInitialized("map-canvas", allMapCities);
+                if (isDisposed) return;
                 set_map_horizontal_wrap?.(true);
                 wasmModule.set_capitals_on_map(getCapitalFlagsForCurrentTerritories());
                 const initialCityOwners = (window as Window & {
@@ -11122,6 +11071,8 @@ export default function MapPage() {
                 addManagedListener('map_territory_color_updated', scheduleFeatureColorSync);
                 addManagedListener('neosantara:map-pan-ended', resumeFeatureColorSync);
                 addManagedListener('neosantara:time-controller-idle', resumeFeatureColorSync);
+                // Reapply colors if diplomacy mode was selected while the map engine was loading.
+                updateDiplomacyMapColorsRef.current(true);
 
                 // Highlight and center player country if present
                 if (typeof window !== 'undefined') {
@@ -11155,6 +11106,7 @@ export default function MapPage() {
 
         return () => {
             isDisposed = true;
+            hasInitRef.current = false;
             if (featureColorSyncTimer !== null) {
                 window.clearTimeout(featureColorSyncTimer);
                 featureColorSyncTimer = null;

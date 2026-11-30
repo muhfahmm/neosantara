@@ -57,7 +57,10 @@ export function resetSharedMapFeatureColors(): void {
   win.neosantara_diplomacy_map_active = false;
   win.neosantara_diplomacy_map_colors = {};
   win.neosantara_diplomacy_map_feature_colors = [];
-  win.__neosantara_wasm?.set_feature_colors_on_map?.([], false);
+  const featureCount = Array.isArray(win.neosantara_world_geojson_features)
+    ? win.neosantara_world_geojson_features.length
+    : 0;
+  win.__neosantara_wasm?.set_feature_colors_on_map?.(Array(featureCount).fill(null), false);
   window.dispatchEvent(new Event('map_feature_colors_now'));
 }
 

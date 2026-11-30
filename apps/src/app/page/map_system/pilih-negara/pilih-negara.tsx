@@ -1,7 +1,8 @@
 'use client';
 import { gameStateStorage } from '@/app/logic/gameStateStorage';
 
-import { Layers } from "lucide-react";
+import { getRelationColor } from '@/app/logic/relationTiers';
+import { Layers, Smile } from "lucide-react";
 import { clearPendingGameSave } from '@/app/logic/pendingGameSave';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -40,6 +41,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import { getRelationValue } from '../../../../../../json/4_database_hubungan_antar_negara/relationsRegistry';
 import { COUNTRIES_DATA, CAPITALS_DATA } from '../map-data';
 import { countryPaths } from '../mapDataAssets';
 import {
@@ -124,6 +126,8 @@ export default function PilihNegaraPage() {
   const [wasmModule, setWasmModule] = useState<any>(null);
   const wasmModuleRef = useRef<any>(null);
   const [countryDetail, setCountryDetail] = useState<any>(null);
+  const [isDiplomacyMapActive, setIsDiplomacyMapActive] = useState(false);
+  const [relationDataRevision, setRelationDataRevision] = useState(0);
   const dragStartPosRef = useRef<{ x: number; y: number } | null>(null);
   const canvasHostRef = useRef<HTMLDivElement | null>(null);
   // Ref untuk menyimpan ISO negara yang diklik dari peta (fix bug klik pertama)
@@ -194,7 +198,7 @@ export default function PilihNegaraPage() {
 
         if (reused) {
           mod.set_show_province_borders_on_map?.(false);
-          mod.set_feature_colors_on_map?.([], false);
+          resetSharedMapFeatureColors();
           mod.set_capitals_on_map?.(CAPITALS_DATA);
         }
 
@@ -406,6 +410,76 @@ export default function PilihNegaraPage() {
   // Ambil data negara yang sedang dipilih untuk kalkulasi income & outcome
   const currentCountry = hasInteracted ? filteredCountries[currentIndex] : null;
 
+  useEffect(() => {
+    const mapModule = wasmModuleRef.current;
+    if (!mapModule?.set_feature_colors_on_map) return;
+
+    const mapWindow = window as Window & {
+      neosantara_world_geojson_features?: Array<{ properties?: Record<string, unknown> }>;
+    };
+    const features = mapWindow.neosantara_world_geojson_features;
+
+    if (!isDiplomacyMapActive || !currentCountry) {
+      mapModule.set_feature_colors_on_map(
+        Array.isArray(features) ? Array(features.length).fill(null) : [],
+        false
+      );
+      return;
+    }
+
+    if (!Array.isArray(features)) return;
+
+    const normalizeKey = (value: unknown) =>
+      String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+    const featureColors = features.map(feature => {
+      const properties = feature.properties;
+      if (!properties) return null;
+
+      const isoKeys = [
+        properties.ISO_A2,
+        properties.ISO_A2_EH,
+        properties.ISO_A3,
+        properties.ISO_A3_EH,
+      ].map(normalizeKey).filter(Boolean);
+      const nameKeys = [
+        properties.NAME,
+        properties.ADMIN,
+        properties.NAME_LONG,
+        properties.GEOUNIT,
+        properties.NAME_ID,
+        properties.NAME_EN,
+        properties.NAME_IND,
+      ].map(normalizeKey).filter(Boolean);
+
+      const country = COUNTRIES_DATA.find(candidate => {
+        const countryIso = normalizeKey(candidate.iso);
+        const countryName = normalizeKey(candidate.country);
+        return isoKeys.includes(countryIso) ||
+          nameKeys.includes(countryName) ||
+          nameKeys.some(name => name.length > 4 && countryName.length > 4 &&
+            (name.includes(countryName) || countryName.includes(name)));
+      });
+
+      return country
+        ? getRelationColor(getRelationValue(currentCountry.country, country.country))
+        : null;
+    });
+
+    mapModule.set_feature_colors_on_map(featureColors, true);
+  }, [currentCountry, isDiplomacyMapActive, relationDataRevision, wasmModule]);
+
+  useEffect(() => {
+    const refreshRelationColors = () => setRelationDataRevision(revision => revision + 1);
+
+    window.addEventListener('country_relations_updated', refreshRelationColors);
+    window.addEventListener('world_map_features_ready', refreshRelationColors);
+    return () => {
+      window.removeEventListener('country_relations_updated', refreshRelationColors);
+      window.removeEventListener('world_map_features_ready', refreshRelationColors);
+    };
+  }, []);
+
   const taxIncome = hasInteracted ? calculateTotalTaxIncome(countryDetail) : 0;
   const goldIncome = hasInteracted ? calculateGoldMiningIncome(countryDetail) : 0;
   const totalIncome = taxIncome + goldIncome;
@@ -581,20 +655,39 @@ export default function PilihNegaraPage() {
 
       <div className="relative z-10 flex flex-col items-center justify-end min-h-screen pb-4 sm:pb-8 lg:pb-12 pointer-events-none px-4 sm:px-6">
 
-        {/* Search Kembali ke Tengah */}
+        {/* Search and diplomatic relations map toggle */}
         <div className="mb-3 sm:mb-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 pointer-events-auto w-full max-w-lg sm:max-w-none">
-          <div className="relative w-full sm:w-72 md:w-80">
-            <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-root-accent" />
-            <input
-              type="text"
-              placeholder={t('pilih_negara.search_placeholder')}
-              value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                setCurrentIndex(0);
-              }}
-              className="w-full bg-root-surface border border-root-accent/30 rounded-xl sm:rounded-2xl py-2 sm:py-2.5 pl-10 sm:pl-12 pr-4 sm:pr-6 text-[11px] sm:text-xs text-root-text placeholder:text-root-subtle focus:outline-none focus:border-root-accent transition-all"
-            />
+          <div className="flex w-full sm:w-auto items-center justify-center gap-2">
+            <div className="relative min-w-0 flex-1 sm:w-72 sm:flex-none md:w-80">
+              <Search className="absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-root-accent" />
+              <input
+                type="text"
+                placeholder={t('pilih_negara.search_placeholder')}
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setCurrentIndex(0);
+                }}
+                className="w-full bg-root-surface border border-root-accent/30 rounded-xl sm:rounded-2xl py-2 sm:py-2.5 pl-10 sm:pl-12 pr-4 sm:pr-6 text-[11px] sm:text-xs text-root-text placeholder:text-root-subtle focus:outline-none focus:border-root-accent transition-all"
+              />
+            </div>
+            <div className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsDiplomacyMapActive(active => !active)}
+                disabled={!currentCountry}
+                aria-label={t('navbar.navigation.top.diplomacy')}
+                aria-pressed={isDiplomacyMapActive}
+                title={t('navbar.navigation.top.diplomacy')}
+                className={`flex h-9 w-9 items-center justify-center rounded-xl border transition-all sm:h-10 sm:w-10 ${
+                  isDiplomacyMapActive
+                    ? 'border-root-accent bg-root-accent text-root-canvas shadow-[0_0_16px_rgba(0,255,170,0.3)]'
+                    : 'border-root-accent/30 bg-root-surface text-root-accent hover:border-root-accent hover:bg-root-accent/10'
+                } disabled:cursor-not-allowed disabled:opacity-40`}
+              >
+                <Smile className="h-4 w-4 sm:h-5 sm:w-5" />
+              </button>
+            </div>
           </div>
         </div>
 
