@@ -3,6 +3,7 @@
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
+import NotebookModalWrapper from '@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper';
 
 interface MissionaryResultModalProps {
   targetCountry: string;
@@ -26,21 +27,26 @@ export default function MissionaryResultModal({
   const resultColor = succeeded ? 'text-root-accent' : 'text-red-400';
 
   return (
-    <div className="fixed inset-0 z-[200001] flex items-center justify-center p-4 bg-transparent pointer-events-none">
+    <NotebookModalWrapper
+      compact
+      zIndexClass="z-[200001]"
+      frameClassName="root-confirm-modal-frame province-action-modal-frame"
+      hideWhenInfoModalOpen={false}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="missionary-result-header"
-        className="modal-responsive-shell bg-root-surface border-2 sm:border-3 border-root-accent/30 rounded-2xl overflow-hidden flex flex-col relative font-sans pointer-events-auto shadow-2xl"
+        className="w-full flex flex-col p-4 sm:p-5 font-sans text-white"
       >
         <RootInfoModalHeader
           title={`${t('detail_negara_ai.province.resultPrefix')} ${actionLabel}`}
           titleId="missionary-result-header"
           onClose={onClose}
           icon={<ResultIcon />}
-          size="standard"
+          size="compact"
         />
-        <div className="flex-1 overflow-y-auto p-6 sm:p-10 text-center">
+        <div className="overflow-y-auto py-4 text-center">
           <ResultIcon className={`mx-auto mb-3 h-12 w-12 ${resultColor}`} aria-hidden="true" />
           <h3 className={`mb-2 text-lg font-black uppercase ${resultColor}`}>
             {actionLabel} {succeeded ? t('detail_negara_ai.province.succeeded') : t('detail_negara_ai.province.failed')}
@@ -52,16 +58,18 @@ export default function MissionaryResultModal({
             <p className="text-xs font-bold uppercase tracking-wider text-[#B7D5CD]">{t('detail_negara_ai.province.successChance')}</p>
             <p className="mt-1 text-2xl font-black text-root-accent">{successChance}%</p>
           </div>
-          <p className="mb-6 text-sm text-white">{message}</p>
+          <p className="text-sm text-white">{message}</p>
+        </div>
+        <div className="mt-2 flex justify-end border-t border-root-accent/20 pt-4">
           <button
             type="button"
             onClick={onClose}
-            className="w-full rounded-lg bg-root-accent px-4 py-3 text-xs font-black uppercase text-root-canvas transition-colors hover:bg-[#00D991]"
+            className="w-full rounded-lg bg-root-accent px-6 py-2 text-xs font-black uppercase tracking-widest text-root-canvas transition-colors hover:bg-[#00D991] sm:w-auto"
           >
             {t('detail_negara_ai.common.close')}
           </button>
         </div>
       </div>
-    </div>
+    </NotebookModalWrapper>
   );
 }

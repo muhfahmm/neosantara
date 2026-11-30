@@ -3993,7 +3993,7 @@ export default function MapPage() {
     const [isWarAnalysisActive, setIsWarAnalysisActive] = useState(false);
     const isWarAnalysisActiveRef = useRef(false);
     const [isAttackerForcesModalOpen, setIsAttackerForcesModalOpen] = useState(false);
-    const activeWarBattlePhaseRef = useRef<'travel' | 'impact' | 'comparison' | 'result'>('travel');
+    const activeWarBattlePhaseRef = useRef<'travel' | 'impact' | 'comparison' | 'battle' | 'result'>('travel');
     const handleWarAnalysisVisibilityChange = useCallback((isVisible: boolean) => {
         const analysisIsVisible = isVisible &&
             activeWarAnimationRef.current?.shouldShowBattleAnalysis === true;
@@ -4033,8 +4033,17 @@ export default function MapPage() {
             }
         }
     }, []);
-    const handleWarBattlePhaseChange = useCallback((phase: 'travel' | 'impact' | 'comparison' | 'result') => {
+    const handleWarBattlePhaseChange = useCallback((phase: 'travel' | 'impact' | 'comparison' | 'battle' | 'result') => {
         activeWarBattlePhaseRef.current = phase;
+        if (phase === 'battle') {
+            const pauseState = warPauseStateRef.current;
+            warPauseStateRef.current = null;
+            if (pauseState && !pauseState.wasPaused) {
+                isPausedRef.current = false;
+                setIsPaused(false);
+                timeManagerRef.current?.setPaused(false);
+            }
+        }
     }, []);
     const [npcWarQueue, setNpcWarQueue] = useState<Array<{
         attacker: string;
@@ -12894,6 +12903,7 @@ export default function MapPage() {
                 return (
                     <WarMap
                         isOpen={!!activeWarAnimation}
+                        currentDate={currentDate}
                         attacker={warMapAttacker ?? {}}
                         target={warMapTarget ?? {}}
                         attackerPower={activeWarAnimation.attackerPower ?? 0}

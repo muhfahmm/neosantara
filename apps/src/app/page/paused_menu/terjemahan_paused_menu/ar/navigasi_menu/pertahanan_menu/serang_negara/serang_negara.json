@@ -141,7 +141,7 @@
     "behind": "متأخر",
     "attacker": "المهاجم",
     "target": "الهدف",
-    "automaticResult": "النتيجة التلقائية",
+    "startWar": "ابدأ الحرب",
     "winProbability": {
       "title": "احتمال الفوز التقديري",
       "user": "احتمال فوز {country} (أنت)",

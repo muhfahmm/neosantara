@@ -141,7 +141,7 @@
     "behind": "열세",
     "attacker": "공격",
     "target": "대상",
-    "automaticResult": "자동 결과",
+    "startWar": "전투 시작",
     "winProbability": {
       "title": "예상 승리 확률",
       "user": "{country}(플레이어)의 승리 확률",

@@ -141,7 +141,7 @@
     "behind": "En desventaja",
     "attacker": "Atacante",
     "target": "Objetivo",
-    "automaticResult": "Resultado automático",
+    "startWar": "Iniciar batalla",
     "winProbability": {
       "title": "Probabilidad estimada de victoria",
       "user": "Probabilidad de victoria de {country} (tú)",

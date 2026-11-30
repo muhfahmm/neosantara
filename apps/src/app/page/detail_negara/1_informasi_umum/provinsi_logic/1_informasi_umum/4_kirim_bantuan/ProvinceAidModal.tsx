@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { HandHeart } from 'lucide-react';
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
+import NotebookModalWrapper from '@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper';
 
 interface ProvinceAidItem {
   key: string;
@@ -101,19 +102,24 @@ export default function ProvinceAidModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[200001] flex items-center justify-center pt-[100px] sm:pt-[110px] lg:pt-[115px] pb-[16px] sm:pb-[20px] lg:pb-[20px] px-4 sm:px-8 bg-transparent pointer-events-none">
+    <NotebookModalWrapper
+      compact
+      zIndexClass="z-[200001]"
+      frameClassName="root-confirm-modal-frame province-action-modal-frame"
+      hideWhenInfoModalOpen={false}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="province-aid-title"
-        className="modal-responsive-shell bg-root-surface border-2 sm:border-3 border-root-accent/30 rounded-2xl overflow-hidden flex flex-col relative font-sans pointer-events-auto shadow-2xl"
+        className="flex min-h-0 w-full flex-1 flex-col relative font-sans"
       >
         <RootInfoModalHeader
           title={t('detail_negara_ai.province.aidTitle')}
           titleId="province-aid-title"
           onClose={onClose}
           icon={<HandHeart />}
-          size="standard"
+          size="compact"
           actions={
             <div className="text-right">
               <p className="text-sm text-[#B7D5CD]">{t('detail_negara_ai.province.targetLabel')}: {targetCountry}</p>
@@ -124,7 +130,7 @@ export default function ProvinceAidModal({
           }
         />
 
-        <div className="flex-1 overflow-y-auto p-6 sm:p-8">
+        <div className="province-action-modal-scroll-body flex-1 overflow-y-auto p-4 sm:p-5">
         <div className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {availableSectors.map(sector => (
             <button
@@ -193,6 +199,6 @@ export default function ProvinceAidModal({
         </div>
         </div>
       </div>
-    </div>
+    </NotebookModalWrapper>
   );
 }

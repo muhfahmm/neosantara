@@ -2,8 +2,24 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   combineMilitaryAidWithDefender,
+  getElapsedWarDays,
   isPlayerWarWinner,
+  rollWarDurationDays,
 } from './warAnalysisLogic.ts';
+
+test('war duration rolls to an inclusive 3-5 game days', () => {
+  assert.equal(rollWarDurationDays(() => 0), 3);
+  assert.equal(rollWarDurationDays(() => 0.34), 4);
+  assert.equal(rollWarDurationDays(() => 0.99), 5);
+  assert.throws(() => rollWarDurationDays(() => 1), RangeError);
+});
+
+test('elapsed war duration is measured by calendar days', () => {
+  assert.equal(
+    getElapsedWarDays(new Date(2026, 0, 1, 23), new Date(2026, 0, 4, 1)),
+    3,
+  );
+});
 
 test('military aid counts a target-side victory as the player-side victory', () => {
   assert.equal(isPlayerWarWinner('target', false, true), true);

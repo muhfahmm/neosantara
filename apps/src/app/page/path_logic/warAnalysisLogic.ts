@@ -5,6 +5,28 @@ export type WarPartyIdentity = string | {
 
 export type WarAnalysisSource = 'player' | 'ai' | 'pbb';
 
+export function rollWarDurationDays(random: () => number = Math.random): number {
+  const sample = random();
+  if (!Number.isFinite(sample) || sample < 0 || sample >= 1) {
+    throw new RangeError('Nilai acak durasi perang harus berada dalam rentang [0, 1).');
+  }
+  return 3 + Math.floor(sample * 3);
+}
+
+export function getElapsedWarDays(startDate: Date, currentDate: Date): number {
+  const toCalendarDay = (date: Date) => Date.UTC(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate(),
+  );
+  const startDay = toCalendarDay(startDate);
+  const currentDay = toCalendarDay(currentDate);
+  if (!Number.isFinite(startDay) || !Number.isFinite(currentDay)) {
+    throw new RangeError('Tanggal perang harus berupa tanggal yang valid.');
+  }
+  return Math.floor((currentDay - startDay) / 86_400_000);
+}
+
 export interface ArmadaPowerBreakdownEntry {
   dataKey: string;
   groupId: string;

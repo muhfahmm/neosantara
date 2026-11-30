@@ -141,7 +141,7 @@
     "behind": "劣勢",
     "attacker": "攻撃側",
     "target": "目標",
-    "automaticResult": "自動判定",
+    "startWar": "戦闘を開始",
     "winProbability": {
       "title": "勝利確率推定",
       "user": "{country}（）勝率",

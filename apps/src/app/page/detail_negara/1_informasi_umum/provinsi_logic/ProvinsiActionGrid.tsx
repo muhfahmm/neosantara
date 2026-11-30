@@ -7,6 +7,7 @@ import { PROVINCE_ACTION_EVENT } from './provinceActionTypes';
 import MissionaryResultModal from './1_informasi_umum/2_tugaskan_misionaris/MissionaryResultModal';
 import IdeologyResultModal from './1_informasi_umum/5_tanamkan_ideologi/IdeologyResultModal';
 import ProvinceAidModal from './1_informasi_umum/4_kirim_bantuan/ProvinceAidModal';
+import NotebookModalWrapper from '@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper';
 import { applyProvinceTensionChange } from './ketegangan_provinsi';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 
@@ -203,12 +204,17 @@ export default function ProvinsiActionGrid({
       )}
 
       {selectedAction && selectedAction.id !== 'kirim_bantuan' && (
-        <div className="fixed inset-0 z-[200000] flex items-center justify-center pt-[100px] sm:pt-[110px] lg:pt-[115px] pb-[16px] sm:pb-[20px] lg:pb-[20px] px-4 sm:px-8 bg-transparent pointer-events-none">
+        <NotebookModalWrapper
+          compact
+          zIndexClass="z-[200000]"
+          frameClassName="root-confirm-modal-frame province-action-modal-frame"
+          hideWhenInfoModalOpen={false}
+        >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="province-action-title"
-            className="modal-responsive-shell bg-root-surface border-2 sm:border-3 border-root-accent/30 rounded-2xl overflow-hidden flex flex-col justify-center relative font-sans pointer-events-auto shadow-2xl p-6 sm:p-10"
+            className="w-full flex flex-col p-4 sm:p-5 font-sans text-white"
           >
             <RootInfoModalHeader
               title={`${t('detail_negara_ai.province.confirmPrefix')} ${t(`detail_negara_ai.province.actionOptions.${selectedAction.id}.label`)}`}
@@ -216,27 +222,27 @@ export default function ProvinsiActionGrid({
               onClose={() => setSelectedAction(null)}
               size="compact"
             />
-            <p className="text-sm text-[#B7D5CD] mb-6">
+            <p className="text-sm text-[#B7D5CD] mb-6 leading-relaxed">
               {t(`detail_negara_ai.province.actionOptions.${selectedAction.id}.description`)} {t('detail_negara_ai.province.targetLabel')}: <strong>{targetCountry}</strong>.
             </p>
-            <div className="flex gap-3 justify-end">
+            <div className="mt-2 flex flex-col sm:flex-row gap-3 justify-end pt-4 border-t border-root-accent/20">
               <button
                 type="button"
                 onClick={() => setSelectedAction(null)}
-                className="flex-1 rounded-lg border border-root-accent/30 px-4 py-2.5 text-xs font-black uppercase text-root-accent hover:bg-root-accent/10"
+                className="w-full sm:w-auto rounded-lg border border-root-accent/30 px-6 py-2 text-xs font-black uppercase tracking-widest text-root-accent hover:bg-root-accent/10"
               >
                 {t('detail_negara_ai.common.cancel')}
               </button>
               <button
                 type="button"
                 onClick={() => confirmAction()}
-                className="flex-1 rounded-lg bg-root-accent px-4 py-2.5 text-xs font-black uppercase text-root-canvas hover:bg-[#00D991]"
+                className="w-full sm:w-auto rounded-lg bg-root-accent px-6 py-2 text-xs font-black uppercase tracking-widest text-root-canvas hover:bg-[#00D991]"
               >
                 {t('detail_negara_ai.common.confirm')}
               </button>
             </div>
           </div>
-        </div>
+        </NotebookModalWrapper>
       )}
 
       {missionaryResult && (missionaryResult.actionLabel === 'Ideologi'

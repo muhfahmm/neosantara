@@ -141,7 +141,7 @@
     "behind": "Behind",
     "attacker": "Attacker",
     "target": "Target",
-    "automaticResult": "Automatic Result",
+    "startWar": "Start Battle",
     "winProbability": {
       "title": "Estimated Chance to Win",
       "user": "Chance for {country} (you) to win",

@@ -141,7 +141,7 @@
     "behind": "落后",
     "attacker": "进攻方",
     "target": "目标",
-    "automaticResult": "自动结算",
+    "startWar": "开始战斗",
     "winProbability": {
       "title": "预计获胜概率",
       "user": "{country}（你）的获胜概率",

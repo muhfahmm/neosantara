@@ -141,7 +141,7 @@
     "behind": "Unterlegen",
     "attacker": "Angreifer",
     "target": "Ziel",
-    "automaticResult": "Automatisches Ergebnis",
+    "startWar": "Krieg beginnen",
     "winProbability": {
       "title": "Geschätzte Siegwahrscheinlichkeit",
       "user": "Siegchance für {country} (du)",

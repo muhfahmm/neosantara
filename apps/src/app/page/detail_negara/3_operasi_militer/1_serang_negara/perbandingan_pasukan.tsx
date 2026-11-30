@@ -8,7 +8,6 @@ import {
   Shield,
   Ship,
   Plane,
-  Zap,
 } from 'lucide-react';
 import { getArmadaPowerSummary } from '@/app/page/navigasi_menu/2_navigasi_bawah/6_pertahanan/4_armada/logic/armadaLogic';
 import { convertBarakToSoldiers } from '@/app/page/navigasi_menu/2_navigasi_bawah/6_pertahanan/4_armada/logic/1_barak_logic';
@@ -33,7 +32,7 @@ interface PerbandinganPasukanProps {
   isCoalitionForce?: boolean;
   requestedInvasion?: boolean;
   targetCityIsCapital?: boolean;
-  onAutoResult: () => void;
+  onStartBattle: () => void;
   onClose?: () => void;
 }
 
@@ -250,7 +249,7 @@ export default function PerbandinganPasukan({
   isCoalitionForce = false,
   requestedInvasion = false,
   targetCityIsCapital,
-  onAutoResult,
+  onStartBattle,
 }: PerbandinganPasukanProps) {
   const { t, language } = useLanguage();
   const tr = (key: string, params?: Record<string, string | number>) =>
@@ -585,11 +584,11 @@ export default function PerbandinganPasukan({
         {/* ══════════ FOOTER ACTION BUTTONS ══════════ */}
         <div className="px-6 py-4 border-t border-root-accent/30 bg-root-canvas shrink-0 flex items-center justify-end gap-3">
           <button
-            onClick={onAutoResult}
+            onClick={onStartBattle}
             className="flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-root-surface hover:bg-[#142E2E] border-2 border-[#FFEB3B]/60 hover:border-[#FFEB3B] text-[#FFEB3B] font-black text-xs uppercase tracking-widest transition-all cursor-pointer shadow-[0_0_15px_rgba(255,235,59,0.2)] active:scale-95"
           >
-            <Zap className="h-4 w-4 fill-current text-[#FFEB3B]" />
-            {tr("analysis.automaticResult")}
+            <Swords className="h-4 w-4 text-[#FFEB3B]" />
+            {tr("analysis.startWar")}
           </button>
         </div>
       </div>

@@ -1218,6 +1218,13 @@
   flex: 0 1 auto !important;
 }
 
+.province-action-modal-scroll-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+
 @media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (max-width: 640px) {
   .notebook-modal-frame[data-viewport-mode] > .modal-responsive-shell,
   .paused-menu-frame[data-viewport-mode] > .modal-responsive-shell {

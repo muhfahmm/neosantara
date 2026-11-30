@@ -141,7 +141,7 @@
     "behind": "Tertinggal",
     "attacker": "Penyerang",
     "target": "Target",
-    "automaticResult": "Hasil Otomatis",
+    "startWar": "Mulai Peperangan",
     "winProbability": {
       "title": "Estimasi Peluang Menang",
       "user": "Peluang {country} (Anda) menang",

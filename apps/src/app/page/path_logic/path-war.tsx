@@ -45,7 +45,11 @@ import {
   quadraticMotionRust,
   quadraticMotionFastRust,
 } from './routeMathRust';
-import { isPlayerWarWinner } from './warAnalysisLogic';
+import {
+  getElapsedWarDays,
+  isPlayerWarWinner,
+  rollWarDurationDays,
+} from './warAnalysisLogic';
 
 /* ============================================================
  * TIPE & INTERFACE
@@ -86,7 +90,7 @@ export interface BezierCurve {
   end: ScreenPoint;
 }
 
-export type WarPhase = 'travel' | 'impact' | 'comparison' | 'result';
+export type WarPhase = 'travel' | 'impact' | 'comparison' | 'battle' | 'result';
 export type WarResult = 'win' | 'lose';
 export type WarAction = 'annex' | 'loot' | 'retreat';
 
@@ -825,6 +829,7 @@ export function computeWarResult(input: WarResultInput): WarResultOutput {
 
 interface WarMapProps {
   isOpen: boolean;
+  currentDate: Date;
   attacker: CapitalPoint;
   target: CapitalPoint;
   attackerPower: number;
@@ -869,6 +874,7 @@ interface WarMapProps {
 
 export default function WarMap({
   isOpen,
+  currentDate,
   attacker,
   target,
   attackerPower,
@@ -900,11 +906,17 @@ export default function WarMap({
   const [phase, setPhase] = useState<WarPhase>('travel');
   const phaseRef = useRef<WarPhase>('travel');
   phaseRef.current = phase;
+  const currentDateRef = useRef(currentDate);
+  currentDateRef.current = currentDate;
   const lastAnalysisVisibilityRef = useRef<boolean | null>(null);
   const impactHandledRef = useRef(false);
   const battleOutcomeRef = useRef<WarResultOutput | null>(null);
   const [result, setResult] = useState<WarResult | null>(null);
   const [resolvedBattleOutcome, setResolvedBattleOutcome] = useState<WarResultOutput | null>(null);
+  const [battleStartedAt, setBattleStartedAt] = useState<Date | null>(null);
+  const [battleDurationDays, setBattleDurationDays] = useState<number | null>(null);
+  const battleFinalizedRef = useRef(false);
+  const battleCompletionRef = useRef<((outcome: WarResultOutput) => void) | null>(null);
   const [showFlash, setShowFlash] = useState(false);
   const [showAttackerForces, setShowAttackerForces] = useState(false);
   const [attackerDeploymentPercent, setAttackerDeploymentPercent] = useState(50);
@@ -989,6 +1001,7 @@ export default function WarMap({
   const progressPathRef = useRef<SVGPathElement>(null);
   const startMarkerRef = useRef<SVGCircleElement>(null);
   const endMarkerRef = useRef<SVGCircleElement>(null);
+  const battleMarkerRef = useRef<SVGGElement>(null);
   const impactBurstRef = useRef<SVGCircleElement>(null);
   const tankRef = useRef<SVGGElement>(null);
   const tankRotationRef = useRef<SVGGElement>(null);
@@ -1258,6 +1271,10 @@ export default function WarMap({
       progressPathRef.current?.setAttribute('stroke-dasharray', '0 100');
       setResult(null);
       setResolvedBattleOutcome(null);
+      setBattleStartedAt(null);
+      setBattleDurationDays(null);
+      battleFinalizedRef.current = false;
+      battleCompletionRef.current = null;
       setShowFlash(false);
       setShowAttackerForces(false);
     }
@@ -1295,6 +1312,7 @@ export default function WarMap({
       startMarkerRef.current?.setAttribute('cy', String(geo.start.y));
       endMarkerRef.current?.setAttribute('cx', String(geo.end.x));
       endMarkerRef.current?.setAttribute('cy', String(geo.end.y));
+      battleMarkerRef.current?.setAttribute('transform', `translate(${geo.end.x} ${geo.end.y})`);
       impactBurstRef.current?.setAttribute('cx', String(geo.end.x));
       impactBurstRef.current?.setAttribute('cy', String(geo.end.y));
 
@@ -1467,6 +1485,31 @@ export default function WarMap({
     resolvedTarget.lng,
   ]);
 
+  const beginBattle = useCallback((
+    outcome: WarResultOutput | null = calculateBattleOutcome(),
+    onComplete?: (battleOutcome: WarResultOutput) => void,
+  ) => {
+    if (phaseRef.current === 'battle' || phaseRef.current === 'result') return;
+    if (!outcome) {
+      console.error('[WarAnimation] Cannot begin battle without a valid battle outcome.');
+      return;
+    }
+
+    const startedAt = new Date(
+      currentDateRef.current.getFullYear(),
+      currentDateRef.current.getMonth(),
+      currentDateRef.current.getDate(),
+    );
+    battleCompletionRef.current = onComplete ?? null;
+    battleFinalizedRef.current = false;
+    setBattleStartedAt(startedAt);
+    setBattleDurationDays(rollWarDurationDays());
+    setResolvedBattleOutcome(outcome);
+    battleOutcomeRef.current = outcome;
+    phaseRef.current = 'battle';
+    setPhase('battle');
+  }, [calculateBattleOutcome]);
+
   useEffect(() => {
     if (phase !== 'impact') return;
     if (impactHandledRef.current) return;
@@ -1488,6 +1531,15 @@ export default function WarMap({
       };
     }
 
+    if (isUserDefender && shouldShowBattleAnalysis) {
+      const startTimer = setTimeout(() => beginBattle(), 700);
+      const flashTimer = setTimeout(() => setShowFlash(false), 500);
+      return () => {
+        clearTimeout(startTimer);
+        clearTimeout(flashTimer);
+      };
+    }
+
     if (isPbbCoalition && shouldShowBattleAnalysis) {
       if (lastAnalysisVisibilityRef.current !== true) {
         lastAnalysisVisibilityRef.current = true;
@@ -1500,36 +1552,32 @@ export default function WarMap({
     }
 
     if (isPbbCoalition) {
-      const resolveTimer = setTimeout(() => {
-        if (outcome && warPath) {
+      const startTimer = setTimeout(() => beginBattle(outcome ?? undefined, battleOutcome => {
+        if (warPath) {
           onResolveRef.current({
-            result: outcome.result,
+            result: battleOutcome.result,
             action: 'retreat',
             path: warPath,
             isPbbCoalition: true,
-            attackerLossRatio: outcome.attackerLossRatio,
-            targetLossRatio: outcome.targetLossRatio,
+            attackerLossRatio: battleOutcome.attackerLossRatio,
+            targetLossRatio: battleOutcome.targetLossRatio,
           });
         } else {
-          onCloseRef.current(outcome || undefined);
+          onCloseRef.current(battleOutcome);
         }
-      }, 1300);
+      }), 700);
       const flashTimer = setTimeout(() => setShowFlash(false), 500);
       return () => {
-        clearTimeout(resolveTimer);
+        clearTimeout(startTimer);
         clearTimeout(flashTimer);
       };
     }
 
     if (isNpcWar && !isUserDefender && !isPbbCoalition && !shouldShowBattleAnalysis) {
-      if (!autoResolveReportedRef.current && outcome) {
-        autoResolveReportedRef.current = true;
-        onAutoResolveRef.current?.(outcome);
-      }
-      const closeTimer = setTimeout(() => onCloseRef.current(outcome || undefined), 1300);
+      const startTimer = setTimeout(() => beginBattle(outcome ?? undefined), 700);
       const flashTimer = setTimeout(() => setShowFlash(false), 500);
       return () => {
-        clearTimeout(closeTimer);
+        clearTimeout(startTimer);
         clearTimeout(flashTimer);
       };
     }
@@ -1543,7 +1591,51 @@ export default function WarMap({
       clearTimeout(t1);
       clearTimeout(t2);
     };
-  }, [phase, battleOutcome, isNpcWar, isUserDefender, isPbbCoalition, shouldShowBattleAnalysis, warPath, onAnalysisVisibilityChange]);
+  }, [phase, battleOutcome, beginBattle, isNpcWar, isUserDefender, isPbbCoalition, shouldShowBattleAnalysis, warPath, onAnalysisVisibilityChange]);
+
+  useEffect(() => {
+    if (
+      phase !== 'battle' ||
+      !battleStartedAt ||
+      battleDurationDays === null ||
+      getElapsedWarDays(battleStartedAt, currentDate) < battleDurationDays ||
+      battleFinalizedRef.current
+    ) return;
+
+    const outcome = resolvedBattleOutcome || battleOutcomeRef.current;
+    if (!outcome) {
+      console.error('[WarAnimation] Battle duration elapsed without a resolved outcome.');
+      return;
+    }
+
+    battleFinalizedRef.current = true;
+    if (shouldShowBattleAnalysis) {
+      setResult(outcome.result);
+      phaseRef.current = 'result';
+      setPhase('result');
+      return;
+    }
+
+    const completeBattle = battleCompletionRef.current;
+    battleCompletionRef.current = null;
+    if (completeBattle) {
+      completeBattle(outcome);
+      return;
+    }
+
+    if (!autoResolveReportedRef.current) {
+      autoResolveReportedRef.current = true;
+      onAutoResolveRef.current?.(outcome);
+    }
+    onCloseRef.current(outcome);
+  }, [
+    phase,
+    battleStartedAt,
+    battleDurationDays,
+    currentDate,
+    resolvedBattleOutcome,
+    shouldShowBattleAnalysis,
+  ]);
 
   const handleAction = useCallback(
     (action: WarAction) => {
@@ -1571,15 +1663,9 @@ export default function WarMap({
     [warPath, result, onResolve, isPbbCoalition, battleOutcome, attackerLosses, targetLosses]
   );
 
-  const handleAutoResult = useCallback(() => {
-    const outcome = calculateBattleOutcome();
-    if (outcome) {
-      setResolvedBattleOutcome(outcome);
-      battleOutcomeRef.current = outcome;
-      setResult(outcome.result);
-      setPhase('result');
-    }
-  }, [calculateBattleOutcome]);
+  const handleStartBattle = useCallback(() => {
+    beginBattle();
+  }, [beginBattle]);
 
   if (!isOpen || !warPath) return null;
 
@@ -1616,7 +1702,7 @@ export default function WarMap({
 
   return (
     <>
-      {(phase === 'travel' || phase === 'impact') && (
+      {(phase === 'travel' || phase === 'impact' || phase === 'battle') && (
         <div
           data-war-overlay
           className={`fixed inset-0 z-20 ${isAnotherModalOpen ? 'invisible' : ''} pointer-events-none font-sans select-none overflow-hidden`}
@@ -1659,6 +1745,29 @@ export default function WarMap({
 
             <circle ref={startMarkerRef} cx={0} cy={0} r={8} fill="#00FFAA" opacity={0.8} />
             <circle ref={endMarkerRef} cx={0} cy={0} r={8} fill={warTheme.main} opacity={0.8} />
+
+            {phase === 'battle' && (
+              <g
+                ref={battleMarkerRef}
+                transform={`translate(${routeGeometryRef.current?.end.x ?? 0} ${routeGeometryRef.current?.end.y ?? 0})`}
+                role="img"
+                aria-label={`Pertempuran berlangsung di ${target.cityName || target.country}`}
+              >
+                <title>{target.cityName || target.country}</title>
+                <circle r={22} fill="#FF2D55" opacity={0.18}>
+                  <animate attributeName="r" values="17;26;17" dur="1.5s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.35;0.08;0.35" dur="1.5s" repeatCount="indefinite" />
+                </circle>
+                <circle r={15} fill="#101827" stroke="#FF2D55" strokeWidth={2.5} />
+                <path
+                  d="M-8 -8 L8 8 M8 -8 L-8 8 M-11 -11 L-7 -7 M11 -11 L7 -7 M-11 11 L-7 7 M11 11 L7 7"
+                  fill="none"
+                  stroke="#FF2D55"
+                  strokeWidth={2.8}
+                  strokeLinecap="round"
+                />
+              </g>
+            )}
 
             {phase === 'travel' && (
               <g
@@ -1987,7 +2096,7 @@ export default function WarMap({
           isCoalitionForce={isPbbCoalition}
           requestedInvasion={requestedInvasion}
           targetCityIsCapital={target.cityIsCapital}
-          onAutoResult={handleAutoResult}
+          onStartBattle={handleStartBattle}
           onClose={() => onClose(battleOutcome ?? undefined)}
         />
       )}
