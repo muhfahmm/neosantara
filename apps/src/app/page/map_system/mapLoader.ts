@@ -33,6 +33,9 @@ interface WindowWithMapCache extends Window {
   __neosantara_wasm?: MapEngineModule;
   __neosantara_world_geojson_str?: string;
   neosantara_world_geojson_features?: unknown[];
+  neosantara_diplomacy_map_active?: boolean;
+  neosantara_diplomacy_map_colors?: Record<string, string>;
+  neosantara_diplomacy_map_feature_colors?: (string | undefined)[];
   __neosantara_shared_map_canvas?: HTMLCanvasElement;
   __neosantara_map_parking_host?: HTMLDivElement;
   __neosantara_map_engine_ready?: boolean;
@@ -45,6 +48,17 @@ const MAP_ENGINE_WASM_URL = '/map_engine_rs_bg.wasm?v=map-zoom-city-overlay-2026
 
 function getMapWindow(): WindowWithMapCache | undefined {
   return typeof window !== 'undefined' ? (window as WindowWithMapCache) : undefined;
+}
+
+export function resetSharedMapFeatureColors(): void {
+  const win = getMapWindow();
+  if (!win) return;
+
+  win.neosantara_diplomacy_map_active = false;
+  win.neosantara_diplomacy_map_colors = {};
+  win.neosantara_diplomacy_map_feature_colors = [];
+  win.__neosantara_wasm?.set_feature_colors_on_map?.([], false);
+  window.dispatchEvent(new Event('map_feature_colors_now'));
 }
 
 /**
@@ -161,6 +175,7 @@ export function parkSharedMapCanvas(canvas?: HTMLCanvasElement | null): void {
   const win = getMapWindow();
   const target = canvas || win?.__neosantara_shared_map_canvas;
   if (!target) return;
+  resetSharedMapFeatureColors();
   const parking = getOrCreateParkingHost();
   if (parking && target.parentElement !== parking) {
     parking.appendChild(target);

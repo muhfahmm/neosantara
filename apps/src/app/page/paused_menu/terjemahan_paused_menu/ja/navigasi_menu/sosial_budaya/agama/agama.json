@@ -1,10 +1,10 @@
 {
-  "title": "国家宗教信仰",
+  "title": "国教と信教の自由",
   "tabCountry": "国家宗教",
-  "tabWorld": "世界宗教",
-  "searchPlaceholder": "宗教国名検索...",
-  "sortDefault": "順",
-  "sortAvailableFirst": "利用可能順",
+  "tabWorld": "世界の宗教",
+  "searchPlaceholder": "宗教名または国名を検索...",
+  "sortDefault": "デフォルト順",
+  "sortAvailableFirst": "利用可能なものを優先",
   "sortAZ": "名称 A-Z",
   "sortZA": "名称 Z-A",
   "currentReligionBadge": "現在信仰中",
@@ -13,44 +13,44 @@
   "instantCostNotice": "即時移行費用: {cost} NEO",
   "colCountry": "国名",
   "colReligion": "主要宗教",
-  "noData": "宗教",
+  "noData": "該当する宗教データはありません",
   "religions": {
-    "islam": "教",
+    "islam": "イスラム教",
     "katolik": "カトリック",
     "protestan": "プロテスタント",
-    "kristen_ortodoks": "正教会",
-    "hindu": "教",
+    "kristen_ortodoks": "キリスト教（正教会）",
+    "hindu": "ヒンドゥー教",
     "buddha": "仏教",
-    "yahudi": "教",
+    "yahudi": "ユダヤ教",
     "shinto": "神道",
-    "ateisme": "無神論 / 世俗主義"
+    "ateisme": "無神論／世俗主義"
   },
   "bonuses": {
-    "islam": "食料天然資源生産量: +10%",
-    "katolik": "国連総会投票影響力: +10",
-    "protestan": "売却価格: +5%, 購入価格: -5%",
-    "kristen_ortodoks": "個人所得税収: +5%",
-    "hindu": "人口増加率: +8%",
-    "buddha": "環境税収: +10%",
-    "yahudi": "工場鉱山建設期間: -10%",
-    "shinto": "国内発電出力: +10%",
-    "ateisme": "科学研究速度: +15%"
+    "islam": "食料・天然資源の生産量：+10%",
+    "katolik": "国連総会での投票への影響力：+10",
+    "protestan": "販売価格：+5%、購入価格：-5%",
+    "kristen_ortodoks": "個人所得税収：+5%",
+    "hindu": "人口増加率：+8%",
+    "buddha": "環境税収：+10%",
+    "yahudi": "工場・鉱山の建設期間：-10%",
+    "shinto": "国内の発電量：+10%",
+    "ateisme": "科学研究速度：+15%"
   },
   "confirmModal": {
-    "titleInfo": "宗教効力",
-    "titleConfirm": "国家宗教変更確認",
-    "activeEffects": "現在有効宗教",
-    "warningText": "国教改革7日間社会適応期間即時断行予算必要",
-    "btnGradual": "段階的移行 (7日間)",
-    "btnInstant": "即時移行 ({cost} NEO)",
+    "titleInfo": "宗教の効果",
+    "titleConfirm": "国家宗教の変更を確認",
+    "activeEffects": "現在適用中の宗教",
+    "warningText": "国教の変更には、社会が適応するための7日間、または即時変更の費用が必要です。",
+    "btnGradual": "段階的に変更（7日間）",
+    "btnInstant": "即時変更（{cost} NEO）",
     "btnCancel": "キャンセル"
   },
   "fundsModal": {
-    "title": "国庫資金不足！",
-    "desc": "即時移行 {cost} NEO 資金必要",
-    "currentTreasury": "現在国庫残高: {money} NEO",
-    "btnTakeLoan": "国家借款受",
-    "btnClose": "閉"
+    "title": "資金が不足しています",
+    "desc": "即時変更には {cost} NEO が必要です。",
+    "currentTreasury": "現在の国庫残高：{money} NEO",
+    "btnTakeLoan": "借入を行う",
+    "btnClose": "閉じる"
   },
-  "noSpecificBonus": "特定"
+  "noSpecificBonus": "特定のボーナスはありません"
 }

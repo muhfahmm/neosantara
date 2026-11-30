@@ -46,6 +46,7 @@ import {
   ensureSharedMapEngineInitialized,
   mountSharedMapCanvas,
   parkSharedMapCanvas,
+  resetSharedMapFeatureColors,
 } from '../mapLoader';
 import { attachMapGestureController, type MapCameraApi } from '../mapGestureController';
 import { renderInstantMobileCanvasPreview } from '../rust_map_mobile';
@@ -162,6 +163,8 @@ export default function PilihNegaraPage() {
     // Pastikan seluruh state NPC dan game simulasi sebelumnya dibersihkan saat kembali ke menu Pilih Negara
     clearActiveNpcCountrySimulationState();
     if (typeof window !== 'undefined') {
+      resetSharedMapFeatureColors();
+
       try {
         gameStateStorage.removeItem('programNuklirActive');
         gameStateStorage.removeItem('icbmBuildTask');

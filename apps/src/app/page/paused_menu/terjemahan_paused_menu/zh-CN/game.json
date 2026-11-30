@@ -28,7 +28,13 @@
     "actionPolice": "资助警察行动",
     "actionAid": "运送援助",
     "saveGameFailed": "未能保存游戏",
-    "errorOccurred": "发生错误：{error}"
+    "errorOccurred": "发生错误：{error}",
+    "subsidyActive": "补贴已启用",
+    "subsidyInactive": "补贴未启用",
+    "subsidyProgram": "计划",
+    "subsidyStatus": "状态",
+    "active": "启用",
+    "inactive": "未启用"
   },
   "requireEmbassy": {
     "title": "需要大使馆",
@@ -182,6 +188,24 @@
     "holidayTitle": "国家假日",
     "militaryTitle": "军事与国家安全",
     "holidayActivated": "总统假期模式已启动！民众正在享受休息时光",
-    "militaryActivated": "总统信息与积极军事关系"
+    "militaryActivated": "总统信息与军事关系已启用"
+  },
+  "mapEvents": {
+    "failedAttack": "{attacker}军未能击败{target}。未发生吞并或掠夺。",
+    "unappliedAttack": "{attacker}赢得了战斗，但由于缺少{target}的领土数据，无法应用战斗结果。",
+    "fundedAnnexation": "您资助的军事行动取得成功！{attacker}吞并了{target}的{city}，并取得该地区的主权。",
+    "cityAnnexed": "{attacker}赢得了军事行动，并吞并了{target}的{city}。",
+    "fundedLootOperation": "{target}的{city}防线被突破。{attacker}选择不吞并该地区，而是掠夺了{cash} NEO和储备资源，并撤回部分军队。",
+    "territoryLooted": "{attacker}掠夺了{target}的资源，但没有改变领土归属。",
+    "countryAnnexed": "{attacker}赢得战争并吞并了{target}的全部领土。",
+    "countryLooted": "{attacker}赢得战争，并从{target}掠夺了{cash} NEO和资源。领土归属未改变。",
+    "peacekeepersArrived": "维和部队已抵达并开始守卫{target}的首都。两国关系因此提升了{bonus}点。",
+    "failedTitle": "军事进攻失败",
+    "unappliedTitle": "无法应用战争结果",
+    "mandateAnnexTitle": "进攻指令：吞并领土",
+    "mandateLootTitle": "进攻指令：掠夺资源",
+    "mandateAnnexNotificationTitle": "🚩 进攻指令：领土已吞并",
+    "mandateLootNotificationTitle": "💰 进攻指令：资源与设施遭掠夺",
+    "commandSender": "{attacker}最高指挥部"
   }
 }

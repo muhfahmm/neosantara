@@ -19,6 +19,7 @@ import { getCountryColor } from '../../menus/news/logic/1_berita_invasi/beritaIn
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import { estimateTravelTime, getTravelArrivalDateString } from '../../path_logic/time_logic';
 import { dispatchAidDeliveryPath } from '../../path_logic/path-helper';
+import { initializeRouteMathRust } from '../../path_logic/routeMathRust';
 
 interface GeopolitikProps {
   countryName: string;
@@ -472,6 +473,7 @@ export default function Geopolitik({ countryName, relationValue, playerCountryDe
                 openAidRelationTooLowModal();
                 return;
               }
+              void initializeRouteMathRust();
               setIsMintaBantuanOpen(true);
             }}
           />

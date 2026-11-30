@@ -28,7 +28,13 @@
     "actionPolice": "تمويل العملية الشرطية",
     "actionAid": "تقديم المساعدات",
     "saveGameFailed": "فشل حفظ اللعبة.",
-    "errorOccurred": "حدث خطأ: {error}"
+    "errorOccurred": "حدث خطأ: {error}",
+    "subsidyActive": "الدعم نشط",
+    "subsidyInactive": "الدعم غير نشط",
+    "subsidyProgram": "البرنامج",
+    "subsidyStatus": "الحالة",
+    "active": "نشط",
+    "inactive": "غير نشط"
   },
   "requireEmbassy": {
     "title": "السفارة مطلوبة",
@@ -182,6 +188,24 @@
     "holidayTitle": "عطلة وطنية",
     "militaryTitle": "الجيش والأمن القومي",
     "holidayActivated": "تم تفعيل وضع عطلة الرئيس! يستمتع المواطنون بوقت الراحة.",
-    "militaryActivated": "معلومات الرئاسة والعلاقات العسكرية النشطة."
+    "militaryActivated": "تم تفعيل معلومات الرئاسة والعلاقات العسكرية."
+  },
+  "mapEvents": {
+    "failedAttack": "فشلت قوات {attacker} في هزيمة {target}. لم يحدث ضم أو نهب للأراضي.",
+    "unappliedAttack": "انتصر {attacker} في المعركة، لكن تعذر تطبيق النتيجة لعدم توفر بيانات أراضي {target}.",
+    "fundedAnnexation": "نجحت العملية العسكرية التي موّلتها! ضمّ {attacker} مدينة {city} في {target} وانتقلت السيادة إليها.",
+    "cityAnnexed": "انتصر {attacker} في العملية وضمّ مدينة {city} في {target}.",
+    "fundedLootOperation": "اخترقت العملية الدفاعات في {city}، {target}. قرر {attacker} عدم ضم المنطقة ونهب {cash} NEO والموارد الاحتياطية قبل سحب بعض القوات.",
+    "territoryLooted": "نهبت قوات {attacker} موارد {target} دون تغيير ملكية الأراضي.",
+    "countryAnnexed": "انتصر {attacker} في الحرب وضمّ جميع أراضي {target}.",
+    "countryLooted": "انتصر {attacker} في الحرب ونهب {cash} NEO وموارد من {target}. لم تتغير ملكية الأراضي.",
+    "peacekeepersArrived": "وصلت قوات حفظ السلام لحماية عاصمة {target}. وحسّن وجودها العلاقات بين البلدين بمقدار {bonus} نقطة.",
+    "failedTitle": "فشل الهجوم العسكري",
+    "unappliedTitle": "تعذر تطبيق نتيجة الحرب",
+    "mandateAnnexTitle": "تفويض الهجوم: ضم الأراضي",
+    "mandateLootTitle": "تفويض الهجوم: النهب",
+    "mandateAnnexNotificationTitle": "🚩 تفويض الهجوم: ضم الأراضي",
+    "mandateLootNotificationTitle": "💰 تفويض الهجوم: نهب الموارد والمنشآت",
+    "commandSender": "القيادة العليا لـ {attacker}"
   }
 }

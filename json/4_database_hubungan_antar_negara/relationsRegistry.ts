@@ -123,15 +123,41 @@ export function setBaseRelationData(rows: BaseRelationRow[]): void {
 
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
-    if (row && row.country_slug && row.target_country) {
-      const sourceSlug = row.country_slug;
-      const targetName = row.target_country.toLowerCase();
-      (nextRelationsDb[sourceSlug] ??= {})[targetName] = row.relation;
+    const sourceSlug = normalizeSlug(row?.country_slug);
+    const targetSlug = normalizeSlug(row?.target_country);
+    if (
+      !sourceSlug ||
+      !targetSlug ||
+      sourceSlug === targetSlug ||
+      !Number.isInteger(row.relation) ||
+      row.relation < 0 ||
+      row.relation > 100
+    ) {
+      throw new Error(`database_hubungan_antar_negara contains an invalid row at index ${i}`);
     }
+
+    const sourceRelations = (nextRelationsDb[sourceSlug] ??= {});
+    if (sourceRelations[targetSlug] !== undefined) {
+      throw new Error(`database_hubungan_antar_negara contains a duplicate pair: ${sourceSlug} -> ${targetSlug}`);
+    }
+    sourceRelations[targetSlug] = row.relation;
   }
 
   if (rows.length === 0) {
     throw new Error('database_hubungan_antar_negara returned no rows');
+  }
+
+  const countrySlugs = Object.keys(nextRelationsDb);
+  for (const sourceSlug of countrySlugs) {
+    const sourceRelations = nextRelationsDb[sourceSlug];
+    if (Object.keys(sourceRelations).length !== countrySlugs.length - 1) {
+      throw new Error(`database_hubungan_antar_negara has incomplete relations for ${sourceSlug}`);
+    }
+    for (const [targetSlug, relation] of Object.entries(sourceRelations)) {
+      if (nextRelationsDb[targetSlug]?.[sourceSlug] !== relation) {
+        throw new Error(`database_hubungan_antar_negara has missing or asymmetric relation: ${sourceSlug} <-> ${targetSlug}`);
+      }
+    }
   }
 
   relationsDb = nextRelationsDb;
@@ -143,34 +169,26 @@ export function setBaseRelationData(rows: BaseRelationRow[]): void {
 export function getBaseRelationValue(sourceCountry?: string, targetCountry?: string): number {
   if (!sourceCountry || !targetCountry) return 50;
 
-  const s1 = sourceCountry.trim().toLowerCase();
-  const s2 = targetCountry.trim().toLowerCase();
+  const sourceSlug = normalizeSlug(sourceCountry);
+  const targetSlug = normalizeSlug(targetCountry);
+  if (sourceSlug === targetSlug) return 100;
 
-  if (s1 === s2) return 100;
-
-  const slug = normalizeSlug(sourceCountry);
-  const targetMap = relationsDb[slug];
-  if (targetMap && targetMap[s2] !== undefined) {
-    return targetMap[s2];
+  const targetMap = relationsDb[sourceSlug];
+  if (targetMap && targetMap[targetSlug] !== undefined) {
+    return targetMap[targetSlug];
   }
 
-  // Fallback to pair key hash if slug not found
-  const pairKey = getPairKey(s1, s2);
-  let hash = 5381;
-  for (let i = 0; i < pairKey.length; i++) {
-    hash = (hash * 33) ^ pairKey.charCodeAt(i);
-  }
-  return 15 + (Math.abs(hash) % 81);
+  return 50;
 }
 
 export function hasBaseRelationDataForPair(sourceCountry?: string, targetCountry?: string): boolean {
   if (!sourceCountry || !targetCountry) return false;
 
-  const source = sourceCountry.trim().toLowerCase();
-  const target = targetCountry.trim().toLowerCase();
+  const source = normalizeSlug(sourceCountry);
+  const target = normalizeSlug(targetCountry);
   if (source === target) return true;
 
-  const targetMap = relationsDb[normalizeSlug(sourceCountry)];
+  const targetMap = relationsDb[source];
   return targetMap?.[target] !== undefined;
 }
 

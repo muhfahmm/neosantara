@@ -28,7 +28,13 @@
     "actionPolice": "mendanai operasi kepolisian",
     "actionAid": "menyalurkan bantuan",
     "saveGameFailed": "Gagal menyimpan permainan.",
-    "errorOccurred": "Terjadi kesalahan: {error}"
+    "errorOccurred": "Terjadi kesalahan: {error}",
+    "subsidyActive": "Subsidi Aktif",
+    "subsidyInactive": "Subsidi Nonaktif",
+    "subsidyProgram": "Program",
+    "subsidyStatus": "Status",
+    "active": "Aktif",
+    "inactive": "Nonaktif"
   },
   "requireEmbassy": {
     "title": "Kedutaan Besar Diperlukan",
@@ -183,5 +189,23 @@
     "militaryTitle": "Militer & Keamanan Negara",
     "holidayActivated": "Mode Liburan Presiden diaktifkan! Rakyat menikmati waktu istirahat.",
     "militaryActivated": "Informasi Kepresidenan & Hubungan Militer Aktif."
+  },
+  "mapEvents": {
+    "failedAttack": "Pasukan {attacker} gagal menaklukkan {target}. Tidak terjadi aneksasi maupun penjarahan.",
+    "unappliedAttack": "Pasukan {attacker} memenangkan pertempuran, tetapi hasilnya tidak dapat diterapkan karena data wilayah {target} tidak tersedia.",
+    "fundedAnnexation": "Operasi militer yang Anda danai berhasil! {attacker} menganeksasi {city} di {target}; kedaulatan wilayah tersebut kini beralih ke {attacker}.",
+    "cityAnnexed": "Pasukan {attacker} memenangkan operasi dan menganeksasi {city} di {target}.",
+    "fundedLootOperation": "Operasi militer di {city}, {target}, berhasil menembus pertahanan. {attacker} memilih tidak menganeksasi wilayah, menjarah {cash} NEO dan sumber daya, lalu menarik sebagian pasukan.",
+    "territoryLooted": "Pasukan {attacker} menjarah sumber daya {target} tanpa mengubah kepemilikan wilayah.",
+    "countryAnnexed": "{attacker} memenangkan perang dan menganeksasi seluruh wilayah {target}.",
+    "countryLooted": "{attacker} memenangkan perang dan menjarah {cash} NEO serta sumber daya {target}. Kepemilikan wilayah tidak berubah.",
+    "peacekeepersArrived": "Kontingen penjaga perdamaian telah tiba untuk menjaga ibu kota {target}. Kehadiran mereka meningkatkan hubungan kedua negara sebesar {bonus} poin.",
+    "failedTitle": "AGRESI MILITER GAGAL",
+    "unappliedTitle": "HASIL PERANG TIDAK DAPAT DITERAPKAN",
+    "mandateAnnexTitle": "MANDAT SERANGAN: ANEKSASI",
+    "mandateLootTitle": "MANDAT SERANGAN: PENJARAHAN",
+    "mandateAnnexNotificationTitle": "🚩 MANDAT SERANGAN: ANEKSASI WILAYAH",
+    "mandateLootNotificationTitle": "💰 MANDAT SERANGAN: PENJARAHAN SDA & FASILITAS",
+    "commandSender": "Komando Tinggi {attacker}"
   }
 }

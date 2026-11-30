@@ -28,7 +28,13 @@
     "actionPolice": "den Polizeieinsatz zu finanzieren",
     "actionAid": "Hilfe zu leisten",
     "saveGameFailed": "Spiel konnte nicht gespeichert werden.",
-    "errorOccurred": "Ein Fehler ist aufgetreten: {error}"
+    "errorOccurred": "Ein Fehler ist aufgetreten: {error}",
+    "subsidyActive": "Subvention aktiv",
+    "subsidyInactive": "Subvention inaktiv",
+    "subsidyProgram": "Programm",
+    "subsidyStatus": "Status",
+    "active": "Aktiv",
+    "inactive": "Inaktiv"
   },
   "requireEmbassy": {
     "title": "Botschaft erforderlich",
@@ -183,5 +189,23 @@
     "militaryTitle": "Militär & Nationale Sicherheit",
     "holidayActivated": "Präsidialer Urlaubsmodus aktiviert! Die Bürger genießen die Ruhezeit.",
     "militaryActivated": "Präsidentschaftsinformationen & Aktive Militärbeziehungen."
+  },
+  "mapEvents": {
+    "failedAttack": "Die Truppen von {attacker} konnten {target} nicht besiegen. Es kam weder zu einer Annexion noch zu einer Plünderung.",
+    "unappliedAttack": "{attacker} gewann die Schlacht, aber das Ergebnis konnte nicht angewendet werden, da Gebietsdaten für {target} fehlen.",
+    "fundedAnnexation": "Die von Ihnen finanzierte Militäroperation war erfolgreich! {attacker} annektierte {city} in {target} und übernahm die Souveränität.",
+    "cityAnnexed": "{attacker} gewann die Operation und annektierte {city} in {target}.",
+    "fundedLootOperation": "Die Operation in {city}, {target}, durchbrach die Verteidigung. {attacker} verzichtete auf die Annexion, erbeutete {cash} NEO und Rohstoffreserven und zog einen Teil der Truppen zurück.",
+    "territoryLooted": "{attacker} plünderte Ressourcen in {target}, ohne die Gebietszugehörigkeit zu ändern.",
+    "countryAnnexed": "{attacker} gewann den Krieg und annektierte das gesamte Gebiet von {target}.",
+    "countryLooted": "{attacker} gewann den Krieg und erbeutete {cash} NEO sowie Ressourcen aus {target}. Die Gebietszugehörigkeit bleibt unverändert.",
+    "peacekeepersArrived": "Das Friedenskontingent traf ein, um die Hauptstadt von {target} zu schützen. Dadurch verbesserten sich die Beziehungen zwischen den beiden Ländern um {bonus} Punkte.",
+    "failedTitle": "MILITÄRANGRIFF GESCHEITERT",
+    "unappliedTitle": "KRIEGSERGEBNIS KONNTE NICHT ANGEWENDET WERDEN",
+    "mandateAnnexTitle": "ANGRIFFSMANDAT: ANNEXION",
+    "mandateLootTitle": "ANGRIFFSMANDAT: PLÜNDERUNG",
+    "mandateAnnexNotificationTitle": "🚩 ANGRIFFSMANDAT: GEBIET ANNEKTIERT",
+    "mandateLootNotificationTitle": "💰 ANGRIFFSMANDAT: ROHSTOFFE UND ANLAGEN GEPLÜNDERT",
+    "commandSender": "Oberkommando von {attacker}"
   }
 }

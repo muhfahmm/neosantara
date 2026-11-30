@@ -13,8 +13,6 @@ import { CreditsMenu } from './credits_menu/CreditsMenu';
 import { MainMenuContinueScreen, type MainMenuSave } from './main_menu/MainMenuContinueScreen';
 import { MainMenuSettingsScreen } from './main_menu/MainMenuSettingsScreen';
 import { soundManager } from '@/lib/soundManager';
-import { MOBILE_PREBAKED_CONTINENTS } from './map_system/rust_map_mobile/mobilePrebakedPaths';
-import { isMobileDevice } from './map_system/rust_map_mobile';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import { stagePendingGameSave } from '@/app/logic/pendingGameSave';
 import {
@@ -38,72 +36,19 @@ function projectMapPoint([longitude, latitude]: MapPoint) {
     };
 }
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-    return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function worldGeometryToPath(geometry: unknown): string {
-    if (!isRecord(geometry) || !Array.isArray(geometry.coordinates)) return '';
-
-    const polygons =
-        geometry.type === 'Polygon'
-            ? [geometry.coordinates]
-            : geometry.type === 'MultiPolygon'
-                ? geometry.coordinates
-                : [];
-
-    return polygons
-        .flatMap(polygon => Array.isArray(polygon) ? polygon : [])
-        .map(ring => {
-            if (!Array.isArray(ring)) return '';
-            const points = ring
-                .filter((point): point is number[] =>
-                    Array.isArray(point) &&
-                    typeof point[0] === 'number' &&
-                    typeof point[1] === 'number'
-                )
-                .map(([longitude, latitude]) => {
-                    const { x, y } = projectMapPoint([longitude, latitude]);
-                    return `${x.toFixed(1)} ${y.toFixed(1)}`;
-                });
-            return points.length >= 3 ? `M${points.join('L')}Z` : '';
-        })
-        .filter(Boolean)
-        .join('');
-}
-
 const HolographicMap = () => {
-    const [landPaths, setLandPaths] = useState<string[]>(() => Object.values(MOBILE_PREBAKED_CONTINENTS));
+    const [landPaths, setLandPaths] = useState<string[]>([]);
     useEffect(() => {
-        // Di perangkat mobile, HolographicMap tidak perlu mengunduh 10.33 MB /world.geojson
-        // karena sudah menggunakan MOBILE_PREBAKED_CONTINENTS secara instan (0ms).
-        if (isMobileDevice()) return;
-
         let isMounted = true;
 
-        async function loadWorldMap() {
-            try {
-                const response = await fetch('/world.geojson', { cache: 'force-cache' });
-                if (!response.ok) {
-                    throw new Error(`Failed to load world map data: HTTP ${response.status}`);
-                }
+        import('./map_system/rust_map_mobile/mobilePrebakedPaths')
+            .then(({ MOBILE_PREBAKED_CONTINENTS }) => {
+                if (isMounted) setLandPaths(Object.values(MOBILE_PREBAKED_CONTINENTS));
+            })
+            .catch((error: unknown) => {
+                console.error('Failed to load the main menu map:', error);
+            });
 
-                const data: unknown = await response.json();
-                if (!isRecord(data) || !Array.isArray(data.features)) {
-                    throw new Error('Invalid world map data');
-                }
-
-                const paths = data.features
-                    .filter(isRecord)
-                    .map(feature => worldGeometryToPath(feature.geometry))
-                    .filter(Boolean);
-                if (isMounted && paths.length > 0) setLandPaths(paths);
-            } catch (error) {
-                console.error('Failed to load world map for main menu:', error);
-            }
-        }
-
-        void loadWorldMap();
         return () => {
             isMounted = false;
         };

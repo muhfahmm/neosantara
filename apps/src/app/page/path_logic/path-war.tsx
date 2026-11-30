@@ -2148,7 +2148,7 @@ export default function WarMap({
                   </div>
                   <button
                     onClick={() => handleAction('retreat')}
-                    className="w-full py-3 rounded-xl bg-root-surface hover:bg-[#1A3838] border border-root-accent/30 text-xs font-black uppercase tracking-widest text-root-text transition-colors cursor-pointer"
+                    className="w-full py-3 rounded-xl bg-root-surface hover:bg-root-surface-hover border border-root-accent/30 text-xs font-black uppercase tracking-widest text-root-text transition-colors cursor-pointer"
                   >
                     {tr(result === 'win' ? "warResult.defenseDone" : "warResult.defenseEvaluate")}
                   </button>
@@ -2208,7 +2208,7 @@ export default function WarMap({
                       </div>
                       <button
                         onClick={() => handleAction('retreat')}
-                        className="w-full py-3 rounded-xl bg-root-surface hover:bg-[#1A3838] border border-root-accent/30 text-xs font-black uppercase tracking-widest text-root-text transition-colors cursor-pointer"
+                        className="w-full py-3 rounded-xl bg-root-surface hover:bg-root-surface-hover border border-root-accent/30 text-xs font-black uppercase tracking-widest text-root-text transition-colors cursor-pointer"
                       >
                         {tr("warResult.withdraw")}
                       </button>
@@ -2261,7 +2261,7 @@ function ActionButton({
   return (
     <button
       onClick={onClick}
-      className="group flex flex-col items-center text-center gap-2 p-4 rounded-2xl bg-root-surface hover:bg-[#142E2E] border border-root-accent/15 hover:border-root-accent/40 transition-all cursor-pointer"
+      className="group flex flex-col items-center text-center gap-2 p-4 rounded-2xl bg-root-surface hover:bg-root-surface-hover border border-root-accent/15 hover:border-root-accent/40 transition-all cursor-pointer"
       style={{ borderColor: `${accent}33` }}
     >
       <div

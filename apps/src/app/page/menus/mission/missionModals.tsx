@@ -3,10 +3,10 @@ import { gameStateStorage } from '@/app/logic/gameStateStorage';
 
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
+import dynamic from 'next/dynamic';
 import NotebookModalWrapper from '@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper';
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import RootModalTabs from '@/app/page/root_modals_design_menu/RootModalTabs';
-import PencapaianContent from './pencapaianModals';
 import { addPlayerDiamonds } from './playerDiamonds';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import { useViewportMode } from '@/app/hooks/useViewportMode';
@@ -23,6 +23,8 @@ import {
   Gift, CheckCircle2, Bell, Dices, RefreshCw,
 } from 'lucide-react';
 import { formatProductionProductName } from '@/app/page/navigasi_menu/2_navigasi_bawah/7_geopolitik/1_PBB/1_resolusi_PBB/logic/productionBanCatalog';
+
+const PencapaianContent = dynamic(() => import('./pencapaianModals'), { ssr: false });
 
 interface MissionModalsProps {
   isOpen?: boolean;

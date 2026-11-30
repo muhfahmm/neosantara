@@ -23,6 +23,7 @@ import {
     loadWorldGeojson,
     mountSharedMapCanvas,
     parkSharedMapCanvas,
+    resetSharedMapFeatureColors,
 } from './mapLoader';
 import { initializeSimulationClock, SimulationTimeManager, createSimulationCalendar } from '../time_controllers';
 import dynamic from 'next/dynamic';
@@ -396,7 +397,7 @@ import {
     markMissionAsClaimable,
     type MissionNavigationTarget
 } from '../menus/mission/missionModals';
-import { clearAchievementProgressData } from '../menus/mission/pencapaianModals';
+import { clearAchievementProgressData } from '../menus/mission/achievementProgressLogic';
 import { calculateFoodCoverageByGroup } from '../navigasi_menu/2_navigasi_bawah/3_produksi_konsumsi/2_industri_pangan/logic/produksiKonsumsiLogic';
 import {
     clearExpelledOrganizationCountries,
@@ -1896,6 +1897,14 @@ export default function MapPage() {
             window.removeEventListener('annexation_completed', handleRelationsOrAnnexationUpdated);
         };
     }, [updateDiplomacyMapColors]);
+
+    useEffect(() => {
+        return () => {
+            updateDiplomacyVersionRef.current += 1;
+            relationColorCache.clear();
+            resetSharedMapFeatureColors();
+        };
+    }, []);
 
     const handleTopNavSelect = useCallback((view: 'map' | 'diplomacy') => {
         const nextDiplomacyActive = view === 'diplomacy';
@@ -11446,9 +11455,12 @@ export default function MapPage() {
     return (
         <main
             data-viewport-mode={viewportMode === 'desktop' ? undefined : viewportMode}
-            className="map-system-root fixed inset-0 bg-[#070b14] overflow-hidden font-sans"
+            className="map-system-root fixed inset-0 bg-root-canvas overflow-hidden font-sans"
         >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.02)_0%,transparent_100%)] pointer-events-none" />
+            <div
+                className="absolute inset-0 pointer-events-none"
+                style={{ background: 'radial-gradient(circle at center, color-mix(in srgb, var(--root-color-accent) 2%, transparent) 0%, transparent 100%)' }}
+            />
 
             {/* Status Bar / Navbar */}
             {!isDialogTerbukaOpen && (
@@ -13045,8 +13057,11 @@ export default function MapPage() {
                                 } else if (activeWarAnimation.isNpcWar === true && activeWarAnimation.isPbbCoalition !== true) {
                                     setWarResultModal({
                                         isOpen: true,
-                                        title: 'AGRESI MILITER GAGAL',
-                                        message: `Pasukan ${activeWarAnimation.attacker} gagal menaklukkan ${activeWarAnimation.target}. Tidak terjadi aneksasi maupun penjarahan.`,
+                                        title: t('game.mapEvents.failedTitle'),
+                                        message: t('game.mapEvents.failedAttack', {
+                                            attacker: activeWarAnimation.attacker,
+                                            target: activeWarAnimation.target,
+                                        }),
                                         type: 'error',
                                         compact: true,
                                     });
@@ -13071,8 +13086,11 @@ export default function MapPage() {
                                 if (activeWarAnimation.isNpcWar === true && activeWarAnimation.isPbbCoalition !== true) {
                                     setWarResultModal({
                                         isOpen: true,
-                                        title: 'HASIL PERANG TIDAK DAPAT DITERAPKAN',
-                                        message: `Pasukan ${activeWarAnimation.attacker} memenangkan pertempuran, tetapi data wilayah ${activeWarAnimation.target} tidak tersedia sehingga hasil perang tidak dapat diterapkan.`,
+                                        title: t('game.mapEvents.unappliedTitle'),
+                                        message: t('game.mapEvents.unappliedAttack', {
+                                            attacker: activeWarAnimation.attacker,
+                                            target: activeWarAnimation.target,
+                                        }),
                                         type: 'error',
                                         compact: true,
                                     });
@@ -13131,9 +13149,13 @@ export default function MapPage() {
 
                                     setNotifications(prev => [{
                                         id: `notif-req-inv-annex-${Date.now()}`,
-                                        title: '🚩 MANDAT SERANGAN: ANEKSASI WILAYAH',
-                                        sender: `Komando Tinggi ${activeWarAnimation.attacker}`,
-                                        message: `Operasi militer yang Anda danai berhasil gemilang! Pasukan ${activeWarAnimation.attacker} memutuskan untuk menganeksasi wilayah ${targetCity.cityName} (${activeWarAnimation.target}). Kedaulatan wilayah tersebut kini resmi beralih ke ${activeWarAnimation.attacker}.`,
+                                        title: t('game.mapEvents.mandateAnnexNotificationTitle'),
+                                        sender: t('game.mapEvents.commandSender', { attacker: activeWarAnimation.attacker }),
+                                        message: t('game.mapEvents.fundedAnnexation', {
+                                            attacker: activeWarAnimation.attacker,
+                                            city: targetCity.cityName,
+                                            target: activeWarAnimation.target,
+                                        }),
                                         timestamp: currentDateStr,
                                         type: 'peringkat',
                                         value: 100,
@@ -13141,8 +13163,12 @@ export default function MapPage() {
                                     }, ...prev]);
                                     setWarResultModal({
                                         isOpen: true,
-                                        title: 'MANDAT SERANGAN: ANEKSASI',
-                                        message: `Pasukan ${activeWarAnimation.attacker} memenangkan operasi dan menganeksasi Kota ${targetCity.cityName} di ${activeWarAnimation.target}.`,
+                                        title: t('game.mapEvents.mandateAnnexTitle'),
+                                        message: t('game.mapEvents.cityAnnexed', {
+                                            attacker: activeWarAnimation.attacker,
+                                            city: targetCity.cityName,
+                                            target: activeWarAnimation.target,
+                                        }),
                                         type: 'success',
                                         compact: true,
                                     });
@@ -13176,9 +13202,14 @@ export default function MapPage() {
 
                                     setNotifications(prev => [{
                                         id: `notif-req-inv-loot-${Date.now()}`,
-                                        title: '💰 MANDAT SERANGAN: PENJARAHAN SDA & FASILITAS',
-                                        sender: `Komando Tinggi ${activeWarAnimation.attacker}`,
-                                        message: `Operasi militer terhadap ${activeWarAnimation.target} di kota ${targetCity.cityName} berhasil melumpuhkan pertahanan lawan. Namun militer ${activeWarAnimation.attacker} memutuskan untuk TIDAK menganeksasi wilayah, melainkan menjarah kas negara (${new Intl.NumberFormat('id-ID').format(lootedCash)} NEO) serta fasilitas cadangan SDA musuh sebelum menarik sebagian pasukan.`,
+                                        title: t('game.mapEvents.mandateLootNotificationTitle'),
+                                        sender: t('game.mapEvents.commandSender', { attacker: activeWarAnimation.attacker }),
+                                        message: t('game.mapEvents.fundedLootOperation', {
+                                            attacker: activeWarAnimation.attacker,
+                                            city: targetCity.cityName,
+                                            target: activeWarAnimation.target,
+                                            cash: new Intl.NumberFormat(language).format(lootedCash),
+                                        }),
                                         timestamp: currentDateStr,
                                         type: 'kesejahteraan',
                                         value: 80,
@@ -13186,8 +13217,11 @@ export default function MapPage() {
                                     }, ...prev]);
                                     setWarResultModal({
                                         isOpen: true,
-                                        title: 'MANDAT SERANGAN: PENJARAHAN',
-                                        message: `Pasukan ${activeWarAnimation.attacker} menjarah sumber daya ${activeWarAnimation.target} tanpa mengubah kepemilikan wilayah negara tersebut.`,
+                                        title: t('game.mapEvents.mandateLootTitle'),
+                                        message: t('game.mapEvents.territoryLooted', {
+                                            attacker: activeWarAnimation.attacker,
+                                            target: activeWarAnimation.target,
+                                        }),
                                         type: 'info',
                                         compact: true,
                                     });
@@ -13245,7 +13279,10 @@ export default function MapPage() {
                                         id: `notif-ai-war-annex-${Date.now()}`,
                                         title: 'KONFLIK INTERNASIONAL: NEGARA DIANEKSASI',
                                         sender: `Laporan Perang ${activeWarAnimation.attacker}`,
-                                        message: `${activeWarAnimation.attacker} memenangkan perang dan menganeksasi seluruh wilayah ${activeWarAnimation.target}.`,
+                                        message: t('game.mapEvents.countryAnnexed', {
+                                            attacker: activeWarAnimation.attacker,
+                                            target: activeWarAnimation.target,
+                                        }),
                                         titleKey: 'side_inbox.dynamicNotifications.aiWar.annexTitle',
                                         titleParams: {
                                             attacker: activeWarAnimation.attacker,
@@ -13305,7 +13342,11 @@ export default function MapPage() {
                                         id: `notif-ai-war-loot-${Date.now()}`,
                                         title: 'KONFLIK INTERNASIONAL: NEGARA DIJARAH',
                                         sender: `Laporan Perang ${activeWarAnimation.attacker}`,
-                                        message: `${activeWarAnimation.attacker} memenangkan perang dan menjarah kas negara (${formattedLootCash} NEO) serta sumber daya ${activeWarAnimation.target}. Kepemilikan wilayah negara tersebut tidak berubah.`,
+                                        message: t('game.mapEvents.countryLooted', {
+                                            attacker: activeWarAnimation.attacker,
+                                            target: activeWarAnimation.target,
+                                            cash: formattedLootCash,
+                                        }),
                                         titleKey: 'side_inbox.dynamicNotifications.aiWar.lootTitle',
                                         senderKey: 'side_inbox.dynamicNotifications.aiWar.sender',
                                         senderParams: { attacker: activeWarAnimation.attacker },
@@ -13376,7 +13417,10 @@ export default function MapPage() {
                                     id: `notif-peacekeeper-arrived-${Date.now()}`,
                                     title: '🕊️ PASUKAN PERDAMAIAN TIBA',
                                     sender: `Markas Pasukan Perdamaian PBB`,
-                                    message: `Kontingen pasukan penjaga perdamaian telah sampai dan resmi bertugas menjaga ibukota ${activeWarAnimation.target}. Kehadiran pasukan mempererat persahabatan antarkedua negara (Hubungan +${bonusRelation}).`,
+                                    message: t('game.mapEvents.peacekeepersArrived', {
+                                        target: activeWarAnimation.target,
+                                        bonus: bonusRelation,
+                                    }),
                                     timestamp: currentDate.toISOString().slice(0, 10),
                                     type: 'peringkat',
                                     value: 100,

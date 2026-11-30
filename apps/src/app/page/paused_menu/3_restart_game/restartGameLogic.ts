@@ -2,7 +2,7 @@ import { gameStateStorage } from '@/app/logic/gameStateStorage';
 import { clearActiveNpcCountrySimulationState } from '@/app/logic/npc_country_simulation/npcCountrySimulation';
 import { handleGameRestart } from '@/app/page/time_controllers';
 import type { SimulationTimeManager } from '@/app/page/time_controllers/timeManager';
-import { clearAchievementProgressData } from '@/app/page/menus/mission/pencapaianModals';
+import { clearAchievementProgressData } from '@/app/page/menus/mission/achievementProgressLogic';
 
 export interface RestartGameOptions {
     selectedCountry: { country: string; capital: string } | null;

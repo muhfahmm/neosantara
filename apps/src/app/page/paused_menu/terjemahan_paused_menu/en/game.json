@@ -28,7 +28,13 @@
     "actionPolice": "fund police operations",
     "actionAid": "deliver aid",
     "saveGameFailed": "Failed to save game.",
-    "errorOccurred": "An error occurred: {error}"
+    "errorOccurred": "An error occurred: {error}",
+    "subsidyActive": "Subsidy Active",
+    "subsidyInactive": "Subsidy Inactive",
+    "subsidyProgram": "Program",
+    "subsidyStatus": "Status",
+    "active": "Active",
+    "inactive": "Inactive"
   },
   "requireEmbassy": {
     "title": "Embassy Required",
@@ -183,5 +189,23 @@
     "militaryTitle": "Military & National Security",
     "holidayActivated": "Presidential Holiday Mode activated! Citizens enjoy rest time.",
     "militaryActivated": "Presidency Information & Active Military Relations."
+  },
+  "mapEvents": {
+    "failedAttack": "The forces of {attacker} failed to defeat {target}. No territory was annexed or plundered.",
+    "unappliedAttack": "{attacker} won the battle, but the result could not be applied because territory data for {target} is unavailable.",
+    "fundedAnnexation": "Your funded military operation succeeded! {attacker} annexed {city} in {target}, transferring sovereignty to {attacker}.",
+    "cityAnnexed": "{attacker} won the operation and annexed {city} in {target}.",
+    "fundedLootOperation": "The operation in {city}, {target}, broke through the defenses. {attacker} chose not to annex the territory, looted {cash} NEO and reserve resources, then withdrew some troops.",
+    "territoryLooted": "{attacker} looted resources from {target} without changing its territorial ownership.",
+    "countryAnnexed": "{attacker} won the war and annexed all of {target}.",
+    "countryLooted": "{attacker} won the war and looted {cash} NEO and resources from {target}. Territorial ownership remains unchanged.",
+    "peacekeepersArrived": "The peacekeeping contingent arrived to protect the capital of {target}. Their presence improved relations between the two countries by {bonus} points.",
+    "failedTitle": "MILITARY ASSAULT FAILED",
+    "unappliedTitle": "WAR RESULT COULD NOT BE APPLIED",
+    "mandateAnnexTitle": "ATTACK MANDATE: ANNEXATION",
+    "mandateLootTitle": "ATTACK MANDATE: PLUNDER",
+    "mandateAnnexNotificationTitle": "🚩 ATTACK MANDATE: TERRITORY ANNEXED",
+    "mandateLootNotificationTitle": "💰 ATTACK MANDATE: RESOURCES & FACILITIES LOOTED",
+    "commandSender": "High Command of {attacker}"
   }
 }

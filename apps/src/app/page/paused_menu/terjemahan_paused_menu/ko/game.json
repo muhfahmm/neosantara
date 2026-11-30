@@ -28,7 +28,13 @@
     "actionPolice": "경찰 작전 자금 지원",
     "actionAid": "구호 지원 전달",
     "saveGameFailed": "게임을 저장하지 못했습니다.",
-    "errorOccurred": "오류가 발생했습니다: {error}"
+    "errorOccurred": "오류가 발생했습니다: {error}",
+    "subsidyActive": "보조금 활성",
+    "subsidyInactive": "보조금 비활성",
+    "subsidyProgram": "프로그램",
+    "subsidyStatus": "상태",
+    "active": "활성",
+    "inactive": "비활성"
   },
   "requireEmbassy": {
     "title": "대사관 필요",
@@ -182,6 +188,24 @@
     "holidayTitle": "국경일 휴일",
     "militaryTitle": "군사 및 국가 안보",
     "holidayActivated": "대통령 휴가 모드가 활성화되었습니다! 국민들이 휴식을 즐깁니다.",
-    "militaryActivated": "대통령 정보 및 활성 군사 관계."
+    "militaryActivated": "대통령 정보 및 군사 관계가 활성화되었습니다."
+  },
+  "mapEvents": {
+    "failedAttack": "{attacker}군이 {target} 정복에 실패했습니다. 병합이나 약탈은 발생하지 않았습니다.",
+    "unappliedAttack": "{attacker}군이 전투에서 승리했지만 {target}의 영토 데이터가 없어 결과를 적용할 수 없습니다.",
+    "fundedAnnexation": "지원받은 군사 작전이 성공했습니다! {attacker}이(가) {target}의 {city}을(를) 병합하고 주권을 장악했습니다.",
+    "cityAnnexed": "{attacker}군이 작전에서 승리하고 {target}의 {city}을(를) 병합했습니다.",
+    "fundedLootOperation": "{target}의 {city}에서 방어선을 돌파했습니다. {attacker}은(는) 영토를 병합하지 않고 {cash} NEO와 비축 자원을 약탈한 뒤 일부 병력을 철수했습니다.",
+    "territoryLooted": "{attacker}군이 영토 소유권을 바꾸지 않고 {target}의 자원을 약탈했습니다.",
+    "countryAnnexed": "{attacker}이(가) 전쟁에서 승리하고 {target}의 모든 영토를 병합했습니다.",
+    "countryLooted": "{attacker}이(가) 전쟁에서 승리하고 {target}에서 {cash} NEO와 자원을 약탈했습니다. 영토 소유권은 변경되지 않았습니다.",
+    "peacekeepersArrived": "평화유지군이 {target}의 수도를 보호하기 위해 도착했습니다. 양국 관계가 {bonus}점 개선되었습니다.",
+    "failedTitle": "군사 공격 실패",
+    "unappliedTitle": "전쟁 결과를 적용할 수 없습니다",
+    "mandateAnnexTitle": "공격 명령: 영토 병합",
+    "mandateLootTitle": "공격 명령: 약탈",
+    "mandateAnnexNotificationTitle": "🚩 공격 명령: 영토 병합",
+    "mandateLootNotificationTitle": "💰 공격 명령: 자원 및 시설 약탈",
+    "commandSender": "{attacker} 최고사령부"
   }
 }

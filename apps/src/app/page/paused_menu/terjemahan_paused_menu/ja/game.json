@@ -28,7 +28,13 @@
     "actionPolice": "警察作戦資金調達",
     "actionAid": "支援提供",
     "saveGameFailed": "保存失敗",
-    "errorOccurred": "発生: {error}"
+    "errorOccurred": "エラーが発生しました: {error}",
+    "subsidyActive": "補助金有効",
+    "subsidyInactive": "補助金無効",
+    "subsidyProgram": "制度",
+    "subsidyStatus": "状態",
+    "active": "有効",
+    "inactive": "無効"
   },
   "requireEmbassy": {
     "title": "大使館必要",
@@ -182,6 +188,24 @@
     "holidayTitle": "祝日休暇",
     "militaryTitle": "軍事国家安全保障",
     "holidayActivated": "大統領休暇有効化！国民休息楽",
-    "militaryActivated": "大統領情報活発軍事関係"
+    "militaryActivated": "大統領情報と軍事関係が有効です。"
+  },
+  "mapEvents": {
+    "failedAttack": "{attacker}軍は{target}の攻略に失敗しました。併合も略奪も発生していません。",
+    "unappliedAttack": "{attacker}軍は戦闘に勝利しましたが、{target}の領土データがないため結果を反映できませんでした。",
+    "fundedAnnexation": "支援を受けた軍事作戦は成功しました。{attacker}は{target}の{city}を併合し、その主権を掌握しました。",
+    "cityAnnexed": "{attacker}軍は作戦に勝利し、{target}の{city}を併合しました。",
+    "fundedLootOperation": "{target}の{city}で防衛線を突破しました。{attacker}は領土を併合せず、{cash} NEOと資源備蓄を略奪して、一部の部隊を撤退させました。",
+    "territoryLooted": "{attacker}軍は領土の所有権を変更せずに、{target}の資源を略奪しました。",
+    "countryAnnexed": "{attacker}は戦争に勝利し、{target}の全領土を併合しました。",
+    "countryLooted": "{attacker}は戦争に勝利し、{target}から{cash} NEOと資源を略奪しました。領土の所有権は変わりません。",
+    "peacekeepersArrived": "平和維持部隊が{target}の首都を守るために到着しました。両国の関係は{bonus}ポイント改善しました。",
+    "failedTitle": "軍事攻撃は失敗しました",
+    "unappliedTitle": "戦争の結果を反映できませんでした",
+    "mandateAnnexTitle": "攻撃命令：領土併合",
+    "mandateLootTitle": "攻撃命令：略奪",
+    "mandateAnnexNotificationTitle": "🚩 攻撃命令：領土を併合",
+    "mandateLootNotificationTitle": "💰 攻撃命令：資源・施設を略奪",
+    "commandSender": "{attacker}軍最高司令部"
   }
 }

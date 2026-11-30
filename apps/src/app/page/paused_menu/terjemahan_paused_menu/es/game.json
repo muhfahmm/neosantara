@@ -28,7 +28,13 @@
     "actionPolice": "financiar la operación policial",
     "actionAid": "enviar la ayuda",
     "saveGameFailed": "Error al guardar la partida.",
-    "errorOccurred": "Ocurrió un error: {error}"
+    "errorOccurred": "Ocurrió un error: {error}",
+    "subsidyActive": "Subsidio activo",
+    "subsidyInactive": "Subsidio inactivo",
+    "subsidyProgram": "Programa",
+    "subsidyStatus": "Estado",
+    "active": "Activo",
+    "inactive": "Inactivo"
   },
   "requireEmbassy": {
     "title": "Embajada Requerida",
@@ -183,5 +189,23 @@
     "militaryTitle": "Militar y Seguridad Nacional",
     "holidayActivated": "¡Modo de Vacaciones Presidenciales activado! Los ciudadanos disfrutan del descanso.",
     "militaryActivated": "Información de la Presidencia y Relaciones Militares Activas."
+  },
+  "mapEvents": {
+    "failedAttack": "Las fuerzas de {attacker} no lograron derrotar a {target}. No hubo anexión ni saqueo.",
+    "unappliedAttack": "{attacker} ganó la batalla, pero no se pudo aplicar el resultado porque los datos del territorio de {target} no están disponibles.",
+    "fundedAnnexation": "¡La operación militar financiada tuvo éxito! {attacker} anexionó {city}, en {target}, y asumió su soberanía.",
+    "cityAnnexed": "{attacker} ganó la operación y anexionó {city}, en {target}.",
+    "fundedLootOperation": "La operación en {city}, {target}, superó las defensas. {attacker} decidió no anexionar el territorio, saqueó {cash} NEO y recursos de reserva, y retiró parte de sus tropas.",
+    "territoryLooted": "{attacker} saqueó recursos de {target} sin cambiar la propiedad del territorio.",
+    "countryAnnexed": "{attacker} ganó la guerra y anexionó todo el territorio de {target}.",
+    "countryLooted": "{attacker} ganó la guerra y saqueó {cash} NEO y recursos de {target}. La propiedad del territorio no cambió.",
+    "peacekeepersArrived": "El contingente de paz llegó para proteger la capital de {target}. Su presencia mejoró las relaciones entre ambos países en {bonus} puntos.",
+    "failedTitle": "AGRESIÓN MILITAR FALLIDA",
+    "unappliedTitle": "NO SE PUDO APLICAR EL RESULTADO DE LA GUERRA",
+    "mandateAnnexTitle": "MANDATO DE ATAQUE: ANEXIÓN",
+    "mandateLootTitle": "MANDATO DE ATAQUE: SAQUEO",
+    "mandateAnnexNotificationTitle": "🚩 MANDATO DE ATAQUE: TERRITORIO ANEXIONADO",
+    "mandateLootNotificationTitle": "💰 MANDATO DE ATAQUE: SAQUEO DE RECURSOS E INSTALACIONES",
+    "commandSender": "Alto mando de {attacker}"
   }
 }
