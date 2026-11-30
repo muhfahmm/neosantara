@@ -10,6 +10,7 @@ interface ProvinsiOperasiMiliterProps {
   provinceTension: number;
   playerCountryDetail: Record<string, unknown> | null;
   updatePlayerCountryDetail: (updater: (previous: Record<string, unknown> | null) => Record<string, unknown> | null) => void;
+  onModalVisibilityChange?: (isOpen: boolean) => void;
 }
 
 export default function ProvinsiOperasiMiliter({
@@ -17,7 +18,8 @@ export default function ProvinsiOperasiMiliter({
   occupyingCountry,
   provinceTension,
   playerCountryDetail,
-  updatePlayerCountryDetail
+  updatePlayerCountryDetail,
+  onModalVisibilityChange
 }: ProvinsiOperasiMiliterProps) {
   return (
     <ProvinsiActionGrid
@@ -26,6 +28,7 @@ export default function ProvinsiOperasiMiliter({
       provinceTension={provinceTension}
       playerCountryDetail={playerCountryDetail}
       updatePlayerCountryDetail={updatePlayerCountryDetail}
+      onModalVisibilityChange={onModalVisibilityChange}
       actions={[lootProvince, intimidateProvince]}
     />
   );

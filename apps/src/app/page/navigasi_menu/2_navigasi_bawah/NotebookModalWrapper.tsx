@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { RootNotebookDecorations } from '@/app/page/root_modals_design_menu/RootNotebookDecorations';
 import { useViewportMode } from '@/app/hooks/useViewportMode';
 
@@ -17,6 +18,7 @@ interface NotebookModalWrapperProps {
   squareCorners?: boolean;
   hideWhenInfoModalOpen?: boolean;
   hideWhenApplicationModalOpen?: boolean;
+  portalToRoot?: boolean;
   frameClassName?: string;
   contentSized?: boolean;
 }
@@ -31,6 +33,7 @@ export function NotebookModalWrapper({
   squareCorners = false,
   hideWhenInfoModalOpen = true,
   hideWhenApplicationModalOpen = false,
+  portalToRoot = false,
   frameClassName = '',
   contentSized = false,
 }: NotebookModalWrapperProps) {
@@ -63,7 +66,7 @@ export function NotebookModalWrapper({
     return () => window.removeEventListener(APPLICATION_MODAL_VISIBILITY_EVENT, handleApplicationModalVisibility);
   }, [hideWhenApplicationModalOpen]);
 
-  return (
+  const modalFrame = (
     <div
       data-viewport-mode={viewportMode === 'desktop' ? undefined : viewportMode}
       className={`responsive-modal-frame notebook-modal-frame ${frameClassName} ${isHidden || (hideWhenInfoModalOpen && isInfoModalOpen) || (hideWhenApplicationModalOpen && isApplicationModalOpen) ? 'hidden' : ''} fixed inset-0 ${zIndexClass} flex items-center justify-center font-sans pointer-events-auto`}
@@ -88,6 +91,10 @@ export function NotebookModalWrapper({
       </div>
     </div>
   );
+
+  return portalToRoot && typeof document !== 'undefined'
+    ? createPortal(modalFrame, document.body)
+    : modalFrame;
 }
 
 export default NotebookModalWrapper;

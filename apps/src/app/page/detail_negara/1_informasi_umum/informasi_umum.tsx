@@ -133,6 +133,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
   const { t, language } = useLanguage();
   const playerCountryName = getPlayerCountryIdentity(playerCountryDetail, '');
   const [isDestroyModalOpen, setIsDestroyModalOpen] = useState(false);
+  const [isProvinceActionModalOpen, setIsProvinceActionModalOpen] = useState(false);
   const [isBuildEmbassyModalOpen, setIsBuildEmbassyModalOpen] = useState(false);
   const [isEmbassyRelationRequirementModalOpen, setIsEmbassyRelationRequirementModalOpen] = useState(false);
   const autoBuildRequestRef = useRef<string | null>(null);
@@ -196,7 +197,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
     wasTravelFuelModalOpenRef.current = travelFuelModalOpen;
   }, [travelFuelModalOpen]);
 
-  const isAnyModalActive = isDestroyModalOpen || isBuildEmbassyModalOpen || isEmbassyRelationRequirementModalOpen ||
+  const isAnyModalActive = isProvinceActionModalOpen || isDestroyModalOpen || isBuildEmbassyModalOpen || isEmbassyRelationRequirementModalOpen ||
     isDestroyTradeModalOpen || isBuildTradeModalOpen || isPaktaModalOpen || isAliansiModalOpen || isKontrakModalOpen ||
     isDestroyPaktaOpen || isDestroyAliansiOpen || isDestroyKontrakOpen || isKirimPasukanModalOpen ||
     isWithdrawPeacekeeperModalOpen || isPanggilSekutuModalOpen || isBerikanSanksiModalOpen;
@@ -596,6 +597,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
           taxedProvinces={Array.isArray(playerCountryDetail?.taxedProvinces) ? playerCountryDetail.taxedProvinces : []}
           updatePlayerCountryDetail={setPlayerCountryDetail}
           adjustPlayerNetBalance={adjustNetBalance}
+          onModalVisibilityChange={setIsProvinceActionModalOpen}
         />
 
       ) : <div className="country-detail-action-grid grid grid-cols-2 md:grid-cols-4 items-stretch gap-4 lg:gap-3 xl:gap-4 pt-6 lg:pt-4 xl:pt-6">

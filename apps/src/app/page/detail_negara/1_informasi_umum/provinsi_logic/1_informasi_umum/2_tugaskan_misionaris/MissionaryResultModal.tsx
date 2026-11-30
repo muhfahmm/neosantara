@@ -30,6 +30,7 @@ export default function MissionaryResultModal({
     <NotebookModalWrapper
       compact
       zIndexClass="z-[200001]"
+      portalToRoot
       frameClassName="root-confirm-modal-frame province-action-modal-frame"
       hideWhenInfoModalOpen={false}
     >

@@ -94,6 +94,7 @@ export default function OperasiMiliter({ countryName, selectedCity, selectedCity
   const [isMintaSerangOpen, setIsMintaSerangOpen] = useState(false);
   const [isStatusMintaSerangOpen, setIsStatusMintaSerangOpen] = useState(false);
   const [isHinaOpen, setIsHinaOpen] = useState(false);
+  const [isProvinceActionModalOpen, setIsProvinceActionModalOpen] = useState(false);
   const [spionaseResult, setSpionaseResult] = useState<SpionaseOperationResult | null>(null);
   const [sabotaseResult, setSabotaseResult] = useState<SabotaseOperationResult | null>(null);
   const pendingCovertOperationsRef = useRef(new Map<string, {
@@ -151,7 +152,7 @@ export default function OperasiMiliter({ countryName, selectedCity, selectedCity
   const datedActionClass = 'border border-amber-400/50 bg-amber-400/5 text-amber-300';
   const operationDateBadgeClass = 'absolute -top-6 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-sm border border-amber-400/30 bg-root-canvas px-2 py-1 text-[10px] font-bold tracking-wider text-amber-300 shadow-md';
 
-  const isAnyMiliterModalActive = isSerangOpen || isAttackInProgressModalOpen || blockedPlayerAttack !== null || isSpionaseOpen || isSabotaseOpen || isNuklirOpen || isKudetaOpen || isMintaSerangOpen || isStatusMintaSerangOpen || isHinaOpen || !!spionaseResult || !!sabotaseResult;
+  const isAnyMiliterModalActive = isProvinceActionModalOpen || isSerangOpen || isAttackInProgressModalOpen || blockedPlayerAttack !== null || isSpionaseOpen || isSabotaseOpen || isNuklirOpen || isKudetaOpen || isMintaSerangOpen || isStatusMintaSerangOpen || isHinaOpen || !!spionaseResult || !!sabotaseResult;
 
   useEffect(() => {
     const handleCovertOperationResolved = (event: Event) => {
@@ -355,6 +356,7 @@ export default function OperasiMiliter({ countryName, selectedCity, selectedCity
         provinceTension={provinceTension ?? 25}
         playerCountryDetail={playerCountryDetail || null}
         updatePlayerCountryDetail={updatePlayerCountryDetail || (() => undefined)}
+        onModalVisibilityChange={setIsProvinceActionModalOpen}
       />
     );
   }

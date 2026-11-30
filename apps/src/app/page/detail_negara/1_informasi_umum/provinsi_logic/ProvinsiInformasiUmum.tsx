@@ -28,6 +28,7 @@ interface ProvinsiInformasiUmumProps {
   taxedProvinces?: string[];
   updatePlayerCountryDetail?: (updater: (previous: Record<string, unknown> | null) => Record<string, unknown> | null) => void;
   adjustPlayerNetBalance?: (delta: number) => void;
+  onModalVisibilityChange?: (isOpen: boolean) => void;
 }
 
 export default function ProvinsiInformasiUmum({
@@ -49,7 +50,8 @@ export default function ProvinsiInformasiUmum({
   playerCountryDetail,
   taxedProvinces,
   updatePlayerCountryDetail,
-  adjustPlayerNetBalance
+  adjustPlayerNetBalance,
+  onModalVisibilityChange
 }: ProvinsiInformasiUmumProps) {
   const { t } = useLanguage();
   return (
@@ -71,6 +73,7 @@ export default function ProvinsiInformasiUmum({
       taxedProvinces={taxedProvinces}
       updatePlayerCountryDetail={updatePlayerCountryDetail}
       adjustPlayerNetBalance={adjustPlayerNetBalance}
+      onModalVisibilityChange={onModalVisibilityChange}
       actions={canLiberatePbbOccupation
         ? [{
             ...liberateProvince,

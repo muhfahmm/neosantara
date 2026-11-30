@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import type { ProvinceAction, ProvinceActionEventDetail } from './provinceActionTypes';
 import { PROVINCE_ACTION_EVENT } from './provinceActionTypes';
@@ -38,6 +38,7 @@ interface ProvinsiActionGridProps {
   taxedProvinces?: string[];
   updatePlayerCountryDetail?: (updater: (previous: Record<string, unknown> | null) => Record<string, unknown> | null) => void;
   adjustPlayerNetBalance?: (delta: number) => void;
+  onModalVisibilityChange?: (isOpen: boolean) => void;
 }
 
 export default function ProvinsiActionGrid({
@@ -56,6 +57,7 @@ export default function ProvinsiActionGrid({
   taxedProvinces,
   updatePlayerCountryDetail,
   adjustPlayerNetBalance,
+  onModalVisibilityChange,
   provinceTension = 25,
   currentDate,
   provinceData
@@ -63,6 +65,11 @@ export default function ProvinsiActionGrid({
   const { t } = useLanguage();
   const [selectedAction, setSelectedAction] = useState<ProvinceAction | null>(null);
   const [missionaryResult, setMissionaryResult] = useState<MissionaryResult | null>(null);
+  const isProvinceModalOpen = Boolean(selectedAction || missionaryResult);
+
+  useEffect(() => {
+    onModalVisibilityChange?.(isProvinceModalOpen);
+  }, [isProvinceModalOpen, onModalVisibilityChange]);
   const missionaryCompleted = Boolean(
     playerReligion?.trim() &&
     targetReligion?.trim() &&
@@ -207,6 +214,7 @@ export default function ProvinsiActionGrid({
         <NotebookModalWrapper
           compact
           zIndexClass="z-[200000]"
+          portalToRoot
           frameClassName="root-confirm-modal-frame province-action-modal-frame"
           hideWhenInfoModalOpen={false}
         >
