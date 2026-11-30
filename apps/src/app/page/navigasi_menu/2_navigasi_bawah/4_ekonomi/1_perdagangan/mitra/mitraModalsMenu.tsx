@@ -30,6 +30,7 @@ interface MitraModalsMenuProps {
   onOpenBeli?: (partner: TradePartner) => void;
   onOpenJual?: (partner: TradePartner) => void;
   onOpenCountryDetail?: (countryName: string) => void;
+  onRemoveConfirmationOpenChange?: (isOpen: boolean) => void;
   onRemovePartner?: (partnerId: number) => void;
   onAddPartner?: (countryName: string, region: string) => void;
   currentUserCountry?: string;
@@ -43,6 +44,7 @@ export default function MitraModalsMenu({
   onOpenBeli,
   onOpenJual,
   onOpenCountryDetail,
+  onRemoveConfirmationOpenChange,
   onRemovePartner,
   onAddPartner,
   currentUserCountry = "Amerika serikat",
@@ -62,7 +64,7 @@ export default function MitraModalsMenu({
     return String.fromCodePoint(...codePoints);
   };
 
-  if (!isOpen) return null;
+  if (!isOpen && !isRemoveConfirmOpen) return null;
 
   const handleBeli = (partner: TradePartner) => {
     setIsDetailOpen(false);
@@ -89,7 +91,7 @@ export default function MitraModalsMenu({
         onJual={handleJual}
       />
 
-      {!isDetailOpen && (
+      {isOpen && !isDetailOpen && (
         <NotebookModalWrapper onClose={onClose} zIndexClass="z-[80]">
           <div className="root-modal-util-b74379da23 min-w-0">
             <RootInfoModalHeader
@@ -172,6 +174,8 @@ export default function MitraModalsMenu({
                               e.stopPropagation();
                               setRemoveTarget(partner);
                               setIsRemoveConfirmOpen(true);
+                              onRemoveConfirmationOpenChange?.(true);
+                              onClose();
                             }}
                             className="px-3 py-2 rounded-lg border border-rose-500/40 text-rose-400 bg-rose-950/30 hover:bg-rose-600 hover:text-white text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer"
                           >
@@ -208,7 +212,11 @@ export default function MitraModalsMenu({
       <ConfirmRemoveTradeModal
         isOpen={isRemoveConfirmOpen}
         partnerName={removeTarget ? getLocalizedCountryName(removeTarget.nama_negara, language) : null}
-        onClose={() => { setIsRemoveConfirmOpen(false); setRemoveTarget(null); }}
+        onClose={() => {
+          setIsRemoveConfirmOpen(false);
+          setRemoveTarget(null);
+          onRemoveConfirmationOpenChange?.(false);
+        }}
         onConfirm={() => {
           if (removeTarget && onRemovePartner) onRemovePartner(removeTarget.id);
           setIsRemoveConfirmOpen(false);

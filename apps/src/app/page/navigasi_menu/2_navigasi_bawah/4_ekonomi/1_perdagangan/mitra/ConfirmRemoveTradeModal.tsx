@@ -22,6 +22,7 @@ export default function ConfirmRemoveTradeModal({ isOpen, partnerName, onClose, 
     <NotebookModalWrapper
       zIndexClass="z-[80]"
       compact
+      frameClassName="root-confirm-modal-frame"
     >
       <section
         role="dialog"

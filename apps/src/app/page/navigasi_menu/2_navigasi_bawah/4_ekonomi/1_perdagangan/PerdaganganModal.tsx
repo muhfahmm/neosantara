@@ -232,6 +232,7 @@ export default function PerdaganganModal({
   const [isConfirmBeliOpen, setIsConfirmBeliOpen] = useState(false);
   const [isJualOpen, setIsJualOpen] = useState(false);
   const [isMitraOpen, setIsMitraOpen] = useState(false);
+  const [isRemoveConfirmationOpen, setIsRemoveConfirmationOpen] = useState(false);
   const [activeTradePartner, setActiveTradePartner] = useState<TradePartner | null>(null);
   const [activeInboxOfferId, setActiveInboxOfferId] = useState<string | null>(null);
 
@@ -955,7 +956,7 @@ export default function PerdaganganModal({
 
   return (
     <>
-      <NotebookModalWrapper onClose={onClose}>
+      <NotebookModalWrapper onClose={onClose} isHidden={isRemoveConfirmationOpen}>
           <div className="root-modal-util-b74379da23">
 
             {/* HEADER */}
@@ -1216,6 +1217,7 @@ export default function PerdaganganModal({
         onOpenJual={openJualModals}
         onRemovePartner={handleRemovePartner}
         onOpenCountryDetail={onOpenCountryDetail}
+        onRemoveConfirmationOpenChange={setIsRemoveConfirmationOpen}
         currentUserCountry={countryName}
         countryDetail={countryDetail}
         onAddPartner={(name, region) => {
