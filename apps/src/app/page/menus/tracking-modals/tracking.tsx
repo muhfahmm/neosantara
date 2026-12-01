@@ -57,6 +57,8 @@ interface ActiveDiplomacyPath {
   resourceKey?: string;
   amount?: number;
   aidType?: string;
+  aidReason?: string;
+  automaticAid?: boolean;
   attackerCountry?: string;
   trackOnly?: boolean;
   isPlayerAttacker?: boolean;
@@ -119,6 +121,8 @@ export default function DiplomacyTracking({
       aidType?: unknown,
       attackerCountry?: unknown,
       trackOnly?: unknown,
+      aidReason?: unknown,
+      automaticAid?: unknown,
     ) => {
       const kind = String(kindValue || '') as DiplomacyPathKind;
       const senderCountry = String(senderValue || '').trim();
@@ -148,6 +152,8 @@ export default function DiplomacyTracking({
             aidType: typeof aidType === 'string' ? aidType : undefined,
             attackerCountry: typeof attackerCountry === 'string' ? attackerCountry : undefined,
             trackOnly: trackOnly === true,
+            aidReason: typeof aidReason === 'string' ? aidReason : undefined,
+            automaticAid: automaticAid === true,
           }]);
     };
 
@@ -168,6 +174,8 @@ export default function DiplomacyTracking({
         aidType?: unknown;
         attackerCountry?: unknown;
         trackOnly?: unknown;
+        aidReason?: unknown;
+        automaticAid?: unknown;
       }>).detail;
       addPath(
         detail?.kind,
@@ -185,6 +193,8 @@ export default function DiplomacyTracking({
         detail?.aidType,
         detail?.attackerCountry,
         detail?.trackOnly,
+        detail?.aidReason,
+        detail?.automaticAid,
       );
     };
 

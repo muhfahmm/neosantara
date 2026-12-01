@@ -811,6 +811,24 @@
       "sender": "외교부 {country}",
       "message": "{country}에서 보낸 지원 수송대가 도착했습니다: {amount} {resource}이(가) 국가 비축분에 추가되었습니다."
     },
+    "autoAidDelivery": {
+      "title": "자동 지원 도착",
+      "message": "{country}에서 {type} {amount} {unit}을(를) 보냈습니다. 이유: {reason}.",
+      "types": {
+        "economic": "경제 지원금",
+        "food": "식량 지원",
+        "medical": "의료 지원",
+        "military": "군사 지원",
+        "energy": "에너지 지원"
+      },
+      "reasons": {
+        "disaster": "자연재해",
+        "pandemic": "전염병 발생",
+        "economicCrisis": "경제 위기",
+        "war": "진행 중인 분쟁",
+        "yearly": "연례 협력"
+      }
+    },
     "playerLoot": {
       "title": "약탈 작전 성공",
       "sender": "국군 사령부 ({attacker})",

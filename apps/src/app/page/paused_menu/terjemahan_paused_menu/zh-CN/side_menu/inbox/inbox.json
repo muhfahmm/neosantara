@@ -811,6 +811,24 @@
       "sender": "外交部 {country}",
       "message": "来自{country}的援助车队已抵达：{amount} {resource}已加入国家库存"
     },
+    "autoAidDelivery": {
+      "title": "自动援助已抵达",
+      "message": "{country}送达了{amount} {unit}的{type}。原因：{reason}。",
+      "types": {
+        "economic": "经济援助资金",
+        "food": "粮食援助",
+        "medical": "医疗援助",
+        "military": "军事支持",
+        "energy": "能源援助"
+      },
+      "reasons": {
+        "disaster": "自然灾害",
+        "pandemic": "疾病暴发",
+        "economicCrisis": "经济危机",
+        "war": "持续中的冲突",
+        "yearly": "年度合作"
+      }
+    },
     "playerLoot": {
       "title": "掠夺行动成功",
       "sender": "武装部队总司令部（{attacker}）",

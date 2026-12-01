@@ -811,6 +811,24 @@
       "sender": "Kementerian Luar Negeri {country}",
       "message": "Konvoi bantuan dari {country} tiba: {amount} {resource} telah ditambahkan ke inventaris nasional."
     },
+    "autoAidDelivery": {
+      "title": "Bantuan Otomatis Tiba",
+      "message": "{country} mengirim {type} sebanyak {amount} {unit}. Alasan: {reason}.",
+      "types": {
+        "economic": "dana bantuan ekonomi",
+        "food": "bantuan pangan",
+        "medical": "bantuan medis",
+        "military": "dukungan militer",
+        "energy": "bantuan energi"
+      },
+      "reasons": {
+        "disaster": "bencana alam",
+        "pandemic": "wabah penyakit",
+        "economicCrisis": "krisis ekonomi",
+        "war": "konflik yang sedang berlangsung",
+        "yearly": "kerja sama tahunan"
+      }
+    },
     "playerLoot": {
       "title": "OPERASI PENJARAHAN BERHASIL",
       "sender": "Markas Besar Angkatan Bersenjata ({attacker})",

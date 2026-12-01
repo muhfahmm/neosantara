@@ -811,6 +811,24 @@
       "sender": "Ministry of Foreign Affairs {country}",
       "message": "The aid convoy from {country} has arrived: {amount} {resource} has been added to the national inventory."
     },
+    "autoAidDelivery": {
+      "title": "Automatic Aid Arrived",
+      "message": "{country} sent {amount} {unit} of {type}. Reason: {reason}.",
+      "types": {
+        "economic": "economic aid funds",
+        "food": "food aid",
+        "medical": "medical aid",
+        "military": "military support",
+        "energy": "energy aid"
+      },
+      "reasons": {
+        "disaster": "a natural disaster",
+        "pandemic": "a disease outbreak",
+        "economicCrisis": "an economic crisis",
+        "war": "the ongoing conflict",
+        "yearly": "annual cooperation"
+      }
+    },
     "playerLoot": {
       "title": "LOOTING OPERATION SUCCESSFUL",
       "sender": "Armed Forces Headquarters ({attacker})",

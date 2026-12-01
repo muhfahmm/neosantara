@@ -1,0 +1,55 @@
+export const AUTO_AID_CONFIG = {
+  seedSalt: "neosantara-auto-aid-v1",
+  yearlyChance: { withEmbassy: 30, withoutEmbassy: 15 },
+  monthlyWeights: {
+    1: 1,
+    2: 1,
+    3: 1,
+    4: 1,
+    5: 1,
+    6: 1,
+    7: 1,
+    8: 1,
+    9: 1,
+    10: 1,
+    11: 1,
+    12: 1,
+  },
+  maxAidPerMonth: 3,
+  maxAidPerYear: 15,
+  maxConcurrentDeliveries: 1,
+  perCountryCooldownDays: 120,
+  minRelation: 41,
+  blockedIf: {
+    atWarWithPlayer: false,
+    embargoWithPlayer: true,
+    economicCrisisInSender: true,
+  },
+  situationalBoost: {
+    disaster: 2,
+    pandemic: 2,
+    economicCrisis: 1.5,
+    war: 1.5,
+  },
+  situationalChanceCap: 60,
+  aidTypes: {
+    economic: 40,
+    food: 25,
+    medical: 15,
+    military: 10,
+    energy: 10,
+  },
+  amountByRelation: {
+    minimum: 5000,
+    maximum: 250000,
+    relationBands: [
+      { minimumRelation: 41, maximumRelation: 65, fraction: 0.01 },
+      { minimumRelation: 66, maximumRelation: 80, fraction: 0.02 },
+      { minimumRelation: 81, maximumRelation: 100, fraction: 0.03 },
+    ],
+  },
+  militaryAidMinimumRelation: 66,
+  retryBlockedSchedule: true,
+} as const;
+
+export type AutoAidType = keyof typeof AUTO_AID_CONFIG.aidTypes;

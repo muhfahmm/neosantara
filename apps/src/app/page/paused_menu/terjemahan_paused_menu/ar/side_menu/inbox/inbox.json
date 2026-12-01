@@ -811,6 +811,24 @@
       "sender": "وزارة الخارجية {country}",
       "message": "وصلت قافلة المساعدات من {country}: تمت إضافة {amount} {resource} إلى المخزون الوطني."
     },
+    "autoAidDelivery": {
+      "title": "وصول المساعدات التلقائية",
+      "message": "أرسلت {country} كمية {amount} {unit} من {type}. السبب: {reason}.",
+      "types": {
+        "economic": "أموال مساعدات اقتصادية",
+        "food": "مساعدات غذائية",
+        "medical": "مساعدات طبية",
+        "military": "دعم عسكري",
+        "energy": "مساعدات طاقة"
+      },
+      "reasons": {
+        "disaster": "كارثة طبيعية",
+        "pandemic": "تفشي مرض",
+        "economicCrisis": "أزمة اقتصادية",
+        "war": "النزاع المستمر",
+        "yearly": "التعاون السنوي"
+      }
+    },
     "playerLoot": {
       "title": "نجاح عملية النهب",
       "sender": "القيادة العامة للقوات المسلحة ({attacker})",

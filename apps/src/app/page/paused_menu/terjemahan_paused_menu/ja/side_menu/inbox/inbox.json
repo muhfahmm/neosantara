@@ -811,6 +811,24 @@
       "sender": "外務省 {country}",
       "message": "{country}援助到着：{amount} {resource}国家備蓄追加"
     },
+    "autoAidDelivery": {
+      "title": "自動支援が到着",
+      "message": "{country}から{type}が{amount} {unit}届きました。理由：{reason}。",
+      "types": {
+        "economic": "経済支援資金",
+        "food": "食料支援",
+        "medical": "医療支援",
+        "military": "軍事支援",
+        "energy": "エネルギー支援"
+      },
+      "reasons": {
+        "disaster": "自然災害",
+        "pandemic": "感染症の流行",
+        "economicCrisis": "経済危機",
+        "war": "継続中の紛争",
+        "yearly": "年間協力"
+      }
+    },
     "playerLoot": {
       "title": "略奪作戦成功",
       "sender": "軍司令部（{attacker}）",

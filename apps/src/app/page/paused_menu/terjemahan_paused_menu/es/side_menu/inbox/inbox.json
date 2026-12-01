@@ -811,6 +811,24 @@
       "sender": "Ministerio de Asuntos Exteriores {country}",
       "message": "Ha llegado el convoy de ayuda de {country}: se han añadido {amount} {resource} al inventario nacional."
     },
+    "autoAidDelivery": {
+      "title": "Ayuda automática recibida",
+      "message": "{country} envió {amount} {unit} de {type}. Motivo: {reason}.",
+      "types": {
+        "economic": "fondos de ayuda económica",
+        "food": "ayuda alimentaria",
+        "medical": "ayuda médica",
+        "military": "apoyo militar",
+        "energy": "ayuda energética"
+      },
+      "reasons": {
+        "disaster": "un desastre natural",
+        "pandemic": "un brote de enfermedad",
+        "economicCrisis": "una crisis económica",
+        "war": "el conflicto en curso",
+        "yearly": "cooperación anual"
+      }
+    },
     "playerLoot": {
       "title": "OPERACIÓN DE SAQUEO EXITOSA",
       "sender": "Cuartel General de las Fuerzas Armadas ({attacker})",

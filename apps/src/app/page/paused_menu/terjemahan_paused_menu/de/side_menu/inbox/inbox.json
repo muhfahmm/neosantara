@@ -811,6 +811,24 @@
       "sender": "Außenministerium {country}",
       "message": "Der Hilfskonvoi aus {country} ist eingetroffen: {amount} {resource} wurden dem nationalen Inventar hinzugefügt."
     },
+    "autoAidDelivery": {
+      "title": "Automatische Hilfe eingetroffen",
+      "message": "{country} hat {amount} {unit} {type} gesendet. Grund: {reason}.",
+      "types": {
+        "economic": "Wirtschaftshilfemittel",
+        "food": "Nahrungsmittelhilfe",
+        "medical": "medizinische Hilfe",
+        "military": "militärische Unterstützung",
+        "energy": "Energiehilfe"
+      },
+      "reasons": {
+        "disaster": "eine Naturkatastrophe",
+        "pandemic": "einen Krankheitsausbruch",
+        "economicCrisis": "eine Wirtschaftskrise",
+        "war": "den anhaltenden Konflikt",
+        "yearly": "jährliche Zusammenarbeit"
+      }
+    },
     "playerLoot": {
       "title": "PLÜNDERUNG ERFOLGREICH",
       "sender": "Oberkommando der Streitkräfte ({attacker})",
