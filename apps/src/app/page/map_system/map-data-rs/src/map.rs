@@ -190,6 +190,19 @@ impl CachedFeature {
         }
         paths[level].clone()
     }
+
+    fn get_path_for_render(&self, detail_level: usize, is_panning: bool) -> Option<Path2d> {
+        let level = detail_level.min(2);
+        if is_panning {
+            let paths = self.paths.borrow();
+            for cached_level in (0..=level).rev() {
+                if let Some(path) = &paths[cached_level] {
+                    return Some(path.clone());
+                }
+            }
+        }
+        self.get_path(level)
+    }
 }
 
 /// Satu garis batas provinsi: titik sudah diproyeksi + bbox untuk viewport culling + path cache per LOD.
@@ -515,6 +528,7 @@ pub struct MapEngine {
     cached_selected_fill: Option<JsValue>,
     show_province_borders: bool,
     cached_map_canvas: Option<HtmlCanvasElement>,
+    cached_border_canvas: Option<HtmlCanvasElement>,
     cached_capitals_canvas: Option<HtmlCanvasElement>,
     cached_batches_ready: bool,
     cached_capital_labels: Vec<(usize, f64, f64)>,
@@ -575,6 +589,7 @@ impl MapEngine {
             cached_selected_fill: None,
             show_province_borders: true,
             cached_map_canvas: None,
+            cached_border_canvas: None,
             cached_capitals_canvas: None,
             cached_batches_ready: false,
             cached_capital_labels: Vec::new(),
@@ -628,14 +643,20 @@ impl MapEngine {
         }
     }
 
-    /// Parse GeoJSON sekali, proyeksikan semua titik & hitung bbox (cache).
+    /// Parse GeoJSON, proyeksikan titik, dan bangun indeks batas provinsi.
     pub fn set_provinces_data(&mut self, geojson_str: &str) {
+        self.province_lines.clear();
+        self.append_provinces_data_chunk(geojson_str);
+        self.finish_provinces_data();
+    }
+
+    pub fn append_provinces_data_chunk(&mut self, geojson_str: &str) {
         let Ok(GeoJson::FeatureCollection(fc)) = geojson_str.parse::<GeoJson>() else {
+            web_sys::console::error_1(&"Could not parse a province-boundary data chunk.".into());
             return;
         };
         let (w, h) = (self.width, self.height);
         let proj = |c: &[f64]| -> (f64, f64) { project_coordinate(w, h, c[0], c[1]) };
-        let mut lines: Vec<ProvLine> = Vec::new();
         let mut push_line = |raw: &[Vec<f64>]| {
             let pts: Vec<(f64, f64)> = raw
                 .iter()
@@ -653,7 +674,7 @@ impl MapEngine {
                 bbox[3] = bbox[3].max(y);
             }
             let coarse = build_line_path(&pts, 0.25);
-            lines.push(ProvLine {
+            self.province_lines.push(ProvLine {
                 pts,
                 bbox,
                 coarse,
@@ -674,8 +695,16 @@ impl MapEngine {
                 _ => {}
             }
         }
-        self.province_lines = lines;
+    }
+
+    pub fn finish_provinces_data(&mut self) {
         self.rebuild_province_line_batches();
+        self.dirty = true;
+    }
+
+    pub fn clear_provinces_data(&mut self) {
+        self.province_lines.clear();
+        self.province_line_batches.clear();
         self.dirty = true;
     }
 
@@ -895,6 +924,7 @@ impl MapEngine {
         self.rebuild_selected_overlay();
         self.cached_batches_ready = cache_complete;
         self.cached_map_canvas = None;
+        self.cached_border_canvas = None;
         if !cache_complete {
             web_sys::console::error_1(
                 &"Map draw-batch cache could not be completed; using per-feature rendering.".into(),
@@ -912,7 +942,7 @@ impl MapEngine {
             );
             return;
         };
-        let raster_scale = if self.is_mobile { 1.0 } else { 3.0 };
+        let raster_scale = if self.is_mobile { 1.0 } else { 2.0 };
         canvas.set_width((self.width * raster_scale) as u32);
         canvas.set_height((self.height * raster_scale) as u32);
         let cached_context = canvas
@@ -935,6 +965,39 @@ impl MapEngine {
         self.cached_map_canvas = Some(canvas);
         self.cached_fill_batches.clear();
         self.cached_batches_ready = false;
+
+        let Some(outline_path) = self.cached_outline_path.as_ref() else {
+            return;
+        };
+        let border_canvas = web_sys::window()
+            .and_then(|window| window.document())
+            .and_then(|document| document.create_element("canvas").ok())
+            .and_then(|element| element.dyn_into::<HtmlCanvasElement>().ok());
+        let Some(border_canvas) = border_canvas else {
+            web_sys::console::error_1(
+                &"Could not create cached country-border canvas; using vector borders.".into(),
+            );
+            return;
+        };
+        border_canvas.set_width(self.width as u32);
+        border_canvas.set_height(self.height as u32);
+        let border_context = border_canvas
+            .get_context("2d")
+            .ok()
+            .flatten()
+            .and_then(|context| context.dyn_into::<CanvasRenderingContext2d>().ok());
+        let Some(border_context) = border_context else {
+            web_sys::console::error_1(
+                &"Could not create cached country-border context; using vector borders.".into(),
+            );
+            return;
+        };
+        border_context.set_line_join("round");
+        border_context.set_line_cap("round");
+        border_context.set_stroke_style(&self.styles.stroke);
+        border_context.set_line_width(0.85);
+        border_context.stroke_with_path(outline_path);
+        self.cached_border_canvas = Some(border_canvas);
     }
 
     fn rebuild_selected_overlay(&mut self) {
@@ -1671,6 +1734,7 @@ impl MapEngine {
             let use_global_batches =
                 detail_level == 0 && visible.len() * 4 >= self.features.len() * 3;
             let mut drew_cached_map = false;
+            let mut used_raster_cache = false;
             if use_raster_cache {
                 if let Some(cached_canvas) = &self.cached_map_canvas {
                     match self.ctx.draw_image_with_html_canvas_element_and_dw_and_dh(
@@ -1688,17 +1752,8 @@ impl MapEngine {
                                 self.ctx.set_fill_style(fill);
                                 self.ctx.fill_with_path_2d(selected);
                             }
-                            if let Some(outline) = &self.cached_outline_path {
-                                self.ctx.set_stroke_style(&self.styles.stroke);
-                                self.ctx.set_line_width((0.85 / self.scale).clamp(0.2, 1.2));
-                                self.ctx.stroke_with_path(outline);
-                            }
-                            if let Some(selected) = &self.cached_selected_path {
-                                self.ctx.set_stroke_style(&self.styles.sel_stroke);
-                                self.ctx.set_line_width((1.4 / self.scale).clamp(0.4, 2.0));
-                                self.ctx.stroke_with_path(selected);
-                            }
                             drew_cached_map = true;
+                            used_raster_cache = true;
                         }
                         Err(error) => {
                             web_sys::console::error_2(
@@ -1732,7 +1787,10 @@ impl MapEngine {
                 }
                 for &i in &visible {
                     let feature = &self.features[i];
-                    if feature.get_path(detail_level).is_some() {
+                    if feature
+                        .get_path_for_render(detail_level, self.is_panning)
+                        .is_some()
+                    {
                         continue;
                     }
                     let selected_feature = is_sel(feature);
@@ -1780,7 +1838,7 @@ impl MapEngine {
                         (false, Some(override_fill)) => override_fill,
                         _ => &feature.fill,
                     };
-                    if let Some(path) = feature.get_path(detail_level) {
+                    if let Some(path) = feature.get_path_for_render(detail_level, self.is_panning) {
                         self.ctx.set_fill_style(style);
                         self.perf_polys_drawn += 1;
                         self.ctx.fill_with_path_2d(&path);
@@ -1863,6 +1921,46 @@ impl MapEngine {
                         self.ctx.fill();
                         self.ctx.restore();
                     }
+                }
+            }
+
+            if used_raster_cache {
+                if self.scale <= 1.0 {
+                    if let Some(border_canvas) = &self.cached_border_canvas {
+                        if let Err(error) =
+                            self.ctx.draw_image_with_html_canvas_element_and_dw_and_dh(
+                                border_canvas,
+                                0.0,
+                                0.0,
+                                self.width,
+                                self.height,
+                            )
+                        {
+                            web_sys::console::error_2(
+                                &"Could not draw cached country borders; using vector borders."
+                                    .into(),
+                                &error,
+                            );
+                            if let Some(outline) = &self.cached_outline_path {
+                                self.ctx.set_stroke_style(&self.styles.stroke);
+                                self.ctx.set_line_width((0.85 / self.scale).clamp(0.2, 1.2));
+                                self.ctx.stroke_with_path(outline);
+                            }
+                        }
+                    } else if let Some(outline) = &self.cached_outline_path {
+                        self.ctx.set_stroke_style(&self.styles.stroke);
+                        self.ctx.set_line_width((0.85 / self.scale).clamp(0.2, 1.2));
+                        self.ctx.stroke_with_path(outline);
+                    }
+                } else if let Some(outline) = &self.cached_outline_path {
+                    self.ctx.set_stroke_style(&self.styles.stroke);
+                    self.ctx.set_line_width((0.85 / self.scale).clamp(0.2, 1.2));
+                    self.ctx.stroke_with_path(outline);
+                }
+                if let Some(selected) = &self.cached_selected_path {
+                    self.ctx.set_stroke_style(&self.styles.sel_stroke);
+                    self.ctx.set_line_width((1.4 / self.scale).clamp(0.4, 2.0));
+                    self.ctx.stroke_with_path(selected);
                 }
             }
 
@@ -1975,12 +2073,7 @@ impl MapEngine {
             .iter()
             .filter(|c| {
                 if !c.is_capital
-                    && !should_show_non_capital_flags(
-                        is_phone,
-                        self.scale,
-                        is_panning,
-                        zooming,
-                    )
+                    && !should_show_non_capital_flags(is_phone, self.scale, is_panning, zooming)
                 {
                     return false;
                 }
@@ -2582,6 +2675,35 @@ pub fn set_provinces_on_map(provinces_geojson: String) {
     ACTIVE_ENGINE.with(|global_engine| {
         if let Some(engine) = global_engine.borrow().as_ref() {
             engine.borrow_mut().set_provinces_data(&provinces_geojson);
+        }
+    });
+}
+
+#[wasm_bindgen]
+pub fn append_provinces_chunk_on_map(provinces_geojson: String) {
+    ACTIVE_ENGINE.with(|global_engine| {
+        if let Some(engine) = global_engine.borrow().as_ref() {
+            engine
+                .borrow_mut()
+                .append_provinces_data_chunk(&provinces_geojson);
+        }
+    });
+}
+
+#[wasm_bindgen]
+pub fn finish_provinces_on_map() {
+    ACTIVE_ENGINE.with(|global_engine| {
+        if let Some(engine) = global_engine.borrow().as_ref() {
+            engine.borrow_mut().finish_provinces_data();
+        }
+    });
+}
+
+#[wasm_bindgen]
+pub fn clear_provinces_on_map() {
+    ACTIVE_ENGINE.with(|global_engine| {
+        if let Some(engine) = global_engine.borrow().as_ref() {
+            engine.borrow_mut().clear_provinces_data();
         }
     });
 }

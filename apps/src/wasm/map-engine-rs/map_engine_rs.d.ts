@@ -5,6 +5,9 @@ export class MapEngine {
     private constructor();
     free(): void;
     [Symbol.dispose](): void;
+    append_provinces_data_chunk(geojson_str: string): void;
+    clear_provinces_data(): void;
+    finish_provinces_data(): void;
     get_country_at(mouse_x: number, mouse_y: number): any;
     get_menu_options(): any;
     get_perf_stats(): any;
@@ -28,7 +31,7 @@ export class MapEngine {
     set_feature_colors(colors: any[], beat_selected: boolean): void;
     set_horizontal_wrap(enabled: boolean): void;
     /**
-     * Parse GeoJSON sekali, proyeksikan semua titik & hitung bbox (cache).
+     * Parse GeoJSON, proyeksikan titik, dan bangun indeks batas provinsi.
      */
     set_provinces_data(geojson_str: string): void;
     set_selected_country(iso: string | null | undefined, should_center: boolean): void;
@@ -36,7 +39,13 @@ export class MapEngine {
     tick(now_ms: number): void;
 }
 
+export function append_provinces_chunk_on_map(provinces_geojson: string): void;
+
+export function clear_provinces_on_map(): void;
+
 export function end_map_pan_on_map(): void;
+
+export function finish_provinces_on_map(): void;
 
 export function get_country_at_on_map(mouse_x: number, mouse_y: number): any;
 
@@ -67,9 +76,15 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_mapengine_free: (a: number, b: number) => void;
+    readonly append_provinces_chunk_on_map: (a: number, b: number) => void;
+    readonly clear_provinces_on_map: () => void;
     readonly end_map_pan_on_map: () => void;
+    readonly finish_provinces_on_map: () => void;
     readonly get_country_at_on_map: (a: number, b: number) => any;
     readonly get_perf_stats_on_map: () => any;
+    readonly mapengine_append_provinces_data_chunk: (a: number, b: number, c: number) => void;
+    readonly mapengine_clear_provinces_data: (a: number) => void;
+    readonly mapengine_finish_provinces_data: (a: number) => void;
     readonly mapengine_get_country_at: (a: number, b: number, c: number) => any;
     readonly mapengine_get_menu_options: (a: number) => any;
     readonly mapengine_get_perf_stats: (a: number) => any;
@@ -105,7 +120,7 @@ export interface InitOutput {
     readonly zoom_map_at_on_map: (a: number, b: number, c: number) => void;
     readonly wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___f64______true_: (a: number, b: number, c: number) => void;
     readonly wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true_: (a: number, b: number, c: any) => void;
-    readonly wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__38: (a: number, b: number, c: any) => void;
+    readonly wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__44: (a: number, b: number, c: any) => void;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_free: (a: number, b: number, c: number) => void;

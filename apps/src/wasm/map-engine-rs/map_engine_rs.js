@@ -18,6 +18,20 @@ export class MapEngine {
         wasm.__wbg_mapengine_free(ptr, 0);
     }
     /**
+     * @param {string} geojson_str
+     */
+    append_provinces_data_chunk(geojson_str) {
+        const ptr0 = passStringToWasm0(geojson_str, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.mapengine_append_provinces_data_chunk(this.__wbg_ptr, ptr0, len0);
+    }
+    clear_provinces_data() {
+        wasm.mapengine_clear_provinces_data(this.__wbg_ptr);
+    }
+    finish_provinces_data() {
+        wasm.mapengine_finish_provinces_data(this.__wbg_ptr);
+    }
+    /**
      * @param {number} mouse_x
      * @param {number} mouse_y
      * @returns {any}
@@ -160,7 +174,7 @@ export class MapEngine {
         wasm.mapengine_set_horizontal_wrap(this.__wbg_ptr, enabled);
     }
     /**
-     * Parse GeoJSON sekali, proyeksikan semua titik & hitung bbox (cache).
+     * Parse GeoJSON, proyeksikan titik, dan bangun indeks batas provinsi.
      * @param {string} geojson_str
      */
     set_provinces_data(geojson_str) {
@@ -193,8 +207,25 @@ export class MapEngine {
 }
 if (Symbol.dispose) MapEngine.prototype[Symbol.dispose] = MapEngine.prototype.free;
 
+/**
+ * @param {string} provinces_geojson
+ */
+export function append_provinces_chunk_on_map(provinces_geojson) {
+    const ptr0 = passStringToWasm0(provinces_geojson, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    wasm.append_provinces_chunk_on_map(ptr0, len0);
+}
+
+export function clear_provinces_on_map() {
+    wasm.clear_provinces_on_map();
+}
+
 export function end_map_pan_on_map() {
     wasm.end_map_pan_on_map();
+}
+
+export function finish_provinces_on_map() {
+    wasm.finish_provinces_on_map();
 }
 
 /**
@@ -786,18 +817,18 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [F64], shim_idx: 29, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [F64], shim_idx: 26, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___f64______true_);
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MouseEvent")], shim_idx: 26, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MouseEvent")], shim_idx: 23, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
             const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true_);
             return ret;
         },
         __wbindgen_generic_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("WheelEvent")], shim_idx: 26, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__38);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("WheelEvent")], shim_idx: 23, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__44);
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0) {
@@ -839,8 +870,8 @@ function wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_
     wasm.wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true_(arg0, arg1, arg2);
 }
 
-function wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__38(arg0, arg1, arg2) {
-    wasm.wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__38(arg0, arg1, arg2);
+function wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__44(arg0, arg1, arg2) {
+    wasm.wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__44(arg0, arg1, arg2);
 }
 
 function wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___f64______true_(arg0, arg1, arg2) {

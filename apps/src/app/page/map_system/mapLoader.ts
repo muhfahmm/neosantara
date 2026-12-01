@@ -22,6 +22,9 @@ export interface MapEngineModule {
   set_city_ownership_on_map: (cities: unknown[]) => void;
   set_feature_colors_on_map: (colors: Array<string | null>, beatSelected: boolean) => void;
   set_provinces_on_map?: (provincesGeojson: string) => void;
+  append_provinces_chunk_on_map?: (provincesGeojson: string) => void;
+  finish_provinces_on_map?: () => void;
+  clear_provinces_on_map?: () => void;
   set_show_province_borders_on_map?: (show: boolean) => void;
   end_map_pan_on_map: () => void;
   pan_map_by_on_map: (deltaX: number, deltaY: number) => void;
@@ -44,7 +47,7 @@ interface WindowWithMapCache extends Window {
 
 let wasmInitPromise: Promise<MapEngineModule> | null = null;
 let geojsonPromise: Promise<string> | null = null;
-const MAP_ENGINE_WASM_URL = '/map_engine_rs_bg.wasm?v=map-zoom-city-overlay-20261123';
+const MAP_ENGINE_WASM_URL = '/map_engine_rs_bg.wasm?v=map-pan-render-cache-20261201-v2';
 
 function getMapWindow(): WindowWithMapCache | undefined {
   return typeof window !== 'undefined' ? (window as WindowWithMapCache) : undefined;

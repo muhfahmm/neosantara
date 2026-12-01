@@ -1446,6 +1446,7 @@ export default function MapPage() {
     const isPortraitPhone = viewportMode === 'portraitPhone';
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
     const countryStatsRequestRef = useRef(0);
+    const mapInteractionGenerationRef = useRef(0);
     const [countryDetail, setCountryDetailState] = useState<any>(null);
     const setCountryDetail = useCallback<React.Dispatch<React.SetStateAction<any>>>((update) => {
         setCountryDetailState((previous: any) => {
@@ -8694,6 +8695,7 @@ export default function MapPage() {
     }, [currentDate, countryDetail?.country_slug]);
 
     const markMapInteraction = useCallback(() => {
+        mapInteractionGenerationRef.current += 1;
         lastMapInteractionAtRef.current = Date.now();
         if (dateCommitTimerRef.current !== null) {
             clearTimeout(dateCommitTimerRef.current);
@@ -11370,7 +11372,9 @@ export default function MapPage() {
     useEffect(() => {
         let isDisposed = false;
         let featureColorSyncTimer: number | null = null;
+        let provinceWorker: Worker | null = null;
         const listenersToCleanup: Array<{ event: string; handler: EventListenerOrEventListenerObject }> = [];
+        const startupInteractionGeneration = mapInteractionGenerationRef.current;
 
         const addManagedListener = (event: string, handler: EventListenerOrEventListenerObject) => {
             if (isDisposed) return;
@@ -11591,17 +11595,93 @@ export default function MapPage() {
                 wasmModule.set_capitals_on_map(getCapitalFlagsForCurrentTerritories(initialMapSettings));
 
                 let provincesLoaded = false;
+                let provincesLoading = false;
                 const ensureProvincesLoaded = () => {
-                    if (provincesLoaded) return;
-                    provincesLoaded = true;
-                    fetch('/provinces_lines.geojson', { cache: 'force-cache' })
-                        .then(res => res.ok ? res.text() : null)
-                        .then(provText => {
-                            if (provText && wasmModule.set_provinces_on_map) {
-                                wasmModule.set_provinces_on_map(provText);
+                    if (provincesLoaded || provincesLoading) return;
+                    if (
+                        !wasmModule.append_provinces_chunk_on_map ||
+                        !wasmModule.finish_provinces_on_map ||
+                        !wasmModule.clear_provinces_on_map
+                    ) {
+                        console.error('Map engine does not support incremental province-boundary loading.');
+                        return;
+                    }
+
+                    provincesLoading = true;
+                    wasmModule.clear_provinces_on_map();
+                    try {
+                        provinceWorker = new Worker(new URL('./provinceLinesWorker.ts', import.meta.url), {
+                            type: 'module',
+                        });
+                    } catch (error) {
+                        console.error('Could not start province-boundary worker:', error);
+                        provincesLoading = false;
+                        return;
+                    }
+                    provinceWorker.onmessage = (event: MessageEvent<{
+                        type: 'chunk' | 'complete' | 'error';
+                        geojson?: string;
+                        message?: string;
+                    }>) => {
+                        if (isDisposed) {
+                            provinceWorker?.terminate();
+                            provinceWorker = null;
+                            return;
+                        }
+
+                        const message = event.data;
+                        try {
+                            if (message.type === 'chunk') {
+                                if (typeof message.geojson !== 'string') {
+                                    throw new Error('Province-boundary worker returned an invalid chunk.');
+                                }
+                                wasmModule.append_provinces_chunk_on_map?.(message.geojson);
+                                return;
                             }
-                        })
-                        .catch(err => console.warn('Pemuatan garis provinsi notice:', err));
+                            if (message.type === 'complete') {
+                                wasmModule.finish_provinces_on_map?.();
+                                provincesLoaded = true;
+                                provincesLoading = false;
+                                provinceWorker?.terminate();
+                                provinceWorker = null;
+                                return;
+                            }
+                            if (message.type === 'error') {
+                                console.error('Province-boundary worker failed:', message.message);
+                                wasmModule.clear_provinces_on_map?.();
+                                provincesLoading = false;
+                                provinceWorker?.terminate();
+                                provinceWorker = null;
+                                return;
+                            }
+                            throw new Error('Province-boundary worker returned an unknown message.');
+                        } catch (error) {
+                            console.error('Failed to apply province-boundary data to map engine:', error);
+                            wasmModule.clear_provinces_on_map?.();
+                            provincesLoading = false;
+                            provinceWorker?.terminate();
+                            provinceWorker = null;
+                        }
+                    };
+                    provinceWorker.onerror = event => {
+                        console.error('Province-boundary worker crashed:', event.message);
+                        wasmModule.clear_provinces_on_map?.();
+                        provincesLoading = false;
+                        provinceWorker?.terminate();
+                        provinceWorker = null;
+                    };
+                    try {
+                        provinceWorker.postMessage({
+                            url: '/provinces_lines.geojson',
+                            maxCoordinatePositions: 3000,
+                        });
+                    } catch (error) {
+                        console.error('Could not request province-boundary data from worker:', error);
+                        wasmModule.clear_provinces_on_map();
+                        provincesLoading = false;
+                        provinceWorker.terminate();
+                        provinceWorker = null;
+                    }
                 };
 
                 if (initialMapSettings.showProvinceBorders) {
@@ -11647,8 +11727,13 @@ export default function MapPage() {
                             c => c.country.toLowerCase() === countryParam.toLowerCase() || c.iso.toLowerCase() === countryParam.toLowerCase()
                         );
                         if (chosen) {
-                            // Coba beberapa kali (0ms, 150ms, 400ms) untuk memastikan canvas dan render loop siap
                             const centerToCountry = () => {
+                                if (
+                                    isDisposed ||
+                                    mapInteractionGenerationRef.current !== startupInteractionGeneration
+                                ) {
+                                    return;
+                                }
                                 try {
                                     set_selected_country_on_map(chosen.iso, true);
                                     isMapFocusedRef.current = true;
@@ -11657,8 +11742,6 @@ export default function MapPage() {
                                 }
                             };
                             centerToCountry();
-                            setTimeout(centerToCountry, 150);
-                            setTimeout(centerToCountry, 400);
                         }
                     }
                 }
@@ -11675,6 +11758,8 @@ export default function MapPage() {
                 window.clearTimeout(featureColorSyncTimer);
                 featureColorSyncTimer = null;
             }
+            provinceWorker?.terminate();
+            provinceWorker = null;
             listenersToCleanup.forEach(({ event, handler }) => {
                 window.removeEventListener(event, handler);
             });

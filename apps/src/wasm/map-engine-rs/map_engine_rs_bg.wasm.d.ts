@@ -2,9 +2,15 @@
 /* eslint-disable */
 export const memory: WebAssembly.Memory;
 export const __wbg_mapengine_free: (a: number, b: number) => void;
+export const append_provinces_chunk_on_map: (a: number, b: number) => void;
+export const clear_provinces_on_map: () => void;
 export const end_map_pan_on_map: () => void;
+export const finish_provinces_on_map: () => void;
 export const get_country_at_on_map: (a: number, b: number) => any;
 export const get_perf_stats_on_map: () => any;
+export const mapengine_append_provinces_data_chunk: (a: number, b: number, c: number) => void;
+export const mapengine_clear_provinces_data: (a: number) => void;
+export const mapengine_finish_provinces_data: (a: number) => void;
 export const mapengine_get_country_at: (a: number, b: number, c: number) => any;
 export const mapengine_get_menu_options: (a: number) => any;
 export const mapengine_get_perf_stats: (a: number) => any;
@@ -40,7 +46,7 @@ export const start_map_engine: (a: number, b: number, c: number, d: number, e: a
 export const zoom_map_at_on_map: (a: number, b: number, c: number) => void;
 export const wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___f64______true_: (a: number, b: number, c: number) => void;
 export const wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true_: (a: number, b: number, c: any) => void;
-export const wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__38: (a: number, b: number, c: any) => void;
+export const wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__44: (a: number, b: number, c: any) => void;
 export const __wbindgen_malloc: (a: number, b: number) => number;
 export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
 export const __wbindgen_free: (a: number, b: number, c: number) => void;
