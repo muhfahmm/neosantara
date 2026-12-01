@@ -174,11 +174,11 @@
       },
       "jarah_provinsi": {
         "label": "Jarah Provinsi",
-        "description": "Menjarah provinsi dan meningkatkan ketegangan secara acak 1030 poin."
+        "description": "Lakukan operasi ekstraksi sumber daya di {province}. Penjarahan ini akan merampas aset mereka dan memicu ketegangan wilayah."
       },
       "intimidasi": {
         "label": "Intimidasi",
-        "description": "Mengintimidasi provinsi dan meningkatkan ketegangan secara acak 1030 poin."
+        "description": "Lakukan operasi intimidasi di {province}. Tindakan ini akan memicu gejolak dan meningkatkan ketegangan wilayah secara drastis."
       }
     },
     "liberateLabel": "Bebaskan Negara",

@@ -62,7 +62,7 @@ export default function ProvinsiActionGrid({
   currentDate,
   provinceData
 }: ProvinsiActionGridProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [selectedAction, setSelectedAction] = useState<ProvinceAction | null>(null);
   const [missionaryResult, setMissionaryResult] = useState<MissionaryResult | null>(null);
   const isProvinceModalOpen = Boolean(selectedAction || missionaryResult);
@@ -94,6 +94,8 @@ export default function ProvinsiActionGrid({
       updatePlayerCountryDetail
     });
   };
+  const provinceNameInDescription = language === 'id' &&
+    (selectedAction?.id === 'intimidasi' || selectedAction?.id === 'jarah_provinsi');
 
   const confirmAction = async (aidCategory?: string, aidItemLabel?: string) => {
     if (!selectedAction) return;
@@ -231,7 +233,8 @@ export default function ProvinsiActionGrid({
               size="compact"
             />
             <p className="text-sm text-[#B7D5CD] mb-6 leading-relaxed">
-              {t(`detail_negara_ai.province.actionOptions.${selectedAction.id}.description`)} {t('detail_negara_ai.province.targetLabel')}: <strong>{targetCountry}</strong>.
+              {t(`detail_negara_ai.province.actionOptions.${selectedAction.id}.description`, { province: targetCountry })}
+              {!provinceNameInDescription && <> {t('detail_negara_ai.province.targetLabel')}: <strong>{targetCountry}</strong>.</>}
             </p>
             <div className="mt-2 flex flex-col sm:flex-row gap-3 justify-end pt-4 border-t border-root-accent/20">
               <button
