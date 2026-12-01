@@ -1,5 +1,3 @@
-import { gameStateStorage } from '@/app/logic/gameStateStorage';
-import { clearActiveNpcCountrySimulationState } from '@/app/logic/npc_country_simulation/npcCountrySimulation';
 import { handleGameRestart } from '@/app/page/time_controllers';
 import type { SimulationTimeManager } from '@/app/page/time_controllers/timeManager';
 import { clearAchievementProgressData } from '@/app/page/menus/mission/achievementProgressLogic';
@@ -39,10 +37,11 @@ export interface RestartGameOptions {
     resetTutorial: () => void;
     setTutorialStartup: (startup: 'new-game') => void;
     setIsTutorialWelcomeOpen: (open: boolean) => void;
-    setResetTrigger: (update: (previous: boolean) => boolean) => void;
+    setResetTrigger: (update: (previous: number) => number) => void;
+    resetMapRuntimeState: () => void;
 }
 
-export function restartGame(options: RestartGameOptions): void {
+export async function restartGame(options: RestartGameOptions): Promise<void> {
     const { selectedCountry } = options;
     options.setActivePlayerAttack();
     if (!selectedCountry) return;
@@ -52,30 +51,27 @@ export function restartGame(options: RestartGameOptions): void {
             neosantara_country_color_overrides?: Record<string, string>;
             neosantara_annexed_countries?: Record<string, unknown>;
         };
-        gameStateStorage.removeItem('hutangModalLoanSources');
-        gameStateStorage.removeItem('hutangModalLoanSourcesLastRefresh');
         options.clearMissionProgress();
         if (options.clearAchievementProgress) {
             options.clearAchievementProgress();
         } else {
             clearAchievementProgressData();
         }
-        gameStateStorage.setItem('player_diamonds', '500');
-        options.setPlayerDiamonds(500);
-        clearActiveNpcCountrySimulationState();
         gameWindow.neosantara_country_color_overrides = {};
         gameWindow.neosantara_annexed_countries = {};
     }
 
-    handleGameRestart({
+    const resetPromise = handleGameRestart({
         timeManager: options.timeManager,
         setIsPaused: options.setIsPaused,
         setSpeed: options.setSpeed,
         setCountryDetail: options.setCountryDetail,
+        resetRuntimeState: options.resetMapRuntimeState,
         reloadStats: () => options.loadCountryStats(selectedCountry.country, selectedCountry.capital),
         skipConfirm: true,
     });
 
+    options.setPlayerDiamonds(500);
     options.setPlayerNetBalanceAdjustment(0);
     options.setPresidentRating(50);
     options.setKesejahteraan(50);
@@ -100,5 +96,6 @@ export function restartGame(options: RestartGameOptions): void {
     options.resetTutorial();
     options.setTutorialStartup('new-game');
     options.setIsTutorialWelcomeOpen(true);
-    options.setResetTrigger(previous => !previous);
+    options.setResetTrigger(previous => previous + 1);
+    await resetPromise;
 }

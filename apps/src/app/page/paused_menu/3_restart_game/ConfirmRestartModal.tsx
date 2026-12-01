@@ -62,7 +62,7 @@ export function ConfirmRestartModal({ isOpen, onClose, onConfirm }: ConfirmResta
                         </button>
                         <button 
                             type="button" 
-                            onClick={() => { onConfirm(); onClose(); }} 
+                            onClick={onConfirm}
                             className="rounded border border-root-warning/80 bg-root-warning/25 px-5 py-2.5 text-xs font-extrabold text-root-warning hover:bg-root-warning/40 transition-colors cursor-pointer"
                         >
                             {t('paused_menu.restartModal.confirmButton')}

@@ -71,7 +71,7 @@ interface ModalProps {
   countryDetail: ModalCountryDetail | null;
   setCountryDetail: (detail: ModalCountryDetail | ((prev: ModalCountryDetail) => ModalCountryDetail)) => void;
   currentDate?: Date;
-  resetTrigger?: boolean;
+  resetTrigger?: number;
   prefetchedAllCountries?: any[];
   inboxNotifications?: NotificationMessage[];
   onRemoveInboxNotification?: (notificationId: string) => void;

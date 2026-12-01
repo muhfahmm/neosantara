@@ -78,7 +78,7 @@ interface ModalsManagerProps {
     iso?: string;
   } | null;
   currentDate?: Date;
-  resetTrigger?: boolean;
+  resetTrigger?: number;
   productionDeepLink?: { tab: string; key: string } | null;
   setProductionDeepLink?: (value: { tab: string; key: string } | null) => void;
   tempatUmumDeepLink?: string | null;

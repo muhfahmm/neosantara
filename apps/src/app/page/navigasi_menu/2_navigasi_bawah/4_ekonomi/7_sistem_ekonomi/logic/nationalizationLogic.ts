@@ -123,6 +123,13 @@ const synchronizedDiplomacy = new Map<string, string>();
 const pendingDiplomacySyncs = new Map<string, Promise<void>>();
 let countryProfilesCache: CountryProfileSummary[] | null = null;
 let countryProfilesRequest: Promise<CountryProfileSummary[]> | null = null;
+let nationalizationSessionGeneration = 0;
+
+export function resetNationalizationDiplomacySession(): void {
+  nationalizationSessionGeneration += 1;
+  synchronizedDiplomacy.clear();
+  pendingDiplomacySyncs.clear();
+}
 
 async function fetchCountryProfiles(): Promise<CountryProfileSummary[]> {
   if (countryProfilesCache) return countryProfilesCache;
@@ -252,12 +259,15 @@ export async function syncNationalizationDiplomacyRelations(
   const fingerprint = JSON.stringify({ levels: normalizedLevels, diplomacyDecline });
   if (synchronizedDiplomacy.get(normalizedCountry) === fingerprint) return;
 
+  const sessionGeneration = nationalizationSessionGeneration;
   const pendingKey = `${normalizedCountry}:${fingerprint}`;
   const pendingSync = pendingDiplomacySyncs.get(pendingKey);
   if (pendingSync) return pendingSync;
 
   const syncPromise = (async () => {
     const countries = await fetchCountryProfiles();
+    if (sessionGeneration !== nationalizationSessionGeneration) return;
+
     const relationModifiers: Record<string, number> = {};
     let kapitalisFound = false;
     countries.forEach((country: CountryProfileSummary) => {
@@ -291,6 +301,8 @@ export async function syncNationalizationDiplomacyRelations(
   try {
     await syncPromise;
   } finally {
-    pendingDiplomacySyncs.delete(pendingKey);
+    if (pendingDiplomacySyncs.get(pendingKey) === syncPromise) {
+      pendingDiplomacySyncs.delete(pendingKey);
+    }
   }
 }

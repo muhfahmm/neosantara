@@ -293,19 +293,24 @@ export async function clearActiveGameSessionSnapshot(): Promise<void> {
     try {
         const syncKey = getScopedActiveSessionSyncKey();
         window.sessionStorage.removeItem(syncKey);
-    } catch {}
+    } catch (error) {
+        console.error('Gagal menghapus snapshot sinkronisasi sesi aktif:', error);
+    }
 
     try {
         const database = await openDatabase();
-        const storeKey = getScopedActiveSessionKey();
-        await new Promise<void>((resolve, reject) => {
-            const transaction = database.transaction(ACTIVE_SESSION_STORE, 'readwrite');
-            transaction.objectStore(ACTIVE_SESSION_STORE).delete(storeKey);
-            transaction.oncomplete = () => resolve();
-            transaction.onerror = () => reject(transaction.error);
-        });
-        database.close();
-    } catch {
-        // Abaikan jika database tidak tersedia
+        try {
+            const storeKey = getScopedActiveSessionKey();
+            await new Promise<void>((resolve, reject) => {
+                const transaction = database.transaction(ACTIVE_SESSION_STORE, 'readwrite');
+                transaction.objectStore(ACTIVE_SESSION_STORE).delete(storeKey);
+                transaction.oncomplete = () => resolve();
+                transaction.onerror = () => reject(transaction.error);
+            });
+        } finally {
+            database.close();
+        }
+    } catch (error) {
+        console.error('Gagal menghapus snapshot sesi aktif dari IndexedDB:', error);
     }
 }

@@ -1445,6 +1445,7 @@ export default function MapPage() {
     const isLandscapePhone = viewportMode === 'landscapePhone';
     const isPortraitPhone = viewportMode === 'portraitPhone';
     const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+    const countryStatsRequestRef = useRef(0);
     const [countryDetail, setCountryDetailState] = useState<any>(null);
     const setCountryDetail = useCallback<React.Dispatch<React.SetStateAction<any>>>((update) => {
         setCountryDetailState((previous: any) => {
@@ -1870,7 +1871,8 @@ export default function MapPage() {
         !Object.prototype.hasOwnProperty.call(subMenuItems, activeMenu);
 
     const [isDiplomacyMapActive, setIsDiplomacyMapActive] = useState(false);
-    const [resetTrigger, setResetTrigger] = useState(false);
+    const [resetTrigger, setResetTrigger] = useState(0);
+    const restartInProgressRef = useRef(false);
     const [productionDeepLink, setProductionDeepLink] = useState<{ tab: string; key: string } | null>(null);
     const [tempatUmumDeepLink, setTempatUmumDeepLink] = useState<string | null>(null);
     const [kesejahteraanDeepLink, setKesejahteraanDeepLink] = useState<boolean>(false);
@@ -8582,6 +8584,7 @@ export default function MapPage() {
     const isTimeControllerHoveredRef = useRef(false);
     const playerDailyTickInFlightRef = useRef(false);
     const playerDailyTickRerunRef = useRef(false);
+    const dailyTickGenerationRef = useRef(0);
     const playerDailyTickRunnerRef = useRef<() => void>(() => {});
     const lastMapInteractionAtRef = useRef(0);
     const pendingDateRef = useRef<Date | null>(null);
@@ -8980,6 +8983,7 @@ export default function MapPage() {
 
     // Reusable function to load stats for a country
     const loadCountryStats = async (countryName: string, capitalName: string) => {
+        const requestId = ++countryStatsRequestRef.current;
         const relPath = Object.entries(countryPaths).find(
             ([name]) => name.toLowerCase() === countryName.toLowerCase()
         )?.[1];
@@ -8988,7 +8992,9 @@ export default function MapPage() {
 
         try {
             const res = await fetch(`/api/country-data?path=${relPath}`);
-            const mergedData = applyNpcCountrySimulationState(await res.json());
+            const responseData = await res.json();
+            if (requestId !== countryStatsRequestRef.current) return;
+            const mergedData = applyNpcCountrySimulationState(responseData);
             const {
                 pabrik_mesin_mobil: legacyCarMachineCount,
                 pabrik_mesin_motor: legacyMotorMachineCount,
@@ -9092,7 +9098,7 @@ export default function MapPage() {
             setCountryDetail(loadedCountryDetail);
 
             void defaultPricesPromise.then(defaultPrices => {
-                if (!defaultPrices) return;
+                if (!defaultPrices || requestId !== countryStatsRequestRef.current) return;
                 setCountryDetail((previous: Record<string, unknown> | null) => {
                     const activeCountry = String(
                         previous?.country || previous?.nama_negara || ''
@@ -9976,6 +9982,7 @@ export default function MapPage() {
         playerDailyTickRunnerRef.current = runDailyTick;
 
         const runDailyTickWork = async () => {
+            const generation = dailyTickGenerationRef.current;
             const year = currentDate.getFullYear();
             const month = String(currentDate.getMonth() + 1).padStart(2, '0');
             const day = String(currentDate.getDate()).padStart(2, '0');
@@ -10019,6 +10026,7 @@ export default function MapPage() {
                     lastDate,
                 ).updates;
             }
+            if (generation !== dailyTickGenerationRef.current) return;
 
             const populationMetrics = calculateDailyPopulationChange(
                 countryDetail,
@@ -10857,43 +10865,153 @@ export default function MapPage() {
         setKesejahteraan(kesejahteraanResult.overallScore);
     }, [countryDetail, metadata]);
 
-    const handleRestart = () => restartGame({
-        selectedCountry,
-        timeManager: timeManagerRef.current,
-        clearMissionProgress: clearMissionProgressData,
-        clearAchievementProgress: clearAchievementProgressData,
-        loadCountryStats,
-        setActivePlayerAttack: () => setActivePlayerAttack(null),
-        setIsPaused,
-        setSpeed,
-        setCountryDetail,
-        setPlayerDiamonds,
-        setPlayerNetBalanceAdjustment,
-        setPresidentRating,
-        setKesejahteraan,
-        setNotifications: () => setNotifications([]),
-        setNewsList: () => setNewsList([]),
-        lastObservedNewsResetDateRef,
-        setHasShownEarlyWarning,
-        setHasShownRatingWarning,
-        setProductionDeepLink: () => setProductionDeepLink(null),
-        setTempatUmumDeepLink: () => setTempatUmumDeepLink(null),
-        setKesejahteraanDeepLink,
-        setAiConstructionNavigation: () => setAiConstructionNavigation(null),
-        setCountryColorOverrides,
-        setCountryDetailModalOpen,
-        setPlayerDetailModalOpen,
-        setInboxModalOpen,
-        setGiftModalOpen,
-        setNewsModalOpen,
-        setPenelitianModalOpen,
-        setMissionModalOpen,
-        setActiveMenu,
-        resetTutorial,
-        setTutorialStartup,
-        setIsTutorialWelcomeOpen,
-        setResetTrigger,
-    });
+    const handleRestart = async () => {
+        if (restartInProgressRef.current) return;
+        restartInProgressRef.current = true;
+        setIsRestartConfirmOpen(false);
+        setIsPresidentMenuOpen(false);
+        try {
+            await restartGame({
+                selectedCountry,
+                timeManager: timeManagerRef.current,
+                clearMissionProgress: clearMissionProgressData,
+                clearAchievementProgress: clearAchievementProgressData,
+                loadCountryStats,
+                setActivePlayerAttack: () => setActivePlayerAttack(null),
+                setIsPaused,
+                setSpeed,
+                setCountryDetail,
+                setPlayerDiamonds,
+                setPlayerNetBalanceAdjustment,
+                setPresidentRating,
+                setKesejahteraan,
+                setNotifications: () => setNotifications([]),
+                setNewsList: () => setNewsList([]),
+                lastObservedNewsResetDateRef,
+                setHasShownEarlyWarning,
+                setHasShownRatingWarning,
+                setProductionDeepLink: () => setProductionDeepLink(null),
+                setTempatUmumDeepLink: () => setTempatUmumDeepLink(null),
+                setKesejahteraanDeepLink,
+                setAiConstructionNavigation: () => setAiConstructionNavigation(null),
+                setCountryColorOverrides,
+                setCountryDetailModalOpen,
+                setPlayerDetailModalOpen,
+                setInboxModalOpen,
+                setGiftModalOpen,
+                setNewsModalOpen,
+                setPenelitianModalOpen,
+                setMissionModalOpen,
+                setActiveMenu,
+                resetTutorial,
+                setTutorialStartup,
+                setIsTutorialWelcomeOpen,
+                setResetTrigger,
+                resetMapRuntimeState: () => {
+                    countryStatsRequestRef.current += 1;
+                    dailyTickGenerationRef.current += 1;
+                    setIsDialogTerbukaOpen(false);
+                    setIsDiplomacyMapActive(false);
+                    setIsSelectingIcbmTarget(false);
+                    setIcbmFlashEffect(null);
+                    setActiveWarAnimation(null);
+                    activeWarAnimationRef.current = null;
+                    setIsWarAnalysisActive(false);
+                    isWarAnalysisActiveRef.current = false;
+                    setIsAttackerForcesModalOpen(false);
+                    setNpcWarQueue([]);
+                    npcWarQueueRef.current = [];
+                    npcWarQueueRunningRef.current = false;
+                    activeWarBattlePhaseRef.current = 'travel';
+                    warPauseStateRef.current = null;
+                    dialogPauseStateRef.current = null;
+                    setMilitaryAidContext(null);
+                    setIsSaveModalOpen(false);
+                    setShowSaveAuthModal(false);
+                    setSaveAuthModalMessage(undefined);
+                    setSaveNameInput('');
+                    setIsLoadingExistingSaves(false);
+                    setIsCreatingNewSaveSlot(false);
+                    setIsPresidentMenuOpen(false);
+                    setIsMapSettingsModalOpen(false);
+                    setIsRestartConfirmOpen(false);
+                    setCountryDetailModalOpen(false);
+                    setCountryDetailModalName(null);
+                    setCountryDetailModalCity(null);
+                    setCountryDetailModalCityId(null);
+                    setAiConstructionNavigation(null);
+                    setAutoBuildEmbassyState(false);
+                    setRequireEmbassyModalOpen(false);
+                    setRequireEmbassyPartner(null);
+                    setPlayerDetailModalOpen(false);
+                    setInboxModalOpen(false);
+                    setGiftModalOpen(false);
+                    setNewsModalOpen(false);
+                    setPenelitianModalOpen(false);
+                    setResearchMainPageOpen(false);
+                    setMissionModalOpen(false);
+                    setShopModalOpen(false);
+                    setShopInitialTab('neo');
+                    setAparatConfirmState({ isOpen: false, notification: null });
+                    setHasilBubarkanState({
+                        isOpen: false,
+                        title: '',
+                        message: '',
+                        type: 'info',
+                    });
+                    setTradeRejectionState({
+                        isOpen: false,
+                        partnerCountry: '',
+                        tradeType: 'jual',
+                    });
+                    setClosedTradeRejectionState({
+                        isOpen: false,
+                        partnerCountry: '',
+                        centralizationScore: 0,
+                        averageNationalization: 0,
+                        ideologyModifier: 1,
+                        religionModifier: 1,
+                        reasons: [],
+                    });
+                    setAnnexedModalData({
+                        isOpen: false,
+                        countryName: '',
+                        attackerCountry: '',
+                    });
+                    setResultModal({
+                        isOpen: false,
+                        title: '',
+                        message: '',
+                        type: 'success',
+                    });
+                    setIsRatingWarningOpen(false);
+                    setWarningType('peringkat');
+                    setWarningValue(50);
+                    setIsKudetaOpen(false);
+                    setKudetaType('peringkat');
+                    setKudetaValue(1);
+                    pactHistorySignatureRef.current = '';
+                    autoRemovedEmbassyRef.current = null;
+                    tradePriceProgressRef.current = null;
+                    processedAllyDefenseRequestsRef.current.clear();
+                    processedCovertNotificationsRef.current = {
+                        countryIdentity: '',
+                        ids: new Set<string>(),
+                    };
+                    dailyQuotaRef.current = { date: '', quota: 0 };
+                    dailyNewsQuotaRef.current = { date: '', quota: 0 };
+                    lastProcessedNotificationMonthRef.current = null;
+                    lastProcessedNotificationDateRef.current = null;
+                    diplomaticOfferStateRef.current = null;
+                    processedReferendumsRef.current.clear();
+                    electionScheduleTickRef.current = null;
+                    playerDailyTickRerunRef.current = false;
+                },
+            });
+        } finally {
+            restartInProgressRef.current = false;
+        }
+    };
 
     // Open save dialog with existing slots check
     const openSaveModal = async () => {
@@ -11066,6 +11184,7 @@ export default function MapPage() {
     // Auto-save snapshot status permainan aktif ke IndexedDB saat window akan ditutup/direfresh
     useEffect(() => {
         const handleBeforeUnload = () => {
+            if (restartInProgressRef.current) return;
             const snapshot = captureCurrentActiveSessionSnapshot();
             if (snapshot) {
                 void saveActiveGameSessionSnapshot(snapshot);

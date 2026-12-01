@@ -120,6 +120,37 @@ export const gameStateStorage = {
         gameState.clear();
     },
 
+    clearGameProgress(): void {
+        try {
+            if (typeof window !== 'undefined') {
+                const keysToRemove = new Set<string>();
+                const scopedPrefix = getScopedKey('');
+
+                for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
+                    const storageKey = window.localStorage.key(index);
+                    if (!storageKey) continue;
+
+                    let logicalKey: string;
+                    if (storageKey.startsWith(scopedPrefix)) {
+                        logicalKey = storageKey.slice(scopedPrefix.length);
+                    } else if (storageKey.startsWith('neo:')) {
+                        continue;
+                    } else {
+                        logicalKey = storageKey;
+                    }
+
+                    if (isGameStateKey(logicalKey)) keysToRemove.add(storageKey);
+                }
+
+                keysToRemove.forEach(key => window.localStorage.removeItem(key));
+            }
+        } finally {
+            for (const key of gameState.keys()) {
+                if (isGameStateKey(key)) gameState.delete(key);
+            }
+        }
+    },
+
     snapshot(): GameStateSnapshot {
         return Object.fromEntries(gameState);
     },

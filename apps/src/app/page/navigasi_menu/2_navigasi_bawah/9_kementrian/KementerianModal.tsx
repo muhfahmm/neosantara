@@ -55,7 +55,7 @@ interface ModalProps {
   onClose: () => void;
   countryDetail: any;
   setCountryDetail: (detail: any) => void;
-  resetTrigger?: boolean;
+  resetTrigger?: number;
   currentDate?: Date | string;
 }
 

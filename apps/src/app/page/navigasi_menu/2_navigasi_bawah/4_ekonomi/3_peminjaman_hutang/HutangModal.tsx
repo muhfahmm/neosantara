@@ -44,7 +44,7 @@ interface ModalProps {
   countryDetail: any;
   setCountryDetail: (detail: any) => void;
   currentDate?: Date;
-  resetTrigger?: boolean;
+  resetTrigger?: number;
 }
 
 const LOAN_STORAGE_KEY = "hutangModalLoanSources";
