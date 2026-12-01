@@ -216,6 +216,10 @@ export default function DiplomacyTracking({
       );
     };
 
+    const handleResetDiplomacyPaths = () => {
+      setActivePaths([]);
+    };
+
     const handleSerangNegaraPath = (event: Event) => {
       const detail = (event as CustomEvent<{
         pathId?: unknown;
@@ -248,12 +252,14 @@ export default function DiplomacyTracking({
     window.addEventListener('neosantara_cancel_diplomacy_path', handleCancelPath);
     window.addEventListener('neosantara_serang_negara_path', handleSerangNegaraPath);
     window.addEventListener('neosantara_cancel_non_aggression_pact_path', handleCancelPath);
+    window.addEventListener('neosantara_reset_diplomacy_paths', handleResetDiplomacyPaths);
     return () => {
       window.removeEventListener('neosantara_diplomacy_path', handleDiplomacyPath);
       window.removeEventListener('neosantara_non_aggression_pact_path', handlePactPath);
       window.removeEventListener('neosantara_cancel_diplomacy_path', handleCancelPath);
       window.removeEventListener('neosantara_cancel_non_aggression_pact_path', handleCancelPath);
       window.removeEventListener('neosantara_serang_negara_path', handleSerangNegaraPath);
+      window.removeEventListener('neosantara_reset_diplomacy_paths', handleResetDiplomacyPaths);
     };
   }, []);
 

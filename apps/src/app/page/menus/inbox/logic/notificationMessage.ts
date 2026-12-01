@@ -1092,6 +1092,14 @@ export function getInboxNotificationMessage(
  : undefined;
  if (loss !== undefined) params.loss = formatInboxNumber(loss);
  }
+ if (notification.messageKey === 'side_inbox.dynamicNotifications.autoAidDelivery.message') {
+ const amount = typeof params.amount === 'number'
+ ? params.amount
+ : typeof params.amount === 'string'
+ ? parseInboxNumber(params.amount)
+ : undefined;
+ if (amount !== undefined) params.amount = formatInboxNumber(amount);
+ }
  for (const [name, key] of Object.entries(notification.messageParamKeys ?? {})) {
  params[name] = t(key);
  }

@@ -1360,7 +1360,6 @@ interface AutoAidArrivalDetail {
 
 function createAutoAidArrivalNotification(
     detail: AutoAidArrivalDetail,
-    language: string,
     date: string,
 ): NotificationMessage {
     const titleKey = 'side_inbox.dynamicNotifications.autoAidDelivery.title';
@@ -1371,7 +1370,7 @@ function createAutoAidArrivalNotification(
     const reasonKey = detail.aidReason || getAidReasonKey('yearly');
     const messageParams = {
         country: detail.senderCountry,
-        amount: new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(detail.amount),
+        amount: detail.amount,
         type: getDefaultInboxText(typeKey),
         unit: 'NEO',
         reason: getDefaultInboxText(reasonKey),
@@ -1521,7 +1520,7 @@ export default function MapPage() {
                     aidType: detail.aidType,
                     aidReason: detail.aidReason,
                     amount,
-                }, language, new Date().toISOString().slice(0, 10))
+                }, new Date().toISOString().slice(0, 10))
                 : null;
             const titleKey = 'side_inbox.dynamicNotifications.aidDelivery.title';
             const senderKey = 'side_inbox.dynamicNotifications.aidDelivery.sender';
@@ -5747,7 +5746,7 @@ export default function MapPage() {
                     aidType: detail.aidType,
                     aidReason: detail.aidReason,
                     amount: Number(detail.amount) || 0,
-                }, language, arrivalDate)
+                }, arrivalDate)
                 : createAllyDefenseArrivalNotification(detail, arrivalDate);
             setCountryDetail((previous: Record<string, unknown> | null) => {
                 if (!previous) return previous;

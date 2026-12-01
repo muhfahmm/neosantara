@@ -109,6 +109,7 @@ export function handleGameRestart(options: RestartOptions): void {
         clearAllRelationModifiers();
         clearPendingAiNews();
         clearStoredAiNews();
+        window.dispatchEvent(new CustomEvent('neosantara_reset_diplomacy_paths'));
 
         try {
             (window as any).neosantara_annexed_countries = {};
@@ -150,6 +151,20 @@ export function handleGameRestart(options: RestartOptions): void {
             delete reset.provinceReferendums;
             delete reset.provinceCasualties;
             delete reset.ongoingConstructions;
+            delete reset.autoAidSchedule;
+            delete reset.ongoingAidDeliveries;
+            delete reset.receivedAidDeliveryIds;
+            delete reset.ongoingMilitaryAidDeployments;
+            delete reset.receivedMilitaryAidIds;
+            delete reset.alliedMilitarySupport;
+            if (Array.isArray(reset.pending_notifications)) {
+                reset.pending_notifications = reset.pending_notifications.filter((notification: unknown) => {
+                    if (typeof notification !== 'object' || notification === null) return true;
+                    const id = (notification as Record<string, unknown>).id;
+                    return typeof id !== 'string' ||
+                        (!id.startsWith('auto-aid-arrived-') && !id.startsWith('aid-arrived-'));
+                });
+            }
 
             console.log('[gameRestart] State simulasi internal direset ke kondisi bersih');
             return reset;
