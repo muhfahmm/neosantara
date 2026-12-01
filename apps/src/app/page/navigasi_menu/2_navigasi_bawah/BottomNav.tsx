@@ -148,7 +148,7 @@ export default function BottomNav({
                       ? 'min-h-[30px] gap-1 rounded-md px-1.5 py-1'
                       : isPortraitPhone
                       ? 'min-h-9 gap-2 rounded-lg px-2 py-1.5'
-                      : 'min-h-10 gap-2 rounded-xl px-2.5 py-2'
+                      : 'min-h-[45px] gap-2 rounded-xl px-[13px] py-2'
                   } ${
                     isActive
                       ? "border-root-accent bg-root-accent text-root-accent-ink"
@@ -200,7 +200,7 @@ export default function BottomNav({
                       ? 'min-h-[30px] gap-1 rounded-md px-1.5 py-1 text-[9px]'
                       : isPortraitPhone
                       ? 'min-h-9 gap-2 rounded-lg px-2 py-1.5 text-[10px]'
-                      : 'min-h-9 gap-2 rounded-xl px-3 py-2 text-[10px]'
+                      : 'min-h-[41px] gap-2 rounded-xl px-[15px] py-2 text-[10px]'
                   }`}
                 >
                   <sub.icon
