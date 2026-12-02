@@ -1,4 +1,4 @@
-import { cpSync, existsSync } from "node:fs";
+import { cpSync, existsSync, rmSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,17 +39,16 @@ if (existsSync(dataSrc)) {
   cpSync(dataSrc, dataDst, { recursive: true });
 }
 
-// 4. Salin environment (.env dan .env.local)
-const envLocalSrc = path.join(appsDir, ".env.local");
-const envLocalDst = path.join(targetAppDir, ".env.local");
-if (existsSync(envLocalSrc)) {
-  cpSync(envLocalSrc, envLocalDst);
-}
-
-const envRootSrc = path.join(rootDir, ".env");
-const envRootDst = path.join(standaloneDir, ".env");
-if (existsSync(envRootSrc)) {
-  cpSync(envRootSrc, envRootDst);
+// 4. Pastikan file environment tidak tertinggal di output standalone dari build lama.
+for (const envPath of [
+  path.join(targetAppDir, ".env"),
+  path.join(targetAppDir, ".env.local"),
+  path.join(standaloneDir, ".env"),
+  path.join(standaloneDir, ".env.local"),
+]) {
+  if (existsSync(envPath)) {
+    rmSync(envPath);
+  }
 }
 
 // 5. Salin favicon resmi ke root icon

@@ -1,9 +1,8 @@
-const { app, BrowserWindow, ipcMain, shell } = require("electron");
+const { app, BrowserWindow, ipcMain, shell, utilityProcess } = require("electron");
 const fs = require("node:fs");
 const path = require("node:path");
 const http = require("node:http");
 const { createHash, randomBytes, timingSafeEqual } = require("node:crypto");
-const { fork } = require("node:child_process");
 
 const appDataBase = process.env.LOCALAPPDATA || process.env.APPDATA || path.join(process.env.USERPROFILE || "", "AppData", "Roaming");
 const writableAppData = path.join(appDataBase, "Neosantara");
@@ -225,7 +224,11 @@ ipcMain.handle("neosantara:google-oauth-login", async (event, clientId) => {
   } catch {
     throw new Error("Permintaan login berasal dari halaman yang tidak dikenal.");
   }
-  if (sender.protocol !== "http:" || sender.hostname !== "localhost" || !/^3\d{3}$/.test(sender.port)) {
+  if (
+    sender.protocol !== "http:" ||
+    !["localhost", "127.0.0.1"].includes(sender.hostname) ||
+    !/^3\d{3}$/.test(sender.port)
+  ) {
     throw new Error("Permintaan login berasal dari halaman yang tidak diizinkan.");
   }
 
@@ -290,16 +293,15 @@ function startNextProductionServer(port) {
   const env = {
     ...process.env,
     PORT: String(port),
-    HOSTNAME: "0.0.0.0",
+    HOSTNAME: "127.0.0.1",
     NODE_ENV: "production",
     SQLITE_DB_PATH: dbPath,
-    ELECTRON_RUN_AS_NODE: "1",
   };
 
-  serverProcess = fork(resolved.script, [], {
+  serverProcess = utilityProcess.fork(resolved.script, [], {
     cwd: resolved.cwd,
     env,
-    stdio: ["ignore", "pipe", "pipe", "ipc"],
+    stdio: ["ignore", "pipe", "pipe"],
   });
 
   if (serverProcess.stdout) {
@@ -314,12 +316,12 @@ function startNextProductionServer(port) {
     });
   }
 
-  serverProcess.on("error", (err) => {
-    fs.appendFileSync(logFile, `[ERROR] Next server error: ${err.stack || err}\n`);
+  serverProcess.on("error", (type, location, report) => {
+    fs.appendFileSync(logFile, `[ERROR] Next server error: ${type} at ${location}\n${report}\n`);
   });
 
-  serverProcess.on("exit", (code, signal) => {
-    fs.appendFileSync(logFile, `[EXIT] Next server berhenti dengan code ${code}, signal ${signal}\n`);
+  serverProcess.on("exit", (code) => {
+    fs.appendFileSync(logFile, `[EXIT] Next server berhenti dengan code ${code}\n`);
   });
 }
 
@@ -359,7 +361,8 @@ function createMainWindow(startUrl) {
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false,
+      sandbox: true,
+      devTools: !app.isPackaged,
       zoomFactor: 1.0,
       nativeWindowOpen: true,
       preload: path.join(__dirname, "electron-preload.js"),
@@ -427,7 +430,7 @@ app.whenReady().then(async () => {
 
   if (!startUrl) {
     const port = 3000;
-    startUrl = `http://localhost:${port}`;
+    startUrl = `http://127.0.0.1:${port}`;
     startNextProductionServer(port);
   }
 
@@ -447,7 +450,7 @@ app.on("window-all-closed", () => {
 });
 
 app.on("before-quit", () => {
-  if (serverProcess && !serverProcess.killed) {
+  if (serverProcess) {
     serverProcess.kill();
     serverProcess = null;
   }

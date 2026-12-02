@@ -43,6 +43,15 @@ This server-only value must never be committed or exposed through a `NEXT_PUBLIC
 variable. Save, load, list, and delete requests now require a verified Firebase ID
 token and are restricted to that Firebase user's saves.
 
+Electron standalone packages do not include `.env` files. Provide server-only
+credentials through a trusted runtime environment or a separately secured backend;
+do not embed service-account keys in a distributed desktop application.
+
+The Windows `electron:build` release command refuses to produce an unsigned
+installer. Configure `WIN_CSC_LINK` (or `CSC_LINK`) and, when needed,
+`WIN_CSC_KEY_PASSWORD` (or `CSC_KEY_PASSWORD`) from a protected CI secret store.
+Do not commit the signing certificate or its password.
+
 Game progress is held in memory while playing and written to PostgreSQL when the
 player saves. Legacy game values found in browser localStorage are moved into memory
 and removed; they become durable after the player signs in and saves the game.
