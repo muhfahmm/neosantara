@@ -280,10 +280,28 @@ function resolveServerPaths() {
 
 function startNextProductionServer(port) {
   const resolved = resolveServerPaths();
-  const dbPath = path.join(resolved.base, "data", "neosantara_master.db");
+  const bundledDbPath = path.join(resolved.base, "data", "neosantara_master.db");
+  const dbPath = path.join(writableAppData, "neosantara_master.db");
   const logFile = path.join(writableAppData, "server.log");
 
   fs.appendFileSync(logFile, `[${new Date().toISOString()}] Menjalankan server dari ${resolved.script}\n`);
+
+  if (!fs.existsSync(dbPath)) {
+    if (!fs.existsSync(bundledDbPath)) {
+      fs.appendFileSync(logFile, `[ERROR] Database SQLite bawaan tidak ditemukan di ${bundledDbPath}\n`);
+      return;
+    }
+
+    const stagingDbPath = path.join(writableAppData, `neosantara_master.db.${process.pid}.tmp`);
+    try {
+      fs.copyFileSync(bundledDbPath, stagingDbPath);
+      fs.renameSync(stagingDbPath, dbPath);
+      fs.appendFileSync(logFile, `[INFO] Database SQLite disalin ke lokasi pengguna ${dbPath}\n`);
+    } catch (error) {
+      fs.appendFileSync(logFile, `[ERROR] Gagal menyiapkan database SQLite pengguna: ${error.message}\n`);
+      return;
+    }
+  }
 
   if (!fs.existsSync(resolved.script)) {
     fs.appendFileSync(logFile, `[ERROR] server.js tidak ditemukan di ${resolved.script}\n`);

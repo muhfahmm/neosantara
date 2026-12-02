@@ -43,34 +43,6 @@ export function getSqliteDb(): DatabaseSync {
     db.exec('PRAGMA synchronous = NORMAL;');
     db.exec('PRAGMA foreign_keys = ON;');
 
-    // Pastikan tabel game_saves ada
-    db.exec(`
-        CREATE TABLE IF NOT EXISTS game_saves (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            save_name TEXT NOT NULL,
-            country_name TEXT NOT NULL,
-            country_iso TEXT NOT NULL,
-            game_date TEXT NOT NULL,
-            capital TEXT,
-            jumlah_penduduk INTEGER DEFAULT 0,
-            anggaran REAL DEFAULT 0,
-            ideology TEXT,
-            religion TEXT,
-            un_vote INTEGER DEFAULT 0,
-            country_detail TEXT,
-            owner_uid TEXT,
-            save_uuid TEXT,
-            schema_version TEXT DEFAULT 'v2',
-            version INTEGER DEFAULT 1,
-            created_at TEXT DEFAULT (datetime('now')),
-            updated_at TEXT DEFAULT (datetime('now')),
-            idempotency_key TEXT
-        );
-        CREATE INDEX IF NOT EXISTS idx_game_saves_owner_id ON game_saves(owner_uid, id);
-        CREATE INDEX IF NOT EXISTS idx_game_saves_owner_uuid ON game_saves(owner_uid, save_uuid);
-        CREATE INDEX IF NOT EXISTS idx_game_saves_owner_updated ON game_saves(owner_uid, updated_at DESC);
-    `);
-
     sqliteDbInstance = db;
     return sqliteDbInstance;
 }

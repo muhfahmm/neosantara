@@ -8,18 +8,6 @@ import { findFreePort, isPortAvailable } from "./dev-ports.mjs";
 
 const appDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const nextCli = fileURLToPath(import.meta.resolve("next/dist/bin/next"));
-const apiDir = path.join(
-  appDir,
-  "src",
-  "app",
-  "page",
-  "menus",
-  "inbox",
-  "logic",
-  "7_notifikasi_ekonomi",
-  "demo_logic",
-  "2_dialog_terbuka",
-);
 
 function readPortArgument() {
   const index = process.argv.indexOf("--port");
@@ -103,7 +91,6 @@ async function main() {
   if (!(await isPortAvailable(frontendPort))) {
     throw new Error(`Port ${frontendPort} sedang digunakan.`);
   }
-  const apiPort = await findFreePort(8000);
   const productionMode = process.env.TAURI_ANDROID_PRODUCTION === "1";
   const distDir = process.env.NEXT_DIST_DIR
     ?? (productionMode ? `.next-android-${frontendPort}` : `.next-dev-${frontendPort}`);
@@ -127,14 +114,6 @@ async function main() {
   } else {
     console.log("Tidak ada alamat IPv4 LAN yang terdeteksi; perangkat lain belum bisa terhubung.");
   }
-  console.log(`Dialog API: http://localhost:${apiPort}`);
-
-  const apiProcess = spawn(
-    process.env.PYTHON || "python",
-    ["-m", "uvicorn", "python.main:app", "--host", "0.0.0.0", "--port", String(apiPort)],
-    { cwd: apiDir, stdio: "inherit" },
-  );
-
   // Set NEXT_DEV_HOST atau assetPrefix agar dev server dan client HMR rute tepat
   const nextArgs = productionMode
     ? [nextCli, "start", "--hostname", "0.0.0.0", "--port", String(frontendPort)]
@@ -146,7 +125,6 @@ async function main() {
       cwd: appDir,
       env: {
         ...process.env,
-        DIALOG_API_URL: `http://127.0.0.1:${apiPort}`,
         NEXT_DIST_DIR: distDir,
         NEXT_ALLOWED_DEV_ORIGINS: productionMode
           ? ""
@@ -158,7 +136,7 @@ async function main() {
     },
   );
   pipeNextOutput(nextProcess);
-  const children = [apiProcess, nextProcess];
+  const children = [nextProcess];
   let stopping = false;
 
   const stopAll = () => {

@@ -2,7 +2,7 @@ import { handleLocalMasterDataRequest } from './localMasterData';
 
 /**
  * Resolves API paths to absolute URLs when running inside Tauri Mobile WebView,
- * or returns relative paths when running directly on Next.js web server.
+ * or returns relative paths when Next.js proxies API requests to the Rust service.
  */
 export function resolveApiUrl(path: string): string {
   if (typeof window === 'undefined') {

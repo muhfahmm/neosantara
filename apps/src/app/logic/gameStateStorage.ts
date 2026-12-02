@@ -18,6 +18,7 @@ const NON_GAME_STORAGE_KEYS = new Set([
 const gameState = new Map<string, string>();
 let activeUserId: string | null = null;
 const migratedKeys = new Set<string>();
+let gameStateRevision = 0;
 
 function isGameStateKey(key: string): boolean {
     const normalizedKey = key.toLowerCase();
@@ -29,7 +30,7 @@ function isGameStateKey(key: string): boolean {
 
 /**
  * Pindahkan data localStorage lama ke gameState di memori tanpa langsung menghapusnya.
- * Data di localStorage baru dibersihkan secara aman setelah server PostgreSQL mengonfirmasi
+ * Data di localStorage baru dibersihkan secara aman setelah backend SQLite mengonfirmasi
  * bahwa save/sinkronisasi berhasil disimpan.
  */
 function migrateLegacyGameState(): void {
@@ -42,12 +43,13 @@ function migrateLegacyGameState(): void {
         if (value !== null) {
             gameState.set(key, value);
             migratedKeys.add(key);
+            gameStateRevision += 1;
         }
     }
 }
 
 /**
- * Panggil setelah proses simpan ke PostgreSQL berhasil (status 200 OK).
+ * Panggil setelah proses simpan ke backend berhasil (status 200 OK).
  * Membersihkan data lama di localStorage secara aman.
  */
 export function purgeMigratedLocalStorage(): void {
@@ -78,6 +80,10 @@ function removeFromStorage(key: string): void {
 }
 
 export const gameStateStorage = {
+    get revision(): number {
+        return gameStateRevision;
+    },
+
     get length(): number {
         return gameState.size;
     },
@@ -98,6 +104,7 @@ export const gameStateStorage = {
         const fromLocal = loadFromStorage(k);
         if (fromLocal !== null) {
             gameState.set(k, fromLocal);
+            gameStateRevision += 1;
             return fromLocal;
         }
         return null;
@@ -106,21 +113,25 @@ export const gameStateStorage = {
     setItem(key: string, value: string): void {
         const k = String(key);
         const v = String(value);
+        if (!gameState.has(k) || gameState.get(k) !== v) gameStateRevision += 1;
         gameState.set(k, v);
         saveToStorage(k, v);
     },
 
     removeItem(key: string): void {
         const k = String(key);
+        if (gameState.has(k) || loadFromStorage(k) !== null) gameStateRevision += 1;
         gameState.delete(k);
         removeFromStorage(k);
     },
 
     clear(): void {
+        if (gameState.size > 0) gameStateRevision += 1;
         gameState.clear();
     },
 
     clearGameProgress(): void {
+        gameStateRevision += 1;
         try {
             if (typeof window !== 'undefined') {
                 const keysToRemove = new Set<string>();
@@ -156,6 +167,7 @@ export const gameStateStorage = {
     },
 
     restore(snapshot: GameStateSnapshot): void {
+        gameStateRevision += 1;
         gameState.clear();
         Object.entries(snapshot).forEach(([key, value]) => {
             if (isGameStateKey(key) && typeof value === 'string') {
@@ -169,6 +181,7 @@ export const gameStateStorage = {
      * Reset ke baseline baru ketika memuat save game tanpa snapshot
      */
     resetToBaseline(): void {
+        gameStateRevision += 1;
         gameState.clear();
         gameState.set('player_diamonds', '500');
         gameState.set('neosantara_player_xp', '0');

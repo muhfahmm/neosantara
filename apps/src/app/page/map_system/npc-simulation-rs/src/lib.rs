@@ -325,9 +325,7 @@ fn calculate_npc_daily_metrics(input: &NpcDailyMetricsInput) -> Map<String, Valu
     updates
 }
 
-pub fn advance_npc_daily_metrics_batch(input_json: &str) -> Result<String, String> {
-    let input: NpcDailyMetricsBatch =
-        serde_json::from_str(input_json).map_err(|error| error.to_string())?;
+fn calculate_npc_daily_metrics_batch(input: NpcDailyMetricsBatch) -> Vec<Value> {
     let results: Vec<Value> = input
         .countries
         .iter()
@@ -338,7 +336,14 @@ pub fn advance_npc_daily_metrics_batch(input_json: &str) -> Result<String, Strin
             })
         })
         .collect();
-    serde_json::to_string(&results).map_err(|error| error.to_string())
+    results
+}
+
+pub fn advance_npc_daily_metrics_batch(input_json: &str) -> Result<String, String> {
+    let input: NpcDailyMetricsBatch =
+        serde_json::from_str(input_json).map_err(|error| error.to_string())?;
+    serde_json::to_string(&calculate_npc_daily_metrics_batch(input))
+        .map_err(|error| error.to_string())
 }
 
 #[derive(Debug, Deserialize)]
@@ -370,7 +375,8 @@ struct FoodCoverageGroupInput {
     commodity_families: Vec<Vec<String>>,
 }
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
 struct FoodMetrics {
     food_ratio: f64,
     food_deficit_count: usize,
@@ -473,26 +479,34 @@ fn calculate_food_metrics_from_input(input: &FoodMetricsInput) -> FoodMetrics {
     }
 }
 
+#[cfg(test)]
 fn calculate_food_metrics_batch(input_json: &str) -> Result<String, String> {
     let input: FoodMetricsInput =
         serde_json::from_str(input_json).map_err(|error| error.to_string())?;
     let metrics = calculate_food_metrics_from_input(&input);
-    serde_json::to_string(&json!({
-        "foodRatio": metrics.food_ratio,
-        "foodDeficitCount": metrics.food_deficit_count,
-        "foodSurplusRatio": metrics.food_surplus_ratio,
-    }))
-    .map_err(|error| error.to_string())
+    serde_json::to_string(&metrics).map_err(|error| error.to_string())
 }
 
 #[wasm_bindgen]
-pub fn advance_npc_daily_metrics(input_json: &str) -> Result<String, JsValue> {
-    advance_npc_daily_metrics_batch(input_json).map_err(|error| JsValue::from_str(&error))
+pub fn advance_npc_daily_metrics(input: JsValue) -> Result<JsValue, JsValue> {
+    let input: NpcDailyMetricsBatch = serde_wasm_bindgen::from_value(input)
+        .map_err(|error| JsValue::from_str(&format!("Invalid NPC daily metrics input: {error}")))?;
+    let results = calculate_npc_daily_metrics_batch(input);
+    results
+        .serialize(&serde_wasm_bindgen::Serializer::new().serialize_maps_as_objects(true))
+        .map_err(|error| {
+            JsValue::from_str(&format!("Could not serialize NPC daily metrics: {error}"))
+        })
 }
 
 #[wasm_bindgen]
-pub fn calculate_food_metrics(input_json: &str) -> Result<String, JsValue> {
-    calculate_food_metrics_batch(input_json).map_err(|error| JsValue::from_str(&error))
+pub fn calculate_food_metrics(input: JsValue) -> Result<JsValue, JsValue> {
+    let input: FoodMetricsInput = serde_wasm_bindgen::from_value(input)
+        .map_err(|error| JsValue::from_str(&format!("Invalid food metrics input: {error}")))?;
+    let metrics = calculate_food_metrics_from_input(&input);
+    metrics
+        .serialize(&serde_wasm_bindgen::Serializer::new().serialize_maps_as_objects(true))
+        .map_err(|error| JsValue::from_str(&format!("Could not serialize food metrics: {error}")))
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -652,9 +666,7 @@ struct NpcMaterialBatch {
     resource_rules: HashMap<String, HashMap<String, ResourceRules>>,
 }
 
-fn simulate_npc_material_batch(input_json: &str) -> Result<String, String> {
-    let input: NpcMaterialBatch = serde_json::from_str(input_json)
-        .map_err(|error| format!("Invalid NPC material job: {error}"))?;
+fn simulate_npc_materials_input(input: NpcMaterialBatch) -> Result<Vec<Value>, String> {
     if !is_valid_date(&input.current_date) || !is_valid_date(&input.fallback_date) {
         return Err("NPC material job contains an invalid date.".to_string());
     }
@@ -684,13 +696,28 @@ fn simulate_npc_material_batch(input_json: &str) -> Result<String, String> {
         }));
     }
 
+    Ok(results)
+}
+
+#[cfg(test)]
+fn simulate_npc_material_batch(input_json: &str) -> Result<String, String> {
+    let input: NpcMaterialBatch = serde_json::from_str(input_json)
+        .map_err(|error| format!("Invalid NPC material job: {error}"))?;
+    let results = simulate_npc_materials_input(input)?;
     serde_json::to_string(&results)
         .map_err(|error| format!("Failed to serialize NPC material result: {error}"))
 }
 
 #[wasm_bindgen]
-pub fn simulate_npc_materials(input_json: &str) -> Result<String, JsValue> {
-    simulate_npc_material_batch(input_json).map_err(|error| JsValue::from_str(&error))
+pub fn simulate_npc_materials(input: JsValue) -> Result<JsValue, JsValue> {
+    let input: NpcMaterialBatch = serde_wasm_bindgen::from_value(input)
+        .map_err(|error| JsValue::from_str(&format!("Invalid NPC material job: {error}")))?;
+    let results = simulate_npc_materials_input(input).map_err(|error| JsValue::from_str(&error))?;
+    results
+        .serialize(&serde_wasm_bindgen::Serializer::new().serialize_maps_as_objects(true))
+        .map_err(|error| {
+            JsValue::from_str(&format!("Failed to serialize NPC material result: {error}"))
+        })
 }
 
 fn find_building_metadata<'a>(

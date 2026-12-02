@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import { setBaseRelationData, type BaseRelationRow } from '../../../json/4_database_hubungan_antar_negara/relationsRegistry';
 import { setEmbassyData, type EmbassyDataRow } from '../../../json/6_database_kedutaan_besar/embassyRegistry';
 import { setTradeAgreementData, type TradeAgreementDataRow } from '../../../json/9_database_mitra_perdagangan/tradeAgreementRegistry';
 import { setBuildingMetadata, type BuildingMetadata } from '@/lib/buildingMetadataRegistry';
 import { resolveApiUrl, patchGlobalFetch } from '@/lib/apiHelper';
 import { getClientCache, setClientCache } from '@/lib/clientDataCache';
-import { preloadMapAssets } from '@/app/page/map_system/mapLoader';
 
 if (typeof window !== 'undefined') {
   patchGlobalFetch();
@@ -121,19 +121,24 @@ async function getClientCacheQuickly<T>(key: string): Promise<{ data: T; etag: s
 }
 
 export default function RelationsDataLoader({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const hasStartedLoad = useRef(false);
+
   useEffect(() => {
-    let isMounted = true;
-    preloadMapAssets();
+    const isGameMapRoute =
+      pathname === '/page/map_system' || pathname.startsWith('/page/map_system/');
+    if (!isGameMapRoute || hasStartedLoad.current) return;
+
+    hasStartedLoad.current = true;
 
     async function loadRelationData() {
       try {
         const cached = await getClientCacheQuickly<BootstrapBundle>(BOOTSTRAP_CACHE_KEY);
-        if (!isMounted) return;
         if (cached && cached.data) {
           applyBundleData(cached.data);
           void fetchBootstrapBundle(cached.etag).then(result => {
             if (result.bundle) {
-              if (isMounted) applyBundleData(result.bundle);
+              applyBundleData(result.bundle);
               void setClientCache(BOOTSTRAP_CACHE_KEY, result.bundle, result.etag);
             }
           }).catch(err => {
@@ -144,19 +149,17 @@ export default function RelationsDataLoader({ children }: { children: React.Reac
 
         const { bundle, etag } = await fetchBootstrapBundle(null);
         if (bundle) {
-          if (isMounted) applyBundleData(bundle);
+          applyBundleData(bundle);
           void setClientCache(BOOTSTRAP_CACHE_KEY, bundle, etag);
         }
       } catch (error) {
+        hasStartedLoad.current = false;
         console.error('Failed to load database-backed game metadata:', error);
       }
     }
 
     void loadRelationData();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  }, [pathname]);
 
   return children;
 }

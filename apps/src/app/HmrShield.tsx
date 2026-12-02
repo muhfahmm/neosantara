@@ -1,5 +1,7 @@
 'use client';
 
+import { resolveTauriHmrWebSocketUrl } from './hmrWebSocketRedirect';
+
 if (typeof window !== 'undefined') {
   const isTauriEnv =
     window.location.origin.includes('tauri.localhost') ||
@@ -14,18 +16,15 @@ if (typeof window !== 'undefined') {
       window.WebSocket = class extends OrigWebSocket {
         constructor(url: string | URL, protocols?: string | string[]) {
           const urlString = url.toString();
-          if (
-            hmrPort &&
-            (urlString.includes('webpack-hmr') || urlString.includes('turbopack-hmr'))
-          ) {
-            const parsedUrl = new URL(urlString, window.location.href);
-            if (parsedUrl.hostname === 'tauri.localhost') {
-              parsedUrl.hostname = '127.0.0.1';
-              parsedUrl.port = hmrPort;
-              console.log('[HMR Shield] Rerouting HMR WebSocket to:', parsedUrl.toString());
-              super(parsedUrl.toString(), protocols);
-              return;
-            }
+          const redirectedUrl = resolveTauriHmrWebSocketUrl(
+            urlString,
+            window.location.href,
+            hmrPort,
+          );
+          if (redirectedUrl) {
+            console.log('[HMR Shield] Rerouting HMR WebSocket to:', redirectedUrl);
+            super(redirectedUrl, protocols);
+            return;
           }
 
           super(urlString, protocols);

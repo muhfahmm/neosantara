@@ -1,24 +1,26 @@
 /* tslint:disable */
 /* eslint-disable */
 
-export function advance_npc_daily_metrics(input_json: string): string;
+export function advance_npc_daily_metrics(input: any): any;
 
-export function calculate_food_metrics(input_json: string): string;
+export function calculate_food_metrics(input: any): any;
 
-export function simulate_npc_materials(input_json: string): string;
+export function simulate_npc_materials(input: any): any;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
 
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
-    readonly advance_npc_daily_metrics: (a: number, b: number) => [number, number, number, number];
-    readonly calculate_food_metrics: (a: number, b: number) => [number, number, number, number];
-    readonly simulate_npc_materials: (a: number, b: number) => [number, number, number, number];
-    readonly __wbindgen_externrefs: WebAssembly.Table;
+    readonly advance_npc_daily_metrics: (a: any) => [number, number, number];
+    readonly calculate_food_metrics: (a: any) => [number, number, number];
+    readonly simulate_npc_materials: (a: any) => [number, number, number];
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
-    readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_free: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_exn_store: (a: number) => void;
+    readonly __externref_table_alloc: () => number;
+    readonly __wbindgen_externrefs: WebAssembly.Table;
+    readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }
 

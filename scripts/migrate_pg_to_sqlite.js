@@ -81,9 +81,6 @@ function buildSqliteMasterDatabase() {
             updated_at TEXT DEFAULT (datetime('now')),
             idempotency_key TEXT
         );
-        CREATE INDEX IF NOT EXISTS idx_game_saves_owner_id ON game_saves(owner_uid, id);
-        CREATE INDEX IF NOT EXISTS idx_game_saves_owner_uuid ON game_saves(owner_uid, save_uuid);
-        CREATE INDEX IF NOT EXISTS idx_game_saves_owner_updated ON game_saves(owner_uid, updated_at DESC);
     `);
 
     // Verifikasi jumlah tabel dan data profil

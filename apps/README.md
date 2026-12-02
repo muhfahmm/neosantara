@@ -21,6 +21,10 @@ running; code and layout changes are sent to connected browsers with Fast Refres
 If the LAN address cannot be reached, allow Node.js through the computer's private
 network firewall and retry.
 
+The dialog-negotiation and battle-simulation game logic runs in TypeScript. Running
+the app does not require a local Python interpreter or FastAPI service for these
+features.
+
 ## Firebase Google Sign-In (Web)
 
 1. Create a Firebase project and register a **Web app** in Firebase Console.
@@ -52,11 +56,22 @@ installer. Configure `WIN_CSC_LINK` (or `CSC_LINK`) and, when needed,
 `WIN_CSC_KEY_PASSWORD` (or `CSC_KEY_PASSWORD`) from a protected CI secret store.
 Do not commit the signing certificate or its password.
 
-Game progress is held in memory while playing and written to PostgreSQL when the
-player saves. Legacy game values found in browser localStorage are moved into memory
-and removed; they become durable after the player signs in and saves the game.
-Existing database saves without an owner UID are intentionally hidden because they
-cannot be safely assigned to an account automatically.
+Game progress is held in memory while playing and written to the SQLite
+`game_saves` table through the save API when the player saves. Active-session
+recovery snapshots are stored locally in IndexedDB and are not synchronized through
+Firebase. The SQLite database location depends on the runtime's configured API
+backend; web and static Tauri builds use the API URL configured for that build.
+Electron copies the bundled SQLite database to its writable per-user data
+directory on first launch, so subsequent local saves persist outside the installer.
+The active session is autosaved to its single local recovery slot every five
+minutes when tracked game state has changed. News history is capped at 500 items;
+notification history targets 200 items while preserving unread/actionable and
+critical notifications, so the total can exceed 200 if those items alone exceed
+the target.
+Legacy game values found in browser localStorage are moved into memory and removed;
+they become durable after the player signs in and saves the game. Existing database
+saves without an owner UID are intentionally hidden because they cannot be safely
+assigned to an account automatically.
 
 ## Firebase Play Games Sign-In (Android Tauri)
 

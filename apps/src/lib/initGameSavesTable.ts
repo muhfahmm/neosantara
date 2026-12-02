@@ -29,6 +29,9 @@ export async function ensureGameSavesTable(): Promise<void> {
             idempotency_key TEXT
         );
     `);
+    await pool.query('DROP INDEX IF EXISTS idx_game_saves_owner_id;');
+    await pool.query('DROP INDEX IF EXISTS idx_game_saves_owner_uuid;');
+    await pool.query('DROP INDEX IF EXISTS idx_game_saves_owner_updated;');
     await pool.query(`
         CREATE INDEX IF NOT EXISTS game_saves_owner_uid_id_idx
         ON game_saves (owner_uid, id);

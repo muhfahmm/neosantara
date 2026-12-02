@@ -231,25 +231,45 @@ export async function clearPendingGameSave(): Promise<void> {
     }
 }
 
-export async function saveActiveGameSessionSnapshot<T>(snapshot: T): Promise<void> {
-    if (typeof window === 'undefined') return;
+export async function saveActiveGameSessionSnapshot<T>(
+    snapshot: T,
+    options: { updateSyncStorage?: boolean } = {},
+): Promise<boolean> {
+    if (typeof window === 'undefined') return false;
+    let database: IDBDatabase | null = null;
     try {
         const syncKey = getScopedActiveSessionSyncKey();
         const storeKey = getScopedActiveSessionKey();
-        try {
-            window.sessionStorage.setItem(syncKey, JSON.stringify(snapshot));
-        } catch {}
+        if (options.updateSyncStorage !== false) {
+            try {
+                window.sessionStorage.setItem(syncKey, JSON.stringify(snapshot));
+            } catch (error) {
+                console.warn('Failed to update the synchronous active-session backup:', error);
+            }
+        }
 
-        const database = await openDatabase();
+        const openedDatabase = await openDatabase();
+        database = openedDatabase;
         await new Promise<void>((resolve, reject) => {
-            const transaction = database.transaction(ACTIVE_SESSION_STORE, 'readwrite');
+            const transaction = openedDatabase.transaction(ACTIVE_SESSION_STORE, 'readwrite');
             transaction.objectStore(ACTIVE_SESSION_STORE).put({ id: storeKey, save: snapshot });
             transaction.oncomplete = () => resolve();
-            transaction.onerror = () => reject(transaction.error);
+            transaction.onerror = () => reject(transaction.error ?? new Error('Failed to save active session snapshot.'));
+            transaction.onabort = () => reject(transaction.error ?? new Error('Active session snapshot write was aborted.'));
         });
-        database.close();
+        if (options.updateSyncStorage === false) {
+            try {
+                window.sessionStorage.removeItem(syncKey);
+            } catch (error) {
+                console.warn('Failed to clear the stale synchronous active-session backup:', error);
+            }
+        }
+        return true;
     } catch (e) {
         console.warn('Failed to save active session snapshot to IndexedDB:', e);
+        return false;
+    } finally {
+        database?.close();
     }
 }
 
@@ -269,11 +289,13 @@ export async function readActiveGameSessionSnapshot<T>(): Promise<T | null> {
     const syncData = readSyncActiveGameSessionSnapshot<T>();
     if (syncData) return syncData;
 
+    let database: IDBDatabase | null = null;
     try {
-        const database = await openDatabase();
+        const openedDatabase = await openDatabase();
+        database = openedDatabase;
         const storeKey = getScopedActiveSessionKey();
         const result = await new Promise<T | null>((resolve, reject) => {
-            const transaction = database.transaction(ACTIVE_SESSION_STORE, 'readonly');
+            const transaction = openedDatabase.transaction(ACTIVE_SESSION_STORE, 'readonly');
             const request = transaction.objectStore(ACTIVE_SESSION_STORE).get(storeKey);
             request.onsuccess = () => {
                 const record = request.result as { id: string; save: T } | undefined;
@@ -281,10 +303,12 @@ export async function readActiveGameSessionSnapshot<T>(): Promise<T | null> {
             };
             request.onerror = () => reject(request.error);
         });
-        database.close();
         return result;
-    } catch {
+    } catch (error) {
+        console.warn('Failed to read the active session snapshot from IndexedDB:', error);
         return null;
+    } finally {
+        database?.close();
     }
 }
 

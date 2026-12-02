@@ -412,6 +412,10 @@ import { generateWorldNewsEventsInRust } from '../menus/news/rust/newsWorkerClie
 import { selectDailyNotificationsInRust } from '../menus/inbox/rust/inboxWorkerClient';
 import { NewsItemData } from '../menus/news/newsModals';
 import {
+    pruneNewsHistory,
+    pruneNotificationHistory,
+} from '@/app/logic/gameHistoryRetention';
+import {
     createSecurityCouncilInvasionNews,
     type SecurityCouncilInvasionOperation,
 } from '../navigasi_menu/2_navigasi_bawah/7_geopolitik/1_PBB/2_keamanan_PBB/logic/1_invasiMiliterGabunganLogic';
@@ -2117,7 +2121,7 @@ export default function MapPage() {
                 result.push(item);
             }
 
-            return result.length === next.length ? next : result;
+            return pruneNewsHistory(result.length === next.length ? next : result);
         }));
     }, []);
     const dailyNewsQuotaRef = useRef<{ date: string; quota: number }>({ date: '', quota: 0 });
@@ -5623,7 +5627,7 @@ export default function MapPage() {
                 quota -= 1;
                 result.push(n);
             }
-            return result.length === next.length ? next : result;
+            return pruneNotificationHistory(result.length === next.length ? next : result);
         }));
     }, []);
     useEffect(() => {
@@ -8813,6 +8817,12 @@ export default function MapPage() {
     useEffect(() => {
         let disposed = false;
         let manager: SimulationTimeManager | null = null;
+        const initialLoadSave = typeof window !== 'undefined'
+            ? window.sessionStorage.getItem('presiden_simulator_load_save')
+            : null;
+        const initialSyncActiveSnapshot = !initialLoadSave
+            ? readSyncActiveGameSessionSnapshot<Record<string, unknown>>()
+            : null;
 
         const initializeClock = async () => {
             await initializeSimulationClock();
@@ -8868,7 +8878,7 @@ export default function MapPage() {
 
             // Check if there is a save to load to restore the date
             if (typeof window !== 'undefined') {
-                const loadSaveStr = sessionStorage.getItem('presiden_simulator_load_save');
+                const loadSaveStr = sessionStorage.getItem('presiden_simulator_load_save') ?? initialLoadSave;
                 const newGameMarker = gameStateStorage.getItem('presiden_simulator_new_game');
                 // Reset hanya saat pemain benar-benar memulai game baru. Navigasi ke dialog lalu kembali
                 // tidak boleh menghapus progress sesi yang masih berjalan.
@@ -8909,10 +8919,20 @@ export default function MapPage() {
                     (window as any).neosantara_country_color_overrides = {};
                     gameStateStorage.removeItem('presiden_simulator_new_game');
                 }
-                if (loadSaveStr) {
+                if (loadSaveStr || typeof initialSyncActiveSnapshot?.game_date === 'string') {
                     try {
-                        const savedMetadata = JSON.parse(loadSaveStr);
-                        const targetDate = savedMetadata.game_date || savedMetadata.gameDate;
+                        const savedMetadata: unknown = loadSaveStr ? JSON.parse(loadSaveStr) : null;
+                        const savedGameDate = typeof savedMetadata === 'object' && savedMetadata !== null
+                            ? 'game_date' in savedMetadata && typeof savedMetadata.game_date === 'string'
+                                ? savedMetadata.game_date
+                                : 'gameDate' in savedMetadata && typeof savedMetadata.gameDate === 'string'
+                                    ? savedMetadata.gameDate
+                                    : ''
+                            : '';
+                        const targetDate = savedGameDate ||
+                            (typeof initialSyncActiveSnapshot?.game_date === 'string'
+                                ? initialSyncActiveSnapshot.game_date
+                                : '');
                         if (targetDate) {
                             timeManager.setCurrentDate(new Date(targetDate));
                         }
@@ -9119,6 +9139,46 @@ export default function MapPage() {
         }
     };
 
+    useEffect(() => {
+        if (
+            typeof window === 'undefined' ||
+            sessionStorage.getItem('presiden_simulator_load_save') ||
+            gameStateStorage.getItem('presiden_simulator_new_game') === '1' ||
+            readSyncActiveGameSessionSnapshot()
+        ) return;
+
+        let cancelled = false;
+        void readActiveGameSessionSnapshot<Record<string, unknown>>()
+            .then(snapshot => {
+                const countryName = typeof snapshot?.country_name === 'string'
+                    ? snapshot.country_name
+                    : '';
+                if (
+                    cancelled ||
+                    !snapshot ||
+                    !countryName ||
+                    sessionStorage.getItem('presiden_simulator_load_save') ||
+                    gameStateStorage.getItem('presiden_simulator_new_game') === '1'
+                ) return;
+
+                sessionStorage.setItem('presiden_simulator_load_save', JSON.stringify({
+                    id: snapshot.id ?? 1,
+                    country_name: countryName,
+                    countryName,
+                    game_date: snapshot.game_date ?? '',
+                    pendingSaveId: 'active-session-indexeddb',
+                }));
+                window.location.reload();
+            })
+            .catch(error => {
+                console.warn('Failed to recover the active session from IndexedDB:', error);
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
     // Client-side query param extraction & profile fetching
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -9149,9 +9209,14 @@ export default function MapPage() {
             if (loadSaveStr) {
                 void (async () => {
                     try {
+                        const loadMetadata = JSON.parse(loadSaveStr);
+                        const isActiveSessionSnapshotLoad =
+                            loadMetadata?.pendingSaveId === 'active-session-indexeddb';
                         let savedState = (window as any).__neosantara_active_sync_save;
                         if (!savedState) {
-                            savedState = await readPendingGameSave<ReturnType<typeof JSON.parse>>();
+                            savedState = isActiveSessionSnapshotLoad
+                                ? await readActiveGameSessionSnapshot<ReturnType<typeof JSON.parse>>()
+                                : await readPendingGameSave<ReturnType<typeof JSON.parse>>();
                         }
                         if (!savedState) {
                             throw new Error('Data save yang dipilih tidak ditemukan.');
@@ -9404,7 +9469,9 @@ export default function MapPage() {
                             (window as any).neosantara_player_capital = restoredDetail.capital;
                         }
                         setCountryDetail(restoredDetail);
-                        setNewsListRaw(Array.isArray(savedDetail.newsList) ? savedDetail.newsList : []);
+                        setNewsListRaw(pruneNewsHistory(
+                            Array.isArray(savedDetail.newsList) ? savedDetail.newsList : []
+                        ));
                         if (restoredDetail.presidentRating !== undefined) {
                             setPresidentRating(Number(restoredDetail.presidentRating));
                         }
@@ -9412,7 +9479,7 @@ export default function MapPage() {
                             setKesejahteraan(Number(restoredDetail.kesejahteraan));
                         }
                         if (Array.isArray(restoredDetail.notifications)) {
-                            setNotificationsRaw(restoredDetail.notifications);
+                            setNotificationsRaw(pruneNotificationHistory(restoredDetail.notifications));
                         }
 
                         if (restoredDetail.playerDiamonds !== undefined) {
@@ -9532,6 +9599,9 @@ export default function MapPage() {
 
                         delete (window as any).__neosantara_active_sync_save;
                         await clearPendingGameSave();
+                        if (!isActiveSessionSnapshotLoad && !syncActiveSnapshot) {
+                            await clearActiveGameSessionSnapshot();
+                        }
                     } catch (error) {
                         console.error('Gagal memulihkan data save:', error);
                     }
@@ -11055,6 +11125,11 @@ export default function MapPage() {
     };
 
     
+    const activeSessionSnapshotDirtyRef = useRef(false);
+    const activeSessionSnapshotSavingRef = useRef(false);
+    const lastPersistedGameStateRevisionRef = useRef(gameStateStorage.revision);
+    const captureActiveSessionSnapshotRef = useRef<(() => unknown) | null>(null);
+
     // Helper untuk menangkap snapshot status permainan saat ini agar tidak hilang saat browser direfresh
     const captureCurrentActiveSessionSnapshot = () => {
         if (!selectedCountry || !countryDetail) return null;
@@ -11183,11 +11258,66 @@ export default function MapPage() {
         };
     };
 
+    useEffect(() => {
+        captureActiveSessionSnapshotRef.current = captureCurrentActiveSessionSnapshot;
+    });
+
+    useEffect(() => {
+        if (selectedCountry && countryDetail) {
+            activeSessionSnapshotDirtyRef.current = true;
+        }
+    }, [
+        selectedCountry,
+        countryDetail,
+        presidentRating,
+        playerDiamonds,
+        notifications,
+        newsList,
+        simulationDateString,
+        countryColorOverrides,
+    ]);
+
+    useEffect(() => {
+        const saveDirtyActiveSession = async () => {
+            const gameStateChanged = gameStateStorage.revision !== lastPersistedGameStateRevisionRef.current;
+            if (
+                (!activeSessionSnapshotDirtyRef.current && !gameStateChanged) ||
+                activeSessionSnapshotSavingRef.current ||
+                restartInProgressRef.current
+            ) return;
+
+            activeSessionSnapshotSavingRef.current = true;
+            activeSessionSnapshotDirtyRef.current = false;
+            const snapshotGameStateRevision = gameStateStorage.revision;
+            try {
+                const snapshot = captureActiveSessionSnapshotRef.current?.();
+                if (!snapshot) return;
+                const saved = await saveActiveGameSessionSnapshot(snapshot, { updateSyncStorage: false });
+                if (saved) {
+                    lastPersistedGameStateRevisionRef.current = snapshotGameStateRevision;
+                } else {
+                    activeSessionSnapshotDirtyRef.current = true;
+                }
+            } catch (error) {
+                activeSessionSnapshotDirtyRef.current = true;
+                console.warn('Periodic active-session autosave failed:', error);
+            } finally {
+                activeSessionSnapshotSavingRef.current = false;
+            }
+        };
+
+        const autosaveTimer = window.setInterval(() => {
+            void saveDirtyActiveSession();
+        }, 5 * 60 * 1000);
+
+        return () => window.clearInterval(autosaveTimer);
+    }, []);
+
     // Auto-save snapshot status permainan aktif ke IndexedDB saat window akan ditutup/direfresh
     useEffect(() => {
         const handleBeforeUnload = () => {
             if (restartInProgressRef.current) return;
-            const snapshot = captureCurrentActiveSessionSnapshot();
+            const snapshot = captureActiveSessionSnapshotRef.current?.();
             if (snapshot) {
                 void saveActiveGameSessionSnapshot(snapshot);
             }
@@ -11197,7 +11327,7 @@ export default function MapPage() {
         return () => {
             window.removeEventListener('beforeunload', handleBeforeUnload);
         };
-    }, [selectedCountry, countryDetail, presidentRating, playerDiamonds, notifications, newsList]);
+    }, []);
 
     const handleSaveGame = async (targetSaveId: number | null, requestedSaveName: string) => {
         if (!selectedCountry) return;
@@ -11387,7 +11517,7 @@ export default function MapPage() {
             hasInitRef.current = true;
 
             try {
-                // Gunakan cache mapLoader singleton yang sudah di-preload di menu awal & pilih-negara
+                // Gunakan cache singleton jika tersedia; jika belum, muat peta saat rute ini dibuka.
                 const [wasmModule, rawGeojsonStr] = await Promise.all([
                     loadMapEngineWasm(),
                     loadWorldGeojson()
@@ -11536,7 +11666,6 @@ export default function MapPage() {
                         const origSetTransform = ctx2d.setTransform.bind(ctx2d);
                         (ctx2d as any).__origSetTransform = origSetTransform;
                         ctx2d.setTransform = function (a: any, b?: any, c?: any, d?: any, e?: any, f?: any) {
-                            const jsT0 = performance.now();
                             if (typeof a === 'number' && typeof d === 'number' && typeof e === 'number' && typeof f === 'number') {
                                 const prevCam = (window as any).__neosantara_map_camera;
                                 const isDevicePixelRatioReset =
@@ -11546,25 +11675,24 @@ export default function MapPage() {
                                     (prevCam.scale !== 1 || prevCam.offsetX !== 0 || prevCam.offsetY !== 0);
                                 if (a > 0.05 && b === 0 && c === 0 && !isDevicePixelRatioReset && !isIdentityReset) {
                                     const changed = !prevCam || prevCam.scale !== a || prevCam.offsetX !== e || prevCam.offsetY !== f;
-                                    (window as any).__neosantara_map_camera = {
-                                        scale: a,
-                                        offsetX: e,
-                                        offsetY: f,
-                                        time: jsT0,
-                                    };
-                                    if (changed && !(window as any).__neosantara_cam_notify) {
-                                        (window as any).__neosantara_cam_notify = true;
-                                        queueMicrotask(() => {
-                                            (window as any).__neosantara_cam_notify = false;
-                                            window.dispatchEvent(new Event('neosantara_map_camera'));
-                                        });
+                                    if (changed) {
+                                        (window as any).__neosantara_map_camera = {
+                                            scale: a,
+                                            offsetX: e,
+                                            offsetY: f,
+                                            time: performance.now(),
+                                        };
+                                        if (!(window as any).__neosantara_cam_notify) {
+                                            (window as any).__neosantara_cam_notify = true;
+                                            queueMicrotask(() => {
+                                                (window as any).__neosantara_cam_notify = false;
+                                                window.dispatchEvent(new Event('neosantara_map_camera'));
+                                            });
+                                        }
                                     }
                                 }
                             }
-                            const res = origSetTransform.apply(this, arguments as any);
-                            const jsT1 = performance.now();
-                            (window as any).__neosantara_js_task_time_ms = ((window as any).__neosantara_js_task_time_ms || 0) * 0.8 + (jsT1 - jsT0) * 0.2;
-                            return res;
+                            return origSetTransform.apply(this, arguments as any);
                         };
                     }
                 }

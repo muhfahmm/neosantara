@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
 
-const dialogApiUrl = process.env.DIALOG_API_URL ?? "http://127.0.0.1:8000";
 const isTauriStaticExport = process.env.NEXT_TAURI_EXPORT === "1";
+const apiServerUrl = process.env.API_SERVER_URL?.trim().replace(/\/+$/, "");
+const publicApiOrigin = (() => {
+  const configuredUrl = process.env.NEXT_PUBLIC_API_URL?.trim() || apiServerUrl;
+  if (!configuredUrl) return "";
+  try {
+    const url = new URL(configuredUrl);
+    return url.protocol === "http:" || url.protocol === "https:" ? url.origin : "";
+  } catch {
+    return "";
+  }
+})();
 const allowedDevOrigins = process.env.NEXT_ALLOWED_DEV_ORIGINS
   ?.split(",")
   .map((origin) => origin.trim())
@@ -13,7 +23,7 @@ const cspHeader = `
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src 'self' data: https://fonts.gstatic.com;
   img-src 'self' data: blob: https://flagcdn.com https://lh3.googleusercontent.com https://*.googleusercontent.com https://www.transparenttextures.com;
-  connect-src 'self' http://localhost:* https://neosantara.com https://*.neosantara.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseio.com https://*.googleapis.com http://127.0.0.1:8000;
+  connect-src 'self' http://localhost:* https://neosantara.com https://*.neosantara.com ${publicApiOrigin} https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.firebaseio.com https://*.googleapis.com http://127.0.0.1:8000;
   frame-src 'self' https://accounts.google.com https://*.firebaseapp.com;
   frame-ancestors 'none';
   object-src 'none';
@@ -50,10 +60,15 @@ const serverOnlyConfig: Partial<NextConfig> = isTauriStaticExport
         ];
       },
       async rewrites() {
-        return [
-          { source: '/api/negotiate-choice', destination: `${dialogApiUrl}/api/negotiate-choice` },
-          { source: '/api/confirm-policy', destination: `${dialogApiUrl}/api/confirm-policy` },
-        ];
+        if (!apiServerUrl) return [];
+        return {
+          beforeFiles: [
+            {
+              source: "/api/:path*",
+              destination: `${apiServerUrl}/api/:path*`,
+            },
+          ],
+        };
       },
       async redirects() {
         return [

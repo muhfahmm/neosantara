@@ -4,6 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev-server.mjs",
+    "api:dev": "cargo run --manifest-path api-server/Cargo.toml",
+    "api:build": "cargo build --release --manifest-path api-server/Cargo.toml",
+    "api:check": "cargo check --manifest-path api-server/Cargo.toml",
+    "api:test": "cargo test --manifest-path api-server/Cargo.toml",
     "build": "next build --webpack",
     "export": "next export",
     "start": "next start",

@@ -43,6 +43,10 @@ export interface NpcDailyMetricsWorkerCountry {
   last_kesejahteraan_threshold: number;
 }
 
+export interface NpcDailyMetricsWorkerInput {
+  countries: NpcDailyMetricsWorkerCountry[];
+}
+
 export interface NpcDailyMetricsWorkerResult {
   slug: string;
   updates: Record<string, number>;
@@ -70,18 +74,17 @@ export interface FoodMetricsWorkerResult {
 
 interface WorkerResponse {
   id: number;
-  result?: string;
+  result?: unknown;
   error?: string;
 }
 
-interface WorkerRequest {
-  id: number;
-  action: 'materials' | 'daily_metrics' | 'food_metrics';
-  input: unknown;
-}
+export type NpcWorkerRequest =
+  | { action: 'materials'; input: NpcMaterialWorkerInput }
+  | { action: 'daily_metrics'; input: NpcDailyMetricsWorkerInput }
+  | { action: 'food_metrics'; input: FoodMetricsWorkerInput };
 
 interface PendingRequest {
-  resolve: (result: string) => void;
+  resolve: (result: unknown) => void;
   reject: (error: Error) => void;
 }
 
@@ -165,7 +168,7 @@ function getWorker(): Worker {
       request.reject(new Error(event.data.error));
       return;
     }
-    if (!event.data.result) {
+    if (!('result' in event.data)) {
       request.reject(new Error('Rust NPC worker returned an empty result.'));
       return;
     }
@@ -181,13 +184,13 @@ function getWorker(): Worker {
   return worker;
 }
 
-function requestNpcWorker(action: WorkerRequest['action'], input: unknown): Promise<string> {
+function requestNpcWorker(request: NpcWorkerRequest): Promise<unknown> {
   const requestWorker = getWorker();
   const id = ++nextRequestId;
   return new Promise((resolve, reject) => {
     pendingRequests.set(id, { resolve, reject });
     try {
-      requestWorker.postMessage({ id, action, input });
+      requestWorker.postMessage({ id, ...request });
     } catch (error) {
       pendingRequests.delete(id);
       reject(error instanceof Error ? error : new Error(String(error)));
@@ -196,14 +199,13 @@ function requestNpcWorker(action: WorkerRequest['action'], input: unknown): Prom
 }
 
 function parseWorkerResults<T>(
-  result: string,
+  result: unknown,
   isResult: (value: unknown) => value is T,
 ): T[] {
-  const results: unknown = JSON.parse(result);
-  if (!Array.isArray(results) || !results.every(isResult)) {
+  if (!Array.isArray(result) || !result.every(isResult)) {
     throw new Error('Rust NPC worker returned an invalid result list.');
   }
-  return results;
+  return result;
 }
 
 export function simulateNpcMaterialsInRust(
@@ -214,7 +216,7 @@ export function simulateNpcMaterialsInRust(
     metadata: projectMaterialMetadata(input.metadata),
     countries: projectMaterialCountries(input.countries, input.metadata),
   };
-  return requestNpcWorker('materials', projectedInput).then(result =>
+  return requestNpcWorker({ action: 'materials', input: projectedInput }).then(result =>
     parseWorkerResults(result, isNpcMaterialWorkerResult),
   );
 }
@@ -222,7 +224,7 @@ export function simulateNpcMaterialsInRust(
 export function advanceNpcDailyMetricsInRust(
   countries: NpcDailyMetricsWorkerCountry[],
 ): Promise<NpcDailyMetricsWorkerResult[]> {
-  return requestNpcWorker('daily_metrics', { countries }).then(result =>
+  return requestNpcWorker({ action: 'daily_metrics', input: { countries } }).then(result =>
     parseWorkerResults(result, (value): value is NpcDailyMetricsWorkerResult =>
       typeof value === 'object' &&
       value !== null &&
@@ -240,27 +242,26 @@ export function advanceNpcDailyMetricsInRust(
 export function calculateFoodMetricsInRust(
   input: FoodMetricsWorkerInput,
 ): Promise<FoodMetricsWorkerResult> {
-  return requestNpcWorker('food_metrics', input).then(result => {
-    const parsed: unknown = JSON.parse(result);
+  return requestNpcWorker({ action: 'food_metrics', input }).then(result => {
     if (
-      typeof parsed !== 'object' ||
-      parsed === null ||
-      !('foodRatio' in parsed) ||
-      !('foodDeficitCount' in parsed) ||
-      !('foodSurplusRatio' in parsed) ||
-      typeof parsed.foodRatio !== 'number' ||
-      !Number.isFinite(parsed.foodRatio) ||
-      typeof parsed.foodDeficitCount !== 'number' ||
-      !Number.isInteger(parsed.foodDeficitCount) ||
-      typeof parsed.foodSurplusRatio !== 'number' ||
-      !Number.isFinite(parsed.foodSurplusRatio)
+      typeof result !== 'object' ||
+      result === null ||
+      !('foodRatio' in result) ||
+      !('foodDeficitCount' in result) ||
+      !('foodSurplusRatio' in result) ||
+      typeof result.foodRatio !== 'number' ||
+      !Number.isFinite(result.foodRatio) ||
+      typeof result.foodDeficitCount !== 'number' ||
+      !Number.isInteger(result.foodDeficitCount) ||
+      typeof result.foodSurplusRatio !== 'number' ||
+      !Number.isFinite(result.foodSurplusRatio)
     ) {
       throw new Error('Rust NPC worker returned invalid food metrics.');
     }
     return {
-      foodRatio: parsed.foodRatio,
-      foodDeficitCount: parsed.foodDeficitCount,
-      foodSurplusRatio: parsed.foodSurplusRatio,
+      foodRatio: result.foodRatio,
+      foodDeficitCount: result.foodDeficitCount,
+      foodSurplusRatio: result.foodSurplusRatio,
     };
   });
 }

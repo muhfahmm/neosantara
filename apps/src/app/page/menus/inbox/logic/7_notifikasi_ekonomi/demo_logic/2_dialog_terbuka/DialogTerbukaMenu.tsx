@@ -6,7 +6,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import { Choice, ChoiceOption, NPCState, PlayerState, confirmPolicyWithNpc, negotiateChoice } from './dialogTerbukaApi';
+import { Choice, ChoiceOption, NPCState, PlayerState, confirmPolicyWithNpc, negotiateChoice } from './dialogTerbukaEngine';
 import { 
  ArrowLeft, MessageSquare, ShieldAlert, CheckCircle2, XCircle, 
  Clock, Flame, User, Target, RefreshCw

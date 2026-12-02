@@ -22,7 +22,7 @@ type FpsMonitorStats = {
     dpr: number;
     camEventsPerSec: number;
     isPanning: boolean;
-    jsTaskTimeMs: number;
+    longTaskMs: number | null;
 };
 
 const INITIAL_STATS: FpsMonitorStats = {
@@ -38,7 +38,7 @@ const INITIAL_STATS: FpsMonitorStats = {
     dpr: 1,
     camEventsPerSec: 0,
     isPanning: false,
-    jsTaskTimeMs: 0,
+    longTaskMs: null,
 };
 
 export function FpsMonitoring({
@@ -59,11 +59,21 @@ export function FpsMonitoring({
         let cameraEventCount = 0;
         let lastCameraSecond = performance.now();
         let cameraEventsPerSecond = 0;
+        let pendingLongTaskMs = 0;
+        let longTaskObserver: PerformanceObserver | null = null;
 
         const onCameraMove = () => {
             cameraEventCount++;
         };
         window.addEventListener('neosantara_map_camera', onCameraMove);
+
+        if (typeof PerformanceObserver !== 'undefined' &&
+            PerformanceObserver.supportedEntryTypes?.includes('longtask')) {
+            longTaskObserver = new PerformanceObserver(list => {
+                pendingLongTaskMs += list.getEntries().reduce((total, entry) => total + entry.duration, 0);
+            });
+            longTaskObserver.observe({ entryTypes: ['longtask'] });
+        }
 
         const interval = window.setInterval(() => {
             const now = performance.now();
@@ -99,7 +109,8 @@ export function FpsMonitoring({
                 console.warn('Gagal membaca statistik performa WASM:', error);
             }
 
-            const jsTaskTime = (window as Window & { __neosantara_js_task_time_ms?: number }).__neosantara_js_task_time_ms || 0;
+            const longTaskMs = longTaskObserver ? pendingLongTaskMs : null;
+            pendingLongTaskMs = 0;
             const nextStats: FpsMonitorStats = {
                 fps: currentFps,
                 minFps,
@@ -113,12 +124,13 @@ export function FpsMonitoring({
                 dpr: window.devicePixelRatio || 1,
                 camEventsPerSec: cameraEventsPerSecond,
                 isPanning: Boolean(wasmStats.isPanning),
-                jsTaskTimeMs: Math.round(jsTaskTime * 10) / 10,
+                longTaskMs: longTaskMs === null ? null : Math.round(longTaskMs * 10) / 10,
             };
 
             setStats(nextStats);
             setHistory(previous => {
-                const line = `[${new Date().toISOString().slice(14, 19)}] FPS:${nextStats.fps} (min:${nextStats.minFps}, avg:${nextStats.avgFps}) | Render:${nextStats.frameTimeMs}ms | JS:${nextStats.jsTaskTimeMs}ms | Labels:${nextStats.labelsDrawn} | Polys:${nextStats.polysDrawn} | Scale:${nextStats.scale}x | CamEvents/s:${nextStats.camEventsPerSec}`;
+                const longTaskValue = nextStats.longTaskMs === null ? 'N/A' : `${nextStats.longTaskMs}ms`;
+                const line = `[${new Date().toISOString().slice(14, 19)}] FPS:${nextStats.fps} (min:${nextStats.minFps}, avg:${nextStats.avgFps}) | Render:${nextStats.frameTimeMs}ms | JS long tasks:${longTaskValue} | Labels:${nextStats.labelsDrawn} | Polys:${nextStats.polysDrawn} | Scale:${nextStats.scale}x | CamEvents/s:${nextStats.camEventsPerSec}`;
                 return [line, ...previous.slice(0, 14)];
             });
         }, 500);
@@ -134,6 +146,7 @@ export function FpsMonitoring({
             window.clearInterval(interval);
             cancelAnimationFrame(animationFrameId);
             window.removeEventListener('neosantara_map_camera', onCameraMove);
+            longTaskObserver?.disconnect();
         };
     }, [wasmModuleRef]);
 
@@ -193,7 +206,10 @@ export function FpsMonitoring({
                     </div>
                     <div className="space-y-1 text-[10px]">
                         <Stat label="Waktu Render" value={`${stats.frameTimeMs} ms`} />
-                        <Stat label="JS Non-Render" value={`${stats.jsTaskTimeMs} ms`} />
+                        <Stat
+                            label="JS Long Tasks"
+                            value={stats.longTaskMs === null ? 'N/A' : `${stats.longTaskMs} ms`}
+                        />
                         <Stat label="Label Kota" value={stats.labelsDrawn} />
                         <Stat label="Poligon Diisi" value={stats.polysDrawn} />
                         <Stat label="Zoom Scale" value={`${stats.scale}x`} />
