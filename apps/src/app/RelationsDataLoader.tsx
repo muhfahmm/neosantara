@@ -21,7 +21,7 @@ interface BootstrapBundle {
 }
 
 const BOOTSTRAP_CACHE_KEY = 'game_bootstrap_bundle';
-const CLIENT_CACHE_TIMEOUT_MS = 300;
+const CLIENT_CACHE_TIMEOUT_MS = 1500;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -125,9 +125,7 @@ export default function RelationsDataLoader({ children }: { children: React.Reac
   const hasStartedLoad = useRef(false);
 
   useEffect(() => {
-    const isGameMapRoute =
-      pathname === '/page/map_system' || pathname.startsWith('/page/map_system/');
-    if (!isGameMapRoute || hasStartedLoad.current) return;
+    if (hasStartedLoad.current) return;
 
     hasStartedLoad.current = true;
 

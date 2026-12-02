@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +7,15 @@ import { findFreePort } from "../apps/scripts/dev-ports.mjs";
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const electronCli = fileURLToPath(import.meta.resolve("electron/cli.js"));
 const devServerScript = path.resolve(scriptDir, "..", "apps", "scripts", "dev-server.mjs");
+
+function stopChild(child) {
+  if (!child || child.exitCode !== null || child.killed) return;
+  if (process.platform === "win32" && child.pid) {
+    spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+    return;
+  }
+  child.kill();
+}
 
 function probeServer(startUrl) {
   return new Promise((resolve) => {
@@ -48,6 +57,19 @@ async function main() {
   let devServerProcess = null;
   let electronProcess = null;
 
+  const cleanup = () => {
+    stopChild(electronProcess);
+    stopChild(devServerProcess);
+  };
+  process.on("SIGINT", () => {
+    cleanup();
+    process.exit(130);
+  });
+  process.on("SIGTERM", () => {
+    cleanup();
+    process.exit(143);
+  });
+
   try {
     devServerProcess = spawn(process.execPath, [devServerScript, "--port", String(port)], {
       cwd: path.resolve(scriptDir, "..", "apps"),
@@ -73,8 +95,7 @@ async function main() {
     });
     process.exitCode = exitCode;
   } finally {
-    if (electronProcess && electronProcess.exitCode === null) electronProcess.kill();
-    if (devServerProcess && devServerProcess.exitCode === null) devServerProcess.kill();
+    cleanup();
   }
 }
 

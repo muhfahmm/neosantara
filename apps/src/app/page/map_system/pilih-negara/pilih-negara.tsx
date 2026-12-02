@@ -93,6 +93,10 @@ const calculateGoldMiningIncome = (detail: any) => {
   return calculateGoldIncome(detail);
 };
 
+// Cache memori instan untuk detail negara & SDA agar perpindahan negara tampil langsung tanpa jeda render
+const countryPreviewCache = new Map<string, { detail: any; sda: SDAData | null }>();
+const countryPreviewInFlight = new Map<string, Promise<{ detail: any; sda: SDAData | null }>>();
+
 const getFlagEmoji = (iso: string) => {
   if (!iso || iso.length !== 2) return '🌐';
   const codePoints = iso
@@ -282,48 +286,82 @@ export default function PilihNegaraPage() {
     }
 
     if (selected && hasInteracted) {
-      setCountryDetail(null);
+      let cancelled = false;
+      const countryKey = selected.country.toLowerCase();
 
-      const loadStats = async () => {
+      const fetchCountryPreview = (countryName: string): Promise<{ detail: any; sda: SDAData | null }> => {
+        const key = countryName.toLowerCase();
+        const existing = countryPreviewCache.get(key);
+        if (existing) return Promise.resolve(existing);
+
+        const inflight = countryPreviewInFlight.get(key);
+        if (inflight) return inflight;
+
         const relPath = Object.entries(countryPaths).find(
-          ([name]) => name.toLowerCase() === selected.country.toLowerCase()
+          ([name]) => name.toLowerCase() === key
         )?.[1];
 
-        try {
-          const countryName = selected.country;
-          const [resData, defaultPrices, sdaRes] = await Promise.all([
-            relPath ? fetch(`/api/country-data?path=${relPath}`).then(r => r.json()).catch(() => null) : Promise.resolve(null),
-            loadDefaultPrices(countryName),
-            fetch(`/api/sda-data?country=${encodeURIComponent(countryName)}`).then(r => r.ok ? r.json() : null).catch(() => null)
-          ]);
+        const promise = Promise.all([
+          relPath ? fetch(`/api/country-data?path=${relPath}`).then(r => r.json()).catch(() => null) : Promise.resolve(null),
+          loadDefaultPrices(countryName),
+          fetch(`/api/sda-data?country=${encodeURIComponent(countryName)}`).then(r => r.ok ? r.json() : null).catch(() => null)
+        ])
+          .then(([resData, defaultPrices, sdaRes]) => {
+            const detail = resData && !resData.error
+              ? {
+                  ...resData,
+                  ppn: resData.pajak?.ppn?.tarif,
+                  corporate: resData.pajak?.korporasi?.tarif,
+                  income_tax: resData.pajak?.penghasilan?.tarif,
+                  cigarette_tax: resData.pajak?.bea_cukai?.tarif,
+                  environment_tax: resData.pajak?.lingkungan?.tarif,
+                  harga: defaultPrices || resData?.harga || {},
+                  price_rice: defaultPrices?.harga_beras ?? resData?.harga?.harga_beras,
+                  price_fuel: defaultPrices?.harga_minyak_goreng ?? resData?.harga?.harga_bbm,
+                  un_vote: resData.un_vote,
+                  reputation: resData.reputasi_diplomatik,
+                  kepuasan: resData.kepuasan ?? 50,
+                }
+              : null;
+            const result = { detail, sda: sdaRes };
+            if (detail) {
+              countryPreviewCache.set(key, result);
+            }
+            return result;
+          })
+          .finally(() => {
+            countryPreviewInFlight.delete(key);
+          });
 
-          setSdaData(sdaRes);
-
-          if (resData && !resData.error) {
-            setCountryDetail({
-              ...resData,
-              ppn: resData.pajak?.ppn?.tarif,
-              corporate: resData.pajak?.korporasi?.tarif,
-              income_tax: resData.pajak?.penghasilan?.tarif,
-              cigarette_tax: resData.pajak?.bea_cukai?.tarif,
-              environment_tax: resData.pajak?.lingkungan?.tarif,
-              harga: defaultPrices || resData?.harga || {},
-              price_rice: defaultPrices?.harga_beras ?? resData?.harga?.harga_beras,
-              price_fuel: defaultPrices?.harga_minyak_goreng ?? resData?.harga?.harga_bbm,
-              un_vote: resData.un_vote,
-              reputation: resData.reputasi_diplomatik,
-              kepuasan: resData.kepuasan ?? 50,
-            });
-          } else {
-            setCountryDetail(null);
-          }
-        } catch (e) {
-          console.error('Failed to load country data directly:', e);
-          setCountryDetail(null);
-        }
+        countryPreviewInFlight.set(key, promise);
+        return promise;
       };
 
-      loadStats();
+      const cached = countryPreviewCache.get(countryKey);
+      if (cached) {
+        setSdaData(cached.sda);
+        setCountryDetail(cached.detail);
+      } else {
+        void fetchCountryPreview(selected.country)
+          .then(({ detail, sda }) => {
+            if (cancelled) return;
+            setSdaData(sda);
+            setCountryDetail(detail);
+          })
+          .catch((e) => {
+            if (cancelled) return;
+            console.error('Failed to load country data directly:', e);
+            setCountryDetail(null);
+          });
+      }
+
+      // Prefetch negara sebelum dan sesudahnya di background agar tombol Next/Prev instan
+      if (filteredCountries.length > 1) {
+        const nextItem = filteredCountries[(currentIndex + 1) % filteredCountries.length];
+        const prevItem = filteredCountries[(currentIndex - 1 + filteredCountries.length) % filteredCountries.length];
+        if (nextItem) void fetchCountryPreview(nextItem.country);
+        if (prevItem && prevItem.country !== nextItem?.country) void fetchCountryPreview(prevItem.country);
+      }
 
       if (wasmModule) {
         try {
@@ -332,6 +370,10 @@ export default function PilihNegaraPage() {
           console.error('Failed to sync selection to map:', e);
         }
       }
+
+      return () => {
+        cancelled = true;
+      };
     }
   }, [currentIndex, hasInteracted, filteredCountries, wasmModule]);
 
