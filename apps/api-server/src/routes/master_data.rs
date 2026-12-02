@@ -1,4 +1,5 @@
 use std::{
+    collections::{BTreeMap, HashMap},
     path::{Path, PathBuf},
     time::Duration,
 };
@@ -10,6 +11,7 @@ use axum::{
     http::{HeaderMap, StatusCode},
     response::{IntoResponse, Response},
 };
+use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
@@ -57,10 +59,16 @@ fn cached_response(value: &Value, etag: &str, headers: &HeaderMap) -> Response {
 }
 
 pub async fn game_bootstrap(State(state): State<AppState>, headers: HeaderMap) -> Response {
-    let (relations, rel_etag) = match cached_query(
+    if let Some((cached_value, cached_etag)) =
+        cache::get(&state, "bootstrap:bundle_v2", TWO_MINUTES).await
+    {
+        return cached_response(&cached_value, &cached_etag, &headers);
+    }
+
+    let (relations, _rel_etag) = match cached_query(
         &state,
-        "bootstrap:relations",
-        "SELECT country_slug, target_country, relation FROM database_hubungan_antar_negara ORDER BY country_id, target_country_id",
+        "bootstrap:relations_v2",
+        "SELECT country_id, country_slug, target_country_id, relation FROM database_hubungan_antar_negara ORDER BY country_id, target_country_id",
         TWO_MINUTES,
     )
     .await
@@ -68,7 +76,7 @@ pub async fn game_bootstrap(State(state): State<AppState>, headers: HeaderMap) -
         Ok(result) => result,
         Err(error) => return db_error(error, "Failed to fetch game bootstrap data."),
     };
-    let (embassies, embassy_etag) = match cached_query(
+    let (embassies, _embassy_etag) = match cached_query(
         &state,
         "bootstrap:embassies",
         "SELECT country_slug, mitra_country, embassy_type, status FROM database_kedutaan_besar ORDER BY country_id, mitra_no",
@@ -79,7 +87,7 @@ pub async fn game_bootstrap(State(state): State<AppState>, headers: HeaderMap) -
         Ok(result) => result,
         Err(error) => return db_error(error, "Failed to fetch game bootstrap data."),
     };
-    let (trade_agreements, trade_etag) = match cached_query(
+    let (trade_agreements, _trade_etag) = match cached_query(
         &state,
         "bootstrap:trade",
         "SELECT country_slug, mitra_no, mitra_country, trade_type, status FROM database_mitra_perdagangan ORDER BY country_id, mitra_no",
@@ -90,7 +98,7 @@ pub async fn game_bootstrap(State(state): State<AppState>, headers: HeaderMap) -
         Ok(result) => result,
         Err(error) => return db_error(error, "Failed to fetch game bootstrap data."),
     };
-    let (building_rows, building_etag) = match cached_query(
+    let (building_rows, _building_etag) = match cached_query(
         &state,
         "bootstrap:buildings",
         "SELECT source_file, file_order, entry_key, entry_order, metadata FROM database_building_metadata ORDER BY file_order, entry_order",
@@ -101,7 +109,7 @@ pub async fn game_bootstrap(State(state): State<AppState>, headers: HeaderMap) -
         Ok(result) => result,
         Err(error) => return db_error(error, "Failed to fetch game bootstrap data."),
     };
-    let (subsidy_rows, subsidy_etag) = match cached_query(
+    let (subsidy_rows, _subsidy_etag) = match cached_query(
         &state,
         "bootstrap:subsidy",
         "SELECT id, item_id, name, category, description, is_subsidized_default, budget_cost, approval_impact, inflation_reduction, demo_risk FROM database_kebijakan_subsidi ORDER BY id ASC",
@@ -112,6 +120,46 @@ pub async fn game_bootstrap(State(state): State<AppState>, headers: HeaderMap) -
         Ok(result) => result,
         Err(error) => return db_error(error, "Failed to fetch game bootstrap data."),
     };
+
+    let mut slug_by_id: BTreeMap<i64, String> = BTreeMap::new();
+    if let Some(rows) = relations.as_array() {
+        for row in rows {
+            if let (Some(id), Some(slug)) = (
+                row.get("country_id").and_then(Value::as_i64),
+                row.get("country_slug").and_then(Value::as_str),
+            ) {
+                slug_by_id.entry(id).or_insert_with(|| slug.to_owned());
+            }
+        }
+    }
+    let mut id_to_index: HashMap<i64, usize> = HashMap::with_capacity(slug_by_id.len());
+    let mut slugs: Vec<String> = Vec::with_capacity(slug_by_id.len());
+    for (idx, (id, slug)) in slug_by_id.into_iter().enumerate() {
+        id_to_index.insert(id, idx);
+        slugs.push(slug);
+    }
+    let n = slugs.len();
+    let mut matrix_bytes = vec![50u8; n * n];
+    for i in 0..n {
+        matrix_bytes[i * n + i] = 100;
+    }
+    if let Some(rows) = relations.as_array() {
+        for row in rows {
+            if let (Some(cid), Some(tid), Some(rel)) = (
+                row.get("country_id").and_then(Value::as_i64),
+                row.get("target_country_id").and_then(Value::as_i64),
+                row.get("relation").and_then(Value::as_i64),
+            ) {
+                if let (Some(&i), Some(&j)) = (id_to_index.get(&cid), id_to_index.get(&tid)) {
+                    matrix_bytes[i * n + j] = rel.clamp(0, 100) as u8;
+                }
+            }
+        }
+    }
+    let relation_matrix = json!({
+        "slugs": slugs,
+        "valuesBase64": BASE64.encode(&matrix_bytes),
+    });
 
     let mut building_metadata = Map::new();
     if let Some(rows) = building_rows.as_array() {
@@ -131,21 +179,13 @@ pub async fn game_bootstrap(State(state): State<AppState>, headers: HeaderMap) -
         }
     }
     let value = json!({
-        "relations": relations,
+        "relationMatrix": relation_matrix,
         "embassies": embassies,
         "tradeAgreements": trade_agreements,
         "buildingMetadata": building_metadata,
         "subsidyPolicies": subsidy_rows,
     });
-    let etag = format!(
-        "{}-{}-{}-{}-{}",
-        rel_etag.trim_matches('"'),
-        embassy_etag.trim_matches('"'),
-        trade_etag.trim_matches('"'),
-        building_etag.trim_matches('"'),
-        subsidy_etag.trim_matches('"')
-    );
-    let etag = cache::set(&state, &etag, value.clone(), TWO_MINUTES).await;
+    let etag = cache::set(&state, "bootstrap:bundle_v2", value.clone(), TWO_MINUTES).await;
     cached_response(&value, &etag, &headers)
 }
 

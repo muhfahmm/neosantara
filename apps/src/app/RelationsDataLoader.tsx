@@ -2,7 +2,12 @@
 
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
-import { setBaseRelationData, type BaseRelationRow } from '../../../json/4_database_hubungan_antar_negara/relationsRegistry';
+import {
+  setBaseRelationData,
+  setBaseRelationMatrix,
+  type BaseRelationMatrix,
+  type BaseRelationRow,
+} from '../../../json/4_database_hubungan_antar_negara/relationsRegistry';
 import { setEmbassyData, type EmbassyDataRow } from '../../../json/6_database_kedutaan_besar/embassyRegistry';
 import { setTradeAgreementData, type TradeAgreementDataRow } from '../../../json/9_database_mitra_perdagangan/tradeAgreementRegistry';
 import { setBuildingMetadata, type BuildingMetadata } from '@/lib/buildingMetadataRegistry';
@@ -14,13 +19,14 @@ if (typeof window !== 'undefined') {
 }
 
 interface BootstrapBundle {
-  relations: BaseRelationRow[];
+  relations?: BaseRelationRow[];
+  relationMatrix?: BaseRelationMatrix;
   embassies: EmbassyDataRow[];
   tradeAgreements: TradeAgreementDataRow[];
   buildingMetadata: BuildingMetadata;
 }
 
-const BOOTSTRAP_CACHE_KEY = 'game_bootstrap_bundle';
+const BOOTSTRAP_CACHE_KEY = 'game_bootstrap_bundle_v2';
 const CLIENT_CACHE_TIMEOUT_MS = 1500;
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -54,10 +60,24 @@ const isFastArray = <T,>(
   sampleValidator: (item: unknown) => item is T,
 ): value is T[] => Array.isArray(value) && value.length > 0 && sampleValidator(value[0]);
 
+function isBaseRelationMatrix(value: unknown): value is BaseRelationMatrix {
+  return (
+    isRecord(value) &&
+    Array.isArray(value.slugs) &&
+    value.slugs.length > 0 &&
+    typeof value.slugs[0] === 'string' &&
+    typeof value.valuesBase64 === 'string' &&
+    value.valuesBase64.length > 0
+  );
+}
+
 function isBootstrapBundle(value: unknown): value is BootstrapBundle {
   if (!isRecord(value)) return false;
+  const hasRelations =
+    isBaseRelationMatrix(value.relationMatrix) ||
+    isFastArray(value.relations, isBaseRelationRow);
   return (
-    isFastArray(value.relations, isBaseRelationRow) &&
+    hasRelations &&
     isFastArray(value.embassies, isEmbassyDataRow) &&
     isFastArray(value.tradeAgreements, isTradeAgreementDataRow) &&
     isBuildingMetadata(value.buildingMetadata)
@@ -65,7 +85,11 @@ function isBootstrapBundle(value: unknown): value is BootstrapBundle {
 }
 
 function applyBundleData(bundle: BootstrapBundle) {
-  setBaseRelationData(bundle.relations);
+  if (bundle.relationMatrix) {
+    setBaseRelationMatrix(bundle.relationMatrix);
+  } else if (bundle.relations) {
+    setBaseRelationData(bundle.relations);
+  }
   setEmbassyData(bundle.embassies);
   setTradeAgreementData(bundle.tradeAgreements);
   setBuildingMetadata(bundle.buildingMetadata);

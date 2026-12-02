@@ -118,6 +118,48 @@ const normalizeSlug = (name?: string): string => {
     .replace(/^_+|_+$/g, '');
 };
 
+export interface BaseRelationMatrix {
+  slugs: string[];
+  valuesBase64: string;
+}
+
+export function setBaseRelationMatrix(matrix: BaseRelationMatrix): void {
+  const slugs = matrix.slugs.map((slug) => normalizeSlug(slug));
+  const n = slugs.length;
+  if (n === 0 || !matrix.valuesBase64) {
+    throw new Error('database_hubungan_antar_negara matrix is empty');
+  }
+
+  let bytes: Uint8Array;
+  if (typeof Buffer !== 'undefined') {
+    bytes = Buffer.from(matrix.valuesBase64, 'base64');
+  } else {
+    const binary = atob(matrix.valuesBase64);
+    bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+  }
+
+  if (bytes.length !== n * n) {
+    throw new Error(`database_hubungan_antar_negara matrix size mismatch: expected ${n * n}, got ${bytes.length}`);
+  }
+
+  const nextRelationsDb: Record<string, Record<string, number>> = {};
+  for (let i = 0; i < n; i++) {
+    const sourceSlug = slugs[i];
+    const sourceRelations: Record<string, number> = {};
+    const rowOffset = i * n;
+    for (let j = 0; j < n; j++) {
+      if (i === j) continue;
+      sourceRelations[slugs[j]] = bytes[rowOffset + j];
+    }
+    nextRelationsDb[sourceSlug] = sourceRelations;
+  }
+
+  relationsDb = nextRelationsDb;
+}
+
 export function setBaseRelationData(rows: BaseRelationRow[]): void {
   const nextRelationsDb: Record<string, Record<string, number>> = {};
 

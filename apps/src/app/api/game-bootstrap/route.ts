@@ -6,12 +6,13 @@ import {
   buildCachedApiResponse,
 } from '@/lib/apiResponseCache';
 
-const CACHE_KEY = 'api_game_bootstrap';
+const CACHE_KEY = 'api_game_bootstrap_v2';
 const CACHE_TTL = 120 * 1000;
 
 interface RelationRow {
+  country_id: number;
   country_slug: string;
-  target_country: string;
+  target_country_id: number;
   relation: number;
 }
 
@@ -60,7 +61,7 @@ export async function GET(request: Request) {
 
     const [relations, embassies, tradeAgreements, buildingRows, subsidyPolicies] = await Promise.all([
       queryDb<RelationRow[]>(
-        'SELECT country_slug, target_country, relation FROM database_hubungan_antar_negara ORDER BY country_id, target_country_id'
+        'SELECT country_id, country_slug, target_country_id, relation FROM database_hubungan_antar_negara ORDER BY country_id, target_country_id'
       ),
       queryDb<EmbassyRow[]>(
         'SELECT country_slug, mitra_country, embassy_type, status FROM database_kedutaan_besar ORDER BY country_id, mitra_no'
@@ -89,8 +90,36 @@ export async function GET(request: Request) {
       buildingMetadata[row.entry_key] = parsed;
     }
 
+    const slugById = new Map<number, string>();
+    for (const row of relations) {
+      if (!slugById.has(row.country_id)) {
+        slugById.set(row.country_id, row.country_slug);
+      }
+    }
+    const sortedIds = Array.from(slugById.keys()).sort((a, b) => a - b);
+    const idToIndex = new Map<number, number>();
+    const slugs = sortedIds.map((id, idx) => {
+      idToIndex.set(id, idx);
+      return slugById.get(id)!;
+    });
+    const n = slugs.length;
+    const matrixBytes = new Uint8Array(n * n);
+    matrixBytes.fill(50);
+    for (let i = 0; i < n; i++) matrixBytes[i * n + i] = 100;
+    for (const row of relations) {
+      const i = idToIndex.get(row.country_id);
+      const j = idToIndex.get(row.target_country_id);
+      if (i !== undefined && j !== undefined) {
+        matrixBytes[i * n + j] = Math.max(0, Math.min(100, row.relation));
+      }
+    }
+    const relationMatrix = {
+      slugs,
+      valuesBase64: Buffer.from(matrixBytes).toString('base64'),
+    };
+
     const bundle = {
-      relations,
+      relationMatrix,
       embassies,
       tradeAgreements,
       buildingMetadata,
