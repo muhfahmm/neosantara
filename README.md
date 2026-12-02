@@ -12,6 +12,8 @@ Game simulasi pemerintahan dan geopolitik: pimpin negara pilihanmu, kelola kehid
 [![Rust](https://img.shields.io/badge/Rust-WASM-000000?logo=rust)](https://www.rust-lang.org/)
 [![GitHub stars](https://img.shields.io/github/stars/muhfahmm/neosantara?style=social)](https://github.com/muhfahmm/neosantara/stargazers)
 
+[Jelajahi fitur](#fitur-utama) · [Jalankan aplikasi](#jalankan-aplikasi) · [FAQ](#faq)
+
 </div>
 
 ---
@@ -30,17 +32,37 @@ Neosantara menggabungkan peta dunia interaktif, pengelolaan pemerintahan, simula
 - [Build dan pemeriksaan](#build-dan-pemeriksaan)
 - [Konfigurasi dan keamanan](#konfigurasi-dan-keamanan)
 - [Struktur repositori](#struktur-repositori)
+- [FAQ](#faq)
 
 ## Fitur utama
 
-| Bidang | Yang dapat dikelola |
-| --- | --- |
-| **Masyarakat** | Kepuasan, populasi, agama, ideologi, dan keterbukaan |
-| **Ekonomi** | Pajak, anggaran NEO, pendapatan, pinjaman, harga, subsidi, dan perdagangan |
-| **Produksi & pembangunan** | Pangan, kelistrikan, material, fasilitas umum, dan permukiman |
-| **Pertahanan** | Armada, intelijen, operasi militer, wilayah yang direbut, dan ICBM |
-| **Diplomasi** | Hubungan bilateral, kedutaan, PBB, organisasi internasional, dan bantuan |
-| **Dunia dinamis** | Simulasi NPC, berita, inbox, notifikasi, misi, penelitian, dan peristiwa global |
+<details>
+<summary><strong>👥 Masyarakat & pemerintahan</strong> — kepuasan, populasi, kementerian, sosial-budaya</summary>
+
+Pantau kepuasan dan dinamika populasi; kelola kementerian, agama, ideologi, serta kebijakan keterbukaan.
+
+</details>
+
+<details>
+<summary><strong>📈 Ekonomi & pembangunan</strong> — anggaran, perdagangan, produksi, infrastruktur</summary>
+
+Atur pajak, pendapatan dalam NEO, pinjaman, harga, subsidi, dan perdagangan. Kembangkan produksi pangan dan listrik, material, fasilitas umum, serta permukiman.
+
+</details>
+
+<details>
+<summary><strong>🛡️ Pertahanan & diplomasi</strong> — militer, hubungan bilateral, organisasi dunia</summary>
+
+Bangun armada, jalankan intelijen dan operasi militer, serta kelola wilayah yang direbut dan ICBM. Jalin hubungan melalui kedutaan, bantuan, PBB, dan organisasi internasional.
+
+</details>
+
+<details>
+<summary><strong>🌐 Dunia dinamis</strong> — NPC, berita, notifikasi, dan peristiwa</summary>
+
+Negara NPC menjalankan simulasi pemerintahan dan dapat bereaksi terhadap dinamika global. Berita, inbox, notifikasi, misi, penelitian, dan reward membantu pemain mengikuti perkembangan.
+
+</details>
 
 Permainan juga menyediakan tutorial interaktif, antarmuka multibahasa, pengaturan, dan tampilan responsif untuk berbagai ukuran layar.
 
@@ -80,18 +102,36 @@ Salin `apps/.env.example` menjadi `apps/.env.local`, lalu isi konfigurasi yang d
 
 ### Jalankan aplikasi
 
+Pilih target untuk melihat perintah pengembangan:
+
+<details>
+<summary><strong>Web</strong> — jalankan Next.js di browser</summary>
+
 ```bash
-# Aplikasi web Next.js
 npm run dev:web
+```
 
-# Aplikasi desktop Electron dalam mode pengembangan
+</details>
+
+<details>
+<summary><strong>Desktop Windows</strong> — jalankan shell Electron</summary>
+
+```bash
 npm run dev
+```
 
-# Layanan API Rust/Axum secara terpisah
+</details>
+
+<details>
+<summary><strong>API Rust/Axum</strong> — jalankan backend opsional</summary>
+
+```bash
 npm run api:dev
 ```
 
-Perintah `npm run dev` menjalankan desktop Electron. Untuk menjalankan Next.js di browser, gunakan `npm run dev:web`. Jika `API_SERVER_URL` diarahkan ke API Rust lokal, skrip pengembangan frontend dapat menjalankan layanan tersebut; tanpa konfigurasi itu, route API Next.js tetap digunakan.
+Jika `API_SERVER_URL` diarahkan ke server Rust lokal, skrip frontend dapat menjalankan server tersebut. Tanpa konfigurasi itu, route API Next.js tetap digunakan.
+
+</details>
 
 ## Build dan pemeriksaan
 
@@ -148,6 +188,29 @@ scripts/           # Skrip desktop dan build
 ```
 
 Untuk ringkasan fitur dan arsitektur yang lebih detail, lihat [RANGKUMAN_APLIKASI.md](RANGKUMAN_APLIKASI.md).
+
+## FAQ
+
+<details>
+<summary><strong>Apakah Firebase wajib untuk mencoba aplikasi?</strong></summary>
+
+Firebase diperlukan untuk autentikasi dan cloud save. Untuk mencoba antarmuka dalam pengembangan, jalankan aplikasi web tanpa konfigurasi Firebase; fitur yang memerlukan akun tetap membutuhkan setup Firebase.
+
+</details>
+
+<details>
+<summary><strong>Apakah save lokal sama dengan cloud save?</strong></summary>
+
+Tidak. Cloud save tersimpan melalui API dan terikat ke akun Firebase. Snapshot IndexedDB hanya untuk memulihkan sesi aktif di perangkat/browser yang sama.
+
+</details>
+
+<details>
+<summary><strong>Apakah aplikasi Android dapat berjalan tanpa server?</strong></summary>
+
+Panduan Android saat ini menjelaskan mode pengembangan yang memakai frontend dan API di komputer pengembang. APK mandiri tanpa server belum dinyatakan tersedia.
+
+</details>
 
 ---
 
