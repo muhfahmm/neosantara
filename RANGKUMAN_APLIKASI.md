@@ -44,6 +44,12 @@ Fitur lain yang terhubung dengan permainan meliputi:
 
 Daftar di atas menggambarkan kelompok fitur yang tampak pada struktur aplikasi; ketersediaan tindakan tertentu dapat bergantung pada konteks permainan, negara, atau syarat dalam game.
 
+## Shop dan top up
+
+- Shop menampilkan paket NEO dan Gems dengan nominal, bonus, dan harga dalam rupiah yang ditentukan statis di kode antarmuka. Paket NEO berkisar dari 50.000 NEO seharga Rp15.000 hingga 7.000.000 NEO dengan bonus 2.450.000 seharga Rp899.000; paket Gems berkisar dari 100 Gems seharga Rp15.000 hingga 10.000 Gems dengan bonus 4.000 seharga Rp999.000.
+- Tombol harga saat ini hanya memanggil callback opsional. `ShopModal` tidak memasang handler pembelian, sehingga katalog belum memulai pembayaran atau mengkreditkan NEO/Gems ke akun pemain.
+- Direktori `doku_payment_nodejs` berisi contoh terpisah untuk membuat tautan checkout DOKU (dengan contoh metode QRIS) dan memeriksa status transaksi berdasarkan nomor invoice. Contoh tersebut masih memakai kredensial dan URL callback placeholder; belum terhubung ke alur shop atau mekanisme verifikasi pembayaran dan pemberian saldo di aplikasi.
+
 ## Arsitektur teknis
 
 ### Klien dan antarmuka
