@@ -7,11 +7,13 @@ import { ShoppingBag, Coins, Gem, Crown, Tag, PlaySquare } from "lucide-react";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
-import ShopCoinsItems from "./shopCoinsItems";
-import ShopGemsItems from "./shopGemsItems";
+import ShopCoinsItems, { type CoinShopPackage } from "./shopCoinsItems";
+import ShopGemsItems, { type GemShopPackage } from "./shopGemsItems";
 import PremiumItems from "./premiumItems";
 import DiscountItems from "./discountItems";
 import AdMenu from "./adMenu";
+import ShopPaymentFlow, { type SelectedShopPackage } from "./ShopPaymentFlow";
+import { getCachedServerWallet, syncServerWalletToGame } from "./shopWalletSync";
 
 type ShopTabType = "neo" | "gems" | "premium" | "discount" | "ads";
 
@@ -35,6 +37,8 @@ export default function ShopModal({
   const { t } = useLanguage();
   const [activeTab, setActiveTab] = useState<ShopTabType>(initialTab);
   const [mounted, setMounted] = useState(false);
+  const [selectedPackage, setSelectedPackage] = useState<SelectedShopPackage | null>(null);
+  const [walletBalance, setWalletBalance] = useState<{ neo: number; gems: number }>({ neo: 0, gems: 0 });
 
   useEffect(() => {
     setMounted(true);
@@ -43,8 +47,35 @@ export default function ShopModal({
   useEffect(() => {
     if (isOpen) {
       setActiveTab(initialTab);
+      setSelectedPackage(null);
+      setWalletBalance(getCachedServerWallet());
+      void syncServerWalletToGame().then((w) => {
+        if (w) setWalletBalance({ neo: w.neo, gems: w.gems });
+      });
     }
   }, [isOpen, initialTab]);
+
+  const handleSelectCoinPackage = (pkg: CoinShopPackage) => {
+    setSelectedPackage({
+      packageId: pkg.id,
+      itemType: "neo",
+      name: `${(pkg.neoAmount + (pkg.bonusNeo || 0)).toLocaleString("id-ID")} NEO`,
+      amount: pkg.neoAmount,
+      bonus: pkg.bonusNeo || 0,
+      idrPrice: pkg.idrPrice,
+    });
+  };
+
+  const handleSelectGemPackage = (pkg: GemShopPackage) => {
+    setSelectedPackage({
+      packageId: pkg.id,
+      itemType: "gems",
+      name: `${(pkg.gemAmount + (pkg.bonusGems || 0)).toLocaleString("id-ID")} Gems`,
+      amount: pkg.gemAmount,
+      bonus: pkg.bonusGems || 0,
+      idrPrice: pkg.idrPrice,
+    });
+  };
 
   return (
     <>
@@ -205,11 +236,30 @@ export default function ShopModal({
 
               {/* Area Konten Tab Aktif */}
               <div className="w-full">
-                {activeTab === "neo" && <ShopCoinsItems />}
-                {activeTab === "gems" && <ShopGemsItems />}
-                {activeTab === "premium" && <PremiumItems />}
-                {activeTab === "discount" && <DiscountItems />}
-                {activeTab === "ads" && <AdMenu />}
+                {selectedPackage ? (
+                  <ShopPaymentFlow
+                    selectedPackage={selectedPackage}
+                    onBack={() => setSelectedPackage(null)}
+                    onWalletSynced={() => setWalletBalance(getCachedServerWallet())}
+                  />
+                ) : (
+                  <>
+                    {(walletBalance.neo > 0 || walletBalance.gems > 0) && (
+                      <div className="mb-2.5 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
+                        <span className="font-semibold text-slate-400">Dompet Top Up Akun:</span>
+                        <div className="flex items-center gap-3 font-bold">
+                          <span className="text-amber-300">{walletBalance.neo.toLocaleString("id-ID")} NEO</span>
+                          <span className="text-sky-300">{walletBalance.gems.toLocaleString("id-ID")} Gems</span>
+                        </div>
+                      </div>
+                    )}
+                    {activeTab === "neo" && <ShopCoinsItems onBuy={handleSelectCoinPackage} />}
+                    {activeTab === "gems" && <ShopGemsItems onBuy={handleSelectGemPackage} />}
+                    {activeTab === "premium" && <PremiumItems />}
+                    {activeTab === "discount" && <DiscountItems />}
+                    {activeTab === "ads" && <AdMenu />}
+                  </>
+                )}
               </div>
             </div>
           </div>

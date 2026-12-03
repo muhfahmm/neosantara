@@ -11,6 +11,8 @@ mod country_data;
 mod master_data;
 #[path = "routes/save.rs"]
 mod save;
+#[path = "routes/shop.rs"]
+mod shop;
 
 pub fn build_router(state: AppState) -> Router {
     Router::new()
@@ -72,6 +74,10 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/sda-data", get(master_data::sda_data))
         .route("/api/icbm-data", get(master_data::icbm_data))
         .route("/api/relations-data", get(master_data::relations_data))
+        .route("/api/shop/checkout", post(shop::checkout))
+        .route("/api/shop/midtrans-notification", post(shop::midtrans_notification))
+        .route("/api/shop/order/{order_id}", get(shop::get_order))
+        .route("/api/shop/wallet", get(shop::get_wallet))
         .layer(middleware::from_fn(cors::cors_middleware))
         .with_state(state)
 }

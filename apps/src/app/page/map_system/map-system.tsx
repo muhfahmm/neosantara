@@ -4085,10 +4085,24 @@ export default function MapPage() {
                 }
             };
 
+            const handleServerWalletUpdated = (event: Event) => {
+                const customEvent = event as CustomEvent<{ addedNeo?: number }>;
+                const addedNeo = Number(customEvent.detail?.addedNeo ?? 0);
+                if (addedNeo > 0) {
+                    setCountryDetail((prev: typeof countryDetail) => {
+                        if (!prev) return prev;
+                        const currentAnggaran = Number(prev.anggaran) || 0;
+                        return { ...prev, anggaran: currentAnggaran + addedNeo };
+                    });
+                }
+            };
+
             window.addEventListener('player_diamonds_updated', handleDiamondsUpdated);
+            window.addEventListener('server_wallet_updated', handleServerWalletUpdated);
             window.addEventListener('storage', syncDiamonds);
             return () => {
                 window.removeEventListener('player_diamonds_updated', handleDiamondsUpdated);
+                window.removeEventListener('server_wallet_updated', handleServerWalletUpdated);
                 window.removeEventListener('storage', syncDiamonds);
             };
         }

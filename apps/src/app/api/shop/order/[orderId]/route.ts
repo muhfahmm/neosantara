@@ -1,0 +1,94 @@
+import { NextResponse } from 'next/server';
+import { requireUser } from '@/lib/serverAuth';
+import { FirebaseRequestAuthError } from '@/lib/firebaseAdmin';
+import { creditOrderAtomically, getOrderByIdForOwner, markOrderFailed } from '@/lib/shopDb';
+import {
+  getMidtransTransactionStatus,
+  isGrossAmountEqual,
+  resolveMidtransStatusDecision,
+  type ClientPaymentPayload,
+} from '@/lib/midtransServer';
+
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ orderId: string }> },
+) {
+  try {
+    const { uid } = await requireUser(request);
+    const { orderId } = await context.params;
+    const cleanId = (orderId || '').trim();
+    if (!cleanId) {
+      return NextResponse.json(
+        { error: 'Order tidak ditemukan.' },
+        { status: 404, headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+
+    let order = getOrderByIdForOwner(cleanId, uid);
+    if (!order) {
+      return NextResponse.json(
+        { error: 'Order tidak ditemukan.' },
+        { status: 404, headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+
+    // Jika masih pending, sinkronkan langsung ke Midtrans /v2/{order_id}/status
+    // sehingga pembayaran tetap terdeteksi meski webhook belum masuk (mis. di localhost sandbox).
+    if (order.status === 'pending' && order.credited === 0) {
+      try {
+        const verified = await getMidtransTransactionStatus(order.order_id);
+        if (isGrossAmountEqual(order.gross_amount, verified.gross_amount)) {
+          const decision = resolveMidtransStatusDecision(
+            verified.transaction_status,
+            verified.fraud_status,
+          );
+          if (decision === 'credit') {
+            creditOrderAtomically(order.order_id, verified.transaction_status || 'settlement');
+            order = getOrderByIdForOwner(cleanId, uid) ?? order;
+          } else if (decision === 'fail') {
+            markOrderFailed(order.order_id, verified.transaction_status || 'failed');
+            order = getOrderByIdForOwner(cleanId, uid) ?? order;
+          }
+        }
+      } catch {
+        // Jika Midtrans sedang tidak terjangkau, kembalikan status DB saat ini
+      }
+    }
+
+    let payment: ClientPaymentPayload | null = null;
+    if (order.payment_payload) {
+      try {
+        payment = JSON.parse(order.payment_payload) as ClientPaymentPayload;
+      } catch {
+        payment = null;
+      }
+    }
+
+    return NextResponse.json(
+      {
+        orderId: order.order_id,
+        packageId: order.package_id,
+        itemType: order.item_type,
+        amount: order.amount,
+        bonus: order.bonus,
+        grossAmount: order.gross_amount,
+        status: order.status,
+        credited: order.credited === 1,
+        expiresAt: order.expires_at,
+        payment,
+      },
+      { status: 200, headers: { 'Cache-Control': 'no-store' } },
+    );
+  } catch (error) {
+    if (error instanceof FirebaseRequestAuthError) {
+      return NextResponse.json(
+        { error: error.message },
+        { status: error.status, headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+    return NextResponse.json(
+      { error: 'Gagal memuat status pesanan.' },
+      { status: 500, headers: { 'Cache-Control': 'no-store' } },
+    );
+  }
+}

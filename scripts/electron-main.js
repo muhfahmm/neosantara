@@ -177,16 +177,43 @@ async function signInWithGoogleInSystemBrowser(clientId) {
     const callbackResult = await callbackOutcome;
     if (callbackResult.error) throw callbackResult.error;
 
+function resolveGoogleDesktopClientSecret() {
+  const fromEnv = (process.env.GOOGLE_DESKTOP_CLIENT_SECRET || "").trim();
+  if (fromEnv) return fromEnv;
+  if (app.isPackaged) return "";
+  try {
+    const envPath = path.resolve(__dirname, "..", "apps", ".env.local");
+    if (!fs.existsSync(envPath)) return "";
+    const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#")) continue;
+      if (line.startsWith("GOOGLE_DESKTOP_CLIENT_SECRET=")) {
+        return line.slice("GOOGLE_DESKTOP_CLIENT_SECRET=".length).trim().replace(/^["']|["']$/g, "");
+      }
+    }
+  } catch {
+    return "";
+  }
+  return "";
+}
+
+    const tokenParams = new URLSearchParams({
+      code: callbackResult.code,
+      client_id: clientId.trim(),
+      code_verifier: verifier,
+      redirect_uri: redirectUri,
+      grant_type: "authorization_code",
+    });
+    const clientSecret = resolveGoogleDesktopClientSecret();
+    if (clientSecret) {
+      tokenParams.set("client_secret", clientSecret);
+    }
+
     const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({
-        code: callbackResult.code,
-        client_id: clientId.trim(),
-        code_verifier: verifier,
-        redirect_uri: redirectUri,
-        grant_type: "authorization_code",
-      }),
+      body: tokenParams,
     });
     const tokenPayload = await tokenResponse.json();
     if (!tokenResponse.ok) {
@@ -389,13 +416,9 @@ function createMainWindow(startUrl) {
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
-    if (
-      url.startsWith("https://accounts.google.com") ||
-      url.startsWith("https://neosantara-auth.firebaseapp.com") ||
-      url.startsWith("https://neosantara-auth.web.app")
-    ) {
+    if (url.startsWith("https://")) {
       void shell.openExternal(url).catch((error) => {
-        fs.appendFileSync(logFile, `[AUTH] Gagal membuka browser sistem: ${error.message}\n`);
+        fs.appendFileSync(logFile, `[EXTERNAL] Gagal membuka browser sistem: ${error.message}\n`);
       });
       return { action: "deny" };
     }
