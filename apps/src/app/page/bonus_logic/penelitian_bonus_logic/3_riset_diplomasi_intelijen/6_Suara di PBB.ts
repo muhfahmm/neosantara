@@ -3,6 +3,7 @@ import {
   getResearchCardLevel,
   normalizeResearchLevels,
 } from "../../researchCardLevelBonus";
+import { isPremiumItemOwned } from "@/app/page/menus/shop/premiumItemsStorage";
 
 export const SUARA_PBB_RESEARCH_ID = "suara_pbb";
 
@@ -30,7 +31,8 @@ export function getSuaraPBBResearchBonus(
 }
 
 /**
- * Mengaplikasikan bonus tambahan Suara PBB ke jumlah suara dasar suatu negara.
+ * Mengaplikasikan bonus tambahan Suara PBB ke jumlah suara dasar suatu negara,
+ * termasuk bonus +50% dari item premium "50% Tambahan Suara di PBB".
  */
 export function applySuaraPBBResearchBonus(
   baseVotes: number,
@@ -38,5 +40,8 @@ export function applySuaraPBBResearchBonus(
 ): number {
   if (!Number.isFinite(baseVotes)) return baseVotes;
   const bonusVotes = getSuaraPBBResearchBonus(countryDetail);
-  return baseVotes + bonusVotes;
+  const totalVotes = baseVotes + bonusVotes;
+  return isPremiumItemOwned("un_vote_boost_50")
+    ? Math.round(totalVotes * 1.5)
+    : totalVotes;
 }

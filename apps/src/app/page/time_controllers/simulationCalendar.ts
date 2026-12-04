@@ -6,6 +6,7 @@
  */
 
 import { SimulationTimeManager } from './timeManager';
+import { isPremiumItemOwned } from '@/app/page/menus/shop/premiumItemsStorage';
 
 /**
  * Calendar display formatter
@@ -55,10 +56,10 @@ export class SimulationCalendar {
     }
 
     /**
-     * Get next speed in cycle (1 -> 2 -> 3 -> 1)
+     * Get next speed in cycle (1 -> 2 -> 1, or 1 -> 2 -> 3 -> 1 when premium 3x is unlocked)
      */
     public getNextSpeed(currentSpeed: number): number {
-        const speeds = [1, 2, 3];
+        const speeds = isPremiumItemOwned('unlock_speed_3x') ? [1, 2, 3] : [1, 2];
         const currentIndex = speeds.indexOf(currentSpeed);
         const nextIndex = (currentIndex + 1) % speeds.length;
         return speeds[nextIndex];

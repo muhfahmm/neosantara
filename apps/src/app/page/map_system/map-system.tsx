@@ -250,6 +250,7 @@ import { startDialogTerbuka } from '../menus/inbox/logic/7_notifikasi_ekonomi/de
 import { executePenuhiTuntutan } from '../menus/inbox/logic/7_notifikasi_ekonomi/demo_logic/3_penuhi_tuntutan/penuhiTuntutanLogic';
 import { executeAbaikanDemo, calculateDailyIgnoredDemoPenalties } from '../menus/inbox/logic/7_notifikasi_ekonomi/demo_logic/4_abaikan_demo/abaikanDemoLogic';
 import { generateBencanaAlamNotification } from '../menus/inbox/logic/6_notifikasi_bencana/1_bencana_alam/bencanaLogic';
+import { isPremiumItemOwned } from '../menus/shop/premiumItemsStorage';
 import { generateKeamananNotification } from '../menus/inbox/logic/14_notifikasi_keamanan/keamananLogic';
 import {
     createAllyHelpRequest,
@@ -7029,7 +7030,7 @@ export default function MapPage() {
 
             let pendingDisasterEffect: any = null;
             let pendingDisasterCasualties = 0;
-            if (Math.random() < disasterOccurrenceChance) {
+            if (!isPremiumItemOwned('disable_event_disaster') && Math.random() < disasterOccurrenceChance) {
                 const remainingDisasterRisk = applyKementerianLingkunganHidupDisasterRiskReduction(
                     1,
                     countryDetail
@@ -7120,7 +7121,13 @@ export default function MapPage() {
                 isEpidemicHit = false;
             }
 
-            const outbreakType = isPandemicHit ? 'pandemi' : isEpidemicHit ? 'epidemi' : null;
+            const outbreakType = isPremiumItemOwned('disable_event_pandemic')
+                ? null
+                : isPandemicHit
+                    ? 'pandemi'
+                    : isEpidemicHit
+                        ? 'epidemi'
+                        : null;
             let pendingOutbreakEffect: any = null;
             let pendingOutbreakPopulationLoss = 0;
             let pendingConsecutiveOutbreakBoost = 0;
@@ -7204,7 +7211,7 @@ export default function MapPage() {
                 partner => partner.trim().toLowerCase() !== userCountryName.trim().toLowerCase()
             );
 
-            if (isSeparatismeTriggered) {
+            if (!isPremiumItemOwned('disable_event_rebellion') && isSeparatismeTriggered) {
                 newNotifsToAdd.push(generatePemberontakanNotification(userCountryName, currentDateStr, {
                     annualPercent: separatismeAnnualChancePercent,
                     monthlyPercent: separatismeMonthlyChancePercent,

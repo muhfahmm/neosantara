@@ -363,7 +363,13 @@ export default function ShopModal({
                 </div>
                 {activeTab === "neo" && <ShopCoinsItems onBuy={handleSelectCoinPackage} />}
                 {activeTab === "gems" && <ShopGemsItems onBuy={handleSelectGemPackage} />}
-                {activeTab === "premium" && <PremiumItems />}
+                {activeTab === "premium" && (
+                  <PremiumItems
+                    gemsBalance={walletBalance.gems}
+                    onWalletUpdated={(w) => setWalletBalance(w)}
+                    onGoToGemsTab={() => setActiveTab("gems")}
+                  />
+                )}
                 {activeTab === "discount" && <DiscountItems />}
                 {activeTab === "ads" && <AdMenu />}
               </div>
