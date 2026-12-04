@@ -52,13 +52,25 @@ pub fn row_to_json(row: &SqliteRow) -> Value {
     for (index, column) in row.columns().iter().enumerate() {
         let key = column.name().to_owned();
         let value = match column.type_info().name().to_ascii_uppercase().as_str() {
-            "INTEGER" | "INT" | "BIGINT" => row
+            "BOOLEAN" | "BOOL" => row
+                .try_get::<Option<bool>, _>(index)
+                .ok()
+                .flatten()
+                .map(Value::Bool)
+                .or_else(|| {
+                    row.try_get::<Option<i64>, _>(index)
+                        .ok()
+                        .flatten()
+                        .map(|n| Value::Bool(n != 0))
+                })
+                .unwrap_or(Value::Null),
+            "INTEGER" | "INT" | "BIGINT" | "SMALLINT" | "TINYINT" => row
                 .try_get::<Option<i64>, _>(index)
                 .ok()
                 .flatten()
                 .map(Value::from)
                 .unwrap_or(Value::Null),
-            "REAL" | "FLOAT" | "DOUBLE" => row
+            "REAL" | "FLOAT" | "DOUBLE" | "NUMERIC" => row
                 .try_get::<Option<f64>, _>(index)
                 .ok()
                 .flatten()
@@ -76,6 +88,25 @@ pub fn row_to_json(row: &SqliteRow) -> Value {
                 .ok()
                 .flatten()
                 .map(Value::String)
+                .or_else(|| {
+                    row.try_get::<Option<i64>, _>(index)
+                        .ok()
+                        .flatten()
+                        .map(Value::from)
+                })
+                .or_else(|| {
+                    row.try_get::<Option<f64>, _>(index)
+                        .ok()
+                        .flatten()
+                        .and_then(Number::from_f64)
+                        .map(Value::Number)
+                })
+                .or_else(|| {
+                    row.try_get::<Option<bool>, _>(index)
+                        .ok()
+                        .flatten()
+                        .map(Value::Bool)
+                })
                 .unwrap_or(Value::Null),
         };
         object.insert(key, value);
