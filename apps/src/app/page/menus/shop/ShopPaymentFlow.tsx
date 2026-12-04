@@ -223,14 +223,14 @@ export default function ShopPaymentFlow({
 
   if (isPlayStoreBuild) {
     return (
-      <div className="max-w-xl mx-auto w-full p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 flex flex-col gap-3">
-        <p className="text-sm font-semibold text-amber-200">
+      <div className="w-full flex-1 flex flex-col justify-center items-center gap-4 p-4 text-center">
+        <p className="text-sm sm:text-base lg:text-lg xl:text-xl font-semibold text-amber-200">
           Pembelian di aplikasi Google Play menggunakan Google Play Billing.
         </p>
         <button
           type="button"
           onClick={onBack}
-          className="self-start px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-100"
+          className="px-4 py-2.5 rounded-xl text-xs sm:text-sm lg:text-base font-bold bg-slate-800 text-slate-100"
         >
           Kembali ke Toko
         </button>
@@ -245,34 +245,38 @@ export default function ShopPaymentFlow({
   const accentTextClass = isNeo ? 'text-amber-300' : 'text-sky-300';
   const accentBgClass = isNeo ? 'bg-amber-500/15 border-amber-400/30' : 'bg-sky-500/15 border-sky-400/30';
 
-  // Layar hasil akhir (Sukses / Gagal / Kedaluwarsa)
+  // Layar hasil akhir (Sukses / Gagal / Kedaluwarsa) — satu frame penuh tanpa border ganda
   if (order && (TERMINAL_SUCCESS.has(order.status) || TERMINAL_FAILED.has(order.status))) {
     const isSuccess = TERMINAL_SUCCESS.has(order.status);
     return (
-      <div className="max-w-lg mx-auto w-full flex flex-col items-center text-center gap-3 p-5 sm:p-6 rounded-2xl border border-slate-700/70 bg-slate-900/80 shadow-xl">
+      <div className="w-full flex-1 flex flex-col items-center justify-center text-center gap-4 sm:gap-5 py-6">
         <div
-          className={`w-14 h-14 rounded-full flex items-center justify-center ${
+          className={`w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full flex items-center justify-center ${
             isSuccess ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'
           }`}
         >
-          {isSuccess ? <CheckCircle2 className="w-8 h-8" /> : <XCircle className="w-8 h-8" />}
+          {isSuccess ? (
+            <CheckCircle2 className="w-9 h-9 sm:w-11 sm:h-11 lg:w-13 lg:h-13" />
+          ) : (
+            <XCircle className="w-9 h-9 sm:w-11 sm:h-11 lg:w-13 lg:h-13" />
+          )}
         </div>
-        <h3 className="text-base sm:text-lg font-extrabold text-slate-100">
+        <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-extrabold text-slate-100">
           {isSuccess
             ? 'Pembayaran Berhasil!'
             : order.status === 'expire'
               ? 'Pembayaran Kedaluwarsa'
               : 'Pembayaran Gagal / Dibatalkan'}
         </h3>
-        <p className="text-xs sm:text-sm text-slate-300 max-w-sm leading-relaxed">
+        <p className="text-sm sm:text-base md:text-lg lg:text-xl text-slate-300 max-w-xl leading-relaxed">
           {isSuccess
             ? `Saldo ${totalUnits.toLocaleString('id-ID')} ${unitLabel} telah masuk ke dompet akun Anda.`
             : 'Transaksi tidak selesai. Anda dapat membuat pesanan pembayaran baru kapan saja.'}
         </p>
-        <div className="px-3 py-1 rounded-md bg-slate-800/80 text-[11px] text-slate-400 font-mono">
+        <div className="px-4 py-1.5 rounded-lg bg-slate-800/80 text-xs sm:text-sm lg:text-base text-slate-400 font-mono">
           {order.orderId}
         </div>
-        <div className="flex flex-wrap justify-center gap-2 mt-2 w-full">
+        <div className="flex flex-wrap justify-center gap-3 mt-2 w-full">
           {!isSuccess && (
             <button
               type="button"
@@ -280,16 +284,16 @@ export default function ShopPaymentFlow({
                 setOrder(null);
                 setErrorMessage(null);
               }}
-              className="px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center gap-1.5 transition"
+              className="px-5 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base lg:text-lg font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center gap-2 transition"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5" />
               Buat Pesanan Baru
             </button>
           )}
           <button
             type="button"
             onClick={onBack}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 transition"
+            className="px-5 py-2.5 sm:py-3 rounded-xl text-sm sm:text-base lg:text-lg font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 transition"
           >
             Kembali ke Toko
           </button>
@@ -298,52 +302,50 @@ export default function ShopPaymentFlow({
     );
   }
 
-  // Layar Pembayaran Aktif (QRIS / VA / E-Wallet)
+  // Layar Pembayaran Aktif (QRIS / VA / E-Wallet) — satu frame penuh sesuai breakpoint root CSS
   if (order) {
     const pay = order.payment;
     return (
-      <div className="max-w-2xl mx-auto w-full flex flex-col gap-3 p-3.5 sm:p-5 rounded-2xl border border-slate-700/70 bg-slate-900/80 shadow-xl">
+      <div className="w-full flex-1 flex flex-col gap-3 lg:gap-3.5 min-[1600px]:gap-4">
         {/* Top Bar */}
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <button
             type="button"
             onClick={onBack}
-            className="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition"
+            className="px-2.5 py-1.5 lg:px-3 lg:py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-xs lg:text-sm min-[1600px]:text-base font-semibold text-slate-200 flex items-center gap-1.5 transition"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             Kembali
           </button>
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5" />
-              Sisa waktu {countdown}
-            </span>
-          </div>
+          <span className="px-2.5 py-1 lg:px-3 lg:py-1.5 rounded-full bg-amber-500/15 text-xs lg:text-sm min-[1600px]:text-base font-bold text-amber-300 flex items-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+            Sisa waktu {countdown}
+          </span>
         </div>
 
-        {/* 2-Column Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">
+        {/* 2-Column Full Frame Content */}
+        <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-3 lg:gap-4 min-[1600px]:gap-5 items-stretch">
           {/* Kolom Kiri: Visual Pembayaran */}
-          <div className="flex flex-col items-center justify-center gap-3 p-4 rounded-xl bg-slate-950/60 border border-slate-800">
+          <div className="flex flex-col items-center justify-center gap-3 p-3.5 lg:p-5 min-[1600px]:p-6 rounded-xl bg-slate-900/60">
             {pay?.paymentType === 'qris' && (
               <>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                <div className="text-xs lg:text-sm min-[1600px]:text-base font-bold uppercase tracking-wider text-slate-300">
                   Scan Kode QRIS
                 </div>
                 {pay.qrImageUrl && !qrLoadFailed ? (
-                  <div className="p-2.5 rounded-2xl bg-white shadow-lg">
+                  <div className="p-2.5 rounded-xl bg-white shadow-lg">
                     <img
                       src={pay.qrImageUrl}
                       alt="Kode QRIS Pembayaran"
                       onError={() => setQrLoadFailed(true)}
-                      className="w-44 h-44 sm:w-48 sm:h-48 object-contain block"
+                      className="w-40 h-40 sm:w-44 sm:h-44 lg:w-48 lg:h-48 min-[1600px]:w-56 min-[1600px]:h-56 object-contain block"
                     />
                   </div>
                 ) : (
-                  <div className="w-44 h-44 rounded-2xl bg-slate-800/80 border border-slate-700 flex flex-col items-center justify-center text-center p-3 gap-2">
+                  <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-xl bg-slate-800/80 flex flex-col items-center justify-center text-center p-3 gap-2">
                     <QrCode className="w-8 h-8 text-slate-400" />
-                    <span className="text-[11px] text-slate-300">
-                      Pratinjau QR diblokir atau belum termuat. Klik tombol Buka QR di bawah.
+                    <span className="text-xs text-slate-300">
+                      Pratinjau QR belum termuat. Klik tombol Buka QR di bawah.
                     </span>
                   </div>
                 )}
@@ -352,7 +354,7 @@ export default function ShopPaymentFlow({
                     <button
                       type="button"
                       onClick={() => void handleCopy(pay.qrString || '', 'qr')}
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 flex items-center gap-1.5 transition"
+                      className="px-3 py-1.5 lg:px-3.5 lg:py-2 rounded-lg text-xs lg:text-sm min-[1600px]:text-base font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 flex items-center gap-1.5 transition"
                     >
                       {copiedLabel === 'qr' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                       {copiedLabel === 'qr' ? 'Tersalin!' : 'Salin QR'}
@@ -363,7 +365,7 @@ export default function ShopPaymentFlow({
                       href={pay.qrImageUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center gap-1.5 transition"
+                      className="px-3 py-1.5 lg:px-3.5 lg:py-2 rounded-lg text-xs lg:text-sm min-[1600px]:text-base font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center gap-1.5 transition"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       Buka / Simpan QR
@@ -375,26 +377,26 @@ export default function ShopPaymentFlow({
 
             {pay?.paymentType === 'bank_transfer' && (
               <div className="w-full flex flex-col gap-3">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-sky-300">
+                <div className="text-xs lg:text-sm min-[1600px]:text-base font-bold uppercase tracking-wider text-sky-300">
                   Virtual Account {(pay.vaBank || bank).toUpperCase()}
                 </div>
-                <div className="p-3 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-between gap-2">
-                  <span className="text-base sm:text-lg font-mono font-black tracking-wider text-white break-all">
+                <div className="p-3 rounded-xl bg-slate-950/70 flex items-center justify-between gap-2.5">
+                  <span className="text-sm sm:text-base lg:text-lg min-[1600px]:text-2xl font-mono font-black tracking-wider text-white break-all">
                     {pay.vaNumber || '-'}
                   </span>
                   {pay.vaNumber && (
                     <button
                       type="button"
                       onClick={() => void handleCopy(pay.vaNumber || '', 'va')}
-                      className="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center gap-1 transition"
+                      className="shrink-0 px-3 py-1.5 rounded-lg text-xs lg:text-sm font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center gap-1 transition"
                     >
                       {copiedLabel === 'va' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                       {copiedLabel === 'va' ? 'Tersalin' : 'Salin'}
                     </button>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Transfer tepat sebesar <strong className="text-slate-200">{formatIdr(order.grossAmount)}</strong> melalui Mobile Banking atau ATM {(pay.vaBank || bank).toUpperCase()}.
+                <p className="text-xs lg:text-sm min-[1600px]:text-base text-slate-300 leading-relaxed">
+                  Transfer tepat sebesar <strong className="text-white">{formatIdr(order.grossAmount)}</strong> melalui Mobile Banking atau ATM {(pay.vaBank || bank).toUpperCase()}.
                 </p>
               </div>
             )}
@@ -402,12 +404,12 @@ export default function ShopPaymentFlow({
             {(pay?.paymentType === 'gopay' || pay?.paymentType === 'shopeepay') && (
               <div className="flex flex-col items-center gap-3 w-full">
                 {pay.qrImageUrl && !qrLoadFailed && (
-                  <div className="p-2.5 rounded-2xl bg-white shadow-lg">
+                  <div className="p-2.5 rounded-xl bg-white shadow-lg">
                     <img
                       src={pay.qrImageUrl}
                       alt="QR E-Wallet"
                       onError={() => setQrLoadFailed(true)}
-                      className="w-40 h-40 object-contain block"
+                      className="w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48 min-[1600px]:w-56 min-[1600px]:h-56 object-contain block"
                     />
                   </div>
                 )}
@@ -416,9 +418,9 @@ export default function ShopPaymentFlow({
                     href={pay.deeplinkUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full justify-center px-4 py-2.5 rounded-xl text-xs font-black bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center gap-1.5 transition"
+                    className="w-full justify-center px-4 py-2.5 rounded-xl text-xs sm:text-sm lg:text-base font-black bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center gap-1.5 transition"
                   >
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <ExternalLink className="w-4 h-4" />
                     Buka Aplikasi {pay.paymentType === 'gopay' ? 'GoPay' : 'ShopeePay'}
                   </a>
                 )}
@@ -427,15 +429,17 @@ export default function ShopPaymentFlow({
           </div>
 
           {/* Kolom Kanan: Detail & Aksi */}
-          <div className="flex flex-col justify-between gap-3 p-4 rounded-xl bg-slate-950/40 border border-slate-800">
+          <div className="flex flex-col justify-between gap-3 p-3.5 lg:p-5 min-[1600px]:p-6 rounded-xl bg-slate-900/40">
             <div className="flex flex-col gap-2.5">
-              <div className="flex items-center gap-2.5">
-                <div className={`w-9 h-9 rounded-xl border flex items-center justify-center ${accentBgClass} ${accentTextClass}`}>
-                  <ItemIcon className="w-5 h-5" />
+              <div className="flex items-center gap-3">
+                <div className={`w-9 h-9 lg:w-11 lg:h-11 rounded-xl border flex items-center justify-center ${accentBgClass} ${accentTextClass}`}>
+                  <ItemIcon className="w-5 h-5 lg:w-6 lg:h-6" />
                 </div>
                 <div>
-                  <div className="text-sm font-extrabold text-slate-100">{selectedPackage.name}</div>
-                  <div className="text-[11px] text-slate-400">
+                  <div className="text-sm sm:text-base lg:text-lg min-[1600px]:text-xl font-extrabold text-slate-100">
+                    {selectedPackage.name}
+                  </div>
+                  <div className="text-xs lg:text-sm text-slate-400">
                     Total {totalUnits.toLocaleString('id-ID')} {unitLabel}
                   </div>
                 </div>
@@ -443,45 +447,47 @@ export default function ShopPaymentFlow({
 
               <div className="h-px bg-slate-800" />
 
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center justify-between text-xs sm:text-sm lg:text-base">
                 <span className="text-slate-400">Total Pembayaran</span>
-                <span className="text-base font-black text-emerald-400">{formatIdr(order.grossAmount)}</span>
+                <span className="text-base sm:text-lg lg:text-xl min-[1600px]:text-2xl font-black text-emerald-400">
+                  {formatIdr(order.grossAmount)}
+                </span>
               </div>
 
-              <div className="flex items-center justify-between gap-2 text-xs">
+              <div className="flex items-center justify-between gap-2 text-xs lg:text-sm">
                 <span className="text-slate-400">Order ID</span>
                 <button
                   type="button"
                   onClick={() => void handleCopy(order.orderId, 'order')}
-                  className="font-mono text-[11px] text-slate-200 hover:text-sky-300 flex items-center gap-1"
+                  className="font-mono text-xs lg:text-sm text-slate-200 hover:text-sky-300 flex items-center gap-1.5"
                   title="Salin Order ID"
                 >
-                  <span className="truncate max-w-[140px]">{order.orderId}</span>
-                  {copiedLabel === 'order' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  <span className="truncate max-w-[160px] lg:max-w-[210px]">{order.orderId}</span>
+                  {copiedLabel === 'order' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
               </div>
 
-              <div className="mt-1 p-2.5 rounded-lg bg-slate-900/90 border border-slate-800 text-[11px] text-slate-300 leading-relaxed">
-                <div className="font-bold text-slate-200 mb-1">Cara Bayar:</div>
+              <div className="mt-1 p-3 rounded-xl bg-slate-950/60 text-xs lg:text-sm text-slate-300 leading-relaxed">
+                <div className="font-bold text-slate-100 mb-1">Cara Bayar:</div>
                 <ol className="list-decimal list-inside space-y-0.5 text-slate-400">
                   <li>Selesaikan pembayaran sesuai nominal di atas.</li>
                   <li>Saldo otomatis masuk setelah Midtrans mengonfirmasi.</li>
-                  <li>Klik <strong>Cek Status</strong> jika sudah membayar.</li>
+                  <li>Klik <strong>Cek Status Pembayaran</strong> jika sudah membayar.</li>
                 </ol>
               </div>
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <button
                 type="button"
                 disabled={isCheckingStatus}
                 onClick={() => void checkOrderStatus(order.orderId, true)}
-                className="w-full py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-100 flex items-center justify-center gap-1.5 transition"
+                className="w-full py-2.5 rounded-xl text-xs sm:text-sm lg:text-base font-bold bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-100 flex items-center justify-center gap-1.5 transition"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${isCheckingStatus ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-4 h-4 ${isCheckingStatus ? 'animate-spin' : ''}`} />
                 {isCheckingStatus ? 'Memeriksa Status...' : 'Cek Status Pembayaran'}
               </button>
-              <div className="text-[10px] text-center text-slate-500">
+              <div className="text-[11px] lg:text-xs text-center text-slate-500">
                 Status diperbarui otomatis setiap 4 detik
               </div>
             </div>
@@ -491,141 +497,157 @@ export default function ShopPaymentFlow({
     );
   }
 
-  // Langkah 1: Pilih Metode Pembayaran
+  // Langkah 1: Pilih Metode Pembayaran — satu frame penuh sesuai breakpoint root CSS
   return (
-    <div className="max-w-2xl mx-auto w-full flex flex-col gap-3.5 p-3.5 sm:p-5 rounded-2xl border border-slate-700/70 bg-slate-900/80 shadow-xl">
-      {/* Header Step */}
-      <div className="flex items-center justify-between gap-2">
-        <button
-          type="button"
-          onClick={onBack}
-          className="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          Pilih Paket Lain
-        </button>
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-semibold text-slate-400">Langkah 1 / 2</span>
-          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300">
-            SANDBOX
-          </span>
-        </div>
-      </div>
-
-      {/* Ringkasan Paket */}
-      <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-        <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${accentBgClass} ${accentTextClass}`}>
-            <ItemIcon className="w-5 h-5" />
+    <div className="w-full flex-1 flex flex-col justify-between gap-3 lg:gap-4 min-[1600px]:gap-5">
+      <div className="flex flex-col gap-3 lg:gap-3.5 min-[1600px]:gap-4">
+        {/* Header Step */}
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onBack}
+            className="px-2.5 py-1.5 lg:px-3 lg:py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-xs lg:text-sm min-[1600px]:text-base font-semibold text-slate-200 flex items-center gap-1.5 transition"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+            Pilih Paket Lain
+          </button>
+          <div className="flex items-center gap-2">
+            <span className="text-xs lg:text-sm min-[1600px]:text-base font-semibold text-slate-400">
+              Langkah 1 / 2
+            </span>
+            <span className="text-[10px] lg:text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
+              SANDBOX
+            </span>
           </div>
-          <div>
-            <div className="text-sm sm:text-base font-extrabold text-slate-100">{selectedPackage.name}</div>
-            <div className="text-xs text-slate-400">
-              {selectedPackage.amount.toLocaleString('id-ID')} {unitLabel}
-              {selectedPackage.bonus > 0 && (
-                <span className="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold text-[10px]">
-                  +{selectedPackage.bonus.toLocaleString('id-ID')} Bonus
-                </span>
-              )}
+        </div>
+
+        {/* Ringkasan Paket */}
+        <div className="flex items-center justify-between gap-3 p-3 sm:p-3.5 lg:p-4 min-[1600px]:p-5 rounded-xl bg-slate-900/60">
+          <div className="flex items-center gap-3">
+            <div className={`w-10 h-10 lg:w-11 lg:h-11 min-[1600px]:w-13 min-[1600px]:h-13 rounded-xl border flex items-center justify-center ${accentBgClass} ${accentTextClass}`}>
+              <ItemIcon className="w-5 h-5 lg:w-6 lg:h-6" />
+            </div>
+            <div>
+              <div className="text-sm sm:text-base lg:text-lg min-[1600px]:text-2xl font-extrabold text-slate-100">
+                {selectedPackage.name}
+              </div>
+              <div className="text-xs lg:text-sm min-[1600px]:text-base text-slate-400">
+                {selectedPackage.amount.toLocaleString('id-ID')} {unitLabel}
+                {selectedPackage.bonus > 0 && (
+                  <span className="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-bold text-[11px] lg:text-xs">
+                    +{selectedPackage.bonus.toLocaleString('id-ID')} Bonus
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="text-[10px] lg:text-xs uppercase tracking-wider text-slate-400 font-semibold">
+              Total
+            </div>
+            <div className="text-base sm:text-lg lg:text-xl min-[1600px]:text-3xl font-black text-emerald-400">
+              {formatIdr(selectedPackage.idrPrice)}
             </div>
           </div>
         </div>
-        <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Total</div>
-          <div className="text-base sm:text-lg font-black text-emerald-400">{formatIdr(selectedPackage.idrPrice)}</div>
-        </div>
-      </div>
 
-      {/* Pilihan Metode Pembayaran */}
-      <div className="flex flex-col gap-2">
-        <div className="text-xs font-bold text-slate-300">Pilih Metode Pembayaran</div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {PAYMENT_METHODS.map((item) => {
-            const Icon = item.icon;
-            const active = paymentType === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setPaymentType(item.id)}
-                className={`p-3 rounded-xl border text-left flex items-center justify-between gap-2.5 transition ${
-                  active
-                    ? 'border-sky-400 bg-sky-500/15 shadow-sm'
-                    : 'border-slate-800 bg-slate-950/40 hover:border-slate-600'
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <div
-                    className={`w-9 h-9 rounded-lg flex items-center justify-center ${
-                      active ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-800/80 text-slate-400'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className={`text-xs font-extrabold ${active ? 'text-white' : 'text-slate-200'}`}>
-                      {item.label}
-                    </div>
-                    <div className="text-[10px] text-slate-400">{item.subtitle}</div>
-                  </div>
-                </div>
-                <div
-                  className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                    active ? 'border-sky-400 bg-sky-400 text-slate-950' : 'border-slate-600'
-                  }`}
-                >
-                  {active && <Check className="w-3 h-3 stroke-[3]" />}
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Pilihan Bank untuk Virtual Account */}
-      {paymentType === 'bank_transfer' && (
-        <div className="flex flex-col gap-1.5">
-          <div className="text-xs font-bold text-slate-300">Pilih Bank Virtual Account</div>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
-            {BANKS.map((b) => {
-              const active = bank === b.id;
+        {/* Pilihan Metode Pembayaran */}
+        <div className="flex flex-col gap-2">
+          <div className="text-xs sm:text-sm lg:text-base min-[1600px]:text-lg font-bold text-slate-200">
+            Pilih Metode Pembayaran
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 lg:gap-2.5 min-[1600px]:gap-3.5">
+            {PAYMENT_METHODS.map((item) => {
+              const Icon = item.icon;
+              const active = paymentType === item.id;
               return (
                 <button
-                  key={b.id}
+                  key={item.id}
                   type="button"
-                  onClick={() => setBank(b.id)}
-                  className={`py-2 px-2 rounded-lg border text-xs font-extrabold text-center transition ${
+                  onClick={() => setPaymentType(item.id)}
+                  className={`p-2.5 sm:p-3 lg:p-3.5 min-[1600px]:p-4 rounded-xl border text-left flex items-center justify-between gap-2.5 transition ${
                     active
-                      ? 'border-sky-400 bg-sky-500/20 text-sky-200'
-                      : 'border-slate-800 bg-slate-950/40 text-slate-300 hover:border-slate-600'
+                      ? 'border-sky-400 bg-sky-500/15 shadow-sm'
+                      : 'border-slate-800/80 bg-slate-900/50 hover:border-slate-600'
                   }`}
                 >
-                  {b.short}
+                  <div className="flex items-center gap-2.5 lg:gap-3">
+                    <div
+                      className={`w-8 h-8 lg:w-9 lg:h-9 min-[1600px]:w-11 min-[1600px]:h-11 rounded-lg flex items-center justify-center ${
+                        active ? 'bg-sky-500/20 text-sky-300' : 'bg-slate-800/80 text-slate-400'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4 lg:w-5 lg:h-5" />
+                    </div>
+                    <div>
+                      <div className={`text-xs sm:text-sm lg:text-base min-[1600px]:text-lg font-extrabold ${active ? 'text-white' : 'text-slate-200'}`}>
+                        {item.label}
+                      </div>
+                      <div className="text-[11px] lg:text-xs min-[1600px]:text-sm text-slate-400">
+                        {item.subtitle}
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    className={`w-4 h-4 lg:w-5 lg:h-5 rounded-full border flex items-center justify-center shrink-0 ${
+                      active ? 'border-sky-400 bg-sky-400 text-slate-950' : 'border-slate-600'
+                    }`}
+                  >
+                    {active && <Check className="w-3 h-3 lg:w-3.5 lg:h-3.5 stroke-[3]" />}
+                  </div>
                 </button>
               );
             })}
           </div>
         </div>
-      )}
 
-      {errorMessage && (
-        <div className="p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200">
-          {errorMessage}
-        </div>
-      )}
+        {/* Pilihan Bank untuk Virtual Account */}
+        {paymentType === 'bank_transfer' && (
+          <div className="flex flex-col gap-1.5">
+            <div className="text-xs sm:text-sm lg:text-base font-bold text-slate-200">
+              Pilih Bank Virtual Account
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 lg:gap-2">
+              {BANKS.map((b) => {
+                const active = bank === b.id;
+                return (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setBank(b.id)}
+                    className={`py-2 lg:py-2.5 px-2.5 rounded-lg border text-xs lg:text-sm min-[1600px]:text-base font-extrabold text-center transition ${
+                      active
+                        ? 'border-sky-400 bg-sky-500/20 text-sky-200'
+                        : 'border-slate-800/80 bg-slate-900/50 text-slate-300 hover:border-slate-600'
+                    }`}
+                  >
+                    {b.short}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {errorMessage && (
+          <div className="p-2.5 lg:p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs lg:text-sm text-rose-200">
+            {errorMessage}
+          </div>
+        )}
+      </div>
 
       {/* CTA Bayar */}
-      <div className="flex flex-col gap-2 pt-1">
+      <div className="flex flex-col gap-1.5 pt-1">
         <button
           type="button"
           disabled={isSubmitting}
           onClick={() => void handleCreateCheckout()}
-          className="w-full py-3 rounded-xl text-xs sm:text-sm font-black bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 shadow-lg shadow-emerald-500/15 transition"
+          className="w-full py-2.5 sm:py-3 lg:py-3 min-[1600px]:py-3.5 rounded-xl text-xs sm:text-sm lg:text-base min-[1600px]:text-lg font-black bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 shadow-lg shadow-emerald-500/15 transition"
         >
           {isSubmitting ? 'Memproses Pembayaran...' : `Bayar Sekarang • ${formatIdr(selectedPackage.idrPrice)}`}
         </button>
-        <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+        <div className="flex items-center justify-center gap-1.5 text-[11px] lg:text-xs min-[1600px]:text-sm text-slate-400">
+          <ShieldCheck className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-emerald-400" />
           <span>Diproses aman melalui Midtrans Core API</span>
         </div>
       </div>

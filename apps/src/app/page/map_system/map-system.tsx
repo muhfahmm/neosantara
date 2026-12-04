@@ -4049,7 +4049,7 @@ export default function MapPage() {
     const [missionModalOpen, setMissionModalOpen] = useState(false);
     const [shopModalOpen, setShopModalOpen] = useState(false);
     const [shopInitialTab, setShopInitialTab] = useState<"neo" | "gems">("neo");
-    const [playerDiamonds, setPlayerDiamonds] = useState<number>(500);
+    const [playerDiamonds, setPlayerDiamonds] = useState<number>(0);
 
     // Sinkronisasi saldo diamond dari gameStateStorage saat client mounted & realtime event
     useEffect(() => {
@@ -4057,8 +4057,8 @@ export default function MapPage() {
             const loadSaveStr = sessionStorage.getItem('presiden_simulator_load_save');
             const newGameMarker = gameStateStorage.getItem('presiden_simulator_new_game');
             if (newGameMarker === '1') {
-                gameStateStorage.setItem('player_diamonds', '500');
-                setPlayerDiamonds(500);
+                gameStateStorage.setItem('player_diamonds', '0');
+                setPlayerDiamonds(0);
             }
 
             const syncDiamonds = () => {
@@ -4070,7 +4070,7 @@ export default function MapPage() {
                         return;
                     }
                 }
-                setPlayerDiamonds(500);
+                setPlayerDiamonds(0);
             };
 
             if (loadSaveStr) {
@@ -4085,24 +4085,24 @@ export default function MapPage() {
                 }
             };
 
-            const handleServerWalletUpdated = (event: Event) => {
-                const customEvent = event as CustomEvent<{ addedNeo?: number }>;
-                const addedNeo = Number(customEvent.detail?.addedNeo ?? 0);
-                if (addedNeo > 0) {
+            const handleWalletNeoClaimed = (event: Event) => {
+                const customEvent = event as CustomEvent<{ amount?: number }>;
+                const claimedAmount = Number(customEvent.detail?.amount ?? 0);
+                if (claimedAmount > 0) {
                     setCountryDetail((prev: typeof countryDetail) => {
                         if (!prev) return prev;
                         const currentAnggaran = Number(prev.anggaran) || 0;
-                        return { ...prev, anggaran: currentAnggaran + addedNeo };
+                        return { ...prev, anggaran: currentAnggaran + claimedAmount };
                     });
                 }
             };
 
             window.addEventListener('player_diamonds_updated', handleDiamondsUpdated);
-            window.addEventListener('server_wallet_updated', handleServerWalletUpdated);
+            window.addEventListener('wallet_neo_claimed', handleWalletNeoClaimed);
             window.addEventListener('storage', syncDiamonds);
             return () => {
                 window.removeEventListener('player_diamonds_updated', handleDiamondsUpdated);
-                window.removeEventListener('server_wallet_updated', handleServerWalletUpdated);
+                window.removeEventListener('wallet_neo_claimed', handleWalletNeoClaimed);
                 window.removeEventListener('storage', syncDiamonds);
             };
         }
@@ -8900,8 +8900,8 @@ export default function MapPage() {
                     clearMissionProgressData();
                     clearAchievementProgressData();
                     gameStateStorage.setItem('player_diamonds', '500');
-                    setPlayerDiamonds(500);
-                    window.dispatchEvent(new CustomEvent('player_diamonds_updated', { detail: { diamonds: 500 } }));
+                    setPlayerDiamonds(0);
+                    window.dispatchEvent(new CustomEvent('player_diamonds_updated', { detail: { diamonds: 0 } }));
                 }
 
                 if (newGameMarker === '1') {

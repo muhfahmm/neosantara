@@ -78,6 +78,8 @@ pub fn build_router(state: AppState) -> Router {
         .route("/api/shop/midtrans-notification", post(shop::midtrans_notification))
         .route("/api/shop/order/{order_id}", get(shop::get_order))
         .route("/api/shop/wallet", get(shop::get_wallet))
+        .route("/api/shop/wallet/claim-neo", post(shop::claim_neo))
+        .route("/api/shop/wallet/spend-gems", post(shop::spend_gems))
         .layer(middleware::from_fn(cors::cors_middleware))
         .with_state(state)
 }

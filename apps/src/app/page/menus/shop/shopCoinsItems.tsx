@@ -75,22 +75,16 @@ export default function ShopCoinsItems({ onBuy }: ShopCoinsItemsProps) {
   const { t, language } = useLanguage();
 
   return (
-    <div
-      className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-2.5"
-    >
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 lg:gap-3.5 min-[1600px]:gap-4">
       {COIN_PACKAGES.map((pkg) => {
         const totalNeo = pkg.neoAmount + (pkg.bonusNeo || 0);
+        const badgeText = pkg.badgeKey ? t(`side_shop.badges.${pkg.badgeKey}`) : pkg.badge;
 
         return (
           <div
             key={pkg.id}
+            className="relative flex flex-col justify-between p-2.5 sm:p-3 lg:p-3.5 min-[1600px]:p-4 rounded-xl transition hover:brightness-110"
             style={{
-              position: "relative",
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "space-between",
-              padding: "0.5rem 0.625rem",
-              borderRadius: "var(--root-radius-card, 0.5rem)",
               backgroundColor: "var(--root-color-surface)",
               border: pkg.isBestValue
                 ? "1.5px solid #F59E0B"
@@ -105,17 +99,10 @@ export default function ShopCoinsItems({ onBuy }: ShopCoinsItemsProps) {
             }}
           >
             {/* Badge */}
-            {pkg.badge && (
+            {badgeText && (
               <div
+                className="absolute -top-2 right-2.5 text-[10px] lg:text-[11px] min-[1600px]:text-xs font-black uppercase px-2 py-0.5 rounded-full"
                 style={{
-                  position: "absolute",
-                  top: "-0.45rem",
-                  right: "0.5rem",
-                  fontSize: "0.5625rem",
-                  fontWeight: 900,
-                  textTransform: "uppercase",
-                  padding: "0.1rem 0.4rem",
-                  borderRadius: "9999px",
                   backgroundColor: pkg.isBestValue
                     ? "#F59E0B"
                     : pkg.isPopular
@@ -124,53 +111,34 @@ export default function ShopCoinsItems({ onBuy }: ShopCoinsItemsProps) {
                   color: pkg.isBestValue || pkg.isPopular ? "#0F172A" : "#FFFFFF",
                 }}
               >
-                {pkg.badgeKey ? t(`side_shop.badges.${pkg.badgeKey}`) : pkg.badge}
+                {badgeText}
               </div>
             )}
 
             {/* Konten Atas: Ikon, Nama, dan Nominal */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "0.45rem" }}>
+            <div className="flex flex-col gap-2 lg:gap-2.5">
+              <div className="flex items-center gap-2 lg:gap-2.5">
                 <div
+                  className="w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10 min-[1600px]:w-11 min-[1600px]:h-11 rounded-lg flex items-center justify-center shrink-0"
                   style={{
-                    width: "1.875rem",
-                    height: "1.875rem",
-                    borderRadius: "0.45rem",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
                     backgroundColor: "color-mix(in srgb, var(--root-color-accent) 15%, transparent)",
                     border: "1px solid color-mix(in srgb, var(--root-color-accent) 30%, transparent)",
                     color: "var(--root-color-accent)",
-                    flexShrink: 0,
                   }}
                 >
-                  <Coins size={16} className="text-amber-400" />
+                  <Coins className="w-4 h-4 sm:w-5 sm:h-5 text-amber-400" />
                 </div>
-                <div style={{ minWidth: 0, flex: 1 }}>
+                <div className="min-w-0 flex-1">
                   <h3
-                    style={{
-                      fontSize: "0.75rem",
-                      fontWeight: 800,
-                      color: "var(--root-color-text)",
-                      margin: 0,
-                      whiteSpace: "nowrap",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      lineHeight: 1.2,
-                    }}
+                    className="text-xs sm:text-sm lg:text-base min-[1600px]:text-lg font-extrabold truncate leading-tight m-0"
+                    style={{ color: "var(--root-color-text)" }}
                     title={t(`side_shop.coinPackages.${pkg.nameKey}`)}
                   >
                     {t(`side_shop.coinPackages.${pkg.nameKey}`)}
                   </h3>
                   <span
-                    style={{
-                      fontSize: "0.5625rem",
-                      color: "var(--root-color-subtle)",
-                      fontWeight: 600,
-                      lineHeight: 1.1,
-                      display: "block",
-                    }}
+                    className="text-[10px] sm:text-xs lg:text-xs min-[1600px]:text-sm font-semibold block leading-tight mt-0.5"
+                    style={{ color: "var(--root-color-subtle)" }}
                   >
                     {t("side_shop.neoBalance")}
                   </span>
@@ -179,33 +147,21 @@ export default function ShopCoinsItems({ onBuy }: ShopCoinsItemsProps) {
 
               {/* Nominal Angka Utama */}
               <div
+                className="flex items-baseline justify-between px-2.5 py-1.5 lg:px-3 lg:py-2 rounded-lg"
                 style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  justifyContent: "space-between",
-                  padding: "0.25rem 0.45rem",
-                  borderRadius: "0.45rem",
                   backgroundColor: "var(--root-color-canvas)",
                   border: "1px solid color-mix(in srgb, var(--root-color-accent) 15%, transparent)",
                 }}
               >
                 <span
-                  style={{
-                    fontSize: "0.75rem",
-                    fontWeight: 800,
-                    color: "var(--root-color-accent)",
-                    letterSpacing: "-0.01em",
-                  }}
+                  className="text-sm sm:text-base lg:text-lg min-[1600px]:text-xl font-extrabold tracking-tight"
+                  style={{ color: "var(--root-color-accent)" }}
                 >
                   +{totalNeo.toLocaleString(language)}
                 </span>
                 <span
-                  style={{
-                    fontSize: "0.5rem",
-                    fontWeight: 700,
-                    color: "var(--root-color-subtle)",
-                    letterSpacing: "0.02em",
-                  }}
+                  className="text-[10px] sm:text-xs font-bold tracking-wide"
+                  style={{ color: "var(--root-color-subtle)" }}
                 >
                   NEO
                 </span>
@@ -214,28 +170,19 @@ export default function ShopCoinsItems({ onBuy }: ShopCoinsItemsProps) {
 
             {/* Tombol Pembelian */}
             <div
+              className="mt-2.5 pt-2 lg:mt-3 lg:pt-2.5"
               style={{
-                marginTop: "0.5rem",
-                paddingTop: "0.45rem",
                 borderTop: "1px solid color-mix(in srgb, var(--root-color-accent) 12%, transparent)",
               }}
             >
               <button
                 type="button"
                 onClick={() => onBuy?.(pkg)}
+                className="flex items-center justify-center w-full py-1.5 sm:py-2 lg:py-2 min-[1600px]:py-2.5 px-2.5 rounded-lg text-xs sm:text-sm lg:text-base min-[1600px]:text-lg font-black cursor-pointer transition hover:brightness-110"
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "100%",
-                  padding: "0.375rem 0.5rem",
-                  borderRadius: "0.45rem",
                   backgroundColor: "var(--root-color-accent)",
                   border: "1px solid var(--root-color-accent)",
                   color: "#0F172A",
-                  fontSize: "0.6875rem",
-                  fontWeight: 900,
-                  cursor: "pointer",
                 }}
               >
                 Rp {pkg.idrPrice.toLocaleString("id-ID")}

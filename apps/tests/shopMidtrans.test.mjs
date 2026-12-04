@@ -162,3 +162,65 @@ test('MIDTRANS_SERVER_KEY tidak pernah direferensikan di kode klien shop', () =>
     assert.equal(content.includes('NEXT_PUBLIC_MIDTRANS_SERVER_KEY'), false, `NEXT_PUBLIC_MIDTRANS_SERVER_KEY ditemukan di ${file}`);
   }
 });
+
+function claimNeo(db, uid, amount, claimId) {
+  const now = new Date().toISOString();
+  const key = `claim:${claimId}`;
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const existing = db.prepare('SELECT uid, delta FROM wallet_ledger WHERE order_id = ?').get(key);
+    if (existing) {
+      db.exec('COMMIT');
+      return { ok: existing.uid === uid, creditedNow: false, alreadyClaimed: true };
+    }
+    const upd = db.prepare('UPDATE wallets SET neo = neo - ?, updated_at = ? WHERE uid = ? AND neo >= ?')
+      .run(amount, now, uid, amount);
+    if (Number(upd.changes) === 0) {
+      db.exec('COMMIT');
+      return { ok: false, creditedNow: false, insufficient: true };
+    }
+    db.prepare('INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at) VALUES (?, ?, ?, ?, ?)')
+      .run(uid, key, 'neo', -amount, now);
+    db.exec('COMMIT');
+    return { ok: true, creditedNow: true, alreadyClaimed: false };
+  } catch (err) {
+    db.exec('ROLLBACK');
+    throw err;
+  }
+}
+
+test('Claim NEO idempoten: claimId sama 3x hanya memotong wallets.neo tepat 1x', () => {
+  const db = createInMemoryShopDb();
+  const now = new Date().toISOString();
+  db.prepare('INSERT INTO wallets (uid, neo, gems, updated_at) VALUES (?, ?, ?, ?)').run('uid_a', 500000, 100, now);
+
+  const r1 = claimNeo(db, 'uid_a', 200000, 'claim-same-01');
+  const r2 = claimNeo(db, 'uid_a', 200000, 'claim-same-01');
+  const r3 = claimNeo(db, 'uid_a', 200000, 'claim-same-01');
+
+  assert.equal(r1.creditedNow, true);
+  assert.equal(r2.creditedNow, false);
+  assert.equal(r2.alreadyClaimed, true);
+  assert.equal(r3.creditedNow, false);
+
+  const w = db.prepare('SELECT neo, gems FROM wallets WHERE uid = ?').get('uid_a');
+  assert.equal(w.neo, 300000);
+  assert.equal(w.gems, 100);
+});
+
+test('Claim paralel 10x untuk saldo tipis hanya 1x berhasil dan saldo tidak pernah negatif', () => {
+  const db = createInMemoryShopDb();
+  const now = new Date().toISOString();
+  db.prepare('INSERT INTO wallets (uid, neo, gems, updated_at) VALUES (?, ?, ?, ?)').run('uid_b', 100000, 0, now);
+
+  let successCount = 0;
+  for (let i = 0; i < 10; i++) {
+    const res = claimNeo(db, 'uid_b', 80000, `claim-burst-${i}`);
+    if (res.creditedNow) successCount++;
+  }
+
+  assert.equal(successCount, 1);
+  const w = db.prepare('SELECT neo FROM wallets WHERE uid = ?').get('uid_b');
+  assert.equal(w.neo, 20000);
+  assert.ok(w.neo >= 0);
+});

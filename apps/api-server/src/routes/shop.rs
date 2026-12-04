@@ -707,3 +707,348 @@ pub async fn get_wallet(State(state): State<AppState>, headers: HeaderMap) -> Re
         }),
     )
 }
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ClaimNeoBody {
+    amount: i64,
+    claim_id: String,
+    #[serde(default)]
+    save_id: Option<String>,
+}
+
+pub async fn claim_neo(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<ClaimNeoBody>,
+) -> Response {
+    let _ = &body.save_id;
+    let uid = match auth::require_user(&state, &headers).await {
+        Ok(uid) => uid,
+        Err(resp) => return resp,
+    };
+
+    let claim_id = body.claim_id.trim();
+    if body.amount <= 0 || body.amount > 1_000_000_000 || claim_id.len() < 4 || claim_id.len() > 128 {
+        return no_store_json(
+            StatusCode::BAD_REQUEST,
+            json!({ "error": "Permintaan pencairan NEO tidak valid." }),
+        );
+    }
+
+    if ensure_shop_schema(&state.db).await.is_err() {
+        return no_store_json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": "Database shop tidak siap." }),
+        );
+    }
+
+    let now_iso = Utc::now().to_rfc3339();
+    let ledger_key = format!("claim:{claim_id}");
+
+    let Ok(mut tx) = state.db.begin().await else {
+        return no_store_json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": "Gagal memulai transaksi." }),
+        );
+    };
+
+    let _ = sqlx::query("INSERT OR IGNORE INTO wallets (uid, neo, gems, updated_at) VALUES (?, 0, 0, ?)")
+        .bind(&uid)
+        .bind(&now_iso)
+        .execute(&mut *tx)
+        .await;
+
+    let existing = sqlx::query("SELECT uid, delta FROM wallet_ledger WHERE order_id = ?")
+        .bind(&ledger_key)
+        .fetch_optional(&mut *tx)
+        .await
+        .ok()
+        .flatten();
+
+    if let Some(row) = existing {
+        let owner: String = row.try_get("uid").unwrap_or_default();
+        let delta: i64 = row.try_get("delta").unwrap_or(0);
+        let wallet_row = sqlx::query("SELECT neo, gems, updated_at FROM wallets WHERE uid = ?")
+            .bind(&uid)
+            .fetch_optional(&mut *tx)
+            .await
+            .ok()
+            .flatten();
+        let _ = tx.commit().await;
+        if owner != uid {
+            return no_store_json(StatusCode::FORBIDDEN, json!({ "error": "Claim ID tidak valid." }));
+        }
+        let (neo, gems, updated_at) = wallet_row
+            .map(|r| (
+                r.try_get::<i64, _>("neo").unwrap_or(0),
+                r.try_get::<i64, _>("gems").unwrap_or(0),
+                r.try_get::<String, _>("updated_at").unwrap_or_else(|_| now_iso.clone()),
+            ))
+            .unwrap_or((0, 0, now_iso));
+        return no_store_json(
+            StatusCode::OK,
+            json!({
+                "creditedNow": false,
+                "alreadyClaimed": true,
+                "claimedAmount": delta.abs(),
+                "wallet": { "uid": uid, "neo": neo, "gems": gems, "updatedAt": updated_at }
+            }),
+        );
+    }
+
+    let deduct = sqlx::query("UPDATE wallets SET neo = neo - ?, updated_at = ? WHERE uid = ? AND neo >= ?")
+        .bind(body.amount)
+        .bind(&now_iso)
+        .bind(&uid)
+        .bind(body.amount)
+        .execute(&mut *tx)
+        .await;
+
+    let rows_affected = deduct.map(|r| r.rows_affected()).unwrap_or(0);
+    if rows_affected == 0 {
+        let wallet_row = sqlx::query("SELECT neo, gems, updated_at FROM wallets WHERE uid = ?")
+            .bind(&uid)
+            .fetch_optional(&mut *tx)
+            .await
+            .ok()
+            .flatten();
+        let _ = tx.commit().await;
+        let (neo, gems, updated_at) = wallet_row
+            .map(|r| (
+                r.try_get::<i64, _>("neo").unwrap_or(0),
+                r.try_get::<i64, _>("gems").unwrap_or(0),
+                r.try_get::<String, _>("updated_at").unwrap_or_else(|_| now_iso.clone()),
+            ))
+            .unwrap_or((0, 0, now_iso));
+        return no_store_json(
+            StatusCode::CONFLICT,
+            json!({
+                "error": "Saldo NEO di Dompet Akun tidak mencukupi.",
+                "wallet": { "uid": uid, "neo": neo, "gems": gems, "updatedAt": updated_at }
+            }),
+        );
+    }
+
+    let ledger_ok = sqlx::query(
+        "INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at) VALUES (?, ?, 'neo', ?, ?)",
+    )
+    .bind(&uid)
+    .bind(&ledger_key)
+    .bind(-body.amount)
+    .bind(&now_iso)
+    .execute(&mut *tx)
+    .await
+    .is_ok();
+
+    if !ledger_ok {
+        let _ = tx.rollback().await;
+        return no_store_json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": "Gagal mencatat ledger pencairan." }),
+        );
+    }
+
+    let wallet_row = sqlx::query("SELECT neo, gems, updated_at FROM wallets WHERE uid = ?")
+        .bind(&uid)
+        .fetch_optional(&mut *tx)
+        .await
+        .ok()
+        .flatten();
+
+    if tx.commit().await.is_err() {
+        return no_store_json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": "Gagal menyelesaikan transaksi pencairan." }),
+        );
+    }
+
+    let (neo, gems, updated_at) = wallet_row
+        .map(|r| (
+            r.try_get::<i64, _>("neo").unwrap_or(0),
+            r.try_get::<i64, _>("gems").unwrap_or(0),
+            r.try_get::<String, _>("updated_at").unwrap_or_else(|_| now_iso.clone()),
+        ))
+        .unwrap_or((0, 0, now_iso));
+
+    no_store_json(
+        StatusCode::OK,
+        json!({
+            "creditedNow": true,
+            "alreadyClaimed": false,
+            "claimedAmount": body.amount,
+            "wallet": { "uid": uid, "neo": neo, "gems": gems, "updatedAt": updated_at }
+        }),
+    )
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct SpendGemsBody {
+    amount: i64,
+    spend_id: String,
+}
+
+pub async fn spend_gems(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    Json(body): Json<SpendGemsBody>,
+) -> Response {
+    let uid = match auth::require_user(&state, &headers).await {
+        Ok(uid) => uid,
+        Err(resp) => return resp,
+    };
+
+    let spend_id = body.spend_id.trim();
+    if body.amount <= 0 || body.amount > 10_000_000 || spend_id.len() < 4 || spend_id.len() > 128 {
+        return no_store_json(
+            StatusCode::BAD_REQUEST,
+            json!({ "error": "Permintaan pemakaian Gems tidak valid." }),
+        );
+    }
+
+    if ensure_shop_schema(&state.db).await.is_err() {
+        return no_store_json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": "Database shop tidak siap." }),
+        );
+    }
+
+    let now_iso = Utc::now().to_rfc3339();
+    let ledger_key = format!("spend:{spend_id}");
+
+    let Ok(mut tx) = state.db.begin().await else {
+        return no_store_json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": "Gagal memulai transaksi." }),
+        );
+    };
+
+    let _ = sqlx::query("INSERT OR IGNORE INTO wallets (uid, neo, gems, updated_at) VALUES (?, 0, 0, ?)")
+        .bind(&uid)
+        .bind(&now_iso)
+        .execute(&mut *tx)
+        .await;
+
+    let existing = sqlx::query("SELECT uid, delta FROM wallet_ledger WHERE order_id = ?")
+        .bind(&ledger_key)
+        .fetch_optional(&mut *tx)
+        .await
+        .ok()
+        .flatten();
+
+    if let Some(row) = existing {
+        let owner: String = row.try_get("uid").unwrap_or_default();
+        let delta: i64 = row.try_get("delta").unwrap_or(0);
+        let wallet_row = sqlx::query("SELECT neo, gems, updated_at FROM wallets WHERE uid = ?")
+            .bind(&uid)
+            .fetch_optional(&mut *tx)
+            .await
+            .ok()
+            .flatten();
+        let _ = tx.commit().await;
+        if owner != uid {
+            return no_store_json(StatusCode::FORBIDDEN, json!({ "error": "Spend ID tidak valid." }));
+        }
+        let (neo, gems, updated_at) = wallet_row
+            .map(|r| (
+                r.try_get::<i64, _>("neo").unwrap_or(0),
+                r.try_get::<i64, _>("gems").unwrap_or(0),
+                r.try_get::<String, _>("updated_at").unwrap_or_else(|_| now_iso.clone()),
+            ))
+            .unwrap_or((0, 0, now_iso));
+        return no_store_json(
+            StatusCode::OK,
+            json!({
+                "spentNow": false,
+                "alreadySpent": true,
+                "spentAmount": delta.abs(),
+                "wallet": { "uid": uid, "neo": neo, "gems": gems, "updatedAt": updated_at }
+            }),
+        );
+    }
+
+    let deduct = sqlx::query("UPDATE wallets SET gems = gems - ?, updated_at = ? WHERE uid = ? AND gems >= ?")
+        .bind(body.amount)
+        .bind(&now_iso)
+        .bind(&uid)
+        .bind(body.amount)
+        .execute(&mut *tx)
+        .await;
+
+    let rows_affected = deduct.map(|r| r.rows_affected()).unwrap_or(0);
+    if rows_affected == 0 {
+        let wallet_row = sqlx::query("SELECT neo, gems, updated_at FROM wallets WHERE uid = ?")
+            .bind(&uid)
+            .fetch_optional(&mut *tx)
+            .await
+            .ok()
+            .flatten();
+        let _ = tx.commit().await;
+        let (neo, gems, updated_at) = wallet_row
+            .map(|r| (
+                r.try_get::<i64, _>("neo").unwrap_or(0),
+                r.try_get::<i64, _>("gems").unwrap_or(0),
+                r.try_get::<String, _>("updated_at").unwrap_or_else(|_| now_iso.clone()),
+            ))
+            .unwrap_or((0, 0, now_iso));
+        return no_store_json(
+            StatusCode::CONFLICT,
+            json!({
+                "error": "Saldo Gems di Dompet Akun tidak mencukupi.",
+                "wallet": { "uid": uid, "neo": neo, "gems": gems, "updatedAt": updated_at }
+            }),
+        );
+    }
+
+    let ledger_ok = sqlx::query(
+        "INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at) VALUES (?, ?, 'gems', ?, ?)",
+    )
+    .bind(&uid)
+    .bind(&ledger_key)
+    .bind(-body.amount)
+    .bind(&now_iso)
+    .execute(&mut *tx)
+    .await
+    .is_ok();
+
+    if !ledger_ok {
+        let _ = tx.rollback().await;
+        return no_store_json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": "Gagal mencatat ledger pemakaian Gems." }),
+        );
+    }
+
+    let wallet_row = sqlx::query("SELECT neo, gems, updated_at FROM wallets WHERE uid = ?")
+        .bind(&uid)
+        .fetch_optional(&mut *tx)
+        .await
+        .ok()
+        .flatten();
+
+    if tx.commit().await.is_err() {
+        return no_store_json(
+            StatusCode::INTERNAL_SERVER_ERROR,
+            json!({ "error": "Gagal menyelesaikan transaksi Gems." }),
+        );
+    }
+
+    let (neo, gems, updated_at) = wallet_row
+        .map(|r| (
+            r.try_get::<i64, _>("neo").unwrap_or(0),
+            r.try_get::<i64, _>("gems").unwrap_or(0),
+            r.try_get::<String, _>("updated_at").unwrap_or_else(|_| now_iso.clone()),
+        ))
+        .unwrap_or((0, 0, now_iso));
+
+    no_store_json(
+        StatusCode::OK,
+        json!({
+            "spentNow": true,
+            "alreadySpent": false,
+            "spentAmount": body.amount,
+            "wallet": { "uid": uid, "neo": neo, "gems": gems, "updatedAt": updated_at }
+        }),
+    )
+}

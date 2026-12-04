@@ -11,6 +11,22 @@ export interface ServerWalletBalance {
   updatedAt: string;
 }
 
+export interface ClaimNeoResponse {
+  creditedNow: boolean;
+  alreadyClaimed: boolean;
+  claimedAmount: number;
+  wallet: ServerWalletBalance;
+  error?: string;
+}
+
+export interface SpendGemsResponse {
+  spentNow: boolean;
+  alreadySpent: boolean;
+  spentAmount: number;
+  wallet: ServerWalletBalance;
+  error?: string;
+}
+
 const WALLET_NEO_KEY = 'server_wallet_neo';
 const WALLET_GEMS_KEY = 'server_wallet_gems';
 
@@ -20,9 +36,23 @@ export function getCachedServerWallet(): { neo: number; gems: number } {
   return { neo, gems };
 }
 
+function persistWalletSnapshot(wallet: ServerWalletBalance): void {
+  gameStateStorage.setItem(WALLET_NEO_KEY, String(Math.max(0, Math.floor(wallet.neo))));
+  gameStateStorage.setItem(WALLET_GEMS_KEY, String(Math.max(0, Math.floor(wallet.gems))));
+}
+
+function createClientIdempotencyKey(prefix: string): string {
+  const rand =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+      : Math.random().toString(36).slice(2, 14);
+  return `${prefix}-${Date.now().toString(36)}-${rand}`;
+}
+
 /**
- * Satu-satunya titik sinkronisasi saldo premium (NEO & Gems hasil top up) dari server ke state game.
- * Saldo premium selalu diambil dari server wallet per uid sehingga memuat save lama tidak menghapusnya.
+ * Sinkronisasi saldo Dompet Akun (wallets.neo & wallets.gems) dari server.
+ * Model Opsi A: NEO top up tetap berada di Dompet Akun sampai pemain mencairkannya ke Kas Negara.
+ * Gems bersifat permanen per akun Google (uid).
  */
 export async function syncServerWalletToGame(): Promise<ServerWalletBalance | null> {
   try {
@@ -45,15 +75,11 @@ export async function syncServerWalletToGame(): Promise<ServerWalletBalance | nu
     };
 
     const prevGems = Number.parseInt(gameStateStorage.getItem(WALLET_GEMS_KEY) || '0', 10) || 0;
-    const prevNeo = Number.parseInt(gameStateStorage.getItem(WALLET_NEO_KEY) || '0', 10) || 0;
+    persistWalletSnapshot(wallet);
 
-    gameStateStorage.setItem(WALLET_NEO_KEY, String(wallet.neo));
-    gameStateStorage.setItem(WALLET_GEMS_KEY, String(wallet.gems));
-
-    // Tambahkan selisih Gems baru ke tampilan player_diamonds agar tidak menimpa saldo lokal
     const addedGems = Math.max(0, wallet.gems - prevGems);
     if (addedGems > 0) {
-      const currentLocal = Number.parseInt(gameStateStorage.getItem('player_diamonds') || '500', 10) || 0;
+      const currentLocal = Number.parseInt(gameStateStorage.getItem('player_diamonds') || '0', 10) || 0;
       const nextDiamonds = currentLocal + addedGems;
       gameStateStorage.setItem('player_diamonds', String(nextDiamonds));
       if (typeof window !== 'undefined') {
@@ -68,11 +94,7 @@ export async function syncServerWalletToGame(): Promise<ServerWalletBalance | nu
     if (typeof window !== 'undefined') {
       window.dispatchEvent(
         new CustomEvent('server_wallet_updated', {
-          detail: {
-            wallet,
-            addedNeo: Math.max(0, wallet.neo - prevNeo),
-            addedGems,
-          },
+          detail: { wallet },
         }),
       );
     }
@@ -81,4 +103,90 @@ export async function syncServerWalletToGame(): Promise<ServerWalletBalance | nu
   } catch {
     return null;
   }
+}
+
+/**
+ * Mencairkan NEO dari Dompet Akun (wallets.neo) ke Kas Negara sesi aktif secara atomik & idempoten.
+ */
+export async function claimNeoToTreasury(
+  amount: number,
+  options?: { claimId?: string; saveId?: string },
+): Promise<ClaimNeoResponse> {
+  const cleanAmount = Math.floor(amount);
+  if (!Number.isFinite(cleanAmount) || cleanAmount <= 0) {
+    throw new Error('Jumlah NEO yang dicairkan harus lebih dari 0.');
+  }
+
+  const claimId = options?.claimId || createClientIdempotencyKey('claim');
+  const payload = options?.saveId
+    ? { amount: cleanAmount, claimId, saveId: options.saveId }
+    : { amount: cleanAmount, claimId };
+
+  const response = await fetchWithFirebaseAuth(resolveApiUrl('/api/shop/wallet/claim-neo'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+    cache: 'no-store',
+  });
+
+  const data = (await response.json().catch(() => ({}))) as Partial<ClaimNeoResponse>;
+  if (data.wallet) {
+    persistWalletSnapshot(data.wallet);
+  }
+  if (!response.ok || !data.wallet) {
+    throw new Error(data.error || 'Gagal mencairkan NEO ke Kas Negara.');
+  }
+
+  const result: ClaimNeoResponse = {
+    creditedNow: Boolean(data.creditedNow),
+    alreadyClaimed: Boolean(data.alreadyClaimed),
+    claimedAmount: Number(data.claimedAmount ?? 0),
+    wallet: data.wallet,
+  };
+
+  if (result.creditedNow && result.claimedAmount > 0 && typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent('wallet_neo_claimed', {
+        detail: { amount: result.claimedAmount, claimId, wallet: result.wallet },
+      }),
+    );
+  }
+
+  return result;
+}
+
+/**
+ * Memotong Gems dari Dompet Akun (wallets.gems) secara atomik & idempoten di server.
+ */
+export async function spendGemsFromServer(
+  amount: number,
+  spendId?: string,
+): Promise<SpendGemsResponse> {
+  const cleanAmount = Math.floor(amount);
+  if (!Number.isFinite(cleanAmount) || cleanAmount <= 0) {
+    throw new Error('Jumlah Gems harus lebih dari 0.');
+  }
+
+  const id = spendId || createClientIdempotencyKey('spend');
+  const response = await fetchWithFirebaseAuth(resolveApiUrl('/api/shop/wallet/spend-gems'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ amount: cleanAmount, spendId: id }),
+    cache: 'no-store',
+  });
+
+  const data = (await response.json().catch(() => ({}))) as Partial<SpendGemsResponse>;
+  if (data.wallet) {
+    persistWalletSnapshot(data.wallet);
+  }
+  if (!response.ok || !data.wallet) {
+    throw new Error(data.error || 'Gagal memotong saldo Gems.');
+  }
+
+  return {
+    spentNow: Boolean(data.spentNow),
+    alreadySpent: Boolean(data.alreadySpent),
+    spentAmount: Number(data.spentAmount ?? 0),
+    wallet: data.wallet,
+  };
 }

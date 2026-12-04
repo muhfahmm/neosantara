@@ -245,3 +245,184 @@ export function creditOrderAtomically(orderId: string, finalStatus: string): { c
     throw error;
   }
 }
+
+export interface ClaimNeoResult {
+  ok: boolean;
+  creditedNow: boolean;
+  alreadyClaimed?: boolean;
+  insufficientBalance?: boolean;
+  claimedAmount: number;
+  wallet: WalletRecord;
+}
+
+/**
+ * Mencairkan NEO dari wallets.neo (Dompet Akun) ke Kas Negara sesi aktif secara atomik & idempoten.
+ * Menggunakan UNIQUE order_id = 'claim:<claimId>' pada wallet_ledger.
+ */
+export function claimNeoFromWalletAtomically(params: {
+  uid: string;
+  amount: number;
+  claimId: string;
+}): ClaimNeoResult {
+  ensureShopSchema();
+  const db = getSqliteDb();
+  const now = new Date().toISOString();
+  const ledgerKey = `claim:${params.claimId}`;
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.prepare(`INSERT OR IGNORE INTO wallets (uid, neo, gems, updated_at) VALUES (?, 0, 0, ?)`).run(
+      params.uid,
+      now,
+    );
+
+    const existingLedger = db
+      .prepare(`SELECT uid, delta FROM wallet_ledger WHERE order_id = ?`)
+      .get(ledgerKey) as { uid?: string; delta?: number } | undefined;
+
+    if (existingLedger) {
+      const wallet = db
+        .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)
+        .get(params.uid) as unknown as WalletRecord;
+      db.exec('COMMIT');
+      if (existingLedger.uid !== params.uid) {
+        return { ok: false, creditedNow: false, claimedAmount: 0, wallet };
+      }
+      return {
+        ok: true,
+        creditedNow: false,
+        alreadyClaimed: true,
+        claimedAmount: Math.abs(Number(existingLedger.delta ?? 0)),
+        wallet,
+      };
+    }
+
+    const deduct = db
+      .prepare(`UPDATE wallets SET neo = neo - ?, updated_at = ? WHERE uid = ? AND neo >= ?`)
+      .run(params.amount, now, params.uid, params.amount);
+
+    if (Number(deduct.changes ?? 0) === 0) {
+      const wallet = db
+        .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)
+        .get(params.uid) as unknown as WalletRecord;
+      db.exec('COMMIT');
+      return {
+        ok: false,
+        creditedNow: false,
+        insufficientBalance: true,
+        claimedAmount: 0,
+        wallet,
+      };
+    }
+
+    db.prepare(
+      `INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at)
+       VALUES (?, ?, 'neo', ?, ?)`,
+    ).run(params.uid, ledgerKey, -params.amount, now);
+
+    const wallet = db
+      .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)
+      .get(params.uid) as unknown as WalletRecord;
+
+    db.exec('COMMIT');
+    return {
+      ok: true,
+      creditedNow: true,
+      claimedAmount: params.amount,
+      wallet,
+    };
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
+export interface SpendGemsResult {
+  ok: boolean;
+  spentNow: boolean;
+  alreadySpent?: boolean;
+  insufficientBalance?: boolean;
+  spentAmount: number;
+  wallet: WalletRecord;
+}
+
+/**
+ * Memotong Gems dari wallets.gems secara atomik & idempoten di server (UNIQUE spend:<spendId>).
+ */
+export function spendGemsFromWalletAtomically(params: {
+  uid: string;
+  amount: number;
+  spendId: string;
+}): SpendGemsResult {
+  ensureShopSchema();
+  const db = getSqliteDb();
+  const now = new Date().toISOString();
+  const ledgerKey = `spend:${params.spendId}`;
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.prepare(`INSERT OR IGNORE INTO wallets (uid, neo, gems, updated_at) VALUES (?, 0, 0, ?)`).run(
+      params.uid,
+      now,
+    );
+
+    const existingLedger = db
+      .prepare(`SELECT uid, delta FROM wallet_ledger WHERE order_id = ?`)
+      .get(ledgerKey) as { uid?: string; delta?: number } | undefined;
+
+    if (existingLedger) {
+      const wallet = db
+        .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)
+        .get(params.uid) as unknown as WalletRecord;
+      db.exec('COMMIT');
+      if (existingLedger.uid !== params.uid) {
+        return { ok: false, spentNow: false, spentAmount: 0, wallet };
+      }
+      return {
+        ok: true,
+        spentNow: false,
+        alreadySpent: true,
+        spentAmount: Math.abs(Number(existingLedger.delta ?? 0)),
+        wallet,
+      };
+    }
+
+    const deduct = db
+      .prepare(`UPDATE wallets SET gems = gems - ?, updated_at = ? WHERE uid = ? AND gems >= ?`)
+      .run(params.amount, now, params.uid, params.amount);
+
+    if (Number(deduct.changes ?? 0) === 0) {
+      const wallet = db
+        .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)
+        .get(params.uid) as unknown as WalletRecord;
+      db.exec('COMMIT');
+      return {
+        ok: false,
+        spentNow: false,
+        insufficientBalance: true,
+        spentAmount: 0,
+        wallet,
+      };
+    }
+
+    db.prepare(
+      `INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at)
+       VALUES (?, ?, 'gems', ?, ?)`,
+    ).run(params.uid, ledgerKey, -params.amount, now);
+
+    const wallet = db
+      .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)
+      .get(params.uid) as unknown as WalletRecord;
+
+    db.exec('COMMIT');
+    return {
+      ok: true,
+      spentNow: true,
+      spentAmount: params.amount,
+      wallet,
+    };
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}

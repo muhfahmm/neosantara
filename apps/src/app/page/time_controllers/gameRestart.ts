@@ -62,8 +62,9 @@ export async function handleGameRestart(options: RestartOptions): Promise<void> 
     if (typeof window !== 'undefined') {
         try {
             gameStateStorage.clearGameProgress();
-            gameStateStorage.setItem('player_diamonds', '500');
+            gameStateStorage.setItem('player_diamonds', '0');
             gameStateStorage.setItem('neosantara_player_xp', '0');
+            window.dispatchEvent(new CustomEvent('player_diamonds_updated', { detail: { diamonds: 0 } }));
         } catch (error) {
             console.error('Gagal membersihkan atau menginisialisasi storage progres game:', error);
         }

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { ShoppingBag, Coins, Gem, Crown, Tag, PlaySquare } from "lucide-react";
+import { ShoppingBag, Coins, Gem, Crown, Tag, PlaySquare, CreditCard } from "lucide-react";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
@@ -13,7 +13,7 @@ import PremiumItems from "./premiumItems";
 import DiscountItems from "./discountItems";
 import AdMenu from "./adMenu";
 import ShopPaymentFlow, { type SelectedShopPackage } from "./ShopPaymentFlow";
-import { getCachedServerWallet, syncServerWalletToGame } from "./shopWalletSync";
+import { getCachedServerWallet, syncServerWalletToGame, claimNeoToTreasury } from "./shopWalletSync";
 
 type ShopTabType = "neo" | "gems" | "premium" | "discount" | "ads";
 
@@ -32,6 +32,7 @@ export default function ShopModal({
   onClose,
   onClick,
   isMenuButtonHidden = false,
+  countryDetail,
   initialTab = "neo",
 }: ShopModalProps) {
   const { t } = useLanguage();
@@ -39,6 +40,10 @@ export default function ShopModal({
   const [mounted, setMounted] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<SelectedShopPackage | null>(null);
   const [walletBalance, setWalletBalance] = useState<{ neo: number; gems: number }>({ neo: 0, gems: 0 });
+  const [isClaimPanelOpen, setIsClaimPanelOpen] = useState(false);
+  const [claimAmountInput, setClaimAmountInput] = useState("");
+  const [isClaiming, setIsClaiming] = useState(false);
+  const [claimFeedback, setClaimFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -48,12 +53,46 @@ export default function ShopModal({
     if (isOpen) {
       setActiveTab(initialTab);
       setSelectedPackage(null);
+      setIsClaimPanelOpen(false);
+      setClaimFeedback(null);
       setWalletBalance(getCachedServerWallet());
       void syncServerWalletToGame().then((w) => {
         if (w) setWalletBalance({ neo: w.neo, gems: w.gems });
       });
     }
   }, [isOpen, initialTab]);
+
+  const handleClaimNeo = async () => {
+    if (isClaiming) return;
+    const parsed = Number.parseInt(claimAmountInput.replace(/[^0-9]/g, ""), 10);
+    if (!Number.isFinite(parsed) || parsed <= 0) {
+      setClaimFeedback({ type: "err", text: "Masukkan jumlah NEO yang valid." });
+      return;
+    }
+    if (parsed > walletBalance.neo) {
+      setClaimFeedback({ type: "err", text: "Jumlah melebihi saldo NEO di Dompet Akun." });
+      return;
+    }
+    setIsClaiming(true);
+    setClaimFeedback(null);
+    try {
+      const res = await claimNeoToTreasury(parsed);
+      setWalletBalance({ neo: res.wallet.neo, gems: res.wallet.gems });
+      setClaimAmountInput("");
+      setIsClaimPanelOpen(false);
+      setClaimFeedback({
+        type: "ok",
+        text: `${res.claimedAmount.toLocaleString("id-ID")} NEO berhasil dicairkan ke Kas Negara. Jangan lupa simpan sesi game Anda.`,
+      });
+    } catch (err) {
+      setClaimFeedback({
+        type: "err",
+        text: err instanceof Error ? err.message : "Gagal mencairkan NEO.",
+      });
+    } finally {
+      setIsClaiming(false);
+    }
+  };
 
   const handleSelectCoinPackage = (pkg: CoinShopPackage) => {
     setSelectedPackage({
@@ -102,8 +141,8 @@ export default function ShopModal({
         document.body
       )}
 
-      {/* Modal Halaman Shop */}
-      {isOpen && mounted && typeof document !== "undefined" && createPortal(
+      {/* Modal Halaman Shop (sembunyikan otomatis saat modal konfirmasi top up terbuka) */}
+      {isOpen && !selectedPackage && mounted && typeof document !== "undefined" && createPortal(
         <NotebookModalWrapper onClose={onClose} zIndexClass="z-[100000]">
           <div className="root-modal-util-b74379da23 font-sans w-full h-full flex flex-col min-h-0 pointer-events-auto">
             {/* Header Modal */}
@@ -236,31 +275,125 @@ export default function ShopModal({
 
               {/* Area Konten Tab Aktif */}
               <div className="w-full">
-                {selectedPackage ? (
-                  <ShopPaymentFlow
-                    selectedPackage={selectedPackage}
-                    onBack={() => setSelectedPackage(null)}
-                    onWalletSynced={() => setWalletBalance(getCachedServerWallet())}
-                  />
-                ) : (
-                  <>
-                    {(walletBalance.neo > 0 || walletBalance.gems > 0) && (
-                      <div className="mb-2.5 px-3 py-1.5 rounded-lg bg-slate-800/60 border border-slate-700/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-200">
-                        <span className="font-semibold text-slate-400">Dompet Top Up Akun:</span>
-                        <div className="flex items-center gap-3 font-bold">
-                          <span className="text-amber-300">{walletBalance.neo.toLocaleString("id-ID")} NEO</span>
-                          <span className="text-sky-300">{walletBalance.gems.toLocaleString("id-ID")} Gems</span>
-                        </div>
+                {/* Bar Dompet Akun vs Kas Negara (Model Opsi A) */}
+                <div className="mb-3 p-2.5 sm:p-3 rounded-xl bg-slate-900/70 border border-slate-700/60 flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs lg:text-sm">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="font-bold text-slate-400">Dompet Akun:</span>
+                      <span className="font-extrabold text-amber-300">{walletBalance.neo.toLocaleString("id-ID")} NEO</span>
+                      <span className="font-extrabold text-sky-300">{walletBalance.gems.toLocaleString("id-ID")} Gems</span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <span className="text-slate-400">
+                        Kas Negara:{" "}
+                        <strong className="text-emerald-300">
+                          {Math.floor(Number(countryDetail?.anggaran ?? 0)).toLocaleString("id-ID")} NEO
+                        </strong>
+                      </span>
+                      {walletBalance.neo > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsClaimPanelOpen((prev) => !prev);
+                            setClaimFeedback(null);
+                            if (!claimAmountInput) setClaimAmountInput(String(walletBalance.neo));
+                          }}
+                          className="px-2.5 py-1 rounded-lg text-[11px] lg:text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition"
+                        >
+                          {isClaimPanelOpen ? "Batal" : "Cairkan ke Kas Negara"}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {isClaimPanelOpen && walletBalance.neo > 0 && (
+                    <div className="pt-2 border-t border-slate-800 flex flex-col gap-2">
+                      <div className="text-[11px] lg:text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
+                        Peringatan: NEO yang dicairkan akan masuk ke <strong>Kas Negara sesi ini</strong> dan akan hilang jika Anda memulai New Game tanpa menyimpan sesi.
                       </div>
-                    )}
-                    {activeTab === "neo" && <ShopCoinsItems onBuy={handleSelectCoinPackage} />}
-                    {activeTab === "gems" && <ShopGemsItems onBuy={handleSelectGemPackage} />}
-                    {activeTab === "premium" && <PremiumItems />}
-                    {activeTab === "discount" && <DiscountItems />}
-                    {activeTab === "ads" && <AdMenu />}
-                  </>
-                )}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <input
+                          type="number"
+                          min={1}
+                          max={walletBalance.neo}
+                          value={claimAmountInput}
+                          onChange={(e) => setClaimAmountInput(e.target.value)}
+                          placeholder="Jumlah NEO"
+                          className="flex-1 min-w-[140px] px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs lg:text-sm text-white font-mono"
+                        />
+                        <div className="flex items-center gap-1">
+                          {[
+                            { label: "25%", val: Math.max(1, Math.floor(walletBalance.neo * 0.25)) },
+                            { label: "50%", val: Math.max(1, Math.floor(walletBalance.neo * 0.5)) },
+                            { label: "Semua", val: walletBalance.neo },
+                          ].map((preset) => (
+                            <button
+                              key={preset.label}
+                              type="button"
+                              onClick={() => setClaimAmountInput(String(preset.val))}
+                              className="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-bold text-slate-200"
+                            >
+                              {preset.label}
+                            </button>
+                          ))}
+                        </div>
+                        <button
+                          type="button"
+                          disabled={isClaiming}
+                          onClick={() => void handleClaimNeo()}
+                          className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-xs lg:text-sm font-black text-slate-950"
+                        >
+                          {isClaiming ? "Mencairkan..." : "Konfirmasi Cairkan"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {claimFeedback && (
+                    <div
+                      className={`text-xs px-2.5 py-1.5 rounded-lg ${
+                        claimFeedback.type === "ok"
+                          ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                          : "bg-rose-500/15 text-rose-200 border border-rose-500/30"
+                      }`}
+                    >
+                      {claimFeedback.text}
+                    </div>
+                  )}
+                </div>
+                {activeTab === "neo" && <ShopCoinsItems onBuy={handleSelectCoinPackage} />}
+                {activeTab === "gems" && <ShopGemsItems onBuy={handleSelectGemPackage} />}
+                {activeTab === "premium" && <PremiumItems />}
+                {activeTab === "discount" && <DiscountItems />}
+                {activeTab === "ads" && <AdMenu />}
               </div>
+            </div>
+          </div>
+        </NotebookModalWrapper>,
+        document.body
+      )}
+
+      {/* Modal Konfirmasi Top Up dengan NotebookModalWrapper sendiri */}
+      {isOpen && selectedPackage && mounted && typeof document !== "undefined" && createPortal(
+        <NotebookModalWrapper onClose={() => setSelectedPackage(null)} zIndexClass="z-[100000]">
+          <div className="root-modal-util-b74379da23 font-sans w-full h-full flex flex-col min-h-0 pointer-events-auto">
+            <RootInfoModalHeader
+              title="KONFIRMASI TOP UP"
+              onClose={() => setSelectedPackage(null)}
+              icon={<CreditCard />}
+              size="standard"
+            />
+            <div
+              className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-2.5 sm:p-3 lg:p-4 min-[1600px]:p-5 flex flex-col"
+              style={{
+                backgroundColor: "var(--root-color-canvas)",
+              }}
+            >
+              <ShopPaymentFlow
+                selectedPackage={selectedPackage}
+                onBack={() => setSelectedPackage(null)}
+                onWalletSynced={() => setWalletBalance(getCachedServerWallet())}
+              />
             </div>
           </div>
         </NotebookModalWrapper>,
