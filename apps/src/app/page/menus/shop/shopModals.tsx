@@ -10,6 +10,7 @@ import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/langu
 import ShopCoinsItems, { type CoinShopPackage } from "./shopCoinsItems";
 import ShopGemsItems, { type GemShopPackage } from "./shopGemsItems";
 import PremiumItems from "./premiumItems";
+import type { PremiumItemDefinition } from "./premiumItemsStorage";
 import DiscountItems from "./discountItems";
 import AdMenu from "./adMenu";
 import ShopPaymentFlow, { type SelectedShopPackage } from "./ShopPaymentFlow";
@@ -113,6 +114,17 @@ export default function ShopModal({
       amount: pkg.gemAmount,
       bonus: pkg.bonusGems || 0,
       idrPrice: pkg.idrPrice,
+    });
+  };
+
+  const handleSelectPremiumPackage = (item: PremiumItemDefinition) => {
+    setSelectedPackage({
+      packageId: item.packageId,
+      itemType: "premium",
+      name: item.title,
+      amount: 1,
+      bonus: 0,
+      idrPrice: item.idrPrice,
     });
   };
 
@@ -364,11 +376,7 @@ export default function ShopModal({
                 {activeTab === "neo" && <ShopCoinsItems onBuy={handleSelectCoinPackage} />}
                 {activeTab === "gems" && <ShopGemsItems onBuy={handleSelectGemPackage} />}
                 {activeTab === "premium" && (
-                  <PremiumItems
-                    gemsBalance={walletBalance.gems}
-                    onWalletUpdated={(w) => setWalletBalance(w)}
-                    onGoToGemsTab={() => setActiveTab("gems")}
-                  />
+                  <PremiumItems onBuy={handleSelectPremiumPackage} />
                 )}
                 {activeTab === "discount" && <DiscountItems />}
                 {activeTab === "ads" && <AdMenu />}

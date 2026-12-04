@@ -20,13 +20,14 @@ import {
 import { fetchWithFirebaseAuth } from '@/lib/firebaseClient';
 import { resolveApiUrl } from '@/lib/apiHelper';
 import { syncServerWalletToGame } from './shopWalletSync';
+import { markPremiumItemOwned, type PremiumItemId } from './premiumItemsStorage';
 
 export type PaymentTypeOption = 'qris' | 'gopay' | 'shopeepay' | 'bank_transfer';
 export type BankOption = 'bca' | 'bni' | 'bri' | 'permata' | 'cimb';
 
 export interface SelectedShopPackage {
   packageId: string;
-  itemType: 'neo' | 'gems';
+  itemType: 'neo' | 'gems' | 'premium';
   name: string;
   amount: number;
   bonus: number;
@@ -47,7 +48,7 @@ interface ClientPaymentPayload {
 interface OrderStateResponse {
   orderId: string;
   packageId: string;
-  itemType: 'neo' | 'gems';
+  itemType: 'neo' | 'gems' | 'premium';
   amount: number;
   bonus: number;
   grossAmount: number;
@@ -132,6 +133,10 @@ export default function ShopPaymentFlow({
         const latest = (await res.json()) as OrderStateResponse;
         setOrder(latest);
         if (TERMINAL_SUCCESS.has(latest.status)) {
+          if (latest.itemType === 'premium' && latest.packageId.startsWith('premium_')) {
+            const premiumId = latest.packageId.slice('premium_'.length) as PremiumItemId;
+            markPremiumItemOwned(premiumId);
+          }
           await syncServerWalletToGame();
           onWalletSynced?.();
         }

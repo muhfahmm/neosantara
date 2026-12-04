@@ -9,24 +9,19 @@ import {
   Biohazard,
   ShieldAlert,
   FastForward,
-  Gem,
   CheckCircle2,
   Sparkles,
-  Loader2,
+  CreditCard,
 } from "lucide-react";
 import {
   PREMIUM_ITEM_CATALOG,
   getOwnedPremiumItems,
-  markPremiumItemOwned,
   type PremiumItemDefinition,
   type PremiumItemId,
 } from "./premiumItemsStorage";
-import { spendGemsFromServer } from "./shopWalletSync";
 
 interface PremiumItemsProps {
-  gemsBalance: number;
-  onWalletUpdated?: (wallet: { neo: number; gems: number }) => void;
-  onGoToGemsTab?: () => void;
+  onBuy?: (item: PremiumItemDefinition) => void;
 }
 
 const ITEM_ICONS: Record<PremiumItemId, React.ReactNode> = {
@@ -38,15 +33,12 @@ const ITEM_ICONS: Record<PremiumItemId, React.ReactNode> = {
   unlock_speed_3x: <FastForward size={18} />,
 };
 
-export default function PremiumItems({
-  gemsBalance,
-  onWalletUpdated,
-  onGoToGemsTab,
-}: PremiumItemsProps) {
+function formatIdr(price: number): string {
+  return `Rp ${price.toLocaleString("id-ID")}`;
+}
+
+export default function PremiumItems({ onBuy }: PremiumItemsProps) {
   const [ownedItems, setOwnedItems] = useState<PremiumItemId[]>([]);
-  const [confirmItemId, setConfirmItemId] = useState<PremiumItemId | null>(null);
-  const [purchasingId, setPurchasingId] = useState<PremiumItemId | null>(null);
-  const [feedback, setFeedback] = useState<{ type: "ok" | "err"; text: string } | null>(null);
 
   useEffect(() => {
     setOwnedItems(getOwnedPremiumItems());
@@ -59,46 +51,8 @@ export default function PremiumItems({
   const eventRemovalItems = PREMIUM_ITEM_CATALOG.filter((item) => item.category === "event_removal");
   const otherItems = PREMIUM_ITEM_CATALOG.filter((item) => item.category === "other");
 
-  const handlePurchase = async (item: PremiumItemDefinition) => {
-    if (purchasingId) return;
-    if (ownedItems.includes(item.id)) return;
-
-    if (gemsBalance < item.gemPrice) {
-      setFeedback({
-        type: "err",
-        text: `Saldo Gems tidak mencukupi. Anda butuh ${item.gemPrice.toLocaleString("id-ID")} Gems (saldo saat ini: ${gemsBalance.toLocaleString("id-ID")} Gems).`,
-      });
-      setConfirmItemId(null);
-      return;
-    }
-
-    setPurchasingId(item.id);
-    setFeedback(null);
-    try {
-      const res = await spendGemsFromServer(item.gemPrice, `premium-${item.id}`);
-      const nextOwned = markPremiumItemOwned(item.id);
-      setOwnedItems(nextOwned);
-      setConfirmItemId(null);
-      onWalletUpdated?.({ neo: res.wallet.neo, gems: res.wallet.gems });
-      setFeedback({
-        type: "ok",
-        text: `Berhasil mengaktifkan "${item.title}"! Efek langsung berlaku di sesi permainan Anda.`,
-      });
-    } catch (err) {
-      setFeedback({
-        type: "err",
-        text: err instanceof Error ? err.message : "Gagal memproses pembelian item premium.",
-      });
-    } finally {
-      setPurchasingId(null);
-    }
-  };
-
   const renderCard = (item: PremiumItemDefinition) => {
     const isOwned = ownedItems.includes(item.id);
-    const isConfirming = confirmItemId === item.id;
-    const isBuying = purchasingId === item.id;
-    const canAfford = gemsBalance >= item.gemPrice;
 
     return (
       <div
@@ -177,15 +131,17 @@ export default function PremiumItems({
           </p>
         </div>
 
-        {/* Bottom Row: Price & Action */}
+        {/* Bottom Row: IDR Price & Payment Gateway Action */}
         <div
           className="mt-3 pt-2.5 flex items-center justify-between gap-2"
           style={{ borderTop: "1px solid color-mix(in srgb, var(--root-color-muted) 20%, transparent)" }}
         >
-          <div className="flex items-center gap-1.5">
-            <Gem size={14} className="text-sky-400 shrink-0" />
-            <span className="text-xs sm:text-sm font-black text-sky-300">
-              {item.gemPrice.toLocaleString("id-ID")} Gems
+          <div className="flex flex-col">
+            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+              Pembayaran Sekali
+            </span>
+            <span className="text-xs sm:text-sm font-black text-emerald-300">
+              {formatIdr(item.idrPrice)}
             </span>
           </div>
 
@@ -193,52 +149,18 @@ export default function PremiumItems({
             <span className="text-[11px] font-extrabold text-emerald-400">
               Sudah Dimiliki
             </span>
-          ) : isConfirming ? (
-            <div className="flex items-center gap-1.5">
-              <button
-                type="button"
-                disabled={isBuying}
-                onClick={() => setConfirmItemId(null)}
-                className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/60 disabled:opacity-50"
-              >
-                Batal
-              </button>
-              <button
-                type="button"
-                disabled={isBuying}
-                onClick={() => void handlePurchase(item)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-black bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-50"
-              >
-                {isBuying ? <Loader2 size={12} className="animate-spin" /> : null}
-                {isBuying ? "Memproses..." : "Konfirmasi"}
-              </button>
-            </div>
           ) : (
             <button
               type="button"
-              onClick={() => {
-                setFeedback(null);
-                if (!canAfford) {
-                  setFeedback({
-                    type: "err",
-                    text: `Gems tidak cukup untuk "${item.title}". Butuh ${item.gemPrice.toLocaleString("id-ID")} Gems.`,
-                  });
-                  return;
-                }
-                setConfirmItemId(item.id);
-              }}
-              className="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition-all active:scale-95"
+              onClick={() => onBuy?.(item)}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-black transition-all active:scale-95 hover:brightness-110"
               style={{
-                backgroundColor: canAfford
-                  ? item.accentHex
-                  : "color-mix(in srgb, var(--root-color-muted) 22%, transparent)",
-                color: canAfford ? "#020617" : "var(--root-color-subtle)",
-                border: canAfford
-                  ? "none"
-                  : "1px solid color-mix(in srgb, var(--root-color-muted) 35%, transparent)",
+                backgroundColor: item.accentHex,
+                color: "#020617",
               }}
             >
-              {canAfford ? "Beli Item" : "Gems Kurang"}
+              <CreditCard size={13} />
+              <span>Beli Sekarang</span>
             </button>
           )}
         </div>
@@ -248,28 +170,6 @@ export default function PremiumItems({
 
   return (
     <div className="flex flex-col gap-4 pb-2">
-      {/* Feedback Banner */}
-      {feedback && (
-        <div
-          className={`flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-semibold ${
-            feedback.type === "ok"
-              ? "bg-emerald-500/15 text-emerald-300 border border-emerald-500/35"
-              : "bg-rose-500/15 text-rose-200 border border-rose-500/35"
-          }`}
-        >
-          <span>{feedback.text}</span>
-          {feedback.type === "err" && onGoToGemsTab && (
-            <button
-              type="button"
-              onClick={onGoToGemsTab}
-              className="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-[11px]"
-            >
-              Top Up Gems
-            </button>
-          )}
-        </div>
-      )}
-
       {/* Section 1: PBB & Diplomasi (2 Card, 2 Harga) */}
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between">

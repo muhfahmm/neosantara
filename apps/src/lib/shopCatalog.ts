@@ -1,4 +1,4 @@
-export type ShopItemType = 'neo' | 'gems';
+export type ShopItemType = 'neo' | 'gems' | 'premium';
 
 export interface ShopCatalogItem {
   readonly packageId: string;
@@ -30,6 +30,14 @@ export const SHOP_CATALOG: readonly ShopCatalogItem[] = [
   { packageId: 'gem_pkg_4', type: 'gems', name: 'Paket Gems Besar', amount: 1_800, bonus: 450, idrPrice: 219_000, active: true },
   { packageId: 'gem_pkg_5', type: 'gems', name: 'Paket Gems Sultan', amount: 4_000, bonus: 1_200, idrPrice: 449_000, active: true },
   { packageId: 'gem_pkg_6', type: 'gems', name: 'Paket Gems Nasional', amount: 10_000, bonus: 4_000, idrPrice: 999_000, active: true },
+
+  // Paket Item Premium (Payment Gateway Midtrans)
+  { packageId: 'premium_un_permanent_seat', type: 'premium', name: 'Duduki Dewan Keamanan Tetap PBB', amount: 1, bonus: 0, idrPrice: 149_000, active: true },
+  { packageId: 'premium_un_vote_boost_50', type: 'premium', name: '+50% Tambahan Suara di PBB', amount: 1, bonus: 0, idrPrice: 99_000, active: true },
+  { packageId: 'premium_disable_event_disaster', type: 'premium', name: 'Hapus Event Bencana Alam', amount: 1, bonus: 0, idrPrice: 59_000, active: true },
+  { packageId: 'premium_disable_event_pandemic', type: 'premium', name: 'Hapus Event Pandemi & Epidemi', amount: 1, bonus: 0, idrPrice: 79_000, active: true },
+  { packageId: 'premium_disable_event_rebellion', type: 'premium', name: 'Hapus Event Pemberontakan', amount: 1, bonus: 0, idrPrice: 69_000, active: true },
+  { packageId: 'premium_unlock_speed_3x', type: 'premium', name: 'Buka Tombol Kecepatan 3x', amount: 1, bonus: 0, idrPrice: 39_000, active: true },
 ] as const;
 
 const CATALOG_BY_ID = new Map<string, ShopCatalogItem>(

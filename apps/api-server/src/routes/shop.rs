@@ -42,6 +42,12 @@ const SHOP_CATALOG: &[ShopPackage] = &[
     ShopPackage { package_id: "gem_pkg_4", item_type: "gems", name: "Paket Gems Besar", amount: 1_800, bonus: 450, idr_price: 219_000 },
     ShopPackage { package_id: "gem_pkg_5", item_type: "gems", name: "Paket Gems Sultan", amount: 4_000, bonus: 1_200, idr_price: 449_000 },
     ShopPackage { package_id: "gem_pkg_6", item_type: "gems", name: "Paket Gems Nasional", amount: 10_000, bonus: 4_000, idr_price: 999_000 },
+    ShopPackage { package_id: "premium_un_permanent_seat", item_type: "premium", name: "Duduki Dewan Keamanan Tetap PBB", amount: 1, bonus: 0, idr_price: 149_000 },
+    ShopPackage { package_id: "premium_un_vote_boost_50", item_type: "premium", name: "+50% Tambahan Suara di PBB", amount: 1, bonus: 0, idr_price: 99_000 },
+    ShopPackage { package_id: "premium_disable_event_disaster", item_type: "premium", name: "Hapus Event Bencana Alam", amount: 1, bonus: 0, idr_price: 59_000 },
+    ShopPackage { package_id: "premium_disable_event_pandemic", item_type: "premium", name: "Hapus Event Pandemi & Epidemi", amount: 1, bonus: 0, idr_price: 79_000 },
+    ShopPackage { package_id: "premium_disable_event_rebellion", item_type: "premium", name: "Hapus Event Pemberontakan", amount: 1, bonus: 0, idr_price: 69_000 },
+    ShopPackage { package_id: "premium_unlock_speed_3x", item_type: "premium", name: "Buka Tombol Kecepatan 3x", amount: 1, bonus: 0, idr_price: 39_000 },
 ];
 
 fn find_package(package_id: &str) -> Option<&'static ShopPackage> {
