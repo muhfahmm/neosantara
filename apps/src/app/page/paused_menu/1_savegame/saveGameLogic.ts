@@ -26,10 +26,12 @@ export async function fetchGameSaves(): Promise<GameSaveRecord[]> {
 }
 
 export async function saveGameToDatabase(payload: Record<string, unknown>): Promise<void> {
+    const { kepuasan: _ignoredKepuasan, ...cleanPayload } = payload;
+    void _ignoredKepuasan;
     const response = await fetchWithFirebaseAuth('/api/game-save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(cleanPayload),
     });
 
     if (!response.ok) {

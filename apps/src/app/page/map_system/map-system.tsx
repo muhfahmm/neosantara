@@ -429,8 +429,26 @@ import { calculateFoodCoverageByGroup } from '../navigasi_menu/2_navigasi_bawah/
 import {
     clearExpelledOrganizationCountries,
     expelCountryFromOrganizations,
-    expelCountryFromUNOrganizations
+    expelCountryFromUNOrganizations,
+    exportExpelledOrganizationSnapshot,
+    restoreExpelledOrganizationSnapshot,
 } from '@/../../json/14_database_organisasi_internasional';
+import {
+    exportActiveResolutionsSnapshot,
+    restoreActiveResolutionsSnapshot,
+} from '../navigasi_menu/2_navigasi_bawah/7_geopolitik/1_PBB/1_resolusi_PBB/logic/resolusiPBBUILogic';
+import {
+    exportActiveSecurityCouncilSnapshot,
+    restoreActiveSecurityCouncilSnapshot,
+} from '../navigasi_menu/2_navigasi_bawah/7_geopolitik/1_PBB/2_keamanan_PBB/logic/keamananPBBUILogic';
+import {
+    exportNationalizationDiplomacySnapshot,
+    restoreNationalizationDiplomacySnapshot,
+} from '../navigasi_menu/2_navigasi_bawah/4_ekonomi/7_sistem_ekonomi/logic/nationalizationLogic';
+import {
+    exportPendingAiNewsSnapshot,
+    restorePendingAiNewsSnapshot,
+} from '@/app/logic/npc_ai_brain/core/aiNewsBridge';
 import { clearAllOrganizationMembershipData } from '../navigasi_menu/2_navigasi_bawah/7_geopolitik/3_organisasi_internasional/orgMembershipLogic';
 import {
     PROVINCE_ACTION_EVENT,
@@ -4094,6 +4112,8 @@ export default function MapPage() {
                         const currentAnggaran = Number(prev.anggaran) || 0;
                         return { ...prev, anggaran: currentAnggaran + claimedAmount };
                     });
+                    // Paksa penulisan recovery snapshot sesi agar NEO yang baru dicairkan langsung aman
+                    window.dispatchEvent(new CustomEvent('neosantara_force_recovery_snapshot'));
                 }
             };
 
@@ -9611,6 +9631,34 @@ export default function MapPage() {
                             restoreRelationModifiersSnapshot(sessionState.relationModifiersSnapshot);
                         }
 
+                        // Pulihkan Resolusi PBB aktif, Agenda Dewan Keamanan PBB, Nasionalisasi, Organisasi Dikeluarkan, Berita Pending, Dialog & Preferensi
+                        if (sessionState.activeResolutionsSnapshot) {
+                            restoreActiveResolutionsSnapshot(sessionState.activeResolutionsSnapshot);
+                        }
+                        if (sessionState.activeSecurityCouncilSnapshot) {
+                            restoreActiveSecurityCouncilSnapshot(sessionState.activeSecurityCouncilSnapshot);
+                        }
+                        if (sessionState.nationalizationDiplomacySnapshot) {
+                            restoreNationalizationDiplomacySnapshot(sessionState.nationalizationDiplomacySnapshot);
+                        }
+                        if (sessionState.expelledOrganizationSnapshot) {
+                            restoreExpelledOrganizationSnapshot(sessionState.expelledOrganizationSnapshot);
+                        }
+                        if (sessionState.pendingAiNewsSnapshot) {
+                            restorePendingAiNewsSnapshot(sessionState.pendingAiNewsSnapshot);
+                        }
+                        if (typeof sessionState.activeDialogNotification === 'string') {
+                            sessionStorage.setItem('dialog-terbuka-notification', sessionState.activeDialogNotification);
+                        }
+                        if (sessionState.userPreferencesSnapshot && typeof sessionState.userPreferencesSnapshot === 'object') {
+                            const prefs = sessionState.userPreferencesSnapshot as Record<string, string | null>;
+                            for (const [prefKey, prefVal] of Object.entries(prefs)) {
+                                if (typeof prefVal === 'string') {
+                                    window.localStorage.setItem(prefKey, prefVal);
+                                }
+                            }
+                        }
+
                         delete (window as any).__neosantara_active_sync_save;
                         await clearPendingGameSave();
                         if (!isActiveSessionSnapshotLoad && !syncActiveSnapshot) {
@@ -9946,52 +9994,7 @@ export default function MapPage() {
                 });
             }
         }
-        if (typeof tickPBBSecurityCouncil === 'function') {
-            const previousSecurityItems = new Map(
-                loadActiveSecurityCouncilItems().map(item => [item.id, item.status]),
-            );
-            tickPBBSecurityCouncil(currentDateStr, (newNotif) => {
-                setNotifications((prev: any[]) => [newNotif, ...prev]);
-            }, selectedCountry?.country);
-            const approvedEconomicSanctions = loadActiveSecurityCouncilItems().filter(item =>
-                (item.type === 'economic' || item.type === 'naval' || item.type === 'full')
-                && item.status === 'passed'
-                && previousSecurityItems.get(item.id) === 'voting',
-            );
-            if (approvedEconomicSanctions.length > 0) {
-                const marketStartDay = Math.floor(Date.UTC(
-                    currentDate.getFullYear(),
-                    currentDate.getMonth(),
-                    currentDate.getDate(),
-                ) / 86_400_000);
-                const npcSnapshot = getNpcCountrySimulationSnapshot();
-                const npcCountries = Object.entries(npcSnapshot?.countries || {}).map(([slug, details]) => ({
-                    ...details,
-                    country: String(details.country || details.nama_negara || details.name_id || slug),
-                }));
-                const producers = getMarketProducers(
-                    [...npcCountries, ...(countryDetail ? [countryDetail] : [])],
-                    metadata,
-                );
-                setCountryDetail((previous: Record<string, unknown> | null) => {
-                    if (!previous) return previous;
-                    return approvedEconomicSanctions.reduce((state, sanction) => registerMarketEvent(
-                        state,
-                        buildEmbargoEvent(
-                            sanction.target.name,
-                            marketStartDay,
-                            producers,
-                            `embargo:${sanction.id}`,
-                        ),
-                    ), previous);
-                });
-            }
-        }
 
-        if (!countryDetail) return;
-
-        // Auto-set build dates for buildings that don't have one
-        // Set to TODAY's date so production starts at 0 from now
         const resourceKeys = [
             "pembangkit_listrik_tenaga_nuklir", "pembangkit_listrik_tenaga_air", "pembangkit_listrik_tenaga_surya",
             "pembangkit_listrik_tenaga_uap", "pembangkit_listrik_tenaga_gas", "pembangkit_listrik_tenaga_angin",
@@ -11382,6 +11385,19 @@ export default function MapPage() {
                 pbbWarSanctions: typeof window !== 'undefined' ? gameStateStorage.getItem('pbb_war_sanction_history_v1') : null,
                 pendingOrgApplications: typeof window !== 'undefined' ? (gameStateStorage.getItem('neosantara_org_applications_v1') || gameStateStorage.getItem('org_membership_pending_applications_v1')) : null,
                 relationModifiersSnapshot: exportRelationModifiersSnapshot(),
+                activeResolutionsSnapshot: exportActiveResolutionsSnapshot(),
+                activeSecurityCouncilSnapshot: exportActiveSecurityCouncilSnapshot(),
+                nationalizationDiplomacySnapshot: exportNationalizationDiplomacySnapshot(),
+                expelledOrganizationSnapshot: exportExpelledOrganizationSnapshot(),
+                pendingAiNewsSnapshot: exportPendingAiNewsSnapshot(),
+                activeDialogNotification: typeof window !== 'undefined' ? sessionStorage.getItem('dialog-terbuka-notification') : null,
+                userPreferencesSnapshot: typeof window !== 'undefined' ? {
+                    app_language: window.localStorage.getItem('app_language'),
+                    neosantara_theme: window.localStorage.getItem('neosantara_theme'),
+                    neosantara_map_display_settings: window.localStorage.getItem('neosantara_map_display_settings'),
+                    neosantara_music_volume: window.localStorage.getItem('neosantara_music_volume'),
+                    neosantara_sfx_volume: window.localStorage.getItem('neosantara_sfx_volume'),
+                } : null,
                 tradeVolumeLedger: countryDetail?.tradeVolumeLedger || null,
                     deployed_units_config: typeof window !== 'undefined' ? gameStateStorage.getItem('deployed_units_config') : null,
                     subsidy_states: (countryDetail as any)?.subsidy_states || {},

@@ -131,6 +131,20 @@ export function resetNationalizationDiplomacySession(): void {
   pendingDiplomacySyncs.clear();
 }
 
+export function exportNationalizationDiplomacySnapshot(): Record<string, string> {
+  return Object.fromEntries(synchronizedDiplomacy.entries());
+}
+
+export function restoreNationalizationDiplomacySnapshot(snapshot: unknown): void {
+  synchronizedDiplomacy.clear();
+  if (!snapshot || typeof snapshot !== "object" || Array.isArray(snapshot)) return;
+  for (const [key, value] of Object.entries(snapshot as Record<string, unknown>)) {
+    if (typeof value === "string") {
+      synchronizedDiplomacy.set(key, value);
+    }
+  }
+}
+
 async function fetchCountryProfiles(): Promise<CountryProfileSummary[]> {
   if (countryProfilesCache) return countryProfilesCache;
   if (countryProfilesRequest) return countryProfilesRequest;

@@ -503,6 +503,7 @@ fn validate_payload(payload: Value) -> Result<ValidatedPayload, String> {
         "ideology",
         "religion",
         "unVote",
+        "kepuasan",
         "countryDetail",
         "expectedVersion",
         "idempotencyKey",

@@ -222,6 +222,41 @@ export function clearExpelledOrganizationCountries(): void {
   window.dispatchEvent(new CustomEvent(ORGANIZATION_MEMBERSHIP_UPDATED_EVENT));
 }
 
+export interface ExpelledOrganizationSnapshot {
+  expelledCountries: string | null;
+  expelledMemberships: string | null;
+}
+
+export function exportExpelledOrganizationSnapshot(): ExpelledOrganizationSnapshot {
+  if (typeof window === 'undefined') {
+    return { expelledCountries: null, expelledMemberships: null };
+  }
+  return {
+    expelledCountries: window.localStorage.getItem(EXPELLED_COUNTRIES_KEY),
+    expelledMemberships: window.localStorage.getItem(EXPELLED_ORGANIZATION_MEMBERSHIPS_KEY),
+  };
+}
+
+export function restoreExpelledOrganizationSnapshot(snapshot: unknown): void {
+  if (typeof window === 'undefined' || !snapshot || typeof snapshot !== 'object') return;
+  const data = snapshot as Partial<ExpelledOrganizationSnapshot>;
+  try {
+    if (typeof data.expelledCountries === 'string') {
+      window.localStorage.setItem(EXPELLED_COUNTRIES_KEY, data.expelledCountries);
+    } else {
+      window.localStorage.removeItem(EXPELLED_COUNTRIES_KEY);
+    }
+    if (typeof data.expelledMemberships === 'string') {
+      window.localStorage.setItem(EXPELLED_ORGANIZATION_MEMBERSHIPS_KEY, data.expelledMemberships);
+    } else {
+      window.localStorage.removeItem(EXPELLED_ORGANIZATION_MEMBERSHIPS_KEY);
+    }
+    window.dispatchEvent(new CustomEvent(ORGANIZATION_MEMBERSHIP_UPDATED_EVENT));
+  } catch (error) {
+    console.error('Failed to restore expelled organization snapshot:', error);
+  }
+}
+
 export function expelCountryFromOrganizations(countryName: string): string[] {
   const normalizedCountry = normalizeCountryName(countryName);
   if (!normalizedCountry) return [];

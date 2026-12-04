@@ -102,6 +102,23 @@ export function clearPendingAiNews(): void {
   pendingAiNewsIds.clear();
 }
 
+export function exportPendingAiNewsSnapshot(): AiNewsItem[] {
+  return pendingAiNews.map((item) => ({ ...item }));
+}
+
+export function restorePendingAiNewsSnapshot(items: unknown): void {
+  pendingAiNews.length = 0;
+  pendingAiNewsIds.clear();
+  if (!Array.isArray(items)) return;
+  for (const item of items) {
+    if (typeof item === "object" && item !== null && typeof (item as { id?: unknown }).id === "string") {
+      const newsItem = item as AiNewsItem;
+      pendingAiNews.push(newsItem);
+      pendingAiNewsIds.add(newsItem.id);
+    }
+  }
+}
+
 export function clearStoredAiNews(): void {
   if (typeof window === "undefined") return;
 

@@ -817,3 +817,19 @@ export function formatBribeCost(countryName: string, locale = 'id-ID'): string {
 export function getResolutionBribeCost(countryName: string): number {
   return getCountryPBBVote(countryName) * 1000;
 }
+
+export function exportActiveResolutionsSnapshot(): ActiveResolutionItem[] {
+  return sessionResolutions.map((item) => ({ ...item }));
+}
+
+export function restoreActiveResolutionsSnapshot(items: unknown): void {
+  if (!Array.isArray(items)) return;
+  initializedSessionResolutions = true;
+  sessionResolutions = items.filter(
+    (item): item is ActiveResolutionItem =>
+      typeof item === 'object' && item !== null && typeof (item as { id?: unknown }).id === 'string',
+  );
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('pbb_resolutions_updated'));
+  }
+}

@@ -1,5 +1,7 @@
 export {
   clearExpelledOrganizationCountries,
+  exportExpelledOrganizationSnapshot,
+  restoreExpelledOrganizationSnapshot,
   expelCountryFromOrganizations,
   expelCountryFromUNOrganizations,
   getOrgMembers,

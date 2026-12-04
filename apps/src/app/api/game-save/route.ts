@@ -33,6 +33,7 @@ const SavePayloadSchema = z.object({
     ideology: z.string().trim().max(100).nullable().optional(),
     religion: z.string().trim().max(100).nullable().optional(),
     unVote: z.union([z.number(), z.string()]).optional(),
+    kepuasan: z.union([z.number(), z.string()]).nullable().optional(),
     countryDetail: z.record(z.string(), z.unknown()),
     expectedVersion: z.number().int().optional().nullable(),
     idempotencyKey: z.string().trim().max(128).optional().nullable(),

@@ -950,3 +950,19 @@ export function getSecurityCouncilCountryBreakdown(
 
   return { supporters, opponents, abstain, veto };
 }
+
+export function exportActiveSecurityCouncilSnapshot(): ActiveSecurityCouncilItem[] {
+  return sessionOnlySecurityItems.map((item) => ({ ...item }));
+}
+
+export function restoreActiveSecurityCouncilSnapshot(items: unknown): void {
+  if (!Array.isArray(items)) return;
+  initializedSessionOnlySecurityItems = true;
+  sessionOnlySecurityItems = items.filter(
+    (item): item is ActiveSecurityCouncilItem =>
+      typeof item === 'object' && item !== null && typeof (item as { id?: unknown }).id === 'string',
+  );
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('pbb_security_council_updated'));
+  }
+}
