@@ -41,5 +41,19 @@
   "adItems": {
     "title": "إعلانات بمكافآت",
     "description": "شاهد الإعلانات للحصول على مكافآت NEO أو جواهر مجانًا"
+  },
+  "ui": {
+    "accountWallet": "Account Wallet",
+    "stateTreasury": "State Treasury",
+    "buyNow": "Buy Now",
+    "oneTimePayment": "One-Time Purchase",
+    "alreadyOwned": "Owned",
+    "activeBadge": "ACTIVE",
+    "pbbSectionTitle": "UN Privileges & Diplomacy",
+    "eventRemovalSectionTitle": "Random Event Removal",
+    "otherSectionTitle": "Other Features",
+    "packagesCount": "{count} Packs",
+    "flashSaleActive": "Daily Flash Sale Active",
+    "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
   }
 }

@@ -11,6 +11,8 @@ import {
   Tag,
 } from "lucide-react";
 import { getActiveShopPromo, getDiscountedIdrPrice } from "@/lib/shopCatalog";
+import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { formatIdrCurrency, formatLocalizedNumber } from "@/lib/formatLocale";
 
 export interface DiscountShopPackage {
   packageId: string;
@@ -76,6 +78,7 @@ interface DiscountItemsProps {
 }
 
 export default function DiscountItems({ onBuy }: DiscountItemsProps) {
+  const { t, language } = useLanguage();
   const promo = getActiveShopPromo();
 
   return (
@@ -173,7 +176,7 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
                   className="text-lg sm:text-xl font-black tracking-tight"
                   style={{ color: pkg.accentHex }}
                 >
-                  +{pkg.amount.toLocaleString("id-ID")} {isGems ? "Gems" : "NEO"}
+                  +{formatLocalizedNumber(pkg.amount, language)} {isGems ? t("side_shop.gemUnit") : "NEO"}
                 </div>
               </div>
 
@@ -185,10 +188,10 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
               >
                 <div className="flex flex-col">
                   <span className="text-xs font-bold line-through" style={{ color: "var(--root-color-muted)" }}>
-                    Rp {pkg.normalAnchorPrice.toLocaleString("id-ID")}
+                    {formatIdrCurrency(pkg.normalAnchorPrice, language)}
                   </span>
                   <span className="text-sm sm:text-base font-black text-emerald-300">
-                    Rp {effectivePrice.toLocaleString("id-ID")}
+                    {formatIdrCurrency(effectivePrice, language)}
                   </span>
                 </div>
 
@@ -202,7 +205,7 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
                   }}
                 >
                   <CreditCard size={14} />
-                  <span>Beli Sekarang</span>
+                  <span>{t("side_shop.ui.buyNow")}</span>
                 </button>
               </div>
             </div>

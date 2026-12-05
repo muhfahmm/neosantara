@@ -41,5 +41,19 @@
   "adItems": {
     "title": "보상형 광고",
     "description": "광고를 보고 무료 NEO 또는 젬 보너스 획득"
+  },
+  "ui": {
+    "accountWallet": "Account Wallet",
+    "stateTreasury": "State Treasury",
+    "buyNow": "Buy Now",
+    "oneTimePayment": "One-Time Purchase",
+    "alreadyOwned": "Owned",
+    "activeBadge": "ACTIVE",
+    "pbbSectionTitle": "UN Privileges & Diplomacy",
+    "eventRemovalSectionTitle": "Random Event Removal",
+    "otherSectionTitle": "Other Features",
+    "packagesCount": "{count} Packs",
+    "flashSaleActive": "Daily Flash Sale Active",
+    "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
   }
 }

@@ -4,6 +4,7 @@ import React from "react";
 import { Gem, Sparkles, CalendarClock } from "lucide-react";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
 import { getActiveShopPromo, getDiscountedIdrPrice } from "@/lib/shopCatalog";
+import { formatIdrCurrency } from "@/lib/formatLocale";
 
 export interface GemShopPackage {
   id: string;
@@ -219,11 +220,11 @@ export default function ShopGemsItems({ onBuy }: ShopGemsItemsProps) {
               >
                 {hasDiscount && (
                   <span className="text-[10px] font-bold line-through opacity-80 leading-none mb-0.5">
-                    Rp {pkg.idrPrice.toLocaleString("id-ID")} (-{promo.discountPercent}%)
+                    {formatIdrCurrency(pkg.idrPrice, language)} (-{promo.discountPercent}%)
                   </span>
                 )}
                 <span className="text-xs sm:text-sm lg:text-base min-[1600px]:text-lg font-black leading-tight">
-                  Rp {effectivePrice.toLocaleString("id-ID")}
+                  {formatIdrCurrency(effectivePrice, language)}
                 </span>
               </button>
             </div>

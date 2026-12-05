@@ -41,5 +41,19 @@
   "adItems": {
     "title": "Rewarded Ads",
     "description": "Watch ads for free NEO or Gems bonuses"
+  },
+  "ui": {
+    "accountWallet": "Account Wallet",
+    "stateTreasury": "State Treasury",
+    "buyNow": "Buy Now",
+    "oneTimePayment": "One-Time Purchase",
+    "alreadyOwned": "Owned",
+    "activeBadge": "ACTIVE",
+    "pbbSectionTitle": "UN Privileges & Diplomacy",
+    "eventRemovalSectionTitle": "Random Event Removal",
+    "otherSectionTitle": "Other Features",
+    "packagesCount": "{count} Packs",
+    "flashSaleActive": "Daily Flash Sale Active",
+    "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
   }
 }

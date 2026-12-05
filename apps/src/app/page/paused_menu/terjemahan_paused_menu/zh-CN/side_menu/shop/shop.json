@@ -41,5 +41,19 @@
   "adItems": {
     "title": "激励广告",
     "description": "观看广告，免费获得 NEO 或宝石奖励"
+  },
+  "ui": {
+    "accountWallet": "账户钱包",
+    "stateTreasury": "国库",
+    "buyNow": "立即购买",
+    "oneTimePayment": "一次性购买",
+    "alreadyOwned": "已拥有",
+    "activeBadge": "已激活",
+    "pbbSectionTitle": "联合国特权与外交",
+    "eventRemovalSectionTitle": "移除随机事件",
+    "otherSectionTitle": "其他特权功能",
+    "packagesCount": "{count} 个礼包",
+    "flashSaleActive": "每日限时特惠进行中",
+    "autoDiscountSchedule": "自动折扣日程 (WIB)"
   }
 }

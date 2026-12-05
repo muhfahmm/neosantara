@@ -20,6 +20,8 @@ import {
   type PremiumItemDefinition,
   type PremiumItemId,
 } from "./premiumItemsStorage";
+import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { formatIdrCurrency } from "@/lib/formatLocale";
 
 interface PremiumItemsProps {
   onBuy?: (item: PremiumItemDefinition) => void;
@@ -40,6 +42,7 @@ function formatIdr(price: number): string {
 }
 
 export default function PremiumItems({ onBuy }: PremiumItemsProps) {
+  const { t, language } = useLanguage();
   const [ownedItems, setOwnedItems] = useState<PremiumItemId[]>([]);
 
   useEffect(() => {
@@ -105,7 +108,7 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
             {isOwned ? (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 shrink-0">
                 <CheckCircle2 size={11} />
-                AKTIF
+                {t("side_shop.ui.activeBadge")}
               </span>
             ) : item.badge ? (
               <span
@@ -138,16 +141,16 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
         >
           <div className="flex flex-col">
             <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--root-color-muted)" }}>
-              Pembayaran Sekali
+              {t("side_shop.ui.oneTimePayment")}
             </span>
             <span className="text-xs sm:text-sm font-black text-emerald-300">
-              {formatIdr(item.idrPrice)}
+              {formatIdrCurrency(item.idrPrice, language)}
             </span>
           </div>
 
           {isOwned ? (
             <span className="text-[11px] font-extrabold text-emerald-400">
-              Sudah Dimiliki
+              {t("side_shop.ui.alreadyOwned")}
             </span>
           ) : (
             <button
@@ -160,7 +163,7 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
               }}
             >
               <CreditCard size={13} />
-              <span>Beli Sekarang</span>
+              <span>{t("side_shop.ui.buyNow")}</span>
             </button>
           )}
         </div>
@@ -176,11 +179,11 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
           <div className="flex items-center gap-2">
             <Crown size={15} className="text-amber-400" />
             <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-300">
-              Keistimewaan PBB &amp; Diplomasi
+              {t("side_shop.ui.pbbSectionTitle")}
             </h3>
           </div>
           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30">
-            2 Paket
+            {t("side_shop.ui.packagesCount", { count: pbbItems.length })}
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">
@@ -194,11 +197,11 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
           <div className="flex items-center gap-2">
             <ShieldAlert size={15} className="text-emerald-400" />
             <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-emerald-300">
-              Penghapusan Event Acak
+              {t("side_shop.ui.eventRemovalSectionTitle")}
             </h3>
           </div>
           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">
-            3 Paket
+            {t("side_shop.ui.packagesCount", { count: eventRemovalItems.length })}
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3">
@@ -212,11 +215,11 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
           <div className="flex items-center gap-2">
             <FastForward size={15} className="text-pink-400" />
             <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-pink-300">
-              Fitur Lainnya
+              {t("side_shop.ui.otherSectionTitle")}
             </h3>
           </div>
           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-300 border border-pink-500/30">
-            {otherItems.length} Paket
+            {t("side_shop.ui.packagesCount", { count: otherItems.length })}
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">

@@ -41,5 +41,19 @@
   "adItems": {
     "title": "広告",
     "description": "広告見無料NEO獲得"
+  },
+  "ui": {
+    "accountWallet": "Account Wallet",
+    "stateTreasury": "State Treasury",
+    "buyNow": "Buy Now",
+    "oneTimePayment": "One-Time Purchase",
+    "alreadyOwned": "Owned",
+    "activeBadge": "ACTIVE",
+    "pbbSectionTitle": "UN Privileges & Diplomacy",
+    "eventRemovalSectionTitle": "Random Event Removal",
+    "otherSectionTitle": "Other Features",
+    "packagesCount": "{count} Packs",
+    "flashSaleActive": "Daily Flash Sale Active",
+    "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
   }
 }

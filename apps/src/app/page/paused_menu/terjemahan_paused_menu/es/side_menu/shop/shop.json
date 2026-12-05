@@ -41,5 +41,19 @@
   "adItems": {
     "title": "Anuncios con recompensa",
     "description": "Mira anuncios para obtener bonificaciones gratis de NEO o gemas"
+  },
+  "ui": {
+    "accountWallet": "Account Wallet",
+    "stateTreasury": "State Treasury",
+    "buyNow": "Buy Now",
+    "oneTimePayment": "One-Time Purchase",
+    "alreadyOwned": "Owned",
+    "activeBadge": "ACTIVE",
+    "pbbSectionTitle": "UN Privileges & Diplomacy",
+    "eventRemovalSectionTitle": "Random Event Removal",
+    "otherSectionTitle": "Other Features",
+    "packagesCount": "{count} Packs",
+    "flashSaleActive": "Daily Flash Sale Active",
+    "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
   }
 }

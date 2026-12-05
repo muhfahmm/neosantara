@@ -126,7 +126,7 @@
     "buildTitle": "确认研究合同",
     "buildPromptPrefix": "是否与以下国家开始研究合作：",
     "buildPromptMid": "此合作可使所有国家研究所需时间缩短",
-    "buildPromptSuffix": "",
+    "buildPromptSuffix": "per partner country.",
     "buildConfirm": "开始合作"
   },
   "sendTroops": {
@@ -303,7 +303,7 @@
     "selfAttackSuffix": "是你的国家国家不能攻击自己",
     "pactAttackPrefix": "无法攻击",
     "pactAttackMid": "因为该国仍与本国签订了",
-    "pactAttackSuffix": "",
+    "pactAttackSuffix": "with your country.",
     "pactAttackNote": "请先在国家详情菜单中结束互不侵犯条约，再发动攻击",
     "coupTitle": "确认发动政变",
     "coupPromptPrefix": "是否在以下国家发动政变：",

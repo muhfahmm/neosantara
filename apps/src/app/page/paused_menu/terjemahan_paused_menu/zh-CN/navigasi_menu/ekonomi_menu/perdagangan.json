@@ -250,7 +250,7 @@
     "noEmbassyBodyPrefix": "您无法与",
     "noEmbassyBodyMid": "建立贸易关系，因为您的国家尚未在当地设立活跃的",
     "noEmbassyLabel": "大使馆",
-    "noEmbassyBodySuffix": "",
+    "noEmbassyBodySuffix": "there.",
     "noEmbassyHintPrefix": "请先在",
     "noEmbassyHintMenu": "地缘政治 大使馆",
     "noEmbassyHintSuffix": "菜单中开设大使馆，然后再提出双边贸易协定",

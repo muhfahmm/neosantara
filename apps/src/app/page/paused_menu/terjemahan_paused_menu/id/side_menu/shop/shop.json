@@ -41,5 +41,19 @@
   "adItems": {
     "title": "Iklan Berhadiah",
     "description": "Tonton iklan untuk bonus NEO atau Gems gratis"
+  },
+  "ui": {
+    "accountWallet": "Dompet Akun",
+    "stateTreasury": "Kas Negara",
+    "buyNow": "Beli Sekarang",
+    "oneTimePayment": "Pembayaran Sekali",
+    "alreadyOwned": "Sudah Dimiliki",
+    "activeBadge": "AKTIF",
+    "pbbSectionTitle": "Keistimewaan PBB & Diplomasi",
+    "eventRemovalSectionTitle": "Penghapusan Event Acak",
+    "otherSectionTitle": "Fitur Lainnya",
+    "packagesCount": "{count} Paket",
+    "flashSaleActive": "Flash Sale Harian Aktif",
+    "autoDiscountSchedule": "Jadwal Diskon Otomatis (WIB)"
   }
 }
