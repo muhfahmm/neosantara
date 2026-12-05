@@ -295,6 +295,15 @@ pub async fn ensure_shop_schema(db: &SqlitePool) -> Result<(), sqlx::Error> {
             detail TEXT,
             created_at TEXT NOT NULL DEFAULT (datetime('now'))
         )",
+        "CREATE TABLE IF NOT EXISTS pending_neo_credits (
+            claim_id TEXT PRIMARY KEY,
+            uid TEXT NOT NULL,
+            save_id TEXT,
+            amount INTEGER NOT NULL CHECK (amount > 0),
+            status TEXT NOT NULL DEFAULT 'pending',
+            created_at TEXT NOT NULL DEFAULT (datetime('now')),
+            applied_at TEXT
+        )",
     ] {
         sqlx::query(stmt).execute(db).await?;
     }
@@ -361,37 +370,42 @@ pub async fn checkout(
     let effective_price = effective_idr_price(pkg);
 
     let now_iso = Utc::now().to_rfc3339();
-    let _ = sqlx::query(
-        "UPDATE orders SET status = 'expire', updated_at = ? WHERE uid = ? AND status = 'pending' AND expires_at IS NOT NULL AND expires_at < ?",
-    )
-    .bind(&now_iso)
-    .bind(&uid)
-    .bind(&now_iso)
-    .execute(&state.db)
-    .await;
-
-    let pending_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM orders WHERE uid = ? AND status = 'pending'")
-        .bind(&uid)
-        .fetch_one(&state.db)
-        .await
-        .unwrap_or(0);
-    if pending_count >= 3 {
-        return no_store_json(
-            StatusCode::TOO_MANY_REQUESTS,
-            json!({ "error": "Maksimal 3 transaksi menunggu pembayaran secara bersamaan." }),
-        );
-    }
+    let short_uid: String = uid.chars().filter(|c| c.is_ascii_alphanumeric()).take(6).collect();
+    let short_uid = if short_uid.is_empty() { "USR".to_owned() } else { short_uid.to_ascii_uppercase() };
+    let rand_hex: String = Uuid::new_v4().simple().to_string().chars().take(6).collect();
+    let order_id = format!("NEO-{short_uid}-{}-{}", Utc::now().timestamp_millis(), rand_hex.to_ascii_uppercase());
+    let expires_at = (Utc::now() + ChronoDuration::minutes(30)).to_rfc3339();
 
     let (server_key, api_base) = match midtrans_config() {
         Ok(cfg) => cfg,
         Err(msg) => return no_store_json(StatusCode::SERVICE_UNAVAILABLE, json!({ "error": msg })),
     };
 
-    let short_uid: String = uid.chars().filter(|c| c.is_ascii_alphanumeric()).take(6).collect();
-    let short_uid = if short_uid.is_empty() { "USR".to_owned() } else { short_uid.to_ascii_uppercase() };
-    let rand_hex: String = Uuid::new_v4().simple().to_string().chars().take(6).collect();
-    let order_id = format!("NEO-{short_uid}-{}-{}", Utc::now().timestamp_millis(), rand_hex.to_ascii_uppercase());
-    let expires_at = (Utc::now() + ChronoDuration::minutes(30)).to_rfc3339();
+    // SEC-006: Cek kuota pending order + INSERT order secara atomik dalam BEGIN IMMEDIATE
+    let Ok(mut quota_tx) = state.db.begin_with("BEGIN IMMEDIATE").await else {
+        return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal memulai transaksi checkout." }));
+    };
+    let _ = sqlx::query(
+        "UPDATE orders SET status = 'expire', updated_at = ? WHERE uid = ? AND status = 'pending' AND expires_at IS NOT NULL AND expires_at < ?",
+    )
+    .bind(&now_iso)
+    .bind(&uid)
+    .bind(&now_iso)
+    .execute(&mut *quota_tx)
+    .await;
+
+    let pending_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM orders WHERE uid = ? AND status = 'pending'")
+        .bind(&uid)
+        .fetch_one(&mut *quota_tx)
+        .await
+        .unwrap_or(0);
+    if pending_count >= 3 {
+        let _ = quota_tx.commit().await;
+        return no_store_json(
+            StatusCode::TOO_MANY_REQUESTS,
+            json!({ "error": "Maksimal 3 transaksi menunggu pembayaran secara bersamaan." }),
+        );
+    }
 
     if let Err(error) = sqlx::query(
         "INSERT INTO orders (order_id, uid, package_id, item_type, amount, bonus, gross_amount, payment_type, bank, status, credited, expires_at, created_at, updated_at)
@@ -409,11 +423,15 @@ pub async fn checkout(
     .bind(&expires_at)
     .bind(&now_iso)
     .bind(&now_iso)
-    .execute(&state.db)
+    .execute(&mut *quota_tx)
     .await
     {
+        let _ = quota_tx.rollback().await;
         tracing::error!(%error, "Failed to insert pending order");
         return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal membuat pesanan." }));
+    }
+    if quota_tx.commit().await.is_err() {
+        return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal menyimpan pesanan." }));
     }
 
     let mt_payment_type = if payment_type == "bank_transfer" && bank == Some("permata") {

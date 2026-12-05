@@ -227,8 +227,8 @@ export async function POST(request: Request) {
             }
 
             const checkResult = isNumeric
-                ? await pool.query('SELECT version FROM game_saves WHERE id = $1 AND owner_uid = $2', [numericId, ownerUid])
-                : await pool.query('SELECT version FROM game_saves WHERE save_uuid = $1 AND owner_uid = $2', [uuidQuery, ownerUid]);
+                ? await pool.query('SELECT version, budget FROM game_saves WHERE id = $1 AND owner_uid = $2', [numericId, ownerUid])
+                : await pool.query('SELECT version, budget FROM game_saves WHERE save_uuid = $1 AND owner_uid = $2', [uuidQuery, ownerUid]);
 
             if (checkResult.rows.length === 0) {
                 return withSecurityHeaders(
@@ -236,12 +236,37 @@ export async function POST(request: Request) {
                 );
             }
             const currentVersion = checkResult.rows[0].version ?? 1;
+            const previousBudget = Number(checkResult.rows[0].budget ?? 0);
             if (currentVersion > expectedVersion) {
                 return withSecurityHeaders(NextResponse.json({
                     error: 'Konflik save: Data telah diperbarui di perangkat atau tab lain.',
                     code: 'SAVE_CONFLICT',
                     currentVersion,
                 }, { status: 409 }));
+            }
+
+            // SEC-001: Validasi delta anggaran (Opsi A — flag lonjakan ekstrem ke save_anomalies)
+            const maxAnomalyDelta = Number(process.env.SAVE_ANOMALY_MAX_DELTA) || 500_000_000;
+            const budgetDelta = normalizedBudget - previousBudget;
+            if (Number.isFinite(budgetDelta) && budgetDelta > maxAnomalyDelta) {
+                try {
+                    await pool.query(
+                        `CREATE TABLE IF NOT EXISTS save_anomalies (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            uid TEXT NOT NULL,
+                            save_id TEXT NOT NULL,
+                            delta REAL NOT NULL,
+                            reason TEXT NOT NULL,
+                            created_at TEXT NOT NULL DEFAULT (datetime('now'))
+                        )`
+                    );
+                    await pool.query(
+                        `INSERT INTO save_anomalies (uid, save_id, delta, reason) VALUES ($1, $2, $3, $4)`,
+                        [ownerUid, String(saveId), budgetDelta, 'EXTREME_BUDGET_DELTA']
+                    );
+                } catch {
+                    // Jangan gagalkan save user sah jika logging anomali gagal
+                }
             }
 
             const updateQuery = isNumeric

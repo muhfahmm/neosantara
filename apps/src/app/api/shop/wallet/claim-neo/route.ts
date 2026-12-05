@@ -28,6 +28,7 @@ export async function POST(request: Request) {
       uid,
       amount: parsed.data.amount,
       claimId: parsed.data.claimId,
+      saveId: parsed.data.saveId ?? null,
     });
 
     if (result.insufficientBalance) {

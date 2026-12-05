@@ -92,6 +92,16 @@ export function ensureShopSchema(): void {
       detail TEXT,
       created_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    CREATE TABLE IF NOT EXISTS pending_neo_credits (
+      claim_id TEXT PRIMARY KEY,
+      uid TEXT NOT NULL,
+      save_id TEXT,
+      amount INTEGER NOT NULL CHECK (amount > 0),
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      applied_at TEXT
+    );
   `);
 
   schemaInitialized = true;
@@ -113,6 +123,94 @@ export function hasActiveEntitlement(uid: string, itemId: string): boolean {
     .prepare(`SELECT 1 AS ok FROM user_entitlements WHERE uid = ? AND item_id = ? AND status = 'active' LIMIT 1`)
     .get(uid, itemId) as { ok?: number } | undefined;
   return Boolean(row?.ok);
+}
+
+export interface PendingNeoCreditRecord {
+  claim_id: string;
+  uid: string;
+  save_id: string | null;
+  amount: number;
+  status: string;
+  created_at: string;
+}
+
+export function getPendingNeoCreditsForUser(uid: string): PendingNeoCreditRecord[] {
+  ensureShopSchema();
+  const db = getSqliteDb();
+  return db
+    .prepare(
+      `SELECT claim_id, uid, save_id, amount, status, created_at
+       FROM pending_neo_credits WHERE uid = ? AND status = 'pending' ORDER BY created_at ASC`,
+    )
+    .all(uid) as unknown as PendingNeoCreditRecord[];
+}
+
+export function confirmPendingNeoCredit(uid: string, claimId: string): { confirmed: boolean; alreadyApplied: boolean } {
+  ensureShopSchema();
+  const db = getSqliteDb();
+  const now = new Date().toISOString();
+  const row = db
+    .prepare(`SELECT status FROM pending_neo_credits WHERE claim_id = ? AND uid = ?`)
+    .get(claimId, uid) as { status?: string } | undefined;
+  if (!row) return { confirmed: false, alreadyApplied: false };
+  if (row.status === 'applied') return { confirmed: true, alreadyApplied: true };
+  db.prepare(
+    `UPDATE pending_neo_credits SET status = 'applied', applied_at = ? WHERE claim_id = ? AND uid = ? AND status = 'pending'`,
+  ).run(now, claimId, uid);
+  return { confirmed: true, alreadyApplied: false };
+}
+
+/**
+ * SEC-006: Cek kuota pending order + INSERT order baru secara atomik dalam satu transaksi BEGIN IMMEDIATE.
+ */
+export function createPendingOrderAtomically(
+  params: Parameters<typeof createPendingOrder>[0] & { maxPendingOrders: number },
+): { ok: boolean; quotaExceeded?: boolean } {
+  ensureShopSchema();
+  const db = getSqliteDb();
+  const now = new Date().toISOString();
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    db.prepare(
+      `UPDATE orders SET status = 'expire', updated_at = ?
+       WHERE uid = ? AND status = 'pending' AND expires_at IS NOT NULL AND expires_at < ?`,
+    ).run(now, params.uid, now);
+    const row = db
+      .prepare(`SELECT COUNT(*) AS cnt FROM orders WHERE uid = ? AND status = 'pending'`)
+      .get(params.uid) as { cnt?: number } | undefined;
+    if (Number(row?.cnt ?? 0) >= params.maxPendingOrders) {
+      db.exec('COMMIT');
+      return { ok: false, quotaExceeded: true };
+    }
+    db.prepare(
+      `INSERT INTO orders (
+        order_id, uid, package_id, item_type, amount, bonus, gross_amount,
+        payment_type, bank, status, credited, expires_at, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 0, ?, ?, ?)`,
+    ).run(
+      params.orderId,
+      params.uid,
+      params.packageId,
+      params.itemType,
+      params.amount,
+      params.bonus,
+      params.grossAmount,
+      params.paymentType,
+      params.bank ?? null,
+      params.expiresAt,
+      now,
+      now,
+    );
+    db.exec('COMMIT');
+    return { ok: true };
+  } catch (error) {
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      // ignore
+    }
+    throw error;
+  }
 }
 
 export function getOrCreateWallet(uid: string): WalletRecord {
@@ -407,6 +505,7 @@ export function claimNeoFromWalletAtomically(params: {
   uid: string;
   amount: number;
   claimId: string;
+  saveId?: string | null;
 }): ClaimNeoResult {
   ensureShopSchema();
   const db = getSqliteDb();
@@ -474,6 +573,11 @@ export function claimNeoFromWalletAtomically(params: {
       `INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at)
        VALUES (?, ?, 'neo', ?, ?)`,
     ).run(params.uid, ledgerKey, -params.amount, now);
+
+    db.prepare(
+      `INSERT OR IGNORE INTO pending_neo_credits (claim_id, uid, save_id, amount, status, created_at)
+       VALUES (?, ?, ?, ?, 'pending', ?)`,
+    ).run(params.claimId, params.uid, params.saveId ?? null, params.amount, now);
 
     const wallet = db
       .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)

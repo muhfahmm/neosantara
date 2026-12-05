@@ -303,13 +303,13 @@ pub async fn save_game(
         };
         {
             let current = if let Some(id) = numeric_id {
-                sqlx::query("SELECT version FROM game_saves WHERE id = ? AND owner_uid = ?")
+                sqlx::query("SELECT version, budget FROM game_saves WHERE id = ? AND owner_uid = ?")
                     .bind(id)
                     .bind(&owner)
                     .fetch_optional(&state.db)
                     .await
             } else {
-                sqlx::query("SELECT version FROM game_saves WHERE save_uuid = ? AND owner_uid = ?")
+                sqlx::query("SELECT version, budget FROM game_saves WHERE save_uuid = ? AND owner_uid = ?")
                     .bind(uuid.as_deref().unwrap_or_default())
                     .bind(&owner)
                     .fetch_optional(&state.db)
@@ -323,6 +323,34 @@ pub async fn save_game(
                     );
                 }
                 Ok(Some(row)) => {
+                    let prev_budget: f64 = row.try_get("budget").unwrap_or(0.0);
+                    let max_delta: f64 = std::env::var("SAVE_ANOMALY_MAX_DELTA")
+                        .ok()
+                        .and_then(|v| v.parse::<f64>().ok())
+                        .unwrap_or(500_000_000.0);
+                    let delta = normalized_budget - prev_budget;
+                    if delta.is_finite() && delta > max_delta {
+                        let _ = sqlx::query(
+                            "CREATE TABLE IF NOT EXISTS save_anomalies (
+                                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                uid TEXT NOT NULL,
+                                save_id TEXT NOT NULL,
+                                delta REAL NOT NULL,
+                                reason TEXT NOT NULL,
+                                created_at TEXT NOT NULL DEFAULT (datetime('now'))
+                            )",
+                        )
+                        .execute(&state.db)
+                        .await;
+                        let _ = sqlx::query(
+                            "INSERT INTO save_anomalies (uid, save_id, delta, reason) VALUES (?, ?, ?, 'EXTREME_BUDGET_DELTA')",
+                        )
+                        .bind(&owner)
+                        .bind(save_id.to_string())
+                        .bind(delta)
+                        .execute(&state.db)
+                        .await;
+                    }
                     let current_version: i64 = row
                         .try_get::<Option<i64>, _>("version")
                         .ok()
