@@ -366,3 +366,19 @@ body {
   min-height: 34px;
   font-size: 11px !important;
 }
+
+/* Global Keyboard Focus Visibility (WCAG 2.4.7) */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--root-color-accent);
+  outline-offset: 2px;
+}
+
+/* Global Reduced Motion Support (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
