@@ -43,18 +43,18 @@
     "description": "広告見無料NEO獲得"
   },
   "ui": {
-    "accountWallet": "Account Wallet",
-    "stateTreasury": "State Treasury",
-    "buyNow": "Buy Now",
-    "oneTimePayment": "One-Time Purchase",
-    "alreadyOwned": "Owned",
-    "activeBadge": "ACTIVE",
-    "pbbSectionTitle": "UN Privileges & Diplomacy",
-    "eventRemovalSectionTitle": "Random Event Removal",
-    "otherSectionTitle": "Other Features",
-    "packagesCount": "{count} Packs",
-    "flashSaleActive": "Daily Flash Sale Active",
-    "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
+    "accountWallet": "アカウントウォレット",
+    "stateTreasury": "国庫",
+    "buyNow": "今すぐ購入",
+    "oneTimePayment": "買い切り",
+    "alreadyOwned": "所有済み",
+    "activeBadge": "有効",
+    "pbbSectionTitle": "国連特権・外交",
+    "eventRemovalSectionTitle": "ランダムイベント無効化",
+    "otherSectionTitle": "その他の機能",
+    "packagesCount": "{count} パック",
+    "flashSaleActive": "日替わりフラッシュセール開催中",
+    "autoDiscountSchedule": "自動割引スケジュール (WIB)"
   },
   "premiumCatalog": {
     "un_permanent_seat": {

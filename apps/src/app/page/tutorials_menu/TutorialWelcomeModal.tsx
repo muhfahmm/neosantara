@@ -21,7 +21,7 @@ export function TutorialWelcomeModal({
   advisorImageSrc = '/images/game/buildings/introduction/introduction.svg',
 }: TutorialWelcomeModalProps) {
   const { t, language } = useLanguage();
-  const localizedPlayerName = playerName && playerName !== 'Presiden' ? playerName : (language === 'zh-CN' ? '总统' : language === 'ja' ? '大統領' : language === 'ko' ? '대통령' : language === 'en' ? 'President' : 'Presiden');
+  const localizedPlayerName = playerName && playerName !== 'Presiden' ? playerName : (language === 'zh-CN' ? '总统' : language === 'ja' ? '大統領' : language === 'ko' ? '대통령' : language === 'es' ? 'Presidente' : language === 'de' ? 'Präsident' : language === 'ar' ? 'الرئيس' : language === 'en' ? 'President' : 'Presiden');
   const [mounted, setMounted] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const continueButtonRef = useRef<HTMLButtonElement>(null);

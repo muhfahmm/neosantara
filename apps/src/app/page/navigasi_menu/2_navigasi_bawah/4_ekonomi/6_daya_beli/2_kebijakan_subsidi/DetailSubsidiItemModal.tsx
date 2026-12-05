@@ -69,18 +69,16 @@ const SUBSIDY_DESC_ZH: Record<string, string> = {
 
 function localizeRiskLevel(risk: string, language: string): string {
   const r = (risk || "").toLowerCase();
-  if (language === "zh-CN") {
-    if (r === "kritis") return "极高";
-    if (r === "tinggi") return "高";
-    if (r === "sedang") return "中";
-    if (r === "rendah") return "低";
-  } else if (language === "en") {
-    if (r === "kritis") return "Critical";
-    if (r === "tinggi") return "High";
-    if (r === "sedang") return "Medium";
-    if (r === "rendah") return "Low";
-  }
-  return risk;
+  const table: Record<string, Record<string, string>> = {
+    "zh-CN": { kritis: "极高", tinggi: "高", sedang: "中", rendah: "低" },
+    en: { kritis: "Critical", tinggi: "High", sedang: "Medium", rendah: "Low" },
+    es: { kritis: "Crítico", tinggi: "Alto", sedang: "Medio", rendah: "Bajo" },
+    de: { kritis: "Kritisch", tinggi: "Hoch", sedang: "Mittel", rendah: "Niedrig" },
+    ar: { kritis: "حرج", tinggi: "مرتفع", sedang: "متوسط", rendah: "منخفض" },
+    ja: { kritis: "極高", tinggi: "高", sedang: "中", rendah: "低" },
+    ko: { kritis: "매우 높음", tinggi: "높음", sedang: "보통", rendah: "낮음" },
+  };
+  return table[language]?.[r] ?? risk;
 }
 
 export default function DetailSubsidiItemModal({

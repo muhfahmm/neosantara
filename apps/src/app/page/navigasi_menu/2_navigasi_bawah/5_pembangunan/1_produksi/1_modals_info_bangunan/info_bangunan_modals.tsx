@@ -1,3 +1,4 @@
+import { getLocalizedCountUnit, getLocalizedDayUnit } from "@/lib/formatLocale";
 // info_bangunan_modals.tsx
 "use client";
 import React from "react";
@@ -334,12 +335,12 @@ export default function InfoBangunan({
             {bMeta?.waktu_pembangunan !== undefined && (
               <div className="flex justify-between items-center">
                 <span className="text-root-muted">{tr("buildTime")}</span>
-                <span className="text-root-text font-bold">{bMeta.waktu_pembangunan} hari</span>
+                <span className="text-root-text font-bold">{bMeta.waktu_pembangunan} {getLocalizedDayUnit(language)}</span>
               </div>
             )}
             <div className="flex justify-between items-center">
               <span className="text-root-muted">{tr("buildingCount")}</span>
-              <span className="text-root-accent font-black">{perCount} {language === 'zh-CN' ? '个' : language === 'ja' ? '基' : language === 'ko' ? '개' : 'unit'}</span>
+              <span className="text-root-accent font-black">{perCount} {getLocalizedCountUnit(language)}</span>
             </div>
           </div>
 
@@ -501,7 +502,7 @@ export default function InfoBangunan({
                   const popCons = totalFoodConsumption;
                   const saldoVal = (totalFoodProduction - popCons) - factoryCons;
 
-                  const consumerLabelStr = matchedConsumers.map(c => `${c.label} (${c.count} unit)`).join(', ');
+                  const consumerLabelStr = matchedConsumers.map(c => `${c.label} (${c.count} ${getLocalizedCountUnit(language)})`).join(', ');
                   const firstConsumerKey = matchedConsumers[0].consumerKey;
                   const card2ConsumerTabId = getItemTabId(firstConsumerKey);
 

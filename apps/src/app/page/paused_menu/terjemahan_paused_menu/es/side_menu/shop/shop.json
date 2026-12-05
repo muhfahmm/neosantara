@@ -43,18 +43,18 @@
     "description": "Mira anuncios para obtener bonificaciones gratis de NEO o gemas"
   },
   "ui": {
-    "accountWallet": "Account Wallet",
-    "stateTreasury": "State Treasury",
-    "buyNow": "Buy Now",
-    "oneTimePayment": "One-Time Purchase",
-    "alreadyOwned": "Owned",
-    "activeBadge": "ACTIVE",
-    "pbbSectionTitle": "UN Privileges & Diplomacy",
-    "eventRemovalSectionTitle": "Random Event Removal",
-    "otherSectionTitle": "Other Features",
-    "packagesCount": "{count} Packs",
-    "flashSaleActive": "Daily Flash Sale Active",
-    "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
+    "accountWallet": "Billetera de cuenta",
+    "stateTreasury": "Tesoro estatal",
+    "buyNow": "Comprar ahora",
+    "oneTimePayment": "Pago único",
+    "alreadyOwned": "Adquirido",
+    "activeBadge": "ACTIVO",
+    "pbbSectionTitle": "Privilegios ONU y Diplomacia",
+    "eventRemovalSectionTitle": "Eliminar eventos aleatorios",
+    "otherSectionTitle": "Otras funciones",
+    "packagesCount": "{count} paquetes",
+    "flashSaleActive": "Venta Flash diaria activa",
+    "autoDiscountSchedule": "Calendario de descuentos automáticos (WIB)"
   },
   "premiumCatalog": {
     "un_permanent_seat": {

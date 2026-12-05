@@ -43,18 +43,18 @@
     "description": "Sieh dir Anzeigen an und erhalte kostenlose NEO- oder Edelsteinboni"
   },
   "ui": {
-    "accountWallet": "Account Wallet",
-    "stateTreasury": "State Treasury",
-    "buyNow": "Buy Now",
-    "oneTimePayment": "One-Time Purchase",
-    "alreadyOwned": "Owned",
-    "activeBadge": "ACTIVE",
-    "pbbSectionTitle": "UN Privileges & Diplomacy",
-    "eventRemovalSectionTitle": "Random Event Removal",
-    "otherSectionTitle": "Other Features",
-    "packagesCount": "{count} Packs",
-    "flashSaleActive": "Daily Flash Sale Active",
-    "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
+    "accountWallet": "Kontowallet",
+    "stateTreasury": "Staatskasse",
+    "buyNow": "Jetzt kaufen",
+    "oneTimePayment": "Einmalzahlung",
+    "alreadyOwned": "Im Besitz",
+    "activeBadge": "AKTIV",
+    "pbbSectionTitle": "UN-Privilegien & Diplomatie",
+    "eventRemovalSectionTitle": "Zufallsereignisse entfernen",
+    "otherSectionTitle": "Weitere Funktionen",
+    "packagesCount": "{count} Pakete",
+    "flashSaleActive": "Täglicher Flash Sale aktiv",
+    "autoDiscountSchedule": "Automatischer Rabattplan (WIB)"
   },
   "premiumCatalog": {
     "un_permanent_seat": {

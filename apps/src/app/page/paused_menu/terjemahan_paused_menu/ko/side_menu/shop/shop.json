@@ -43,18 +43,18 @@
     "description": "광고를 보고 무료 NEO 또는 젬 보너스 획득"
   },
   "ui": {
-    "accountWallet": "Account Wallet",
-    "stateTreasury": "State Treasury",
-    "buyNow": "Buy Now",
-    "oneTimePayment": "One-Time Purchase",
-    "alreadyOwned": "Owned",
-    "activeBadge": "ACTIVE",
-    "pbbSectionTitle": "UN Privileges & Diplomacy",
-    "eventRemovalSectionTitle": "Random Event Removal",
-    "otherSectionTitle": "Other Features",
-    "packagesCount": "{count} Packs",
-    "flashSaleActive": "Daily Flash Sale Active",
-    "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
+    "accountWallet": "계정 지갑",
+    "stateTreasury": "국고",
+    "buyNow": "지금 구매",
+    "oneTimePayment": "일회성 결제",
+    "alreadyOwned": "보유 중",
+    "activeBadge": "활성",
+    "pbbSectionTitle": "유엔 특권 및 외교",
+    "eventRemovalSectionTitle": "무작위 이벤트 제거",
+    "otherSectionTitle": "기타 기능",
+    "packagesCount": "{count}개 패키지",
+    "flashSaleActive": "일일 플래시 세일 진행 중",
+    "autoDiscountSchedule": "자동 할인 일정 (WIB)"
   },
   "premiumCatalog": {
     "un_permanent_seat": {

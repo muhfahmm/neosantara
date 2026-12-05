@@ -30,3 +30,47 @@ export function formatIdrCurrency(amount: number, language?: string | null): str
   const formatted = formatLocalizedNumber(Math.round(amount), language);
   return `Rp ${formatted}`;
 }
+
+export function getLocalizedDayUnit(language?: string | null): string {
+  switch ((language || 'id').trim()) {
+    case 'zh-CN':
+    case 'zh':
+      return '天';
+    case 'ja':
+      return '日';
+    case 'ko':
+      return '일';
+    case 'en':
+      return 'days';
+    case 'es':
+      return 'días';
+    case 'de':
+      return 'Tage';
+    case 'ar':
+      return 'أيام';
+    default:
+      return 'hari';
+  }
+}
+
+export function getLocalizedCountUnit(language?: string | null): string {
+  switch ((language || 'id').trim()) {
+    case 'zh-CN':
+    case 'zh':
+      return '个';
+    case 'ja':
+      return '基';
+    case 'ko':
+      return '개';
+    case 'en':
+      return 'units';
+    case 'es':
+      return 'unidades';
+    case 'de':
+      return 'Einheiten';
+    case 'ar':
+      return 'وحدة';
+    default:
+      return 'unit';
+  }
+}

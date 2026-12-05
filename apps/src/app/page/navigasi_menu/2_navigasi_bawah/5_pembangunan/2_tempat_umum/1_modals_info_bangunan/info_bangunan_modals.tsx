@@ -1,3 +1,4 @@
+import { getLocalizedCountUnit, getLocalizedDayUnit } from "@/lib/formatLocale";
 "use client";
 import React from "react";
 import NotebookModalWrapper from "../../../NotebookModalWrapper";
@@ -97,7 +98,7 @@ export default function InfoBangunanModal({
             )}
             <div className="flex justify-between items-center">
               <span className="text-root-muted">{tr("buildingCount")}</span>
-              <span className="text-xs font-black text-root-accent">{perCount} {language === 'zh-CN' ? '个' : language === 'ja' ? '基' : language === 'ko' ? '개' : 'unit'}</span>
+              <span className="text-xs font-black text-root-accent">{perCount} {getLocalizedCountUnit(language)}</span>
             </div>
           </div>
         </div>
