@@ -1,7 +1,7 @@
-import { getLocalizedCountUnit, getLocalizedDayUnit } from "@/lib/formatLocale";
-// info_bangunan_modals.tsx
 "use client";
+// info_bangunan_modals.tsx
 import React from "react";
+import { getLocalizedCountUnit, getLocalizedDayUnit } from "@/lib/formatLocale";
 import { createPortal } from "react-dom";
 import { Utensils } from "lucide-react";
 import NotebookModalWrapper from "../../../NotebookModalWrapper";

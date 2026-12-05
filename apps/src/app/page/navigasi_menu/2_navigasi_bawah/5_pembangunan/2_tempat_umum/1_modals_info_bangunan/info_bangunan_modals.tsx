@@ -1,6 +1,6 @@
-import { getLocalizedCountUnit, getLocalizedDayUnit } from "@/lib/formatLocale";
 "use client";
 import React from "react";
+import { getLocalizedCountUnit, getLocalizedDayUnit } from "@/lib/formatLocale";
 import NotebookModalWrapper from "../../../NotebookModalWrapper";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { rootBorderRadius } from "@/app/page/root_modals_design_menu/rootBorderRadius";
