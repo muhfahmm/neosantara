@@ -255,6 +255,7 @@ export interface ClaimNeoResult {
   creditedNow: boolean;
   alreadyClaimed?: boolean;
   insufficientBalance?: boolean;
+  amountMismatch?: boolean;
   claimedAmount: number;
   wallet: WalletRecord;
 }
@@ -271,7 +272,8 @@ export function claimNeoFromWalletAtomically(params: {
   ensureShopSchema();
   const db = getSqliteDb();
   const now = new Date().toISOString();
-  const ledgerKey = `claim:${params.claimId}`;
+  const ledgerKey = `claim:${params.uid}:${params.claimId}`;
+  const legacyKey = `claim:${params.claimId}`;
 
   db.exec('BEGIN IMMEDIATE');
   try {
@@ -281,8 +283,8 @@ export function claimNeoFromWalletAtomically(params: {
     );
 
     const existingLedger = db
-      .prepare(`SELECT uid, delta FROM wallet_ledger WHERE order_id = ?`)
-      .get(ledgerKey) as { uid?: string; delta?: number } | undefined;
+      .prepare(`SELECT uid, delta FROM wallet_ledger WHERE order_id = ? OR (order_id = ? AND uid = ?)`)
+      .get(ledgerKey, legacyKey, params.uid) as { uid?: string; delta?: number } | undefined;
 
     if (existingLedger) {
       const wallet = db
@@ -292,11 +294,21 @@ export function claimNeoFromWalletAtomically(params: {
       if (existingLedger.uid !== params.uid) {
         return { ok: false, creditedNow: false, claimedAmount: 0, wallet };
       }
+      const recordedAmount = Math.abs(Number(existingLedger.delta ?? 0));
+      if (recordedAmount !== params.amount) {
+        return {
+          ok: false,
+          creditedNow: false,
+          amountMismatch: true,
+          claimedAmount: recordedAmount,
+          wallet,
+        };
+      }
       return {
         ok: true,
         creditedNow: false,
         alreadyClaimed: true,
-        claimedAmount: Math.abs(Number(existingLedger.delta ?? 0)),
+        claimedAmount: recordedAmount,
         wallet,
       };
     }
@@ -350,6 +362,7 @@ export interface SpendGemsResult {
   spentNow: boolean;
   alreadySpent?: boolean;
   insufficientBalance?: boolean;
+  amountMismatch?: boolean;
   spentAmount: number;
   wallet: WalletRecord;
 }
@@ -365,7 +378,8 @@ export function spendGemsFromWalletAtomically(params: {
   ensureShopSchema();
   const db = getSqliteDb();
   const now = new Date().toISOString();
-  const ledgerKey = `spend:${params.spendId}`;
+  const ledgerKey = `spend:${params.uid}:${params.spendId}`;
+  const legacyKey = `spend:${params.spendId}`;
 
   db.exec('BEGIN IMMEDIATE');
   try {
@@ -375,8 +389,8 @@ export function spendGemsFromWalletAtomically(params: {
     );
 
     const existingLedger = db
-      .prepare(`SELECT uid, delta FROM wallet_ledger WHERE order_id = ?`)
-      .get(ledgerKey) as { uid?: string; delta?: number } | undefined;
+      .prepare(`SELECT uid, delta FROM wallet_ledger WHERE order_id = ? OR (order_id = ? AND uid = ?)`)
+      .get(ledgerKey, legacyKey, params.uid) as { uid?: string; delta?: number } | undefined;
 
     if (existingLedger) {
       const wallet = db
@@ -386,11 +400,21 @@ export function spendGemsFromWalletAtomically(params: {
       if (existingLedger.uid !== params.uid) {
         return { ok: false, spentNow: false, spentAmount: 0, wallet };
       }
+      const recordedAmount = Math.abs(Number(existingLedger.delta ?? 0));
+      if (recordedAmount !== params.amount) {
+        return {
+          ok: false,
+          spentNow: false,
+          amountMismatch: true,
+          spentAmount: recordedAmount,
+          wallet,
+        };
+      }
       return {
         ok: true,
         spentNow: false,
         alreadySpent: true,
-        spentAmount: Math.abs(Number(existingLedger.delta ?? 0)),
+        spentAmount: recordedAmount,
         wallet,
       };
     }

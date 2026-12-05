@@ -67,6 +67,10 @@ async function verifyIdTokenWithPublicKey(token: string, expectedProjectId: stri
         throw new FirebaseRequestAuthError('Firebase token signed with unknown certificate.', 401);
     }
 
+    if (header.alg !== 'RS256') {
+        throw new FirebaseRequestAuthError('Firebase login token algorithm must be RS256.', 401);
+    }
+
     const verifier = crypto.createVerify('RSA-SHA256');
     verifier.update(`${parts[0]}.${parts[1]}`);
 
@@ -80,17 +84,27 @@ async function verifyIdTokenWithPublicKey(token: string, expectedProjectId: stri
 
     const nowSeconds = Math.floor(Date.now() / 1000);
     const exp = Number(payload.exp);
-    if (Number.isFinite(exp) && exp < nowSeconds) {
-        throw new FirebaseRequestAuthError('Firebase login token is expired.', 401);
+    if (!Number.isFinite(exp) || exp <= nowSeconds) {
+        throw new FirebaseRequestAuthError('Firebase login token is expired or missing exp.', 401);
+    }
+
+    if (!expectedProjectId) {
+        throw new FirebaseRequestAuthError('Firebase project ID is not configured on server.', 503);
     }
 
     const aud = payload.aud as string;
-    if (expectedProjectId && aud !== expectedProjectId) {
-        throw new FirebaseRequestAuthError(`Firebase token audience mismatch: expected ${expectedProjectId}, got ${aud}`, 401);
+    if (aud !== expectedProjectId) {
+        throw new FirebaseRequestAuthError('Firebase token audience mismatch.', 401);
+    }
+
+    const expectedIss = `https://securetoken.google.com/${expectedProjectId}`;
+    const iss = payload.iss as string;
+    if (iss !== expectedIss) {
+        throw new FirebaseRequestAuthError('Firebase token issuer mismatch.', 401);
     }
 
     const sub = (payload.sub || payload.user_id) as string;
-    if (!sub) {
+    if (!sub || typeof sub !== 'string') {
         throw new FirebaseRequestAuthError('Firebase token missing user ID (sub).', 401);
     }
 
@@ -130,16 +144,18 @@ export async function verifyFirebaseRequest(request: Request): Promise<string> {
 
     if (adminAuth) {
         try {
-            const decodedToken = await adminAuth.verifyIdToken(token);
+            const decodedToken = await adminAuth.verifyIdToken(token, true);
             return decodedToken.uid;
         } catch (error) {
-            console.warn('Firebase Admin SDK verifyIdToken failed, attempting public key fallback:', error);
+            if (error instanceof FirebaseRequestAuthError) throw error;
+            throw new FirebaseRequestAuthError('Firebase login token is invalid, expired, or revoked.', 401);
         }
     }
 
-    // Fallback: Verifikasi kriptografis RSA-SHA256 menggunakan sertifikat resmi Google x509
+    // Fallback (hanya jika FIREBASE_SERVICE_ACCOUNT_JSON tidak diset):
+    // Verifikasi kriptografis RSA-SHA256 menggunakan sertifikat resmi Google x509 (fail-closed)
     try {
-        const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || '';
+        const projectId = (process.env.FIREBASE_PROJECT_ID || process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || '').trim();
         return await verifyIdTokenWithPublicKey(token, projectId);
     } catch (error) {
         if (error instanceof FirebaseRequestAuthError) throw error;

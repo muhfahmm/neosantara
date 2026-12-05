@@ -570,48 +570,59 @@ pub async fn midtrans_notification(State(state): State<AppState>, body: Bytes) -
         let bonus: i64 = order_row.try_get("bonus").unwrap_or(0);
         let total_delta = amount + bonus;
 
-        if let Ok(mut tx) = state.db.begin().await {
-            let updated = sqlx::query("UPDATE orders SET status = ?, credited = 1, updated_at = ? WHERE order_id = ? AND credited = 0")
-                .bind(&tx_status)
-                .bind(&now_iso)
-                .bind(order_id)
-                .execute(&mut *tx)
-                .await;
-            if let Ok(res) = updated {
-                if res.rows_affected() == 1 {
-                    let neo_delta = if item_type == "neo" { total_delta } else { 0 };
-                    let gems_delta = if item_type == "gems" { total_delta } else { 0 };
-                    let ledger_ok = sqlx::query(
-                        "INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at) VALUES (?, ?, ?, ?, ?)",
-                    )
-                    .bind(&uid)
-                    .bind(order_id)
-                    .bind(&item_type)
-                    .bind(total_delta)
-                    .bind(&now_iso)
-                    .execute(&mut *tx)
-                    .await
-                    .is_ok();
-                    let wallet_ok = sqlx::query(
-                        "INSERT INTO wallets (uid, neo, gems, updated_at) VALUES (?, ?, ?, ?)
-                         ON CONFLICT(uid) DO UPDATE SET neo = neo + excluded.neo, gems = gems + excluded.gems, updated_at = excluded.updated_at",
-                    )
-                    .bind(&uid)
-                    .bind(neo_delta)
-                    .bind(gems_delta)
-                    .bind(&now_iso)
-                    .execute(&mut *tx)
-                    .await
-                    .is_ok();
-                    if ledger_ok && wallet_ok {
-                        let _ = tx.commit().await;
-                    } else {
-                        let _ = tx.rollback().await;
-                    }
-                } else {
-                    let _ = tx.commit().await;
-                }
+        let mut tx = match state.db.begin_with("BEGIN IMMEDIATE").await {
+            Ok(tx) => tx,
+            Err(error) => {
+                tracing::error!(%error, "Failed to begin immediate tx in midtrans_notification");
+                return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal memproses transaksi." }));
             }
+        };
+        let updated = match sqlx::query("UPDATE orders SET status = ?, credited = 1, updated_at = ? WHERE order_id = ? AND credited = 0")
+            .bind(&tx_status)
+            .bind(&now_iso)
+            .bind(order_id)
+            .execute(&mut *tx)
+            .await
+        {
+            Ok(res) => res,
+            Err(error) => {
+                let _ = tx.rollback().await;
+                tracing::error!(%error, "Failed to update order credited flag");
+                return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal memperbarui order." }));
+            }
+        };
+        if updated.rows_affected() == 1 {
+            let neo_delta = if item_type == "neo" { total_delta } else { 0 };
+            let gems_delta = if item_type == "gems" { total_delta } else { 0 };
+            let ledger_res = sqlx::query(
+                "INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at) VALUES (?, ?, ?, ?, ?)",
+            )
+            .bind(&uid)
+            .bind(order_id)
+            .bind(&item_type)
+            .bind(total_delta)
+            .bind(&now_iso)
+            .execute(&mut *tx)
+            .await;
+            let wallet_res = sqlx::query(
+                "INSERT INTO wallets (uid, neo, gems, updated_at) VALUES (?, ?, ?, ?)
+                 ON CONFLICT(uid) DO UPDATE SET neo = neo + excluded.neo, gems = gems + excluded.gems, updated_at = excluded.updated_at",
+            )
+            .bind(&uid)
+            .bind(neo_delta)
+            .bind(gems_delta)
+            .bind(&now_iso)
+            .execute(&mut *tx)
+            .await;
+            if ledger_res.is_err() || wallet_res.is_err() {
+                let _ = tx.rollback().await;
+                tracing::error!("Failed to credit wallet or insert ledger in midtrans_notification");
+                return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal mengkreditkan saldo." }));
+            }
+        }
+        if let Err(error) = tx.commit().await {
+            tracing::error!(%error, "Failed to commit midtrans_notification tx");
+            return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal menyimpan kredit saldo." }));
         }
     } else if should_fail {
         let _ = sqlx::query("UPDATE orders SET status = ?, updated_at = ? WHERE order_id = ? AND credited = 0")
@@ -875,31 +886,52 @@ pub async fn claim_neo(
     }
 
     let now_iso = Utc::now().to_rfc3339();
-    let ledger_key = format!("claim:{claim_id}");
+    let ledger_key = format!("claim:{uid}:{claim_id}");
+    let legacy_key = format!("claim:{claim_id}");
 
-    let Ok(mut tx) = state.db.begin().await else {
+    let Ok(mut tx) = state.db.begin_with("BEGIN IMMEDIATE").await else {
         return no_store_json(
             StatusCode::INTERNAL_SERVER_ERROR,
             json!({ "error": "Gagal memulai transaksi." }),
         );
     };
 
-    let _ = sqlx::query("INSERT OR IGNORE INTO wallets (uid, neo, gems, updated_at) VALUES (?, 0, 0, ?)")
+    if sqlx::query("INSERT OR IGNORE INTO wallets (uid, neo, gems, updated_at) VALUES (?, 0, 0, ?)")
         .bind(&uid)
         .bind(&now_iso)
         .execute(&mut *tx)
-        .await;
+        .await
+        .is_err()
+    {
+        let _ = tx.rollback().await;
+        return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal menyiapkan dompet." }));
+    }
 
-    let existing = sqlx::query("SELECT uid, delta FROM wallet_ledger WHERE order_id = ?")
+    let existing = match sqlx::query("SELECT uid, delta FROM wallet_ledger WHERE order_id = ? OR (order_id = ? AND uid = ?)")
         .bind(&ledger_key)
+        .bind(&legacy_key)
+        .bind(&uid)
         .fetch_optional(&mut *tx)
         .await
-        .ok()
-        .flatten();
+    {
+        Ok(row) => row,
+        Err(_) => {
+            let _ = tx.rollback().await;
+            return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal memeriksa ledger." }));
+        }
+    };
 
     if let Some(row) = existing {
         let owner: String = row.try_get("uid").unwrap_or_default();
         let delta: i64 = row.try_get("delta").unwrap_or(0);
+        if owner != uid {
+            let _ = tx.commit().await;
+            return no_store_json(StatusCode::FORBIDDEN, json!({ "error": "Claim ID tidak valid." }));
+        }
+        if delta.abs() != body.amount {
+            let _ = tx.commit().await;
+            return no_store_json(StatusCode::CONFLICT, json!({ "error": "Claim ID sudah digunakan untuk nominal berbeda." }));
+        }
         let wallet_row = sqlx::query("SELECT neo, gems, updated_at FROM wallets WHERE uid = ?")
             .bind(&uid)
             .fetch_optional(&mut *tx)
@@ -1046,31 +1078,52 @@ pub async fn spend_gems(
     }
 
     let now_iso = Utc::now().to_rfc3339();
-    let ledger_key = format!("spend:{spend_id}");
+    let ledger_key = format!("spend:{uid}:{spend_id}");
+    let legacy_key = format!("spend:{spend_id}");
 
-    let Ok(mut tx) = state.db.begin().await else {
+    let Ok(mut tx) = state.db.begin_with("BEGIN IMMEDIATE").await else {
         return no_store_json(
             StatusCode::INTERNAL_SERVER_ERROR,
             json!({ "error": "Gagal memulai transaksi." }),
         );
     };
 
-    let _ = sqlx::query("INSERT OR IGNORE INTO wallets (uid, neo, gems, updated_at) VALUES (?, 0, 0, ?)")
+    if sqlx::query("INSERT OR IGNORE INTO wallets (uid, neo, gems, updated_at) VALUES (?, 0, 0, ?)")
         .bind(&uid)
         .bind(&now_iso)
         .execute(&mut *tx)
-        .await;
+        .await
+        .is_err()
+    {
+        let _ = tx.rollback().await;
+        return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal menyiapkan dompet." }));
+    }
 
-    let existing = sqlx::query("SELECT uid, delta FROM wallet_ledger WHERE order_id = ?")
+    let existing = match sqlx::query("SELECT uid, delta FROM wallet_ledger WHERE order_id = ? OR (order_id = ? AND uid = ?)")
         .bind(&ledger_key)
+        .bind(&legacy_key)
+        .bind(&uid)
         .fetch_optional(&mut *tx)
         .await
-        .ok()
-        .flatten();
+    {
+        Ok(row) => row,
+        Err(_) => {
+            let _ = tx.rollback().await;
+            return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal memeriksa ledger." }));
+        }
+    };
 
     if let Some(row) = existing {
         let owner: String = row.try_get("uid").unwrap_or_default();
         let delta: i64 = row.try_get("delta").unwrap_or(0);
+        if owner != uid {
+            let _ = tx.commit().await;
+            return no_store_json(StatusCode::FORBIDDEN, json!({ "error": "Spend ID tidak valid." }));
+        }
+        if delta.abs() != body.amount {
+            let _ = tx.commit().await;
+            return no_store_json(StatusCode::CONFLICT, json!({ "error": "Spend ID sudah digunakan untuk nominal berbeda." }));
+        }
         let wallet_row = sqlx::query("SELECT neo, gems, updated_at FROM wallets WHERE uid = ?")
             .bind(&uid)
             .fetch_optional(&mut *tx)

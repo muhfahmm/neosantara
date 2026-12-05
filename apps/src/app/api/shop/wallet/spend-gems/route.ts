@@ -44,6 +44,13 @@ export async function POST(request: Request) {
       );
     }
 
+    if (result.amountMismatch) {
+      return NextResponse.json(
+        { error: 'Spend ID sudah digunakan untuk nominal berbeda.' },
+        { status: 409, headers: { 'Cache-Control': 'no-store' } },
+      );
+    }
+
     if (!result.ok) {
       return NextResponse.json(
         { error: 'Spend ID tidak valid.' },
