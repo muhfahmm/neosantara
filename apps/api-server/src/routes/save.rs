@@ -291,7 +291,17 @@ pub async fn save_game(
             None
         };
 
-        if let Some(expected_version) = parsed.expected_version {
+        // SEC-004: Wajibkan expectedVersion (>= 1) saat menimpa save existing
+        let expected_version = match parsed.expected_version {
+            Some(v) if v >= 1 => v,
+            _ => {
+                return json_response(
+                    StatusCode::BAD_REQUEST,
+                    json!({ "error": "expectedVersion (integer >= 1) wajib disertakan saat memperbarui save." }),
+                );
+            }
+        };
+        {
             let current = if let Some(id) = numeric_id {
                 sqlx::query("SELECT version FROM game_saves WHERE id = ? AND owner_uid = ?")
                     .bind(id)

@@ -219,25 +219,29 @@ export async function POST(request: Request) {
             const isNumeric = Number.isSafeInteger(numericId) && numericId > 0;
             const uuidQuery = !isNumeric ? String(saveId) : null;
 
-            // Validasi Optimistic Locking jika expectedVersion diberikan
-            if (expectedVersion !== undefined && expectedVersion !== null) {
-                const checkResult = isNumeric
-                    ? await pool.query('SELECT version FROM game_saves WHERE id = $1 AND owner_uid = $2', [numericId, ownerUid])
-                    : await pool.query('SELECT version FROM game_saves WHERE save_uuid = $1 AND owner_uid = $2', [uuidQuery, ownerUid]);
+            // SEC-004: Wajibkan expectedVersion (>= 1) saat menimpa save existing
+            if (expectedVersion === undefined || expectedVersion === null || !Number.isInteger(expectedVersion) || expectedVersion < 1) {
+                return withSecurityHeaders(
+                    NextResponse.json({ error: 'expectedVersion (integer >= 1) wajib disertakan saat memperbarui save.' }, { status: 400 })
+                );
+            }
 
-                if (checkResult.rows.length === 0) {
-                    return withSecurityHeaders(
-                        NextResponse.json({ error: 'Save file not found.' }, { status: 404 })
-                    );
-                }
-                const currentVersion = checkResult.rows[0].version ?? 1;
-                if (currentVersion > expectedVersion) {
-                    return withSecurityHeaders(NextResponse.json({
-                        error: 'Konflik save: Data telah diperbarui di perangkat atau tab lain.',
-                        code: 'SAVE_CONFLICT',
-                        currentVersion,
-                    }, { status: 409 }));
-                }
+            const checkResult = isNumeric
+                ? await pool.query('SELECT version FROM game_saves WHERE id = $1 AND owner_uid = $2', [numericId, ownerUid])
+                : await pool.query('SELECT version FROM game_saves WHERE save_uuid = $1 AND owner_uid = $2', [uuidQuery, ownerUid]);
+
+            if (checkResult.rows.length === 0) {
+                return withSecurityHeaders(
+                    NextResponse.json({ error: 'Save file not found.' }, { status: 404 })
+                );
+            }
+            const currentVersion = checkResult.rows[0].version ?? 1;
+            if (currentVersion > expectedVersion) {
+                return withSecurityHeaders(NextResponse.json({
+                    error: 'Konflik save: Data telah diperbarui di perangkat atau tab lain.',
+                    code: 'SAVE_CONFLICT',
+                    currentVersion,
+                }, { status: 409 }));
             }
 
             const updateQuery = isNumeric
