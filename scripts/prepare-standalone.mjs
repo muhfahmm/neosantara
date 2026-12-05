@@ -29,14 +29,34 @@ if (existsSync(staticSrc)) {
   cpSync(staticSrc, staticDst, { recursive: true });
 }
 
-// 3. Salin apps/data/ (database SQLite master)
+// 3. Salin apps/data/ (hanya database SQLite master, tanpa file WAL/SHM/runtime)
 const dataSrc = existsSync(path.join(appsDir, "data"))
   ? path.join(appsDir, "data")
   : path.join(rootDir, "data");
 const dataDst = path.join(standaloneDir, "data");
 if (existsSync(dataSrc)) {
   console.log(`Menyalin ${dataSrc} -> ${dataDst}`);
-  cpSync(dataSrc, dataDst, { recursive: true });
+  cpSync(dataSrc, dataDst, {
+    recursive: true,
+    filter: (src) => {
+      const base = path.basename(src).toLowerCase();
+      return !base.endsWith("-wal") && !base.endsWith("-shm") && !base.includes("runtime.db");
+    },
+  });
+  // Bersihkan tabel transaksi/runtime dari salinan master DB agar data uji/user tidak terbundel ke .exe
+  const copiedMasterDb = path.join(dataDst, "neosantara_master.db");
+  if (existsSync(copiedMasterDb)) {
+    try {
+      const { DatabaseSync } = await import("node:sqlite");
+      const db = new DatabaseSync(copiedMasterDb);
+      for (const tbl of ["orders", "wallets", "wallet_ledger", "user_entitlements", "payment_audit_logs", "game_saves"]) {
+        db.exec(`DELETE FROM ${tbl}`).toString?.();
+      }
+      db.close();
+    } catch {
+      // Tabel runtime mungkin belum ada pada DB bersih
+    }
+  }
 }
 
 // 4. Pastikan file environment tidak tertinggal di output standalone dari build lama.

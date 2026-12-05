@@ -56,3 +56,8 @@ CMakeSettings.json
 .DS_Store
 Thumbs.db
 /apps/src-tauri/gen/android/gradle/wrapper/gradle-8.14.3.zip
+
+# Runtime transactional SQLite DB (PAY-501)
+apps/data/neosantara_runtime.db*
+*.db-wal
+*.db-shm

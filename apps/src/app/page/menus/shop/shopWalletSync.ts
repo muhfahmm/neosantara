@@ -83,21 +83,16 @@ export async function syncServerWalletToGame(): Promise<ServerWalletBalance | nu
       syncPremiumItemsFromServer(wallet.entitlements);
     }
 
-    const prevGems = Number.parseInt(gameStateStorage.getItem(WALLET_GEMS_KEY) || '0', 10) || 0;
     persistWalletSnapshot(wallet);
 
-    const addedGems = Math.max(0, wallet.gems - prevGems);
-    if (addedGems > 0) {
-      const currentLocal = Number.parseInt(gameStateStorage.getItem('player_diamonds') || '0', 10) || 0;
-      const nextDiamonds = currentLocal + addedGems;
-      gameStateStorage.setItem('player_diamonds', String(nextDiamonds));
-      if (typeof window !== 'undefined') {
-        window.dispatchEvent(
-          new CustomEvent('player_diamonds_updated', {
-            detail: { diamonds: nextDiamonds, added: addedGems },
-          }),
-        );
-      }
+    // Server wallets.gems adalah otoritas tunggal saldo Gems akun (mencegah duplikasi saat load save lama)
+    gameStateStorage.setItem('player_diamonds', String(wallet.gems));
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('player_diamonds_updated', {
+          detail: { diamonds: wallet.gems },
+        }),
+      );
     }
 
     if (typeof window !== 'undefined') {

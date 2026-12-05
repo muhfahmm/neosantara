@@ -30,8 +30,9 @@ const desktopGoogleClientId = process.env.NEXT_PUBLIC_GOOGLE_DESKTOP_CLIENT_ID?.
     process.env.GOOGLE_DESKTOP_CLIENT_ID?.trim() ||
     process.env.NEXT_PUBLIC_FIREBASE_PLAY_GAMES_WEB_CLIENT_ID?.trim() || '';
 
-const desktopGoogleClientSecret = process.env.NEXT_PUBLIC_GOOGLE_DESKTOP_CLIENT_SECRET?.trim() ||
-    process.env.GOOGLE_DESKTOP_CLIENT_SECRET?.trim() || '';
+// PAY-502: client_secret tidak boleh di-inline via NEXT_PUBLIC_* ke bundle klien;
+// Electron main process & Tauri Rust backend membaca GOOGLE_DESKTOP_CLIENT_SECRET secara native.
+const desktopGoogleClientSecret = '';
 
 const firebaseConfig: FirebaseOptions = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
