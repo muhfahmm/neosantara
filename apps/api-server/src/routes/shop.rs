@@ -113,6 +113,12 @@ fn midtrans_config() -> Result<(String, String), String> {
         .unwrap_or_else(|_| "false".to_owned())
         .trim()
         .eq_ignore_ascii_case("true");
+    if is_prod && server_key.starts_with("SB-") {
+        return Err("Konfigurasi tidak valid: MIDTRANS_IS_PRODUCTION=true tidak boleh memakai key Sandbox (SB-).".to_owned());
+    }
+    if !is_prod && server_key.starts_with("Mid-server-") {
+        return Err("Konfigurasi tidak valid: MIDTRANS_IS_PRODUCTION=false tidak boleh memakai key Live.".to_owned());
+    }
     let default_base = if is_prod {
         "https://api.midtrans.com"
     } else {
@@ -123,7 +129,35 @@ fn midtrans_config() -> Result<(String, String), String> {
         .map(|s| s.trim().trim_end_matches('/').to_owned())
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| default_base.to_owned());
+    if is_prod {
+        if api_base != "https://api.midtrans.com" {
+            return Err("MIDTRANS_API_BASE di produksi wajib https://api.midtrans.com.".to_owned());
+        }
+    } else {
+        let allowed = api_base == "https://api.sandbox.midtrans.com"
+            || api_base == "https://api.midtrans.com"
+            || api_base.starts_with("http://127.0.0.1:")
+            || api_base.starts_with("http://localhost:");
+        if !allowed {
+            return Err("MIDTRANS_API_BASE hanya mengizinkan host resmi Midtrans.".to_owned());
+        }
+    }
     Ok((server_key, api_base))
+}
+
+fn normalize_midtrans_expiry_utc(raw: Option<&str>, fallback_iso: &str) -> String {
+    let Some(trimmed) = raw.map(str::trim).filter(|s| !s.is_empty()) else {
+        return fallback_iso.to_owned();
+    };
+    // Format Midtrans: "YYYY-MM-DD HH:mm:ss" (WIB +07:00)
+    if let Ok(naive) = chrono::NaiveDateTime::parse_from_str(trimmed, "%Y-%m-%d %H:%M:%S") {
+        let utc_dt = naive - ChronoDuration::hours(7);
+        return chrono::DateTime::<Utc>::from_naive_utc_and_offset(utc_dt, Utc).to_rfc3339();
+    }
+    if let Ok(dt) = chrono::DateTime::parse_from_rfc3339(trimmed) {
+        return dt.with_timezone(&Utc).to_rfc3339();
+    }
+    fallback_iso.to_owned()
 }
 
 fn basic_auth(server_key: &str) -> String {
@@ -154,12 +188,30 @@ fn verify_signature(order_id: &str, status_code: &str, gross_amount: &str, sig: 
 
 fn gross_matches(expected: i64, raw: Option<&Value>) -> bool {
     match raw {
-        Some(Value::String(s)) => s
-            .trim()
-            .parse::<f64>()
-            .ok()
-            .map(|v| (v - expected as f64).abs() < 0.001)
-            .unwrap_or(false),
+        Some(Value::String(s)) => {
+            let t = s.trim();
+            if t.is_empty() {
+                return false;
+            }
+            let mut parts = t.split('.');
+            let int_part = parts.next().unwrap_or("");
+            let frac_part = parts.next();
+            if parts.next().is_some()
+                || int_part.is_empty()
+                || !int_part.bytes().all(|b| b.is_ascii_digit())
+            {
+                return false;
+            }
+            if let Some(frac) = frac_part {
+                if frac.is_empty() || frac.len() > 2 || !frac.bytes().all(|b| b.is_ascii_digit()) {
+                    return false;
+                }
+            }
+            t.parse::<f64>()
+                .ok()
+                .map(|v| (v - expected as f64).abs() < 0.001)
+                .unwrap_or(false)
+        }
         Some(Value::Number(n)) => n
             .as_f64()
             .map(|v| (v - expected as f64).abs() < 0.001)
@@ -330,11 +382,22 @@ pub async fn checkout(
         } else if payment_type == "gopay" {
             obj.insert("gopay".to_owned(), json!({ "enable_callback": false }));
         } else if payment_type == "shopeepay" {
-            let callback_url = env::var("MIDTRANS_CALLBACK_URL")
+            let is_prod = env::var("MIDTRANS_IS_PRODUCTION")
+                .unwrap_or_else(|_| "false".to_owned())
+                .trim()
+                .eq_ignore_ascii_case("true");
+            let env_cb = env::var("MIDTRANS_CALLBACK_URL")
                 .ok()
                 .map(|s| s.trim().to_owned())
-                .filter(|s| !s.is_empty())
-                .unwrap_or_else(|| "https://simulator.sandbox.midtrans.com".to_owned());
+                .filter(|s| !s.is_empty());
+            let callback_url = if is_prod {
+                match env_cb {
+                    Some(url) if url.starts_with("https://") && !url.contains("sandbox.midtrans.com") && !url.contains("ngrok") => url,
+                    _ => return no_store_json(StatusCode::SERVICE_UNAVAILABLE, json!({ "error": "MIDTRANS_CALLBACK_URL HTTPS produksi wajib dikonfigurasi." })),
+                }
+            } else {
+                env_cb.unwrap_or_else(|| "https://simulator.sandbox.midtrans.com".to_owned())
+            };
             obj.insert("shopeepay".to_owned(), json!({ "callback_url": callback_url }));
         }
     }
@@ -389,7 +452,7 @@ pub async fn checkout(
     } else {
         first_va.and_then(|v| v.get("bank")).and_then(Value::as_str).or(bank)
     };
-    let expiry_time = raw.get("expiry_time").and_then(Value::as_str).unwrap_or(&expires_at);
+    let expiry_time = normalize_midtrans_expiry_utc(raw.get("expiry_time").and_then(Value::as_str), &expires_at);
 
     let client_payload = json!({
         "paymentType": payment_type,
@@ -404,7 +467,7 @@ pub async fn checkout(
 
     let _ = sqlx::query("UPDATE orders SET payment_payload = ?, expires_at = ?, updated_at = ? WHERE order_id = ?")
         .bind(client_payload.to_string())
-        .bind(expiry_time)
+        .bind(&expiry_time)
         .bind(Utc::now().to_rfc3339())
         .bind(&order_id)
         .execute(&state.db)
@@ -418,7 +481,7 @@ pub async fn checkout(
             "itemType": pkg.item_type,
             "amount": pkg.amount,
             "bonus": pkg.bonus,
-            "grossAmount": pkg.idr_price,
+            "grossAmount": effective_price,
             "status": "pending",
             "expiresAt": expiry_time,
             "payment": client_payload
@@ -479,6 +542,16 @@ pub async fn midtrans_notification(State(state): State<AppState>, body: Bytes) -
         _ => return no_store_json(StatusCode::BAD_GATEWAY, json!({ "error": "Gagal verifikasi status Midtrans." })),
     };
 
+    if let Some(v_oid) = verified.get("order_id").and_then(Value::as_str) {
+        if v_oid != order_id {
+            return no_store_json(StatusCode::BAD_REQUEST, json!({ "error": "Order ID status Midtrans tidak sesuai." }));
+        }
+    }
+    if let Some(v_curr) = verified.get("currency").and_then(Value::as_str) {
+        if !v_curr.eq_ignore_ascii_case("IDR") {
+            return no_store_json(StatusCode::BAD_REQUEST, json!({ "error": "Mata uang transaksi tidak didukung." }));
+        }
+    }
     if !gross_matches(expected_gross, verified.get("gross_amount")) {
         return no_store_json(StatusCode::BAD_REQUEST, json!({ "error": "Nominal status Midtrans tidak sesuai." }));
     }
@@ -487,7 +560,7 @@ pub async fn midtrans_notification(State(state): State<AppState>, body: Bytes) -
     let fraud_status = verified.get("fraud_status").and_then(Value::as_str).unwrap_or("").to_ascii_lowercase();
     let now_iso = Utc::now().to_rfc3339();
 
-    let should_credit = tx_status == "settlement" || (tx_status == "capture" && (fraud_status.is_empty() || fraud_status == "accept"));
+    let should_credit = tx_status == "settlement" || (tx_status == "capture" && fraud_status == "accept");
     let should_fail = matches!(tx_status.as_str(), "expire" | "cancel" | "deny" | "failure") || (tx_status == "capture" && fraud_status == "deny");
 
     if should_credit {
@@ -601,7 +674,17 @@ pub async fn get_order(
             {
                 if resp.status().is_success() {
                     if let Ok(verified) = resp.json::<Value>().await {
-                        if gross_matches(expected_gross, verified.get("gross_amount")) {
+                        let v_oid_ok = verified
+                            .get("order_id")
+                            .and_then(Value::as_str)
+                            .map(|v| v == order_id.trim())
+                            .unwrap_or(true);
+                        let v_curr_ok = verified
+                            .get("currency")
+                            .and_then(Value::as_str)
+                            .map(|v| v.eq_ignore_ascii_case("IDR"))
+                            .unwrap_or(true);
+                        if v_oid_ok && v_curr_ok && gross_matches(expected_gross, verified.get("gross_amount")) {
                             let tx_status = verified
                                 .get("transaction_status")
                                 .and_then(Value::as_str)
@@ -614,7 +697,7 @@ pub async fn get_order(
                                 .to_ascii_lowercase();
                             let now_iso = Utc::now().to_rfc3339();
                             let should_credit = tx_status == "settlement"
-                                || (tx_status == "capture" && (fraud_status.is_empty() || fraud_status == "accept"));
+                                || (tx_status == "capture" && fraud_status == "accept");
                             let should_fail = matches!(tx_status.as_str(), "expire" | "cancel" | "deny" | "failure")
                                 || (tx_status == "capture" && fraud_status == "deny");
 

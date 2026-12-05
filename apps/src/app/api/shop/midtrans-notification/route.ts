@@ -53,6 +53,12 @@ export async function POST(request: Request) {
 
     // Konfirmasi status transaksi langsung ke server Midtrans
     const verifiedStatus = await getMidtransTransactionStatus(orderId);
+    if (verifiedStatus.order_id && verifiedStatus.order_id !== order.order_id) {
+      return NextResponse.json({ error: 'Order ID status Midtrans tidak sesuai.' }, { status: 400 });
+    }
+    if (verifiedStatus.currency && verifiedStatus.currency.toUpperCase() !== 'IDR') {
+      return NextResponse.json({ error: 'Mata uang transaksi tidak didukung.' }, { status: 400 });
+    }
     if (!isGrossAmountEqual(order.gross_amount, verifiedStatus.gross_amount)) {
       return NextResponse.json({ error: 'Nominal status Midtrans tidak sesuai.' }, { status: 400 });
     }
@@ -65,7 +71,12 @@ export async function POST(request: Request) {
     if (decision === 'credit') {
       creditOrderAtomically(orderId, verifiedStatus.transaction_status || 'settlement');
     } else if (decision === 'fail') {
-      markOrderFailed(orderId, verifiedStatus.transaction_status || 'failed');
+      const failStatus =
+        (verifiedStatus.transaction_status || '').toLowerCase() === 'capture' &&
+        (verifiedStatus.fraud_status || '').toLowerCase() === 'deny'
+          ? 'deny'
+          : verifiedStatus.transaction_status || 'failed';
+      markOrderFailed(orderId, failStatus);
     }
 
     // Selalu balas 200 setelah diproses agar Midtrans tidak retry tanpa henti

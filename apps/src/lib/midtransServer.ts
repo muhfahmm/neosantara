@@ -28,6 +28,7 @@ export interface MidtransStatusResponse {
   order_id?: string;
   status_code?: string;
   gross_amount?: string;
+  currency?: string;
   transaction_status?: string;
   fraud_status?: string;
   payment_type?: string;
@@ -38,6 +39,8 @@ export interface MidtransStatusResponse {
   actions?: Array<{ name?: string; url?: string }>;
 }
 
+const ALLOWED_MIDTRANS_HOSTS = new Set(['api.midtrans.com', 'api.sandbox.midtrans.com']);
+
 export function getMidtransConfig(): { serverKey: string; apiBase: string; isProduction: boolean } {
   const serverKey = (process.env.MIDTRANS_SERVER_KEY || '').trim();
   const isProduction = (process.env.MIDTRANS_IS_PRODUCTION || 'false').trim().toLowerCase() === 'true';
@@ -47,7 +50,57 @@ export function getMidtransConfig(): { serverKey: string; apiBase: string; isPro
   if (!serverKey) {
     throw new Error('MIDTRANS_SERVER_KEY belum dikonfigurasi di server.');
   }
+  if (isProduction && serverKey.startsWith('SB-')) {
+    throw new Error('Konfigurasi tidak valid: MIDTRANS_IS_PRODUCTION=true tidak boleh memakai key Sandbox (SB-).');
+  }
+  if (!isProduction && serverKey.startsWith('Mid-server-')) {
+    throw new Error('Konfigurasi tidak valid: MIDTRANS_IS_PRODUCTION=false tidak boleh memakai key Live.');
+  }
+
+  let parsedUrl: URL;
+  try {
+    parsedUrl = new URL(apiBase);
+  } catch {
+    throw new Error('MIDTRANS_API_BASE bukan URL yang valid.');
+  }
+  if (isProduction) {
+    if (parsedUrl.protocol !== 'https:' || parsedUrl.hostname !== 'api.midtrans.com') {
+      throw new Error('MIDTRANS_API_BASE di produksi wajib https://api.midtrans.com.');
+    }
+  } else if (parsedUrl.protocol !== 'https:' || !ALLOWED_MIDTRANS_HOSTS.has(parsedUrl.hostname)) {
+    const isLocalMock =
+      (parsedUrl.hostname === '127.0.0.1' || parsedUrl.hostname === 'localhost') &&
+      process.env.NODE_ENV !== 'production';
+    if (!isLocalMock) {
+      throw new Error('MIDTRANS_API_BASE hanya mengizinkan host resmi Midtrans.');
+    }
+  }
+
   return { serverKey, apiBase, isProduction };
+}
+
+/**
+ * Mengonversi format expiry_time Midtrans ("YYYY-MM-DD HH:mm:ss" WIB UTC+7)
+ * atau ISO-8601 menjadi UTC ISO-8601 standar agar perbandingan string di SQLite konsisten.
+ */
+export function normalizeMidtransExpiryToIsoUtc(
+  rawExpiry: string | null | undefined,
+  fallbackIso: string,
+): string {
+  const trimmed = (rawExpiry || '').trim();
+  if (!trimmed) return fallbackIso;
+  // Format Midtrans: "YYYY-MM-DD HH:mm:ss" (WIB +07:00)
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(trimmed)) {
+    const parsed = new Date(`${trimmed.replace(' ', 'T')}+07:00`);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString();
+    }
+  }
+  const parsed = new Date(trimmed);
+  if (!Number.isNaN(parsed.getTime())) {
+    return parsed.toISOString();
+  }
+  return fallbackIso;
 }
 
 function buildBasicAuthHeader(serverKey: string): string {
@@ -87,7 +140,9 @@ export function verifyMidtransSignature(
 
 export function isGrossAmountEqual(expectedInt: number, received: string | number | undefined): boolean {
   if (received === undefined || received === null) return false;
-  const parsed = typeof received === 'number' ? received : Number.parseFloat(String(received).trim());
+  const raw = String(received).trim();
+  if (!/^\d+(\.\d{1,2})?$/.test(raw)) return false;
+  const parsed = Number(raw);
   if (!Number.isFinite(parsed)) return false;
   return Math.round(parsed) === expectedInt && Math.abs(parsed - expectedInt) < 0.001;
 }
@@ -156,9 +211,16 @@ export async function chargeMidtransCore(input: MidtransChargeInput): Promise<{
   } else if (input.paymentType === 'gopay') {
     body.gopay = { enable_callback: false };
   } else if (input.paymentType === 'shopeepay') {
-    const callbackUrl =
-      (process.env.MIDTRANS_CALLBACK_URL || '').trim() || 'https://simulator.sandbox.midtrans.com';
-    body.shopeepay = { callback_url: callbackUrl };
+    const { isProduction } = getMidtransConfig();
+    const envCallback = (process.env.MIDTRANS_CALLBACK_URL || '').trim();
+    if (isProduction) {
+      if (!envCallback || !envCallback.startsWith('https://') || envCallback.includes('sandbox.midtrans.com') || envCallback.includes('ngrok')) {
+        throw new Error('MIDTRANS_CALLBACK_URL HTTPS produksi wajib dikonfigurasi.');
+      }
+      body.shopeepay = { callback_url: envCallback };
+    } else {
+      body.shopeepay = { callback_url: envCallback || 'https://simulator.sandbox.midtrans.com' };
+    }
   }
 
   const response = await fetch(`${apiBase}/v2/charge`, {
@@ -170,6 +232,7 @@ export async function chargeMidtransCore(input: MidtransChargeInput): Promise<{
     },
     body: JSON.stringify(body),
     cache: 'no-store',
+    signal: AbortSignal.timeout(10_000),
   });
 
   const data = (await response.json().catch(() => ({}))) as MidtransStatusResponse & { status_message?: string };
@@ -192,6 +255,7 @@ export async function getMidtransTransactionStatus(orderId: string): Promise<Mid
       Authorization: buildBasicAuthHeader(serverKey),
     },
     cache: 'no-store',
+    signal: AbortSignal.timeout(10_000),
   });
   if (!response.ok) {
     throw new Error(`Midtrans status check gagal (HTTP ${response.status}).`);
@@ -209,7 +273,7 @@ export function resolveMidtransStatusDecision(
   const fraud = (fraudStatus || '').toLowerCase();
   if (tx === 'settlement') return 'credit';
   if (tx === 'capture') {
-    if (!fraud || fraud === 'accept') return 'credit';
+    if (fraud === 'accept') return 'credit';
     if (fraud === 'deny') return 'fail';
     return 'pending';
   }

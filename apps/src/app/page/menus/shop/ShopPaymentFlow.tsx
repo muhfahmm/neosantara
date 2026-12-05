@@ -520,9 +520,11 @@ export default function ShopPaymentFlow({
             <span className="text-xs lg:text-sm min-[1600px]:text-base font-semibold text-slate-400">
               Langkah 1 / 2
             </span>
-            <span className="text-[10px] lg:text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
-              SANDBOX
-            </span>
+            {process.env.NEXT_PUBLIC_MIDTRANS_SANDBOX === '1' && (
+              <span className="text-[10px] lg:text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
+                SANDBOX
+              </span>
+            )}
           </div>
         </div>
 

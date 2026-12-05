@@ -4,7 +4,12 @@ import { z } from 'zod';
 import { requireUser } from '@/lib/serverAuth';
 import { FirebaseRequestAuthError } from '@/lib/firebaseAdmin';
 import { getActiveShopPackage } from '@/lib/shopCatalog';
-import { chargeMidtransCore, type SupportedBank, type SupportedPaymentType } from '@/lib/midtransServer';
+import {
+  chargeMidtransCore,
+  normalizeMidtransExpiryToIsoUtc,
+  type SupportedBank,
+  type SupportedPaymentType,
+} from '@/lib/midtransServer';
 import {
   countActivePendingOrders,
   createPendingOrder,
@@ -113,7 +118,7 @@ export async function POST(request: Request) {
         expiryMinutes: 30,
       });
 
-      const resolvedExpiry = clientPayload.expiryTime || expiryDate;
+      const resolvedExpiry = normalizeMidtransExpiryToIsoUtc(clientPayload.expiryTime, expiryDate);
       updateOrderPaymentPayload(orderId, clientPayload, resolvedExpiry);
 
       return NextResponse.json(

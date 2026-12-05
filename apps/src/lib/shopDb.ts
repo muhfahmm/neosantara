@@ -241,7 +241,11 @@ export function creditOrderAtomically(orderId: string, finalStatus: string): { c
     db.exec('COMMIT');
     return { creditedNow: true, wallet };
   } catch (error) {
-    db.exec('ROLLBACK');
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      // Ignore secondary rollback error if SQLite already rolled back
+    }
     throw error;
   }
 }
@@ -332,7 +336,11 @@ export function claimNeoFromWalletAtomically(params: {
       wallet,
     };
   } catch (error) {
-    db.exec('ROLLBACK');
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      // Ignore secondary rollback error if SQLite already rolled back
+    }
     throw error;
   }
 }
@@ -422,7 +430,11 @@ export function spendGemsFromWalletAtomically(params: {
       wallet,
     };
   } catch (error) {
-    db.exec('ROLLBACK');
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      // Ignore secondary rollback error if SQLite already rolled back
+    }
     throw error;
   }
 }

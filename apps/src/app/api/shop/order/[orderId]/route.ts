@@ -37,7 +37,9 @@ export async function GET(
     if (order.status === 'pending' && order.credited === 0) {
       try {
         const verified = await getMidtransTransactionStatus(order.order_id);
-        if (isGrossAmountEqual(order.gross_amount, verified.gross_amount)) {
+        const orderIdOk = !verified.order_id || verified.order_id === order.order_id;
+        const currencyOk = !verified.currency || verified.currency.toUpperCase() === 'IDR';
+        if (orderIdOk && currencyOk && isGrossAmountEqual(order.gross_amount, verified.gross_amount)) {
           const decision = resolveMidtransStatusDecision(
             verified.transaction_status,
             verified.fraud_status,
@@ -46,7 +48,12 @@ export async function GET(
             creditOrderAtomically(order.order_id, verified.transaction_status || 'settlement');
             order = getOrderByIdForOwner(cleanId, uid) ?? order;
           } else if (decision === 'fail') {
-            markOrderFailed(order.order_id, verified.transaction_status || 'failed');
+            const failStatus =
+              (verified.transaction_status || '').toLowerCase() === 'capture' &&
+              (verified.fraud_status || '').toLowerCase() === 'deny'
+                ? 'deny'
+                : verified.transaction_status || 'failed';
+            markOrderFailed(order.order_id, failStatus);
             order = getOrderByIdForOwner(cleanId, uid) ?? order;
           }
         }
