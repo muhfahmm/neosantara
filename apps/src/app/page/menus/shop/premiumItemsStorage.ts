@@ -144,3 +144,20 @@ export function markPremiumItemOwned(id: PremiumItemId): PremiumItemId[] {
   }
   return next;
 }
+
+/**
+ * Menyinkronkan daftar entitlement premium dari server ke cache lokal (server-authoritative).
+ */
+export function syncPremiumItemsFromServer(serverItems: string[]): PremiumItemId[] {
+  const validIds = new Set<string>(PREMIUM_ITEM_CATALOG.map((item) => item.id));
+  const clean = serverItems.filter((id): id is PremiumItemId => validIds.has(id));
+  gameStateStorage.setItem(PREMIUM_ITEMS_STORAGE_KEY, JSON.stringify(clean));
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent('premium_items_updated', {
+        detail: { owned: clean, syncedFromServer: true },
+      }),
+    );
+  }
+  return clean;
+}

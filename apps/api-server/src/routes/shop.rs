@@ -256,6 +256,24 @@ pub async fn ensure_shop_schema(db: &SqlitePool) -> Result<(), sqlx::Error> {
             created_at TEXT NOT NULL DEFAULT (datetime('now'))
         )",
         "CREATE INDEX IF NOT EXISTS idx_wallet_ledger_uid ON wallet_ledger (uid, created_at DESC)",
+        "CREATE TABLE IF NOT EXISTS user_entitlements (
+            uid TEXT NOT NULL,
+            item_id TEXT NOT NULL,
+            order_id TEXT NOT NULL UNIQUE,
+            status TEXT NOT NULL DEFAULT 'active',
+            created_at TEXT NOT NULL DEFAULT (datetime('now')),
+            revoked_at TEXT,
+            PRIMARY KEY (uid, item_id)
+        )",
+        "CREATE TABLE IF NOT EXISTS payment_audit_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            actor TEXT NOT NULL,
+            action TEXT NOT NULL,
+            order_id TEXT,
+            uid TEXT,
+            detail TEXT,
+            created_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )",
     ] {
         sqlx::query(stmt).execute(db).await?;
     }
@@ -304,6 +322,21 @@ pub async fn checkout(
     let Some(pkg) = find_package(&body.package_id) else {
         return no_store_json(StatusCode::NOT_FOUND, json!({ "error": "Paket top up tidak ditemukan atau tidak aktif." }));
     };
+    if pkg.item_type == "premium" {
+        if let Some(item_id) = pkg.package_id.strip_prefix("premium_") {
+            let owned: i64 = sqlx::query_scalar(
+                "SELECT COUNT(*) FROM user_entitlements WHERE uid = ? AND item_id = ? AND status = 'active'",
+            )
+            .bind(&uid)
+            .bind(item_id)
+            .fetch_one(&state.db)
+            .await
+            .unwrap_or(0);
+            if owned > 0 {
+                return no_store_json(StatusCode::CONFLICT, json!({ "error": "Item premium ini sudah dimiliki akun Anda." }));
+            }
+        }
+    }
     let effective_price = effective_idr_price(pkg);
 
     let now_iso = Utc::now().to_rfc3339();
@@ -513,7 +546,7 @@ pub async fn midtrans_notification(State(state): State<AppState>, body: Bytes) -
         return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Database shop tidak siap." }));
     }
 
-    let order_row = sqlx::query("SELECT uid, item_type, amount, bonus, gross_amount FROM orders WHERE order_id = ?")
+    let order_row = sqlx::query("SELECT uid, package_id, item_type, amount, bonus, gross_amount, credited FROM orders WHERE order_id = ?")
         .bind(order_id)
         .fetch_optional(&state.db)
         .await
@@ -561,6 +594,7 @@ pub async fn midtrans_notification(State(state): State<AppState>, body: Bytes) -
     let now_iso = Utc::now().to_rfc3339();
 
     let should_credit = tx_status == "settlement" || (tx_status == "capture" && fraud_status == "accept");
+    let should_reverse = matches!(tx_status.as_str(), "refund" | "partial_refund" | "chargeback" | "partial_chargeback");
     let should_fail = matches!(tx_status.as_str(), "expire" | "cancel" | "deny" | "failure") || (tx_status == "capture" && fraud_status == "deny");
 
     if should_credit {
@@ -619,10 +653,106 @@ pub async fn midtrans_notification(State(state): State<AppState>, body: Bytes) -
                 tracing::error!("Failed to credit wallet or insert ledger in midtrans_notification");
                 return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal mengkreditkan saldo." }));
             }
+            let package_id: String = order_row.try_get("package_id").unwrap_or_default();
+            if item_type == "premium" {
+                if let Some(item_id) = package_id.strip_prefix("premium_") {
+                    if sqlx::query(
+                        "INSERT INTO user_entitlements (uid, item_id, order_id, status, created_at, revoked_at)
+                         VALUES (?, ?, ?, 'active', ?, NULL)
+                         ON CONFLICT(uid, item_id) DO UPDATE SET order_id = excluded.order_id, status = 'active', revoked_at = NULL",
+                    )
+                    .bind(&uid)
+                    .bind(item_id)
+                    .bind(order_id)
+                    .bind(&now_iso)
+                    .execute(&mut *tx)
+                    .await
+                    .is_err()
+                    {
+                        let _ = tx.rollback().await;
+                        return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal menyimpan entitlement." }));
+                    }
+                }
+            }
         }
         if let Err(error) = tx.commit().await {
             tracing::error!(%error, "Failed to commit midtrans_notification tx");
             return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal menyimpan kredit saldo." }));
+        }
+    } else if should_reverse {
+        let uid: String = order_row.try_get("uid").unwrap_or_default();
+        let package_id: String = order_row.try_get("package_id").unwrap_or_default();
+        let item_type: String = order_row.try_get("item_type").unwrap_or_default();
+        let amount: i64 = order_row.try_get("amount").unwrap_or(0);
+        let bonus: i64 = order_row.try_get("bonus").unwrap_or(0);
+        let credited: i64 = order_row.try_get("credited").unwrap_or(0);
+        let reversal_key = format!("reversal:{order_id}");
+        if let Ok(mut tx) = state.db.begin_with("BEGIN IMMEDIATE").await {
+            let _ = sqlx::query("UPDATE orders SET status = ?, updated_at = ? WHERE order_id = ?")
+                .bind(&tx_status)
+                .bind(&now_iso)
+                .bind(order_id)
+                .execute(&mut *tx)
+                .await;
+            let already: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM wallet_ledger WHERE order_id = ?")
+                .bind(&reversal_key)
+                .fetch_one(&mut *tx)
+                .await
+                .unwrap_or(0);
+            if credited == 1 && already == 0 {
+                let total_delta = amount + bonus;
+                let neo_delta = if item_type == "neo" { total_delta } else { 0 };
+                let gems_delta = if item_type == "gems" { total_delta } else { 0 };
+                let _ = sqlx::query(
+                    "INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at) VALUES (?, ?, ?, ?, ?)",
+                )
+                .bind(&uid)
+                .bind(&reversal_key)
+                .bind(&item_type)
+                .bind(-total_delta)
+                .bind(&now_iso)
+                .execute(&mut *tx)
+                .await;
+                let _ = sqlx::query(
+                    "INSERT INTO wallets (uid, neo, gems, updated_at) VALUES (?, ?, ?, ?)
+                     ON CONFLICT(uid) DO UPDATE SET neo = neo - ?, gems = gems - ?, updated_at = excluded.updated_at",
+                )
+                .bind(&uid)
+                .bind(-neo_delta)
+                .bind(-gems_delta)
+                .bind(&now_iso)
+                .bind(neo_delta)
+                .bind(gems_delta)
+                .execute(&mut *tx)
+                .await;
+                if item_type == "premium" {
+                    if let Some(item_id) = package_id.strip_prefix("premium_") {
+                        let _ = sqlx::query(
+                            "UPDATE user_entitlements SET status = 'revoked', revoked_at = ? WHERE uid = ? AND item_id = ?",
+                        )
+                        .bind(&now_iso)
+                        .bind(&uid)
+                        .bind(item_id)
+                        .execute(&mut *tx)
+                        .await;
+                    }
+                }
+                let _ = sqlx::query(
+                    "INSERT INTO payment_audit_logs (actor, action, order_id, uid, detail, created_at)
+                     VALUES ('midtrans_webhook', ?, ?, ?, ?, ?)",
+                )
+                .bind(&tx_status)
+                .bind(order_id)
+                .bind(&uid)
+                .bind(format!("Reversed {total_delta} {item_type}"))
+                .bind(&now_iso)
+                .execute(&mut *tx)
+                .await;
+            }
+            if let Err(error) = tx.commit().await {
+                tracing::error!(%error, "Failed to commit reversal tx");
+                return no_store_json(StatusCode::INTERNAL_SERVER_ERROR, json!({ "error": "Gagal memproses reversal." }));
+            }
         }
     } else if should_fail {
         let _ = sqlx::query("UPDATE orders SET status = ?, updated_at = ? WHERE order_id = ? AND credited = 0")
@@ -839,12 +969,21 @@ pub async fn get_wallet(State(state): State<AppState>, headers: HeaderMap) -> Re
         None => (0, 0, now_iso),
     };
 
+    let entitlements: Vec<String> = sqlx::query_scalar(
+        "SELECT item_id FROM user_entitlements WHERE uid = ? AND status = 'active'",
+    )
+    .bind(&uid)
+    .fetch_all(&state.db)
+    .await
+    .unwrap_or_default();
+
     no_store_json(
         StatusCode::OK,
         json!({
             "uid": uid,
             "neo": neo,
             "gems": gems,
+            "entitlements": entitlements,
             "updatedAt": updated_at
         }),
     )

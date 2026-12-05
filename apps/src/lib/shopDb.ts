@@ -72,9 +72,47 @@ export function ensureShopSchema(): void {
     );
 
     CREATE INDEX IF NOT EXISTS idx_wallet_ledger_uid ON wallet_ledger (uid, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS user_entitlements (
+      uid TEXT NOT NULL,
+      item_id TEXT NOT NULL,
+      order_id TEXT NOT NULL UNIQUE,
+      status TEXT NOT NULL DEFAULT 'active',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      revoked_at TEXT,
+      PRIMARY KEY (uid, item_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS payment_audit_logs (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      actor TEXT NOT NULL,
+      action TEXT NOT NULL,
+      order_id TEXT,
+      uid TEXT,
+      detail TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 
   schemaInitialized = true;
+}
+
+export function getActiveEntitlementsForUser(uid: string): string[] {
+  ensureShopSchema();
+  const db = getSqliteDb();
+  const rows = db
+    .prepare(`SELECT item_id FROM user_entitlements WHERE uid = ? AND status = 'active'`)
+    .all(uid) as Array<{ item_id?: string }>;
+  return rows.map((r) => String(r.item_id || '')).filter(Boolean);
+}
+
+export function hasActiveEntitlement(uid: string, itemId: string): boolean {
+  ensureShopSchema();
+  const db = getSqliteDb();
+  const row = db
+    .prepare(`SELECT 1 AS ok FROM user_entitlements WHERE uid = ? AND item_id = ? AND status = 'active' LIMIT 1`)
+    .get(uid, itemId) as { ok?: number } | undefined;
+  return Boolean(row?.ok);
 }
 
 export function getOrCreateWallet(uid: string): WalletRecord {
@@ -234,6 +272,18 @@ export function creditOrderAtomically(orderId: string, finalStatus: string): { c
          updated_at = excluded.updated_at`,
     ).run(order.uid, neoDelta, gemsDelta, now);
 
+    if (order.item_type === 'premium' && order.package_id.startsWith('premium_')) {
+      const itemId = order.package_id.slice('premium_'.length);
+      db.prepare(
+        `INSERT INTO user_entitlements (uid, item_id, order_id, status, created_at, revoked_at)
+         VALUES (?, ?, ?, 'active', ?, NULL)
+         ON CONFLICT(uid, item_id) DO UPDATE SET
+           order_id = excluded.order_id,
+           status = 'active',
+           revoked_at = NULL`,
+      ).run(order.uid, itemId, order.order_id, now);
+    }
+
     const wallet = db
       .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)
       .get(order.uid) as unknown as WalletRecord;
@@ -245,6 +295,95 @@ export function creditOrderAtomically(orderId: string, finalStatus: string): { c
       db.exec('ROLLBACK');
     } catch {
       // Ignore secondary rollback error if SQLite already rolled back
+    }
+    throw error;
+  }
+}
+
+/**
+ * Membalikkan order yang sudah dikreditkan saat terjadi refund / partial_refund / chargeback.
+ * Append-only ke wallet_ledger (reversal:<orderId>), memotong saldo (boleh negatif untuk blokir belanja),
+ * mencabut entitlement premium, dan mencatat payment_audit_logs.
+ */
+export function reverseOrderAtomically(
+  orderId: string,
+  reversalStatus: string,
+): { reversedNow: boolean; wallet: WalletRecord | null } {
+  ensureShopSchema();
+  const db = getSqliteDb();
+  const now = new Date().toISOString();
+  const reversalKey = `reversal:${orderId}`;
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const order = db
+      .prepare(`SELECT * FROM orders WHERE order_id = ?`)
+      .get(orderId) as unknown as ShopOrderRecord | undefined;
+
+    if (!order) {
+      db.exec('COMMIT');
+      return { reversedNow: false, wallet: null };
+    }
+
+    const alreadyReversed = db
+      .prepare(`SELECT 1 AS ok FROM wallet_ledger WHERE order_id = ?`)
+      .get(reversalKey) as { ok?: number } | undefined;
+
+    db.prepare(`UPDATE orders SET status = ?, updated_at = ? WHERE order_id = ?`).run(
+      reversalStatus,
+      now,
+      orderId,
+    );
+
+    if (order.credited === 0 || alreadyReversed?.ok) {
+      const wallet = db
+        .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)
+        .get(order.uid) as unknown as WalletRecord | undefined;
+      db.exec('COMMIT');
+      return { reversedNow: false, wallet: wallet ?? null };
+    }
+
+    const totalDelta = order.amount + order.bonus;
+    const neoDelta = order.item_type === 'neo' ? totalDelta : 0;
+    const gemsDelta = order.item_type === 'gems' ? totalDelta : 0;
+
+    db.prepare(
+      `INSERT INTO wallet_ledger (uid, order_id, item_type, delta, created_at)
+       VALUES (?, ?, ?, ?, ?)`,
+    ).run(order.uid, reversalKey, order.item_type, -totalDelta, now);
+
+    db.prepare(
+      `INSERT INTO wallets (uid, neo, gems, updated_at)
+       VALUES (?, ?, ?, ?)
+       ON CONFLICT(uid) DO UPDATE SET
+         neo = neo - ?,
+         gems = gems - ?,
+         updated_at = excluded.updated_at`,
+    ).run(order.uid, -neoDelta, -gemsDelta, now, neoDelta, gemsDelta);
+
+    if (order.item_type === 'premium' && order.package_id.startsWith('premium_')) {
+      const itemId = order.package_id.slice('premium_'.length);
+      db.prepare(
+        `UPDATE user_entitlements SET status = 'revoked', revoked_at = ? WHERE uid = ? AND item_id = ?`,
+      ).run(now, order.uid, itemId);
+    }
+
+    db.prepare(
+      `INSERT INTO payment_audit_logs (actor, action, order_id, uid, detail, created_at)
+       VALUES ('midtrans_webhook', ?, ?, ?, ?, ?)`,
+    ).run(reversalStatus, orderId, order.uid, `Reversed ${totalDelta} ${order.item_type}`, now);
+
+    const wallet = db
+      .prepare(`SELECT uid, neo, gems, updated_at FROM wallets WHERE uid = ?`)
+      .get(order.uid) as unknown as WalletRecord;
+
+    db.exec('COMMIT');
+    return { reversedNow: true, wallet };
+  } catch (error) {
+    try {
+      db.exec('ROLLBACK');
+    } catch {
+      // Ignore secondary rollback error
     }
     throw error;
   }

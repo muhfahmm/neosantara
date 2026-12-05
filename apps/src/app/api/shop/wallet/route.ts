@@ -1,17 +1,19 @@
 import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/serverAuth';
 import { FirebaseRequestAuthError } from '@/lib/firebaseAdmin';
-import { getOrCreateWallet } from '@/lib/shopDb';
+import { getActiveEntitlementsForUser, getOrCreateWallet } from '@/lib/shopDb';
 
 export async function GET(request: Request) {
   try {
     const { uid } = await requireUser(request);
     const wallet = getOrCreateWallet(uid);
+    const entitlements = getActiveEntitlementsForUser(uid);
     return NextResponse.json(
       {
         uid: wallet.uid,
         neo: wallet.neo,
         gems: wallet.gems,
+        entitlements,
         updatedAt: wallet.updated_at,
       },
       { status: 200, headers: { 'Cache-Control': 'no-store' } },

@@ -6,7 +6,12 @@ import {
   resolveMidtransStatusDecision,
   verifyMidtransSignature,
 } from '@/lib/midtransServer';
-import { creditOrderAtomically, getOrderById, markOrderFailed } from '@/lib/shopDb';
+import {
+  creditOrderAtomically,
+  getOrderById,
+  markOrderFailed,
+  reverseOrderAtomically,
+} from '@/lib/shopDb';
 
 interface MidtransNotificationBody {
   order_id?: string;
@@ -70,6 +75,8 @@ export async function POST(request: Request) {
 
     if (decision === 'credit') {
       creditOrderAtomically(orderId, verifiedStatus.transaction_status || 'settlement');
+    } else if (decision === 'reverse') {
+      reverseOrderAtomically(orderId, verifiedStatus.transaction_status || 'refund');
     } else if (decision === 'fail') {
       const failStatus =
         (verifiedStatus.transaction_status || '').toLowerCase() === 'capture' &&

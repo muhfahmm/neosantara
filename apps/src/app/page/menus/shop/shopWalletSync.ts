@@ -3,11 +3,13 @@
 import { fetchWithFirebaseAuth } from '@/lib/firebaseClient';
 import { resolveApiUrl } from '@/lib/apiHelper';
 import { gameStateStorage } from '@/app/logic/gameStateStorage';
+import { syncPremiumItemsFromServer } from './premiumItemsStorage';
 
 export interface ServerWalletBalance {
   uid: string;
   neo: number;
   gems: number;
+  entitlements?: string[];
   updatedAt: string;
 }
 
@@ -71,8 +73,15 @@ export async function syncServerWalletToGame(): Promise<ServerWalletBalance | nu
       uid: data.uid,
       neo: Math.max(0, Math.floor(data.neo)),
       gems: Math.max(0, Math.floor(data.gems)),
+      entitlements: Array.isArray(data.entitlements)
+        ? data.entitlements.filter((v): v is string => typeof v === 'string')
+        : undefined,
       updatedAt: typeof data.updatedAt === 'string' ? data.updatedAt : new Date().toISOString(),
     };
+
+    if (wallet.entitlements) {
+      syncPremiumItemsFromServer(wallet.entitlements);
+    }
 
     const prevGems = Number.parseInt(gameStateStorage.getItem(WALLET_GEMS_KEY) || '0', 10) || 0;
     persistWalletSnapshot(wallet);

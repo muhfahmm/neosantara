@@ -263,7 +263,7 @@ export async function getMidtransTransactionStatus(orderId: string): Promise<Mid
   return (await response.json()) as MidtransStatusResponse;
 }
 
-export type OrderFinalDecision = 'credit' | 'fail' | 'pending';
+export type OrderFinalDecision = 'credit' | 'fail' | 'reverse' | 'pending';
 
 export function resolveMidtransStatusDecision(
   transactionStatus?: string,
@@ -276,6 +276,9 @@ export function resolveMidtransStatusDecision(
     if (fraud === 'accept') return 'credit';
     if (fraud === 'deny') return 'fail';
     return 'pending';
+  }
+  if (tx === 'refund' || tx === 'partial_refund' || tx === 'chargeback' || tx === 'partial_chargeback') {
+    return 'reverse';
   }
   if (tx === 'expire' || tx === 'cancel' || tx === 'deny' || tx === 'failure') {
     return 'fail';

@@ -13,6 +13,7 @@ import {
 import {
   countActivePendingOrders,
   createPendingOrder,
+  hasActiveEntitlement,
   markOrderFailed,
   updateOrderPaymentPayload,
 } from '@/lib/shopDb';
@@ -82,6 +83,16 @@ export async function POST(request: Request) {
         { error: 'Paket top up tidak ditemukan atau tidak aktif.' },
         { status: 404, headers: { 'Cache-Control': 'no-store' } },
       );
+    }
+
+    if (pkg.type === 'premium' && pkg.packageId.startsWith('premium_')) {
+      const itemId = pkg.packageId.slice('premium_'.length);
+      if (hasActiveEntitlement(uid, itemId)) {
+        return NextResponse.json(
+          { error: 'Item premium ini sudah dimiliki akun Anda.' },
+          { status: 409, headers: { 'Cache-Control': 'no-store' } },
+        );
+      }
     }
 
     const activePending = countActivePendingOrders(uid);
