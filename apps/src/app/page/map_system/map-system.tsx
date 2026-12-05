@@ -206,6 +206,8 @@ import {
 const BottomLeftPenelitianIcon = dynamic(() => import('../menus/penelitian/penelitianModals'), { ssr: false });
 const BottomLeftMissionIcon = dynamic(() => import('../menus/mission/missionModals'), { ssr: false });
 const BottomLeftShopIcon = dynamic(() => import('../menus/shop/shopModals'), { ssr: false });
+const LoadGameOfferModal = dynamic(() => import('../menus/shop/LoadGameOfferModal'), { ssr: false });
+import { rollLoadGameOffer, type LoadGameOfferItem } from '../menus/shop/LoadGameOfferModal';
 import { NotificationMessage, getKepuasanWarningMessage } from '../menus/inbox/logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic';
 import { createInboxNotificationText, getDefaultInboxText } from '../menus/inbox/logic/notificationMessage';
 import {
@@ -1482,7 +1484,22 @@ export default function MapPage() {
     const [isTutorialWelcomeOpen, setIsTutorialWelcomeOpen] = useState(false);
 
     useEffect(() => {
-        if (sessionStorage.getItem('presiden_simulator_load_save') || readSyncActiveGameSessionSnapshot()) {
+        const isLoadSave = Boolean(sessionStorage.getItem('presiden_simulator_load_save'));
+        const isNewGame = gameStateStorage.getItem('presiden_simulator_new_game') === '1';
+
+        if (isLoadSave) {
+            setTutorialStartup('suppressed');
+            return;
+        }
+
+        if (isNewGame) {
+            resetTutorial();
+            setTutorialStartup('new-game');
+            setIsTutorialWelcomeOpen(true);
+            return;
+        }
+
+        if (readSyncActiveGameSessionSnapshot()) {
             setTutorialStartup('suppressed');
             return;
         }
@@ -1491,13 +1508,6 @@ export default function MapPage() {
         if (currentProgress.status === 'completed' || currentProgress.status === 'skipped') {
             setTutorialStartup('suppressed');
             setIsTutorialWelcomeOpen(false);
-            return;
-        }
-
-        if (gameStateStorage.getItem('presiden_simulator_new_game') === '1') {
-            resetTutorial();
-            setTutorialStartup('new-game');
-            setIsTutorialWelcomeOpen(true);
             return;
         }
 
@@ -4068,6 +4078,7 @@ export default function MapPage() {
     const [missionModalOpen, setMissionModalOpen] = useState(false);
     const [shopModalOpen, setShopModalOpen] = useState(false);
     const [shopInitialTab, setShopInitialTab] = useState<"neo" | "gems">("neo");
+    const [loadGameOffer, setLoadGameOffer] = useState<LoadGameOfferItem | null>(null);
     const [playerDiamonds, setPlayerDiamonds] = useState<number>(0);
 
     // Sinkronisasi saldo diamond dari gameStateStorage saat client mounted & realtime event
@@ -4094,6 +4105,10 @@ export default function MapPage() {
 
             if (loadSaveStr) {
                 syncDiamonds();
+                const rolledOffer = rollLoadGameOffer();
+                if (rolledOffer) {
+                    setLoadGameOffer(rolledOffer);
+                }
             }
 
             const handleDiamondsUpdated = (e: any) => {
@@ -13647,6 +13662,10 @@ export default function MapPage() {
                     setActiveMenu(destination.menuId);
                 }}
             /> }
+            <LoadGameOfferModal
+                offer={loadGameOffer}
+                onClose={() => setLoadGameOffer(null)}
+            />
             {!isWarAnalysisActive && <BottomLeftShopIcon
                 onClick={() => {
                     setCountryDetailModalOpen(false);

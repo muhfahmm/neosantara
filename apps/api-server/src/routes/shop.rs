@@ -49,6 +49,12 @@ const SHOP_CATALOG: &[ShopPackage] = &[
     ShopPackage { package_id: "premium_disable_event_rebellion", item_type: "premium", name: "Hapus Event Pemberontakan", amount: 1, bonus: 0, idr_price: 69_000 },
     ShopPackage { package_id: "premium_unlock_speed_3x", item_type: "premium", name: "Buka Tombol Kecepatan 3x", amount: 1, bonus: 0, idr_price: 39_000 },
     ShopPackage { package_id: "premium_fast_construction_50", item_type: "premium", name: "Percepatan Pembangunan (Bangunan, Produksi & Militer)", amount: 1, bonus: 0, idr_price: 89_000 },
+    ShopPackage { package_id: "offer_gem_10k", item_type: "gems", name: "Penawaran Spesial 10.000 Gems", amount: 10_000, bonus: 0, idr_price: 599_000 },
+    ShopPackage { package_id: "offer_gem_15k", item_type: "gems", name: "Penawaran Spesial 15.000 Gems", amount: 15_000, bonus: 0, idr_price: 849_000 },
+    ShopPackage { package_id: "offer_gem_20k", item_type: "gems", name: "Penawaran Spesial 20.000 Gems", amount: 20_000, bonus: 0, idr_price: 1_099_000 },
+    ShopPackage { package_id: "offer_neo_50m", item_type: "neo", name: "Penawaran Spesial 50 Juta NEO", amount: 50_000_000, bonus: 0, idr_price: 1_499_000 },
+    ShopPackage { package_id: "offer_neo_75m", item_type: "neo", name: "Penawaran Spesial 75 Juta NEO", amount: 75_000_000, bonus: 0, idr_price: 1_999_000 },
+    ShopPackage { package_id: "offer_neo_100m", item_type: "neo", name: "Penawaran Spesial 100 Juta NEO", amount: 100_000_000, bonus: 0, idr_price: 2_499_000 },
 ];
 
 fn find_package(package_id: &str) -> Option<&'static ShopPackage> {

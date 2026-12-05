@@ -39,6 +39,14 @@ export const SHOP_CATALOG: readonly ShopCatalogItem[] = [
   { packageId: 'premium_disable_event_rebellion', type: 'premium', name: 'Hapus Event Pemberontakan', amount: 1, bonus: 0, idrPrice: 69_000, active: true },
   { packageId: 'premium_unlock_speed_3x', type: 'premium', name: 'Buka Tombol Kecepatan 3x', amount: 1, bonus: 0, idrPrice: 39_000, active: true },
   { packageId: 'premium_fast_construction_50', type: 'premium', name: 'Percepatan Pembangunan (Bangunan, Produksi & Militer)', amount: 1, bonus: 0, idrPrice: 89_000, active: true },
+
+  // Penawaran Khusus Load Game (Gems 10k, 15k, 20k & NEO 50jt, 75jt, 100jt)
+  { packageId: 'offer_gem_10k', type: 'gems', name: 'Penawaran Spesial 10.000 Gems', amount: 10_000, bonus: 0, idrPrice: 599_000, active: true },
+  { packageId: 'offer_gem_15k', type: 'gems', name: 'Penawaran Spesial 15.000 Gems', amount: 15_000, bonus: 0, idrPrice: 849_000, active: true },
+  { packageId: 'offer_gem_20k', type: 'gems', name: 'Penawaran Spesial 20.000 Gems', amount: 20_000, bonus: 0, idrPrice: 1_099_000, active: true },
+  { packageId: 'offer_neo_50m', type: 'neo', name: 'Penawaran Spesial 50 Juta NEO', amount: 50_000_000, bonus: 0, idrPrice: 1_499_000, active: true },
+  { packageId: 'offer_neo_75m', type: 'neo', name: 'Penawaran Spesial 75 Juta NEO', amount: 75_000_000, bonus: 0, idrPrice: 1_999_000, active: true },
+  { packageId: 'offer_neo_100m', type: 'neo', name: 'Penawaran Spesial 100 Juta NEO', amount: 100_000_000, bonus: 0, idrPrice: 2_499_000, active: true },
 ] as const;
 
 const CATALOG_BY_ID = new Map<string, ShopCatalogItem>(
