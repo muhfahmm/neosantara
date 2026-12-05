@@ -1909,7 +1909,7 @@ export default function MissionModals({
                           <p className="mt-1 text-[10px] font-semibold text-root-body">
                             {badges.neo !== undefined && `${badges.neo.toLocaleString('id-ID')} NEO`}
                             {badges.sda && ` · ${badges.sda.amount.toLocaleString('id-ID')} ${t(`side_reward.items.${badges.sda.productKey}`) || formatProductionProductName(badges.sda.productKey)}`}
-                            {` · ${badges.diamond} Gems`}
+                            {` · ${badges.diamond} {t('side_shop.gemUnit')}`}
                             {` · +${badges.xp} XP`}
                           </p>
                         </div>
@@ -2004,7 +2004,7 @@ export default function MissionModals({
 
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-root-body font-black text-[10px]">
                           <Gem className="h-3 w-3 text-cyan-300" />
-                          {badges.diamond} Gems
+                          {badges.diamond} {t('side_shop.gemUnit')}
                         </span>
 
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-400/40 text-root-body font-black text-[10px]">

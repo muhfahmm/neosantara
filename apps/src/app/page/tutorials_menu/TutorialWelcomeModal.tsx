@@ -17,10 +17,11 @@ export function TutorialWelcomeModal({
   isOpen,
   onContinue,
   onSkip,
-  playerName = 'Presiden',
+  playerName,
   advisorImageSrc = '/images/game/buildings/introduction/introduction.svg',
 }: TutorialWelcomeModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const localizedPlayerName = playerName && playerName !== 'Presiden' ? playerName : (language === 'zh-CN' ? '总统' : language === 'ja' ? '大統領' : language === 'ko' ? '대통령' : language === 'en' ? 'President' : 'Presiden');
   const [mounted, setMounted] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const continueButtonRef = useRef<HTMLButtonElement>(null);
@@ -116,7 +117,7 @@ export function TutorialWelcomeModal({
             id={labelId}
             className="text-sm sm:text-[15px] leading-relaxed font-medium text-root-text"
           >
-            {t('tutorial.welcome.message', { playerName })}
+            {t('tutorial.welcome.message', { playerName: localizedPlayerName })}
           </p>
 
           <div className={`${isLandscapePhone ? 'mt-1 pt-1' : 'mt-2 pt-2'} border-t border-root-accent/20 flex items-center justify-end gap-3 sm:gap-4`}>

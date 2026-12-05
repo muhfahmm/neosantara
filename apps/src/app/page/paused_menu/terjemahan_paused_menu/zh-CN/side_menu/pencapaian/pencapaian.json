@@ -35,12 +35,12 @@
       "description": "将民众满意度指数在前一目标基础上提升+10，直至达到最高满意度100%"
     },
     "rumah_untuk_semua": {
-      "title": "Homes for All",
-      "description": "Eliminate housing deficits or reduce homelessness to minimum levels."
+      "title": "安居乐业",
+      "description": "消除住房赤字，将无家可归率降至最低水平。"
     },
     "layanan_untuk_semua": {
-      "title": "Services for All",
-      "description": "Fulfill fundamental population needs such as food, electricity, housing, and public spaces."
+      "title": "全民服务",
+      "description": "满足人口的基本需求，包括粮食、电力、住房和公共设施。"
     },
     "penduduk_sehat": {
       "title": "健康国民",
@@ -51,20 +51,20 @@
       "description": "保持人口连续6个月维持正增长（+）且无赤字（-）提示：确保充足的粮食供应住房和安全保障，以防止人口下降"
     },
     "mandiri_energi": {
-      "title": "Energy Independence",
-      "description": "Cover national electricity needs without deficit for multiple in-game months."
+      "title": "能源独立",
+      "description": "在多个游戏月内持续满足全国电力需求且无赤字。"
     },
     "lumbung_pangan": {
-      "title": "National Granary",
-      "description": "Fulfill national food requirements and maintain a production surplus."
+      "title": "国家粮仓",
+      "description": "满足全国粮食需求并保持粮食生产盈余。"
     },
     "anggaran_sehat": {
       "title": "稳健预算",
       "description": "在{periodText}期间保持国家预算盈余与国库稳定（评估截止日期：{targetDate}）"
     },
     "bebas_utang": {
-      "title": "Debt Free",
-      "description": "Repay all active sovereign loans and debts in full."
+      "title": "无债一身轻",
+      "description": "全额偿还所有生效的主权贷款与债务。"
     },
     "mitra_dagang_dunia": {
       "title": "全球贸易伙伴",
@@ -75,32 +75,32 @@
       "description": "将基本商品价格民众满意度指数维持在阶梯目标之上：6575和80领取当前奖励即可激活下一阶梯目标！"
     },
     "pembangun_bangsa": {
-      "title": "Nation Builder",
-      "description": "Construct production, public service, and residential complexes."
+      "title": "国家建设者",
+      "description": "建造生产设施、公共服务与住宅综合体。"
     },
     "kota_terhubung": {
-      "title": "Connected Metropolis",
-      "description": "Develop multiple distinct transportation infrastructures."
+      "title": "互联大都会",
+      "description": "建设多种不同类型的交通基础设施。"
     },
     "pelayanan_publik_lengkap": {
-      "title": "Comprehensive Public Care",
-      "description": "Establish education, health, and diverse public service facilities."
+      "title": "完善公共服务",
+      "description": "建立教育、医疗及多元化的公共服务设施。"
     },
     "penjaga_negeri": {
-      "title": "Guardian of the Realm",
-      "description": "Construct defense installations and maximize naval/armed forces readiness."
+      "title": "国土守护者",
+      "description": "建设国防设施并最大化海军与武装部队战备水平。"
     },
     "mata_telinga_negara": {
-      "title": "Eyes and Ears of the State",
-      "description": "Successfully execute covert intelligence operations."
+      "title": "国家耳目",
+      "description": "成功执行秘密情报行动。"
     },
     "wilayah_terkelola": {
-      "title": "Integrated Territory",
-      "description": "Stabilize and develop captured or annexed territorial provinces."
+      "title": "领土整合",
+      "description": "稳定并发展已占领或吞并的省份领土。"
     },
     "kesiapan_strategis": {
-      "title": "Strategic Preparedness",
-      "description": "Complete advanced military construction or strategic defense programs."
+      "title": "战略战备",
+      "description": "完成高级军事建设或战略防御计划。"
     },
     "tanggap_bencana": {
       "title": "灾难应急响应",
