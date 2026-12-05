@@ -99,8 +99,8 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
           )}
           <span>
             {promo.isActive
-              ? `${promo.label} aktif! Tambahan diskon kalender otomatis berlaku pada semua paket di bawah.`
-              : `Flash Sale Harian Aktif — Promo Kalender Berikutnya: ${promo.nextPromoLabel}`}
+              ? `${promo.label} (${promo.badgeText})`
+              : t("side_shop.discountCatalog.bannerDefault")}
           </span>
         </div>
         <span
@@ -148,13 +148,13 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
                         className="text-xs sm:text-sm font-black leading-tight"
                         style={{ color: "var(--root-color-text)" }}
                       >
-                        {pkg.title}
+                        {t(`side_shop.discountCatalog.${pkg.packageId}.title`) || pkg.title}
                       </h4>
                       <p
                         className="text-[11px] font-bold mt-0.5 truncate"
                         style={{ color: pkg.accentHex }}
                       >
-                        {pkg.subtitle}
+                        {t(`side_shop.discountCatalog.${pkg.packageId}.subtitle`) || pkg.subtitle}
                       </p>
                     </div>
                   </div>
@@ -162,7 +162,7 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-rose-500/20 text-rose-300 border border-rose-500/40">
                       <Tag size={10} />
-                      {pkg.saveBadge}
+                      {t(`side_shop.discountCatalog.${pkg.packageId}.saveBadge`) || pkg.saveBadge}
                     </span>
                     {promo.isActive && (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-amber-400 text-slate-950">
@@ -222,12 +222,7 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
           color: "var(--root-color-subtle)",
         }}
       >
-        <span>
-          <strong className="text-amber-300">Jadwal Diskon Otomatis (WIB):</strong> Tanggal Kembar{" "}
-          <span className="text-white font-bold">1.1 – 10.10 (20%)</span> • Mega Sale{" "}
-          <span className="text-white font-bold">11.11 &amp; 12.12 (30%)</span> • Promo Gajian{" "}
-          <span className="text-white font-bold">Tgl 25–28 (10%)</span>
-        </span>
+        <span>{t("side_shop.discountCatalog.scheduleLine")}</span>
       </div>
     </div>
   );

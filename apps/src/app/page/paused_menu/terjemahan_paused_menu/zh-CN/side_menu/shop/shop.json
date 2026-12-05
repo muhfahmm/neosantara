@@ -55,5 +55,73 @@
     "packagesCount": "{count} 个礼包",
     "flashSaleActive": "每日限时特惠进行中",
     "autoDiscountSchedule": "自动折扣日程 (WIB)"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "成为联合国安理会常任理事国",
+      "subtitle": "常任席位与否决权",
+      "description": "立即使您的国家成为联合国安理会常任理事国，并在战略决议中拥有否决权。",
+      "badge": "独家特权"
+    },
+    "un_vote_boost_50": {
+      "title": "联合国投票权 +50%",
+      "subtitle": "联大影响力加成",
+      "description": "永久提升您的国家在联合国大会中的总投票权重 50%。",
+      "badge": "热门"
+    },
+    "disable_event_disaster": {
+      "title": "移除自然灾害事件",
+      "subtitle": "全面地理防护",
+      "description": "永久关闭国内所有随机自然灾害事件（地震、洪水、风暴、火山爆发）。",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "移除瘟疫与流行病事件",
+      "subtitle": "国民健康免疫",
+      "description": "完全禁用地方性流行病与全球性大瘟疫对您国民人口的触发。",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "移除叛乱事件",
+      "subtitle": "绝对国内稳定",
+      "description": "消除您全国范围内的分裂主义与武装叛乱事件风险。",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "解锁 3 倍速按钮",
+      "subtitle": "极限模拟加速",
+      "description": "在日历时间控制器中解锁 3 倍模拟速度，大幅加快建设与外交进程。",
+      "badge": "推荐"
+    },
+    "fast_construction_50": {
+      "title": "全面建造加速",
+      "subtitle": "建筑、生产与军事速度提升 2 倍",
+      "description": "将所有公共建筑、生产设施以及军事基础设施与部队的建造速度提升至 2 倍（耗时 -50%）。",
+      "badge": "人气之选"
+    }
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "限时特惠 250,000 NEO",
+      "subtitle": "国库超值礼包",
+      "saveBadge": "省 46%"
+    },
+    "discount_neo_mega": {
+      "title": "限时特惠 1,500,000 NEO",
+      "subtitle": "经济高速扩张礼包",
+      "saveBadge": "省 50%"
+    },
+    "discount_gem_starter": {
+      "title": "限时特惠 500 宝石",
+      "subtitle": "热门宝石折扣礼包",
+      "saveBadge": "省 48%"
+    },
+    "discount_gem_mega": {
+      "title": "限时特惠 3,000 宝石",
+      "subtitle": "至尊宝石半价礼包",
+      "saveBadge": "省 50%"
+    },
+    "bannerDefault": "每日限时特惠进行中 — 限时专属折扣",
+    "scheduleLine": "自动折扣日程 (WIB)：双日特惠 1.1–10.10 (8折) • 双11/双12大促 (7折) • 发薪日特惠 每月25–28日 (9折)"
   }
 }

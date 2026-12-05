@@ -55,5 +55,73 @@
     "packagesCount": "{count} Packs",
     "flashSaleActive": "Daily Flash Sale Active",
     "autoDiscountSchedule": "Auto Discount Schedule (WIB)"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "UN Security Council Permanent Seat",
+      "subtitle": "Permanent Seat & Veto Power",
+      "description": "Instantly grants your nation a permanent seat on the UN Security Council with veto power on strategic resolutions.",
+      "badge": "EXCLUSIVE"
+    },
+    "un_vote_boost_50": {
+      "title": "+50% Extra UN Votes",
+      "subtitle": "General Assembly Influence",
+      "description": "Permanently increases your nation's total voting weight in the UN General Assembly by +50%.",
+      "badge": "POPULAR"
+    },
+    "disable_event_disaster": {
+      "title": "Remove Natural Disaster Events",
+      "subtitle": "Total Geographic Protection",
+      "description": "Permanently disables all random natural disaster events (earthquakes, floods, storms, eruptions) in your nation.",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "Remove Pandemic & Epidemic Events",
+      "subtitle": "National Health Immunity",
+      "description": "Completely disables local epidemic and global pandemic outbreak triggers against your population.",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "Remove Rebellion Events",
+      "subtitle": "Absolute Domestic Stability",
+      "description": "Eliminates the risk of separatism and armed rebellion events across all your territories.",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "Unlock 3x Speed Button",
+      "subtitle": "Maximum Simulation Acceleration",
+      "description": "Unlocks the 3x simulation speed option on the calendar time controller for much faster progress.",
+      "badge": "RECOMMENDED"
+    },
+    "fast_construction_50": {
+      "title": "Total Construction Speedup",
+      "subtitle": "Buildings, Production & Military 2x Faster",
+      "description": "Doubles construction speed (-50% duration) for all public buildings, production facilities, and military units/infrastructure.",
+      "badge": "FAVORITE"
+    }
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "Flash Sale 250,000 NEO",
+      "subtitle": "Treasury Saver Pack",
+      "saveBadge": "SAVE 46%"
+    },
+    "discount_neo_mega": {
+      "title": "Flash Sale 1,500,000 NEO",
+      "subtitle": "Rapid Economy Expansion Pack",
+      "saveBadge": "SAVE 50%"
+    },
+    "discount_gem_starter": {
+      "title": "Flash Sale 500 Gems",
+      "subtitle": "Popular Discounted Gems Pack",
+      "saveBadge": "SAVE 48%"
+    },
+    "discount_gem_mega": {
+      "title": "Flash Sale 3,000 Gems",
+      "subtitle": "Half-Price Sultan Gems Pack",
+      "saveBadge": "SAVE 50%"
+    },
+    "bannerDefault": "Daily Flash Sale Active — Limited Special Offers",
+    "scheduleLine": "Auto Discount Schedule (WIB): Twin Dates 1.1–10.10 (20% Off) • Mega Sale 11.11 & 12.12 (30% Off) • Payday 25th–28th (10% Off)"
   }
 }

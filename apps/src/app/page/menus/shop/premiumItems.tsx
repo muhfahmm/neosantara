@@ -94,13 +94,13 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
                   className="text-xs sm:text-sm font-black leading-tight"
                   style={{ color: "var(--root-color-text)" }}
                 >
-                  {item.title}
+                  {t(`side_shop.premiumCatalog.${item.id}.title`) || item.title}
                 </h4>
                 <p
                   className="text-[10px] sm:text-[11px] font-bold mt-0.5 truncate"
                   style={{ color: isOwned ? "#34D399" : item.accentHex }}
                 >
-                  {item.subtitle}
+                  {t(`side_shop.premiumCatalog.${item.id}.subtitle`) || item.subtitle}
                 </p>
               </div>
             </div>
@@ -120,7 +120,7 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
                 }}
               >
                 <Sparkles size={10} />
-                {item.badge}
+                {t(`side_shop.premiumCatalog.${item.id}.badge`) || item.badge}
               </span>
             ) : null}
           </div>
@@ -130,7 +130,7 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
             className="text-[11px] sm:text-xs leading-relaxed font-medium"
             style={{ color: "var(--root-color-subtle)" }}
           >
-            {item.description}
+            {t(`side_shop.premiumCatalog.${item.id}.description`) || item.description}
           </p>
         </div>
 

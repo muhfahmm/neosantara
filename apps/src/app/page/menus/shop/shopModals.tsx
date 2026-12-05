@@ -36,7 +36,7 @@ export default function ShopModal({
   countryDetail,
   initialTab = "neo",
 }: ShopModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [activeTab, setActiveTab] = useState<ShopTabType>(initialTab);
   const [mounted, setMounted] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<SelectedShopPackage | null>(null);
@@ -302,13 +302,13 @@ export default function ShopModal({
                 <div className="mb-3 p-2.5 sm:p-3 rounded-xl bg-slate-900/70 border border-slate-700/60 flex flex-col gap-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs lg:text-sm">
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-bold text-slate-400">Dompet Akun:</span>
-                      <span className="font-extrabold text-amber-300">{walletBalance.neo.toLocaleString("id-ID")} NEO</span>
-                      <span className="font-extrabold text-sky-300">{walletBalance.gems.toLocaleString("id-ID")} Gems</span>
+                      <span className="font-bold text-slate-400">{t("side_shop.ui.accountWallet")}:</span>
+                      <span className="font-extrabold text-amber-300">{walletBalance.neo.toLocaleString(language)} NEO</span>
+                      <span className="font-extrabold text-sky-300">{walletBalance.gems.toLocaleString(language)} {t("side_shop.gemUnit")}</span>
                     </div>
                     <div className="flex items-center gap-3">
                       <span className="text-slate-400">
-                        Kas Negara:{" "}
+                        {t("side_shop.ui.stateTreasury")}:{" "}
                         <strong className="text-emerald-300">
                           {Math.floor(Number(countryDetail?.anggaran ?? 0)).toLocaleString("id-ID")} NEO
                         </strong>

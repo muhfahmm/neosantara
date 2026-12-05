@@ -55,5 +55,73 @@
     "packagesCount": "{count} Paket",
     "flashSaleActive": "Flash Sale Harian Aktif",
     "autoDiscountSchedule": "Jadwal Diskon Otomatis (WIB)"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "Duduki Dewan Keamanan Tetap PBB",
+      "subtitle": "Hak Veto & Kursi Permanen",
+      "description": "Menjadikan negara Anda Anggota Tetap Dewan Keamanan PBB secara instan beserta hak veto pada resolusi strategis.",
+      "badge": "EKSKLUSIF"
+    },
+    "un_vote_boost_50": {
+      "title": "+50% Tambahan Suara di PBB",
+      "subtitle": "Pengaruh Majelis Umum",
+      "description": "Meningkatkan total bobot suara negara Anda di Majelis Umum PBB sebesar +50% secara permanen.",
+      "badge": "POPULER"
+    },
+    "disable_event_disaster": {
+      "title": "Hapus Event Bencana Alam",
+      "subtitle": "Perlindungan Geografis Total",
+      "description": "Menghapus seluruh kemunculan event acak bencana alam (gempa, banjir, badai, gunung meletus) di negara Anda.",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "Hapus Event Pandemi & Epidemi",
+      "subtitle": "Imunitas Kesehatan Nasional",
+      "description": "Menonaktifkan sepenuhnya pemicu event wabah epidemi lokal maupun pandemi global terhadap populasi Anda.",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "Hapus Event Pemberontakan",
+      "subtitle": "Stabilitas Domestik Mutlak",
+      "description": "Menghapus risiko event separatisme dan pemberontakan bersenjata di seluruh wilayah negara Anda.",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "Buka Tombol Kecepatan 3x",
+      "subtitle": "Akselerasi Simulasi Maksimal",
+      "description": "Membuka opsi kecepatan simulasi 3x pada kontrol waktu kalender agar progres pembangunan dan diplomasi jauh lebih cepat.",
+      "badge": "REKOMENDASI"
+    },
+    "fast_construction_50": {
+      "title": "Percepatan Pembangunan Total",
+      "subtitle": "Bangunan, Produksi & Militer 2x Lebih Cepat",
+      "description": "Mempercepat waktu pembangunan seluruh bangunan umum, fasilitas produksi, serta infrastruktur & unit militer sebesar 2x lipat (-50% durasi).",
+      "badge": "FAVORIT"
+    }
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "Flash Sale 250.000 NEO",
+      "subtitle": "Paket Hemat Kas Negara",
+      "saveBadge": "HEMAT 46%"
+    },
+    "discount_neo_mega": {
+      "title": "Flash Sale 1.500.000 NEO",
+      "subtitle": "Paket Ekspansi Ekonomi Cepat",
+      "saveBadge": "HEMAT 50%"
+    },
+    "discount_gem_starter": {
+      "title": "Flash Sale 500 Gems",
+      "subtitle": "Paket Gems Populer Diskon",
+      "saveBadge": "HEMAT 48%"
+    },
+    "discount_gem_mega": {
+      "title": "Flash Sale 3.000 Gems",
+      "subtitle": "Paket Gems Sultan Setengah Harga",
+      "saveBadge": "HEMAT 50%"
+    },
+    "bannerDefault": "Flash Sale Harian Aktif — Diskon Spesial Terbatas",
+    "scheduleLine": "Jadwal Diskon Otomatis (WIB): Tanggal Kembar 1.1 – 10.10 (20%) • Mega Sale 11.11 & 12.12 (30%) • Promo Gajian Tgl 25–28 (10%)"
   }
 }
