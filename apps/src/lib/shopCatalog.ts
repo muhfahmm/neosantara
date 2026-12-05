@@ -47,6 +47,12 @@ export const SHOP_CATALOG: readonly ShopCatalogItem[] = [
   { packageId: 'offer_neo_50m', type: 'neo', name: 'Penawaran Spesial 50 Juta NEO', amount: 50_000_000, bonus: 0, idrPrice: 1_499_000, active: true },
   { packageId: 'offer_neo_75m', type: 'neo', name: 'Penawaran Spesial 75 Juta NEO', amount: 75_000_000, bonus: 0, idrPrice: 1_999_000, active: true },
   { packageId: 'offer_neo_100m', type: 'neo', name: 'Penawaran Spesial 100 Juta NEO', amount: 100_000_000, bonus: 0, idrPrice: 2_499_000, active: true },
+
+  // Paket Flash Sale / Item Diskon
+  { packageId: 'discount_neo_starter', type: 'neo', name: 'Flash Sale 250.000 NEO', amount: 250_000, bonus: 0, idrPrice: 35_000, active: true },
+  { packageId: 'discount_neo_mega', type: 'neo', name: 'Flash Sale 1.500.000 NEO', amount: 1_500_000, bonus: 0, idrPrice: 149_000, active: true },
+  { packageId: 'discount_gem_starter', type: 'gems', name: 'Flash Sale 500 Gems', amount: 500, bonus: 0, idrPrice: 39_000, active: true },
+  { packageId: 'discount_gem_mega', type: 'gems', name: 'Flash Sale 3.000 Gems', amount: 3_000, bonus: 0, idrPrice: 199_000, active: true },
 ] as const;
 
 const CATALOG_BY_ID = new Map<string, ShopCatalogItem>(

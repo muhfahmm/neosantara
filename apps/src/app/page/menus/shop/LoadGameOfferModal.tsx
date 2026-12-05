@@ -192,106 +192,96 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
         />
 
         <div
-          className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-3 sm:p-5 flex flex-col justify-center items-center"
+          className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-4 sm:p-6 flex flex-col justify-between gap-5"
           style={{ backgroundColor: "var(--root-color-canvas)" }}
         >
-          <div
-            className="w-full max-w-xl rounded-2xl p-4 sm:p-6 flex flex-col gap-4"
-            style={{
-              backgroundColor: "var(--root-color-surface)",
-              border: `1.5px solid color-mix(in srgb, ${accentColor} 45%, transparent)`,
-              boxShadow: `0 16px 40px -16px color-mix(in srgb, ${accentColor} 40%, transparent)`,
-            }}
-          >
-            {/* Header Badge */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider"
-                style={{
-                  backgroundColor: `color-mix(in srgb, ${accentColor} 18%, transparent)`,
-                  color: accentColor,
-                  border: `1px solid color-mix(in srgb, ${accentColor} 40%, transparent)`,
-                }}
-              >
-                <Sparkles size={13} />
-                {isGems ? "Penawaran Khusus Gems" : "Penawaran Khusus Koin NEO"}
-              </span>
-
-              <div className="flex items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
-                  <Tag size={11} />
-                  {offer.badge}
-                </span>
-                {promo.isActive && (
-                  <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-amber-400 text-slate-950">
-                    +{promo.badgeText}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Hero Nominal */}
-            <div
-              className="rounded-xl p-4 sm:p-5 flex flex-col items-center text-center gap-2"
+          {/* Top Row: Badges */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider"
               style={{
-                background: `radial-gradient(circle at top, color-mix(in srgb, ${accentColor} 18%, transparent), transparent 72%)`,
-                border: `1px solid color-mix(in srgb, ${accentColor} 24%, transparent)`,
+                backgroundColor: `color-mix(in srgb, ${accentColor} 18%, transparent)`,
+                color: accentColor,
+                border: `1px solid color-mix(in srgb, ${accentColor} 40%, transparent)`,
               }}
             >
-              <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center"
-                style={{
-                  backgroundColor: `color-mix(in srgb, ${accentColor} 18%, transparent)`,
-                  color: accentColor,
-                  border: `1px solid color-mix(in srgb, ${accentColor} 38%, transparent)`,
-                }}
-              >
-                {isGems ? <Gem size={28} /> : <Coins size={28} />}
-              </div>
+              <Sparkles size={14} />
+              {isGems ? "Penawaran Khusus Gems" : "Penawaran Khusus Koin NEO"}
+            </span>
 
-              <div className="text-2xl sm:text-3xl font-black tracking-tight" style={{ color: accentColor }}>
-                +{offer.amount.toLocaleString("id-ID")} {isGems ? "Gems" : "NEO"}
-              </div>
-              <h3 className="text-sm sm:text-base font-black" style={{ color: "var(--root-color-text)" }}>
-                {offer.title}
-              </h3>
-              <p className="text-xs sm:text-sm font-medium max-w-md" style={{ color: "var(--root-color-subtle)" }}>
-                {offer.subtitle}. Tawaran eksklusif ini hanya muncul sesekali saat Anda melanjutkan sesi permainan.
-              </p>
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
+                <Tag size={12} />
+                {offer.badge}
+              </span>
+              {promo.isActive && (
+                <span className="px-3 py-1 rounded-full text-xs font-black uppercase bg-amber-400 text-slate-950">
+                  +{promo.badgeText}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Center Hero Content (full-width, no nested card box) */}
+          <div
+            className="flex-1 flex flex-col items-center justify-center text-center gap-3 py-4 px-2 rounded-2xl"
+            style={{
+              background: `radial-gradient(circle at center, color-mix(in srgb, ${accentColor} 16%, transparent), transparent 68%)`,
+            }}
+          >
+            <div
+              className="w-20 h-20 rounded-2xl flex items-center justify-center"
+              style={{
+                backgroundColor: `color-mix(in srgb, ${accentColor} 18%, transparent)`,
+                color: accentColor,
+                border: `1.5px solid color-mix(in srgb, ${accentColor} 40%, transparent)`,
+              }}
+            >
+              {isGems ? <Gem size={40} /> : <Coins size={40} />}
             </div>
 
-            {/* Harga & Aksi */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-700/60">
-              <div className="flex flex-col items-center sm:items-start">
-                <span className="text-xs font-bold line-through text-slate-400">
-                  Rp {offer.normalAnchorPrice.toLocaleString("id-ID")}
-                </span>
-                <span className="text-xl sm:text-2xl font-black text-emerald-300">
-                  Rp {finalPrice.toLocaleString("id-ID")}
-                </span>
-              </div>
+            <div className="text-4xl sm:text-5xl font-black tracking-tight" style={{ color: accentColor }}>
+              +{offer.amount.toLocaleString("id-ID")} {isGems ? "Gems" : "NEO"}
+            </div>
+            <h3 className="text-lg sm:text-xl font-black" style={{ color: "var(--root-color-text)" }}>
+              {offer.title}
+            </h3>
+            <p className="text-sm sm:text-base font-medium max-w-lg" style={{ color: "var(--root-color-subtle)" }}>
+              {offer.subtitle}. Tawaran eksklusif ini hanya muncul sesekali saat Anda melanjutkan sesi permainan.
+            </p>
+          </div>
 
-              <div className="flex items-center gap-2 w-full sm:w-auto">
-                <button
-                  type="button"
-                  onClick={onClose}
-                  className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/60 transition"
-                >
-                  Nanti Saja
-                </button>
-                <button
-                  type="button"
-                  onClick={handleAcceptOffer}
-                  className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black transition hover:brightness-110 active:scale-95"
-                  style={{
-                    backgroundColor: accentColor,
-                    color: "#020617",
-                  }}
-                >
-                  <CreditCard size={15} />
-                  <span>Ambil Tawaran</span>
-                </button>
-              </div>
+          {/* Bottom Footer: Harga & Aksi */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-700/60">
+            <div className="flex flex-col items-center sm:items-start">
+              <span className="text-sm font-bold line-through text-slate-400">
+                Rp {offer.normalAnchorPrice.toLocaleString("id-ID")}
+              </span>
+              <span className="text-2xl sm:text-3xl font-black text-emerald-300">
+                Rp {finalPrice.toLocaleString("id-ID")}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3 w-full sm:w-auto">
+              <button
+                type="button"
+                onClick={onClose}
+                className="flex-1 sm:flex-initial px-5 py-3 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/60 transition"
+              >
+                Nanti Saja
+              </button>
+              <button
+                type="button"
+                onClick={handleAcceptOffer}
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl text-sm sm:text-base font-black transition hover:brightness-110 active:scale-95"
+                style={{
+                  backgroundColor: accentColor,
+                  color: "#020617",
+                }}
+              >
+                <CreditCard size={17} />
+                <span>Ambil Tawaran</span>
+              </button>
             </div>
           </div>
         </div>

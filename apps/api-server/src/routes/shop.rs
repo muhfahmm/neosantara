@@ -55,6 +55,10 @@ const SHOP_CATALOG: &[ShopPackage] = &[
     ShopPackage { package_id: "offer_neo_50m", item_type: "neo", name: "Penawaran Spesial 50 Juta NEO", amount: 50_000_000, bonus: 0, idr_price: 1_499_000 },
     ShopPackage { package_id: "offer_neo_75m", item_type: "neo", name: "Penawaran Spesial 75 Juta NEO", amount: 75_000_000, bonus: 0, idr_price: 1_999_000 },
     ShopPackage { package_id: "offer_neo_100m", item_type: "neo", name: "Penawaran Spesial 100 Juta NEO", amount: 100_000_000, bonus: 0, idr_price: 2_499_000 },
+    ShopPackage { package_id: "discount_neo_starter", item_type: "neo", name: "Flash Sale 250.000 NEO", amount: 250_000, bonus: 0, idr_price: 35_000 },
+    ShopPackage { package_id: "discount_neo_mega", item_type: "neo", name: "Flash Sale 1.500.000 NEO", amount: 1_500_000, bonus: 0, idr_price: 149_000 },
+    ShopPackage { package_id: "discount_gem_starter", item_type: "gems", name: "Flash Sale 500 Gems", amount: 500, bonus: 0, idr_price: 39_000 },
+    ShopPackage { package_id: "discount_gem_mega", item_type: "gems", name: "Flash Sale 3.000 Gems", amount: 3_000, bonus: 0, idr_price: 199_000 },
 ];
 
 fn find_package(package_id: &str) -> Option<&'static ShopPackage> {

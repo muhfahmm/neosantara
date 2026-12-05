@@ -11,7 +11,7 @@ import ShopCoinsItems, { type CoinShopPackage } from "./shopCoinsItems";
 import ShopGemsItems, { type GemShopPackage } from "./shopGemsItems";
 import PremiumItems from "./premiumItems";
 import type { PremiumItemDefinition } from "./premiumItemsStorage";
-import DiscountItems from "./discountItems";
+import DiscountItems, { type DiscountShopPackage } from "./discountItems";
 import AdMenu from "./adMenu";
 import ShopPaymentFlow, { type SelectedShopPackage } from "./ShopPaymentFlow";
 import { getCachedServerWallet, syncServerWalletToGame, claimNeoToTreasury } from "./shopWalletSync";
@@ -125,6 +125,17 @@ export default function ShopModal({
       amount: 1,
       bonus: 0,
       idrPrice: item.idrPrice,
+    });
+  };
+
+  const handleSelectDiscountPackage = (pkg: DiscountShopPackage & { idrPrice: number }) => {
+    setSelectedPackage({
+      packageId: pkg.packageId,
+      itemType: pkg.itemType,
+      name: pkg.title,
+      amount: pkg.amount,
+      bonus: 0,
+      idrPrice: pkg.idrPrice,
     });
   };
 
@@ -378,7 +389,9 @@ export default function ShopModal({
                 {activeTab === "premium" && (
                   <PremiumItems onBuy={handleSelectPremiumPackage} />
                 )}
-                {activeTab === "discount" && <DiscountItems />}
+                {activeTab === "discount" && (
+                  <DiscountItems onBuy={handleSelectDiscountPackage} />
+                )}
                 {activeTab === "ads" && <AdMenu />}
               </div>
             </div>
