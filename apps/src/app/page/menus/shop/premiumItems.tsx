@@ -63,11 +63,9 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
         style={{
           backgroundColor: "var(--root-color-surface)",
           border: isOwned
-            ? "1px solid rgba(16, 185, 129, 0.5)"
+            ? "1px solid color-mix(in srgb, var(--root-color-success) 55%, transparent)"
             : `1px solid color-mix(in srgb, ${item.accentHex} 32%, transparent)`,
-          boxShadow: isOwned
-            ? "0 0 0 1px rgba(16, 185, 129, 0.15) inset"
-            : `0 6px 20px -12px color-mix(in srgb, ${item.accentHex} 35%, transparent)`,
+          boxShadow: "var(--ds-shadow-1)",
         }}
       >
         {/* Top Row: Icon + Title + Badge */}
@@ -139,7 +137,7 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
           style={{ borderTop: "1px solid color-mix(in srgb, var(--root-color-muted) 20%, transparent)" }}
         >
           <div className="flex flex-col">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: "var(--root-color-muted)" }}>
               Pembayaran Sekali
             </span>
             <span className="text-xs sm:text-sm font-black text-emerald-300">

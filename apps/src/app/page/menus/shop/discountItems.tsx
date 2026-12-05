@@ -123,8 +123,8 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
               className="relative flex flex-col justify-between rounded-xl p-3.5 transition-all hover:brightness-110"
               style={{
                 backgroundColor: "var(--root-color-surface)",
-                border: `1.5px solid color-mix(in srgb, ${pkg.accentHex} 38%, transparent)`,
-                boxShadow: `0 8px 24px -14px color-mix(in srgb, ${pkg.accentHex} 35%, transparent)`,
+                border: `1px solid color-mix(in srgb, ${pkg.accentHex} 38%, transparent)`,
+                boxShadow: "var(--ds-shadow-1)",
               }}
             >
               <div className="flex flex-col gap-2.5">
@@ -184,7 +184,7 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
                 }}
               >
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-bold line-through text-slate-400">
+                  <span className="text-xs font-bold line-through" style={{ color: "var(--root-color-muted)" }}>
                     Rp {pkg.normalAnchorPrice.toLocaleString("id-ID")}
                   </span>
                   <span className="text-sm sm:text-base font-black text-emerald-300">

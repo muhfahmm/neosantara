@@ -252,12 +252,15 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
           </div>
 
           {/* Bottom Footer: Harga & Aksi */}
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-700/60">
+          <div
+            className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4"
+            style={{ borderTop: "1px solid var(--root-color-border)" }}
+          >
             <div className="flex flex-col items-center sm:items-start">
-              <span className="text-sm font-bold line-through text-slate-400">
+              <span className="text-sm font-bold line-through" style={{ color: "var(--root-color-muted)" }}>
                 Rp {offer.normalAnchorPrice.toLocaleString("id-ID")}
               </span>
-              <span className="text-2xl sm:text-3xl font-black text-emerald-300">
+              <span className="text-2xl sm:text-3xl font-black" style={{ color: "var(--root-color-success)" }}>
                 Rp {finalPrice.toLocaleString("id-ID")}
               </span>
             </div>
@@ -266,7 +269,12 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 sm:flex-initial px-5 py-3 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600/60 transition"
+                className="flex-1 sm:flex-initial px-5 py-3 rounded-xl text-sm font-bold transition hover:brightness-110"
+                style={{
+                  backgroundColor: "var(--root-color-surface)",
+                  color: "var(--root-color-body)",
+                  border: "1px solid var(--root-color-border)",
+                }}
               >
                 Nanti Saja
               </button>
