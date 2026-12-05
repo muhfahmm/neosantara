@@ -205,8 +205,8 @@ export default function PilihNegaraPage() {
           mod.set_selected_country_on_map?.('', false);
           resetSharedMapFeatureColors();
           mod.set_capitals_on_map?.(CAPITALS_DATA);
-          const centerX = (sharedCanvas.clientWidth || window.innerWidth || 1280) / 2;
-          const centerY = (sharedCanvas.clientHeight || window.innerHeight || 720) / 2;
+          const centerX = (sharedCanvas?.clientWidth || window.innerWidth || 1280) / 2;
+          const centerY = (sharedCanvas?.clientHeight || window.innerHeight || 720) / 2;
           mod.zoom_map_at_on_map?.(0.01, centerX, centerY);
         }
 

@@ -312,7 +312,7 @@ export default function TopRightNewsIcon({
           aria-label={t("side_news.title")}
           className="side-floating-btn side-btn-news"
         >
-          <Image
+          <Image loading="eager" decoding="sync" unoptimized
             src="/images/game/interface/menu/news.svg"
             alt=""
             aria-hidden="true"

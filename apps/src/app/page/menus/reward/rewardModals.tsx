@@ -374,7 +374,7 @@ export default function TopRightGiftIcon({
                 : 'top-24 right-7 h-12 w-12 lg:h-14 lg:w-14 xl:h-16 xl:w-16'
             }`}
           >
-            <Image
+            <Image loading="eager" decoding="sync" unoptimized
               src="/images/game/interface/menu/reward.svg"
               alt=""
               aria-hidden="true"
@@ -407,7 +407,7 @@ export default function TopRightGiftIcon({
           aria-label="Hadiah - Bonus dan Reward"
           className="side-floating-btn side-btn-reward"
         >
-          <Image
+          <Image loading="eager" decoding="sync" unoptimized
             src="/images/game/interface/menu/reward.svg"
             alt=""
             aria-hidden="true"

@@ -193,7 +193,7 @@ export default function BerikanWilayahModal({
 												src={`/images/flags/${iso.toLowerCase()}.png`}
 												alt={getLocalizedCountryName(iso || territory, language)}
 												className="w-7 h-5 rounded-sm object-cover border border-root-accent/20 shrink-0"
-												loading="lazy"
+												loading="eager"
 												decoding="async"
 												onError={(e) => {
 													(e.target as HTMLImageElement).src = '/images/flags/un.png';

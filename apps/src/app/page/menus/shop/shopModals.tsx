@@ -138,7 +138,7 @@ export default function ShopModal({
           aria-label={t('side_shop.title')}
           className="side-floating-btn side-btn-shop"
         >
-          <Image
+          <Image loading="eager" decoding="sync" unoptimized
             src="/images/game/interface/menu/shop.svg"
             alt="Shop"
             aria-hidden="true"

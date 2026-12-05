@@ -292,7 +292,7 @@ export default function BaseProduksiGrid({
 
                   <div className="building-card-image-quantity-row flex flex-col items-center justify-center gap-1">
                     {buildingImage && !failedBuildingImages[key] ? (
-                      <Image
+                      <Image loading="eager" decoding="sync" unoptimized
                         src={buildingImage}
                         alt=""
                         width={88}

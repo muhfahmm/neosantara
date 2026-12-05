@@ -185,7 +185,7 @@ export default function StatistikKepuasanModal({
                       className={`root-satisfaction-index satisfaction-sector-card group root-modal-util-9cb3716085 root-modal-util-5f22e64f22 root-modal-util-58e2ece8b7 `}
                     >
                       <div className={"satisfaction-sector-icon root-modal-util-012fbd121f"}>
-                        <Image
+                        <Image loading="eager" decoding="sync" unoptimized
                           src={sector.image}
                           alt=""
                           width={56}

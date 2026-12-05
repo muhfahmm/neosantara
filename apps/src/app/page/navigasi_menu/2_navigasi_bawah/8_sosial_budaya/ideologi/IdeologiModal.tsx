@@ -393,7 +393,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
 
                         <div className={`relative w-14 h-16 flex-shrink-0 rounded-md flex items-center justify-center shadow-lg border-b-[4px] bg-[#051111] border-root-accent/40`}>
                           {getIdeologyImage(option) ? (
-                            <Image src={getIdeologyImage(option)!} alt="" aria-hidden="true" width={56} height={64} className="h-full w-full object-contain p-1" />
+                            <Image loading="eager" decoding="sync" unoptimized src={getIdeologyImage(option)!} alt="" aria-hidden="true" width={56} height={64} className="h-full w-full object-contain p-1" />
                           ) : (
                             <div className="text-root-accent">{IDEOLOGY_ICONS[option] || <Shield className="w-5 h-5" />}</div>
                           )}
@@ -479,7 +479,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                               ) : (
                                 <div className="flex items-center gap-2 font-bold">
                                   {getIdeologyImage(item.ideology) ? (
-                                    <Image src={getIdeologyImage(item.ideology)!} alt="" aria-hidden="true" width={24} height={24} className="h-6 w-6 object-contain" />
+                                    <Image loading="eager" decoding="sync" unoptimized src={getIdeologyImage(item.ideology)!} alt="" aria-hidden="true" width={24} height={24} className="h-6 w-6 object-contain" />
                                   ) : (
                                     IDEOLOGY_ICONS[item.ideology] || <Shield className="w-4 h-4 text-root-accent" />
                                   )}

@@ -871,7 +871,7 @@ export function CountryDetailModal({
 
   const headerFlagIcon = displayIso && displayIso.length === 2 ? (
     <div className="flex shrink-0 items-center gap-2">
-      <Image
+      <Image loading="eager" decoding="sync"
         src={`/images/flags/${displayIso.toLowerCase()}.png`}
         alt={displayCountryName}
         width={80}
@@ -881,7 +881,7 @@ export function CountryDetailModal({
         onError={(e) => { e.currentTarget.style.display = 'none'; }}
       />
       {territoryOriginalIso && (
-        <Image
+        <Image loading="eager" decoding="sync"
           src={`/images/flags/${territoryOriginalIso}.png`}
           alt={countryName || ''}
           width={80}

@@ -228,7 +228,7 @@ export default function OrgIntlModal({ isOpen, onClose, selectedCountry, country
                       aria-label={organizations("cards.viewMembership", { organization: organizations(`organizationNames.${organizationTranslationKeys[org]}`) })}
                     >
                       {orgImageMap[org] ? (
-                        <Image src={orgImageMap[org]} alt="" aria-hidden="true" width={48} height={48} className="h-12 w-12 flex-shrink-0 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src={orgImageMap[org]} alt="" aria-hidden="true" width={48} height={48} className="h-12 w-12 flex-shrink-0 object-contain" />
                       ) : (
                         <Icon className="h-6 w-6 flex-shrink-0 text-root-accent" />
                       )}
@@ -270,7 +270,7 @@ export default function OrgIntlModal({ isOpen, onClose, selectedCountry, country
                       aria-label={organizations("cards.viewMembership", { organization: organizations(`organizationNames.${organizationTranslationKeys[org]}`) })}
                     >
                       {orgImageMap[org] ? (
-                        <Image src={orgImageMap[org]} alt="" aria-hidden="true" width={48} height={48} className="h-12 w-12 flex-shrink-0 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src={orgImageMap[org]} alt="" aria-hidden="true" width={48} height={48} className="h-12 w-12 flex-shrink-0 object-contain" />
                       ) : (
                         <Icon className="h-6 w-6 flex-shrink-0 text-root-accent" />
                       )}

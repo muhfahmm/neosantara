@@ -499,7 +499,7 @@ export default function ArmadaAktif({ countryDetail, setCountryDetail: _setCount
                     </div>
 
                     <div className="flex flex-col items-center gap-1 text-center">
-                      <Image
+                      <Image loading="eager" decoding="sync" unoptimized
                         src={getDefenseUnitCardImage(item.key)!}
                         alt=""
                         width={88}

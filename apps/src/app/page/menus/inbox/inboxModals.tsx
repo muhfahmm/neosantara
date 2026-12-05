@@ -805,7 +805,7 @@ export default function TopLeftIcon({
               className="side-floating-btn pointer-events-auto !static"
             >
               <div className="relative flex h-full w-full items-center justify-center">
-                <Image
+                <Image loading="eager" decoding="sync" unoptimized
                   src="/images/game/interface/menu/inbox.svg"
                   alt=""
                   width={72}

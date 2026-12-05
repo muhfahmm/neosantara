@@ -611,7 +611,7 @@ export default function KementerianModal({ isOpen, onClose, countryDetail, setCo
                       <div className="p-4 flex items-center gap-4">
                         <div className="flex h-20 w-20 shrink-0 items-center justify-center">
                           {CABINET_DEPARTMENT_IMAGES[dept.id] ? (
-                            <Image
+                            <Image loading="eager" decoding="sync" unoptimized
                               src={`/images/game/interface/sub-tabs/kementerian/dewan-kabinet/${CABINET_DEPARTMENT_IMAGES[dept.id]}.svg`}
                               alt=""
                               aria-hidden="true"

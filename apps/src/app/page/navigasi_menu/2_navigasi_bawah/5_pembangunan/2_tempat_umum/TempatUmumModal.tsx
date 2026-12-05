@@ -599,7 +599,7 @@ export default function TempatUmumModal({
                                 </div>
                                 <div className="building-card-image-quantity-row flex flex-col items-center justify-center gap-1">
                                   {getBuildingCardImage(it.key) && (
-                                    <Image
+                                    <Image loading="eager" decoding="sync" unoptimized
                                       src={getBuildingCardImage(it.key)!}
                                       alt=""
                                       width={88}

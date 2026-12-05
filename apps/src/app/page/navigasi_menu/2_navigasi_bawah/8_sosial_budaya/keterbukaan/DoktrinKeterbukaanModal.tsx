@@ -344,7 +344,7 @@ export default function DoktrinKeterbukaanModal({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <Image src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/kebebasan-sipil-ham/kebebasan-sipil-ham-asset-01.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/kebebasan-sipil-ham/kebebasan-sipil-ham-asset-01.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
@@ -386,7 +386,7 @@ export default function DoktrinKeterbukaanModal({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <Image src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/kebebasan-sipil-ham/kebebasan-sipil-ham-asset-02.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/kebebasan-sipil-ham/kebebasan-sipil-ham-asset-02.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
@@ -428,7 +428,7 @@ export default function DoktrinKeterbukaanModal({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <Image src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/kebebasan-sipil-ham/kebebasan-sipil-ham-asset-03.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/kebebasan-sipil-ham/kebebasan-sipil-ham-asset-03.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
@@ -470,7 +470,7 @@ export default function DoktrinKeterbukaanModal({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <Image src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/kebebasan-sipil-ham/kebebasan-sipil-ham-asset-04.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/kebebasan-sipil-ham/kebebasan-sipil-ham-asset-04.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
@@ -517,7 +517,7 @@ export default function DoktrinKeterbukaanModal({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <Image src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/media-informasi/media-informasi-asset-01.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/media-informasi/media-informasi-asset-01.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
@@ -559,7 +559,7 @@ export default function DoktrinKeterbukaanModal({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <Image src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/media-informasi/media-informasi-asset-02.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/media-informasi/media-informasi-asset-02.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
@@ -606,7 +606,7 @@ export default function DoktrinKeterbukaanModal({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <Image src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/perbatasan-geopolitik/perbatasan-geopolitik-asset-01.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/perbatasan-geopolitik/perbatasan-geopolitik-asset-01.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
@@ -648,7 +648,7 @@ export default function DoktrinKeterbukaanModal({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <Image src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/perbatasan-geopolitik/perbatasan-geopolitik-asset-02.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/perbatasan-geopolitik/perbatasan-geopolitik-asset-02.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
@@ -690,7 +690,7 @@ export default function DoktrinKeterbukaanModal({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center">
-                        <Image src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/perbatasan-geopolitik/perbatasan-geopolitik-asset-03.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
+                        <Image loading="eager" decoding="sync" unoptimized src="/images/game/interface/sub-tabs/sosial-budaya/doktrin-keterbukaan/perbatasan-geopolitik/perbatasan-geopolitik-asset-03.svg" alt="" aria-hidden="true" width={56} height={56} className="h-14 w-14 object-contain" />
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">

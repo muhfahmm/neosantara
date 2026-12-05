@@ -531,7 +531,7 @@ export default function InfrastrukturMiliter({
               </div>
 
               <div className="building-card-image-quantity-row flex flex-col items-center justify-center gap-1">
-                <Image
+                <Image loading="eager" decoding="sync" unoptimized
                   src={getDefenseInfrastructureCardImage(key)!}
                   alt=""
                   width={88}

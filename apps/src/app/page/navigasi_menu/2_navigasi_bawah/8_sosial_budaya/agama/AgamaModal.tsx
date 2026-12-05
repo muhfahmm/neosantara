@@ -380,7 +380,7 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                         >
                           <div className={`relative w-14 h-16 flex-shrink-0 rounded-md flex items-center justify-center shadow-lg border-b-[4px] bg-[#051111] border-root-accent/40`}>
                             {getReligionImage(r) ? (
-                              <Image src={getReligionImage(r)!} alt="" aria-hidden="true" width={56} height={64} className="h-full w-full object-contain p-1" />
+                              <Image loading="eager" decoding="sync" unoptimized src={getReligionImage(r)!} alt="" aria-hidden="true" width={56} height={64} className="h-full w-full object-contain p-1" />
                             ) : (
                               <div className="text-root-accent">{RELIGION_ICONS[r] || <Globe className="w-5 h-5" />}</div>
                             )}
@@ -466,7 +466,7 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                               ) : (
                                 <div className="flex items-center gap-2 font-bold">
                                   {getReligionImage(item.religion) ? (
-                                    <Image src={getReligionImage(item.religion)!} alt="" aria-hidden="true" width={24} height={24} className="h-6 w-6 object-contain" />
+                                    <Image loading="eager" decoding="sync" unoptimized src={getReligionImage(item.religion)!} alt="" aria-hidden="true" width={24} height={24} className="h-6 w-6 object-contain" />
                                   ) : (
                                     RELIGION_ICONS[item.religion] || <Globe className="w-4 h-4 text-root-accent" />
                                   )}

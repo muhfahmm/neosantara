@@ -336,7 +336,7 @@ export default function DiplomacyTracking({
               aria-expanded={isTrackingOpen}
               className="side-floating-btn side-btn-tracking"
             >
-              <Image
+              <Image loading="eager" decoding="sync" unoptimized
                 src="/images/game/interface/menu/diplomacy-activity.svg"
                 alt=""
                 aria-hidden="true"

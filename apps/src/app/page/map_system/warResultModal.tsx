@@ -78,7 +78,7 @@ export default function ResultModal({
             );
         }
         return (
-            <Image
+            <Image loading="eager" decoding="sync" unoptimized
                 src={`/images/flags/${effectiveIso}.png`}
                 alt={countryName || effectiveIso}
                 width={28}
@@ -129,7 +129,7 @@ export default function ResultModal({
                             className="flex items-center gap-2.5 lg:gap-3 rounded-lg border border-root-accent/20 bg-root-canvas p-2.5 lg:p-3 shadow-sm hover:border-root-accent/40 transition-colors"
                         >
                             {image && (
-                                <Image
+                                <Image loading="eager" decoding="sync" unoptimized
                                     src={image}
                                     alt={label}
                                     width={40}

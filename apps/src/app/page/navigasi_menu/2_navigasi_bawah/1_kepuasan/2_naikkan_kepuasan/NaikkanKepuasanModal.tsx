@@ -498,6 +498,10 @@ export default function NaikkanKepuasanModal({
                         <div className={"root-modal-util-012fbd121f"}>
                           <Image
                             src={item.image}
+                            unoptimized
+                            priority
+                            loading="eager"
+                            decoding="sync"
                             alt=""
                             width={56}
                             height={56}

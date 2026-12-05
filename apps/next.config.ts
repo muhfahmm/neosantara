@@ -29,7 +29,6 @@ const cspHeader = `
   object-src 'none';
   base-uri 'self';
   form-action 'self';
-  upgrade-insecure-requests;
 `.replace(/\s{2,}/g, ' ').trim();
 
 const serverOnlyConfig: Partial<NextConfig> = isTauriStaticExport
@@ -46,6 +45,12 @@ const serverOnlyConfig: Partial<NextConfig> = isTauriStaticExport
               { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
               { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
               { key: 'X-XSS-Protection', value: '1; mode=block' },
+            ],
+          },
+          {
+            source: '/images/:path*',
+            headers: [
+              { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
             ],
           },
           {
@@ -97,6 +102,7 @@ const nextConfig: NextConfig = {
   images: {
     // Tauri tidak menjalankan Next image optimizer (`/_next/image`).
     unoptimized: true,
+    dangerouslyAllowSVG: true,
   },
   typescript: {
     tsconfigPath: process.env.NEXT_TSCONFIG_PATH ?? "tsconfig.json",

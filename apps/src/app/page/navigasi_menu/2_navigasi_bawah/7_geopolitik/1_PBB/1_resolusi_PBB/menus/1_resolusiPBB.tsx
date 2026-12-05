@@ -828,7 +828,7 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
                           }`}
                           title={actionLabel(action.id)}
                         >
-                          <Image src={action.image} alt="" aria-hidden="true" width={64} height={64} className="h-16 w-16 shrink-0 object-contain" />
+                          <Image loading="eager" decoding="sync" unoptimized src={action.image} alt="" aria-hidden="true" width={64} height={64} className="h-16 w-16 shrink-0 object-contain" />
                           <span className="text-[10px] font-bold mt-1.5 text-center leading-tight">{actionLabel(action.id)}</span>
                         </button>
                       );
