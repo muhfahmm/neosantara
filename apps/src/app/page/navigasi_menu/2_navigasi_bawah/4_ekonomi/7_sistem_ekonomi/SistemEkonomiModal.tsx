@@ -141,7 +141,7 @@ const SektorTab = React.memo(({
                   <select
                     value={level}
                     onChange={(event) => handleSectorLevelChange(sector.id, Number(event.target.value))}
-                    className="economic-ownership-level-select rounded-lg border border-root-accent/30 bg-root-surface px-3 py-2 text-xs font-bold text-root-accent outline-none"
+                    className="economic-ownership-level-select rounded-lg border border-root-accent/30 bg-root-surface px-3 py-2 text-xs font-bold text-root-accent outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
                   >
                     {NATIONALIZATION_LEVELS.map((option) => (
                       <option key={option.value} value={option.value}>

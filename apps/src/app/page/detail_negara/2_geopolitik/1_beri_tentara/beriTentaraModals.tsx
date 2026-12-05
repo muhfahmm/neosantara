@@ -609,7 +609,7 @@ export default function BeriTentaraModal({
                           const val = parseInt(e.target.value, 10);
                           handleAmountChange(unit, Number.isNaN(val) ? 0 : val);
                         }}
-                        className="w-24 sm:w-28 bg-root-canvas border border-root-accent/20 rounded-lg px-2.5 py-1 text-center font-mono font-black text-sm text-root-accent focus:outline-none focus:border-root-accent"
+                        className="w-24 sm:w-28 bg-root-canvas border border-root-accent/20 rounded-lg px-2.5 py-1 text-center font-mono font-black text-sm text-root-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent"
                       />
 
                       <button

@@ -279,7 +279,7 @@ export default function FinansialGlobal({ countryDetail }: FinansialGlobalProps)
             placeholder={t("navigation_economy_income.globalFinancial.searchPlaceholder")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-8 pr-3 py-1.5 rounded-lg bg-root-canvas border border-root-accent/30 text-sm font-bold text-root-text outline-none focus:border-root-accent w-48 transition-all placeholder:text-root-subtle"
+            className="pl-8 pr-3 py-1.5 rounded-lg bg-root-canvas border border-root-accent/30 text-sm font-bold text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent w-48 transition-all placeholder:text-root-subtle"
           />
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-root-subtle" />
         </div>

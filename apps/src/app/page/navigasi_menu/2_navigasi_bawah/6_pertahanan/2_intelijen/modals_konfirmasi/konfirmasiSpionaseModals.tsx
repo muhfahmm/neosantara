@@ -226,7 +226,7 @@ export default function KonfirmasiSpionaseModals({
                         ? 1
                         : Math.min(maxPersonnelToSend, Math.max(1, value)));
                   }}
-                  className="h-10 flex-1 rounded-lg border border-root-accent/30 bg-root-surface text-center text-lg font-black text-root-accent focus:border-root-accent focus:outline-none"
+                  className="h-10 flex-1 rounded-lg border border-root-accent/30 bg-root-surface text-center text-lg font-black text-root-accent focus:border-root-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
                 />
                 <button
                   type="button"

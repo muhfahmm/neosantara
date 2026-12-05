@@ -141,7 +141,7 @@ export default function TambahMitraBaru({
                 placeholder={t("navigation_economy_trade.addPartner.searchPlaceholder")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-root-accent/30 bg-root-surface text-sm font-semibold text-root-text placeholder-root-subtle focus:outline-none focus:border-root-accent transition-colors"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-root-accent/30 bg-root-surface text-sm font-semibold text-root-text placeholder-root-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent transition-colors"
               />
             </div>
           </div>

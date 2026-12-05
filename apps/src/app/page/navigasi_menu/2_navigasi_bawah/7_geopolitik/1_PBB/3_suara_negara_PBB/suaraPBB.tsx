@@ -180,7 +180,7 @@ export default function SuaraPBB({ countryDetail }: { countryDetail?: any }) {
               placeholder={pbb("common.search")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-root-canvas border border-root-accent/30 rounded-lg pl-8 pr-3 py-1 text-xs text-root-text placeholder-root-subtle focus:outline-none focus:border-root-accent transition-colors"
+              className="w-full bg-root-canvas border border-root-accent/30 rounded-lg pl-8 pr-3 py-1 text-xs text-root-text placeholder-root-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent transition-colors"
             />
           </div>
           <div className="text-[10px] font-black uppercase tracking-widest text-root-subtle whitespace-nowrap">

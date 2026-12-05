@@ -597,7 +597,7 @@ function PembangunanSipilMiliterSectionView({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t("detail_negara_ai.building.pembangunanSipilMiliter.searchPlaceholder")}
-            className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-root-surface border border-root-accent/30 text-xs text-root-text placeholder:text-root-subtle focus:outline-none focus:border-root-accent"
+            className="w-full pl-8 pr-3 py-1.5 rounded-xl bg-root-surface border border-root-accent/30 text-xs text-root-text placeholder:text-root-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent"
           />
         </div>
       </div>

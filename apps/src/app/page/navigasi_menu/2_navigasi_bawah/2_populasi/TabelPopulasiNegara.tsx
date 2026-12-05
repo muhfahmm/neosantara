@@ -209,7 +209,7 @@ export default function TabelPopulasiNegara({
             onChange={(event) => setSearch(event.target.value)}
             placeholder={t("population_summary.countryTable.searchPlaceholder")}
             aria-label={t("population_summary.countryTable.searchAria")}
-            className="w-full bg-transparent text-xs text-root-text outline-none placeholder:text-root-muted"
+            className="w-full bg-transparent text-xs text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] placeholder:text-root-muted"
           />
         </label>
       </div>

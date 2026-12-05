@@ -264,7 +264,7 @@ export default function MintaSerangNegaraModal({
 									value={isPuppet ? 0 : (paymentAmount || "")}
 									disabled={isPuppet}
 									onChange={(e) => setPaymentAmount(Math.max(0, parseInt(e.target.value) || 0))}
-									className="flex-1 bg-transparent text-sm font-sans font-black text-root-text outline-none placeholder-root-subtle"
+									className="flex-1 bg-transparent text-sm font-sans font-black text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] placeholder-root-subtle"
 									placeholder="0"
 								/>
 								{!isPuppet && (

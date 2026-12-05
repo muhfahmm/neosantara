@@ -115,7 +115,7 @@ export function SaveGameModal({
                                         onChange={event => onSaveNameChange(event.target.value)}
                                         maxLength={100}
                                         autoFocus
-                                        className="mt-2 w-full rounded border border-root-accent/30 bg-root-canvas px-3 py-2 text-sm text-root-text outline-none focus:border-root-accent"
+                                        className="mt-2 w-full rounded border border-root-accent/30 bg-root-canvas px-3 py-2 text-sm text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent"
                                     />
                                 </label>
                             </div>

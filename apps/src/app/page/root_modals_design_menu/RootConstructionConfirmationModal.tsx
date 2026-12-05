@@ -166,7 +166,7 @@ export default function RootConstructionConfirmationModal({
                           : 1
                       );
                     }}
-                    className="root-construction-confirm-quantity-input h-9 min-w-0 flex-1 rounded-xl border border-root-accent/30 bg-root-canvas px-3 py-2 text-xs font-bold text-root-text focus:border-root-accent focus:outline-none"
+                    className="root-construction-confirm-quantity-input h-9 min-w-0 flex-1 rounded-xl border border-root-accent/30 bg-root-canvas px-3 py-2 text-xs font-bold text-root-text focus:border-root-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
                   />
                   <button
                     type="button"

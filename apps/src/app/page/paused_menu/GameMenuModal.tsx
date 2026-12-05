@@ -410,7 +410,7 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
                                         <select
                                             value={resolution}
                                             onChange={(e) => setResolution(e.target.value)}
-                                            className="w-full bg-root-canvas border border-root-accent/30 rounded px-3 py-2 text-xs font-bold text-root-text focus:outline-none focus:border-root-accent cursor-pointer transition-colors"
+                                            className="w-full bg-root-canvas border border-root-accent/30 rounded px-3 py-2 text-xs font-bold text-root-text focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent cursor-pointer transition-colors"
                                         >
                                             <option value="1920x1080">1920 x 1080 (16:9)</option>
                                             <option value="1600x900">1600 x 900 (16:9)</option>

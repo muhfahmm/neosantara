@@ -107,7 +107,7 @@ export default function RekrutPenyabotModal({
                 if (Number.isNaN(val) || val < 1) setCount(1);
                 else setCount(val);
               }}
-              className="flex-1 h-10 bg-root-surface border border-rose-500/30 rounded-lg text-center font-black text-rose-400 text-lg focus:outline-none focus:border-rose-400"
+              className="flex-1 h-10 bg-root-surface border border-rose-500/30 rounded-lg text-center font-black text-rose-400 text-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-rose-400"
             />
 
             <button

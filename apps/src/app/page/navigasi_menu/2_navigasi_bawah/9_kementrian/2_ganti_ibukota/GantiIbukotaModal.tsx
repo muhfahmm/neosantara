@@ -222,7 +222,7 @@ export default function GantiIbukotaModal({
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={tr("capital.searchPlaceholder")}
-                className="h-9 w-full rounded-xl border border-root-accent/30 bg-root-canvas py-1 pl-8 pr-3 text-xs text-root-text placeholder-root-subtle transition-colors focus:border-root-accent focus:outline-none"
+                className="h-9 w-full rounded-xl border border-root-accent/30 bg-root-canvas py-1 pl-8 pr-3 text-xs text-root-text placeholder-root-subtle transition-colors focus:border-root-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
               />
             </div>
           </div>

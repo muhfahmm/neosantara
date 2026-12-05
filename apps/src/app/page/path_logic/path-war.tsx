@@ -1773,7 +1773,7 @@ export default function WarMap({
               <g
                 ref={tankRef}
                 transform="translate(0 0)"
-                className="pointer-events-auto cursor-pointer focus:outline-none"
+                className="pointer-events-auto cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
                 role="button"
                 tabIndex={0}
                 aria-label={`Lihat jumlah ${attackerForceDisplayName}`}
@@ -1963,7 +1963,7 @@ export default function WarMap({
                   <g
                     ref={primaryTankRef}
                     transform="translate(0 0)"
-                    className="pointer-events-auto cursor-pointer focus:outline-none"
+                    className="pointer-events-auto cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
                     role="button"
                     tabIndex={0}
                     aria-label={`Konvoi ${primaryWar?.attacker?.country || 'Agresor'}`}

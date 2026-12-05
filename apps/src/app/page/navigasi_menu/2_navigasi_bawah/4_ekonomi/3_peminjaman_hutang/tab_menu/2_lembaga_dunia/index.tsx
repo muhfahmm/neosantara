@@ -190,7 +190,7 @@ export default function LembagaDunia({ setPendingLoan, loanCooldowns, currentDat
                     placeholder={formatNumber(lembaga.maxCap)}
                     value={amounts[lembaga.id] && amounts[lembaga.id] !== "" ? formatNumber(Number(amounts[lembaga.id])) : ""}
                     onChange={(e) => handleAmountChange(lembaga.id, e.target.value)}
-                    className={`loan-institution-input h-10 w-full border border-root-accent/30 bg-root-canvas px-3 pr-20 text-sm font-bold text-root-text outline-none transition focus:border-root-accent ${rootBorderRadius.card}`}
+                    className={`loan-institution-input h-10 w-full border border-root-accent/30 bg-root-canvas px-3 pr-20 text-sm font-bold text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] transition focus:border-root-accent ${rootBorderRadius.card}`}
                   />
                   <div className="loan-institution-amount-controls absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
                     <button
@@ -223,7 +223,7 @@ export default function LembagaDunia({ setPendingLoan, loanCooldowns, currentDat
                 <button
                   type="button"
                   onClick={() => setTermModalTarget(lembaga.id)}
-                  className={`loan-institution-term-button h-10 w-full cursor-pointer border border-root-accent/30 bg-root-canvas px-3 text-left text-sm font-bold text-root-text outline-none transition hover:border-root-accent ${rootBorderRadius.card}`}
+                  className={`loan-institution-term-button h-10 w-full cursor-pointer border border-root-accent/30 bg-root-canvas px-3 text-left text-sm font-bold text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] transition hover:border-root-accent ${rootBorderRadius.card}`}
                 >
                   {termLabel(selectedTerm)} / {selectedTerm.toLocaleString(language, { maximumFractionDigits: 0 })} {t("navigation_economy_loans.dayUnit")}
                 </button>

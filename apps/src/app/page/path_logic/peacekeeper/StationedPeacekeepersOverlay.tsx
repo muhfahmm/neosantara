@@ -107,7 +107,7 @@ export default function StationedPeacekeepersOverlay({
                 }
               }}
               transform={`translate(${screenPos?.x ?? 0} ${screenPos?.y ?? 0})`}
-              className="pointer-events-auto cursor-pointer focus:outline-none"
+              className="pointer-events-auto cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
               role="button"
               tabIndex={0}
               aria-label={t("game.peacekeeperForces.ariaLabel", { country: allyName })}

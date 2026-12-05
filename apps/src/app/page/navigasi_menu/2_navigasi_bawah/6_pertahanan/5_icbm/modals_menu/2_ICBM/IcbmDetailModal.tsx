@@ -219,7 +219,7 @@ export default function IcbmDetailModal({ isOpen, onClose, countryDetail, curren
                           min={1}
                           value={quantity}
                           onChange={(e) => handleSetQuantity(parseInt(e.target.value) || 1)}
-                          className="w-20 sm:w-24 rounded-xl border border-root-accent/30 bg-root-surface px-2 sm:px-3 py-2 text-center font-bold text-root-accent shadow-sm focus:border-root-accent focus:outline-none text-xs sm:text-sm"
+                          className="w-20 sm:w-24 rounded-xl border border-root-accent/30 bg-root-surface px-2 sm:px-3 py-2 text-center font-bold text-root-accent shadow-sm focus:border-root-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] text-xs sm:text-sm"
                         />
                         <button
                           onClick={() => handleSetQuantity(quantity + 1)}

@@ -714,7 +714,7 @@ export default function PilihNegaraPage() {
                   setSearchQuery(e.target.value);
                   setCurrentIndex(0);
                 }}
-                className="w-full bg-root-surface border border-root-accent/30 rounded-xl sm:rounded-2xl py-2 sm:py-2.5 pl-10 sm:pl-12 pr-4 sm:pr-6 text-[11px] sm:text-xs text-root-text placeholder:text-root-subtle focus:outline-none focus:border-root-accent transition-all"
+                className="w-full bg-root-surface border border-root-accent/30 rounded-xl sm:rounded-2xl py-2 sm:py-2.5 pl-10 sm:pl-12 pr-4 sm:pr-6 text-[11px] sm:text-xs text-root-text placeholder:text-root-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent transition-all"
               />
             </div>
             <div className="relative shrink-0">

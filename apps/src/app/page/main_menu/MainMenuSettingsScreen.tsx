@@ -99,7 +99,7 @@ export function MainMenuSettingsScreen({ onBack }: MainMenuSettingsScreenProps) 
                 <select
                   value={resolution}
                   onChange={(event) => setResolution(event.target.value)}
-                  className="w-full cursor-pointer rounded border border-root-border bg-root-canvas px-3 py-2.5 text-sm font-bold text-root-text outline-none transition focus:border-root-accent"
+                  className="w-full cursor-pointer rounded border border-root-border bg-root-canvas px-3 py-2.5 text-sm font-bold text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] transition focus:border-root-accent"
                 >
                   <option value="1920x1080">1920 x 1080 (16:9)</option>
                   <option value="1600x900">1600 x 900 (16:9)</option>

@@ -97,7 +97,7 @@ export function KeywordModal({ isOpen, onClose }: KeywordModalProps) {
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder={t('paused_menu.keyboardModal.searchPlaceholder')}
                 aria-label={t('paused_menu.keyboardModal.searchAria')}
-                className="w-full rounded-lg border border-root-accent/30 bg-root-canvas py-2 pl-8 pr-4 text-xs font-bold text-root-text shadow-inner placeholder:text-root-subtle focus:border-root-accent focus:outline-none"
+                className="w-full rounded-lg border border-root-accent/30 bg-root-canvas py-2 pl-8 pr-4 text-xs font-bold text-root-text shadow-inner placeholder:text-root-subtle focus:border-root-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
               />
               {searchQuery && (
                 <button

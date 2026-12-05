@@ -443,7 +443,7 @@ export default function KonfirmasiArmadaAktifModal({
                   const effectiveMax = getEffectiveMaxBuildable();
                   setBuildAmount(Math.min(safeValue, effectiveMax));
                 }}
-                className="defense-confirm-amount-input w-full rounded-xl border border-root-accent/30 bg-root-surface px-3.5 py-2.5 text-sm text-root-text focus:outline-none focus:border-root-accent font-bold"
+                className="defense-confirm-amount-input w-full rounded-xl border border-root-accent/30 bg-root-surface px-3.5 py-2.5 text-sm text-root-text focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent font-bold"
                 disabled={capacityFull || effectiveMaxBuildable <= 0}
               />
             </label>

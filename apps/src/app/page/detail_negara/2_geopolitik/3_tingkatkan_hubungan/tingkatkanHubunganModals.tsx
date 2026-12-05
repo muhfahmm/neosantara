@@ -171,7 +171,7 @@ export default function TingkatkanHubunganModal({
 								value={inputAmount || ""}
 								onChange={(e) => setInputAmount(Math.max(0, parseInt(e.target.value) || 0))}
 								placeholder={t("detail_negara_ai.geopolitics.inputAidPlaceholder")}
-								className="w-full bg-root-canvas border-2 border-root-accent/40 focus:border-root-accent rounded-xl py-2.5 px-4 text-base font-black text-root-accent outline-none transition placeholder-root-subtle/60"
+								className="w-full bg-root-canvas border-2 border-root-accent/40 focus:border-root-accent rounded-xl py-2.5 px-4 text-base font-black text-root-accent outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] transition placeholder-root-subtle/60"
 							/>
 							<span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-black text-root-accent/60">
 								NEO

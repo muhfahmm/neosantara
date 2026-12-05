@@ -87,7 +87,7 @@ export default function ModalMenolak({
             placeholder={pbb("common.searchCountry")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-transparent text-xs text-root-text placeholder-root-subtle focus:outline-none w-full"
+            className="bg-transparent text-xs text-root-text placeholder-root-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] w-full"
           />
         </div>
 

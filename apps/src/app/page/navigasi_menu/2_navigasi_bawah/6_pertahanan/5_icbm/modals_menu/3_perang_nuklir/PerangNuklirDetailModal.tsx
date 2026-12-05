@@ -497,7 +497,7 @@ export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail
                 placeholder={activeTab === 'ranking' ? translate("war.searchRanking") : translate("war.searchOwners")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className={`h-9 w-full border border-root-accent/30 bg-[#051111] py-1 pl-8 pr-3 text-xs text-root-text placeholder-root-subtle transition-colors focus:border-root-accent focus:outline-none ${rootBorderRadius.card}`}
+                className={`h-9 w-full border border-root-accent/30 bg-[#051111] py-1 pl-8 pr-3 text-xs text-root-text placeholder-root-subtle transition-colors focus:border-root-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] ${rootBorderRadius.card}`}
               />
           </div>
         </div>

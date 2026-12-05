@@ -97,7 +97,7 @@ export default function ModalVeto({
             placeholder={pbb("common.searchCountry")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-transparent text-xs text-root-text placeholder:text-root-muted focus:outline-none w-full"
+            className="bg-transparent text-xs text-root-text placeholder:text-root-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] w-full"
           />
         </div>
 

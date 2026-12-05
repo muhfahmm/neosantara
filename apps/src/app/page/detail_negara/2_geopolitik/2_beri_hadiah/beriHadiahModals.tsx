@@ -264,7 +264,7 @@ export default function BeriHadiahModal({
                     min={1}
                     value={quantity || ""}
                     onChange={(e) => setQuantity(Math.max(0, parseInt(e.target.value) || 0))}
-                    className="w-0 min-w-0 flex-1 bg-transparent text-sm font-sans font-black text-root-text outline-none placeholder-root-subtle"
+                    className="w-0 min-w-0 flex-1 bg-transparent text-sm font-sans font-black text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] placeholder-root-subtle"
                     placeholder="0"
                   />
                   <span className="mr-1 shrink-0 text-xs font-bold text-root-subtle">{t("detail_negara_ai.geopolitics.unit")}</span>

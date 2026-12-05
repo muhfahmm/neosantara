@@ -684,7 +684,7 @@ export default function PenelitianPageModal({
               placeholder={t('side_penelitian.page.searchPlaceholder')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8 pr-3 py-1.5 rounded-lg bg-root-canvas border border-root-accent/30 text-xs font-bold text-root-text outline-none focus:border-root-accent w-36 sm:w-48 xl:w-56 transition-all placeholder:text-root-subtle"
+              className="pl-8 pr-3 py-1.5 rounded-lg bg-root-canvas border border-root-accent/30 text-xs font-bold text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent w-36 sm:w-48 xl:w-56 transition-all placeholder:text-root-subtle"
             />
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-root-subtle" />
           </div>

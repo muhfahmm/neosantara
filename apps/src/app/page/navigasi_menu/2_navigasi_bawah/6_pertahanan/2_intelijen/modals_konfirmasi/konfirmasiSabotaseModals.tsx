@@ -226,7 +226,7 @@ export default function KonfirmasiSabotaseModals({
                         ? 1
                         : Math.min(maxPersonnelToSend, Math.max(1, value)));
                   }}
-                  className="h-10 flex-1 rounded-lg border border-rose-500/30 bg-root-surface text-center text-lg font-black text-rose-400 focus:border-rose-400 focus:outline-none"
+                  className="h-10 flex-1 rounded-lg border border-rose-500/30 bg-root-surface text-center text-lg font-black text-rose-400 focus:border-rose-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
                 />
                 <button
                   type="button"
