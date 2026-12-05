@@ -21,7 +21,7 @@ interface ProductionAISuggestionsModalProps {
 }
 
 const formatNumber = (value: number) =>
-  (Number(value) || 0).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+  (Number(value) || 0).toLocaleString(undefined, { maximumFractionDigits: 2 });
 
 export default function ProductionAISuggestionsModal({
   isOpen,
@@ -31,7 +31,7 @@ export default function ProductionAISuggestionsModal({
   metadata,
   onBuildClick,
 }: ProductionAISuggestionsModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const tr = (key: string, params?: Record<string, string | number>) =>
     t(`navigation_construction_production.aiSuggestions.${key}`, params);
   const localizedItem = (key: string, fallback: string) => {

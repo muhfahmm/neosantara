@@ -23,7 +23,7 @@ export default function InfoBangunanModal({
   waktu,
   onClose,
 }: InfoBangunanModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const tr = (key: string, params?: Record<string, string | number>) =>
     t(`navigation_construction_housing.info.${key}`, params);
   return (
@@ -35,15 +35,15 @@ export default function InfoBangunanModal({
           <div className={`root-info-modal-summary flex flex-col gap-1 border border-root-accent/20 bg-root-canvas p-3 sm:p-4 ${rootBorderRadius.card}`}>
             <div className="flex justify-between items-center">
               <span className="text-root-muted">{tr("electricityUnit")}</span>
-              <span className="text-xs font-black text-rose-400">{konsumsiUnit.toLocaleString('id-ID', { maximumFractionDigits: 4 })} MW</span>
+              <span className="text-xs font-black text-rose-400">{konsumsiUnit.toLocaleString(language, { maximumFractionDigits: 4 })} MW</span>
             </div>
             <div className="flex justify-between items-center">
               <span className="text-root-muted">{tr("electricityTotal")}</span>
-              <span className="text-xs font-black text-rose-400">{(konsumsiUnit * perCount).toLocaleString('id-ID', { maximumFractionDigits: 2 })} MW</span>
+              <span className="text-xs font-black text-rose-400">{(konsumsiUnit * perCount).toLocaleString(language, { maximumFractionDigits: 2 })} MW</span>
             </div>
             <div className="flex justify-between items-center border-t border-root-accent/10 pt-1 mt-1">
               <span className="text-root-muted">{tr("cost")}</span>
-              <span className="text-xs font-black text-root-accent">{biaya.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO</span>
+              <span className="text-xs font-black text-root-accent">{biaya.toLocaleString(language, { maximumFractionDigits: 2 })} NEO</span>
             </div>
             {waktu !== undefined && (
               <div className="flex justify-between items-center">
@@ -53,7 +53,7 @@ export default function InfoBangunanModal({
             )}
             <div className="flex justify-between items-center">
               <span className="text-root-muted">{tr("buildingCount")}</span>
-              <span className="text-xs font-black text-root-accent">{perCount} unit</span>
+              <span className="text-xs font-black text-root-accent">{perCount} {language === 'zh-CN' ? '个' : language === 'ja' ? '基' : language === 'ko' ? '개' : 'unit'}</span>
             </div>
           </div>
         </div>

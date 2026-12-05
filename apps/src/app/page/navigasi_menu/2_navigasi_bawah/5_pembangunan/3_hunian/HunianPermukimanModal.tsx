@@ -107,7 +107,7 @@ const safeNumber = (value: any): number => {
 
 const formatNumber = (value: any) => {
   const parsed = safeNumber(value);
-  return Number.isFinite(parsed) ? parsed.toLocaleString('id-ID', { maximumFractionDigits: 2 }) : '0';
+  return Number.isFinite(parsed) ? parsed.toLocaleString(undefined, { maximumFractionDigits: 2 }) : '0';
 };
 
 export default function HunianPermukimanModal({
@@ -119,7 +119,7 @@ export default function HunianPermukimanModal({
   currentDate,
   initialTab,
 }: ModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const tr = (key: string, params?: Record<string, string | number>) =>
     t(`navigation_construction_housing.${key}`, params);
   const translateConfirmation = (key: string, params?: Record<string, string | number>) => {
@@ -524,7 +524,7 @@ export default function HunianPermukimanModal({
 
                       <div className="building-card-footer flex min-w-0 shrink-0 items-center justify-center gap-1 border-t border-root-accent/10 pt-1 text-center mt-1">
                         <p className="building-card-count text-xs sm:text-sm lg:text-base font-black text-root-text leading-tight">
-                          {activeItem.value.toLocaleString('id-ID', { maximumFractionDigits: 2 })}
+                          {activeItem.value.toLocaleString(language, { maximumFractionDigits: 2 })}
                         </p>
                       </div>
                     </BuildingCardRoot>
@@ -547,7 +547,7 @@ export default function HunianPermukimanModal({
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-root-accent/20 bg-root-canvas p-3">
                 <p className="text-[10px] font-black uppercase tracking-wider text-root-subtle">{tr("info.totalHousingUnits")}</p>
-                <p className="root-housing-capacity-value text-root-accent">{totalValue.toLocaleString('id-ID', { maximumFractionDigits: 2 })}</p>
+                <p className="root-housing-capacity-value text-root-accent">{totalValue.toLocaleString(language, { maximumFractionDigits: 2 })}</p>
               </div>
               <div className="rounded-xl border border-root-accent/20 bg-root-canvas p-3">
                 <p className="text-[10px] font-black uppercase tracking-wider text-root-subtle">{tr("info.population")}</p>
@@ -566,11 +566,11 @@ export default function HunianPermukimanModal({
                   <span>{tr("info.oneUnit")}</span>
                   {selectedItemInfo.effectiveCapacity !== selectedItemInfo.baseCapacity && (
                     <span className="font-bold text-rose-400 line-through">
-                      {selectedItemInfo.baseCapacity.toLocaleString("id-ID", { maximumFractionDigits: 2 })}
+                      {selectedItemInfo.baseCapacity.toLocaleString(language, { maximumFractionDigits: 2 })}
                     </span>
                   )}
                   <span className="text-root-accent">
-                    {selectedItemInfo.effectiveCapacity.toLocaleString("id-ID", { maximumFractionDigits: 2 })} {tr("actions.people")}
+                    {selectedItemInfo.effectiveCapacity.toLocaleString(language, { maximumFractionDigits: 2 })} {tr("actions.people")}
                   </span>
                 </p>
               </div>
@@ -586,13 +586,13 @@ export default function HunianPermukimanModal({
                 <div className="flex flex-col justify-between rounded-lg border border-root-accent/20 bg-root-surface p-2.5">
                   <p className="text-[8px] font-bold uppercase text-root-subtle">{tr("info.totalCapacity")}</p>
                   <p className="root-housing-capacity-value text-emerald-400">
-                    {totalCapacity.toLocaleString('id-ID', { maximumFractionDigits: 2 })} <span className="text-[8px] font-bold text-root-subtle">{tr("actions.person")}</span>
+                    {totalCapacity.toLocaleString(language, { maximumFractionDigits: 2 })} <span className="text-[8px] font-bold text-root-subtle">{tr("actions.person")}</span>
                   </p>
                 </div>
                 <div className="flex flex-col justify-between rounded-lg border border-root-accent/20 bg-root-surface p-2.5">
                   <p className="text-[8px] font-bold uppercase text-root-subtle">{tr("info.populationNeed")}</p>
                   <p className={`root-housing-capacity-value ${isSufficient ? 'text-emerald-400' : 'text-rose-400'}`}>
-                    {population.toLocaleString('id-ID', { maximumFractionDigits: 2 })} <span className={`text-[8px] font-bold ${isSufficient ? 'text-emerald-400' : 'text-rose-400'}`}>{tr("actions.person")}</span>
+                    {population.toLocaleString(language, { maximumFractionDigits: 2 })} <span className={`text-[8px] font-bold ${isSufficient ? 'text-emerald-400' : 'text-rose-400'}`}>{tr("actions.person")}</span>
                   </p>
                 </div>
                 <div className={`flex flex-col justify-between rounded-lg border p-2.5 ${isSufficient ? 'border-emerald-500/30 bg-root-surface' : 'border-rose-500/30 bg-root-surface'}`}>
@@ -601,8 +601,8 @@ export default function HunianPermukimanModal({
                   </p>
                   <p className={`root-housing-capacity-value ${isSufficient ? 'text-emerald-400' : 'text-rose-400'}`}>
                     {isSufficient
-                      ? `+${(totalCapacity - population).toLocaleString('id-ID', { maximumFractionDigits: 2 })}`
-                      : `-${shortage.toLocaleString('id-ID', { maximumFractionDigits: 2 })}`}
+                      ? `+${(totalCapacity - population).toLocaleString(language, { maximumFractionDigits: 2 })}`
+                      : `-${shortage.toLocaleString(language, { maximumFractionDigits: 2 })}`}
                     <span className={`text-[8px] font-bold block ${isSufficient ? 'text-emerald-400' : 'text-rose-400'}`}>
                       {isSufficient ? ` ${tr("info.surplus")}` : ` ${tr("info.homeless")}`}
                     </span>
@@ -634,24 +634,24 @@ export default function HunianPermukimanModal({
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                       <div className="flex flex-col justify-between rounded-lg border border-root-accent/20 bg-root-surface p-2.5">
                         <span className="root-housing-breakdown-label font-bold uppercase text-root-subtle">{tr("info.registeredUnits")}</span>
-                        <span className="root-housing-breakdown-value mt-1 font-black text-root-text">{item.count.toLocaleString('id-ID', { maximumFractionDigits: 2 })} {tr("actions.unit")}</span>
+                        <span className="root-housing-breakdown-value mt-1 font-black text-root-text">{item.count.toLocaleString(language, { maximumFractionDigits: 2 })} {tr("actions.unit")}</span>
                       </div>
                       <div className="flex flex-col justify-between rounded-lg border border-root-accent/20 bg-root-surface p-2.5">
                         <span className="root-housing-breakdown-label font-bold uppercase text-root-subtle">{tr("info.unitCapacity")}</span>
                         <div className="mt-1 flex items-center gap-1.5">
                           {housingBonusPercent > 0 && item.capacityPerUnit !== item.baseCapacityPerUnit && (
                             <span className="root-housing-breakdown-previous-value font-bold text-rose-400 line-through opacity-80">
-                              {item.baseCapacityPerUnit.toLocaleString('id-ID', { maximumFractionDigits: 2 })}
+                              {item.baseCapacityPerUnit.toLocaleString(language, { maximumFractionDigits: 2 })}
                             </span>
                           )}
                           <span className="root-housing-breakdown-value font-black text-root-text">
-                            {item.capacityPerUnit.toLocaleString('id-ID', { maximumFractionDigits: 2 })} {tr("actions.people")}/{tr("actions.unit")}
+                            {item.capacityPerUnit.toLocaleString(language, { maximumFractionDigits: 2 })} {tr("actions.people")}/{tr("actions.unit")}
                           </span>
                         </div>
                       </div>
                       <div className="flex flex-col justify-between rounded-lg border border-root-accent/20 bg-root-surface p-2.5">
                         <span className="root-housing-breakdown-label font-bold uppercase text-root-subtle">{tr("info.totalCategoryCapacity")}</span>
-                        <span className="root-housing-breakdown-value mt-1 font-black text-root-accent">{item.totalCapacity.toLocaleString('id-ID', { maximumFractionDigits: 2 })} {tr("actions.people")}</span>
+                        <span className="root-housing-breakdown-value mt-1 font-black text-root-accent">{item.totalCapacity.toLocaleString(language, { maximumFractionDigits: 2 })} {tr("actions.people")}</span>
                       </div>
                     </div>
 
@@ -671,7 +671,7 @@ export default function HunianPermukimanModal({
               {!isSufficient && (
                 <div className="mt-3 rounded-xl border border-rose-500/30 bg-root-surface p-3 text-xs font-bold text-rose-400">
                   {tr("actions.shortage", {
-                    count: shortage.toLocaleString('id-ID', { maximumFractionDigits: 2 }),
+                    count: shortage.toLocaleString(language, { maximumFractionDigits: 2 }),
                     percent: Math.round(100 - percentageMet),
                   })}
                 </div>

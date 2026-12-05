@@ -54,7 +54,7 @@ export default function KonfirmasiPembangunanModal({
   quantityTarget,
   translate,
 }: PublicBuildingConfirmationProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const tr = (key: string, params?: Record<string, string | number>) =>
     t(`navigation_construction_public_places.confirmation.${key}`, params);
   const maxQuantity = calculateMaxBuildQuantity(
@@ -94,7 +94,7 @@ export default function KonfirmasiPembangunanModal({
             <div className="flex justify-between gap-3">
               <span className="text-root-muted">{tr("productionPerDay", { building: produksiLabel || "" })}</span>
               <span className="font-bold text-emerald-400">
-                +{produksiPerHari.toLocaleString("id-ID", { maximumFractionDigits: 2 })}
+                +{produksiPerHari.toLocaleString(language, { maximumFractionDigits: 2 })}
               </span>
             </div>
           )}
@@ -102,7 +102,7 @@ export default function KonfirmasiPembangunanModal({
             <div className="flex justify-between gap-3">
               <span className="text-root-muted">{tr("revenuePerDay", { unit: pendapatanLabel || "NEO" })}</span>
               <span className="font-bold text-emerald-400">
-                +{pendapatanPerHari.toLocaleString("id-ID", { maximumFractionDigits: 2 })}
+                +{pendapatanPerHari.toLocaleString(language, { maximumFractionDigits: 2 })}
               </span>
             </div>
           )}

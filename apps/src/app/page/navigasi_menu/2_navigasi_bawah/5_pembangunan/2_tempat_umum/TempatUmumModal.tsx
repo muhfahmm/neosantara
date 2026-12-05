@@ -87,7 +87,7 @@ const REQUIREMENTS_MODULES: Record<string, any> = {
 
 const RESOURCE_KEY_ALIASES: Record<string, string> = {};
 const normalizeResourceKey = (key: string) => RESOURCE_KEY_ALIASES[key] || key;
-const formatNumber = (value: number) => value.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+const formatNumber = (value: number) => value.toLocaleString(undefined, { maximumFractionDigits: 2 });
 
 const CARD_TAB_MAP: Record<string, string> = {
   kayu: 'manufaktur', semen_beton: 'manufaktur', bijih_besi: 'mineral', gas_alam: 'mineral', emas: 'mineral',
@@ -104,7 +104,7 @@ export default function TempatUmumModal({
   currentDate,
   initialTab = "infrastruktur", // 🔥 Default ke infrastruktur, bisa di-override
 }: ModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const tr = (key: string, params?: Record<string, string | number>) =>
     t(`navigation_construction_public_places.${key}`, params);
   const translateConfirmation = (key: string, params?: Record<string, string | number>) => {

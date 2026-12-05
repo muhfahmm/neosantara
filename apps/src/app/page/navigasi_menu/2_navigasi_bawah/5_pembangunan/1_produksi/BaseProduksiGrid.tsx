@@ -106,7 +106,7 @@ export default function BaseProduksiGrid({
   currentDate,
   onNavigateToTab,
 }: BaseProduksiGridProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const displayTitle = translatedTitle || title;
   const formatLabel = (key: string) => {
     const buildingKey = `navigation_construction_production.buildingLabels.${key}`;
@@ -320,7 +320,7 @@ export default function BaseProduksiGrid({
                     {isElectricityTab ? (
                       <>
                         <span className={`production-output-count font-black text-xs sm:text-sm leading-tight break-words ${isProductionZero ? 'text-rose-400' : 'text-root-accent'}`}>
-                          {rawProduction.toLocaleString('id-ID', { maximumFractionDigits: 2 })} MW
+                          {rawProduction.toLocaleString(language, { maximumFractionDigits: 2 })} MW
                         </span>
                         {isProductionZero && (
                           <span className="text-[8px] sm:text-[9px] font-bold text-rose-400 leading-tight">{t("navigation_construction_production.grid.fuelDeficit")}</span>
@@ -333,7 +333,7 @@ export default function BaseProduksiGrid({
                           const fixedProd = Number(bMeta?.produksi || 0) * perCount * productionMultiplier;
                           return (
                             <span className="production-output-count font-black text-xs sm:text-sm text-root-accent leading-tight break-words">
-                              {fixedProd.toLocaleString('id-ID', { maximumFractionDigits: 2 })}
+                              {fixedProd.toLocaleString(language, { maximumFractionDigits: 2 })}
                             </span>
                           );
                         }
@@ -348,7 +348,7 @@ export default function BaseProduksiGrid({
                           return (
                             <div className="flex flex-col items-center justify-center">
                               <span className={`production-output-count font-black text-xs sm:text-sm lg:text-base leading-tight break-words ${isRedText ? 'text-rose-400' : 'text-root-accent'}`}>
-                                {displayVal.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 })}
+                                {displayVal.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 3 })}
                               </span>
                               {isDeficit && (
                                 <span className="text-[9px] font-bold text-rose-400 leading-none mt-0.5">{t("navigation_construction_production.grid.rawMaterialDeficit")}</span>
@@ -366,11 +366,11 @@ export default function BaseProduksiGrid({
                         return (
                           <div className="flex flex-col items-center">
                             <span className={`production-output-count font-black text-xs sm:text-sm lg:text-base leading-tight break-words ${colorClass}`}>
-                              {stock.toLocaleString('id-ID', { maximumFractionDigits: 2 })}
+                              {stock.toLocaleString(language, { maximumFractionDigits: 2 })}
                             </span>
                             {travelOilConsumption > 0 && (
                               <span className="mt-0.5 text-[8px] sm:text-[9px] font-bold leading-tight text-amber-300">
-                                {t("navigation_construction_production.grid.travelConsumption", { amount: travelOilConsumption.toLocaleString('id-ID') })}
+                                {t("navigation_construction_production.grid.travelConsumption", { amount: travelOilConsumption.toLocaleString(language) })}
                               </span>
                             )}
                           </div>

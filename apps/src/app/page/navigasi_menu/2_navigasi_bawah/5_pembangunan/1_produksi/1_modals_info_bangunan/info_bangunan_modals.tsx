@@ -94,7 +94,7 @@ const formatColoredNumber = (value: any, isPositive: boolean = true) => {
   const parsed = safeNumber(value);
   if (parsed === 0) return <span className="font-black text-root-muted">0</span>;
   const absVal = Math.abs(parsed);
-  const formatted = absVal.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
+  const formatted = absVal.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 3 });
   const parts = formatted.split(',');
   const mainColor = isPositive ? 'text-emerald-400' : 'text-rose-400';
   const sign = isPositive ? '+' : '-';
@@ -135,7 +135,7 @@ export default function InfoBangunan({
   onClose,
   onNavigateToTab,
 }: InfoBangunanProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const tr = (key: string, params?: Record<string, string | number>) =>
     t(`navigation_construction_production.info.${key}`, params);
   const localizedSector = (sectorId: string) => {
@@ -281,18 +281,18 @@ export default function InfoBangunan({
                   <span className="flex items-center gap-2 text-xs font-black">
                     {hasShintoElectricityBonus && (
                       <span className="text-rose-400 line-through">
-                        {baseElectricityProduction.toLocaleString('id-ID', { maximumFractionDigits: 2 })} MW
+                        {baseElectricityProduction.toLocaleString(language, { maximumFractionDigits: 2 })} MW
                       </span>
                     )}
                     <span className={isProductionZero ? "text-rose-400" : "text-emerald-400"}>
-                      {rawProduction.toLocaleString('id-ID', { maximumFractionDigits: 2 })} MW
+                      {rawProduction.toLocaleString(language, { maximumFractionDigits: 2 })} MW
                     </span>
                     {isProductionZero && ` ${tr("deficitFuel")}`}
                   </span>
                 </div>
                 <div className="flex justify-between items-center pl-4 text-root-muted">
                   <span>{tr("perUnit")}</span>
-                  <span className="text-root-text">{(bMeta?.produksi || 0).toLocaleString('id-ID', { maximumFractionDigits: 2 })} MW</span>
+                  <span className="text-root-text">{(bMeta?.produksi || 0).toLocaleString(language, { maximumFractionDigits: 2 })} MW</span>
                 </div>
 
               </>
@@ -304,7 +304,7 @@ export default function InfoBangunan({
                     <div className="flex justify-between items-center">
                       <span className="text-root-muted">{tr("productionTotalPerDay", { building: label })}</span>
                       <span className={`text-xs font-black ${isRawDeficit ? 'text-rose-400' : 'text-emerald-400'}`}>
-                        {totalFoodProduction.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 })}
+                        {totalFoodProduction.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 3 })}
                         {isRawDeficit && ` ${tr("deficitRawMaterial")}`}
                       </span>
                     </div>
@@ -312,13 +312,13 @@ export default function InfoBangunan({
                 })()}
                 <div className="flex justify-between items-center pl-4 text-root-muted">
                   <span>{tr("productionPerUnit")}</span>
-                  <span className="text-root-text">{((bMeta?.produksi || 0) * totalProductionMultiplier).toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 })}</span>
+                  <span className="text-root-text">{((bMeta?.produksi || 0) * totalProductionMultiplier).toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 3 })}</span>
                 </div>
                 {isFoodCommodity && (
                   <div className="flex justify-between items-center">
                     <span className="text-root-muted">{tr("consumptionTotalPerDay", { building: label })}</span>
                     <span className="text-xs font-black text-rose-400">
-                      {totalFoodConsumption.toLocaleString('id-ID', { minimumFractionDigits: 0, maximumFractionDigits: 3 })}
+                      {totalFoodConsumption.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 3 })}
                     </span>
                   </div>
                 )}
@@ -329,7 +329,7 @@ export default function InfoBangunan({
 
             <div className="flex justify-between items-center border-t border-root-accent/10 pt-1 mt-1">
               <span className="text-root-muted">{tr("cost")}</span>
-              <span className="text-root-accent font-black">{(Number(bMeta?.biaya_pembangunan) || 0).toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO</span>
+              <span className="text-root-accent font-black">{(Number(bMeta?.biaya_pembangunan) || 0).toLocaleString(language, { maximumFractionDigits: 2 })} NEO</span>
             </div>
             {bMeta?.waktu_pembangunan !== undefined && (
               <div className="flex justify-between items-center">
@@ -339,7 +339,7 @@ export default function InfoBangunan({
             )}
             <div className="flex justify-between items-center">
               <span className="text-root-muted">{tr("buildingCount")}</span>
-              <span className="text-root-accent font-black">{perCount} unit</span>
+              <span className="text-root-accent font-black">{perCount} {language === 'zh-CN' ? '个' : language === 'ja' ? '基' : language === 'ko' ? '개' : 'unit'}</span>
             </div>
           </div>
 
@@ -573,16 +573,16 @@ export default function InfoBangunan({
                         </div>
                         <div className="flex justify-between items-center text-xs">
                           <span className="text-root-text">{tr("production")}</span>
-                          <span className="font-black text-emerald-400">+{totalFuelProd.toLocaleString('id-ID', { maximumFractionDigits: 2 })}</span>
+                          <span className="font-black text-emerald-400">+{totalFuelProd.toLocaleString(language, { maximumFractionDigits: 2 })}</span>
                         </div>
                         <div className="flex justify-between items-center text-xs">
                           <span className="text-root-text">{tr("consumption")}</span>
-                          <span className="font-black text-rose-400">-{totalFuelCons.toLocaleString('id-ID', { maximumFractionDigits: 2 })}</span>
+                          <span className="font-black text-rose-400">-{totalFuelCons.toLocaleString(language, { maximumFractionDigits: 2 })}</span>
                         </div>
                         <div className="flex justify-between items-center text-xs pt-1 border-t border-rose-500/20 mt-0.5">
                           <span className="text-rose-400 font-black uppercase">{tr("balance")}</span>
                           <span className={`font-black ${saldo < 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
-                            {saldo >= 0 ? `+${saldo.toLocaleString('id-ID', { maximumFractionDigits: 2 })}` : saldo.toLocaleString('id-ID', { maximumFractionDigits: 2 })}
+                            {saldo >= 0 ? `+${saldo.toLocaleString(language, { maximumFractionDigits: 2 })}` : saldo.toLocaleString(language, { maximumFractionDigits: 2 })}
                           </span>
                         </div>
                       </div>
@@ -617,16 +617,16 @@ export default function InfoBangunan({
                     </div>
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-root-text">{tr("miningProductionPerDay")}</span>
-                      <span className="font-black text-emerald-400">+{production.toLocaleString("id-ID", { maximumFractionDigits: 2 })}</span>
+                      <span className="font-black text-emerald-400">+{production.toLocaleString(language, { maximumFractionDigits: 2 })}</span>
                     </div>
                     <div className="flex justify-between items-center text-xs">
                       <span className="text-root-text">{tr("factoryConsumptionPerDay")}</span>
-                      <span className="font-black text-rose-400">-{consumption.toLocaleString("id-ID", { maximumFractionDigits: 2 })}</span>
+                      <span className="font-black text-rose-400">-{consumption.toLocaleString(language, { maximumFractionDigits: 2 })}</span>
                     </div>
                     <div className="flex justify-between items-center text-xs pt-1 border-t border-rose-500/20 mt-0.5">
                       <span className="text-rose-400 font-black uppercase">{tr("balance")}</span>
                       <span className={`font-black ${balance < 0 ? "text-rose-400" : "text-emerald-400"}`}>
-                        {balance >= 0 ? `+${balance.toLocaleString("id-ID", { maximumFractionDigits: 2 })}` : balance.toLocaleString("id-ID", { maximumFractionDigits: 2 })}
+                        {balance >= 0 ? `+${balance.toLocaleString(language, { maximumFractionDigits: 2 })}` : balance.toLocaleString(language, { maximumFractionDigits: 2 })}
                       </span>
                     </div>
                   </div>
@@ -651,16 +651,16 @@ export default function InfoBangunan({
                   </div>
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-root-text font-bold">{tr("productionTotalPerDay", { building: fuelName })}</span>
-                    <span className="font-black text-emerald-400">+{prodVal.toLocaleString('id-ID', { maximumFractionDigits: 2 })}</span>
+                    <span className="font-black text-emerald-400">+{prodVal.toLocaleString(language, { maximumFractionDigits: 2 })}</span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
                     <span className="text-root-text font-bold">{tr("consumptionTotalPerDay", { building: fuelName })}</span>
-                    <span className="font-black text-rose-400">-{consVal.toLocaleString('id-ID', { maximumFractionDigits: 2 })}</span>
+                    <span className="font-black text-rose-400">-{consVal.toLocaleString(language, { maximumFractionDigits: 2 })}</span>
                   </div>
                   <div className="flex justify-between items-center pt-2 border-t border-rose-500/20 mt-1 text-xs">
                     <span className="text-rose-400 font-black uppercase">{tr("netBalance")}</span>
                     <span className={`font-black ${saldoVal < 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
-                      {saldoVal >= 0 ? `+${saldoVal.toLocaleString('id-ID', { maximumFractionDigits: 2 })}` : saldoVal.toLocaleString('id-ID', { maximumFractionDigits: 2 })}
+                      {saldoVal >= 0 ? `+${saldoVal.toLocaleString(language, { maximumFractionDigits: 2 })}` : saldoVal.toLocaleString(language, { maximumFractionDigits: 2 })}
                     </span>
                   </div>
                 </div>

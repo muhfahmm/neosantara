@@ -50,7 +50,7 @@ export default function KonfirmasiPembangunanModal({
   quantityTarget,
   translate,
 }: HousingConfirmationProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const tr = (key: string, params?: Record<string, string | number>) =>
     t(`navigation_construction_housing.confirmation.${key}`, params);
   const maxQuantity = calculateMaxBuildQuantity(
@@ -90,7 +90,7 @@ export default function KonfirmasiPembangunanModal({
             <div className="flex justify-between gap-3">
               <span className="text-root-muted">{tr("productionPerDay", { building: produksiLabel || "" })}</span>
               <span className="font-bold text-emerald-400">
-                +{produksiPerHari.toLocaleString("id-ID", { maximumFractionDigits: 2 })}
+                +{produksiPerHari.toLocaleString(language, { maximumFractionDigits: 2 })}
               </span>
             </div>
           )}

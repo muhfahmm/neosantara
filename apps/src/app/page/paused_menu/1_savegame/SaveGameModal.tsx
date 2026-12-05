@@ -95,7 +95,7 @@ export function SaveGameModal({
                                             disabled={isSaving}
                                             className="shrink-0 rounded border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 text-[10px] font-extrabold uppercase text-amber-400 disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
                                         >
-                                            Timpa
+                                            {t('paused_menu.saveGameModal.overwriteConfirm')}
                                         </button>
                                     </div>
                                 ))}

@@ -16,14 +16,95 @@ interface DetailSubsidiItemModalProps {
   toggleSubsidy?: (id: string) => void;
 }
 
+const SUBSIDY_NAME_KEYS: Record<string, string> = {
+  sub_bbm: "fuel",
+  sub_listrik: "electricity",
+  sub_lpg: "cookingGas",
+  sub_pdam: "water",
+  sub_pupuk: "fertilizer",
+  sub_sembako: "staplePrice",
+  sub_bantuan_pangan: "emergencyFood",
+  sub_pendidikan: "education",
+  sub_bpjs: "healthcare",
+  sub_vaksin: "vaccination",
+  sub_transport_publik: "publicTransport",
+  sub_perumahan: "housing",
+  sub_ev: "greenTransport",
+  sub_kur: "microcredit",
+  sub_pajak_umkm: "microTax",
+  sub_blt: "cashAid",
+  sub_pensiun: "pension",
+  sub_bencana: "disaster",
+};
+
+const SUBSIDY_CATEGORY_KEYS: Record<string, string> = {
+  Energi: "energy",
+  Pangan: "food",
+  "Pendidikan & Kesehatan": "educationHealth",
+  "Transportasi & Perumahan": "transportHousing",
+  "UMKM & Ekonomi": "smallBusiness",
+  "Perlindungan Sosial": "socialProtection",
+};
+
+const SUBSIDY_DESC_ZH: Record<string, string> = {
+  sub_bbm: "保持公共交通车队、物流配送及民众的燃油价格处于可负担水平。",
+  sub_listrik: "补贴居民与中小微企业电价，保障家庭日常用电与生产稳定。",
+  sub_lpg: "稳定家用液化气价格，减轻低收入家庭的日常能源支出。",
+  sub_pdam: "补贴清洁自来水供应，确保所有居民都能以低价获得安全饮用水。",
+  sub_pupuk: "降低农民化肥采购成本，提升全国农业产量与粮食自给率。",
+  sub_sembako: "稳定大米、食用油、糖等基本生活物资的市场零售价格。",
+  sub_bantuan_pangan: "向受灾与贫困地区发放紧急粮食援助，防止饥荒与营养不良。",
+  sub_pendidikan: "提供学费补贴与学生奖学金，提升国民受教育水平与人力素质。",
+  sub_bpjs: "资助全民医疗保险，确保民众在公立医院获得免费或低价诊疗。",
+  sub_vaksin: "提供免费公共免疫与疫苗接种计划，降低流行病爆发风险。",
+  sub_transport_publik: "补贴公交、地铁与铁路票价，降低城市通勤成本与交通拥堵。",
+  sub_perumahan: "为低收入家庭提供经济适用房与房贷利息补贴，减少住房赤字。",
+  sub_ev: "为电动与绿色交通工具提供购置补贴，加速清洁能源转型。",
+  sub_kur: "为中小微企业提供低息小额信贷，激发地方创业与就业活力。",
+  sub_pajak_umkm: "减免中小微企业税负，帮助小型商户在经济波动中稳健经营。",
+  sub_blt: "向贫困与弱势家庭直接发放现金补贴，维持基本消费购买力。",
+  sub_pensiun: "为退休老人与退伍人员提供养老金保障，维护社会晚年福利。",
+  sub_bencana: "设立灾后重建与应急救助基金，加快受灾地区恢复生产生活。",
+};
+
+function localizeRiskLevel(risk: string, language: string): string {
+  const r = (risk || "").toLowerCase();
+  if (language === "zh-CN") {
+    if (r === "kritis") return "极高";
+    if (r === "tinggi") return "高";
+    if (r === "sedang") return "中";
+    if (r === "rendah") return "低";
+  } else if (language === "en") {
+    if (r === "kritis") return "Critical";
+    if (r === "tinggi") return "High";
+    if (r === "sedang") return "Medium";
+    if (r === "rendah") return "Low";
+  }
+  return risk;
+}
+
 export default function DetailSubsidiItemModal({
   isOpen,
   onClose,
   item,
   toggleSubsidy,
 }: DetailSubsidiItemModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   if (!isOpen || !item) return null;
+
+  const itemNameKey = SUBSIDY_NAME_KEYS[item.id];
+  const categoryKey = SUBSIDY_CATEGORY_KEYS[item.category];
+  const localizedName = itemNameKey
+    ? t(`navigation_economy_income.subsidies.items.${itemNameKey}`)
+    : item.name;
+  const localizedCategory = categoryKey
+    ? t(`navigation_economy_income.subsidies.categories.${categoryKey}`)
+    : item.category;
+  const localizedDescription =
+    language === "zh-CN" && SUBSIDY_DESC_ZH[item.id]
+      ? SUBSIDY_DESC_ZH[item.id]
+      : item.description;
+  const localizedRisk = localizeRiskLevel(item.demoRiskIfDisabled, language);
 
   return (
     <NotebookModalWrapper
@@ -46,10 +127,10 @@ export default function DetailSubsidiItemModal({
           {/* Badge & Title */}
           <div>
             <span className={`subsidy-detail-category-badge ${rootModalTypography.label} mb-2 inline-block rounded-full border border-root-accent/30 bg-root-accent/10 px-2.5 py-0.5 !text-root-accent`}>
-              {t("navigation_economy_purchasing_power.subsidyDetail.sectorBadge", { category: item.category })}
+              {t("navigation_economy_purchasing_power.subsidyDetail.sectorBadge", { category: localizedCategory })}
             </span>
             <h3 className={`${rootModalTypography.sectionTitle} !text-root-text leading-tight`}>
-              {item.name}
+              {localizedName}
             </h3>
           </div>
 
@@ -60,7 +141,7 @@ export default function DetailSubsidiItemModal({
               <span>{t("navigation_economy_purchasing_power.subsidyDetail.policyDescription")}</span>
             </div>
             <p className={`${rootModalTypography.body} pl-6`}>
-              {item.description}
+              {localizedDescription}
             </p>
           </div>
 
@@ -109,7 +190,7 @@ export default function DetailSubsidiItemModal({
               <span className={`text-[length:var(--modal-font-value)] font-black ${item.demoRiskIfDisabled === 'Kritis' ? 'text-rose-500' :
                   item.demoRiskIfDisabled === 'Tinggi' ? 'text-amber-400' : 'text-emerald-400'
                 }`}>
-                {item.demoRiskIfDisabled}
+                {localizedRisk}
               </span>
             </div>
 
