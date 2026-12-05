@@ -73,11 +73,17 @@ pub async fn check(
 }
 
 pub fn client_ip(headers: &HeaderMap) -> String {
-    for name in ["cf-connecting-ip", "x-forwarded-for", "x-real-ip"] {
-        if let Some(value) = headers.get(name).and_then(|value| value.to_str().ok()) {
-            let first = value.split(',').next().unwrap_or("").trim();
-            if !first.is_empty() {
-                return first.to_owned();
+    let trust_proxy = std::env::var("TRUSTED_PROXY")
+        .unwrap_or_default()
+        .trim()
+        .to_ascii_lowercase();
+    if trust_proxy == "1" || trust_proxy == "true" {
+        for name in ["cf-connecting-ip", "x-forwarded-for", "x-real-ip"] {
+            if let Some(value) = headers.get(name).and_then(|value| value.to_str().ok()) {
+                let first = value.split(',').next().unwrap_or("").trim();
+                if !first.is_empty() {
+                    return first.to_owned();
+                }
             }
         }
     }

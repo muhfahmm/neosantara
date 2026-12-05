@@ -80,17 +80,20 @@ const TIER_CONFIG: Record<RateLimitTier, { limit: number; windowSec: number }> =
  * Mendapatkan identifikasi klien (IP Address atau User ID)
  */
 export function getClientIp(request: Request): string {
-    const cfIp = request.headers.get('cf-connecting-ip');
-    if (cfIp) return cfIp.trim();
+    const trustProxy = (process.env.TRUSTED_PROXY || '').trim().toLowerCase();
+    if (trustProxy === '1' || trustProxy === 'true') {
+        const cfIp = request.headers.get('cf-connecting-ip');
+        if (cfIp) return cfIp.trim();
 
-    const xForwardedFor = request.headers.get('x-forwarded-for');
-    if (xForwardedFor) {
-        const firstIp = xForwardedFor.split(',')[0].trim();
-        if (firstIp) return firstIp;
+        const xForwardedFor = request.headers.get('x-forwarded-for');
+        if (xForwardedFor) {
+            const firstIp = xForwardedFor.split(',')[0].trim();
+            if (firstIp) return firstIp;
+        }
+
+        const xRealIp = request.headers.get('x-real-ip');
+        if (xRealIp) return xRealIp.trim();
     }
-
-    const xRealIp = request.headers.get('x-real-ip');
-    if (xRealIp) return xRealIp.trim();
 
     return '127.0.0.1';
 }

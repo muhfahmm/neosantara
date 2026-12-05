@@ -1,4 +1,25 @@
+use std::collections::HashMap;
 use std::env;
+use std::sync::{Mutex, OnceLock};
+use std::time::Instant;
+
+const MIDTRANS_STATUS_COOLDOWN_SECS: u64 = 3;
+static STATUS_SYNC_COOLDOWN: OnceLock<Mutex<HashMap<String, Instant>>> = OnceLock::new();
+
+fn can_sync_midtrans_status(order_id: &str) -> bool {
+    let map = STATUS_SYNC_COOLDOWN.get_or_init(|| Mutex::new(HashMap::new()));
+    if let Ok(mut guard) = map.lock() {
+        let now = Instant::now();
+        if let Some(last) = guard.get(order_id) {
+            if now.duration_since(*last).as_secs() < MIDTRANS_STATUS_COOLDOWN_SECS {
+                return false;
+            }
+        }
+        guard.insert(order_id.to_owned(), now);
+        return true;
+    }
+    true
+}
 
 use axum::{
     Json,
@@ -803,7 +824,7 @@ pub async fn get_order(
     let bonus: i64 = row.try_get("bonus").unwrap_or(0);
 
     // Sinkronkan langsung ke Midtrans /v2/{order_id}/status jika masih pending
-    if status == "pending" && credited == 0 {
+    if status == "pending" && credited == 0 && can_sync_midtrans_status(order_id.trim()) {
         if let Ok((server_key, api_base)) = midtrans_config() {
             if let Ok(resp) = state
                 .http

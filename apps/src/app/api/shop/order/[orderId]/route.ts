@@ -9,6 +9,9 @@ import {
   type ClientPaymentPayload,
 } from '@/lib/midtransServer';
 
+const MIDTRANS_STATUS_COOLDOWN_MS = 3_000;
+const statusSyncCooldown = new Map<string, number>();
+
 export async function GET(
   request: Request,
   context: { params: Promise<{ orderId: string }> },
@@ -34,7 +37,11 @@ export async function GET(
 
     // Jika masih pending, sinkronkan langsung ke Midtrans /v2/{order_id}/status
     // sehingga pembayaran tetap terdeteksi meski webhook belum masuk (mis. di localhost sandbox).
-    if (order.status === 'pending' && order.credited === 0) {
+    // SEC-003: Cooldown 3 detik per order_id sebelum memanggil Midtrans /v2/{order_id}/status
+    const nowMs = Date.now();
+    const lastSyncMs = statusSyncCooldown.get(order.order_id) ?? 0;
+    if (order.status === 'pending' && order.credited === 0 && nowMs - lastSyncMs >= MIDTRANS_STATUS_COOLDOWN_MS) {
+      statusSyncCooldown.set(order.order_id, nowMs);
       try {
         const verified = await getMidtransTransactionStatus(order.order_id);
         const orderIdOk = !verified.order_id || verified.order_id === order.order_id;
