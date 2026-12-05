@@ -9,6 +9,7 @@ import {
   Biohazard,
   ShieldAlert,
   FastForward,
+  Zap,
   CheckCircle2,
   Sparkles,
   CreditCard,
@@ -31,6 +32,7 @@ const ITEM_ICONS: Record<PremiumItemId, React.ReactNode> = {
   disable_event_pandemic: <Biohazard size={18} />,
   disable_event_rebellion: <ShieldAlert size={18} />,
   unlock_speed_3x: <FastForward size={18} />,
+  fast_construction_50: <Zap size={18} />,
 };
 
 function formatIdr(price: number): string {
@@ -216,7 +218,7 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
             </h3>
           </div>
           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-300 border border-pink-500/30">
-            1 Paket
+            {otherItems.length} Paket
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3">

@@ -6,7 +6,8 @@ export type PremiumItemId =
   | 'disable_event_disaster'
   | 'disable_event_pandemic'
   | 'disable_event_rebellion'
-  | 'unlock_speed_3x';
+  | 'unlock_speed_3x'
+  | 'fast_construction_50';
 
 export type PremiumCategoryId = 'pbb' | 'event_removal' | 'other';
 
@@ -98,6 +99,18 @@ export const PREMIUM_ITEM_CATALOG: PremiumItemDefinition[] = [
     idrPrice: 39_000,
     badge: 'REKOMENDASI',
     accentHex: '#EC4899',
+  },
+  {
+    id: 'fast_construction_50',
+    packageId: 'premium_fast_construction_50',
+    category: 'other',
+    title: 'Percepatan Pembangunan Total',
+    subtitle: 'Bangunan, Produksi & Militer 2x Lebih Cepat',
+    description:
+      'Mempercepat waktu pembangunan seluruh bangunan umum, fasilitas produksi, serta infrastruktur & unit militer sebesar 2x lipat (-50% durasi).',
+    idrPrice: 89_000,
+    badge: 'FAVORIT',
+    accentHex: '#F97316',
   },
 ];
 

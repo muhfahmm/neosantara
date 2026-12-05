@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { Coins } from "lucide-react";
+import { Coins, Sparkles, CalendarClock } from "lucide-react";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getActiveShopPromo, getDiscountedIdrPrice } from "@/lib/shopCatalog";
 
 export interface CoinShopPackage {
   id: string;
@@ -73,12 +74,43 @@ interface ShopCoinsItemsProps {
 
 export default function ShopCoinsItems({ onBuy }: ShopCoinsItemsProps) {
   const { t, language } = useLanguage();
+  const promo = getActiveShopPromo();
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 lg:gap-3.5 min-[1600px]:gap-4">
+    <div className="flex flex-col gap-2.5 sm:gap-3">
+      {/* Banner Info Promo Tanggal & Bulan */}
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs font-bold ${
+          promo.isActive
+            ? "bg-amber-500/15 border border-amber-400/40 text-amber-200"
+            : "bg-slate-800/60 border border-slate-700/60 text-slate-300"
+        }`}
+      >
+        <div className="flex items-center gap-2">
+          {promo.isActive ? (
+            <Sparkles size={14} className="text-amber-400 shrink-0" />
+          ) : (
+            <CalendarClock size={14} className="text-emerald-400 shrink-0" />
+          )}
+          <span>
+            {promo.isActive
+              ? `${promo.label} sedang berlangsung!`
+              : `Promo Berikutnya: ${promo.nextPromoLabel}`}
+          </span>
+        </div>
+        {promo.isActive && (
+          <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950">
+            {promo.badgeText}
+          </span>
+        )}
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 lg:gap-3.5 min-[1600px]:gap-4">
       {COIN_PACKAGES.map((pkg) => {
         const totalNeo = pkg.neoAmount + (pkg.bonusNeo || 0);
         const badgeText = pkg.badgeKey ? t(`side_shop.badges.${pkg.badgeKey}`) : pkg.badge;
+        const effectivePrice = getDiscountedIdrPrice(pkg.idrPrice, promo.discountPercent);
+        const hasDiscount = promo.isActive && effectivePrice < pkg.idrPrice;
 
         return (
           <div
@@ -177,20 +209,28 @@ export default function ShopCoinsItems({ onBuy }: ShopCoinsItemsProps) {
             >
               <button
                 type="button"
-                onClick={() => onBuy?.(pkg)}
-                className="flex items-center justify-center w-full py-1.5 sm:py-2 lg:py-2 min-[1600px]:py-2.5 px-2.5 rounded-lg text-xs sm:text-sm lg:text-base min-[1600px]:text-lg font-black cursor-pointer transition hover:brightness-110"
+                onClick={() => onBuy?.({ ...pkg, idrPrice: effectivePrice })}
+                className="flex flex-col items-center justify-center w-full py-1.5 sm:py-2 lg:py-2 min-[1600px]:py-2.5 px-2.5 rounded-lg cursor-pointer transition hover:brightness-110"
                 style={{
                   backgroundColor: "var(--root-color-accent)",
                   border: "1px solid var(--root-color-accent)",
                   color: "#0F172A",
                 }}
               >
-                Rp {pkg.idrPrice.toLocaleString("id-ID")}
+                {hasDiscount && (
+                  <span className="text-[10px] font-bold line-through opacity-70 leading-none mb-0.5">
+                    Rp {pkg.idrPrice.toLocaleString("id-ID")} (-{promo.discountPercent}%)
+                  </span>
+                )}
+                <span className="text-xs sm:text-sm lg:text-base min-[1600px]:text-lg font-black leading-tight">
+                  Rp {effectivePrice.toLocaleString("id-ID")}
+                </span>
               </button>
             </div>
           </div>
         );
       })}
+      </div>
     </div>
   );
 }

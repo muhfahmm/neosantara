@@ -78,6 +78,7 @@ import {
   applyTotalHousingCapacityBonus,
 } from "./kementerian_bonus_logic/12_Kementerian_Perumahan";
 import { getKementerianPembangunanBuildSpeedBonusPercent } from "./kementerian_bonus_logic/13_Kementerian_Pembangunan";
+import { isPremiumItemOwned } from "@/app/page/menus/shop/premiumItemsStorage";
 import {
   getKementerianPerdaganganPriceBonusPercent,
   getKementerianPerdaganganSellPriceMultiplier,
@@ -565,8 +566,10 @@ export function getEffectiveBuildTime(
   const developmentBonus = countryDetail
     ? getKementerianPembangunanBuildSpeedBonusPercent(countryDetail)
     : 0;
+  const premiumBuildSpeedBonus = isPremiumItemOwned("fast_construction_50") ? 100 : 0;
 
-  const totalSpeedBonus = regionalSpeedBonus + infrastructureBonus + developmentBonus;
+  const totalSpeedBonus =
+    regionalSpeedBonus + infrastructureBonus + developmentBonus + premiumBuildSpeedBonus;
   if (totalSpeedBonus <= 0 || !baseDays) return baseDays;
   const mult = 1 + (totalSpeedBonus / 100);
   return Math.max(1, Math.ceil(baseDays / mult));

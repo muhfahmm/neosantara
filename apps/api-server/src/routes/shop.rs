@@ -8,7 +8,7 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use base64::{Engine as _, engine::general_purpose::STANDARD as BASE64};
-use chrono::{Duration as ChronoDuration, Utc};
+use chrono::{Datelike, Duration as ChronoDuration, Utc};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha512};
@@ -48,10 +48,41 @@ const SHOP_CATALOG: &[ShopPackage] = &[
     ShopPackage { package_id: "premium_disable_event_pandemic", item_type: "premium", name: "Hapus Event Pandemi & Epidemi", amount: 1, bonus: 0, idr_price: 79_000 },
     ShopPackage { package_id: "premium_disable_event_rebellion", item_type: "premium", name: "Hapus Event Pemberontakan", amount: 1, bonus: 0, idr_price: 69_000 },
     ShopPackage { package_id: "premium_unlock_speed_3x", item_type: "premium", name: "Buka Tombol Kecepatan 3x", amount: 1, bonus: 0, idr_price: 39_000 },
+    ShopPackage { package_id: "premium_fast_construction_50", item_type: "premium", name: "Percepatan Pembangunan (Bangunan, Produksi & Militer)", amount: 1, bonus: 0, idr_price: 89_000 },
 ];
 
 fn find_package(package_id: &str) -> Option<&'static ShopPackage> {
     SHOP_CATALOG.iter().find(|p| p.package_id == package_id.trim())
+}
+
+fn get_wib_promo_discount_percent() -> i64 {
+    let wib_now = Utc::now() + ChronoDuration::hours(7);
+    let day = wib_now.day();
+    let month = wib_now.month();
+    if day == month {
+        if month == 11 || month == 12 {
+            30
+        } else {
+            20
+        }
+    } else if (25..=28).contains(&day) {
+        10
+    } else {
+        0
+    }
+}
+
+fn effective_idr_price(pkg: &ShopPackage) -> i64 {
+    if pkg.item_type != "neo" && pkg.item_type != "gems" {
+        return pkg.idr_price;
+    }
+    let discount = get_wib_promo_discount_percent();
+    if discount <= 0 {
+        return pkg.idr_price;
+    }
+    let raw = (pkg.idr_price as f64) * ((100 - discount) as f64) / 100.0;
+    let rounded = ((raw / 1000.0).round() as i64) * 1000;
+    rounded.max(1_000)
 }
 
 fn no_store_json(status: StatusCode, value: Value) -> Response {
@@ -211,6 +242,7 @@ pub async fn checkout(
     let Some(pkg) = find_package(&body.package_id) else {
         return no_store_json(StatusCode::NOT_FOUND, json!({ "error": "Paket top up tidak ditemukan atau tidak aktif." }));
     };
+    let effective_price = effective_idr_price(pkg);
 
     let now_iso = Utc::now().to_rfc3339();
     let _ = sqlx::query(
@@ -255,7 +287,7 @@ pub async fn checkout(
     .bind(pkg.item_type)
     .bind(pkg.amount)
     .bind(pkg.bonus)
-    .bind(pkg.idr_price)
+    .bind(effective_price)
     .bind(payment_type)
     .bind(bank)
     .bind(&expires_at)
@@ -275,8 +307,8 @@ pub async fn checkout(
     };
     let mut charge_body = json!({
         "payment_type": mt_payment_type,
-        "transaction_details": { "order_id": order_id, "gross_amount": pkg.idr_price },
-        "item_details": [{ "id": pkg.package_id, "price": pkg.idr_price, "quantity": 1, "name": pkg.name }],
+        "transaction_details": { "order_id": order_id, "gross_amount": effective_price },
+        "item_details": [{ "id": pkg.package_id, "price": effective_price, "quantity": 1, "name": pkg.name }],
         "customer_details": { "first_name": format!("Pemain {short_uid}"), "email": format!("{short_uid}@neosantara.local") },
         "custom_expiry": { "expiry_duration": 30, "unit": "minute" }
     });

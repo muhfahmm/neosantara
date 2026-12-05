@@ -38,14 +38,101 @@ export const SHOP_CATALOG: readonly ShopCatalogItem[] = [
   { packageId: 'premium_disable_event_pandemic', type: 'premium', name: 'Hapus Event Pandemi & Epidemi', amount: 1, bonus: 0, idrPrice: 79_000, active: true },
   { packageId: 'premium_disable_event_rebellion', type: 'premium', name: 'Hapus Event Pemberontakan', amount: 1, bonus: 0, idrPrice: 69_000, active: true },
   { packageId: 'premium_unlock_speed_3x', type: 'premium', name: 'Buka Tombol Kecepatan 3x', amount: 1, bonus: 0, idrPrice: 39_000, active: true },
+  { packageId: 'premium_fast_construction_50', type: 'premium', name: 'Percepatan Pembangunan (Bangunan, Produksi & Militer)', amount: 1, bonus: 0, idrPrice: 89_000, active: true },
 ] as const;
 
 const CATALOG_BY_ID = new Map<string, ShopCatalogItem>(
   SHOP_CATALOG.map((item) => [item.packageId, item]),
 );
 
-export function getActiveShopPackage(packageId: string): ShopCatalogItem | null {
+export interface ActiveShopPromo {
+  readonly isActive: boolean;
+  readonly discountPercent: number;
+  readonly label: string;
+  readonly badgeText: string;
+  readonly nextPromoLabel: string;
+}
+
+/**
+ * Mengambil tanggal & bulan saat ini dalam zona waktu WIB (UTC+7)
+ * agar sinkron antara klien dan server.
+ */
+export function getWibDateParts(now: Date = new Date()): { day: number; month: number } {
+  const wibMs = now.getTime() + 7 * 60 * 60 * 1000;
+  const wibDate = new Date(wibMs);
+  return {
+    day: wibDate.getUTCDate(),
+    month: wibDate.getUTCMonth() + 1,
+  };
+}
+
+/**
+ * Menghitung promo diskon otomatis berdasarkan tanggal & bulan (WIB):
+ * - Tanggal Kembar 11.11 & 12.12: Diskon 30%
+ * - Tanggal Kembar 1.1 – 10.10: Diskon 20%
+ * - Promo Gajian (tanggal 25–28 tiap bulan): Diskon 10%
+ */
+export function getActiveShopPromo(now: Date = new Date()): ActiveShopPromo {
+  const { day, month } = getWibDateParts(now);
+
+  // Hitung tanggal kembar berikutnya untuk info di UI
+  const nextMonth = day < month ? month : month === 12 ? 1 : month + 1;
+  const nextDiscount = nextMonth === 11 || nextMonth === 12 ? 30 : 20;
+  const nextPromoLabel = `Tanggal Kembar ${nextMonth}.${nextMonth} (Diskon ${nextDiscount}%)`;
+
+  if (day === month) {
+    const isMega = month === 11 || month === 12;
+    const discountPercent = isMega ? 30 : 20;
+    return {
+      isActive: true,
+      discountPercent,
+      label: isMega
+        ? `Mega Sale Tanggal Kembar ${day}.${month}`
+        : `Promo Tanggal Kembar ${day}.${month}`,
+      badgeText: `DISKON ${discountPercent}%`,
+      nextPromoLabel,
+    };
+  }
+
+  if (day >= 25 && day <= 28) {
+    return {
+      isActive: true,
+      discountPercent: 10,
+      label: 'Promo Gajian Bulanan',
+      badgeText: 'DISKON 10%',
+      nextPromoLabel,
+    };
+  }
+
+  return {
+    isActive: false,
+    discountPercent: 0,
+    label: '',
+    badgeText: '',
+    nextPromoLabel,
+  };
+}
+
+/**
+ * Menghitung harga IDR setelah diskon (dibulatkan ke kelipatan Rp 1.000, minimal Rp 1.000).
+ */
+export function getDiscountedIdrPrice(baseIdrPrice: number, discountPercent: number): number {
+  if (discountPercent <= 0) return baseIdrPrice;
+  const discounted = Math.round(((baseIdrPrice * (100 - discountPercent)) / 100) / 1000) * 1000;
+  return Math.max(1_000, discounted);
+}
+
+export function getActiveShopPackage(packageId: string, now: Date = new Date()): ShopCatalogItem | null {
   const item = CATALOG_BY_ID.get(packageId.trim());
   if (!item || !item.active) return null;
+  if (item.type === 'neo' || item.type === 'gems') {
+    const promo = getActiveShopPromo(now);
+    if (promo.isActive && promo.discountPercent > 0) {
+      return {
+        ...item,
+        idrPrice: getDiscountedIdrPrice(item.idrPrice, promo.discountPercent),
+      };
+    }
+  }
   return item;
 }
