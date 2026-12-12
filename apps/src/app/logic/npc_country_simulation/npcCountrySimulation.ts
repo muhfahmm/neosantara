@@ -43,7 +43,7 @@ import { normalizeCountryFinancialState, roundNeo } from "@/app/logic/economic_l
 
 export const NPC_COUNTRY_SIMULATION_UPDATED_EVENT = "neosantara:npc-country-simulation-updated";
 
-type CountryRecord = Record<string, any> & { jumlah_penduduk: number };
+export type CountryRecord = Record<string, any> & { jumlah_penduduk: number };
 
 export interface NpcSimulationState {
   version: 1;
@@ -767,7 +767,8 @@ function applyCountrySimulationState<T extends Record<string, any>>(
 export function applyNpcCountrySimulationStates<T extends Record<string, any>>(
   countries: readonly T[]
 ): T[] {
-  return countries.map(country => applyCountrySimulationState(country, activeNpcSimulationState));
+  const result = countries.map(country => applyCountrySimulationState(country, activeNpcSimulationState));
+  return result;
 }
 
 export function applyNpcCountrySimulationState<T extends Record<string, any>>(country: T): T {
@@ -798,7 +799,10 @@ export function useNpcCountrySimulation(
     }
 
     let isCurrent = true;
-    fetchAllCountriesData()
+    let idleCallbackId: number | null = null;
+    let timeoutId: number | null = null;
+    const loadCountries = () => {
+      void fetchAllCountriesData()
       .then(data => {
         if (!Array.isArray(data)) {
           throw new Error("Data negara NPC dari API bukan berupa daftar.");
@@ -811,9 +815,27 @@ export function useNpcCountrySimulation(
       .catch(error => {
         console.error("Simulasi NPC tidak dapat memuat data negara:", error);
       });
+    };
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (idleWindow.requestIdleCallback) {
+      idleCallbackId = idleWindow.requestIdleCallback(() => {
+        idleCallbackId = null;
+        loadCountries();
+      }, { timeout: 2000 });
+    } else {
+      timeoutId = window.setTimeout(() => {
+        timeoutId = null;
+        loadCountries();
+      }, 250);
+    }
 
     return () => {
       isCurrent = false;
+      if (idleCallbackId !== null) idleWindow.cancelIdleCallback?.(idleCallbackId);
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
     };
   }, [normalizedPlayerSlug, loadedForPlayerSlug, countries.length]);
 
