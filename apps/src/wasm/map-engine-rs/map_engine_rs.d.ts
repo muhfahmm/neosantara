@@ -116,20 +116,21 @@ export interface InitOutput {
     readonly set_provinces_on_map: (a: number, b: number) => void;
     readonly set_selected_country_on_map: (a: number, b: number, c: number) => void;
     readonly set_show_province_borders_on_map: (a: number) => void;
-    readonly start_map_engine: (a: number, b: number, c: number, d: number, e: any, f: any) => [number, number];
+    readonly start_map_engine: (a: number, b: number, c: number, d: number, e: number, f: any, g: any) => void;
     readonly zoom_map_at_on_map: (a: number, b: number, c: number) => void;
-    readonly wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___f64______true_: (a: number, b: number, c: number) => void;
-    readonly wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true_: (a: number, b: number, c: any) => void;
-    readonly wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__44: (a: number, b: number, c: any) => void;
-    readonly __wbindgen_malloc: (a: number, b: number) => number;
-    readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
-    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
-    readonly __wbindgen_exn_store: (a: number) => void;
-    readonly __externref_table_alloc: () => number;
+    readonly __wasm_bindgen_func_elem_173: (a: number, b: number, c: number) => void;
+    readonly __wasm_bindgen_func_elem_170: (a: number, b: number, c: any) => void;
+    readonly __wasm_bindgen_func_elem_170_44: (a: number, b: number, c: any) => void;
+    readonly __wbindgen_export: (a: number, b: number) => number;
+    readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_export3: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_export4: (a: number) => void;
+    readonly __wbindgen_export5: () => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;
-    readonly __externref_drop_slice: (a: number, b: number) => void;
-    readonly __wbindgen_destroy_closure: (a: number, b: number) => void;
-    readonly __externref_table_dealloc: (a: number) => void;
+    readonly __wbindgen_export6: (a: number, b: number) => void;
+    readonly __wbindgen_export7: (a: number, b: number) => void;
+    readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
+    readonly __wbindgen_export8: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }
 
