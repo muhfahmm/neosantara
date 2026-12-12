@@ -665,6 +665,7 @@ async function persistNpcSimulation(
         sliceStartedAt = performance.now();
       }
     }
+    if (!(await yieldUntilMapPanEnds(generation))) return;
     const materialResults = await simulateNpcMaterialsInRust({
       current_date: simulationDate,
       fallback_date: previousDate,
@@ -676,11 +677,18 @@ async function persistNpcSimulation(
       materialResults.map(result => [normalizeSlug(result.slug), result.updates]),
     );
 
-    const dailyMetricsResults = await advanceNpcDailyMetricsInRust(
-      Array.from(simulatedCountries.values(), country =>
-        createDailyMetricsInput(country, simulationDate, previousDate, metadata),
-      ),
-    );
+    if (!(await yieldUntilMapPanEnds(generation))) return;
+    const dailyMetricsInputs: NpcDailyMetricsWorkerCountry[] = [];
+    sliceStartedAt = performance.now();
+    for (const country of simulatedCountries.values()) {
+      dailyMetricsInputs.push(createDailyMetricsInput(country, simulationDate, previousDate, metadata));
+      if (performance.now() - sliceStartedAt >= 2) {
+        if (!(await yieldUntilMapPanEnds(generation))) return;
+        sliceStartedAt = performance.now();
+      }
+    }
+    if (!(await yieldUntilMapPanEnds(generation))) return;
+    const dailyMetricsResults = await advanceNpcDailyMetricsInRust(dailyMetricsInputs);
     const dailyMetricsBySlug = new Map(
       dailyMetricsResults.map(result => [normalizeSlug(result.slug), result.updates]),
     );
@@ -731,6 +739,7 @@ async function persistNpcSimulation(
     );
     state.countries[slug] = { ...simulatedState, ...concurrentUpdates };
   }
+  if (!(await yieldUntilMapPanEnds(generation))) return;
   state.lastSimulatedDate = currentDate;
   if (generation !== simulationGeneration) return;
   activeNpcSimulationState = state;
@@ -839,9 +848,26 @@ export function useNpcCountrySimulation(
     };
     if (pendingSimulationTimer !== null) window.clearTimeout(pendingSimulationTimer);
     pendingSimulationTimer = null;
-    void flushNpcCountrySimulation().catch(error => {
-      console.error("Gagal menjalankan simulasi NPC:", error);
-    });
+
+    const triggerFlush = () => {
+      pendingSimulationTimer = null;
+      if ((window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active) {
+        window.addEventListener("neosantara:map-pan-ended", triggerFlush, { once: true });
+        return;
+      }
+      void flushNpcCountrySimulation().catch(error => {
+        console.error("Gagal menjalankan simulasi NPC:", error);
+      });
+    };
+
+    if ((window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active) {
+      window.addEventListener("neosantara:map-pan-ended", triggerFlush, { once: true });
+      return () => {
+        window.removeEventListener("neosantara:map-pan-ended", triggerFlush);
+      };
+    }
+
+    triggerFlush();
   }, [normalizedPlayerSlug, loadedForPlayerSlug, currentDateString, countries, metadata, isPaused]);
 }
 
