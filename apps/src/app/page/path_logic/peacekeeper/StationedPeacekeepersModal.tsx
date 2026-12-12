@@ -105,9 +105,7 @@ export default function StationedPeacekeepersModal({
                           className="flex items-start justify-between gap-3 text-sm"
                         >
                           <span className="text-white/75">
-                            {unit.catalogKey
-                              ? t(`navigation_defense_attack.units.${unit.catalogKey}`)
-                              : unit.displayName || unit.label}
+                            {t(`navigation_defense_attack.units.${unit.catalogKey}`)}
                           </span>
                           <strong className="shrink-0 tabular-nums text-white">
                             {formatLocaleNumber(unit.quantity, language)}

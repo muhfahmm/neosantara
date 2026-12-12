@@ -218,7 +218,7 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
 
     const handleDeleteSave = async (id: number, e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
-        if (!window.confirm("Apakah Anda yakin ingin menghapus save file ini secara permanen?")) {
+        if (!window.confirm(t('paused_menu.loadGameModal.confirmDelete'))) {
             return;
         }
 
@@ -227,7 +227,16 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
             setSaveFiles(prev => prev.filter(save => save.id !== id));
         } catch (error) {
             console.error("Error deleting save:", error);
-            alert(error instanceof Error ? error.message : "Terjadi kesalahan saat menghapus");
+            alert(t('paused_menu.loadGameModal.deleteError'));
+        }
+    };
+
+    const handleLoadSave = async (save: LoadGameSave) => {
+        try {
+            await loadGameSave(save);
+        } catch (error) {
+            console.error('Error loading save:', error);
+            alert(t('paused_menu.loadGameModal.loadError'));
         }
     };
 
@@ -243,7 +252,7 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
             sessionStorage.removeItem('icbm_detail_open');
             sessionStorage.removeItem('perang_nuklir_detail_open');
             void clearPendingGameSave().catch(error => {
-                console.error('Gagal membersihkan save sementara:', error);
+                console.error('Failed to clear pending save:', error);
             });
             gameStateStorage.removeItem('programNuklirActive');
             gameStateStorage.removeItem('icbmBuildTask');
@@ -346,7 +355,7 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
                                 saves={saveFiles}
                                 isLoading={isLoadingSaves}
                                 onBack={() => setSubview('menu')}
-                                onLoad={loadGameSave}
+                                onLoad={handleLoadSave}
                                 onDelete={handleDeleteSave}
                             />
                         )}

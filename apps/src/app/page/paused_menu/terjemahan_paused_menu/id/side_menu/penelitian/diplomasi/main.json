@@ -46,5 +46,28 @@
     "bonus_wisata": "Bonus Tempat Wisata",
     "sanksi": "Efek Sanksi Musuh",
     "biaya_upgrade_kabinet": "Biaya Upgrade Dewan Kabinet"
+  },
+  "researchDescriptions": {
+    "manfaat_kedutaan": "Metode konstruksi cepat untuk kedutaan besar di seluruh dunia.",
+    "suara_pbb": "Meningkatkan jumlah suara negara di forum PBB.",
+    "biaya_kedutaan": "Mengurangi biaya pembangunan kedutaan dari 10 NEO sesuai level penelitian (2–15%).",
+    "kontra_separatisme": "Mengurangi risiko separatisme sebesar 2–15 poin persentase sesuai level penelitian.",
+    "perjanjian_dagang": "Tim negosiator handal untuk mempercepat perjanjian dagang.",
+    "pandemi_kontrol": "Kerja sama internasional mengurangi estimasi korban jiwa epidemi dan pandemi sebesar 2% hingga 15% sesuai level riset.",
+    "efek_acara": "Penyelenggaraan acara internasional yang berdampak luas.",
+    "penyebaran_ideologi": "Meningkatkan peluang dasar keberhasilan penanaman ideologi sebesar 2–15% sesuai level penelitian.",
+    "misionaris": "Meningkatkan peluang dasar keberhasilan misionaris 75% sebesar 2–15 poin persentase sesuai level penelitian.",
+    "pakta_non_agresi": "Doktrin diplomasi untuk mempercepat pakta non-agresi.",
+    "aliansi_pertahanan": "Meningkatkan bobot tawaran aliansi pertahanan dari negara dengan hubungan di atas 80 sesuai level riset.",
+    "mitigasi_bencana": "Sistem peringatan & bantuan bencana lintas negara.",
+    "pertahanan_diri": "Mengurangi peluang serangan yang dihitung dari hubungan bilateral sebesar 2–15% sesuai level penelitian.",
+    "perlindungan_perang": "Protokol perlindungan sipil saat konflik bersenjata.",
+    "bonus_organisasi_pbb": "Meningkatkan peluang keberhasilan penawaran dan penerimaan Kontrak Penelitian sebesar 2–15% sesuai level penelitian.",
+    "bonus_organisasi_regional": "Memperkuat manfaat organisasi PBB dan regional yang diikuti sebesar 2% hingga 15% sesuai level riset.",
+    "kursi_tetap_dewan_pbb": "Klaim permanen kursi Dewan Keamanan PBB.",
+    "bonus_tempat_wisata": "Meningkatkan pendapatan destinasi wisata di PDB dan neraca keuangan sebesar 2–15% sesuai level penelitian.",
+    "sanksi_ekonomi": "Pembekuan aset musuh.",
+    "suara_dewan_keamanan": "Restrukturisasi tata kelola Dewan Kabinet Menteri untuk menekan biaya upgrade.",
+    "kudeta_strategis": "Doktrin operasi rahasia meningkatkan peluang keberhasilan kudeta sebesar 2–10% sesuai level penelitian."
   }
 }

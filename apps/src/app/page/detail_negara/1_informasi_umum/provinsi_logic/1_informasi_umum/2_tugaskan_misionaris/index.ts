@@ -28,25 +28,36 @@ async function assignMissionaries({
 }: ProvinceActionContext): Promise<ProvinceActionResult> {
   const religion = String(playerReligion || '').trim();
   if (!religion || religion === '-' || religion.toLowerCase() === 'belum tersedia') {
-    throw new Error('Agama negara pemain belum tersedia.');
+    return {
+      succeeded: false,
+      messageKey: 'detail_negara_ai.province.validation.missingReligion',
+    };
   }
   if (!updateTargetReligion) {
-    throw new Error('Data agama provinsi tidak dapat diperbarui.');
+    return {
+      succeeded: false,
+      messageKey: 'detail_negara_ai.province.validation.religionUpdateUnavailable',
+    };
   }
 
   const successChance = getMissionarySuccessChancePercent(playerCountryDetail);
   if (Math.random() * 100 >= successChance) {
     if (!Number.isFinite(provinceTension) || !adjustProvinceTension) {
-      throw new Error('Data ketegangan provinsi tidak tersedia.');
+      return {
+        succeeded: false,
+        successChance,
+        messageKey: 'detail_negara_ai.province.validation.tensionUnavailable',
+      };
     }
     const tensionIncrease = Math.min(100 - Number(provinceTension), 2 + Math.floor(Math.random() * 24));
     adjustProvinceTension(tensionIncrease);
     return {
       succeeded: false,
       successChance,
-      message: tensionIncrease > 0
-        ? `Penugasan misionaris di ${targetCountry} gagal karena ditolak warga. Ketegangan meningkat ${tensionIncrease} poin. Tingkat keberhasilan misi ini adalah ${successChance}%.`
-        : `Penugasan misionaris di ${targetCountry} gagal karena ditolak warga. Ketegangan sudah maksimum. Tingkat keberhasilan misi ini adalah ${successChance}%.`
+      messageKey: tensionIncrease > 0
+        ? 'side_inbox.dynamicNotifications.provinceActions.missionaryFailed'
+        : 'side_inbox.dynamicNotifications.provinceActions.missionaryFailedAtMaximum',
+      messageParams: { target: targetCountry, increase: tensionIncrease, chance: successChance },
     };
   }
 
@@ -64,7 +75,8 @@ async function assignMissionaries({
   return {
     succeeded: true,
     successChance,
-    message: `Penugasan misionaris berhasil. Agama ${targetCountry} sekarang mengikuti agama negara Anda: ${religion}.`
+    messageKey: 'side_inbox.dynamicNotifications.provinceActions.missionarySucceeded',
+    messageParams: { target: targetCountry, religion },
   };
 }
 

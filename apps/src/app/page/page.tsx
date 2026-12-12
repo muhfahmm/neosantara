@@ -542,22 +542,21 @@ export default function PlayMenuPage() {
         try {
             const response = await fetchWithFirebaseAuth('/api/game-save');
             if (!response.ok) {
-                const errorData = await response.json().catch(() => null);
                 if (response.status === 401) {
                     setIsAuthModalOpen(true);
                     return;
                 }
-                throw new Error(errorData?.error || 'Gagal memuat save file.');
+                throw new Error(t('menu_utama.auth.load_saves_failed'));
             }
             const data = await response.json();
-            if (!Array.isArray(data)) throw new Error('Respons daftar save tidak valid.');
+            if (!Array.isArray(data)) throw new Error(t('menu_utama.auth.invalid_saves_response'));
             setSaveFiles(data);
         } catch (error) {
             console.error("Error fetching save files:", error);
             if (isAuthRequiredError(error)) {
                 setIsAuthModalOpen(true);
             } else {
-                alert(error instanceof Error ? error.message : 'Gagal memuat save file.');
+                alert(t('menu_utama.auth.load_saves_failed'));
             }
         } finally {
             setIsLoadingSaves(false);
@@ -591,12 +590,12 @@ export default function PlayMenuPage() {
     const handleLoadSave = async (save: MainMenuSave) => {
         try {
             const response = await fetchWithFirebaseAuth(`/api/game-save?id=${save.id}`);
-            if (!response.ok) throw new Error('Gagal memuat detail save game.');
+            if (!response.ok) throw new Error(t('menu_utama.auth.load_save_failed'));
             await stagePendingGameSave(await response.json());
             window.location.href = `/page/map_system?country=${encodeURIComponent(save.country_name)}`;
         } catch (error) {
             console.error('Gagal menyiapkan save untuk dimuat:', error);
-            alert(error instanceof Error ? error.message : 'Gagal membuka save game.');
+            alert(t('menu_utama.auth.load_save_failed'));
         }
     };
 
@@ -722,7 +721,7 @@ export default function PlayMenuPage() {
                         {isAuthLoading ? (
                             <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-root-surface border border-root-border text-root-muted text-[10px] sm:text-xs font-mono animate-pulse">
                                 <div className="w-2 h-2 rounded-full bg-root-muted animate-ping" />
-                                <span>MEMERIKSA SESI...</span>
+                                <span>{t('menu_utama.auth.checking_session')}</span>
                             </div>
                         ) : currentUser ? (
                             <div className="flex items-center gap-2 sm:gap-3">
@@ -731,7 +730,7 @@ export default function PlayMenuPage() {
                                     {currentUser.photoURL ? (
                                         <img
                                             src={currentUser.photoURL}
-                                            alt={currentUser.displayName || 'Akun'}
+                                            alt={currentUser.displayName || t('menu_utama.auth.account')}
                                             className="w-5 h-5 sm:w-6 sm:h-6 rounded-full border border-root-accent/50 object-cover"
                                         />
                                     ) : (
@@ -742,13 +741,13 @@ export default function PlayMenuPage() {
                                     <div className="flex flex-col text-left max-w-[120px] sm:max-w-[180px]">
                                         <div className="flex items-center gap-1.5">
                                             <span className="text-[10px] sm:text-xs font-bold text-root-text truncate">
-                                                {currentUser.displayName || currentUser.email?.split('@')[0] || 'Komandan'}
+                                                {currentUser.displayName || currentUser.email?.split('@')[0] || t('menu_utama.auth.commander')}
                                             </span>
-                                            <span className="hidden sm:inline-flex w-1.5 h-1.5 rounded-full bg-root-accent" title="Terhubung" />
+                                            <span className="hidden sm:inline-flex w-1.5 h-1.5 rounded-full bg-root-accent" title={t('menu_utama.auth.connected')} />
                                         </div>
                                         <span className="text-[8px] text-root-accent font-mono tracking-wider flex items-center gap-1 truncate">
                                             <CheckCircle2 className="w-2.5 h-2.5 text-root-accent shrink-0" />
-                                            TERHUBUNG (GOOGLE)
+                                            {t('menu_utama.auth.connected_google')}
                                         </span>
                                     </div>
                                 </div>
@@ -757,11 +756,12 @@ export default function PlayMenuPage() {
                                 <button
                                     type="button"
                                     onClick={async () => {
-                                        if (window.confirm("Keluar dari akun Google ini?")) {
+                                        if (window.confirm(t('menu_utama.auth.sign_out_confirm'))) {
                                             await signOutFromFirebase();
                                         }
                                     }}
-                                    title="Keluar Akun"
+                                    title={t('menu_utama.auth.sign_out')}
+                                    aria-label={t('menu_utama.auth.sign_out')}
                                     className="p-1.5 sm:p-2 rounded-lg bg-root-surface hover:bg-root-danger/20 active:bg-root-danger/30 border border-root-border hover:border-root-danger/40 text-root-muted hover:text-root-danger transition-all duration-200 cursor-pointer flex items-center justify-center"
                                 >
                                     <LogOut className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -771,7 +771,7 @@ export default function PlayMenuPage() {
                             <div className="flex items-center gap-2">
                                 <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-root-warning/10 border border-root-warning/20 text-root-warning text-[9px] font-mono">
                                     <AlertCircle className="w-3 h-3 text-root-warning" />
-                                    <span>BELUM LOGIN (FITUR CLOUD SAVE TERKUNCI)</span>
+                                    <span>{t('menu_utama.auth.not_signed_in')}</span>
                                 </div>
                                 <button
                                     type="button"

@@ -145,7 +145,7 @@ function normalizeCountryName(countryName: string): string {
 
 export function getPlayerCountryIdentity(
   countryDetail: Record<string, unknown> | null | undefined,
-  fallback = "Indonesia"
+  fallback = ""
 ): string {
   for (const key of ["country", "nama_negara", "name_id"] as const) {
     const value = countryDetail?.[key];

@@ -8,7 +8,7 @@ import {
 export interface SecurityCouncilInvasionParticipant {
   name: string;
   iso: string;
-  role: "Anggota Tetap" | "Anggota Tidak Tetap";
+  role: "permanent" | "non_permanent";
 }
 
 export interface SecurityCouncilInvasionOperation {
@@ -52,9 +52,7 @@ export function getSecurityCouncilInvasionParticipants(
     .map(member => ({
       name: member.name,
       iso: member.iso,
-      role: permanentIsos.has(member.iso.toLowerCase())
-        ? "Anggota Tetap"
-        : "Anggota Tidak Tetap",
+      role: permanentIsos.has(member.iso.toLowerCase()) ? "permanent" : "non_permanent",
     }));
 }
 
@@ -66,8 +64,8 @@ export function createSecurityCouncilInvasionNews(
     id: `news-pbb-operation-${operation.resolutionId}`,
     type: "invasi_gabungan_pbb",
     category: "operasi_militer",
-    headline: `⚔️ OPERASI GABUNGAN PBB: ${operation.target.name} menjadi target`,
-    content: `Dewan Keamanan PBB menyetujui resolusi yang diajukan ${operation.proposer.name}. Pasukan anggota tetap dan tidak tetap Dewan Keamanan bergerak menuju ${operation.target.name}. Klik berita ini untuk melihat negara yang berpartisipasi.`,
+    headline: "side_news.headlines.invasi_gabungan_pbb",
+    content: "side_news.contents.invasi_gabungan_pbb",
     timestamp: new Date().toLocaleTimeString("id-ID", {
       hour: "2-digit",
       minute: "2-digit",

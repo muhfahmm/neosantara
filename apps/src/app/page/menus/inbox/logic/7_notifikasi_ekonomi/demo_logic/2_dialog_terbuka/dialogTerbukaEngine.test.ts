@@ -24,6 +24,10 @@ test('negotiation choices update copied state and keep response options while on
   assert.equal(result.player_state.budget, 100_000);
   assert.equal(result.status, 'ongoing');
   assert.equal(result.choices?.length, 3);
+  assert.equal(result.choices?.[0].text && typeof result.choices[0].text !== 'string'
+    ? result.choices[0].text.key
+    : '', 'side_inbox.demo.negotiationLines.sentence');
+  assert.equal(result.events[0]?.key, 'side_inbox.demo.negotiationLines.events.blockade');
   assert.deepEqual(npc.memory, {});
   assert.equal(player.budget, 100_000);
 });
@@ -54,7 +58,8 @@ test('policy confirmations update trust, memory and terminal response', async ()
   assert.equal(result.npc_state.trust_level, 88);
   assert.equal(result.npc_state.memory.confirmed_policy_count, 1);
   assert.equal(result.npc_state.memory.last_confirmed_policy, 'price');
-  assert.match(result.npc_response, /subsidi beras/);
+  assert.equal(result.npc_response.key, 'side_inbox.demo.negotiationLines.policyResponses.success');
+  assert.equal(result.npc_response.params?.actionSummary, 'subsidi beras');
   assert.equal(result.choices, null);
   assert.equal(result.player_state.budget, player.budget);
   assert.deepEqual(npc.memory, {});

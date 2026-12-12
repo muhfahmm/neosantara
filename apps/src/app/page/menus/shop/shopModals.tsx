@@ -7,6 +7,7 @@ import { ShoppingBag, Coins, Gem, Crown, Tag, PlaySquare, CreditCard } from "luc
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { localizeApiError } from "@/lib/apiErrors";
 import ShopCoinsItems, { type CoinShopPackage } from "./shopCoinsItems";
 import ShopGemsItems, { type GemShopPackage } from "./shopGemsItems";
 import PremiumItems from "./premiumItems";
@@ -67,11 +68,11 @@ export default function ShopModal({
     if (isClaiming) return;
     const parsed = Number.parseInt(claimAmountInput.replace(/[^0-9]/g, ""), 10);
     if (!Number.isFinite(parsed) || parsed <= 0) {
-      setClaimFeedback({ type: "err", text: "Masukkan jumlah NEO yang valid." });
+      setClaimFeedback({ type: "err", text: t("side_shop.walletClaim.invalidAmount") });
       return;
     }
     if (parsed > walletBalance.neo) {
-      setClaimFeedback({ type: "err", text: "Jumlah melebihi saldo NEO di Dompet Akun." });
+      setClaimFeedback({ type: "err", text: t("side_shop.walletClaim.exceedsBalance") });
       return;
     }
     setIsClaiming(true);
@@ -83,12 +84,17 @@ export default function ShopModal({
       setIsClaimPanelOpen(false);
       setClaimFeedback({
         type: "ok",
-        text: `${res.claimedAmount.toLocaleString("id-ID")} NEO berhasil dicairkan ke Kas Negara. Jangan lupa simpan sesi game Anda.`,
+        text: t("side_shop.walletClaim.success", {
+          amount: res.claimedAmount.toLocaleString(language),
+        }),
       });
     } catch (err) {
+      console.error("Failed to claim NEO from account wallet:", err);
       setClaimFeedback({
         type: "err",
-        text: err instanceof Error ? err.message : "Gagal mencairkan NEO.",
+        text:
+          (err instanceof Error ? localizeApiError(err.message, undefined, t) : null) ||
+          t("side_shop.walletClaim.failed"),
       });
     } finally {
       setIsClaiming(false);
@@ -110,7 +116,7 @@ export default function ShopModal({
     setSelectedPackage({
       packageId: pkg.id,
       itemType: "gems",
-      name: `${(pkg.gemAmount + (pkg.bonusGems || 0)).toLocaleString("id-ID")} Gems`,
+      name: `${(pkg.gemAmount + (pkg.bonusGems || 0)).toLocaleString(language)} ${t("side_shop.gemUnit")}`,
       amount: pkg.gemAmount,
       bonus: pkg.bonusGems || 0,
       idrPrice: pkg.idrPrice,
@@ -121,7 +127,7 @@ export default function ShopModal({
     setSelectedPackage({
       packageId: item.packageId,
       itemType: "premium",
-      name: item.title,
+      name: t(`side_shop.premiumCatalog.${item.id}.title`),
       amount: 1,
       bonus: 0,
       idrPrice: item.idrPrice,
@@ -132,7 +138,7 @@ export default function ShopModal({
     setSelectedPackage({
       packageId: pkg.packageId,
       itemType: pkg.itemType,
-      name: pkg.title,
+      name: t(`side_shop.discountCatalog.${pkg.packageId}.title`),
       amount: pkg.amount,
       bonus: 0,
       idrPrice: pkg.idrPrice,
@@ -151,7 +157,7 @@ export default function ShopModal({
         >
           <Image loading="eager" decoding="sync" unoptimized
             src="/images/game/interface/menu/shop.svg"
-            alt="Shop"
+            alt={t("side_shop.title")}
             aria-hidden="true"
             onError={(event) => {
               // Fallback jika aset svg lokal gagal render
@@ -323,7 +329,9 @@ export default function ShopModal({
                           }}
                           className="px-2.5 py-1 rounded-lg text-[11px] lg:text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-slate-950 transition"
                         >
-                          {isClaimPanelOpen ? "Batal" : "Cairkan ke Kas Negara"}
+                          {isClaimPanelOpen
+                            ? t("side_shop.walletClaim.cancel")
+                            : t("side_shop.walletClaim.open")}
                         </button>
                       )}
                     </div>
@@ -332,7 +340,7 @@ export default function ShopModal({
                   {isClaimPanelOpen && walletBalance.neo > 0 && (
                     <div className="pt-2 border-t border-slate-800 flex flex-col gap-2">
                       <div className="text-[11px] lg:text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1.5">
-                        Peringatan: NEO yang dicairkan akan masuk ke <strong>Kas Negara sesi ini</strong> dan akan hilang jika Anda memulai New Game tanpa menyimpan sesi.
+                        {t("side_shop.walletClaim.warning")}
                       </div>
                       <div className="flex flex-wrap items-center gap-2">
                         <input
@@ -341,14 +349,14 @@ export default function ShopModal({
                           max={walletBalance.neo}
                           value={claimAmountInput}
                           onChange={(e) => setClaimAmountInput(e.target.value)}
-                          placeholder="Jumlah NEO"
+                          placeholder={t("side_shop.walletClaim.amountPlaceholder")}
                           className="flex-1 min-w-[140px] px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs lg:text-sm text-white font-mono"
                         />
                         <div className="flex items-center gap-1">
                           {[
                             { label: "25%", val: Math.max(1, Math.floor(walletBalance.neo * 0.25)) },
                             { label: "50%", val: Math.max(1, Math.floor(walletBalance.neo * 0.5)) },
-                            { label: "Semua", val: walletBalance.neo },
+                            { label: t("side_shop.walletClaim.all"), val: walletBalance.neo },
                           ].map((preset) => (
                             <button
                               key={preset.label}
@@ -366,7 +374,9 @@ export default function ShopModal({
                           onClick={() => void handleClaimNeo()}
                           className="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-xs lg:text-sm font-black text-slate-950"
                         >
-                          {isClaiming ? "Mencairkan..." : "Konfirmasi Cairkan"}
+                          {isClaiming
+                            ? t("side_shop.walletClaim.processing")
+                            : t("side_shop.walletClaim.confirm")}
                         </button>
                       </div>
                     </div>
@@ -405,7 +415,7 @@ export default function ShopModal({
         <NotebookModalWrapper onClose={() => setSelectedPackage(null)} zIndexClass="z-[100000]">
           <div className="root-modal-util-b74379da23 font-sans w-full h-full flex flex-col min-h-0 pointer-events-auto">
             <RootInfoModalHeader
-              title="KONFIRMASI TOP UP"
+              title={t("side_shop.paymentFlow.confirmTopUp")}
               onClose={() => setSelectedPackage(null)}
               icon={<CreditCard />}
               size="standard"

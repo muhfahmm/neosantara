@@ -38,6 +38,7 @@
   },
   "infoModal": {
     "title": "Informasi Ideologi",
+    "buttonTitle": "Informasi {ideology}",
     "sectionCharacteristics": "Karakteristik Utama",
     "sectionPros": "Kelebihan & Manfaat",
     "sectionCons": "Kelemahan & Risiko",
@@ -134,5 +135,14 @@
     "btnTakeLoan": "Ambil Hutang",
     "btnClose": "Tutup"
   },
-  "noSpecificBonus": "Tidak ada bonus spesifik"
+  "noSpecificBonus": "Tidak ada bonus spesifik",
+  "feedback": {
+    "pendingChange": "Perubahan ideologi lain masih menunggu penyelesaian. Tunggu hingga selesai sebelum menjadwalkan perubahan baru.",
+    "invalidDate": "Tanggal perubahan ideologi tidak valid."
+  },
+  "changeMessages": {
+    "instant": "Ideologi negara langsung diubah ke {ideology}. Biaya perubahan {cost} NEO.",
+    "instantCanceled": "Ideologi negara langsung diubah ke {ideology}. Jadwal perubahan sebelumnya dibatalkan. Biaya perubahan {cost} NEO.",
+    "scheduled": "Perubahan ideologi ke {ideology} dijadwalkan dalam {days} hari. Biaya {cost} NEO telah dipotong."
+  }
 }

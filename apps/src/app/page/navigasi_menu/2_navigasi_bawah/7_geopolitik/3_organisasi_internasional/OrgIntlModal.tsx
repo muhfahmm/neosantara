@@ -139,7 +139,7 @@ export default function OrgIntlModal({ isOpen, onClose, selectedCountry, country
     return () => window.removeEventListener(ORGANIZATION_MEMBERSHIP_UPDATED_EVENT, refreshMembership);
   }, []);
 
-  const playerCountryName = selectedCountry?.country || "Indonesia";
+  const playerCountryName = selectedCountry?.country || "";
 
   const membershipMap: Record<string, boolean> = {};
   [...UN_ORGANIZATIONS, ...REGIONAL_ORGANIZATIONS].forEach((org) => {

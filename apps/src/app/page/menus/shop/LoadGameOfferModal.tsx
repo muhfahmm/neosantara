@@ -6,6 +6,8 @@ import { Coins, CreditCard, Gem, Sparkles, Tag } from "lucide-react";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { getActiveShopPromo, getDiscountedIdrPrice } from "@/lib/shopCatalog";
+import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { formatIdrCurrency, formatLocalizedNumber } from "@/lib/formatLocale";
 import ShopPaymentFlow, { type SelectedShopPackage } from "./ShopPaymentFlow";
 
 export type LoadGameOfferType = "gems" | "neo";
@@ -13,12 +15,9 @@ export type LoadGameOfferType = "gems" | "neo";
 export interface LoadGameOfferItem {
   packageId: string;
   itemType: LoadGameOfferType;
-  title: string;
-  subtitle: string;
   amount: number;
   baseIdrPrice: number;
   normalAnchorPrice: number;
-  badge: string;
 }
 
 const LAST_OFFER_TYPE_STORAGE_KEY = "neosantara_last_load_offer_type";
@@ -29,32 +28,23 @@ export const GEM_OFFER_TIERS: readonly LoadGameOfferItem[] = [
   {
     packageId: "offer_gem_10k",
     itemType: "gems",
-    title: "Penawaran Spesial 10.000 Gems",
-    subtitle: "Paket Kilat Eksklusif Load Game",
     amount: 10_000,
     baseIdrPrice: 599_000,
     normalAnchorPrice: 899_000,
-    badge: "HEMAT 33%",
   },
   {
     packageId: "offer_gem_15k",
     itemType: "gems",
-    title: "Penawaran Spesial 15.000 Gems",
-    subtitle: "Paket Strategis Eksklusif Load Game",
     amount: 15_000,
     baseIdrPrice: 849_000,
     normalAnchorPrice: 1_299_000,
-    badge: "HEMAT 35%",
   },
   {
     packageId: "offer_gem_20k",
     itemType: "gems",
-    title: "Penawaran Spesial 20.000 Gems",
-    subtitle: "Paket Sultan Eksklusif Load Game",
     amount: 20_000,
     baseIdrPrice: 1_099_000,
     normalAnchorPrice: 1_749_000,
-    badge: "HEMAT 37%",
   },
 ];
 
@@ -63,32 +53,23 @@ export const NEO_OFFER_TIERS: readonly LoadGameOfferItem[] = [
   {
     packageId: "offer_neo_50m",
     itemType: "neo",
-    title: "Penawaran Spesial 50 Juta NEO",
-    subtitle: "Suntikan Dana Darurat Kas Negara",
     amount: 50_000_000,
     baseIdrPrice: 1_499_000,
     normalAnchorPrice: 2_399_000,
-    badge: "HEMAT 38%",
   },
   {
     packageId: "offer_neo_75m",
     itemType: "neo",
-    title: "Penawaran Spesial 75 Juta NEO",
-    subtitle: "Ekspansi Ekonomi & Infrastruktur Besar",
     amount: 75_000_000,
     baseIdrPrice: 1_999_000,
     normalAnchorPrice: 3_299_000,
-    badge: "HEMAT 39%",
   },
   {
     packageId: "offer_neo_100m",
     itemType: "neo",
-    title: "Penawaran Spesial 100 Juta NEO",
-    subtitle: "Cadangan Devisa Superpower Nasional",
     amount: 100_000_000,
     baseIdrPrice: 2_499_000,
     normalAnchorPrice: 4_299_000,
-    badge: "HEMAT 42%",
   },
 ];
 
@@ -126,6 +107,7 @@ interface LoadGameOfferModalProps {
 export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModalProps) {
   const [mounted, setMounted] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<SelectedShopPackage | null>(null);
+  const { t, language } = useLanguage();
 
   useEffect(() => {
     setMounted(true);
@@ -140,15 +122,28 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
   }
 
   const promo = getActiveShopPromo();
+  const promoBadge = t("side_shop.promos.discount", { percent: promo.discountPercent });
   const finalPrice = getDiscountedIdrPrice(offer.baseIdrPrice, promo.discountPercent);
   const isGems = offer.itemType === "gems";
   const accentColor = isGems ? "#38BDF8" : "#F59E0B";
+  const offerTranslationKey = `side_shop.loadOfferCatalog.${offer.packageId}`;
+  const title = t(`${offerTranslationKey}.title`);
+  const subtitle = t(`${offerTranslationKey}.subtitle`);
+  const saveBadge = t(`${offerTranslationKey}.saveBadge`);
+  const addPrefix = isGems ? t("side_shop.gemUnit") : "NEO";
+  const offerDescription = t("side_shop.loadOffer.ui.description");
+  const laterLabel = t("side_shop.loadOffer.ui.later");
+  const acceptLabel = t("side_shop.loadOffer.ui.accept");
+  const modalTitle = t("side_shop.loadOffer.ui.modalTitle");
+  const confirmTitle = t("side_shop.loadOffer.ui.confirmTitle");
+  const gemsBadge = t("side_shop.loadOffer.ui.gemsBadge");
+  const neoBadge = t("side_shop.loadOffer.ui.neoBadge");
 
   const handleAcceptOffer = () => {
     setSelectedPackage({
       packageId: offer.packageId,
       itemType: offer.itemType,
-      name: offer.title,
+      name: title,
       amount: offer.amount,
       bonus: 0,
       idrPrice: finalPrice,
@@ -160,7 +155,7 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
       <NotebookModalWrapper onClose={() => setSelectedPackage(null)} zIndexClass="z-[100020]">
         <div className="root-modal-util-b74379da23 font-sans w-full h-full flex flex-col min-h-0 pointer-events-auto">
           <RootInfoModalHeader
-            title="KONFIRMASI PENAWARAN SPESIAL"
+            title={confirmTitle}
             onClose={() => setSelectedPackage(null)}
             icon={<CreditCard />}
             size="standard"
@@ -185,7 +180,7 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
     <NotebookModalWrapper onClose={onClose} zIndexClass="z-[100020]">
       <div className="root-modal-util-b74379da23 font-sans w-full h-full flex flex-col min-h-0 pointer-events-auto">
         <RootInfoModalHeader
-          title="PENAWARAN SPESIAL TERBATAS"
+          title={modalTitle}
           onClose={onClose}
           icon={isGems ? <Gem /> : <Coins />}
           size="standard"
@@ -206,17 +201,17 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
               }}
             >
               <Sparkles size={14} />
-              {isGems ? "Penawaran Khusus Gems" : "Penawaran Khusus Koin NEO"}
+              {isGems ? gemsBadge : neoBadge}
             </span>
 
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black uppercase bg-emerald-500/15 text-emerald-300 border border-emerald-500/35">
                 <Tag size={12} />
-                {offer.badge}
+                {saveBadge}
               </span>
               {promo.isActive && (
                 <span className="px-3 py-1 rounded-full text-xs font-black uppercase bg-amber-400 text-slate-950">
-                  +{promo.badgeText}
+                  +{promoBadge}
                 </span>
               )}
             </div>
@@ -241,13 +236,13 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
             </div>
 
             <div className="text-4xl sm:text-5xl font-black tracking-tight" style={{ color: accentColor }}>
-              +{offer.amount.toLocaleString("id-ID")} {isGems ? "Gems" : "NEO"}
+              +{formatLocalizedNumber(offer.amount, language)} {addPrefix}
             </div>
             <h3 className="text-lg sm:text-xl font-black" style={{ color: "var(--root-color-text)" }}>
-              {offer.title}
+              {title}
             </h3>
             <p className="text-sm sm:text-base font-medium max-w-lg" style={{ color: "var(--root-color-subtle)" }}>
-              {offer.subtitle}. Tawaran eksklusif ini hanya muncul sesekali saat Anda melanjutkan sesi permainan.
+              {subtitle}. {offerDescription}
             </p>
           </div>
 
@@ -258,10 +253,10 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
           >
             <div className="flex flex-col items-center sm:items-start">
               <span className="text-sm font-bold line-through" style={{ color: "var(--root-color-muted)" }}>
-                Rp {offer.normalAnchorPrice.toLocaleString("id-ID")}
+                {formatIdrCurrency(offer.normalAnchorPrice, language)}
               </span>
               <span className="text-2xl sm:text-3xl font-black" style={{ color: "var(--root-color-success)" }}>
-                Rp {finalPrice.toLocaleString("id-ID")}
+                {formatIdrCurrency(finalPrice, language)}
               </span>
             </div>
 
@@ -276,7 +271,7 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
                   border: "1px solid var(--root-color-border)",
                 }}
               >
-                Nanti Saja
+                {laterLabel}
               </button>
               <button
                 type="button"
@@ -288,7 +283,7 @@ export default function LoadGameOfferModal({ offer, onClose }: LoadGameOfferModa
                 }}
               >
                 <CreditCard size={17} />
-                <span>Ambil Tawaran</span>
+                <span>{acceptLabel}</span>
               </button>
             </div>
           </div>

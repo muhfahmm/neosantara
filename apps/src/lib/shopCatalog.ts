@@ -62,9 +62,11 @@ const CATALOG_BY_ID = new Map<string, ShopCatalogItem>(
 export interface ActiveShopPromo {
   readonly isActive: boolean;
   readonly discountPercent: number;
-  readonly label: string;
-  readonly badgeText: string;
-  readonly nextPromoLabel: string;
+  readonly kind: 'matchingDate' | 'megaSale' | 'payday' | null;
+  readonly day: number;
+  readonly month: number;
+  readonly nextPromoMonth: number;
+  readonly nextDiscountPercent: number;
 }
 
 /**
@@ -92,19 +94,17 @@ export function getActiveShopPromo(now: Date = new Date()): ActiveShopPromo {
   // Hitung tanggal kembar berikutnya untuk info di UI
   const nextMonth = day < month ? month : month === 12 ? 1 : month + 1;
   const nextDiscount = nextMonth === 11 || nextMonth === 12 ? 30 : 20;
-  const nextPromoLabel = `Tanggal Kembar ${nextMonth}.${nextMonth} (Diskon ${nextDiscount}%)`;
-
   if (day === month) {
     const isMega = month === 11 || month === 12;
     const discountPercent = isMega ? 30 : 20;
     return {
       isActive: true,
       discountPercent,
-      label: isMega
-        ? `Mega Sale Tanggal Kembar ${day}.${month}`
-        : `Promo Tanggal Kembar ${day}.${month}`,
-      badgeText: `DISKON ${discountPercent}%`,
-      nextPromoLabel,
+      kind: isMega ? 'megaSale' : 'matchingDate',
+      day,
+      month,
+      nextPromoMonth: nextMonth,
+      nextDiscountPercent: nextDiscount,
     };
   }
 
@@ -112,18 +112,22 @@ export function getActiveShopPromo(now: Date = new Date()): ActiveShopPromo {
     return {
       isActive: true,
       discountPercent: 10,
-      label: 'Promo Gajian Bulanan',
-      badgeText: 'DISKON 10%',
-      nextPromoLabel,
+      kind: 'payday',
+      day,
+      month,
+      nextPromoMonth: nextMonth,
+      nextDiscountPercent: nextDiscount,
     };
   }
 
   return {
     isActive: false,
     discountPercent: 0,
-    label: '',
-    badgeText: '',
-    nextPromoLabel,
+    kind: null,
+    day,
+    month,
+    nextPromoMonth: nextMonth,
+    nextDiscountPercent: nextDiscount,
   };
 }
 

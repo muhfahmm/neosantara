@@ -110,7 +110,7 @@ export default function IcbmDetailModal({ isOpen, onClose, countryDetail, curren
       setCountryDetail((prev: any) => {
         const prevAnggaran = Number(prev?.anggaran) || 0;
         const prevUraniumStock = Number(prev?.inventory_uranium) || 0;
-        const userCountryName = prev?.country || prev?.nama || "Indonesia";
+        const userCountryName = prev?.country || prev?.nama || "";
         const existingPending = Array.isArray(prev?.pending_notifications) ? prev.pending_notifications : [];
         const titleKey = "navigation_icbm_menu.build.notificationTitle";
         const senderKey = "navigation_icbm_menu.build.notificationSender";

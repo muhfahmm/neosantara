@@ -72,7 +72,7 @@ export default function NaikkanKesejahteraanTab({
     }
   }, []);
 
-  const countryName = selectedCountry?.country || "Indonesia";
+  const countryName = selectedCountry?.country || "";
   const anggaran = countryDetail?.anggaran || 0;
 
   // Helper untuk menambah hari

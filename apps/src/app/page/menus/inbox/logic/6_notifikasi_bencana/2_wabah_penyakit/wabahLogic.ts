@@ -408,7 +408,7 @@ export function generateWabahPenyakitNotification(
  : Math.min(populasiValid, estimatedDeaths));
  const persentaseKematian = korban > 0 ? perkiraanKematian / korban : 0;
 
- const country = userCountryName || 'Indonesia';
+ const country = userCountryName || '';
  const eventName = getDefaultInboxText(selectedEvent.nameKey);
  const categoryKeyByLabel: Record<string, string> = {
  'Wabah Penyakit Menular (Epidemi)': 'side_inbox.dynamicEventTranslations.outbreak.categories.infectious',

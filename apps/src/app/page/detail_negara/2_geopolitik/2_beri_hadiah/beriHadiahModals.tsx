@@ -22,7 +22,7 @@ import { getRelationValue, setRelationModifier } from "../../../../../../../json
 import { COUNTRIES_DATA } from "@/app/page/map_system/map-data";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
-import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import { getCountryIdentity, getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 const CATEGORY_MAP: Record<string, string[]> = {
   criticalMinerals: ["uranium", "batu_bara", "minyak_bumi", "gas_alam", "garam", "litium", "logam_tanah_jarang", "bijih_besi"],
@@ -89,11 +89,7 @@ export default function BeriHadiahModal({
     : countryName
       ? getLocalizedCountryName(countryName, language)
       : targetCountryName;
-  const playerCountryName =
-    playerCountryDetail?.country ||
-    playerCountryDetail?.nama ||
-    playerCountryDetail?.country_name ||
-    "Indonesia";
+  const playerCountryName = getCountryIdentity(playerCountryDetail);
 
   const currentRelation = getRelationValue(playerCountryName, targetCountryName);
 

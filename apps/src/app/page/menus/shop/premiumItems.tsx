@@ -94,13 +94,13 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
                   className="text-xs sm:text-sm font-black leading-tight"
                   style={{ color: "var(--root-color-text)" }}
                 >
-                  {t(`side_shop.premiumCatalog.${item.id}.title`) || item.title}
+                  {t(`side_shop.premiumCatalog.${item.id}.title`)}
                 </h4>
                 <p
                   className="text-[10px] sm:text-[11px] font-bold mt-0.5 truncate"
                   style={{ color: isOwned ? "#34D399" : item.accentHex }}
                 >
-                  {t(`side_shop.premiumCatalog.${item.id}.subtitle`) || item.subtitle}
+                  {t(`side_shop.premiumCatalog.${item.id}.subtitle`)}
                 </p>
               </div>
             </div>
@@ -110,7 +110,7 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
                 <CheckCircle2 size={11} />
                 {t("side_shop.ui.activeBadge")}
               </span>
-            ) : item.badge ? (
+            ) : item.hasBadge ? (
               <span
                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider shrink-0"
                 style={{
@@ -120,7 +120,7 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
                 }}
               >
                 <Sparkles size={10} />
-                {t(`side_shop.premiumCatalog.${item.id}.badge`) || item.badge}
+                {t(`side_shop.premiumCatalog.${item.id}.badge`)}
               </span>
             ) : null}
           </div>
@@ -130,7 +130,7 @@ export default function PremiumItems({ onBuy }: PremiumItemsProps) {
             className="text-[11px] sm:text-xs leading-relaxed font-medium"
             style={{ color: "var(--root-color-subtle)" }}
           >
-            {t(`side_shop.premiumCatalog.${item.id}.description`) || item.description}
+            {t(`side_shop.premiumCatalog.${item.id}.description`)}
           </p>
         </div>
 

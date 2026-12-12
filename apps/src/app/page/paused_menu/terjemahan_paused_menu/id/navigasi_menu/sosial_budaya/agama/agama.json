@@ -52,5 +52,15 @@
     "btnTakeLoan": "Ambil Hutang",
     "btnClose": "Tutup"
   },
-  "noSpecificBonus": "Tidak ada bonus spesifik"
+  "noSpecificBonus": "Tidak ada bonus spesifik",
+  "feedback": {
+    "pendingChange": "Perubahan agama lain masih menunggu penyelesaian. Tunggu hingga selesai sebelum menjadwalkan perubahan baru.",
+    "invalidDate": "Tanggal perubahan agama tidak valid."
+  },
+  "changeMessages": {
+    "instant": "Agama negara langsung diubah ke {religion}. Biaya perubahan {cost} NEO.",
+    "instantCanceled": "Agama negara langsung diubah ke {religion}. Jadwal perubahan sebelumnya dibatalkan. Biaya perubahan {cost} NEO.",
+    "scheduled": "Perubahan agama ke {religion} dijadwalkan dalam {days} hari. Biaya {cost} NEO telah dipotong."
+  },
+  "ariaLabel": "Bagian agama dan keyakinan"
 }

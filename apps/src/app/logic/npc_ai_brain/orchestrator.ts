@@ -228,7 +228,7 @@ export function runNpcCountryBrain(
     for (const ev of eventDecisions) {
       if (ev.handled && ev.actionTaken !== "BACA_NOTIFIKASI" && ev.actionTaken !== "LEWATI") {
         const catMap = ev.category === "pertahanan" ? "pencapaian_militer" : "ekonomi_keuangan";
-        terbitkanBeritaAI(buatBeritaEventAI(negaraNama, ev.category.toUpperCase(), ev.alasan, catMap, date));
+        terbitkanBeritaAI(buatBeritaEventAI(negaraNama, ev.category, ev.actionTaken, catMap, date));
       }
     }
   } catch (err) {

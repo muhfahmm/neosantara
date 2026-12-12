@@ -19,24 +19,22 @@ const worldEventTypes: Array<DiplomacyNewsType | EconomyNewsType | 'program_nukl
   'program_nuklir',
 ];
 
-const diplomacyHeadlines: Record<DiplomacyNewsType, string> = {
-  pakta_non_agresi: 'Pakta Non-Agresi Baru Disepakati',
-  aliansi_pertahanan: 'Aliansi Pertahanan Baru Terbentuk',
-  perjanjian_dagang: 'Perjanjian Dagang Bilateral Ditandatangani',
-  kontrak_penelitian: 'Kerja Sama Penelitian Internasional Dimulai',
-  sanksi_ekonomi: 'Sanksi Ekonomi Diberlakukan',
-};
-
 function createWorldNews(
   id: string,
   type: WorldNewsItemData['type'],
-  headline: string,
-  content: string,
   dateStr: string,
   countryName: string,
   targetCountry?: string
 ): WorldNewsItemData {
-  const common = { id, headline, content, timestamp: dateStr, dateStr, countryName, targetCountry };
+  const common = {
+    id,
+    headline: `side_news.headlines.${type}`,
+    content: `side_news.contents.${type}`,
+    timestamp: dateStr,
+    dateStr,
+    countryName,
+    targetCountry,
+  };
   if (type === 'krisis_ekonomi' || type === 'pajak_baru') {
     return { ...common, type, category: 'ekonomi_keuangan' };
   }
@@ -71,45 +69,7 @@ export function generateWorldNewsEvents(
     const partner = npcCountries[(countryIndex + 1) % npcCountries.length];
     const type = worldEventTypes[(start + offset) % worldEventTypes.length];
     const id = `world-news-${dateStr}-${actor.id}-${type}`;
-    let headline: string;
-    let content: string;
-
-    switch (type) {
-      case 'pakta_non_agresi':
-        headline = diplomacyHeadlines[type];
-        content = `Dalam simulasi geopolitik, ${actor.country} dan ${partner.country} menyepakati pakta non-agresi untuk meredakan ketegangan bilateral.`;
-        break;
-      case 'aliansi_pertahanan':
-        headline = diplomacyHeadlines[type];
-        content = `${actor.country} dan ${partner.country} membentuk aliansi pertahanan dalam perkembangan diplomatik simulasi.`;
-        break;
-      case 'perjanjian_dagang':
-        headline = diplomacyHeadlines[type];
-        content = `${actor.country} dan ${partner.country} menandatangani perjanjian dagang untuk memperluas kerja sama ekonomi.`;
-        break;
-      case 'kontrak_penelitian':
-        headline = diplomacyHeadlines[type];
-        content = `${actor.country} dan ${partner.country} memulai kontrak penelitian bersama untuk mengembangkan kerja sama ilmu pengetahuan dan teknologi.`;
-        break;
-      case 'sanksi_ekonomi':
-        headline = diplomacyHeadlines[type];
-        content = `${actor.country} memberlakukan sanksi ekonomi terhadap ${partner.country} di tengah meningkatnya ketegangan bilateral.`;
-        break;
-      case 'krisis_ekonomi':
-        headline = 'Tekanan Fiskal Melanda';
-        content = `${actor.country} menghadapi tekanan fiskal dalam simulasi ekonomi, mendorong pemerintah meninjau kembali prioritas anggaran.`;
-        break;
-      case 'pajak_baru':
-        headline = 'Kebijakan Pajak Baru Diumumkan';
-        content = `${actor.country} mengumumkan penyesuaian kebijakan pajak sebagai bagian dari strategi ekonomi nasional.`;
-        break;
-      case 'program_nuklir':
-        headline = 'Program Nuklir Nasional Diumumkan';
-        content = `${actor.country} mengumumkan dimulainya program nuklir nasional dalam perkembangan pertahanan simulasi.`;
-        break;
-    }
-
-    news.push(createWorldNews(id, type, headline, content, dateStr, actor.country, partner.country));
+    news.push(createWorldNews(id, type, dateStr, actor.country, partner.country));
   }
 
   return {

@@ -422,9 +422,7 @@ export function clearActiveSecurityCouncilItems(): void {
 }
 
 export function getActiveUserCountryName(userCountryName?: string): string {
-  if (userCountryName && userCountryName.toLowerCase() !== 'indonesia') {
-    return userCountryName;
-  }
+  if (userCountryName?.trim()) return userCountryName.trim();
   if (typeof window !== 'undefined') {
     try {
       const saveStr = sessionStorage.getItem('presiden_simulator_load_save');
@@ -434,14 +432,14 @@ export function getActiveUserCountryName(userCountryName?: string): string {
       }
     } catch (e) {}
   }
-  return userCountryName || 'Indonesia';
+  return '';
 }
 
 /**
  * Default awal game / setelah refresh: KOSONG.
  * Sidang DK PBB baru muncul dari pemicu harian dengan peluang tahunan 10% atau dibuat oleh pemain.
  */
-export function getInitialActiveSecurityCouncilItems(_userCountryName: string = 'Indonesia'): ActiveSecurityCouncilItem[] {
+export function getInitialActiveSecurityCouncilItems(_userCountryName: string = ''): ActiveSecurityCouncilItem[] {
   return [];
 }
 
@@ -759,7 +757,7 @@ export function formatBribeCost(countryName: string, locale = 'id-ID'): string {
 export function getSecurityCouncilCountryBreakdown(
   secItem: ActiveSecurityCouncilItem,
   allCountries: { id: number; name: string; iso: string; continent: string }[],
-  activeUserCountry: string = 'Indonesia'
+  activeUserCountry: string = ''
 ) {
   const safeCountries = Array.isArray(allCountries) && allCountries.length > 0
     ? allCountries

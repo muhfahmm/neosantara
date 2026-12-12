@@ -49,7 +49,12 @@ export function applyProvinceTensionChange({
         targetCountry,
         occupyingCountry,
         actionSucceeded: true,
-        actionMessage: `Warga ${targetCountry} menggelar demonstrasi. Ketegangan berada di ${adjustedTension} dan peluang demonstrasi pada tingkat ini ${demonstration.chance}%.`,
+        actionMessageKey: 'side_inbox.dynamicNotifications.provinceActions.demonstrationMessage',
+        actionMessageParams: {
+          target: targetCountry,
+          tension: adjustedTension,
+          chance: demonstration.chance,
+        },
         provinceIncident: { kind: 'demonstration', targetCountry }
       });
     }
@@ -107,7 +112,11 @@ export function applyProvinceTensionChange({
       targetCountry,
       occupyingCountry,
       actionSucceeded: true,
-      actionMessage: `Ketegangan ${targetCountry} mencapai 100. Referendum kemerdekaan dimulai dan pemungutan suara berlangsung hingga ${referendum.votingEndsAt}.`,
+      actionMessageKey: 'side_inbox.dynamicNotifications.provinceActions.referendumStartedMessage',
+      actionMessageParams: {
+        target: targetCountry,
+        votingEndsAt: referendum.votingEndsAt,
+      },
       provinceIncident: { kind: 'referendum', targetCountry }
     });
   } else if (delta > 0 && rebellionOccurred) {
@@ -117,7 +126,12 @@ export function applyProvinceTensionChange({
       targetCountry,
       occupyingCountry,
       actionSucceeded: true,
-      actionMessage: `Warga ${targetCountry} memberontak. Ketegangan meningkat ${rebellionTensionIncrease} poin dan kini mencapai ${finalTension}.`
+      actionMessageKey: 'side_inbox.dynamicNotifications.provinceActions.rebellionMessage',
+      actionMessageParams: {
+        target: targetCountry,
+        increase: rebellionTensionIncrease,
+        tension: finalTension,
+      }
     });
   }
 

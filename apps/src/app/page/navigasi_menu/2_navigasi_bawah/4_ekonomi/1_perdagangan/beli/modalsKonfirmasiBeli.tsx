@@ -639,47 +639,51 @@ export default function ModalsKonfirmasiBeli({
   const handleConfirm = () => {
     const tradeDate = currentDate || new Date();
     if (!canBuy) {
-      alert("Negara Anda di bawah sanksi ekonomi terbatas. Impor komoditas tidak tersedia.");
+      alert(t("navigation_economy_trade.transaction.alerts.restrictedImport"));
       return;
     }
     const detail = countryDetail ?? {};
     const currentBudget = typeof detail.anggaran === "number" ? detail.anggaran : 0;
     const ownCountryName = String(detail.country || detail.nama || '');
     if (isTradeEmbargoActive(ownCountryName, targetCountry)) {
-      alert(`Perdagangan dengan ${targetCountry} diblokir oleh embargo ekonomi PBB yang sedang berlaku.`);
+      alert(t("navigation_economy_trade.transaction.alerts.tradeEmbargo", { country: targetCountry }));
       return;
     }
 
     const armsProduct = getArmsTradeProducts().find(product => product.dataKey === effectiveSelectedProduct);
     if (armsProduct) {
       if (isArmsSaleEmbargoActive(targetCountry, ownCountryName)) {
-        alert(`Resolusi PBB melarang penjualan alutsista kepada ${ownCountryName}.`);
+        alert(t("navigation_economy_trade.transaction.alerts.armsSaleEmbargo", { country: ownCountryName }));
         return;
       }
       if (!Number.isInteger(quantity) || quantity <= 0 || quantity > partnerProduction) {
-        alert(`Stok alutsista mitra tidak mencukupi. Tersedia ${partnerProduction.toLocaleString("id-ID")} unit.`);
+        alert(t("navigation_economy_trade.transaction.alerts.partnerArmsStockInsufficient", {
+          available: partnerProduction.toLocaleString(language),
+        }));
         return;
       }
       if (currentBudget < totalPrice) {
-        alert(`Kas negara tidak mencukupi. Dibutuhkan ${formatTradePrice(totalPrice)} NEO.`);
+        alert(t("navigation_economy_trade.transaction.alerts.budgetInsufficient", {
+          amount: formatTradePrice(totalPrice, language),
+        }));
         return;
       }
       const partnerSlug = String(partnerData?.country_slug || "").trim().toLowerCase();
       if (!partnerSlug) {
-        alert("Data negara mitra belum tersedia untuk menyelesaikan transaksi alutsista.");
+        alert(t("navigation_economy_trade.transaction.alerts.partnerDataUnavailable"));
         return;
       }
       const livePartner = applyNpcCountrySimulationState(partnerData || {});
       const partnerBudget = Math.max(0, Number(livePartner.anggaran) || 0);
       if (getArmsUnitCount(livePartner, armsProduct) < quantity) {
-        alert("Stok alutsista mitra sudah berubah dan tidak lagi mencukupi.");
+        alert(t("navigation_economy_trade.transaction.alerts.partnerStockChanged"));
         return;
       }
       if (!updateNpcCountrySimulationState(partnerSlug, {
         ...getArmsTransferUpdate(livePartner, armsProduct, -quantity),
         anggaran: partnerBudget + totalPrice,
       })) {
-        alert("Simulasi negara mitra belum siap. Coba lagi setelah data negara selesai dimuat.");
+        alert(t("navigation_economy_trade.transaction.alerts.partnerSimulationNotReady"));
         return;
       }
       setCountryDetail(recordTrade({
@@ -695,7 +699,11 @@ export default function ModalsKonfirmasiBeli({
         counterparty: targetCountry,
       }));
       onConfirm(totalPrice, `${quantity} unit`);
-      alert(`Berhasil membeli ${quantity} unit ${armsProduct.label} dari ${targetCountry}.`);
+      alert(t("navigation_economy_trade.transaction.alerts.armsBuySuccess", {
+        quantity: quantity.toLocaleString(language),
+        product: armsProduct.label,
+        country: targetCountry,
+      }));
       onClose();
       return;
     }
@@ -708,12 +716,16 @@ export default function ModalsKonfirmasiBeli({
     );
 
     if (!matchedOffer && quantity > partnerProduction) {
-      alert(`Stok mitra tidak mencukupi! Stok tersedia hanya ${partnerProduction.toLocaleString("id-ID", { maximumFractionDigits: 2 })} unit.`);
+      alert(t("navigation_economy_trade.transaction.alerts.partnerStockInsufficient", {
+        available: partnerProduction.toLocaleString(language, { maximumFractionDigits: 2 }),
+      }));
       return;
     }
 
     if (currentBudget < totalPrice) {
-      alert(`Kas Negara tidak mencukupi! Butuh ${formatTradePrice(totalPrice)} NEO.`);
+      alert(t("navigation_economy_trade.transaction.alerts.budgetInsufficient", {
+        amount: formatTradePrice(totalPrice, language),
+      }));
       return;
     }
 
@@ -746,7 +758,11 @@ export default function ModalsKonfirmasiBeli({
 
     markMissionAsClaimable("impor_perdagangan");
     onConfirm(totalPrice, `${quantity}x Satuan`);
-    alert(`Berhasil membeli ${quantity} ${formatLabel(effectiveSelectedProduct)} dari ${targetCountry}.`);
+    alert(t("navigation_economy_trade.transaction.alerts.buySuccess", {
+      quantity: quantity.toLocaleString(language),
+      product: formatLabel(effectiveSelectedProduct),
+      country: targetCountry,
+    }));
     onClose();
   };
 
@@ -955,7 +971,7 @@ export default function ModalsKonfirmasiBeli({
       <PilihItemModal
         isOpen={isProductPickerOpen}
         onClose={() => setIsProductPickerOpen(false)}
-        title="Pilih Komoditas atau Alutsista"
+        title={t("navigation_economy_trade.transaction.chooseProduct")}
         data={groupedProductItems}
         selectedValue={effectiveSelectedProduct}
         onSelect={(val) => setSelectedProduct(val)}
@@ -965,7 +981,7 @@ export default function ModalsKonfirmasiBeli({
       <PilihItemModal
         isOpen={isCountryPickerOpen}
         onClose={() => setIsCountryPickerOpen(false)}
-        title="Pilih Negara Mitra"
+        title={t("navigation_economy_trade.transaction.choosePartner")}
         data={countryItems}
         selectedValue={effectiveSelectedCountry}
         onSelect={(val) => setSelectedCountry(val)}

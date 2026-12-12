@@ -134,7 +134,7 @@ export default function IndeksKesejahteraanModal({
 
   if (!isOpen || !kesejahteraan) return null;
 
-  const countryName = selectedCountry?.country || "Indonesia";
+  const countryName = selectedCountry?.country || "";
 
   const getScoreColor = (score: number) => {
     if (score >= 81) return { bg: "root-modal-util-4ecd8bae5f", border: "root-modal-util-410a4300f8", text: "root-modal-util-edbfd1c508", icon: "root-modal-util-edbfd1c508" };

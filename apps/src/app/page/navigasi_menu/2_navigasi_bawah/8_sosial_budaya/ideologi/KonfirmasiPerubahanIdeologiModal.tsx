@@ -5,7 +5,6 @@ import { Coins, Shield } from "lucide-react";
 import NotebookModalWrapper from "../../NotebookModalWrapper";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
-import { SOCIAL_CULTURAL_CHANGE_DELAY_DAYS } from "@/app/page/menus/inbox/logic/10_sosial_budaya/socialCulturalChangeLogic";
 
 interface IdeologiConfirmModalProps {
   isOpen: boolean;
@@ -28,7 +27,7 @@ export default function IdeologiConfirmModal({
   bonusText,
   cost,
 }: IdeologiConfirmModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -52,7 +51,7 @@ export default function IdeologiConfirmModal({
         className="w-full overflow-hidden rounded-xl bg-root-surface"
       >
         <RootInfoModalHeader
-          title={t('nav_sosial_budaya_ideologi.confirmModal.titleConfirm') || "Konfirmasi Perubahan Ideologi"}
+          title={t('nav_sosial_budaya_ideologi.confirmModal.titleConfirm')}
           onClose={onClose}
           size="standard"
           icon={<Shield aria-hidden="true" className="text-root-accent" />}
@@ -74,10 +73,10 @@ export default function IdeologiConfirmModal({
 
             <div className="flex items-center gap-2.5 mt-4 text-sm font-bold text-root-text bg-[#051111] px-4 py-2 rounded-xl border border-root-accent/20">
               <Coins className="w-4 h-4 text-root-accent" />
-              <span>{cost.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO</span>
+              <span>{cost.toLocaleString(language, { maximumFractionDigits: 2 })} NEO</span>
             </div>
             <p className="mt-3 text-center text-xs text-root-subtle">
-              {t('nav_sosial_budaya_ideologi.confirmModal.warningText') || `Pilih Seketika untuk perubahan langsung atau Ubah untuk perubahan dalam ${SOCIAL_CULTURAL_CHANGE_DELAY_DAYS} hari.`}
+              {t('nav_sosial_budaya_ideologi.confirmModal.warningText')}
             </p>
 
             {/* ACTION BUTTONS */}
@@ -87,14 +86,14 @@ export default function IdeologiConfirmModal({
                 onClick={onInstantChange}
                 className="flex-1 py-2.5 rounded-xl bg-root-accent hover:brightness-110 text-root-canvas font-extrabold text-xs uppercase shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                {t('nav_sosial_budaya_ideologi.confirmModal.btnInstant', { cost: cost.toLocaleString('id-ID') }) || 'Seketika'}
+                {t('nav_sosial_budaya_ideologi.confirmModal.btnInstant', { cost: cost.toLocaleString(language) })}
               </button>
               <button
                 type="button"
                 onClick={onConfirm}
                 className="flex-1 py-2.5 rounded-xl bg-root-accent hover:brightness-110 text-root-canvas font-extrabold text-xs uppercase shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
               >
-                {t('nav_sosial_budaya_ideologi.confirmModal.btnGradual') || 'Ubah'}
+                {t('nav_sosial_budaya_ideologi.confirmModal.btnGradual')}
               </button>
             </div>
           </div>

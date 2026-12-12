@@ -52,18 +52,6 @@ const getReligionImage = (religionName: string) => {
     : null;
 };
 
-const RELIGION_BONUSES: Record<string, string> = {
-  'Islam': 'Jumlah makanan dan sumber daya: +10%',
-  'Katolik': 'Pengaruh Suara Negara di PBB: +10',
-  'Protestan': 'Harga jual: +5%, Harga beli: -5%',
-  'Kristen Ortodoks': 'Penerimaan Pajak Penghasilan Pribadi: +5%',
-  'Hindu': 'Laju Pertumbuhan Populasi: +8%',
-  'Buddha': 'Penerimaan Pajak Lingkungan: +10%',
-  'Yahudi': 'Waktu pembangunan pabrik dan tambang: -10%',
-  'Shinto': 'Produksi Kelistrikan: +10%',
-  'Ateisme': 'Kecepatan Riset Sains: +15%',
-};
-
 const RELIGION_ICONS: Record<string, React.ReactNode> = {
   'Islam': <MoonStar className="w-5 h-5" />,
   'Katolik': <Church className="w-5 h-5" />,
@@ -77,7 +65,7 @@ const RELIGION_ICONS: Record<string, React.ReactNode> = {
 };
 
 export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail, setCountryDetail, onNotification }: ModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState<"agama" | "dunia">("agama");
   const [selectedReligion, setSelectedReligion] = useState<string | null>(null);
@@ -138,7 +126,7 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
           return { country: c.country, religion: countryDetail.religion };
         }
         const profileReligion = profileLookup.get(countryNameLower);
-        return { country: c.country, religion: profileReligion || 'Belum tersedia' };
+        return { country: c.country, religion: profileReligion || '' };
       });
     setWorldReligions(data);
   }, [isOpen, countryDetail, countryProfiles]);
@@ -146,8 +134,8 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
   const sortedWorldReligions = useMemo(() => {
     if (sortMode === "default") return worldReligions;
     return [...worldReligions].sort((a, b) => {
-      const aUnav = a.religion === 'Belum tersedia';
-      const bUnav = b.religion === 'Belum tersedia';
+      const aUnav = !a.religion;
+      const bUnav = !b.religion;
 
       if (sortMode === "unavailable-last") {
         if (aUnav && !bUnav) return 1;
@@ -173,7 +161,7 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
     item.country.toLowerCase().trim() === countryDetail?.country?.toLowerCase().trim()
   );
   const userReligion = userCountry?.religion || countryDetail?.religion;
-  const sameReligionCount = userReligion && userReligion !== "Belum tersedia" && worldReligions.length > 0
+  const sameReligionCount = userReligion && worldReligions.length > 0
     ? worldReligions.filter((item) =>
       item.religion.toLowerCase().trim() === userReligion.toLowerCase().trim()
     ).length
@@ -202,7 +190,7 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
       : [];
     const canceledPendingChange = isInstant && pendingChanges.some((change) => change.type === 'religion');
     if (!isInstant && pendingChanges.some((change) => change.type === 'religion')) {
-      setFeedback("Perubahan agama lain masih menunggu penyelesaian. Tunggu hingga selesai sebelum menjadwalkan perubahan baru.");
+      setFeedback(t('nav_sosial_budaya_agama.feedback.pendingChange'));
       setIsConfirmOpen(false);
       return;
     }
@@ -222,7 +210,8 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
       try {
         scheduledChange = createPendingSocialCulturalChange('religion', oldReligion, selectedReligion, dateStr);
       } catch (error) {
-        setFeedback(error instanceof Error ? error.message : "Tanggal perubahan agama tidak valid.");
+        console.error('Failed to schedule religion change:', error);
+        setFeedback(t('nav_sosial_budaya_agama.feedback.invalidDate'));
         setIsConfirmOpen(false);
         setIsSaving(false);
         return;
@@ -252,8 +241,17 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
         ...(notification ? { pending_notifications: [notification, ...currentNotifications] } : {}),
         ...(scheduledChange || isInstant ? { pending_social_cultural_changes: nextPendingChanges } : {}),
         message: isInstant
-          ? `Agama negara langsung diubah ke ${selectedReligion}.${canceledPendingChange ? ' Jadwal perubahan sebelumnya dibatalkan.' : ''} Biaya perubahan ${RELIGION_CHANGE_COST.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO.`
-          : `Perubahan agama ke ${selectedReligion} dijadwalkan dalam ${SOCIAL_CULTURAL_CHANGE_DELAY_DAYS} hari. Biaya ${RELIGION_CHANGE_COST.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO telah dipotong.`,
+          ? t(canceledPendingChange
+            ? 'nav_sosial_budaya_agama.changeMessages.instantCanceled'
+            : 'nav_sosial_budaya_agama.changeMessages.instant', {
+              religion: selectedReligion,
+              cost: RELIGION_CHANGE_COST.toLocaleString(language, { maximumFractionDigits: 2 }),
+            })
+          : t('nav_sosial_budaya_agama.changeMessages.scheduled', {
+            religion: selectedReligion,
+            days: SOCIAL_CULTURAL_CHANGE_DELAY_DAYS,
+            cost: RELIGION_CHANGE_COST.toLocaleString(language, { maximumFractionDigits: 2 }),
+          }),
       };
     });
     if (setCountryDetail && isInstant) {
@@ -263,11 +261,11 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
     setIsSaving(false);
   };
 
-  const noBonusFallback = t('nav_sosial_budaya_agama.noSpecificBonus' as any) || 'Tidak ada bonus spesifik';
+  const noBonusFallback = t('nav_sosial_budaya_agama.noSpecificBonus');
 
   const selectedRelKey = selectedReligion ? selectedReligion.toLowerCase().replace(/\s+/g, '_') : '';
   const selectedBonusText = selectedReligion
-    ? (t(`nav_sosial_budaya_agama.bonuses.${selectedRelKey}` as any) || RELIGION_BONUSES[selectedReligion] || noBonusFallback)
+    ? t(`nav_sosial_budaya_agama.bonuses.${selectedRelKey}`)
     : '';
 
   return createPortal(
@@ -282,7 +280,7 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
         }}
         onInstantChange={() => handleChange(true)}
         onConfirm={() => handleChange(false)}
-        title={selectedReligion ? (t(`nav_sosial_budaya_agama.religions.${selectedRelKey}` as any) || selectedReligion) : ''}
+        title={selectedReligion ? t(`nav_sosial_budaya_agama.religions.${selectedRelKey}`) : ''}
         icon={selectedReligion ? RELIGION_ICONS[selectedReligion] : <Globe className="w-5 h-5" />}
         bonusText={selectedBonusText}
         cost={RELIGION_CHANGE_COST}
@@ -306,15 +304,15 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                 </div>
                 <div>
                   <h2 className="root-modal-util-6b4648c53a root-modal-util-c2385a463d">
-                    {t('nav_sosial_budaya_agama.title') || 'Agama & Kebebasan Berkeyakinan'}
+                    {t('nav_sosial_budaya_agama.title')}
                   </h2>
                 </div>
               </div>
             </div>
             <div className="root-modal-util-6cfc7e6ab3">
               <MenuInfoButton
-                title={t('nav_sosial_budaya_agama.title') || 'Agama & Kepercayaan'}
-                description={t('nav_sosial_budaya_agama.confirmModal.warningText') || 'Pilih dan kelola agama atau kepercayaan negara, lalu tinjau persebarannya di dunia. Setiap pilihan memiliki bonus tersendiri dan perubahan agama memerlukan biaya serta konfirmasi.'}
+                title={t('nav_sosial_budaya_agama.title')}
+                description={t('nav_sosial_budaya_agama.confirmModal.warningText')}
               />
               <RootModalCloseButton onClick={onClose} />
             </div>
@@ -326,13 +324,13 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                 className="satisfaction-modal-tabs"
                 items={[
                   {
-                    label: t('nav_sosial_budaya_agama.tabCountry') || 'Agama & Kebebasan Berkeyakinan',
+                    label: t('nav_sosial_budaya_agama.tabCountry'),
                     isActive: activeTab === 'agama',
                     onClick: () => setActiveTab('agama'),
                     onPointerDown: () => setActiveTab('agama'),
                   },
                   {
-                    label: t('nav_sosial_budaya_agama.tabWorld') || 'Agama Dunia',
+                    label: t('nav_sosial_budaya_agama.tabWorld'),
                     isActive: activeTab === 'dunia',
                     onClick: () => setActiveTab('dunia'),
                     onPointerDown: () => setActiveTab('dunia'),
@@ -350,7 +348,7 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                     <Star aria-hidden="true" className="root-modal-util-79b40bc7fa" />
                   </div>
                   <h3 className="root-modal-util-9361ef65fc root-modal-util-cdb3e20c19">
-                    {t('nav_sosial_budaya_agama.tabCountry') || 'Pilih Agama Baru'}
+                    {t('nav_sosial_budaya_agama.tabCountry')}
                   </h3>
                   <div className="root-modal-util-d43b1ea5a7" />
                 </div>
@@ -360,8 +358,8 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                     const isSelected = String(selectedReligion || '').toLowerCase() === String(r).toLowerCase();
                     const isScheduled = pendingReligionChange?.toValue.toLowerCase() === r.toLowerCase();
                     const relKey = r.toLowerCase().replace(/\s+/g, '_');
-                    const localizedReligionName = t(`nav_sosial_budaya_agama.religions.${relKey}` as any) || r;
-                    const localizedBonus = t(`nav_sosial_budaya_agama.bonuses.${relKey}` as any) || RELIGION_BONUSES[r] || noBonusFallback;
+                    const localizedReligionName = t(`nav_sosial_budaya_agama.religions.${relKey}`);
+                    const localizedBonus = t(`nav_sosial_budaya_agama.bonuses.${relKey}`) || noBonusFallback;
 
                     return (
                       <div key={r} className="relative">
@@ -397,7 +395,7 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                             {localizedBonus}
                           </p>
                           <span className="text-[10px] font-semibold text-root-accent mt-1">
-                            {t('nav_sosial_budaya_agama.scheduledFinishNotice', { days: SOCIAL_CULTURAL_CHANGE_DELAY_DAYS, date: '' }) || `Waktu perubahan: ${SOCIAL_CULTURAL_CHANGE_DELAY_DAYS} hari (pilihan Ubah)`}
+                            {t('nav_sosial_budaya_agama.scheduledFinishNotice', { days: SOCIAL_CULTURAL_CHANGE_DELAY_DAYS, date: '' })}
                           </span>
                         </div>
                         </button>
@@ -421,12 +419,12 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                     <Globe aria-hidden="true" className="root-modal-util-79b40bc7fa" />
                   </div>
                   <h4 className="root-modal-util-9361ef65fc">
-                    {t('nav_sosial_budaya_agama.tabWorld') || 'Daftar Agama Seluruh Negara'} ({worldReligions.length} {t('nav_sosial_budaya_agama.colCountry') || 'Negara'})
+                    {t('nav_sosial_budaya_agama.tabWorld')} ({worldReligions.length} {t('nav_sosial_budaya_agama.colCountry')})
                   </h4>
                   <div className="root-modal-util-d43b1ea5a7" />
                   {sameReligionCount !== null && (
                     <span className="text-xs font-bold text-root-accent bg-root-accent/10 rounded-full px-2.5 py-1 whitespace-nowrap">
-                      {sameReligionCount}/212 {t('nav_sosial_budaya_agama.currentReligionBadge') || 'seagama'}
+                      {sameReligionCount}/212 {t('nav_sosial_budaya_agama.currentReligionBadge')}
                     </span>
                   )}
                 </div>
@@ -435,9 +433,9 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                     <thead className="bg-[#051111] border-b border-root-accent/20 sticky top-0 z-10">
                       <tr>
                         <th className="px-4 py-3 font-bold text-root-accent uppercase tracking-wider w-12 text-center">No</th>
-                        <th className="px-4 py-3 font-bold text-root-accent uppercase tracking-wider">{t('nav_sosial_budaya_agama.colCountry') || 'Negara'}</th>
+                        <th className="px-4 py-3 font-bold text-root-accent uppercase tracking-wider">{t('nav_sosial_budaya_agama.colCountry')}</th>
                         <th onClick={cycleSortMode} className="px-4 py-3 font-bold text-root-accent uppercase tracking-wider cursor-pointer hover:bg-root-accent/10 transition-colors">
-                          {t('nav_sosial_budaya_agama.colReligion') || 'Agama'}
+                          {t('nav_sosial_budaya_agama.colReligion')}
                           <span className="ml-2 text-[10px] text-root-subtle">
                             {sortMode === "default" && "↕"}
                             {sortMode === "unavailable-last" && "↑↓"}
@@ -453,7 +451,7 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                           item.country.toLowerCase().trim() === countryDetail.country.toLowerCase().trim();
                         const localizedCountry = getLocalizedCountryName(item.country);
                         const relKey = item.religion.toLowerCase().replace(/\s+/g, '_');
-                        const localizedRel = t(`nav_sosial_budaya_agama.religions.${relKey}` as any) || item.religion;
+                        const localizedRel = t(`nav_sosial_budaya_agama.religions.${relKey}`);
                         return (
                           <tr key={idx} className={`transition-colors ${isUserCountry ? 'bg-root-accent/15 hover:bg-root-accent/25 border-l-4 border-l-root-accent' : 'hover:bg-root-accent/5'}`}>
                             <td className={`px-4 py-2.5 text-center font-bold ${isUserCountry ? 'text-root-accent' : 'text-root-subtle'}`}>{idx + 1}</td>
@@ -461,8 +459,8 @@ export default function AgamaModal({ isOpen, onClose, onOpenDebt, countryDetail,
                               {localizedCountry}
                             </td>
                             <td className={`px-4 py-2.5 ${isUserCountry ? 'text-root-accent' : 'text-root-text'}`}>
-                              {item.religion === 'Belum tersedia' ? (
-                                <span className="text-root-subtle italic font-medium">{t('nav_sosial_budaya_agama.noData') || 'Belum tersedia'}</span>
+                              {!item.religion ? (
+                                <span className="text-root-subtle italic font-medium">{t('nav_sosial_budaya_agama.noData')}</span>
                               ) : (
                                 <div className="flex items-center gap-2 font-bold">
                                   {getReligionImage(item.religion) ? (

@@ -152,6 +152,10 @@
     }
   },
   "warResult": {
+    "battleLocationAria": "Pertempuran berlangsung di {location}",
+    "attackerForceCountAria": "Lihat jumlah {force}",
+    "convoyAria": "Konvoi {attacker}",
+    "attackerFallback": "Agresor",
     "defenseWon": "Pertahanan Berhasil!",
     "defenseLost": "Pertahanan Terpukul Kalah!",
     "attackerLost": "Pasukan Terpukul Mundur",

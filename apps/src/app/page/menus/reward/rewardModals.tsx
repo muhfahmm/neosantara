@@ -14,22 +14,34 @@ import {
   PRODUCTION_BAN_CATEGORIES,
 } from '../../navigasi_menu/2_navigasi_bawah/7_geopolitik/1_PBB/1_resolusi_PBB/logic/productionBanCatalog';
 
+type ProductionCategoryId = (typeof PRODUCTION_BAN_CATEGORIES)[number]['id'];
+
 const DAILY_REWARD_AMOUNTS = [10_000, 15_000, 20_000, 25_000] as const;
 const REWARD_DAYS = 7;
 const REWARD_STORAGE_KEY = 'dailyRewardData';
 const REWARD_STORAGE_VERSION = 2;
+const REWARD_CATEGORY_TRANSLATION_KEYS: Record<ProductionCategoryId, string> = {
+  mineral: 'mineralEnergy',
+  manufaktur: 'manufacturing',
+  peternakan: 'livestock',
+  agrikultur: 'agriculture',
+  perikanan: 'fisheries',
+  'olahan pangan': 'processedFood',
+};
 const REWARD_PRODUCTS = PRODUCTION_BAN_CATEGORIES.flatMap(category =>
   category.products.map(resourceKey => ({
     resourceKey,
-    categoryLabel: category.label,
+    categoryId: category.id,
   }))
 );
 
 interface DailySdaReward {
   resourceKey: string;
-  categoryLabel: string;
+  categoryId: ProductionCategoryId;
   amount: number;
 }
+
+type RewardTranslator = (key: string, params?: Record<string, string | number>) => string;
 
 const shuffle = <T,>(items: T[]): T[] => {
   const shuffled = [...items];
@@ -143,9 +155,13 @@ const deriveRewardStatus = (
   return { day: 1, claimed: false };
 };
 
-function getLocalizedRewardItem(resourceKey: string, t: (key: string, params?: any) => string): string {
+function getLocalizedRewardItem(resourceKey: string, t: RewardTranslator): string {
   const tr = t(`side_reward.items.${resourceKey}`);
   return (tr && tr !== `side_reward.items.${resourceKey}`) ? tr : formatProductionProductName(resourceKey);
+}
+
+function getLocalizedRewardCategory(categoryId: ProductionCategoryId, t: RewardTranslator): string {
+  return t(`side_reward.categories.${REWARD_CATEGORY_TRANSLATION_KEYS[categoryId]}`);
 }
 
 // ----------------------------------------------------------------------
@@ -181,7 +197,7 @@ export default function TopRightGiftIcon({
   onClaimReward,
   isMenuButtonHidden = false,
 }: TopRightGiftIconProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [currentDay, setCurrentDay] = useState<number>(1);
   const [claimedToday, setClaimedToday] = useState<boolean>(false);
   const [lastClaimDate, setLastClaimDate] = useState<string | null>(null);
@@ -345,8 +361,12 @@ export default function TopRightGiftIcon({
 
     // Tampilkan modal feedback (menggantikan alert)
     setFeedbackModal({
-      title: 'Hadiah Diklaim!',
-      message: `Anda mendapatkan ${reward.amount.toLocaleString('id-ID', { maximumFractionDigits: 2 })} ${getLocalizedRewardItem(reward.resourceKey, t)} dari sektor ${reward.categoryLabel}.`,
+      title: t('side_reward.claimSuccessTitle'),
+      message: t('side_reward.claimSuccessMessage', {
+        amount: reward.amount.toLocaleString(language, { maximumFractionDigits: 2 }),
+        item: getLocalizedRewardItem(reward.resourceKey, t),
+        category: getLocalizedRewardCategory(reward.categoryId, t),
+      }),
       variant: 'success',
     });
   };
@@ -360,7 +380,7 @@ export default function TopRightGiftIcon({
         {mounted && !isMenuButtonHidden && createPortal(
           <button
             onClick={onClick}
-            aria-label="Hadiah - Bonus dan Reward"
+            aria-label={t('side_reward.buttonAriaLabel')}
             style={{
               top: isMobile ? 'calc(var(--safe-top) + var(--navbar-h) + 0.5rem)' : undefined,
               right: isMobile ? 'calc(var(--safe-right) + 0.5rem)' : undefined,
@@ -404,7 +424,7 @@ export default function TopRightGiftIcon({
       {mounted && !isMenuButtonHidden && createPortal(
         <button
           onClick={onClick}
-          aria-label="Hadiah - Bonus dan Reward"
+          aria-label={t('side_reward.buttonAriaLabel')}
           className="side-floating-btn side-btn-reward"
         >
           <Image loading="eager" decoding="sync" unoptimized
@@ -554,7 +574,7 @@ export default function TopRightGiftIcon({
                   type="button"
                   className="px-4 py-1.5 bg-root-accent hover:bg-root-accent/80 text-root-canvas rounded-lg font-black text-xs uppercase tracking-wider cursor-pointer transition-all"
                 >
-                  Mengerti
+                  {t('common.understand')}
                 </button>
               ) : (
                 <>
@@ -570,7 +590,7 @@ export default function TopRightGiftIcon({
                     type="button"
                     className="px-4 py-1.5 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/50 rounded-lg text-rose-400 font-black text-xs uppercase tracking-wider cursor-pointer transition-all"
                   >
-                    {feedbackModal.confirmLabel ?? 'Konfirmasi'}
+                    {feedbackModal.confirmLabel ?? t('common.confirm')}
                   </button>
                 </>
               )}

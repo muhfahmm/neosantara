@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 import { queryDb } from '@/lib/db';
 import { getTempatWisataFallback } from '@/lib/tempatWisataFallback';
 import { COUNTRIES_DATA } from '@/app/page/map_system/map-data';
@@ -588,7 +589,7 @@ export async function GET(request: Request) {
 
 export async function PATCH() {
   return NextResponse.json(
-    { error: 'Profil default negara bersifat hanya-baca. Simpan perubahan agama atau ideologi pada data permainan.' },
+    createApiErrorPayload(API_ERROR_CODES.countryProfileReadOnly),
     { status: 405 }
   );
 }

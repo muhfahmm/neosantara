@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { requireUser } from '@/lib/serverAuth';
 import { FirebaseRequestAuthError } from '@/lib/firebaseAdmin';
 import { claimNeoFromWalletAtomically } from '@/lib/shopDb';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 
 const ClaimNeoSchema = z
   .object({
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
     const parsed = ClaimNeoSchema.safeParse(rawBody);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || 'Permintaan pencairan NEO tidak valid.' },
+        createApiErrorPayload(API_ERROR_CODES.neoClaimRequestInvalid),
         { status: 400, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
     if (result.insufficientBalance) {
       return NextResponse.json(
         {
-          error: 'Saldo NEO di Dompet Akun tidak mencukupi.',
+          ...createApiErrorPayload(API_ERROR_CODES.neoBalanceInsufficient),
           wallet: {
             uid: result.wallet.uid,
             neo: result.wallet.neo,
@@ -48,14 +49,14 @@ export async function POST(request: Request) {
 
     if (result.amountMismatch) {
       return NextResponse.json(
-        { error: 'Claim ID sudah digunakan untuk nominal berbeda.' },
+        createApiErrorPayload(API_ERROR_CODES.neoClaimConflict),
         { status: 409, headers: { 'Cache-Control': 'no-store' } },
       );
     }
 
     if (!result.ok) {
       return NextResponse.json(
-        { error: 'Claim ID tidak valid.' },
+        createApiErrorPayload(API_ERROR_CODES.neoClaimIdInvalid),
         { status: 403, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -82,7 +83,7 @@ export async function POST(request: Request) {
       );
     }
     return NextResponse.json(
-      { error: 'Gagal mencairkan NEO ke Kas Negara.' },
+      createApiErrorPayload(API_ERROR_CODES.neoClaimFailed),
       { status: 500, headers: { 'Cache-Control': 'no-store' } },
     );
   }

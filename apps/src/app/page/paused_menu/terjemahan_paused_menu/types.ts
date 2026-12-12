@@ -55,15 +55,7 @@ import type idTutorial from './id/tutorial/tutorial.json';
 
 export type TextDirection = 'ltr' | 'rtl';
 
-export type LanguageCode =
-  | 'id'
-  | 'en'
-  | 'zh-CN'
-  | 'es'
-  | 'de'
-  | 'ja'
-  | 'ko'
-  | 'ar';
+export type LanguageCode = 'id';
 
 export interface LanguageMeta {
   code: LanguageCode;
@@ -75,13 +67,6 @@ export interface LanguageMeta {
 
 export const SUPPORTED_LANGUAGES: readonly LanguageMeta[] = [
   { code: 'id', nativeName: 'Bahasa Indonesia', nameEn: 'Indonesian', flagCode: 'id', dir: 'ltr' },
-  { code: 'en', nativeName: 'English', nameEn: 'English', flagCode: 'gb', dir: 'ltr' },
-  { code: 'zh-CN', nativeName: '简体中文', nameEn: 'Simplified Chinese', flagCode: 'cn', dir: 'ltr' },
-  { code: 'es', nativeName: 'Español', nameEn: 'Spanish', flagCode: 'es', dir: 'ltr' },
-  { code: 'de', nativeName: 'Deutsch', nameEn: 'German', flagCode: 'de', dir: 'ltr' },
-  { code: 'ja', nativeName: '日本語', nameEn: 'Japanese', flagCode: 'jp', dir: 'ltr' },
-  { code: 'ko', nativeName: '한국어', nameEn: 'Korean', flagCode: 'kr', dir: 'ltr' },
-  { code: 'ar', nativeName: 'العربية', nameEn: 'Arabic', flagCode: 'sa', dir: 'rtl' },
 ] as const;
 
 export const DEFAULT_LANGUAGE: LanguageCode = 'id';

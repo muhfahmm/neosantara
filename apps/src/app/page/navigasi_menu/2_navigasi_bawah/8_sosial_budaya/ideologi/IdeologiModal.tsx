@@ -50,18 +50,6 @@ const getIdeologyImage = (ideologyName: string) => {
     : null;
 };
 
-const IDEOLOGY_BONUSES: Record<string, string> = {
-  'Demokrasi': 'Penerimaan Pajak: +10%',
-  'Monarki': 'Kekuatan Militer: 15%',
-  'Kapitalisme': 'Penerimaan Pajak: +50%',
-  'Sosialisme': 'Bonus ke Tingkat kelahiran: +10%',
-  'Komunisme': 'Produksi Semua Lini: +10%',
-  'Nasionalisme': 'Produksi Pangan: +10%',
-  'Konservatisme': 'Penerimaan Pajak: +5%',
-  'Liberalisme': 'Penerimaan Pajak: +25%',
-  'Otoritarianisme': 'Kekuatan Militer: +25%',
-};
-
 const IDEOLOGY_ICONS: Record<string, React.ReactNode> = {
   'Demokrasi': <Vote className="w-5 h-5" />,
   'Monarki': <Crown className="w-5 h-5" />,
@@ -75,7 +63,7 @@ const IDEOLOGY_ICONS: Record<string, React.ReactNode> = {
 };
 
 export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDetail, setCountryDetail, onNotification }: ModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState<"ideologi" | "dunia">("ideologi");
   const [selectedIdeology, setSelectedIdeology] = useState<string | null>(null);
@@ -136,7 +124,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
           return { country: c.country, ideology: countryDetail.ideology };
         }
         const profileIdeology = profileLookup.get(countryNameLower);
-        return { country: c.country, ideology: profileIdeology || 'Belum tersedia' };
+        return { country: c.country, ideology: profileIdeology || '' };
       });
     setWorldIdeologies(data);
   }, [isOpen, countryDetail, countryProfiles]);
@@ -144,8 +132,8 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
   const sortedWorldIdeologies = useMemo(() => {
     if (sortMode === "default") return worldIdeologies;
     return [...worldIdeologies].sort((a, b) => {
-      const aUnav = a.ideology === 'Belum tersedia';
-      const bUnav = b.ideology === 'Belum tersedia';
+      const aUnav = !a.ideology;
+      const bUnav = !b.ideology;
 
       if (sortMode === "unavailable-last") {
         if (aUnav && !bUnav) return 1;
@@ -171,12 +159,11 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
     item.country.toLowerCase().trim() === countryDetail?.country?.toLowerCase().trim()
   );
   const userIdeology = userCountry?.ideology || countryDetail?.ideology;
-  const sameIdeologyCount = userIdeology && userIdeology !== "Belum tersedia" && worldIdeologies.length > 0
+  const sameIdeologyCount = userIdeology && worldIdeologies.length > 0
     ? worldIdeologies.filter((item) =>
       item.ideology.toLowerCase().trim() === userIdeology.toLowerCase().trim()
     ).length
     : null;
-  const ideology = countryDetail?.ideology || "Demokratis Pancasila";
   const anggaran = Number(countryDetail?.anggaran) || 0;
   const pendingSocialChanges: PendingSocialCulturalChange[] = Array.isArray(countryDetail?.pending_social_cultural_changes)
     ? countryDetail.pending_social_cultural_changes.filter(isPendingSocialCulturalChange)
@@ -195,7 +182,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
       : [];
     const canceledPendingChange = isInstant && pendingChanges.some((change) => change.type === 'ideology');
     if (!isInstant && pendingChanges.some((change) => change.type === 'ideology')) {
-      setFeedback("Perubahan ideologi lain masih menunggu penyelesaian. Tunggu hingga selesai sebelum menjadwalkan perubahan baru.");
+      setFeedback(t('nav_sosial_budaya_ideologi.feedback.pendingChange'));
       setIsConfirmOpen(false);
       return;
     }
@@ -215,7 +202,8 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
       try {
         scheduledChange = createPendingSocialCulturalChange('ideology', oldIdeology, selectedIdeology, dateStr);
       } catch (error) {
-        setFeedback(error instanceof Error ? error.message : "Tanggal perubahan ideologi tidak valid.");
+        console.error('Failed to schedule ideology change:', error);
+        setFeedback(t('nav_sosial_budaya_ideologi.feedback.invalidDate'));
         setIsConfirmOpen(false);
         setIsSaving(false);
         return;
@@ -245,8 +233,17 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
         ...(notification ? { pending_notifications: [notification, ...currentNotifications] } : {}),
         ...(scheduledChange || isInstant ? { pending_social_cultural_changes: nextPendingChanges } : {}),
         message: isInstant
-          ? `Ideologi negara langsung diubah ke ${selectedIdeology}.${canceledPendingChange ? ' Jadwal perubahan sebelumnya dibatalkan.' : ''} Biaya perubahan ${IDEOLOGY_CHANGE_COST.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO.`
-          : `Perubahan ideologi ke ${selectedIdeology} dijadwalkan dalam ${SOCIAL_CULTURAL_CHANGE_DELAY_DAYS} hari. Biaya ${IDEOLOGY_CHANGE_COST.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO telah dipotong.`,
+          ? t(canceledPendingChange
+            ? 'nav_sosial_budaya_ideologi.changeMessages.instantCanceled'
+            : 'nav_sosial_budaya_ideologi.changeMessages.instant', {
+              ideology: selectedIdeology,
+              cost: IDEOLOGY_CHANGE_COST.toLocaleString(language, { maximumFractionDigits: 2 }),
+            })
+          : t('nav_sosial_budaya_ideologi.changeMessages.scheduled', {
+            ideology: selectedIdeology,
+            days: SOCIAL_CULTURAL_CHANGE_DELAY_DAYS,
+            cost: IDEOLOGY_CHANGE_COST.toLocaleString(language, { maximumFractionDigits: 2 }),
+          }),
       };
     });
     if (setCountryDetail && isInstant) {
@@ -257,16 +254,16 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
     setIsSaving(false);
   };
 
-  const noBonusFallback = t('nav_sosial_budaya_ideologi.noSpecificBonus' as any) || 'Tidak ada bonus spesifik';
+  const noBonusFallback = t('nav_sosial_budaya_ideologi.noSpecificBonus');
 
   const selectedIdeoKey = selectedIdeology ? selectedIdeology.toLowerCase().replace(/\s+/g, '_') : '';
   const selectedBonusText = selectedIdeology
-    ? (t(`nav_sosial_budaya_ideologi.bonuses.${selectedIdeoKey}` as any) || IDEOLOGY_BONUSES[selectedIdeology] || noBonusFallback)
+    ? t(`nav_sosial_budaya_ideologi.bonuses.${selectedIdeoKey}`)
     : '';
 
   const infoTargetKey = infoTarget ? infoTarget.toLowerCase().replace(/\s+/g, '_') : '';
   const infoTargetBonusText = infoTarget
-    ? (t(`nav_sosial_budaya_ideologi.bonuses.${infoTargetKey}` as any) || IDEOLOGY_BONUSES[infoTarget] || noBonusFallback)
+    ? t(`nav_sosial_budaya_ideologi.bonuses.${infoTargetKey}`)
     : '';
 
   return createPortal(
@@ -277,7 +274,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
         onClose={() => setIsConfirmOpen(false)}
         onInstantChange={() => handleChange(true)}
         onConfirm={() => handleChange(false)}
-        title={selectedIdeology ? (t(`nav_sosial_budaya_ideologi.ideologies.${selectedIdeoKey}` as any) || selectedIdeology) : ''}
+        title={selectedIdeology ? t(`nav_sosial_budaya_ideologi.ideologies.${selectedIdeoKey}`) : ''}
         icon={selectedIdeology ? IDEOLOGY_ICONS[selectedIdeology] : <Shield className="w-5 h-5" />}
         bonusText={selectedBonusText}
         cost={IDEOLOGY_CHANGE_COST}
@@ -292,7 +289,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
       <IdeologiInfoModal
         isOpen={Boolean(infoTarget)}
         onClose={() => setInfoTarget(null)}
-        title={infoTarget || ''}
+        title={infoTarget ? t(`nav_sosial_budaya_ideologi.ideologies.${infoTargetKey}`) : ''}
         icon={infoTarget ? IDEOLOGY_ICONS[infoTarget] : <Shield className="w-5 h-5" />}
         bonusText={infoTargetBonusText}
       />
@@ -307,15 +304,15 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                 </div>
                 <div>
                   <h2 className="root-modal-util-6b4648c53a root-modal-util-c2385a463d">
-                    {t('nav_sosial_budaya_ideologi.title') || 'Ideologi Dasar Kedaulatan'}
+                    {t('nav_sosial_budaya_ideologi.title')}
                   </h2>
                 </div>
               </div>
             </div>
             <div className="root-modal-util-6cfc7e6ab3">
               <MenuInfoButton
-                title={t('nav_sosial_budaya_ideologi.title') || 'Ideologi Negara'}
-                description={t('nav_sosial_budaya_ideologi.confirmModal.warningText') || 'Tentukan ideologi yang menjadi dasar kebijakan dan kedaulatan negara. Tiap ideologi memberikan efek berbeda; tinjau bonusnya sebelum melakukan perubahan yang membutuhkan anggaran dan konfirmasi.'}
+                title={t('nav_sosial_budaya_ideologi.title')}
+                description={t('nav_sosial_budaya_ideologi.confirmModal.warningText')}
               />
               <RootModalCloseButton onClick={onClose} />
             </div>
@@ -327,13 +324,13 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                 className="satisfaction-modal-tabs"
                 items={[
                   {
-                    label: t('nav_sosial_budaya_ideologi.tabCountry') || 'Ideologi & Kedaulatan',
+                    label: t('nav_sosial_budaya_ideologi.tabCountry'),
                     isActive: activeTab === 'ideologi',
                     onClick: () => setActiveTab('ideologi'),
                     onPointerDown: () => setActiveTab('ideologi'),
                   },
                   {
-                    label: t('nav_sosial_budaya_ideologi.tabWorld') || 'Ideologi Dunia',
+                    label: t('nav_sosial_budaya_ideologi.tabWorld'),
                     isActive: activeTab === 'dunia',
                     onClick: () => setActiveTab('dunia'),
                     onPointerDown: () => setActiveTab('dunia'),
@@ -351,7 +348,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                     <Shield aria-hidden="true" className="root-modal-util-79b40bc7fa" />
                   </div>
                   <h3 className="root-modal-util-9361ef65fc root-modal-util-cdb3e20c19">
-                    {t('nav_sosial_budaya_ideologi.tabCountry') || 'Pilih Ideologi Negara'}
+                    {t('nav_sosial_budaya_ideologi.tabCountry')}
                   </h3>
                   <div className="root-modal-util-d43b1ea5a7" />
                 </div>
@@ -361,8 +358,8 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                     const isSelected = String(selectedIdeology || '').toLowerCase() === String(option).toLowerCase();
                     const isScheduled = pendingIdeologyChange?.toValue.toLowerCase() === option.toLowerCase();
                     const ideoKey = option.toLowerCase().replace(/\s+/g, '_');
-                    const localizedIdeo = t(`nav_sosial_budaya_ideologi.ideologies.${ideoKey}` as any) || option;
-                    const localizedBonus = t(`nav_sosial_budaya_ideologi.bonuses.${ideoKey}` as any) || IDEOLOGY_BONUSES[option] || noBonusFallback;
+                    const localizedIdeo = t(`nav_sosial_budaya_ideologi.ideologies.${ideoKey}`);
+                    const localizedBonus = t(`nav_sosial_budaya_ideologi.bonuses.${ideoKey}`) || noBonusFallback;
 
                     return (
                       <div key={option} className="relative">
@@ -386,7 +383,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                             setInfoTarget(option);
                           }}
                           className="absolute top-2.5 right-2.5 p-1 rounded-lg border border-root-accent/20 bg-[#051111] text-root-subtle hover:text-root-accent hover:border-root-accent hover:bg-root-accent/10 transition-all cursor-pointer z-10"
-                          title={`Informasi ${localizedIdeo}`}
+                          title={t('nav_sosial_budaya_ideologi.infoModal.buttonTitle', { ideology: localizedIdeo })}
                         >
                           <Info className="w-3.5 h-3.5" />
                         </button>
@@ -410,7 +407,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                             {localizedBonus}
                           </p>
                           <span className="text-[10px] font-semibold text-root-accent mt-1">
-                            {t('nav_sosial_budaya_ideologi.scheduledFinishNotice', { days: SOCIAL_CULTURAL_CHANGE_DELAY_DAYS, date: '' }) || `Waktu perubahan: ${SOCIAL_CULTURAL_CHANGE_DELAY_DAYS} hari (pilihan Ubah)`}
+                            {t('nav_sosial_budaya_ideologi.scheduledFinishNotice', { days: SOCIAL_CULTURAL_CHANGE_DELAY_DAYS, date: '' })}
                           </span>
                         </div>
                         </div>
@@ -434,12 +431,12 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                     <Globe aria-hidden="true" className="root-modal-util-79b40bc7fa" />
                   </div>
                   <h4 className="root-modal-util-9361ef65fc">
-                    {t('nav_sosial_budaya_ideologi.tabWorld') || 'Daftar Ideologi Seluruh Negara'} ({worldIdeologies.length} {t('nav_sosial_budaya_ideologi.colCountry') || 'Negara'})
+                    {t('nav_sosial_budaya_ideologi.tabWorld')} ({worldIdeologies.length} {t('nav_sosial_budaya_ideologi.colCountry')})
                   </h4>
                   <div className="root-modal-util-d43b1ea5a7" />
                   {sameIdeologyCount !== null && (
                     <span className="text-xs font-bold text-root-accent bg-root-accent/10 rounded-full px-2.5 py-1 whitespace-nowrap">
-                      {sameIdeologyCount}/212 {t('nav_sosial_budaya_ideologi.currentIdeologyBadge') || 'seideologi'}
+                      {sameIdeologyCount}/212 {t('nav_sosial_budaya_ideologi.currentIdeologyBadge')}
                     </span>
                   )}
                 </div>
@@ -448,9 +445,9 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                     <thead className="bg-[#051111] border-b border-root-accent/20 sticky top-0 z-10">
                       <tr>
                         <th className="px-4 py-3 font-bold text-root-accent uppercase tracking-wider w-12 text-center">No</th>
-                        <th className="px-4 py-3 font-bold text-root-accent uppercase tracking-wider">{t('nav_sosial_budaya_ideologi.colCountry') || 'Negara'}</th>
+                        <th className="px-4 py-3 font-bold text-root-accent uppercase tracking-wider">{t('nav_sosial_budaya_ideologi.colCountry')}</th>
                         <th onClick={cycleSortMode} className="px-4 py-3 font-bold text-root-accent uppercase tracking-wider cursor-pointer hover:bg-root-accent/10 transition-colors">
-                          {t('nav_sosial_budaya_ideologi.colIdeology') || 'Ideologi'}
+                          {t('nav_sosial_budaya_ideologi.colIdeology')}
                           <span className="ml-2 text-[10px] text-root-subtle">
                             {sortMode === "default" && "↕"}
                             {sortMode === "unavailable-last" && "↑↓"}
@@ -466,7 +463,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                           item.country.toLowerCase().trim() === countryDetail.country.toLowerCase().trim();
                         const localizedCountry = getLocalizedCountryName(item.country);
                         const ideoKey = item.ideology.toLowerCase().replace(/\s+/g, '_');
-                        const localizedIdeo = t(`nav_sosial_budaya_ideologi.ideologies.${ideoKey}` as any) || item.ideology;
+                        const localizedIdeo = t(`nav_sosial_budaya_ideologi.ideologies.${ideoKey}`);
                         return (
                           <tr key={idx} className={`transition-colors ${isUserCountry ? 'bg-root-accent/15 hover:bg-root-accent/25 border-l-4 border-l-root-accent' : 'hover:bg-root-accent/5'}`}>
                             <td className={`px-4 py-2.5 text-center font-bold ${isUserCountry ? 'text-root-accent' : 'text-root-subtle'}`}>{idx + 1}</td>
@@ -474,8 +471,8 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
                               {localizedCountry}
                             </td>
                             <td className={`px-4 py-2.5 ${isUserCountry ? 'text-root-accent' : 'text-root-text'}`}>
-                              {item.ideology === 'Belum tersedia' ? (
-                                <span className="text-root-subtle italic font-medium">{t('nav_sosial_budaya_ideologi.noData') || 'Belum tersedia'}</span>
+                              {!item.ideology ? (
+                                <span className="text-root-subtle italic font-medium">{t('nav_sosial_budaya_ideologi.noData')}</span>
                               ) : (
                                 <div className="flex items-center gap-2 font-bold">
                                   {getIdeologyImage(item.ideology) ? (

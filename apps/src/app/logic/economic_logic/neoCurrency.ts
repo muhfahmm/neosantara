@@ -8,7 +8,7 @@ export const roundNeo = (amount: unknown): number => {
         ? Number(amount)
         : Number.NaN;
   if (!Number.isFinite(numericAmount)) {
-    throw new TypeError("Nilai NEO harus berupa angka yang valid.");
+    throw new TypeError("INVALID_NEO_AMOUNT");
   }
   return Math.round(numericAmount);
 };
@@ -33,7 +33,7 @@ export function normalizeCountryFinancialState<T extends Record<string, unknown>
 ): T {
   if (detail === null || detail === undefined) return detail;
   if (!isRecord(detail)) {
-    throw new TypeError("Data keuangan negara harus berupa objek.");
+    throw new TypeError("INVALID_COUNTRY_FINANCIAL_STATE");
   }
 
   const normalized: Record<string, unknown> = { ...detail };

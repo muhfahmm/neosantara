@@ -16,9 +16,10 @@ function lootProvince({
 
   return {
     succeeded: true,
-    message: actualIncrease > 0
-      ? `Penjarahan ${targetCountry} berhasil. Ketegangan meningkat ${actualIncrease} poin.`
-      : `Penjarahan ${targetCountry} tercatat, tetapi ketegangan sudah maksimum.`
+    messageKey: actualIncrease > 0
+      ? 'side_inbox.dynamicNotifications.provinceActions.lootingIncreased'
+      : 'side_inbox.dynamicNotifications.provinceActions.lootingAtMaximum',
+    messageParams: { target: targetCountry, increase: actualIncrease },
   };
 }
 

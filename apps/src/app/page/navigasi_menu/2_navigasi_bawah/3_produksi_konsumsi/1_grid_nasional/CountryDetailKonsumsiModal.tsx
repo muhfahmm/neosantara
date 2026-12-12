@@ -19,11 +19,11 @@ export default function CountryDetailKonsumsiModal({
   countryData,
   metadata = {},
 }: CountryDetailKonsumsiModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [activeTab, setActiveTab] = useState<"semua" | "produksi" | "tempat_umum" | "hunian" | "pertahanan">("semua");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const countryName = countryData?.name_id || countryData?.name || countryData?.country || "Negara";
+  const countryName = countryData?.name_id || countryData?.name || countryData?.country || t("game.consumptionDetailModal.unknownCountry");
 
   // Utility findMeta
   const findMeta = (key: string) => {
@@ -40,9 +40,9 @@ export default function CountryDetailKonsumsiModal({
 
   // 1. Kalkulasi Sektor Hunian
   const hunianKeys = [
-    { key: "rumah_subsidi", label: "Perumahan Subsidi Rakyat", defaultRate: 0.0009 },
-    { key: "apartemen", label: "Apartemen Modern & High-Rise", defaultRate: 0.0022 },
-    { key: "mansion", label: "Kompleks Mansion Mewah", defaultRate: 0.0055 },
+    { key: "rumah_subsidi", defaultRate: 0.0009 },
+    { key: "apartemen", defaultRate: 0.0022 },
+    { key: "mansion", defaultRate: 0.0055 },
   ];
 
   const hunianBreakdown = hunianKeys.map((item) => {
@@ -52,8 +52,8 @@ export default function CountryDetailKonsumsiModal({
     const total = count * rate;
     return {
       key: item.key,
-      label: item.label,
-      sector: "Hunian & Permukiman",
+      label: t(`game.consumptionDetailModal.facilities.${item.key}`),
+      sector: t("game.consumptionDetailModal.housingSettlement"),
       count,
       rate,
       total,
@@ -64,36 +64,36 @@ export default function CountryDetailKonsumsiModal({
 
   // 2. Kalkulasi Sektor Tempat Umum
   const tempatUmumKeys = [
-    { key: "jalan_raya", label: "Jalan Raya & Tol", sector: "Infrastruktur" },
-    { key: "pelabuhan", label: "Pelabuhan Laut", sector: "Infrastruktur" },
-    { key: "bandara", label: "Bandara Udara", sector: "Infrastruktur" },
-    { key: "stasiun_kereta", label: "Stasiun Kereta Api", sector: "Infrastruktur" },
-    { key: "terminal_bus", label: "Terminal Bus", sector: "Infrastruktur" },
-    { key: "jembatan_nasional", label: "Jembatan Nasional", sector: "Infrastruktur" },
-    { key: "pembangkit_listrik", label: "Jaringan Listrik Publik", sector: "Infrastruktur" },
-    { key: "prasekolah", label: "PAUD & TK", sector: "Pendidikan" },
-    { key: "dasar", label: "Sekolah Dasar (SD)", sector: "Pendidikan" },
-    { key: "menengah", label: "Sekolah Menengah (SMP/SMA)", sector: "Pendidikan" },
-    { key: "universitas", label: "Perguruan Tinggi / Universitas", sector: "Pendidikan" },
-    { key: "laboratorium", label: "Laboratorium Riset", sector: "Pendidikan" },
-    { key: "observatorium", label: "Observatorium Antariksa", sector: "Pendidikan" },
-    { key: "rumah_sakit", label: "Rumah Sakit Umum", sector: "Kesehatan" },
-    { key: "puskesmas", label: "Puskesmas Kecamatan", sector: "Kesehatan" },
-    { key: "klinik", label: "Klinik Pratama", sector: "Kesehatan" },
-    { key: "kantor_polisi", label: "Kantor Polisi", sector: "Hukum & Keamanan" },
-    { key: "pos_polisi", label: "Pos Polisi", sector: "Hukum & Keamanan" },
-    { key: "pengadilan", label: "Gedung Pengadilan", sector: "Hukum & Keamanan" },
-    { key: "pusat_bantuan_hukum", label: "Pusat Bantuan Hukum", sector: "Hukum & Keamanan" },
-    { key: "kejaksaan", label: "Kantor Kejaksaan", sector: "Hukum & Keamanan" },
-    { key: "armada_mobil_polisi", label: "Armada Mobil Polisi", sector: "Hukum & Keamanan" },
-    { key: "akademi_polisi", label: "Akademi Polisi", sector: "Hukum & Keamanan" },
-    { key: "lapas", label: "Lembaga Pemasyarakatan", sector: "Hukum & Keamanan" },
-    { key: "stadion", label: "Stadion Olahraga", sector: "Olahraga & Hiburan" },
-    { key: "kolam_renang", label: "Fasilitas Akuatik", sector: "Olahraga & Hiburan" },
-    { key: "taman_kota", label: "Taman Kota", sector: "Olahraga & Hiburan" },
-    { key: "pasar_tradisional", label: "Pasar Tradisional", sector: "Komersial" },
-    { key: "pusat_perbelanjaan", label: "Pusat Perbelanjaan / Mall", sector: "Komersial" },
-    { key: "hotel", label: "Hotel & Penginapan", sector: "Komersial" },
+    { key: "jalan_raya", sectorKey: "infrastructure" },
+    { key: "pelabuhan", sectorKey: "infrastructure" },
+    { key: "bandara", sectorKey: "infrastructure" },
+    { key: "stasiun_kereta", sectorKey: "infrastructure" },
+    { key: "terminal_bus", sectorKey: "infrastructure" },
+    { key: "jembatan_nasional", sectorKey: "infrastructure" },
+    { key: "pembangkit_listrik", sectorKey: "infrastructure" },
+    { key: "prasekolah", sectorKey: "education" },
+    { key: "dasar", sectorKey: "education" },
+    { key: "menengah", sectorKey: "education" },
+    { key: "universitas", sectorKey: "education" },
+    { key: "laboratorium", sectorKey: "education" },
+    { key: "observatorium", sectorKey: "education" },
+    { key: "rumah_sakit", sectorKey: "health" },
+    { key: "puskesmas", sectorKey: "health" },
+    { key: "klinik", sectorKey: "health" },
+    { key: "kantor_polisi", sectorKey: "lawSecurity" },
+    { key: "pos_polisi", sectorKey: "lawSecurity" },
+    { key: "pengadilan", sectorKey: "lawSecurity" },
+    { key: "pusat_bantuan_hukum", sectorKey: "lawSecurity" },
+    { key: "kejaksaan", sectorKey: "lawSecurity" },
+    { key: "armada_mobil_polisi", sectorKey: "lawSecurity" },
+    { key: "akademi_polisi", sectorKey: "lawSecurity" },
+    { key: "lapas", sectorKey: "lawSecurity" },
+    { key: "stadion", sectorKey: "sportsEntertainment" },
+    { key: "kolam_renang", sectorKey: "sportsEntertainment" },
+    { key: "taman_kota", sectorKey: "sportsEntertainment" },
+    { key: "pasar_tradisional", sectorKey: "commercial" },
+    { key: "pusat_perbelanjaan", sectorKey: "commercial" },
+    { key: "hotel", sectorKey: "commercial" },
   ];
 
   const tempatUmumBreakdown = tempatUmumKeys.map((item) => {
@@ -103,8 +103,8 @@ export default function CountryDetailKonsumsiModal({
     const total = count * rate;
     return {
       key: item.key,
-      label: item.label,
-      sector: item.sector,
+      label: t(`game.consumptionDetailModal.facilities.${item.key}`),
+      sector: t(`game.consumptionDetailModal.sectors.${item.sectorKey}`),
       count,
       rate,
       total,
@@ -115,14 +115,14 @@ export default function CountryDetailKonsumsiModal({
 
   // 3. Kalkulasi Sektor Pertahanan & Keamanan
   const pertahananKeys = [
-    { key: "barak", label: "Barak Militer", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "gudang_senjata", label: "Gudang Senjata & Amunisi", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "hangar_tank", label: "Hangar Tank & Kendaraan Tempur", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "pangkalan_udara", label: "Pangkalan Angkatan Udara", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "pangkalan_laut", label: "Pangkalan Angkatan Laut", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "markas_komando", label: "Markas Besar Komando Militer", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "pos_perbatasan", label: "Pos Pengamanan Perbatasan", defaultRate: 0.2, sector: "Militer & Pertahanan" },
-    { key: "sistem_radar", label: "Stasiun Radar Pertahanan Udara", defaultRate: 0.8, sector: "Militer & Pertahanan" },
+    { key: "barak", defaultRate: 0.5 },
+    { key: "gudang_senjata", defaultRate: 0.5 },
+    { key: "hangar_tank", defaultRate: 0.5 },
+    { key: "pangkalan_udara", defaultRate: 0.5 },
+    { key: "pangkalan_laut", defaultRate: 0.5 },
+    { key: "markas_komando", defaultRate: 0.5 },
+    { key: "pos_perbatasan", defaultRate: 0.2 },
+    { key: "sistem_radar", defaultRate: 0.8 },
   ];
 
   const pertahananBreakdown = pertahananKeys.map((item) => {
@@ -135,8 +135,8 @@ export default function CountryDetailKonsumsiModal({
     const total = count * rate;
     return {
       key: item.key,
-      label: item.label,
-      sector: item.sector,
+      label: t(`game.consumptionDetailModal.facilities.${item.key}`),
+      sector: t("game.consumptionDetailModal.sectors.militaryDefense"),
       count,
       rate,
       total,
@@ -167,7 +167,7 @@ export default function CountryDetailKonsumsiModal({
         list.push({
           key: dataKey,
           label,
-          sector: "Produksi & Manufaktur",
+          sector: t("game.consumptionDetailModal.sectors.productionManufacturing"),
           count,
           rate,
           total,
@@ -176,7 +176,7 @@ export default function CountryDetailKonsumsiModal({
     });
 
     return list;
-  }, [countryData, metadata]);
+  }, [countryData, metadata, t]);
 
   const totalProduksiConsumption = produksiBreakdown.reduce((sum, p) => sum + p.total, 0);
 
@@ -239,7 +239,7 @@ export default function CountryDetailKonsumsiModal({
               <div>
                 <p className="text-[9px] font-black uppercase tracking-wider text-rose-400">{t("game.consumptionDetailModal.totalEstimated")}</p>
                 <p className="text-lg sm:text-xl font-black text-rose-400 mt-1 break-words">
-                  {totalAllBreakdownConsumption.toLocaleString("id-ID", { minimumFractionDigits: 0, maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalAllBreakdownConsumption.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">MW</span>
                 </p>
               </div>
               <p className="text-[9px] text-rose-300/70 mt-1.5 font-medium">{t("game.consumptionDetailModal.nationalEnergyLoad")}</p>
@@ -252,7 +252,7 @@ export default function CountryDetailKonsumsiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("game.consumptionDetailModal.productionMining")}</p>
                 </div>
                 <p className="text-base sm:text-lg font-black text-root-accent">
-                  {totalProduksiConsumption.toLocaleString("id-ID", { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalProduksiConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("game.consumptionDetailModal.industryTypes", { count: String(produksiBreakdown.filter(p => p.count > 0).length) })}</p>
@@ -265,7 +265,7 @@ export default function CountryDetailKonsumsiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("game.consumptionDetailModal.publicPlaces")}</p>
                 </div>
                 <p className="text-base sm:text-lg font-black text-root-accent">
-                  {totalTempatUmumConsumption.toLocaleString("id-ID", { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalTempatUmumConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("game.consumptionDetailModal.publicFacilities", { count: String(tempatUmumBreakdown.filter(t => t.count > 0).length) })}</p>
@@ -278,7 +278,7 @@ export default function CountryDetailKonsumsiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("game.consumptionDetailModal.defenseSecurity")}</p>
                 </div>
                 <p className="text-base sm:text-lg font-black text-root-accent">
-                  {totalPertahananConsumption.toLocaleString("id-ID", { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalPertahananConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("game.consumptionDetailModal.basesInfrastructure", { count: String(pertahananBreakdown.filter(p => p.count > 0).length) })}</p>
@@ -291,7 +291,7 @@ export default function CountryDetailKonsumsiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("game.consumptionDetailModal.housingSettlement")}</p>
                 </div>
                 <p className="text-base sm:text-lg font-black text-root-accent">
-                  {totalHunianConsumption.toLocaleString("id-ID", { maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalHunianConsumption.toLocaleString(language, { maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">MW</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("game.consumptionDetailModal.householdLoad")}</p>
@@ -379,7 +379,7 @@ export default function CountryDetailKonsumsiModal({
                         {item.sector}
                       </span>
                       <span className="text-[9px] font-bold px-2 py-0.5 rounded-md bg-root-surface border border-root-accent/20 text-root-accent shrink-0">
-                        {item.count.toLocaleString("id-ID", { maximumFractionDigits: 2 })} unit
+                        {item.count.toLocaleString(language, { maximumFractionDigits: 2 })} {t("game.consumptionDetailModal.unit")}
                       </span>
                     </div>
                     <h4 className="text-xs sm:text-sm font-black text-root-text uppercase tracking-wide leading-snug">
@@ -391,13 +391,13 @@ export default function CountryDetailKonsumsiModal({
                     <div>
                       <p className="text-[9px] text-root-subtle">{t("game.consumptionDetailModal.consumptionPerUnit")}</p>
                       <p className="text-xs font-bold text-root-text">
-                        {item.rate.toLocaleString("id-ID", { maximumFractionDigits: 4 })} MW
+                        {item.rate.toLocaleString(language, { maximumFractionDigits: 4 })} MW
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="text-[9px] text-rose-400 font-bold">{t("game.consumptionDetailModal.totalLoad")}</p>
                       <p className="text-sm font-black text-rose-400">
-                        {item.total.toLocaleString("id-ID", { maximumFractionDigits: 2 })} MW
+                        {item.total.toLocaleString(language, { maximumFractionDigits: 2 })} MW
                       </p>
                     </div>
                   </div>

@@ -35,6 +35,7 @@ import {
   REQUESTED_ATTACK_REQUESTS_CHANGED_EVENT,
 } from './3_operasi_militer/6_minta_serang_negara/requestedInvasionLogic';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
+import { getPlayerCountryIdentity } from '@/app/page/map_system/diplomaticOfferLogic';
 
 // Import 3 komponen terpisah
 import InformasiUmum from "./1_informasi_umum/informasi_umum";
@@ -285,7 +286,11 @@ export function CountryDetailModal({
 
   const recordMilitaryAction = (action: 'serang' | 'spionase' | 'sabotase' | 'kudeta') => {
     const actionDate = currentDate ? new Date(currentDate) : new Date();
-    const attackerCountry = countryDetail?.country || 'Indonesia';
+    const attackerCountry = getPlayerCountryIdentity(countryDetail, '');
+    if (!attackerCountry) {
+      console.error('[CountryDetail] Unable to record operation: player country identity is unavailable');
+      return false;
+    }
     const travelEstimate = estimateTravelTime(attackerCountry, countryName || '', {
       diplomacyKind: action,
     });
@@ -810,7 +815,7 @@ export function CountryDetailModal({
 
   // Hitung Hubungan berdasarkan penyerang jika dianeksasi (re-evaluate saat relationRevision bertambah)
   // Dipanggil sebelum conditional return agar urutan Hooks React selalu konsisten
-  const relationPlayerCountryName = playerCountryName || "Indonesia";
+  const relationPlayerCountryName = getPlayerCountryIdentity(countryDetail, '');
   const relationCountryName = annexedInfo?.attackerCountry || countryName || "";
   const relationValue = useMemo(() => {
     if (!countryName) return 0;

@@ -84,7 +84,7 @@ function CandlestickChart({
         viewBox={`0 0 ${width} ${height}`}
         preserveAspectRatio="xMidYMid meet"
         className="max-w-full"
-        aria-label="Grafik candlestick harga"
+        aria-label={t('navigation_economy_trade.transaction.chartTitle')}
       >
         {[0, 1, 2, 3, 4].map(level => {
           const ratio = level / 4;
@@ -177,7 +177,7 @@ function CandlestickChart({
         viewBox={`0 0 ${width} 42`}
         preserveAspectRatio="none"
         className="max-w-full"
-        aria-label="Volume perdagangan"
+        aria-label={t('navigation_economy_trade.transaction.volume')}
       >
         <text x={padding.left - 7} y="9" textAnchor="end" fontSize="8" fill="#6B8A8A">VOL</text>
         <line x1={padding.left} y1="40" x2={width - padding.right} y2="40" stroke="rgba(0, 255, 170, 0.2)" />

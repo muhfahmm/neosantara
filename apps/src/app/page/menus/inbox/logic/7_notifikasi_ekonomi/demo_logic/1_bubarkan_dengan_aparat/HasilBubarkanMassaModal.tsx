@@ -10,6 +10,8 @@ export interface HasilBubarkanMassaModalProps {
  isOpen: boolean;
  title: string;
  message: string;
+ titleParams?: Record<string, string | number>;
+ messageParams?: Record<string, string | number>;
  type?: 'success' | 'error' | 'info';
  casualties?: number;
  deadCount?: number;
@@ -24,6 +26,8 @@ export default function HasilBubarkanMassaModal({
  isOpen,
  title,
  message,
+ titleParams,
+ messageParams,
  type = 'success',
  casualties = 0,
  deadCount,
@@ -33,12 +37,26 @@ export default function HasilBubarkanMassaModal({
  withinForumDialog = false,
  onClose,
 }: HasilBubarkanMassaModalProps) {
- const { t } = useLanguage();
+ const { t, language } = useLanguage();
  if (typeof window === 'undefined' || !isOpen) return null;
 
  const isError = type === 'error';
  const isKerusuhan = isError;
  const finalDead = deadCount !== undefined ? deadCount : casualties;
+ const translateReportText = (text: string, values?: Record<string, string | number>) => {
+ if (!text.startsWith('side_inbox.')) return text;
+ const params: Record<string, string | number> = { ...values };
+ for (const [paramKey, value] of Object.entries(params)) {
+ if (typeof value === 'number') {
+ params[paramKey] = new Intl.NumberFormat(language).format(value);
+ } else if (typeof value === 'string' && (paramKey.endsWith('Key') || value.startsWith('side_inbox.'))) {
+ const translatedParamKey = paramKey.endsWith('Key') ? paramKey.slice(0, -3) : paramKey;
+ params[translatedParamKey] = t(value);
+ if (translatedParamKey !== paramKey) delete params[paramKey];
+ }
+ }
+ return t(text, params);
+ };
 
  // Warna border dan background disesuaikan dengan konteks (Kerusuhan vs Sukses)
  const borderColor = isKerusuhan ? 'border-rose-500/40' : 'border-root-accent/30';
@@ -73,7 +91,7 @@ export default function HasilBubarkanMassaModal({
  <h3 className={`text-base sm:text-lg font-black uppercase tracking-wide ${
  isKerusuhan ? 'text-rose-400' : 'text-white'
  }`}>
- {title}
+ {translateReportText(title, titleParams)}
  </h3>
  {actionName && (
  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-black/40 border border-root-accent/20 text-root-accent">
@@ -82,7 +100,7 @@ export default function HasilBubarkanMassaModal({
  )}
  </div>
  <p className="text-sm sm:text-base text-[#A0B0B0] leading-relaxed font-medium whitespace-pre-wrap">
- {message}
+ {translateReportText(message, messageParams)}
  </p>
  </div>
 
@@ -102,7 +120,7 @@ export default function HasilBubarkanMassaModal({
  </div>
  <div className="mt-3">
  <p className="text-xl sm:text-2xl font-black text-amber-300">
- {injuredCount.toLocaleString('id-ID')} <span className="text-xs font-semibold text-slate-400">{t('side_inbox.demo.people')}</span>
+ {injuredCount.toLocaleString(language)} <span className="text-xs font-semibold text-slate-400">{t('side_inbox.demo.people')}</span>
  </p>
  <p className="text-[10px] text-amber-400/80 mt-1 font-medium">
  {t('side_inbox.demo.injuryImpact')}
@@ -118,7 +136,7 @@ export default function HasilBubarkanMassaModal({
  </div>
  <div className="mt-3">
  <p className="text-xl sm:text-2xl font-black text-rose-400">
- {finalDead.toLocaleString('id-ID')} <span className="text-xs font-semibold text-slate-400">{t('side_inbox.demo.people')}</span>
+ {finalDead.toLocaleString(language)} <span className="text-xs font-semibold text-slate-400">{t('side_inbox.demo.people')}</span>
  </p>
  <p className="text-[10px] text-rose-400/80 mt-1 font-medium">
  {t('side_inbox.demo.populationImpact')}
@@ -134,7 +152,7 @@ export default function HasilBubarkanMassaModal({
  </div>
  <div className="mt-3">
  <p className="text-xl sm:text-2xl font-black text-root-accent">
- {(remainingMassa !== undefined ? remainingMassa : 0).toLocaleString('id-ID')} <span className="text-xs font-semibold text-slate-400">{t('side_inbox.demo.people')}</span>
+ {(remainingMassa !== undefined ? remainingMassa : 0).toLocaleString(language)} <span className="text-xs font-semibold text-slate-400">{t('side_inbox.demo.people')}</span>
  </p>
  <p className="text-[10px] text-root-accent/70 mt-1 font-medium">
  {t(remainingMassa === 0 ? 'side_inbox.demo.dispersed' : 'side_inbox.demo.stillAtSite')}

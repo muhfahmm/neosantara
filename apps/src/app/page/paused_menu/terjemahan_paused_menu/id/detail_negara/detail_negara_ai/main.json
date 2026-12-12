@@ -191,6 +191,13 @@
     "actionResultFor": "Hasil aksi",
     "for": "untuk",
     "successChance": "Peluang keberhasilan",
+    "validation": {
+      "missingReligion": "Agama negara pemain belum tersedia.",
+      "religionUpdateUnavailable": "Data agama provinsi tidak dapat diperbarui.",
+      "missingIdeology": "Ideologi negara pemain belum tersedia.",
+      "ideologyUpdateUnavailable": "Data ideologi provinsi tidak dapat diperbarui.",
+      "tensionUnavailable": "Data ketegangan provinsi tidak tersedia."
+    },
     "ideologyResultTitle": "Hasil Penanaman Ideologi",
     "ideologyLabel": "Ideologi",
     "missionaryLabel": "Misionaris",
@@ -589,6 +596,10 @@
       "production": "Produksi:",
       "load": "Beban:",
       "totalSupply": "Total Pasokan Pembangkit",
+      "plantVarietyCount": "Dari {count} varian pembangkit energi",
+      "estimatedConsumption": "Konsumsi Terestimasi",
+      "viewDetails": "Lihat Detail",
+      "estimatedConsumptionDescription": "Beban total dari sektor sipil, industri, hunian, dan militer",
       "satisfactionTitle": "Indeks Kepuasan Rakyat (Sektor Listrik)",
       "satisfactionDesc": "Ketersediaan pasokan listrik bagi fasilitas umum, permukiman, dan lini industri negara",
       "activeUnits": "{count} Unit Aktif",
@@ -691,6 +702,14 @@
       "statusActive": "Aktif",
       "statusUnbuilt": "Belum Dibangun",
       "unit": "unit",
+      "unitSuffixes": {
+        "livestock": "peternakan",
+        "field": "lahan",
+        "farm": "kebun",
+        "fleet": "armada",
+        "pond": "tambak",
+        "factory": "pabrik"
+      },
       "subcategories": {
         "peternakan": {
           "title": "Peternakan",
@@ -726,7 +745,560 @@
       "inConstructionCount": "+{count} dalam pembangunan",
       "infantryCapacity": "Pasukan / Kapasitas",
       "infantryUnitLabel": "Pasukan / Kapasitas",
-      "unit": "unit"
+      "unit": "unit",
+      "catalog": {
+        "civilCategories": {
+          "kelistrikan_infra": {
+            "title": "Kelistrikan (Pembangkit)",
+            "description": "Infrastruktur grid pembangkit tenaga listrik nasional"
+          },
+          "mineral_energi": {
+            "title": "Mineral & Energi",
+            "description": "Tambang, pengeboran dan ekstraksi mineral kritis energi"
+          },
+          "manufaktur": {
+            "title": "Manufaktur",
+            "description": "Pabrik peleburan besi, semikonduktor, mesin, dan material dasar"
+          },
+          "peternakan": {
+            "title": "Peternakan",
+            "description": "Sentra pembiakan ternak ruminansia dan unggas nasional"
+          },
+          "agrikultur": {
+            "title": "Agrikultur",
+            "description": "Perkebunan pangan, hortikultura, dan komoditas perkebunan"
+          },
+          "perikanan": {
+            "title": "Perikanan",
+            "description": "Sentra budidaya dan tangkap sumber daya laut & air tawar"
+          },
+          "olahan_pangan": {
+            "title": "Olahan Pangan",
+            "description": "Pabrik pengolahan bahan mentah pangan menjadi komoditas siap saji"
+          },
+          "infrastruktur": {
+            "title": "Infrastruktur",
+            "description": "Jaringan transportasi massal, logistik darat, laut dan udara (8 Jenis Fasilitas)"
+          },
+          "pendidikan": {
+            "title": "Pendidikan",
+            "description": "Lembaga pendidikan berjenjang dan pusat riset inovasi (10 Jenis Fasilitas)"
+          },
+          "kesehatan": {
+            "title": "Kesehatan",
+            "description": "Pusat pelayanan medis dan fasilitas diagnostik kesehatan (3 Jenis Fasilitas)"
+          },
+          "penegakan_hukum": {
+            "title": "Penegakan Hukum",
+            "description": "Sistem peradilan, kepolisian, dan pengayoman hukum (5 Jenis Fasilitas)"
+          },
+          "olahraga_hiburan": {
+            "title": "Olahraga & Hiburan",
+            "description": "Arena pertandingan, gelanggang rekreasi, dan fasilitas seni budaya (10 Jenis Fasilitas)"
+          },
+          "komersial": {
+            "title": "Komersial",
+            "description": "Sentra perdagangan ritel terpadu dan perhotelan (3 Jenis Fasilitas)"
+          },
+          "perumahan": {
+            "title": "Perumahan",
+            "description": "Kawasan pemukiman, apartemen vertikal, dan hunian mewah"
+          }
+        },
+        "civilItems": {
+          "pembangkit_listrik_tenaga_nuklir": {
+            "label": "PLT Nuklir (PLTN)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_air": {
+            "label": "PLT Air (PLTA)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_surya": {
+            "label": "PLT Surya (PLTS)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_uap": {
+            "label": "PLT Uap (PLTU)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_gas": {
+            "label": "PLT Gas (PLTG)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_angin": {
+            "label": "PLT Angin (PLTB)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_panas_bumi": {
+            "label": "PLT Panas Bumi (PLTP)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_hidrogen": {
+            "label": "PLT Hidrogen",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_gelombang_laut": {
+            "label": "PLT Gelombang Laut",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_fusi_nuklir": {
+            "label": "PLT Fusi Nuklir",
+            "unitSuffix": "unit"
+          },
+          "emas": {
+            "label": "Tambang Emas",
+            "unitSuffix": "unit"
+          },
+          "uranium": {
+            "label": "Tambang Uranium",
+            "unitSuffix": "unit"
+          },
+          "batu_bara": {
+            "label": "Tambang Batu Bara",
+            "unitSuffix": "unit"
+          },
+          "minyak_bumi": {
+            "label": "Kilang Minyak Bumi",
+            "unitSuffix": "unit"
+          },
+          "gas_alam": {
+            "label": "Kilang Gas Alam",
+            "unitSuffix": "unit"
+          },
+          "garam": {
+            "label": "Tambang Garam",
+            "unitSuffix": "unit"
+          },
+          "litium": {
+            "label": "Tambang Litium",
+            "unitSuffix": "unit"
+          },
+          "logam_tanah_jarang": {
+            "label": "Logam Tanah Jarang",
+            "unitSuffix": "unit"
+          },
+          "bijih_besi": {
+            "label": "Tambang Bijih Besi",
+            "unitSuffix": "unit"
+          },
+          "pabrik_semikonduktor": {
+            "label": "Pabrik Semikonduktor",
+            "unitSuffix": "unit"
+          },
+          "pabrik_mesin": {
+            "label": "Pabrik Mesin",
+            "unitSuffix": "unit"
+          },
+          "pabrik_besi": {
+            "label": "Pabrik Baja / Besi",
+            "unitSuffix": "unit"
+          },
+          "semen_beton": {
+            "label": "Pabrik Semen & Beton",
+            "unitSuffix": "unit"
+          },
+          "kayu": {
+            "label": "Industri Kayu",
+            "unitSuffix": "unit"
+          },
+          "ayam_unggas": {
+            "label": "Peternakan Ayam Unggas",
+            "unitSuffix": "unit"
+          },
+          "sapi_perah": {
+            "label": "Peternakan Sapi Perah",
+            "unitSuffix": "unit"
+          },
+          "sapi_potong": {
+            "label": "Peternakan Sapi Potong",
+            "unitSuffix": "unit"
+          },
+          "domba_kambing": {
+            "label": "Peternakan Domba & Kambing",
+            "unitSuffix": "unit"
+          },
+          "padi": {
+            "label": "Lahan Padi",
+            "unitSuffix": "unit"
+          },
+          "gandum": {
+            "label": "Lahan Gandum",
+            "unitSuffix": "unit"
+          },
+          "jagung": {
+            "label": "Lahan Jagung",
+            "unitSuffix": "unit"
+          },
+          "sayur": {
+            "label": "Kebun Sayuran",
+            "unitSuffix": "unit"
+          },
+          "umbi": {
+            "label": "Kebun Umbi-umbian",
+            "unitSuffix": "unit"
+          },
+          "kedelai": {
+            "label": "Lahan Kedelai",
+            "unitSuffix": "unit"
+          },
+          "kelapa_sawit": {
+            "label": "Perkebunan Kelapa Sawit",
+            "unitSuffix": "unit"
+          },
+          "kopi": {
+            "label": "Perkebunan Kopi",
+            "unitSuffix": "unit"
+          },
+          "teh": {
+            "label": "Perkebunan Teh",
+            "unitSuffix": "unit"
+          },
+          "kakao": {
+            "label": "Perkebunan Kakao",
+            "unitSuffix": "unit"
+          },
+          "tebu": {
+            "label": "Perkebunan Tebu",
+            "unitSuffix": "unit"
+          },
+          "karet": {
+            "label": "Perkebunan Karet",
+            "unitSuffix": "unit"
+          },
+          "ikan": {
+            "label": "Perikanan Tangkap Laut",
+            "unitSuffix": "unit"
+          },
+          "udang": {
+            "label": "Tambak Udang",
+            "unitSuffix": "unit"
+          },
+          "mutiara": {
+            "label": "Budidaya Mutiara",
+            "unitSuffix": "unit"
+          },
+          "beras": {
+            "label": "Pabrik Pengolahan Beras",
+            "unitSuffix": "unit"
+          },
+          "gula": {
+            "label": "Pabrik Gula",
+            "unitSuffix": "unit"
+          },
+          "roti": {
+            "label": "Pabrik Roti",
+            "unitSuffix": "unit"
+          },
+          "mie_instan": {
+            "label": "Pabrik Mie Instan",
+            "unitSuffix": "unit"
+          },
+          "minyak_goreng": {
+            "label": "Pabrik Minyak Goreng",
+            "unitSuffix": "unit"
+          },
+          "susu": {
+            "label": "Pabrik Pengolahan Susu",
+            "unitSuffix": "unit"
+          },
+          "pengolahan_daging": {
+            "label": "Pabrik Pengolahan Daging",
+            "unitSuffix": "unit"
+          },
+          "air_mineral": {
+            "label": "Pabrik Air Mineral",
+            "unitSuffix": "unit"
+          },
+          "jalur_sepeda": {
+            "label": "Jalur Sepeda",
+            "unitSuffix": "fasilitas"
+          },
+          "jalan_raya": {
+            "label": "Jalan Raya Nasional",
+            "unitSuffix": "fasilitas"
+          },
+          "terminal_bus": {
+            "label": "Terminal Bus",
+            "unitSuffix": "fasilitas"
+          },
+          "stasiun_kereta_api": {
+            "label": "Stasiun Kereta Api",
+            "unitSuffix": "fasilitas"
+          },
+          "kereta_bawah_tanah": {
+            "label": "Kereta Bawah Tanah (MRT)",
+            "unitSuffix": "fasilitas"
+          },
+          "pelabuhan": {
+            "label": "Pelabuhan Internasional",
+            "unitSuffix": "fasilitas"
+          },
+          "bandara": {
+            "label": "Bandara Internasional",
+            "unitSuffix": "fasilitas"
+          },
+          "helipad": {
+            "label": "Helipad Taktis",
+            "unitSuffix": "fasilitas"
+          },
+          "prasekolah": {
+            "label": "Prasekolah / PAUD",
+            "unitSuffix": "gedung"
+          },
+          "dasar": {
+            "label": "Sekolah Dasar",
+            "unitSuffix": "gedung"
+          },
+          "menengah": {
+            "label": "Sekolah Menengah Pertama",
+            "unitSuffix": "gedung"
+          },
+          "lanjutan": {
+            "label": "Sekolah Menengah Atas",
+            "unitSuffix": "gedung"
+          },
+          "universitas": {
+            "label": "Universitas",
+            "unitSuffix": "kampus"
+          },
+          "lembaga_pendidikan": {
+            "label": "Lembaga Pendidikan Vokasi",
+            "unitSuffix": "gedung"
+          },
+          "laboratorium": {
+            "label": "Laboratorium Sains",
+            "unitSuffix": "fasilitas"
+          },
+          "observatorium": {
+            "label": "Observatorium Astronomi",
+            "unitSuffix": "fasilitas"
+          },
+          "pusat_penelitian": {
+            "label": "Pusat Penelitian Nasional",
+            "unitSuffix": "fasilitas"
+          },
+          "pusat_pengembangan": {
+            "label": "Pusat Riset & Pengembangan",
+            "unitSuffix": "fasilitas"
+          },
+          "rumah_sakit_besar": {
+            "label": "Rumah Sakit Besar (Pusat)",
+            "unitSuffix": "gedung"
+          },
+          "rumah_sakit_kecil": {
+            "label": "Rumah Sakit Daerah / Klinik",
+            "unitSuffix": "gedung"
+          },
+          "pusat_diagnostik": {
+            "label": "Pusat Diagnostik Medis",
+            "unitSuffix": "fasilitas"
+          },
+          "pusat_bantuan_hukum": {
+            "label": "Pusat Bantuan Hukum",
+            "unitSuffix": "kantor"
+          },
+          "pengadilan": {
+            "label": "Gedung Pengadilan",
+            "unitSuffix": "kantor"
+          },
+          "kejaksaan": {
+            "label": "Gedung Kejaksaan",
+            "unitSuffix": "kantor"
+          },
+          "pos_polisi": {
+            "label": "Pos & Markas Polisi",
+            "unitSuffix": "pos"
+          },
+          "akademi_polisi": {
+            "label": "Akademi Kepolisian",
+            "unitSuffix": "kampus"
+          },
+          "kolam_renang": {
+            "label": "Kolam Renang Akuatik",
+            "unitSuffix": "kompleks"
+          },
+          "sirkuit_balap": {
+            "label": "Sirkuit Balap Internasional",
+            "unitSuffix": "sirkuit"
+          },
+          "stadion": {
+            "label": "Stadion Olahraga",
+            "unitSuffix": "stadion"
+          },
+          "stadion_internasional": {
+            "label": "Stadion Internasional",
+            "unitSuffix": "stadion"
+          },
+          "gym": {
+            "label": "Pusat Kebugaran / Gym",
+            "unitSuffix": "pusat"
+          },
+          "golf": {
+            "label": "Lapangan Golf Eksklusif",
+            "unitSuffix": "lapangan"
+          },
+          "esports": {
+            "label": "Arena Esports",
+            "unitSuffix": "arena"
+          },
+          "gokart": {
+            "label": "Sirkuit Gokart",
+            "unitSuffix": "arena"
+          },
+          "bioskop": {
+            "label": "Gedung Bioskop Modern",
+            "unitSuffix": "gedung"
+          },
+          "teater": {
+            "label": "Gedung Teater & Seni",
+            "unitSuffix": "gedung"
+          },
+          "mall": {
+            "label": "Pusat Perbelanjaan (Mall)",
+            "unitSuffix": "mall"
+          },
+          "hotel": {
+            "label": "Hotel & Resor Komersial",
+            "unitSuffix": "hotel"
+          },
+          "pusat_grosir_tekstil": {
+            "label": "Pusat Grosir Tekstil",
+            "unitSuffix": "kompleks"
+          },
+          "rumah_subsidi": {
+            "label": "Perumahan Subsidi",
+            "unitSuffix": "unit",
+            "defaultUnit": "Kapasitas 5 jiwa/unit"
+          },
+          "apartemen": {
+            "label": "Apartemen Vertikal",
+            "unitSuffix": "gedung",
+            "defaultUnit": "Kapasitas 6.000 jiwa/tower"
+          },
+          "mansion": {
+            "label": "Kawasan Mansion Mewah",
+            "unitSuffix": "unit",
+            "defaultUnit": "Kapasitas 10 jiwa/mansion"
+          }
+        },
+        "militaryUnits": {
+          "barak": {
+            "label": "Pasukan Infanteri",
+            "unitLabel": "Pasukan / Kapasitas"
+          },
+          "tank_tempur_utama": {
+            "label": "Tank Tempur Utama",
+            "unitLabel": "unit"
+          },
+          "apc_ifv": {
+            "label": "APC / IFV",
+            "unitLabel": "unit"
+          },
+          "artileri_berat": {
+            "label": "Artileri Berat",
+            "unitLabel": "unit"
+          },
+          "sistem_peluncur_roket": {
+            "label": "Sistem Peluncur Roket",
+            "unitLabel": "unit"
+          },
+          "pertahanan_udara_mobile": {
+            "label": "Pertahanan Udara Mobile",
+            "unitLabel": "unit"
+          },
+          "kendaraan_taktis": {
+            "label": "Kendaraan Taktis",
+            "unitLabel": "unit"
+          },
+          "kapal_induk": {
+            "label": "Kapal Induk",
+            "unitLabel": "unit"
+          },
+          "kapal_induk_nuklir": {
+            "label": "Kapal Induk Nuklir",
+            "unitLabel": "unit"
+          },
+          "kapal_destroyer": {
+            "label": "Kapal Destroyer",
+            "unitLabel": "unit"
+          },
+          "kapal_korvet": {
+            "label": "Kapal Korvet",
+            "unitLabel": "unit"
+          },
+          "kapal_selam_nuklir": {
+            "label": "Kapal Selam Nuklir",
+            "unitLabel": "unit"
+          },
+          "kapal_selam_regular": {
+            "label": "Kapal Selam Reguler",
+            "unitLabel": "unit"
+          },
+          "kapal_ranjau": {
+            "label": "Kapal Ranjau",
+            "unitLabel": "unit"
+          },
+          "kapal_logistik": {
+            "label": "Kapal Logistik",
+            "unitLabel": "unit"
+          },
+          "jet_tempur_siluman": {
+            "label": "Jet Tempur Siluman",
+            "unitLabel": "unit"
+          },
+          "jet_tempur_interceptor": {
+            "label": "Jet Tempur Interceptor",
+            "unitLabel": "unit"
+          },
+          "pesawat_pengebom": {
+            "label": "Pesawat Pengebom",
+            "unitLabel": "unit"
+          },
+          "helikopter_serang": {
+            "label": "Helikopter Serang",
+            "unitLabel": "unit"
+          },
+          "pesawat_pengintai": {
+            "label": "Pesawat Pengintai",
+            "unitLabel": "unit"
+          },
+          "drone_intai_uav": {
+            "label": "Drone Intai UAV",
+            "unitLabel": "unit"
+          },
+          "drone_kamikaze": {
+            "label": "Drone Kamikaze",
+            "unitLabel": "unit"
+          },
+          "pesawat_angkut": {
+            "label": "Pesawat Angkut",
+            "unitLabel": "unit"
+          }
+        },
+        "militaryInfrastructures": {
+          "barak": {
+            "label": "Barak Militer",
+            "supportedUnitsLabel": "Pasukan Infanteri"
+          },
+          "gudang_senjata": {
+            "label": "Gudang Senjata",
+            "supportedUnitsLabel": "Unit Persenjataan"
+          },
+          "hangar_tank": {
+            "label": "Hangar Tank",
+            "supportedUnitsLabel": "Unit Kendaraan Tempur Lapis Baja"
+          },
+          "pangkalan_udara": {
+            "label": "Pangkalan Udara",
+            "supportedUnitsLabel": "Unit Armada Udara"
+          },
+          "pangkalan_laut": {
+            "label": "Pangkalan Laut",
+            "supportedUnitsLabel": "Unit Kapal Perang"
+          }
+        }
+      }
     }
   }
 }

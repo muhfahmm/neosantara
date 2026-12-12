@@ -48,7 +48,12 @@ function enforceProvinceTax({
 
   return {
     succeeded: true,
-    message: `Pajak berhasil diberlakukan di ${targetCountry}. Anggaran bertambah ${taxRevenue.toLocaleString()} (3% anggaran provinsi) dan netto kas negara naik ${netBalanceIncrease.toLocaleString()} (3% netto kas positif provinsi).`
+    messageKey: 'side_inbox.dynamicNotifications.provinceActions.taxSucceeded',
+    messageParams: {
+      target: targetCountry,
+      taxRevenue: taxRevenue.toLocaleString(),
+      netBalanceIncrease: netBalanceIncrease.toLocaleString(),
+    },
   };
 }
 

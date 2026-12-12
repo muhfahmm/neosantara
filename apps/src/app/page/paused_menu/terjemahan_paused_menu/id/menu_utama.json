@@ -23,6 +23,28 @@
   "exit_sub": "AKHIRI SESI",
   "settings_coming_soon": "Fitur pengaturan segera hadir!",
   "continue_modal_title": "LANJUTKAN SIMULASI",
+  "continue_auth": {
+    "load_error": "GAGAL MEMUAT PERMAINAN",
+    "cloud_save_title": "Akses Cloud Save",
+    "cloud_save_description": "Silakan login dengan akun Google Anda terlebih dahulu untuk membaca dan memuat file save permainan dari cloud.",
+    "connecting": "MENGHUBUNGKAN...",
+    "login_google": "Login dengan Google",
+    "login_error": "Gagal melakukan login dengan Google.",
+    "back_to_menu": "Kembali ke Menu Utama"
+  },
+  "auth": {
+    "checking_session": "MEMERIKSA SESI...",
+    "load_saves_failed": "Gagal memuat save file.",
+    "invalid_saves_response": "Respons daftar save tidak valid.",
+    "load_save_failed": "Gagal membuka save game.",
+    "account": "Akun",
+    "commander": "Komandan",
+    "connected": "Terhubung",
+    "connected_google": "TERHUBUNG (GOOGLE)",
+    "sign_out_confirm": "Keluar dari akun Google ini?",
+    "sign_out": "Keluar Akun",
+    "not_signed_in": "BELUM LOGIN (FITUR CLOUD SAVE TERKUNCI)"
+  },
   "loading_saves": "Memuat save file dari database...",
   "no_saves_title": "Tidak Ditemukan Save File",
   "no_saves_desc": "Belum ada permainan yang disimpan ke database. Silakan klik \"Mulai Simulasi\" untuk membuat game baru.",

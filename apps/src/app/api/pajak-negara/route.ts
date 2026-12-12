@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { getDbPool } from '@/lib/db';
 import { checkRateLimit, createRateLimitErrorResponse, getCorsHeaders } from '@/lib/rateLimit';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -28,7 +29,7 @@ export async function GET(request: Request) {
     const parsed = PajakQueryParamsSchema.safeParse(rawParams);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: 'Parameter query tidak valid: ' + parsed.error.issues.map(i => i.message).join(', ') },
+        createApiErrorPayload(API_ERROR_CODES.queryParametersInvalid),
         { status: 400, headers: cors }
       );
     }
@@ -73,6 +74,6 @@ export async function GET(request: Request) {
     return NextResponse.json(res.rows.map(mapRow), { headers: cors });
   } catch (error: any) {
     console.error('Error querying database_pajak_negara:', error);
-    return NextResponse.json({ error: 'Gagal memproses data pajak.' }, { status: 500, headers: cors });
+    return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.taxDataLoadFailed), { status: 500, headers: cors });
   }
 }

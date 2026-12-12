@@ -12,6 +12,7 @@ import { getIsoForCountryName } from './pbbCountryIso';
 import { getEligibleReplacementProposer, isCountryAnnexed } from './pbbVotingEligibility';
 import { getWarCountryIdentity } from '@/app/page/detail_negara/3_operasi_militer/1_serang_negara/warCountryIdentity';
 import type { NotificationMessage } from '@/app/page/menus/inbox/logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic';
+import { createInboxNotificationText, getDefaultInboxText } from '@/app/page/menus/inbox/logic/notificationMessage';
 import { chooseAIResolutionDuration } from './1_resolusi_PBB/logic/resolusiPBBUILogic';
 import { isCountryUnderEconomicEmbargo } from './1_resolusi_PBB/logic/3_economicEmbargoLogic';
 import {
@@ -232,17 +233,6 @@ function isWithinHistoryWindow(date: string, currentDate: string): boolean {
   return monthDifference >= 0 && monthDifference <= WAR_SANCTION_CONFIG.historyWindowMonths;
 }
 
-function getSanctionTitle(type: WarSanctionType): string {
-  switch (type) {
-    case 'arms_embargo': return 'Embargo Penjualan Senjata';
-    case 'economic_embargo': return 'Embargo Ekonomi';
-    case 'economic': return 'Blokade Ekonomi';
-    case 'naval': return 'Blokade Laut';
-    case 'full': return 'Blokade Penuh';
-    case 'military': return 'Invasi Militer';
-  }
-}
-
 function getEligibleSanctionProposer(excludedNames: string[]): { name: string; iso: string } | null {
   const replacement = getEligibleReplacementProposer(excludedNames);
   if (!replacement) return null;
@@ -384,7 +374,13 @@ export function submitInvasionViolationSanctions(
 
   window.dispatchEvent(new CustomEvent('pbb_active_resolutions_updated'));
 
-  const sanctionGroup = isAssemblySanction ? 'Sidang Umum PBB' : 'Dewan Keamanan PBB';
+  const sanctionGroup = isAssemblySanction ? 'generalAssembly' : 'securityCouncil';
+  const notificationKey = 'side_inbox.dynamicNotifications.unapprovedInvasion';
+  const sanctionTypeKey = `${notificationKey}.sanctionTypes.${selectedType}`;
+  const sanctionGroupKey = `${notificationKey}.sanctionGroups.${sanctionGroup}`;
+  const titleKey = `${notificationKey}.sanctionNoticeTitle`;
+  const senderKey = `${notificationKey}.sanctionNoticeSender`;
+  const messageKey = `${notificationKey}.sanctionNoticeMessage`;
   if (process.env.NODE_ENV !== 'production') {
     console.debug('[PBBWarSanctions] Sanction selected', {
       attackId,
@@ -396,9 +392,23 @@ export function submitInvasionViolationSanctions(
   }
   return [{
     id: `notif-invasion-sanctions-${suffix}`,
-    title: '⚠️ INVASI TANPA RESOLUSI DEWAN KEAMANAN PBB',
-    sender: 'Sekretariat Perserikatan Bangsa-Bangsa',
-    message: `${attackerCountry} menyerang ${targetCountry} tanpa mandat Resolusi Invasi PBB yang disetujui dan masih berlaku untuk target tersebut. ${getSanctionTitle(selectedType)} diajukan ke ${sanctionGroup}; sanksi hanya berlaku jika resolusi disetujui.`,
+    title: getDefaultInboxText(titleKey),
+    titleKey,
+    sender: getDefaultInboxText(senderKey),
+    senderKey,
+    ...createInboxNotificationText(
+      messageKey,
+      {
+        attacker: attackerCountry,
+        target: targetCountry,
+        sanction: getDefaultInboxText(sanctionTypeKey),
+        group: getDefaultInboxText(sanctionGroupKey),
+      },
+      {
+        sanction: sanctionTypeKey,
+        group: sanctionGroupKey,
+      },
+    ),
     timestamp: dateStr,
     type: 'peringkat',
     value: 100,

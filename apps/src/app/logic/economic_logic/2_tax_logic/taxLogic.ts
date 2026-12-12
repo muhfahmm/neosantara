@@ -11,7 +11,6 @@
 
 export interface TaxConfig {
   id: string;
-  name: string;
   baseRate: number;
   minRate: number;
   maxRate: number;
@@ -19,7 +18,7 @@ export interface TaxConfig {
 }
 
 export interface TaxBreakdown {
-  taxName: string;
+  taxId: string;
   currentRate: number;
   incomeAtCurrentRate: number;
   incomeAtMaxRate: number;
@@ -40,7 +39,6 @@ export interface TaxCalculationResult {
 export const TAX_CONFIGS: TaxConfig[] = [
   {
     id: "income_tax",
-    name: "Pajak Penghasilan Pribadi",
     baseRate: 15,
     minRate: 0,
     maxRate: 100,
@@ -48,7 +46,6 @@ export const TAX_CONFIGS: TaxConfig[] = [
   },
   {
     id: "corporate_tax",
-    name: "Pajak Korporasi",
     baseRate: 22,
     minRate: 0,
     maxRate: 100,
@@ -56,7 +53,6 @@ export const TAX_CONFIGS: TaxConfig[] = [
   },
   {
     id: "vat",
-    name: "Pajak Pertambahan Nilai (PPN)",
     baseRate: 10,
     minRate: 0,
     maxRate: 100,
@@ -64,7 +60,6 @@ export const TAX_CONFIGS: TaxConfig[] = [
   },
   {
     id: "cigarette_tax",
-    name: "Cukai",
     baseRate: 15,
     minRate: 0,
     maxRate: 100,
@@ -72,7 +67,6 @@ export const TAX_CONFIGS: TaxConfig[] = [
   },
   {
     id: "environment_tax",
-    name: "Pajak Lingkungan",
     baseRate: 5,
     minRate: 0,
     maxRate: 100,
@@ -123,7 +117,7 @@ export function calculateTaxBreakdown(taxes: Record<string, number>): TaxBreakdo
     const incomeAtMax = calculateIncomeAtRate(100, config.maxIncome);
     
     return {
-      taxName: config.name,
+      taxId: config.id,
       currentRate: currentRate,
       incomeAtCurrentRate: incomeAtCurrent,
       incomeAtMaxRate: incomeAtMax,
@@ -185,25 +179,29 @@ export function calculateSatisfactionWithNewRate(
 /**
  * Calculate satisfaction color and label based on percentage
  */
-export function getSatisfactionLevel(satisfaction: number): { color: string; label: string; bgColor: string } {
+export type SatisfactionLevelKey = "veryHigh" | "high" | "medium" | "low" | "veryLow";
+
+export function getSatisfactionLevel(
+  satisfaction: number,
+): { color: string; labelKey: SatisfactionLevelKey; bgColor: string } {
   if (satisfaction >= 90) {
-    return { color: "text-green-600", label: "Sangat Hijau", bgColor: "#16a34a" };
+    return { color: "text-green-600", labelKey: "veryHigh", bgColor: "#16a34a" };
   } else if (satisfaction >= 70) {
-    return { color: "text-green-400", label: "Hijau", bgColor: "#4ade80" };
+    return { color: "text-green-400", labelKey: "high", bgColor: "#4ade80" };
   } else if (satisfaction >= 50) {
-    return { color: "text-yellow-500", label: "Kuning", bgColor: "#eab308" };
+    return { color: "text-yellow-500", labelKey: "medium", bgColor: "#eab308" };
   } else if (satisfaction >= 30) {
-    return { color: "text-red-500", label: "Merah", bgColor: "#ef4444" };
+    return { color: "text-red-500", labelKey: "low", bgColor: "#ef4444" };
   } else {
-    return { color: "text-red-700", label: "Sangat Merah", bgColor: "#b91c1c" };
+    return { color: "text-red-700", labelKey: "veryLow", bgColor: "#b91c1c" };
   }
 }
 
 /**
- * Format currency for display
+ * Format currency for display using the active UI locale.
  */
-export function formatCurrency(amount: number): string {
-  return amount.toLocaleString("id-ID") + " NEO";
+export function formatCurrency(amount: number, locale: string): string {
+  return amount.toLocaleString(locale) + " NEO";
 }
 
 /**

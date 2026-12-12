@@ -174,7 +174,7 @@ export default function IcbmModal({ isOpen, onClose, currentDate, countryDetail,
     if (!isNuclearProgramActive && buildCompleted && programBuildTask) {
       setCountryDetail((prev: any) => {
         const ongoing = prev?.ongoingConstructions || [];
-        const userCountryName = prev?.country || prev?.nama || "Indonesia";
+        const userCountryName = prev?.country || prev?.nama || "";
         const completeNotif = generateProgramNuklirSelesaiNotification(userCountryName, safeDateString);
         const existingPending = Array.isArray(prev?.pending_notifications) ? prev.pending_notifications : [];
 
@@ -585,7 +585,7 @@ export default function IcbmModal({ isOpen, onClose, currentDate, countryDetail,
         }}
         onConfirm={() => {
           if (!targetNuclearStrike) return;
-          const userCountryName = countryDetail?.country || countryDetail?.nama_negara || countryDetail?.name_id || countryDetail?.name_en || "Indonesia";
+          const userCountryName = countryDetail?.country || countryDetail?.nama_negara || countryDetail?.name_id || countryDetail?.name_en || "";
           const userIso = countryDetail?.iso || "ID";
 
           // 1. Eksekusi peluncuran ICBM

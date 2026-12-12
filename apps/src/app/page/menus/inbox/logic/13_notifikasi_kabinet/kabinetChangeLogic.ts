@@ -9,6 +9,11 @@ export interface KabinetChangeNotification extends NotificationMessage {
  newLevel: number;
  isUpgrade: boolean;
  effectLabel: string;
+ effectTranslation?: {
+  key: string;
+  params: Record<string, string | number>;
+  labelKey?: string;
+ };
 }
 
 export function generateKabinetChangeNotification(
@@ -17,7 +22,8 @@ export function generateKabinetChangeNotification(
  oldLevel: number,
  newLevel: number,
  effectLabel: string,
- dateStr: string
+ dateStr: string,
+ effectTranslation?: KabinetChangeNotification['effectTranslation']
 ): KabinetChangeNotification {
  const isUpgrade = newLevel > oldLevel;
 
@@ -25,6 +31,7 @@ export function generateKabinetChangeNotification(
  ? 'side_inbox.dynamicNotifications.cabinet.upgradeTitle'
  : 'side_inbox.dynamicNotifications.cabinet.restructureTitle';
  const titleParams = { department: deptName, oldLevel, newLevel };
+ const departmentKey = `navigation_ministry_menu.departments.${deptId}.name`;
  const messageKey = isUpgrade
  ? 'side_inbox.dynamicNotifications.cabinet.upgradeMessage'
  : 'side_inbox.dynamicNotifications.cabinet.restructureMessage';
@@ -37,7 +44,8 @@ export function generateKabinetChangeNotification(
  titleParams,
  sender: getDefaultInboxText('side_inbox.dynamicNotifications.cabinet.sender'),
  senderKey: 'side_inbox.dynamicNotifications.cabinet.sender',
- ...createInboxNotificationText(messageKey, messageParams),
+ ...createInboxNotificationText(messageKey, messageParams, { department: departmentKey }),
+ titleParamKeys: { department: departmentKey },
  timestamp: dateStr,
  type: isUpgrade ? 'kepuasan' : 'kesejahteraan',
  value: newLevel - oldLevel,
@@ -49,5 +57,6 @@ export function generateKabinetChangeNotification(
  newLevel,
  isUpgrade,
  effectLabel,
+ effectTranslation,
  };
 }

@@ -3,6 +3,7 @@
 import { fetchWithFirebaseAuth } from '@/lib/firebaseClient';
 import { resolveApiUrl } from '@/lib/apiHelper';
 import { gameStateStorage } from '@/app/logic/gameStateStorage';
+import type { ApiErrorResponse } from '@/lib/apiErrors';
 import { syncPremiumItemsFromServer } from './premiumItemsStorage';
 
 export interface ServerWalletBalance {
@@ -13,7 +14,7 @@ export interface ServerWalletBalance {
   updatedAt: string;
 }
 
-export interface ClaimNeoResponse {
+export interface ClaimNeoResponse extends ApiErrorResponse {
   creditedNow: boolean;
   alreadyClaimed: boolean;
   claimedAmount: number;
@@ -21,7 +22,7 @@ export interface ClaimNeoResponse {
   error?: string;
 }
 
-export interface SpendGemsResponse {
+export interface SpendGemsResponse extends ApiErrorResponse {
   spentNow: boolean;
   alreadySpent: boolean;
   spentAmount: number;
@@ -118,7 +119,7 @@ export async function claimNeoToTreasury(
 ): Promise<ClaimNeoResponse> {
   const cleanAmount = Math.floor(amount);
   if (!Number.isFinite(cleanAmount) || cleanAmount <= 0) {
-    throw new Error('Jumlah NEO yang dicairkan harus lebih dari 0.');
+    throw new Error('INVALID_NEO_CLAIM_AMOUNT');
   }
 
   const claimId = options?.claimId || createClientIdempotencyKey('claim');
@@ -138,7 +139,7 @@ export async function claimNeoToTreasury(
     persistWalletSnapshot(data.wallet);
   }
   if (!response.ok || !data.wallet) {
-    throw new Error(data.error || 'Gagal mencairkan NEO ke Kas Negara.');
+    throw new Error(data.errorCode || data.error || 'NEO_CLAIM_FAILED');
   }
 
   const result: ClaimNeoResponse = {
@@ -184,7 +185,7 @@ export async function spendGemsFromServer(
     persistWalletSnapshot(data.wallet);
   }
   if (!response.ok || !data.wallet) {
-    throw new Error(data.error || 'Gagal memotong saldo Gems.');
+    throw new Error(data.errorCode || data.error || 'GEMS_SPEND_FAILED');
   }
 
   return {

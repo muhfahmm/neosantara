@@ -2,7 +2,7 @@ import { DemonstrasiNotification } from '../demonstrasiEkonomiLogic';
 import { terbitkanBeritaAI } from '@/app/logic/npc_ai_brain/core/aiNewsBridge';
 import { NotificationMessage } from '@/app/page/menus/inbox/logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic';
 import { DetailOpsiBubarkan, OPSI_BUBARKAN_MASSA } from './opsiBubarkanMassaConfig';
-import { getDefaultInboxText } from '../../../notificationMessage';
+import { createInboxNotificationText, getDefaultInboxText } from '../../../notificationMessage';
 
 export const APARAT_OPERATION_COST = 5000000; // Default fallback 5.000.000 NEO
 
@@ -18,6 +18,8 @@ export interface AparatOperationResult {
  resultModal: {
  title: string;
  message: string;
+ titleParams?: Record<string, string | number>;
+ messageParams?: Record<string, string | number>;
  type: 'success' | 'error';
  };
  hasHamCondemnation: boolean; // Jika terkena kecaman HAM
@@ -41,7 +43,7 @@ export function executeAparatOperation({
  tingkatKeamanan = 50,
  populasi = 50000000,
  currentDateStr = new Date().toISOString().slice(0, 10),
- playerCountry = 'Indonesia',
+ playerCountry = '',
  selectedOption,
 }: {
  notification: DemonstrasiNotification;
@@ -54,6 +56,7 @@ export function executeAparatOperation({
 }): {
  canProceed: boolean;
  errorMessage?: string;
+ errorParams?: Record<string, string | number>;
  result?: AparatOperationResult;
 } {
  const option = selectedOption || OPSI_BUBARKAN_MASSA[2]; // Fallback Brimob
@@ -63,7 +66,12 @@ export function executeAparatOperation({
  if (currentBudget < operationalCost) {
  return {
  canProceed: false,
- errorMessage: `Anggaran kas negara tidak mencukupi untuk operasi ${optionName} (${currentBudget.toLocaleString('id-ID')} NEO dari ${operationalCost.toLocaleString('id-ID')} NEO yang dibutuhkan).`,
+ errorMessage: 'side_inbox.demo.operation.insufficientBudget',
+ errorParams: {
+  operationNameKey: option.title,
+  currentBudget,
+  requiredBudget: operationalCost,
+ },
  };
  }
 
@@ -147,41 +155,35 @@ export function executeAparatOperation({
  const ratingPenalty = isRiot ? option.ratingPenalty + 5 : option.ratingPenalty;
  const nextStatus = isRiot ? 'kerusuhan' : (remainingMassa > 0 && option.id === 'water_cannon' ? 'aktif' : 'selesai');
 
- // Update teks kartu notifikasi asli di bawahnya
- let decisionText = '';
- if (isRiot) {
- if (option.id === 'water_cannon') {
- decisionText = `\n\n[KEPUTUSAN PEMERINTAH]: Water cannon disemprotkan namun demonstran melawan balik dengan barikade dan lemparan batu. Operasi gagal, simpati publik meluas dan massa membengkak (+20%) menjadi ${remainingMassa.toLocaleString('id-ID')} demonstran!`;
- } else {
- decisionText = `\n\n[KEPUTUSAN PEMERINTAH]: Operasi ${optionName} dilancarkan namun situasi di lapangan memburuk menjadi bentrokan berdarah. Tercatat ${casualties} korban jiwa, simpati publik memicu massa membengkak (+20%) menjadi ${remainingMassa.toLocaleString('id-ID')} demonstran!`;
- }
- } else {
- if (option.id === 'water_cannon') {
- decisionText = `\n\n[KEPUTUSAN PEMERINTAH]: Armada Water Cannon menyemprotkan air bertekanan tinggi. Massa berkurang 30% menyisakan ${remainingMassa.toLocaleString('id-ID')} demonstran yang masih bertahan di jalan.`;
- } else if (option.id === 'gas_air_mata') {
- decisionText = `\n\n[KEPUTUSAN PEMERINTAH]: Gas Air Mata ditembakkan mengurai kerumunan. Massa berkurang 60% menyisakan ${remainingMassa.toLocaleString('id-ID')} demonstran (${casualties} korban luka).`;
- } else if (option.id === 'jam_malam') {
- decisionText = `\n\n[KEPUTUSAN PEMERINTAH]: Pemerintah memberlakukan Jam Malam & Pemadaman Internet. Konsentrasi massa lumpuh berkurang 80% menyisakan ${remainingMassa.toLocaleString('id-ID')} demonstran.`;
- } else {
- decisionText = `\n\n[KEPUTUSAN PEMERINTAH]: Operasi ${optionName} dikerahkan dengan tegas. Massa demonstrasi berhasil dipukul mundur total (${casualties} korban jiwa/terluka).`;
- }
- }
-
  const updatedNotification: DemonstrasiNotification = {
  ...notification,
  demo_status: nextStatus,
  demonstratorCount: remainingMassa,
- message: `${notification.message}${decisionText}`,
  };
 
  const extraNotifications: NotificationMessage[] = [{
  ...notification,
  id: `laporan-operasi-aparat-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
- title: isRiot ? '🔥 LAPORAN BENTROKAN / KERUSUHAN' : '🚨 LAPORAN OPERASI PEMBUBARAN MASSA',
- sender: 'Satuan Pengamanan Dalam Negeri',
- message: isRiot
- ? `Operasi ${optionName} gagal meredam aksi. Situasi berkembang menjadi kerusuhan; ${injuredCount.toLocaleString('id-ID')} warga terluka dan massa tersisa ${remainingMassa.toLocaleString('id-ID')} orang.`
- : `Operasi ${optionName} selesai. Massa tersisa ${remainingMassa.toLocaleString('id-ID')} orang; ${injuredCount.toLocaleString('id-ID')} warga tercatat terluka.`,
+ title: getDefaultInboxText(isRiot
+  ? 'side_inbox.demo.operation.clashTitle'
+  : 'side_inbox.demo.operation.reportTitle'),
+ titleKey: isRiot
+  ? 'side_inbox.demo.operation.clashTitle'
+  : 'side_inbox.demo.operation.reportTitle',
+ sender: getDefaultInboxText('side_inbox.demo.operation.sender'),
+ senderKey: 'side_inbox.demo.operation.sender',
+ ...createInboxNotificationText(
+  isRiot
+   ? 'side_inbox.demo.operation.clashMessage'
+   : 'side_inbox.demo.operation.reportMessage',
+  {
+   operationName: optionName,
+   operationNameKey: option.title,
+   injuredCount,
+   remainingMassa,
+  },
+  { operationName: option.title },
+ ),
  timestamp: currentDateStr,
  type: 'kepuasan',
  value: 0,
@@ -193,11 +195,18 @@ export function executeAparatOperation({
 
  // Jika Kerusuhan: Munculkan Notifikasi Kerusakan Infrastruktur di Inbox
  if (isRiot) {
+ const infrastructureMessageKey = 'side_inbox.demo.operation.infrastructureMessage';
  extraNotifications.push({
  id: `infrastruktur-rusak-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
- title: '⚠️ PERINGATAN: Infrastruktur Rusak Akibat Kericuhan Unjuk Rasa',
- sender: 'Kementerian Pekerjaan Umum & Keamanan Nasional',
- message: `Upaya pembubaran massa dengan ${optionName} gagal meredam aksi dan memicu aksi anarkis massa. Berbagai fasilitas umum mengalami kerusakan. Segera pulihkan stabilitas nasional!`,
+ title: getDefaultInboxText('side_inbox.demo.operation.infrastructureTitle'),
+ titleKey: 'side_inbox.demo.operation.infrastructureTitle',
+ sender: getDefaultInboxText('side_inbox.demo.operation.infrastructureSender'),
+ senderKey: 'side_inbox.demo.operation.infrastructureSender',
+ ...createInboxNotificationText(
+  infrastructureMessageKey,
+  { operationName: optionName, operationNameKey: option.title },
+  { operationName: option.title },
+ ),
  timestamp: currentDateStr,
  type: 'kesejahteraan',
  value: 0,
@@ -211,14 +220,16 @@ export function executeAparatOperation({
  type: 'update_geopolitik',
  category: 'operasi_militer',
  headline: isRiot
- ? `Operasi ${optionName} Gagal! Kericuhan Meluas di ${playerCountry}`
- : `Pemerintah ${playerCountry} Kerahkan ${optionName}, Unjuk Rasa Berhasil Dibubarkan`,
+  ? 'side_news.headlines.aparatOperationFailure'
+  : 'side_news.headlines.aparatOperationSuccess',
  content: isRiot
- ? `Pengerahan ${optionName} oleh otoritas keamanan ${playerCountry} gagal membendung amarah massa unjuk rasa. Situasi berubah menjadi bentrokan terbuka dengan laporan ${casualties} korban.`
- : `Pemerintah ${playerCountry} mengambil tindakan tegas membubarkan demonstrasi menggunakan ${optionName}. Konsentrasi massa berhasil diurai dengan ${casualties} korban luka/jiwa dilaporkan.`,
+  ? 'side_news.contents.aparatOperationFailure'
+  : 'side_news.contents.aparatOperationSuccess',
  timestamp: currentDateStr,
  dateStr: currentDateStr,
  countryName: playerCountry,
+ operationName: option.title,
+ casualties,
  });
 
  // 5. Roll Risiko Kecaman Internasional (HAM & PBB)
@@ -245,13 +256,27 @@ export function executeAparatOperation({
 
  extraNotifications.push({
  id: `pbb-ham-condemn-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
- title: isSanctionMeeting 
- ? '🚨 PBB GELAR SIDANG DARURAT: SANKSI EMBARGO EKONOMI' 
- : '🌐 KECAMAN INTERNASIONAL: PELANGGARAN HAM',
- sender: 'Dewan Keamanan & Dewan HAM PBB',
- message: isSanctionMeeting
- ? `Dewan Keamanan PBB menggelar Rapat Darurat mengecam keras penggunaan kekuatan militer bersenjata berat di ${playerCountry} yang menelan hingga ${casualties} korban jiwa. Usulan Resolusi Sanksi Embargo Ekonomi segera dimasukkan ke agenda pemungutan suara!`
- : `Dewan HAM Perserikatan Bangsa-Bangsa (PBB) mengecam represifitas pengerahan ${optionName} di ${playerCountry} (${casualties} korban tercatat). Hubungan bilateral dengan negara-negara penggiat HAM (${affectedCountries.join(', ')}) merosot tajam!`,
+ title: getDefaultInboxText(isSanctionMeeting
+  ? 'side_inbox.demo.operation.unSanctionsTitle'
+  : 'side_inbox.demo.operation.unCondemnationTitle'),
+ titleKey: isSanctionMeeting
+  ? 'side_inbox.demo.operation.unSanctionsTitle'
+  : 'side_inbox.demo.operation.unCondemnationTitle',
+ sender: getDefaultInboxText('side_inbox.demo.operation.unSender'),
+ senderKey: 'side_inbox.demo.operation.unSender',
+ ...createInboxNotificationText(
+  isSanctionMeeting
+   ? 'side_inbox.demo.operation.unSanctionsMessage'
+   : 'side_inbox.demo.operation.unCondemnationMessage',
+  {
+   country: playerCountry,
+   operationName: optionName,
+   operationNameKey: option.title,
+   casualties,
+   affectedCountryCount: affectedCountries.length,
+  },
+  { operationName: option.title },
+ ),
  timestamp: currentDateStr,
  type: 'peringkat',
  value: 0,
@@ -262,15 +287,31 @@ export function executeAparatOperation({
  // 6. Buat ResultModal response
  const resultModal = isRiot
  ? {
- title: '🔥 OPERASI GAGAL / RICUH!',
+ title: 'side_inbox.demo.operation.resultRiotTitle',
  message: option.id === 'water_cannon'
- ? `Water Cannon gagal memukul mundur demonstran! Massa mengejek aparat dan demonstrasi semakin membesar. Kepuasan -${kepuasanPenalty} poin dan Peringkat Presiden -${ratingPenalty} poin.`
- : `Aparat kewalahan! Pengerahan ${optionName} memicu bentrokan (${casualties} korban jiwa). Kepuasan -${kepuasanPenalty} poin dan Peringkat Presiden -${ratingPenalty} poin!`,
+  ? 'side_inbox.demo.operation.resultWaterCannonFailure'
+  : 'side_inbox.demo.operation.resultOperationFailure',
+ titleParams: {},
+ messageParams: {
+  operationNameKey: option.title,
+  casualties,
+  kepuasanPenalty,
+  ratingPenalty,
+ },
  type: 'error' as const,
  }
  : {
- title: '🚨 Operasi Pembubaran Selesai',
- message: `Massa unjuk rasa berhasil dibubarkan dengan ${optionName}. ${casualties > 0 ? `Tercatat ${casualties} korban jiwa/terluka.` : 'Tidak ada korban jiwa.'} Kepuasan Rakyat -${kepuasanPenalty} poin dan Peringkat Presiden -${ratingPenalty} poin.`,
+ title: 'side_inbox.demo.operation.resultSuccessTitle',
+ message: casualties > 0
+  ? 'side_inbox.demo.operation.resultSuccessWithCasualties'
+  : 'side_inbox.demo.operation.resultSuccessNoCasualties',
+ titleParams: {},
+ messageParams: {
+  operationNameKey: option.title,
+  casualties,
+  kepuasanPenalty,
+  ratingPenalty,
+ },
  type: 'success' as const,
  };
 

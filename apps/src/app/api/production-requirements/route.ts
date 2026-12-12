@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 import {
   mapActiveTabToRequirementsFolder,
   parseRequirementsFile,
@@ -27,7 +28,7 @@ export async function GET(request: Request) {
 
     const folder = mapActiveTabToRequirementsFolder(category);
     if (!folder) {
-      return NextResponse.json({ error: 'Kategori requirements tidak ditemukan' }, { status: 400 });
+      return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.productionCategoryNotFound), { status: 400 });
     }
 
     const basePath = await resolveRequirementsBasePath();
@@ -38,7 +39,7 @@ export async function GET(request: Request) {
     if (buildingKey) {
       const building = findBuildingRequirements(allEntries, buildingKey);
       if (!building) {
-        return NextResponse.json({ error: 'Bangunan tidak ditemukan dalam requirements' }, { status: 404 });
+        return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.buildingRequirementsNotFound), { status: 404 });
       }
       return NextResponse.json({ requirements: building.requirements });
     }
@@ -46,6 +47,6 @@ export async function GET(request: Request) {
     return NextResponse.json({ requirements: allEntries });
   } catch (error) {
     console.error('[production-requirements] error', error);
-    return NextResponse.json({ error: String(error) }, { status: 500 });
+    return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.productionRequirementsLoadFailed), { status: 500 });
   }
 }

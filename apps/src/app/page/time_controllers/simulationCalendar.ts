@@ -107,13 +107,6 @@ export class SimulationCalendar {
     }
 
     /**
-     * Format date for save name (e.g., "Simulasi Indonesia - 6 Agt, 2026")
-     */
-    public formatSaveName(countryName: string): string {
-        return `Simulasi ${countryName} - ${this.getDisplayDate()}`;
-    }
-
-    /**
      * Format date for calendar info display
      */
     public formatCalendarInfo(): string {

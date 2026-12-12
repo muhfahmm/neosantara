@@ -40,5 +40,25 @@
     "hp_darat": "HP Darat",
     "hp_udara": "HP Udara",
     "hp_laut": "HP Laut"
+  },
+  "researchDescriptions": {
+    "benteng_perbatasan": "Doktrin konstruksi cepat untuk pembangunan Barak Militer tempat pelatihan pasukan infanteri.",
+    "senjata_infanteri": "Standarisasi produksi senjata untuk mempercepat pembangunan Gudang Senjata militer.",
+    "tank_generasi_baru": "Armor komposit ringan untuk mempercepat konstruksi Hangar Tank kendaraan lapis baja.",
+    "drone_otonom": "Sistem kendali drone untuk mempercepat pembangunan Pangkalan Udara & landasan armada udara.",
+    "radar_pesisir": "Deteksi maritim untuk mempercepat pembangunan Pangkalan Laut & dermaga kapal perang.",
+    "kapal_stealth": "Teknologi siluman untuk memperluas kapasitas Barak Militer.",
+    "perang_siber": "Jaringan komando siber untuk memperluas kapasitas Gudang Senjata.",
+    "artileri_presisi": "Sistem bidik otonom untuk memperluas kapasitas Hangar Tank.",
+    "kapal_selam_diesel": "Teknologi patroli laut untuk memperluas kapasitas Pangkalan Udara.",
+    "helikopter_serang": "Dukungan udara jarak dekat untuk memperluas kapasitas Pangkalan Laut.",
+    "spionase_strategis": "Pelatihan agen dan analisis intelijen meningkatkan peluang keberhasilan operasi spionase.",
+    "sabotase_terarah": "Perencanaan operasi khusus meningkatkan peluang keberhasilan sabotase.",
+    "tank_generasi5": "Teknologi tank terbaru meningkatkan kekuatan tempur pasukan darat.",
+    "jet_superioritas": "Jet tempur generasi terbaru meningkatkan kekuatan tempur udara.",
+    "kapal_perang_multiperan": "Kapal perang serbaguna meningkatkan kekuatan tempur laut.",
+    "armor_reaktif": "Lapisan armor reaktif meningkatkan daya tahan pasukan darat.",
+    "struktur_jet": "Rangka pesawat diperkuat meningkatkan daya tahan armada udara.",
+    "hull_kapal_diperkuat": "Lambung kapal diperkuat meningkatkan daya tahan armada laut."
   }
 }

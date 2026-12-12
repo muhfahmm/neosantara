@@ -22,7 +22,7 @@ export default function AgamaGagalModal({
   cost,
   currentMoney,
 }: AgamaGagalModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function AgamaGagalModal({
         className="w-full overflow-hidden rounded-xl bg-root-surface"
       >
         <RootInfoModalHeader
-          title={t('nav_sosial_budaya_agama.fundsModal.title') || "Dana Tidak Cukup"}
+          title={t('nav_sosial_budaya_agama.fundsModal.title')}
           onClose={onClose}
           size="standard"
           icon={<AlertCircle aria-hidden="true" className="text-rose-400" />}
@@ -59,11 +59,11 @@ export default function AgamaGagalModal({
               <AlertCircle className="w-8 h-8 text-rose-400" />
             </div>
 
-            <h3 className="text-2xl font-bold text-root-text mb-2 text-center">{t('nav_sosial_budaya_agama.fundsModal.title') || 'Dana Tidak Cukup!'}</h3>
+            <h3 className="text-2xl font-bold text-root-text mb-2 text-center">{t('nav_sosial_budaya_agama.fundsModal.title')}</h3>
             <p className="text-sm text-root-subtle text-center mb-6 leading-relaxed">
-              {t('nav_sosial_budaya_agama.fundsModal.desc', { cost: cost.toLocaleString('id-ID', { maximumFractionDigits: 2 }) }) || `Anda memerlukan ${cost.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO untuk perubahan ini.`}
+              {t('nav_sosial_budaya_agama.fundsModal.desc', { cost: cost.toLocaleString(language, { maximumFractionDigits: 2 }) })}
               <br />
-              {t('nav_sosial_budaya_agama.fundsModal.currentTreasury', { money: currentMoney.toLocaleString('id-ID', { maximumFractionDigits: 2 }) }) || `Kas negara Anda saat ini: ${currentMoney.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO`}
+              {t('nav_sosial_budaya_agama.fundsModal.currentTreasury', { money: currentMoney.toLocaleString(language, { maximumFractionDigits: 2 }) })}
             </p>
 
             {/* BUTTONS */}
@@ -76,14 +76,14 @@ export default function AgamaGagalModal({
                   }}
                   className="w-full py-3 rounded-xl bg-amber-500 text-root-canvas font-black text-xs uppercase shadow-md hover:bg-amber-400 active:scale-95 transition-all cursor-pointer"
                 >
-                  {t('nav_sosial_budaya_agama.fundsModal.btnTakeLoan') || 'Ambil Hutang'}
+                  {t('nav_sosial_budaya_agama.fundsModal.btnTakeLoan')}
                 </button>
               )}
               <SharedModalCloseButton
                 onClick={onClose}
                 className="w-full py-3 rounded-xl border border-root-accent/30 bg-root-accent/10 text-root-accent font-bold text-xs uppercase shadow-md hover:bg-root-accent/20 active:scale-95 transition-all cursor-pointer"
                appearance="custom">
-                {t('nav_sosial_budaya_agama.fundsModal.btnClose') || 'Tutup'}
+                {t('nav_sosial_budaya_agama.fundsModal.btnClose')}
               </SharedModalCloseButton>
             </div>
           </div>

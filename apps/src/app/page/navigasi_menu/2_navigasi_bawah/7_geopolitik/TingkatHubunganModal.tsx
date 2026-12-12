@@ -79,7 +79,7 @@ export default function TingkatHubunganModal({ isOpen, onClose, selectedCountry,
 
   if (!isOpen) return null;
 
-  const playerCountryName = selectedCountry?.country || countryDetail?.country || countryDetail?.nama_negara || countryDetail?.name_id || "Indonesia";
+  const playerCountryName = selectedCountry?.country || countryDetail?.country || countryDetail?.nama_negara || countryDetail?.name_id || "";
   const normPlayer = playerCountryName.toLowerCase().trim();
 
   const sqlDbEmbassies = getEmbassiesForCountry(playerCountryName);

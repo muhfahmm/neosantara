@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import SharedModalCloseButton from '@/app/page/root_modals_design_menu/ModalCloseButton';
 import Image from 'next/image';
-import { DEFENSE_UNIT_LABELS, getDefenseUnitCardImage } from '../navigasi_menu/2_navigasi_bawah/buildingCardImages';
+import { getDefenseUnitCardImage } from '../navigasi_menu/2_navigasi_bawah/buildingCardImages';
 import NotebookModalWrapper from '../navigasi_menu/2_navigasi_bawah/NotebookModalWrapper';
 import ModalCloseButton from '../root_modals_design_menu/ModalCloseButton';
 import RootInfoModalHeader from '../root_modals_design_menu/RootInfoModalHeader';
@@ -53,8 +53,8 @@ export default function ResultModal({
 
     const hasParties = Boolean(attackerParty || targetParty);
     const activeParty = selectedTab === 'attacker'
-        ? (attackerParty || { name: 'Pasukan Anda', losses })
-        : (targetParty || { name: 'Pasukan Musuh', losses: [] });
+        ? (attackerParty || { name: t('game.warResultModal.attackerPartyFallback'), losses })
+        : (targetParty || { name: t('game.warResultModal.targetPartyFallback'), losses: [] });
 
     const currentLosses = hasParties ? (activeParty.losses || []) : losses;
     const isLosses = currentLosses.length > 0;
@@ -102,7 +102,7 @@ export default function ResultModal({
         if (pertahananTrans && pertahananTrans !== `navigation_defense_attack.units.${lookupKey}`) {
             return pertahananTrans;
         }
-        return DEFENSE_UNIT_LABELS[unitKey] || unitKey.replace(/_/g, ' ');
+        return t('game.warResultModal.unknownUnit');
     };
 
     const renderLossCards = (items: WarUnitLoss[]) => {
@@ -187,7 +187,7 @@ export default function ResultModal({
                                     }`}
                                 >
                                     {renderFlag(attackerParty?.iso, attackerParty?.name)}
-                                    <span>{attackerParty?.name || 'Pasukan Anda'}</span>
+                                    <span>{attackerParty?.name || t('game.warResultModal.attackerPartyFallback')}</span>
                                 </button>
                                 <button
                                     type="button"
@@ -199,7 +199,7 @@ export default function ResultModal({
                                     }`}
                                 >
                                     {renderFlag(targetParty?.iso, targetParty?.name)}
-                                    <span>{targetParty?.name || 'Pasukan Lawan'}</span>
+                                    <span>{targetParty?.name || t('game.warResultModal.targetPartyFallback')}</span>
                                 </button>
                             </div>
                         )}
@@ -275,7 +275,7 @@ export default function ResultModal({
                                 }`}
                             >
                                 {renderFlag(attackerParty?.iso, attackerParty?.name)}
-                                <span>{attackerParty?.name || 'Pasukan Anda'}</span>
+                                <span>{attackerParty?.name || t('game.warResultModal.attackerPartyFallback')}</span>
                                 {attackerParty?.losses && attackerParty.losses.length > 0 && (
                                     <span className="rounded-full bg-root-accent/20 px-2 py-0.5 text-[10px] font-black text-root-accent">
                                         {attackerParty.losses.length}
@@ -292,7 +292,7 @@ export default function ResultModal({
                                 }`}
                             >
                                 {renderFlag(targetParty?.iso, targetParty?.name)}
-                                <span>{targetParty?.name || 'Pasukan Lawan'}</span>
+                                <span>{targetParty?.name || t('game.warResultModal.targetPartyFallback')}</span>
                                 {targetParty?.losses && targetParty.losses.length > 0 && (
                                     <span className="rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-black text-rose-400">
                                         {targetParty.losses.length}

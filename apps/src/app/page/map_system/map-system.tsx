@@ -15,6 +15,7 @@ import { restartGame } from '../paused_menu/3_restart_game/restartGameLogic';
 import { SaveGameModal } from '../paused_menu/1_savegame/SaveGameModal';
 import { SaveAuthRequiredModal } from '../paused_menu/1_savegame/SaveAuthRequiredModal';
 import { checkIsUserAuthenticated, isAuthRequiredError } from '@/lib/firebaseClient';
+import { localizeApiError } from '@/lib/apiErrors';
 import { fetchGameSaves, saveGameToDatabase, type GameSaveRecord } from '../paused_menu/1_savegame/saveGameLogic';
 import { mergeClaimedTerritories } from './world-map-geometry';
 import {
@@ -186,7 +187,12 @@ const BottomLeftShopIcon = dynamic(() => import('../menus/shop/shopModals'), { s
 const LoadGameOfferModal = dynamic(() => import('../menus/shop/LoadGameOfferModal'), { ssr: false });
 import { rollLoadGameOffer, type LoadGameOfferItem } from '../menus/shop/LoadGameOfferModal';
 import { NotificationMessage, getKepuasanWarningMessage } from '../menus/inbox/logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic';
-import { createInboxNotificationText, getDefaultInboxText } from '../menus/inbox/logic/notificationMessage';
+import {
+    createInboxNotificationText,
+    getDefaultInboxText,
+    getInboxNotificationMessage,
+    getInboxNotificationTitle,
+} from '../menus/inbox/logic/notificationMessage';
 import {
     createAllyDefenseArrivalNotification,
     createAllyDefenseDeployments,
@@ -1296,7 +1302,7 @@ function applyUniformRelationPenalty(attackerCountry: string, minimum: number, m
     return penalty;
 }
 
-function applyInvasionRelationPenalty(attackerCountry: string, targetCountry: string): string {
+function applyInvasionRelationPenalty(attackerCountry: string, targetCountry: string): number {
     const attackerIdentity = getWarCountryIdentity(attackerCountry);
     const targetIdentity = getWarCountryIdentity(targetCountry);
     const penaltyRanges = [
@@ -1329,7 +1335,7 @@ function applyInvasionRelationPenalty(attackerCountry: string, targetCountry: st
         window.dispatchEvent(new CustomEvent('country_relations_updated'));
     }
 
-    return `${affectedCountries} negara lain terdampak: hubungan 0–25 turun 5–10 poin, 26–40 turun 10–15 poin, 41–65 turun 15–20 poin, 66–80 turun 20–25 poin, dan 81–100 turun 25–30 poin.`;
+    return affectedCountries;
 }
 
 function setMilitaryAttackRelation(
@@ -1477,7 +1483,8 @@ export default function MapPage() {
             const titleKey = 'side_inbox.dynamicNotifications.aidDelivery.title';
             const senderKey = 'side_inbox.dynamicNotifications.aidDelivery.sender';
             const messageKey = 'side_inbox.dynamicNotifications.aidDelivery.message';
-            const senderCountry = detail.senderCountry || 'Sekutu';
+            const senderCountry = detail.senderCountry || '';
+            const defaultCountryNameKey = 'side_inbox.dynamicNotifications.aidDelivery.defaultCountryName';
             const senderParams = { country: senderCountry };
             const resourceNameKey = resourceKey ? `side_inbox.items.${resourceKey}` : '';
             const messageParams = {
@@ -1528,10 +1535,18 @@ export default function MapPage() {
                         sender: getDefaultInboxText(senderKey, senderParams),
                         senderKey,
                         senderParams,
+                        ...(!detail.senderCountry
+                            ? { senderParamKeys: { country: defaultCountryNameKey } }
+                            : {}),
                         message: getDefaultInboxText(messageKey, messageParams),
                         messageKey,
                         messageParams,
-                        messageParamKeys: { resource: resourceNameKey },
+                        messageParamKeys: {
+                            resource: resourceNameKey,
+                            ...(!detail.senderCountry
+                                ? { country: defaultCountryNameKey }
+                                : {}),
+                        },
                         timestamp: new Date().toISOString().slice(0, 10),
                         type: 'peringkat',
                         value: 0,
@@ -1830,6 +1845,8 @@ export default function MapPage() {
         isOpen: boolean;
         title: string;
         message: string;
+        titleParams?: Record<string, string | number>;
+        messageParams?: Record<string, string | number>;
         type: 'success' | 'error' | 'info';
         casualties?: number;
         deadCount?: number;
@@ -2832,11 +2849,19 @@ export default function MapPage() {
 
             if (areSameWarCountry(attackerCountry, targetCountry)) {
                 resolveRequest('cancelled');
+                const titleKey = 'side_inbox.dynamicNotifications.requestedInvasion.sameCountryTitle';
+                const senderKey = 'side_inbox.dynamicNotifications.requestedInvasion.defenseSender';
+                const messageKey = 'side_inbox.dynamicNotifications.requestedInvasion.sameCountryMessage';
+                const messageParams = { attackerCountry, targetCountry };
                 setNotifications(prev => [{
                     id: `notif-self-invasion-block-${Date.now()}`,
-                    title: 'Serangan Sekutu Dibatalkan',
-                    sender: 'Kementerian Pertahanan',
-                    message: `Serangan dibatalkan karena ${attackerCountry} dan ${targetCountry} adalah negara yang sama.`,
+                    title: getDefaultInboxText(titleKey),
+                    titleKey,
+                    sender: getDefaultInboxText(senderKey),
+                    senderKey,
+                    message: getDefaultInboxText(messageKey, messageParams),
+                    messageKey,
+                    messageParams,
                     timestamp: dateStr,
                     type: 'peringkat',
                     value: 0,
@@ -2849,11 +2874,19 @@ export default function MapPage() {
             if (typeof targetCityId !== 'string' || typeof targetCityName !== 'string') {
                 console.error('[RequestedInvasion] Target city was not provided.', detail);
                 resolveRequest('cancelled');
+                const titleKey = 'side_inbox.dynamicNotifications.requestedInvasion.noCityTitle';
+                const senderKey = 'side_inbox.dynamicNotifications.requestedInvasion.defenseSender';
+                const messageKey = 'side_inbox.dynamicNotifications.requestedInvasion.noCityMessage';
+                const messageParams = { attackerCountry, targetCountry };
                 setNotifications(prev => [{
                     id: `notif-requested-invasion-no-city-${Date.now()}`,
-                    title: '📍 KOTA TARGET BELUM DIPILIH',
-                    sender: 'Kementerian Pertahanan',
-                    message: `Permintaan serangan ${attackerCountry} terhadap ${targetCountry} dibatalkan karena kota target belum dipilih.`,
+                    title: getDefaultInboxText(titleKey),
+                    titleKey,
+                    sender: getDefaultInboxText(senderKey),
+                    senderKey,
+                    message: getDefaultInboxText(messageKey, messageParams),
+                    messageKey,
+                    messageParams,
                     timestamp: dateStr,
                     type: 'peringkat',
                     value: 0,
@@ -2875,11 +2908,19 @@ export default function MapPage() {
                     resolvedCityId: requestedTargetCity?.cityId,
                 });
                 resolveRequest('cancelled');
+                const titleKey = 'side_inbox.dynamicNotifications.requestedInvasion.invalidCityTitle';
+                const senderKey = 'side_inbox.dynamicNotifications.requestedInvasion.defenseSender';
+                const messageKey = 'side_inbox.dynamicNotifications.requestedInvasion.invalidCityMessage';
+                const messageParams = { attackerCountry, targetCountry, city: targetCityName };
                 setNotifications(prev => [{
                     id: `notif-requested-invasion-invalid-city-${Date.now()}`,
-                    title: '📍 KOTA TARGET TIDAK VALID',
-                    sender: 'Kementerian Pertahanan',
-                    message: `Serangan ${attackerCountry} terhadap ${targetCountry} dibatalkan karena ${targetCityName} sudah tidak dimiliki negara target atau tidak tersedia pada data peta. Pilih kota target yang masih valid.`,
+                    title: getDefaultInboxText(titleKey),
+                    titleKey,
+                    sender: getDefaultInboxText(senderKey),
+                    senderKey,
+                    message: getDefaultInboxText(messageKey, messageParams),
+                    messageKey,
+                    messageParams,
                     timestamp: dateStr,
                     type: 'peringkat',
                     value: 0,
@@ -2892,11 +2933,19 @@ export default function MapPage() {
                 targetCountry
             )) {
                 resolveRequest('cancelled');
+                const titleKey = 'side_inbox.dynamicNotifications.requestedInvasion.targetCapturedTitle';
+                const senderKey = 'side_inbox.dynamicNotifications.requestedInvasion.defenseSender';
+                const messageKey = 'side_inbox.dynamicNotifications.requestedInvasion.targetCapturedMessage';
+                const messageParams = { targetCountry, city: targetCityName };
                 setNotifications(prev => [{
                     id: `notif-requested-invasion-target-captured-${Date.now()}`,
-                    title: '⚔️ PERMINTAAN SERANGAN DIBATALKAN',
-                    sender: 'Kementerian Pertahanan',
-                    message: `Permintaan serangan terhadap ${targetCountry} dibatalkan karena kota ${targetCityName} sudah dikuasai negara lain.`,
+                    title: getDefaultInboxText(titleKey),
+                    titleKey,
+                    sender: getDefaultInboxText(senderKey),
+                    senderKey,
+                    message: getDefaultInboxText(messageKey, messageParams),
+                    messageKey,
+                    messageParams,
                     timestamp: dateStr,
                     type: 'peringkat',
                     value: 0,
@@ -2914,11 +2963,19 @@ export default function MapPage() {
             );
             if (!attackerHasTerritory) {
                 resolveRequest('cancelled');
+                const titleKey = 'side_inbox.dynamicNotifications.requestedInvasion.attackerGoneTitle';
+                const senderKey = 'side_inbox.dynamicNotifications.requestedInvasion.defenseSender';
+                const messageKey = 'side_inbox.dynamicNotifications.requestedInvasion.attackerGoneMessage';
+                const messageParams = { attackerCountry };
                 setNotifications(prev => [{
                     id: `notif-requested-invasion-attacker-gone-${Date.now()}`,
-                    title: '⚔️ PERMINTAAN SERANGAN DIBATALKAN',
-                    sender: 'Kementerian Pertahanan',
-                    message: `Permintaan serangan dibatalkan karena ${attackerCountry} tidak lagi memiliki wilayah untuk melancarkan operasi.`,
+                    title: getDefaultInboxText(titleKey),
+                    titleKey,
+                    sender: getDefaultInboxText(senderKey),
+                    senderKey,
+                    message: getDefaultInboxText(messageKey, messageParams),
+                    messageKey,
+                    messageParams,
                     timestamp: dateStr,
                     type: 'peringkat',
                     value: 0,
@@ -2938,11 +2995,26 @@ export default function MapPage() {
                 : Math.min(100, Math.floor((paymentAmount / 100000) * 100));
             if (Math.random() * 100 >= acceptanceChance) {
                 resolveRequest('failed');
+                const titleKey = 'side_inbox.dynamicNotifications.requestedInvasion.declinedTitle';
+                const senderKey = 'side_inbox.dynamicNotifications.requestedInvasion.foreignAffairsSender';
+                const senderParams = { attackerCountry };
+                const messageKey = 'side_inbox.dynamicNotifications.requestedInvasion.declinedMessage';
+                const messageParams = {
+                    attackerCountry,
+                    targetCountry,
+                    amount: paymentAmount.toLocaleString(language),
+                    chance: acceptanceChance,
+                };
                 setNotifications(prev => [{
                     id: `notif-requested-invasion-declined-${Date.now()}`,
-                    title: '📩 PERMINTAAN SERANGAN DITOLAK',
-                    sender: `Kementerian Luar Negeri — ${attackerCountry}`,
-                    message: `${attackerCountry} menolak permintaan serangan terhadap ${targetCountry}. Peluang persetujuan dari tawaran ${paymentAmount.toLocaleString('id-ID')} NEO adalah ${acceptanceChance}%.`,
+                    title: getDefaultInboxText(titleKey),
+                    titleKey,
+                    sender: getDefaultInboxText(senderKey, senderParams),
+                    senderKey,
+                    senderParams,
+                    message: getDefaultInboxText(messageKey, messageParams),
+                    messageKey,
+                    messageParams,
                     timestamp: dateStr,
                     type: 'peringkat',
                     value: 0,
@@ -2956,11 +3028,19 @@ export default function MapPage() {
             if (warBanActive) {
                 if (Math.random() >= 0.2) {
                     resolveRequest('cancelled');
+                    const titleKey = 'side_inbox.dynamicNotifications.requestedInvasion.warBanTitle';
+                    const senderKey = 'side_inbox.notificationMessages.securityCouncilElection.sender';
+                    const messageKey = 'side_inbox.dynamicNotifications.requestedInvasion.warBanMessage';
+                    const messageParams = { attackerCountry, targetCountry };
                     setNotifications(prev => [{
                         id: `notif-war-ban-block-${Date.now()}`,
-                        title: '🕊️ SERANGAN DIBATALKAN OLEH RESOLUSI PBB',
-                        sender: 'Sekretariat Perserikatan Bangsa-Bangsa',
-                        message: `Rencana serangan ${attackerCountry} terhadap ${targetCountry} diblokir karena larangan perang global masih berlaku.`,
+                        title: getDefaultInboxText(titleKey),
+                        titleKey,
+                        sender: getDefaultInboxText(senderKey),
+                        senderKey,
+                        message: getDefaultInboxText(messageKey, messageParams),
+                        messageKey,
+                        messageParams,
                         timestamp: dateStr,
                         type: 'peringkat',
                         value: 100,
@@ -3010,11 +3090,26 @@ export default function MapPage() {
             setNewsList(prev => [...newNewsItems, ...prev]);
 
             // Tambahkan Notifikasi Pertahanan / Geopolitik ke Inbox Player
+            const titleKey = 'side_inbox.dynamicNotifications.requestedInvasion.acceptedTitle';
+            const senderKey = 'side_inbox.dynamicNotifications.requestedInvasion.alliedDefenseSender';
+            const senderParams = { attackerCountry };
+            const messageKey = 'side_inbox.dynamicNotifications.requestedInvasion.acceptedMessage';
+            const messageParams = {
+                attackerCountry,
+                targetCountry,
+                amount: paymentAmount.toLocaleString(language, { maximumFractionDigits: 2 }),
+                chance: acceptanceChance,
+            };
             const notifMsg: NotificationMessage = {
                 id: `notif-req-inv-${Date.now()}`,
-                title: `⚔️ OPERASI SERANGAN SEKUTU DILUNCURKAN`,
-                sender: `Kementerian Pertahanan & Sekutu (${attackerCountry})`,
-                message: `Permintaan serangan diterima! Angkatan Bersenjata ${attackerCountry} sedang bergerak menuju ${targetCountry} setelah menerima tawaran ${paymentAmount.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO. Peluang persetujuan: ${acceptanceChance}%.`,
+                title: getDefaultInboxText(titleKey),
+                titleKey,
+                sender: getDefaultInboxText(senderKey, senderParams),
+                senderKey,
+                senderParams,
+                message: getDefaultInboxText(messageKey, messageParams),
+                messageKey,
+                messageParams,
                 timestamp: dateStr,
                 type: 'peringkat',
                 value: 100,
@@ -3047,11 +3142,19 @@ export default function MapPage() {
                 sameCountrySlug(countryDetail?.country_slug, detail.targetCountryDetail?.country_slug) ||
                 areSameWarCountry(attackerCountry, targetCountry, attackerIso, getIsoForCountryName(targetCountry))
             ) {
+                const titleKey = 'side_inbox.dynamicNotifications.requestedInvasion.selfAttackTitle';
+                const senderKey = 'side_inbox.dynamicNotifications.requestedInvasion.defenseSender';
+                const messageKey = 'side_inbox.dynamicNotifications.requestedInvasion.selfAttackMessage';
+                const messageParams = { targetCountry };
                 setNotifications(prev => [{
                     id: `notif-self-attack-block-${Date.now()}`,
-                    title: 'Serangan Dibatalkan',
-                    sender: 'Kementerian Pertahanan',
-                    message: `Serangan dibatalkan karena ${targetCountry} adalah negara Anda sendiri.`,
+                    title: getDefaultInboxText(titleKey),
+                    titleKey,
+                    sender: getDefaultInboxText(senderKey),
+                    senderKey,
+                    message: getDefaultInboxText(messageKey, messageParams),
+                    messageKey,
+                    messageParams,
                     timestamp: currentDate.toISOString().slice(0, 10),
                     type: 'peringkat',
                     value: 0,
@@ -3620,9 +3723,14 @@ export default function MapPage() {
 
                 const notifMsg: NotificationMessage = {
                     id: `notif-player-root-accent-${Date.now()}`,
-                    title: `🏳️ PASUKAN DITARIK MUNDUR`,
-                    sender: `Markas Besar Angkatan Bersenjata (${attackerCountry})`,
-                    message: `Operasi agresi terhadap ${targetCountry} disudahi. Pasukan ditarik mundur ke markas utama tanpa aneksasi wilayah.`,
+                    title: t('side_inbox.dynamicNotifications.militaryOperations.retreatTitle'),
+                    titleKey: 'side_inbox.dynamicNotifications.militaryOperations.retreatTitle',
+                    sender: t('side_inbox.dynamicNotifications.militaryOperations.retreatSender', { attacker: attackerCountry }),
+                    senderKey: 'side_inbox.dynamicNotifications.militaryOperations.retreatSender',
+                    senderParams: { attacker: attackerCountry },
+                    message: t('side_inbox.dynamicNotifications.militaryOperations.retreatMessage', { target: targetCountry }),
+                    messageKey: 'side_inbox.dynamicNotifications.militaryOperations.retreatMessage',
+                    messageParams: { target: targetCountry },
                     timestamp: dateStr,
                     type: 'peringkat',
                     value: 50,
@@ -3699,9 +3807,10 @@ export default function MapPage() {
                 return;
             }
 
+            const coupTargetCountry = detail.targetCountry;
             const result = executeCoup({
                 playerCountryName,
-                targetCountryName: detail.targetCountry,
+                targetCountryName: coupTargetCountry,
                 targetCountrySlug: detail.targetCountrySlug,
                 playerIdeology: String(countryDetail?.ideology || countryDetail?.ideologi || '').trim(),
                 playerCountryDetail: countryDetail,
@@ -3715,12 +3824,16 @@ export default function MapPage() {
                 String(currentDate.getDate()).padStart(2, '0'),
             ].join('-');
             if (!result.success) {
-                console.info(`[Coup] Operation ${detail.pathId} failed on arrival:`, result.reason);
+                console.info(`[Coup] Operation ${detail.pathId} failed on arrival:`, result.reasonKey);
                 setNotifications(previous => [{
                     id: `coup-failed-${detail.pathId}`,
-                    title: 'Operasi Kudeta Gagal',
-                    sender: 'Komando Operasi Rahasia',
-                    message: result.reason,
+                    title: t('side_inbox.dynamicNotifications.coup.failedTitle'),
+                    titleKey: 'side_inbox.dynamicNotifications.coup.failedTitle',
+                    sender: t('side_inbox.dynamicNotifications.coup.sender'),
+                    senderKey: 'side_inbox.dynamicNotifications.coup.sender',
+                    message: t(`side_inbox.dynamicNotifications.coup.failedMessages.${result.reasonKey}`, result.reasonParams),
+                    messageKey: `side_inbox.dynamicNotifications.coup.failedMessages.${result.reasonKey}`,
+                    messageParams: result.reasonParams,
                     timestamp: dateString,
                     type: 'peringkat',
                     value: 0,
@@ -3731,9 +3844,19 @@ export default function MapPage() {
 
             setNotifications(previous => [{
                 id: `coup-completed-${detail.pathId}`,
-                title: 'Operasi Kudeta Berhasil',
-                sender: 'Komando Operasi Rahasia',
-                message: `Operasi kudeta di ${detail.targetCountry} berhasil. Negara target menjadi boneka dan hubungan diplomatik meningkat ${result.relationIncrease} poin.`,
+                title: t('side_inbox.dynamicNotifications.coup.successTitle'),
+                titleKey: 'side_inbox.dynamicNotifications.coup.successTitle',
+                sender: t('side_inbox.dynamicNotifications.coup.sender'),
+                senderKey: 'side_inbox.dynamicNotifications.coup.sender',
+                message: t('side_inbox.dynamicNotifications.coup.successMessage', {
+                    target: getLocalizedCountryName(coupTargetCountry, language),
+                    relationIncrease: result.relationIncrease,
+                }),
+                messageKey: 'side_inbox.dynamicNotifications.coup.successMessage',
+                messageParams: {
+                    target: coupTargetCountry,
+                    relationIncrease: result.relationIncrease,
+                },
                 timestamp: dateString,
                 type: 'peringkat',
                 value: 0,
@@ -3789,7 +3912,7 @@ export default function MapPage() {
                 countryDetail?.country ||
                 countryDetail?.nama_negara ||
                 countryDetail?.name_id ||
-                'Indonesia';
+                '';
 
             // The defense action belongs only to an incoming strike against the player.
             if (!detail?.attackerCountry || !detail?.targetCountry || !areSameWarCountry(detail.targetCountry, playerCountryName, detail.targetIso, countryDetail?.iso)) {
@@ -3823,7 +3946,7 @@ export default function MapPage() {
                     countryDetail?.country ||
                     countryDetail?.nama_negara ||
                     countryDetail?.name_id ||
-                    'Indonesia';
+                    '';
 
                 const isUserAttacker = detail.isPlayerAttacker === true ||
                     areSameWarCountry(detail.senderCountry, playerCountryName, undefined, countryDetail?.iso);
@@ -3839,9 +3962,15 @@ export default function MapPage() {
 
                     setNotifications(previous => [{
                         id: `notif-icbm-impact-${Date.now()}-${Math.random()}`,
-                        title: '💥 DAMPAK HANTAMAN NUKLIR ICBM!',
-                        sender: `Pusat Komando Strategis Nuklir`,
-                        message: `Hulu ledak ICBM kita berhasil menghancurkan infrastruktur pertahanan dan memangkas 30% kekuatan militer ${victimCountry}!`,
+                        title: t('side_inbox.dynamicNotifications.icbmImpact.attackerTitle'),
+                        titleKey: 'side_inbox.dynamicNotifications.icbmImpact.attackerTitle',
+                        sender: t('side_inbox.dynamicNotifications.icbmImpact.attackerSender'),
+                        senderKey: 'side_inbox.dynamicNotifications.icbmImpact.attackerSender',
+                        message: t('side_inbox.dynamicNotifications.icbmImpact.attackerMessage', {
+                            country: getLocalizedCountryName(victimCountry, language),
+                        }),
+                        messageKey: 'side_inbox.dynamicNotifications.icbmImpact.attackerMessage',
+                        messageParams: { country: victimCountry },
                         timestamp: currentDate ? currentDate.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10),
                         type: 'peringkat',
                         value: 20,
@@ -3850,8 +3979,16 @@ export default function MapPage() {
 
                     setResultModal({
                         isOpen: true,
-                        title: `💥 Hantaman Nuklir Sukses — 30% Militer ${victimCountry} Musnah!`,
-                        message: `Hulu ledak ICBM kita berhasil meledak di sasaran strategis ${victimCountry}. Ledakan nuklir melumpuhkan 30% kekuatan armada pertahanan militer musuh. Rincian unit alutsista musuh yang dihancurkan dirinci di bawah:`,
+                        title: t('game.warResultModal.icbmAttackerTitle', {
+                            country: getLocalizedCountryName(victimCountry, language),
+                        }),
+                        titleKey: 'game.warResultModal.icbmAttackerTitle',
+                        titleParams: { country: victimCountry },
+                        message: t('game.warResultModal.icbmAttackerMessage', {
+                            country: getLocalizedCountryName(victimCountry, language),
+                        }),
+                        messageKey: 'game.warResultModal.icbmAttackerMessage',
+                        messageParams: { country: victimCountry },
                         losses,
                         type: 'success',
                         persistent: true,
@@ -3873,9 +4010,15 @@ export default function MapPage() {
 
                     setNotifications(previous => [{
                         id: `notif-user-icbm-damage-${Date.now()}-${Math.random()}`,
-                        title: '☢️ KERUSAKAN MILITER AKIBAT HANTAMAN ICBM!',
-                        sender: `Markas Besar Angkatan Bersenjata`,
-                        message: `PERINGATAN DARURAT! Ledakan hulu ledak ICBM musuh (${detail.senderCountry}) meluluhlantakkan pangkalan militer kita. Negara kehilangan 15% kekuatan militer pertahanan nasional!`,
+                        title: t('side_inbox.dynamicNotifications.icbmImpact.defenderTitle'),
+                        titleKey: 'side_inbox.dynamicNotifications.icbmImpact.defenderTitle',
+                        sender: t('side_inbox.dynamicNotifications.icbmImpact.defenderSender'),
+                        senderKey: 'side_inbox.dynamicNotifications.icbmImpact.defenderSender',
+                        message: t('side_inbox.dynamicNotifications.icbmImpact.defenderMessage', {
+                            country: getLocalizedCountryName(detail.senderCountry, language),
+                        }),
+                        messageKey: 'side_inbox.dynamicNotifications.icbmImpact.defenderMessage',
+                        messageParams: { country: detail.senderCountry },
                         timestamp: currentDate ? currentDate.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10),
                         type: 'peringkat',
                         value: 50,
@@ -3884,8 +4027,13 @@ export default function MapPage() {
 
                     setResultModal({
                         isOpen: true,
-                        title: '☢️ Negara Terkena Ledakan Rudal ICBM Musuh!',
-                        message: `PERINGATAN TERTINGGI! Hulu ledak ICBM dari ${detail.senderCountry} berhasil menghantam wilayah nasional. Sebanyak 15% dari seluruh armada kekuatan militer kita hancur lebur. Rincian kerugian alutsista dirinci di bawah:`,
+                        title: t('game.warResultModal.icbmDefenderTitle'),
+                        titleKey: 'game.warResultModal.icbmDefenderTitle',
+                        message: t('game.warResultModal.icbmDefenderMessage', {
+                            country: getLocalizedCountryName(detail.senderCountry, language),
+                        }),
+                        messageKey: 'game.warResultModal.icbmDefenderMessage',
+                        messageParams: { country: detail.senderCountry },
                         losses: userLosses,
                         type: 'error',
                         persistent: true,
@@ -3919,9 +4067,16 @@ export default function MapPage() {
 
                             setNotifications(previous => [{
                                 id: `notif-icbm-retaliation-${Date.now()}-${Math.random()}`,
-                                title: '🚨 SERANGAN BALASAN ICBM DILUNCURKAN!',
-                                sender: `Kementerian Pertahanan & Radar Dini Nasional`,
-                                message: `PERINGATAN DARURAT NUKLIR! ${victimCountry} tidak tinggal diam setelah diserang. Mereka mendeteksi peluncuran dan langsung membalas meluncurkan rudal balistik ICBM strategis menuju ibukota ${playerCountryName}!`,
+                                title: t('side_inbox.dynamicNotifications.icbmImpact.retaliationTitle'),
+                                titleKey: 'side_inbox.dynamicNotifications.icbmImpact.retaliationTitle',
+                                sender: t('side_inbox.dynamicNotifications.icbmImpact.retaliationSender'),
+                                senderKey: 'side_inbox.dynamicNotifications.icbmImpact.retaliationSender',
+                                message: t('side_inbox.dynamicNotifications.icbmImpact.retaliationMessage', {
+                                    attacker: getLocalizedCountryName(victimCountry, language),
+                                    target: getLocalizedCountryName(playerCountryName, language),
+                                }),
+                                messageKey: 'side_inbox.dynamicNotifications.icbmImpact.retaliationMessage',
+                                messageParams: { attacker: victimCountry, target: playerCountryName },
                                 timestamp: dateString,
                                 type: 'peringkat',
                                 value: 10,
@@ -3932,9 +4087,16 @@ export default function MapPage() {
                             // Masih terikat dengan sanksi dan embargo PBB jika tidak memiliki resolusi resmi dari PBB.
                             setNotifications(previous => [{
                                 id: `notif-invasion-retaliation-${Date.now()}-${Math.random()}`,
-                                title: '⚔️ SERANGAN BALASAN: OPERASI INVASI DILUNCURKAN!',
-                                sender: `Markas Besar Intelijen Militer`,
-                                message: `DARURAT PERANG! Merespons agresi rudal ICBM kita, angkatan bersenjata ${victimCountry} memobilisasi seluruh armada darat, laut, dan udara untuk melancarkan serangan invasi militer balasan ke ${playerCountryName}!`,
+                                title: t('side_inbox.dynamicNotifications.icbmImpact.conventionalRetaliationTitle'),
+                                titleKey: 'side_inbox.dynamicNotifications.icbmImpact.conventionalRetaliationTitle',
+                                sender: t('side_inbox.dynamicNotifications.icbmImpact.conventionalRetaliationSender'),
+                                senderKey: 'side_inbox.dynamicNotifications.icbmImpact.conventionalRetaliationSender',
+                                message: t('side_inbox.dynamicNotifications.icbmImpact.conventionalRetaliationMessage', {
+                                    attacker: getLocalizedCountryName(victimCountry, language),
+                                    target: getLocalizedCountryName(playerCountryName, language),
+                                }),
+                                messageKey: 'side_inbox.dynamicNotifications.icbmImpact.conventionalRetaliationMessage',
+                                messageParams: { attacker: victimCountry, target: playerCountryName },
                                 timestamp: dateString,
                                 type: 'peringkat',
                                 value: 10,
@@ -4807,9 +4969,16 @@ export default function MapPage() {
                 if (expelledOrganizations.length > 0) {
                     setNotifications(previous => [{
                         id: `notif-organization-expulsion-${Date.now()}-${Math.random()}`,
-                        title: '🚫 KEANGGOTAAN ORGANISASI INTERNASIONAL DICABUT',
-                        sender: 'Sekretariat Perserikatan Bangsa-Bangsa & Komunitas Global',
-                        message: `${detail.attacker} dikeluarkan secara tidak hormat dari organisasi internasional (${expelledOrganizations.join(', ')}) karena memaksa melancarkan invasi militer terhadap ${detail.target} tanpa mandat Resolusi Invasi PBB.`,
+                        title: t('side_inbox.dynamicNotifications.unapprovedInvasion.organizationTitle'),
+                        titleKey: 'side_inbox.dynamicNotifications.unapprovedInvasion.organizationTitle',
+                        sender: t('side_inbox.dynamicNotifications.unapprovedInvasion.sender'),
+                        senderKey: 'side_inbox.dynamicNotifications.unapprovedInvasion.sender',
+                        message: t('side_inbox.dynamicNotifications.unapprovedInvasion.organizationMessage', {
+                            attacker: getLocalizedCountryName(detail.attacker, language),
+                            target: getLocalizedCountryName(detail.target, language),
+                        }),
+                        messageKey: 'side_inbox.dynamicNotifications.unapprovedInvasion.organizationMessage',
+                        messageParams: { attacker: detail.attacker, target: detail.target },
                         timestamp: currentDate.toISOString().slice(0, 10),
                         type: 'peringkat',
                         value: 100,
@@ -4822,9 +4991,16 @@ export default function MapPage() {
                 if (revokedCouncilMember) {
                     setNotifications(previous => [{
                         id: `notif-dk-pbb-expulsion-${Date.now()}-${Math.random()}`,
-                        title: '🏛️ KURSI ANGGOTA TIDAK TETAP DK PBB DICABUT',
-                        sender: 'Presidensi Dewan Keamanan PBB',
-                        message: `Status ${detail.attacker} sebagai Anggota Tidak Tetap Dewan Keamanan PBB resmi DICABUT seketika akibat melancarkan agresi militer ilegal terhadap ${detail.target} tanpa mandat resolusi PBB. Hak suara istimewa dan pengaruh di DK PBB dibatalkan!`,
+                        title: t('side_inbox.dynamicNotifications.unapprovedInvasion.councilTitle'),
+                        titleKey: 'side_inbox.dynamicNotifications.unapprovedInvasion.councilTitle',
+                        sender: t('side_inbox.dynamicNotifications.unapprovedInvasion.councilSender'),
+                        senderKey: 'side_inbox.dynamicNotifications.unapprovedInvasion.councilSender',
+                        message: t('side_inbox.dynamicNotifications.unapprovedInvasion.councilMessage', {
+                            attacker: getLocalizedCountryName(detail.attacker, language),
+                            target: getLocalizedCountryName(detail.target, language),
+                        }),
+                        messageKey: 'side_inbox.dynamicNotifications.unapprovedInvasion.councilMessage',
+                        messageParams: { attacker: detail.attacker, target: detail.target },
                         timestamp: currentDate.toISOString().slice(0, 10),
                         type: 'peringkat',
                         value: 100,
@@ -4833,12 +5009,20 @@ export default function MapPage() {
                 }
 
                 // 3. Sanksi Hubungan Diplomatik Bertubi-tubi: Hubungan dengan SELURUH negara dunia hancur lebur
-                const relationPenaltySummary = applyInvasionRelationPenalty(detail.attacker, detail.target);
+                const affectedCountries = applyInvasionRelationPenalty(detail.attacker, detail.target);
                 setNotifications(previous => [{
                     id: `notif-unapproved-invasion-relations-${Date.now()}-${Math.random()}`,
-                    title: '💥 KECAMAN INTERNASIONAL & SANKSI BERTUBI-TUBI',
-                    sender: 'Kementerian Luar Negeri & Komunitas Internasional',
-                    message: `${detail.attacker} dijatuhi sanksi bertubi-tubi dan kecaman keras oleh komunitas global karena memaksakan agresi militer terhadap ${detail.target} saat resolusi invasi ditolak/tanpa mandat PBB. Hubungan diplomatik dengan seluruh negara dunia memburuk drastis! ${relationPenaltySummary}`,
+                    title: t('side_inbox.dynamicNotifications.unapprovedInvasion.sanctionsTitle'),
+                    titleKey: 'side_inbox.dynamicNotifications.unapprovedInvasion.sanctionsTitle',
+                    sender: t('side_inbox.dynamicNotifications.unapprovedInvasion.sanctionsSender'),
+                    senderKey: 'side_inbox.dynamicNotifications.unapprovedInvasion.sanctionsSender',
+                    message: t('side_inbox.dynamicNotifications.unapprovedInvasion.sanctionsMessage', {
+                        attacker: getLocalizedCountryName(detail.attacker, language),
+                        target: getLocalizedCountryName(detail.target, language),
+                        affectedCountries,
+                    }),
+                    messageKey: 'side_inbox.dynamicNotifications.unapprovedInvasion.sanctionsMessage',
+                    messageParams: { attacker: detail.attacker, target: detail.target, affectedCountries },
                     timestamp: currentDate.toISOString().slice(0, 10),
                     type: 'peringkat',
                     value: 30,
@@ -5176,12 +5360,17 @@ export default function MapPage() {
 
                     return [{
                         id: warNotifId,
-                        title: '⚔️ PERANG ANTARNEGARA',
+                        title: getDefaultInboxText('side_inbox.dynamicNotifications.npcWar.title'),
                         titleKey: 'side_inbox.dynamicNotifications.npcWar.title',
-                        sender: `Kementerian Luar Negeri — ${attackerCountryName}`,
+                        sender: getDefaultInboxText('side_inbox.dynamicNotifications.npcWar.sender', {
+                            attacker: attackerCountryName,
+                        }),
                         senderKey: 'side_inbox.dynamicNotifications.npcWar.sender',
                         senderParams: { attacker: attackerCountryName },
-                        message: `${attackerCountryName} melancarkan serangan terhadap ${targetCountryName}. Pergerakan pasukan terlihat pada peta dan perkembangan konflik akan diberitakan.`,
+                        message: getDefaultInboxText('side_inbox.dynamicNotifications.npcWar.message', {
+                            attacker: attackerCountryName,
+                            target: targetCountryName,
+                        }),
                         messageKey: 'side_inbox.dynamicNotifications.npcWar.message',
                         messageParams: { attacker: attackerCountryName, target: targetCountryName },
                         attackerCountry: attackerCountryName,
@@ -5205,7 +5394,7 @@ export default function MapPage() {
                 );
 
                 if (hasActiveAlliance) {
-                    const resolvedPlayerCountry = getPlayerCountryIdentity(effectiveCountryDetail) || selectedCountry?.country || 'Indonesia';
+                    const resolvedPlayerCountry = getPlayerCountryIdentity(effectiveCountryDetail, '') || selectedCountry?.country || '';
                     const allyHelpRequest = createAllyHelpRequest({
                         playerCountry: resolvedPlayerCountry,
                         playerIso: effectiveCountryDetail?.iso,
@@ -5588,7 +5777,7 @@ export default function MapPage() {
 
         const playerCountry = getPlayerCountryIdentity(countryDetail) ||
             selectedCountry?.country ||
-            'Indonesia';
+            '';
         const attackerCountry = String(attackNotification.enemyCountry || '').trim();
         if (!playerCountry.trim() || !attackerCountry) return;
         const allies = getEligibleDefenseAllies(
@@ -6006,12 +6195,30 @@ export default function MapPage() {
             });
             const losses = infrastructureDamage?.losses || militaryLosses;
             const lossesMessage = losses.length > 0
-                ? losses.map(loss =>
-                    `${loss.unitKey.replace(/_/g, ' ')}: -${loss.lostQuantity.toLocaleString('id-ID')} (sisa ${loss.remainingQuantity.toLocaleString('id-ID')})`
-                ).join('; ')
+                ? losses.map(loss => {
+                    let unitTranslationKey: string;
+                    if (!infrastructureSabotage) {
+                        const unitKey = loss.unitKey === 'pasukan_infanteri' ? 'barak' : loss.unitKey;
+                        unitTranslationKey = `navigation_defense_attack.units.${unitKey}`;
+                    } else if (loss.unitKey.startsWith('pembangkit_listrik_')) {
+                        unitTranslationKey = `navigation_electricity_grid.plantDescriptions.${loss.unitKey}`;
+                    } else if (['litium', 'logam_tanah_jarang', 'bijih_besi'].includes(loss.unitKey)) {
+                        unitTranslationKey = `side_inbox.dynamicNotifications.sabotage.infrastructureItems.${loss.unitKey}`;
+                    } else {
+                        unitTranslationKey = `navigation_electricity_grid.detail.buildings.${loss.unitKey}`;
+                    }
+                    const translatedUnit = t(unitTranslationKey);
+                    return t('side_inbox.dynamicNotifications.sabotage.lossEntry', {
+                        unit: translatedUnit && translatedUnit !== unitTranslationKey
+                            ? translatedUnit
+                            : t('game.warResultModal.unknownUnit'),
+                        lost: loss.lostQuantity.toLocaleString(language),
+                        remaining: loss.remainingQuantity.toLocaleString(language),
+                    });
+                }).join('; ')
                 : infrastructureSabotage
-                    ? 'Tidak ada bangunan listrik atau mineral energi yang dapat dikurangi.'
-                    : 'Tidak ada alutsista yang dapat dikurangi.';
+                    ? t('side_inbox.dynamicNotifications.sabotage.noInfrastructureLosses')
+                    : t('side_inbox.dynamicNotifications.sabotage.noMilitaryLosses');
             const titleKey = 'side_inbox.dynamicNotifications.sabotage.impactTitle';
             const senderKey = 'side_inbox.dynamicNotifications.sabotage.impactSender';
             const messageKey = `side_inbox.dynamicNotifications.sabotage.${infrastructureSabotage ? 'infrastructureResultMessage' : 'militaryResultMessage'}`;
@@ -6214,28 +6421,52 @@ export default function MapPage() {
             if (!detail?.actionLabel || !detail.targetCountry || !detail.occupyingCountry) return;
 
             const timestamp = currentDate.toISOString().slice(0, 10);
+            const senderParams = { country: detail.occupyingCountry };
+            const senderParamKeys = detail.occupyingCountryParamKey
+                ? { country: detail.occupyingCountryParamKey }
+                : undefined;
             if (detail.actionId === 'beri_kemerdekaan') {
                 try {
-                    const message = await releaseAnnexedProvince({
+                    const releaseResult = await releaseAnnexedProvince({
                         detail,
                         contributionCache: annexedContributionRef.current,
                         updateCountryDetail: setCountryDetail,
                         adjustPlayerNetBalance: delta => setPlayerNetBalanceAdjustment(previous => previous + delta),
                         updateCountryColorOverrides: setCountryColorOverrides
                     });
+                    const isPbbLiberation = releaseResult.wasPbbOccupied;
+                    const titleKey = isPbbLiberation
+                        ? 'side_inbox.dynamicNotifications.provinceIndependence.pbbTitle'
+                        : detail.triggeredByReferendum
+                            ? 'side_inbox.dynamicNotifications.provinceIndependence.referendumTitle'
+                            : 'side_inbox.dynamicNotifications.provinceIndependence.restoredTitle';
+                    const senderKey = isPbbLiberation
+                        ? 'side_inbox.dynamicNotifications.provinceIndependence.pbbSender'
+                        : 'side_inbox.dynamicNotifications.provinceActions.sender';
+                    const messageKey = isPbbLiberation
+                        ? 'side_inbox.dynamicNotifications.provinceIndependence.pbbMessage'
+                        : detail.triggeredByReferendum
+                            ? 'side_inbox.dynamicNotifications.provinceIndependence.referendumMessage'
+                            : 'side_inbox.dynamicNotifications.provinceIndependence.restoredMessage';
+                    const titleParams = { target: detail.targetCountry };
+                    const messageParams: Record<string, string | number> = {
+                        target: detail.targetCountry,
+                    };
+                    if (detail.triggeredByReferendum) {
+                        messageParams.voteShare = detail.referendumVoteShare ?? detail.actionMessageParams?.voteShare ?? 0;
+                    }
                     setNotifications(previous => [{
                         id: `province-independence-${Date.now()}`,
-                        title: detail.actionLabel === 'Bebaskan Negara'
-                            ? '🌐 PENDUDUKAN PBB DIAKHIRI'
-                            : detail.triggeredByReferendum
-                                ? '🗳️ REFERENDUM KEMERDEKAAN DISETUJUI'
-                                : '🏳️ KEMERDEKAAN PROVINSI DIPULIHKAN',
-                        sender: detail.actionLabel === 'Bebaskan Negara'
-                            ? 'Pasukan Gabungan PBB'
-                            : `Pemerintah ${detail.occupyingCountry}`,
-                        message: detail.triggeredByReferendum
-                            ? `${detail.actionMessage || 'Mayoritas warga memilih merdeka.'} ${message}`
-                            : message,
+                        title: getDefaultInboxText(titleKey, titleParams),
+                        titleKey,
+                        titleParams,
+                        sender: getDefaultInboxText(senderKey, senderParams),
+                        senderKey,
+                        senderParams,
+                        ...(senderParamKeys ? { senderParamKeys } : {}),
+                        message: getDefaultInboxText(messageKey, messageParams),
+                        messageKey,
+                        messageParams,
                         timestamp,
                         type: 'peringkat',
                         value: 100,
@@ -6268,9 +6499,25 @@ export default function MapPage() {
                     }
                     setNotifications(previous => [{
                         id: `province-independence-failed-${Date.now()}`,
-                        title: '❌ PEMULIHAN KEMERDEKAAN GAGAL',
-                        sender: `Pemerintah ${detail.occupyingCountry}`,
-                        message: `Kemerdekaan ${detail.targetCountry} belum diproses: ${error instanceof Error ? error.message : 'Terjadi kesalahan saat memulihkan data wilayah.'}`,
+                        title: getDefaultInboxText('side_inbox.dynamicNotifications.provinceIndependenceFailure.title'),
+                        titleKey: 'side_inbox.dynamicNotifications.provinceIndependenceFailure.title',
+                        sender: getDefaultInboxText('side_inbox.dynamicNotifications.provinceIndependenceFailure.sender', senderParams),
+                        senderKey: 'side_inbox.dynamicNotifications.provinceIndependenceFailure.sender',
+                        senderParams,
+                        ...(senderParamKeys ? { senderParamKeys } : {}),
+                        message: getDefaultInboxText('side_inbox.dynamicNotifications.provinceIndependenceFailure.message', {
+                            target: detail.targetCountry,
+                            error: error instanceof Error
+                                ? error.message
+                                : getDefaultInboxText('side_inbox.dynamicNotifications.provinceIndependenceFailure.unknownError'),
+                        }),
+                        messageKey: 'side_inbox.dynamicNotifications.provinceIndependenceFailure.message',
+                        messageParams: {
+                            target: detail.targetCountry,
+                            error: error instanceof Error
+                                ? error.message
+                                : getDefaultInboxText('side_inbox.dynamicNotifications.provinceIndependenceFailure.unknownError'),
+                        },
                         timestamp,
                         type: 'peringkat',
                         value: 100,
@@ -6281,18 +6528,44 @@ export default function MapPage() {
                 return;
             }
 
+            const actionSucceeded = detail.actionSucceeded !== false;
+            const titleParams: Record<string, string | number> = {};
+            const titleParamKeys: Record<string, string> = {};
+            let titleKey: string;
+            if (detail.actionId === 'referendum_dimulai') {
+                titleKey = 'side_inbox.dynamicNotifications.provinceActions.referendumStartedTitle';
+            } else if (detail.actionId === 'referendum_ditolak') {
+                titleKey = 'side_inbox.dynamicNotifications.provinceActions.referendumRejectedTitle';
+            } else {
+                titleKey = actionSucceeded
+                    ? detail.actionMessageKey || detail.actionMessage
+                        ? 'side_inbox.dynamicNotifications.provinceActions.actionSucceededTitle'
+                        : 'side_inbox.dynamicNotifications.provinceActions.actionRecordedTitle'
+                    : 'side_inbox.dynamicNotifications.provinceActions.actionFailedTitle';
+                titleParams.action = '';
+                titleParamKeys.action = `side_inbox.dynamicNotifications.provinceActions.actionNames.${detail.actionId}`;
+            }
+            const messageKey = detail.actionMessageKey || (
+                actionSucceeded
+                    ? 'side_inbox.dynamicNotifications.provinceActions.genericSucceededMessage'
+                    : 'side_inbox.dynamicNotifications.provinceActions.genericFailedMessage'
+            );
+            const messageParams = detail.actionMessageParams || { target: detail.targetCountry };
+            const senderKey = 'side_inbox.dynamicNotifications.provinceActions.sender';
             setNotifications(previous => [{
                 id: `province-action-${detail.actionId}-${Date.now()}`,
-                title: detail.actionId === 'referendum_dimulai'
-                    ? '🗳️ REFERENDUM KEMERDEKAAN DIMULAI'
-                    : detail.actionId === 'referendum_ditolak'
-                        ? '📊 REFERENDUM MENOLAK KEMERDEKAAN'
-                        : detail.actionSucceeded === false
-                            ? `❌ ${detail.actionLabel.toUpperCase()} GAGAL`
-                            : `🏛️ ${detail.actionLabel.toUpperCase()} ${detail.actionMessage ? 'SELESAI' : 'DICATAT'}`,
-                sender: `Pemerintah ${detail.occupyingCountry}`,
-                message: detail.actionMessage ||
-                    `Aksi "${detail.actionLabel}" untuk Provinsi ${detail.targetCountry} telah dikonfirmasi dan dicatat.`,
+                title: getDefaultInboxText(titleKey, titleParams),
+                titleKey,
+                titleParams,
+                titleParamKeys,
+                sender: getDefaultInboxText(senderKey, senderParams),
+                senderKey,
+                senderParams,
+                ...(senderParamKeys ? { senderParamKeys } : {}),
+                message: getDefaultInboxText(messageKey, messageParams),
+                messageKey,
+                messageParams,
+                messageParamKeys: detail.actionMessageParamKeys,
                 timestamp,
                 type: 'peringkat',
                 value: 100,
@@ -6364,9 +6637,17 @@ export default function MapPage() {
                         actionId: 'beri_kemerdekaan',
                         actionLabel: 'Referendum Kemerdekaan',
                         targetCountry,
-                        occupyingCountry: countryDetail.country || countryDetail.nama || 'Negara Pemain',
+                        occupyingCountry: countryDetail.country || countryDetail.nama ||
+                            getDefaultInboxText('side_inbox.dynamicNotifications.provinceActions.defaultCountryName'),
+                        occupyingCountryParamKey: countryDetail.country || countryDetail.nama
+                            ? undefined
+                            : 'side_inbox.dynamicNotifications.provinceActions.defaultCountryName',
                         actionSucceeded: true,
-                        actionMessage: `Referendum selesai: ${result.independenceVoteShare}% warga ${targetCountry} memilih kemerdekaan.`,
+                        actionMessageKey: 'side_inbox.dynamicNotifications.provinceActions.referendumApprovedMessage',
+                        actionMessageParams: {
+                            voteShare: result.independenceVoteShare,
+                            target: targetCountry,
+                        },
                         triggeredByReferendum: true,
                         referendumVoteShare: result.independenceVoteShare
                     } satisfies ProvinceActionEventDetail
@@ -6377,9 +6658,17 @@ export default function MapPage() {
                         actionId: 'referendum_ditolak',
                         actionLabel: 'Hasil Referendum',
                         targetCountry,
-                        occupyingCountry: countryDetail.country || countryDetail.nama || 'Negara Pemain',
+                        occupyingCountry: countryDetail.country || countryDetail.nama ||
+                            getDefaultInboxText('side_inbox.dynamicNotifications.provinceActions.defaultCountryName'),
+                        occupyingCountryParamKey: countryDetail.country || countryDetail.nama
+                            ? undefined
+                            : 'side_inbox.dynamicNotifications.provinceActions.defaultCountryName',
                         actionSucceeded: true,
-                        actionMessage: `Referendum selesai: ${result.independenceVoteShare}% warga ${targetCountry} memilih kemerdekaan, sehingga usulan tidak disetujui. Wilayah tetap menjadi provinsi dan ketegangan turun menjadi 70.`
+                        actionMessageKey: 'side_inbox.dynamicNotifications.provinceActions.referendumRejectedMessage',
+                        actionMessageParams: {
+                            voteShare: result.independenceVoteShare,
+                            target: targetCountry,
+                        },
                     } satisfies ProvinceActionEventDetail
                 }));
             }
@@ -6389,6 +6678,11 @@ export default function MapPage() {
         isOpen: boolean;
         title: string;
         message: string;
+        titleKey?: string;
+        titleParams?: Record<string, string | number>;
+        messageKey?: string;
+        messageParams?: Record<string, string | number>;
+        messageParamKeys?: Record<string, string>;
         losses?: Array<{ unitKey: string; quantity: number }>;
         attackerParty?: { name: string; iso?: string; losses: Array<{ unitKey: string; quantity: number }> };
         targetParty?: { name: string; iso?: string; losses: Array<{ unitKey: string; quantity: number }> };
@@ -6401,6 +6695,21 @@ export default function MapPage() {
         title: '',
         message: '',
         type: 'success'
+    });
+    const translatedResultModalContent = (
+        titleKey: string,
+        messageKey: string,
+        messageParams: Record<string, string | number> = {},
+        titleParams: Record<string, string | number> = {},
+        messageParamKeys: Record<string, string> = {},
+    ) => ({
+        title: getDefaultInboxText(titleKey, titleParams),
+        titleKey,
+        titleParams,
+        message: getDefaultInboxText(messageKey, messageParams),
+        messageKey,
+        messageParams,
+        messageParamKeys,
     });
 
     // Confirmation & war result modals remain visible until the player closes them manually.
@@ -6669,11 +6978,15 @@ export default function MapPage() {
             setCountryDetail((prev: Record<string, unknown> | null) => {
                 if (!prev || (Number(prev.anggaran) || 0) >= 0 || prev.economic_crisis_active) return prev;
                 const eventNumber = (Number(prev.economic_crisis_event_count) || 0) + 1;
+                const sourceCountry = String(prev.country || prev.nama || selectedCountry?.country || '').trim();
                 const crisisNotification = generateEconomicCrisisNotification(
-                    String(prev.country || prev.nama || selectedCountry?.country || 'negara'),
+                    sourceCountry,
                     Number(prev.anggaran) || 0,
                     dateStr,
                     eventNumber,
+                    sourceCountry
+                        ? undefined
+                        : 'side_inbox.dynamicNotifications.economicCrisis.unknownCountry',
                 );
                 const marketStartDay = Math.floor(Date.UTC(
                     currentDate.getFullYear(),
@@ -6698,7 +7011,7 @@ export default function MapPage() {
                     halfLifeDays: 30,
                     magnitude: 0.3,
                     affected: crisisAffected,
-                    sourceCountries: [String(prev.country || prev.nama || selectedCountry?.country || 'negara')],
+                    sourceCountries: sourceCountry ? [sourceCountry] : [],
                 });
             });
         } else if (budget >= 0 && crisisActive) {
@@ -7208,13 +7521,14 @@ export default function MapPage() {
                         id: `news-ujicoba-${chosenTester.slug}-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
                         type: 'update_geopolitik',
                         category: 'pencapaian_militer',
-                        headline: `💥 ${chosenTester.name} Menggelar Uji Coba Rudal Balistik Nuklir!`,
-                        content: `Otoritas militer ${chosenTester.name} berhasil meluncurkan dan menguji coba sistem rudal strategis berkemampuan nuklir di ${targetLocationName}. Radar pertahanan internasional mencatat lintasan balistik sukses terkonfirmasi, memicu kewaspadaan tinggi di kawasan regional.`,
+                        headline: 'side_news.headlines.icbmTest',
+                        content: 'side_news.contents.icbmTest',
                         timestamp: currentDateStr,
                         dateStr: currentDateStr,
                         countryName: chosenTester.name,
                         countrySlug: chosenTester.slug,
                         constructionSection: 'militer',
+                        targetLocation: targetLocationName,
                     });
                 }
             }
@@ -7786,12 +8100,17 @@ export default function MapPage() {
                     annualInvasions.forEach(inv => {
                         newNotifsToAdd.push({
                             id: `notif-npc-war-${currentDateStr}-${inv.attackerIso}-${inv.targetIso}`,
-                            title: '⚔️ PERANG ANTARNEGARA',
-                            sender: `Kementerian Luar Negeri — ${inv.attackerCountry}`,
-                            message: `${inv.attackerCountry} melancarkan serangan terhadap ${inv.targetCountry}. Pergerakan pasukan terlihat pada peta dan perkembangan konflik akan diberitakan.`,
+                            title: getDefaultInboxText('side_inbox.dynamicNotifications.npcWar.title'),
+                            sender: getDefaultInboxText('side_inbox.dynamicNotifications.npcWar.sender', {
+                                attacker: inv.attackerCountry,
+                            }),
                             titleKey: 'side_inbox.dynamicNotifications.npcWar.title',
                             senderKey: 'side_inbox.dynamicNotifications.npcWar.sender',
                             senderParams: { attacker: inv.attackerCountry },
+                            message: getDefaultInboxText('side_inbox.dynamicNotifications.npcWar.message', {
+                                attacker: inv.attackerCountry,
+                                target: inv.targetCountry,
+                            }),
                             messageKey: 'side_inbox.dynamicNotifications.npcWar.message',
                             messageParams: { attacker: inv.attackerCountry, target: inv.targetCountry },
                             attackerCountry: inv.attackerCountry,
@@ -9493,9 +9812,13 @@ export default function MapPage() {
                                     ? previous
                                     : [{
                                         id: warningId,
-                                        title: "⚠️ DATA PEMILIHAN DK PBB BELUM LENGKAP",
-                                        sender: "Sekretariat Majelis Umum Perserikatan Bangsa-Bangsa",
-                                        message: `Agenda pemilihan tahunan memerlukan data profil untuk seluruh 193 negara anggota. Saat ini tersedia ${profiledVoters} profil yang cocok; jadwal pemungutan suara belum dapat diproses.`,
+                                        title: t('side_inbox.dynamicNotifications.securityCouncilElection.dataTitle'),
+                                        titleKey: 'side_inbox.dynamicNotifications.securityCouncilElection.dataTitle',
+                                        sender: t('side_inbox.dynamicNotifications.securityCouncilElection.sender'),
+                                        senderKey: 'side_inbox.dynamicNotifications.securityCouncilElection.sender',
+                                        message: t('side_inbox.dynamicNotifications.securityCouncilElection.dataMessage', { profiledVoters }),
+                                        messageKey: 'side_inbox.dynamicNotifications.securityCouncilElection.dataMessage',
+                                        messageParams: { profiledVoters },
                                         timestamp: currentDateStr,
                                         type: "peringkat",
                                         value: 0,
@@ -9517,9 +9840,12 @@ export default function MapPage() {
                                     ? previous
                                     : [{
                                         id: warningId,
-                                        title: "⚠️ AGENDA PEMILIHAN DK PBB TERTUNDA",
-                                        sender: "Sekretariat Majelis Umum Perserikatan Bangsa-Bangsa",
-                                        message: result.error || "Tahapan pemilihan belum dapat diproses.",
+                                        title: t('side_inbox.dynamicNotifications.securityCouncilElection.delayedTitle'),
+                                        titleKey: 'side_inbox.dynamicNotifications.securityCouncilElection.delayedTitle',
+                                        sender: t('side_inbox.dynamicNotifications.securityCouncilElection.sender'),
+                                        senderKey: 'side_inbox.dynamicNotifications.securityCouncilElection.sender',
+                                        message: t('side_inbox.dynamicNotifications.securityCouncilElection.delayedMessage'),
+                                        messageKey: 'side_inbox.dynamicNotifications.securityCouncilElection.delayedMessage',
                                         timestamp: currentDateStr,
                                         type: "peringkat",
                                         value: 0,
@@ -9556,9 +9882,12 @@ export default function MapPage() {
                                 ? previous
                                 : [{
                                     id: warningId,
-                                    title: "⚠️ JADWAL PEMILIHAN DK PBB GAGAL DIMUAT",
-                                    sender: "Sekretariat Majelis Umum Perserikatan Bangsa-Bangsa",
-                                    message: "Data negara gagal dimuat sehingga agenda pemilihan bulan Juni belum dapat diproses.",
+                                    title: t('side_inbox.dynamicNotifications.securityCouncilElection.loadFailedTitle'),
+                                    titleKey: 'side_inbox.dynamicNotifications.securityCouncilElection.loadFailedTitle',
+                                    sender: t('side_inbox.dynamicNotifications.securityCouncilElection.sender'),
+                                    senderKey: 'side_inbox.dynamicNotifications.securityCouncilElection.sender',
+                                    message: t('side_inbox.dynamicNotifications.securityCouncilElection.loadFailedMessage'),
+                                    messageKey: 'side_inbox.dynamicNotifications.securityCouncilElection.loadFailedMessage',
                                     timestamp: currentDateStr,
                                     type: "peringkat",
                                     value: 0,
@@ -9650,15 +9979,26 @@ export default function MapPage() {
                             }
                         }));
                     } else {
+                        const titleKey = isApproved
+                            ? 'side_inbox.dynamicNotifications.invasionDecision.approvedTitle'
+                            : 'side_inbox.dynamicNotifications.invasionDecision.rejectedTitle';
+                        const messageKey = isApproved
+                            ? 'side_inbox.dynamicNotifications.invasionDecision.approvedMessage'
+                            : 'side_inbox.dynamicNotifications.invasionDecision.rejectedMessage';
+                        const messageParams = {
+                            proposer: item.proposer.name,
+                            target: item.target.name,
+                        };
+                        const senderKey = 'side_inbox.dynamicNotifications.invasionDecision.sender';
                         setNotifications(previous => [{
                             id: `ai-invasion-decision-${item.id}`,
-                            title: isApproved
-                                ? 'RESOLUSI INVASI DISETUJUI, SERANGAN DIBATALKAN'
-                                : 'NEGARA ANGGOTA MENGHORMATI KEPUTUSAN PBB',
-                            sender: 'Sekretariat Perserikatan Bangsa-Bangsa',
-                            message: isApproved
-                                ? `Resolusi invasi ${item.proposer.name} terhadap ${item.target.name} disetujui, tetapi negara tersebut tidak melanjutkan serangan.`
-                                : `Resolusi invasi ${item.proposer.name} terhadap ${item.target.name} ditolak. Negara tersebut mengurungkan niat menyerang setelah peluang pelanggaran tanpa mandat sebesar 25% tidak berhasil.`,
+                            title: getDefaultInboxText(titleKey),
+                            titleKey,
+                            sender: getDefaultInboxText(senderKey),
+                            senderKey,
+                            message: getDefaultInboxText(messageKey, messageParams),
+                            messageKey,
+                            messageParams,
                             timestamp: currentDateStr,
                             type: 'peringkat',
                             value: 0,
@@ -9921,20 +10261,36 @@ export default function MapPage() {
                     overpopulasi: latestMetrics.overpopulationTier,
                     kesehatan: latestMetrics.healthTier,
                 };
-                const crisisLabels: Record<string, string> = {
-                    pangan: 'Krisis pangan / Food crisis',
-                    hunian: 'Krisis hunian / Housing crisis',
-                    overpopulasi: 'Overpopulasi / Overpopulation',
-                    kesehatan: 'Krisis kesehatan / Health crisis',
-                };
+                const populationStatusKey = populationMetrics.populationStatus.label === 'KRISIS NASIONAL'
+                    ? 'nationalCrisis'
+                    : populationMetrics.populationStatus.label === 'KRISIS PANGAN'
+                        ? 'foodCrisis'
+                        : populationMetrics.populationStatus.label === 'TEKANAN DEMOGRAFI'
+                            ? 'demographicPressure'
+                            : populationMetrics.populationStatus.label === 'PERLU PERHATIAN'
+                                ? 'needsAttention'
+                                : 'stable';
                 const newCrisisNotifications = previousCrisisTiers
                     ? Object.entries(currentCrisisTiers)
                         .filter(([key, tier]) => tier >= 2 && tier > Number(previousCrisisTiers[key] ?? tier))
                         .map(([key, tier]) => ({
                             id: `population-crisis-${key}-${currentDateStr}-${tier}`,
-                            title: `${populationMetrics.populationStatus.label} / ${populationMetrics.populationStatus.labelEn}`,
-                            sender: 'Kementerian Kependudukan / Ministry of Population',
-                            message: `${crisisLabels[key]} memburuk ke Tier ${tier}. Pertumbuhan bersih: ${populationMetrics.netDailyChange.toLocaleString('id-ID', { maximumFractionDigits: 2 })} jiwa/hari. / Worsened to Tier ${tier}. Net growth: ${populationMetrics.netDailyChange.toLocaleString('en-US')} people/day.`,
+                            title: populationMetrics.populationStatus.label,
+                            sender: 'Kementerian Kependudukan',
+                            message: '',
+                            titleKey: 'side_inbox.dynamicNotifications.populationCrisis.title',
+                            titleParams: { statusKey: populationStatusKey },
+                            titleParamKeys: { status: `side_inbox.dynamicNotifications.populationCrisis.status.${populationStatusKey}` },
+                            senderKey: 'side_inbox.dynamicNotifications.populationCrisis.sender',
+                            messageKey: 'side_inbox.dynamicNotifications.populationCrisis.message',
+                            messageParams: {
+                                factor: key,
+                                tier,
+                                netGrowth: populationMetrics.netDailyChange,
+                            },
+                            messageParamKeys: {
+                                factor: `side_inbox.dynamicNotifications.populationCrisis.factor.${key}`,
+                            },
                             timestamp: currentDateStr,
                             type: 'kesejahteraan' as const,
                             value: tier,
@@ -10025,7 +10381,7 @@ export default function MapPage() {
                     nextProgramNuklirActive = true;
                     const completedNuclearIds = completedNuclearBuilds.map((c: any) => c.id);
                     currentOngoing = currentOngoing.filter((c: any) => !completedNuclearIds.includes(c.id));
-                    const userCountry = prev?.country || prev?.nama || "Indonesia";
+                    const userCountry = prev?.country || prev?.nama || "";
                     const completeNotif = generateProgramNuklirSelesaiNotification(userCountry, currentDateStr);
                     nextPendingNotifications.unshift(completeNotif);
                 }
@@ -10068,18 +10424,35 @@ export default function MapPage() {
                             completed: isAllDone,
                         };
 
-                        const userCountry = prev?.country || prev?.nama || "Indonesia";
+                        const userCountry = prev?.country || prev?.nama || "";
                         const icbmSelesaiNotif = {
                             id: `icbm-done-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
-                            title: `🚀 PERAKITAN SELESAI: ${newlyFinished} Rudal ICBM Siap Tempur!`,
-                            sender: `Komando Strategis Nuklir Nasional`,
-                            message: `KABAR STRATEGIS KENEGARAAN! Perakitan ${newlyFinished} unit Rudal Balistik Antar-Benua (ICBM) milik negara ${userCountry} telah rampung dan siap siaga di pangkalan militer! Total stok ICBM aktif: ${nextIcbmJumlah} unit.`,
+                            title: getDefaultInboxText('side_inbox.dynamicNotifications.icbmAssembly.title', { count: newlyFinished }),
+                            titleKey: 'side_inbox.dynamicNotifications.icbmAssembly.title',
+                            titleParams: { count: newlyFinished },
+                            sender: getDefaultInboxText('side_inbox.dynamicNotifications.icbmAssembly.sender'),
+                            senderKey: 'side_inbox.dynamicNotifications.icbmAssembly.sender',
+                            message: getDefaultInboxText('side_inbox.dynamicNotifications.icbmAssembly.message', {
+                                count: newlyFinished,
+                                country: userCountry,
+                                total: nextIcbmJumlah,
+                            }),
+                            messageKey: 'side_inbox.dynamicNotifications.icbmAssembly.message',
+                            messageParams: {
+                                count: newlyFinished,
+                                country: userCountry,
+                                total: nextIcbmJumlah,
+                            },
                             timestamp: currentDateStr,
                             type: 'peringkat',
                             value: 100,
                             isRead: false,
                             tradeType: 'icbm_selesai',
-                            effectText: `${newlyFinished} Unit Rudal ICBM Siap Tempur Ditambahkan ke Arsenal`,
+                            effectText: getDefaultInboxText('side_inbox.dynamicNotifications.icbmAssembly.effect', {
+                                count: newlyFinished,
+                            }),
+                            effectTextKey: 'side_inbox.dynamicNotifications.icbmAssembly.effect',
+                            effectTextParams: { count: newlyFinished },
                             isHandled: true,
                         };
                         nextPendingNotifications.unshift(icbmSelesaiNotif);
@@ -10162,9 +10535,12 @@ export default function MapPage() {
                             const effectId = String(event.id || '');
                             espionageRecoveryNotifications.push({
                                 id: `notif-covert-espionage-recovered-${encodeURIComponent(effectId)}`,
-                                title: '🛡️ EFEK SPIONASE BERAKHIR',
-                                sender: 'Badan Intelijen Negara',
-                                message: 'Efek spionase telah pulih. Kekuatan dan HP militer kembali ke nilai normal; jumlah pasukan dan alutsista tetap tidak berubah.',
+                                title: getDefaultInboxText('side_inbox.dynamicNotifications.espionageRecovery.title'),
+                                titleKey: 'side_inbox.dynamicNotifications.espionageRecovery.title',
+                                sender: getDefaultInboxText('side_inbox.dynamicNotifications.espionageRecovery.sender'),
+                                senderKey: 'side_inbox.dynamicNotifications.espionageRecovery.sender',
+                                message: getDefaultInboxText('side_inbox.dynamicNotifications.espionageRecovery.message'),
+                                messageKey: 'side_inbox.dynamicNotifications.espionageRecovery.message',
                                 timestamp: currentDateStr,
                                 type: 'peringkat',
                                 value: 0,
@@ -10328,9 +10704,15 @@ export default function MapPage() {
                 const diplomacyCompletionNotifications = [
                     ...completedEmbassyConstructions.map((construction: any) => ({
                         id: `embassy-completed-${construction.id || construction.targetCountry}-${currentDateStr}`,
-                        title: 'Pembangunan Kedutaan Selesai',
-                        sender: 'Kementerian Luar Negeri',
-                        message: `Kedutaan Besar di ${construction.targetCountry} telah selesai dibangun dan kini aktif.`,
+                        title: t('side_inbox.dynamicNotifications.embassyCompletion.title'),
+                        titleKey: 'side_inbox.dynamicNotifications.embassyCompletion.title',
+                        sender: t('side_inbox.dynamicNotifications.embassyCompletion.sender'),
+                        senderKey: 'side_inbox.dynamicNotifications.embassyCompletion.sender',
+                        message: t('side_inbox.dynamicNotifications.embassyCompletion.message', {
+                            target: getLocalizedCountryName(construction.targetCountry, language),
+                        }),
+                        messageKey: 'side_inbox.dynamicNotifications.embassyCompletion.message',
+                        messageParams: { target: construction.targetCountry },
                         timestamp: currentDateStr,
                         type: 'peringkat' as const,
                         value: 0,
@@ -10338,9 +10720,15 @@ export default function MapPage() {
                     })),
                     ...completedPactRatifications.map((pact: any) => ({
                         id: `pact-ratified-${pact.id || pact.targetCountry}-${currentDateStr}`,
-                        title: 'Pakta Non-Agresi Resmi Berlaku',
-                        sender: 'Kementerian Luar Negeri',
-                        message: `Masa ratifikasi telah selesai. Pakta Non-Agresi dengan ${pact.targetCountry} kini resmi berlaku.`,
+                        title: t('side_inbox.dynamicNotifications.diplomacyCompletion.pactTitle'),
+                        titleKey: 'side_inbox.dynamicNotifications.diplomacyCompletion.pactTitle',
+                        sender: t('side_inbox.dynamicNotifications.diplomacyCompletion.sender'),
+                        senderKey: 'side_inbox.dynamicNotifications.diplomacyCompletion.sender',
+                        message: t('side_inbox.dynamicNotifications.diplomacyCompletion.pactMessage', {
+                            country: getLocalizedCountryName(pact.targetCountry, language),
+                        }),
+                        messageKey: 'side_inbox.dynamicNotifications.diplomacyCompletion.pactMessage',
+                        messageParams: { country: pact.targetCountry },
                         timestamp: String(pact.endDate || currentDateStr),
                         diplomacyArrivalDate: String(pact.endDate || currentDateStr),
                         diplomacyArrivalDays: Number(pact.durationDays) || 0,
@@ -10350,17 +10738,41 @@ export default function MapPage() {
                     })),
                     ...completedDiplomacyRatifications.map((ratification: any) => ({
                         id: `diplomacy-ratified-${ratification.id || ratification.targetCountry}-${currentDateStr}`,
-                        title: ratification.kind === 'defense-alliance'
-                            ? 'Aliansi Pertahanan Resmi Berlaku'
-                            : ratification.kind === 'trade-agreement'
-                                ? 'Perjanjian Dagang Resmi Berlaku'
-                                : 'Kontrak Penelitian Resmi Berlaku',
-                        sender: 'Kementerian Luar Negeri',
-                        message: `Masa ratifikasi telah selesai. ${ratification.kind === 'defense-alliance'
-                            ? 'Aliansi Pertahanan'
-                            : ratification.kind === 'trade-agreement'
-                                ? 'Perjanjian Dagang'
-                                : 'Kontrak Penelitian'} dengan ${ratification.targetCountry} kini resmi berlaku.`,
+                        title: t('side_inbox.dynamicNotifications.diplomacyCompletion.agreementTitle', {
+                            agreement: t(`side_inbox.dynamicNotifications.diplomacyCompletion.agreements.${ratification.kind === 'defense-alliance'
+                                ? 'defenseAlliance'
+                                : ratification.kind === 'trade-agreement'
+                                    ? 'tradeAgreement'
+                                    : 'researchContract'}`),
+                        }),
+                        titleKey: 'side_inbox.dynamicNotifications.diplomacyCompletion.agreementTitle',
+                        titleParams: { agreement: '' },
+                        titleParamKeys: {
+                            agreement: `side_inbox.dynamicNotifications.diplomacyCompletion.agreements.${ratification.kind === 'defense-alliance'
+                                ? 'defenseAlliance'
+                                : ratification.kind === 'trade-agreement'
+                                    ? 'tradeAgreement'
+                                    : 'researchContract'}`,
+                        },
+                        sender: t('side_inbox.dynamicNotifications.diplomacyCompletion.sender'),
+                        senderKey: 'side_inbox.dynamicNotifications.diplomacyCompletion.sender',
+                        message: t('side_inbox.dynamicNotifications.diplomacyCompletion.agreementMessage', {
+                            agreement: t(`side_inbox.dynamicNotifications.diplomacyCompletion.agreements.${ratification.kind === 'defense-alliance'
+                                ? 'defenseAlliance'
+                                : ratification.kind === 'trade-agreement'
+                                    ? 'tradeAgreement'
+                                    : 'researchContract'}`),
+                            country: getLocalizedCountryName(ratification.targetCountry, language),
+                        }),
+                        messageKey: 'side_inbox.dynamicNotifications.diplomacyCompletion.agreementMessage',
+                        messageParams: { agreement: '', country: ratification.targetCountry },
+                        messageParamKeys: {
+                            agreement: `side_inbox.dynamicNotifications.diplomacyCompletion.agreements.${ratification.kind === 'defense-alliance'
+                                ? 'defenseAlliance'
+                                : ratification.kind === 'trade-agreement'
+                                    ? 'tradeAgreement'
+                                    : 'researchContract'}`,
+                        },
                         timestamp: String(ratification.endDate || currentDateStr),
                         diplomacyArrivalDate: String(ratification.endDate || currentDateStr),
                         diplomacyArrivalDays: Number(ratification.durationDays) || 0,
@@ -10804,16 +11216,27 @@ export default function MapPage() {
     };
 
     // Open save dialog with existing slots check
+    const getDefaultSaveName = (countryName: string) => {
+        const date = timeManagerRef.current?.getCurrentDate().toLocaleDateString(language, {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+        }) || t('paused_menu.saveGameModal.today');
+        return t('paused_menu.saveGameModal.defaultSaveName', {
+            country: getLocalizedCountryName(countryName, language),
+            date,
+        });
+    };
+
     const openSaveModal = async () => {
         if (!selectedCountry) return;
         const isAuthed = await checkIsUserAuthenticated();
         if (!isAuthed) {
-            setSaveAuthModalMessage('Silakan login dengan Google sebelum mengakses save game.');
+            setSaveAuthModalMessage(t('paused_menu.saveAuthModal.accessRequired'));
             setShowSaveAuthModal(true);
             return;
         }
-        const defaultName = calendarRef.current?.calendar.formatSaveName(selectedCountry.country)
-            || `Simulasi ${selectedCountry.country} - ${timeManagerRef.current?.getFormattedDate() || 'Hari Ini'}`;
+        const defaultName = getDefaultSaveName(selectedCountry.country);
         setSaveNameInput(defaultName);
         setIsCreatingNewSaveSlot(false);
         setIsSaveModalOpen(true);
@@ -10830,12 +11253,13 @@ export default function MapPage() {
             setIsCreatingNewSaveSlot(false);
             setIsSaveModalOpen(false);
             const msg = error instanceof Error ? error.message : (error?.message || t('game.notification.saveGameFailed'));
+            const apiMessage = localizeApiError(msg, undefined, t);
             if (isAuthRequiredError(error) || msg.toLowerCase().includes('login') || msg.toLowerCase().includes('google') || msg.toLowerCase().includes('auth')) {
-                setSaveAuthModalMessage(msg);
+                setSaveAuthModalMessage(t('paused_menu.saveAuthModal.accessRequired'));
                 setShowSaveAuthModal(true);
             } else {
                 console.error('Error fetching saves before save:', error);
-                alert(msg);
+                alert(apiMessage || t('game.notification.saveGameFailed'));
             }
         } finally {
             setIsLoadingExistingSaves(false);
@@ -11052,7 +11476,7 @@ export default function MapPage() {
         const isAuthed = await checkIsUserAuthenticated();
         if (!isAuthed) {
             setIsSaveModalOpen(false);
-            setSaveAuthModalMessage('Silakan login dengan Google sebelum mengakses save game.');
+            setSaveAuthModalMessage(t('paused_menu.saveAuthModal.accessRequired'));
             setShowSaveAuthModal(true);
             return;
         }
@@ -11064,8 +11488,7 @@ export default function MapPage() {
         setIsSaving(true);
         try {
             const saveName = requestedSaveName.trim()
-                || (calendarRef.current?.calendar.formatSaveName(selectedCountry.country)
-                    || `Simulasi ${selectedCountry.country} - ${timeManagerRef.current?.getFormattedDate() || 'Hari Ini'}`);
+                || getDefaultSaveName(selectedCountry.country);
             const gameDate = timeManager?.getCurrentDate().toISOString() || new Date().toISOString();
 
             await flushNpcCountrySimulation();
@@ -11214,13 +11637,14 @@ export default function MapPage() {
             setIsCreatingNewSaveSlot(false);
         } catch (error: any) {
             const rawMsg = error?.message || t('game.notification.saveGameFailed');
+            const apiMessage = localizeApiError(rawMsg, undefined, t);
             if (isAuthRequiredError(error) || rawMsg.toLowerCase().includes('login') || rawMsg.toLowerCase().includes('google') || rawMsg.toLowerCase().includes('auth')) {
                 setIsSaveModalOpen(false);
-                setSaveAuthModalMessage(rawMsg);
+                setSaveAuthModalMessage(t('paused_menu.saveAuthModal.accessRequired'));
                 setShowSaveAuthModal(true);
             } else {
                 console.error('Error saving game:', error);
-                alert(t('game.notification.errorOccurred', { error: rawMsg }));
+                alert(apiMessage || t('game.notification.saveGameFailed'));
             }
         } finally {
             timeManager?.setPaused(wasPaused);
@@ -11822,6 +12246,8 @@ export default function MapPage() {
         onReport?: (report: {
             title: string;
             message: string;
+            titleParams?: Record<string, string | number>;
+            messageParams?: Record<string, string | number>;
             type: 'success' | 'error' | 'info';
             casualties?: number;
             deadCount?: number;
@@ -11833,6 +12259,8 @@ export default function MapPage() {
         const showReport = (report: {
             title: string;
             message: string;
+            titleParams?: Record<string, string | number>;
+            messageParams?: Record<string, string | number>;
             type: 'success' | 'error' | 'info';
             casualties?: number;
             deadCount?: number;
@@ -11849,8 +12277,8 @@ export default function MapPage() {
 
         if (!targetNotif) {
             showReport({
-                title: 'Demonstrasi Tidak Ditemukan',
-                message: 'Tidak ada demonstrasi aktif yang dapat dibubarkan.',
+                title: 'side_inbox.demo.operation.notFoundTitle',
+                message: 'side_inbox.demo.operation.notFoundMessage',
                 type: 'error',
             });
             return;
@@ -11859,7 +12287,7 @@ export default function MapPage() {
         const currentBudget = Number(countryDetail?.anggaran || 0);
         const currentTingkatKeamanan = Number(countryDetail?.tingkat_keamanan || 50);
         const currentPopulasi = Number(countryDetail?.jumlah_penduduk || countryDetail?.populasi || 50000000);
-        const playerCountry = String(countryDetail?.country || countryDetail?.nama_negara || countryDetail?.nama || 'Indonesia');
+        const playerCountry = String(countryDetail?.country || countryDetail?.nama_negara || countryDetail?.nama || '');
 
         const op = executeAparatOperation({
             notification: targetNotif,
@@ -11873,8 +12301,9 @@ export default function MapPage() {
 
         if (!op.canProceed || !op.result) {
             showReport({
-                title: 'Anggaran Tidak Cukup',
-                message: op.errorMessage || 'Anggaran tidak mencukupi.',
+                title: 'side_inbox.demo.operation.budgetTitle',
+                message: op.errorMessage || 'side_inbox.demo.operation.insufficientBudget',
+                messageParams: op.errorParams,
                 type: 'error',
                 actionName: selectedOption.title,
             });
@@ -11925,6 +12354,8 @@ export default function MapPage() {
         showReport({
             title: res.resultModal.title,
             message: res.resultModal.message,
+            titleParams: res.resultModal.titleParams,
+            messageParams: res.resultModal.messageParams,
             type: res.resultModal.type,
             casualties: res.casualties,
             deadCount: res.deadCount,
@@ -12007,7 +12438,7 @@ export default function MapPage() {
                             countryDetail?.name_id ||
                             countryDetail?.name_en ||
                             selectedCountry?.country ||
-                            'Indonesia'
+                            ''
                         )}
                 defenseAlliances={Array.isArray(countryDetail?.defenseAlliances)
                     ? countryDetail.defenseAlliances
@@ -12051,8 +12482,11 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Referendum Tidak Lagi Berlangsung',
-                            message: `Referendum ${targetCountry} sudah selesai atau tidak lagi aktif. Tidak ada tindakan yang dilakukan.`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.provinceReferendumInactiveTitle',
+                                'side_inbox.resultModals.provinceReferendumInactiveMessage',
+                                { target: targetCountry },
+                            ),
                             type: 'info',
                             persistent: true,
                             // modal decoupled
@@ -12135,7 +12569,17 @@ export default function MapPage() {
                     setNotifications(previous => previous.map(item => item.id === notif.id
                         ? {
                             ...item,
-                            message: `${item.message} Pasukan membubarkan massa dengan kekerasan: ${casualties.toLocaleString('id-ID', { maximumFractionDigits: 2 })} korban jiwa tercatat dan ketegangan naik ${tensionIncrease} poin menjadi ${nextTension}/100.`,
+                            provinceCrackdownResult: {
+                                casualties,
+                                increase: tensionIncrease,
+                                tension: nextTension,
+                                votingEndsAt: newReferendum?.votingEndsAt || currentReferendum?.votingEndsAt || '',
+                                referendumStatus: currentReferendum?.status === 'pending'
+                                    ? 'pending'
+                                    : startedReferendum
+                                        ? 'started'
+                                        : undefined,
+                            },
                             provinceIncident: { ...incident, handled: true }
                         }
                         : item
@@ -12143,12 +12587,22 @@ export default function MapPage() {
                     setInboxModalOpen(false);
                     setResultModal({
                         isOpen: true,
-                        title: 'Massa Dibubarkan dengan Kekerasan',
-                        message: `Operasi di ${targetCountry} menyebabkan ${casualties.toLocaleString('id-ID', { maximumFractionDigits: 2 })} korban jiwa. Ketegangan naik ${tensionIncrease} poin menjadi ${nextTension}/100.${currentReferendum?.status === 'pending'
-                            ? ' Penindakan ini memperkuat dukungan kemerdekaan dalam referendum yang sedang berlangsung.'
-                            : startedReferendum
-                                ? ` Ketegangan mencapai 100; referendum kemerdekaan dimulai dan berlangsung hingga ${newReferendum?.votingEndsAt}.`
-                                : ''}`,
+                        ...translatedResultModalContent(
+                            'side_inbox.resultModals.provinceCrackdownTitle',
+                            'side_inbox.resultModals.provinceCrackdownMessage',
+                            {
+                                baseMessage: getInboxNotificationMessage(notif, t),
+                                casualties: new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(casualties),
+                                increase: tensionIncrease,
+                                tension: nextTension,
+                            },
+                            {},
+                            currentReferendum?.status === 'pending'
+                                ? { referendumNote: 'side_inbox.resultModals.provinceCrackdownPendingReferendumNote' }
+                                : startedReferendum
+                                    ? { referendumNote: 'side_inbox.resultModals.provinceCrackdownStartedReferendumNote' }
+                                    : {},
+                        ),
                         type: 'error',
                         persistent: true,
                         // modal decoupled
@@ -12159,9 +12613,17 @@ export default function MapPage() {
                                 actionId: 'referendum_dimulai',
                                 actionLabel: 'Referendum Kemerdekaan',
                                 targetCountry,
-                                occupyingCountry: countryDetail?.country || countryDetail?.nama || 'Negara Pemain',
+                                occupyingCountry: countryDetail?.country || countryDetail?.nama ||
+                                    getDefaultInboxText('side_inbox.dynamicNotifications.provinceActions.defaultCountryName'),
+                                occupyingCountryParamKey: countryDetail?.country || countryDetail?.nama
+                                    ? undefined
+                                    : 'side_inbox.dynamicNotifications.provinceActions.defaultCountryName',
                                 actionSucceeded: true,
-                                actionMessage: `Setelah pembubaran massa yang menelan korban jiwa, ketegangan ${targetCountry} mencapai 100. Referendum kemerdekaan dimulai hingga ${newReferendum.votingEndsAt}.`,
+                                actionMessageKey: 'side_inbox.dynamicNotifications.provinceActions.referendumAfterCrackdownMessage',
+                                actionMessageParams: {
+                                    target: targetCountry,
+                                    votingEndsAt: newReferendum.votingEndsAt,
+                                },
                                 provinceIncident: { kind: 'referendum', targetCountry }
                             } satisfies ProvinceActionEventDetail
                         }));
@@ -12191,8 +12653,11 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Aksi Diplomatik Diblokir',
-                            message: `Tawaran dengan ${diplomaticPartner} tidak dapat diproses selama Perang Bilateral atau Embargo Ekonomi PBB masih aktif.`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.diplomaticActionBlockedTitle',
+                                'side_inbox.resultModals.diplomaticActionBlockedMessage',
+                                { country: diplomaticPartner },
+                            ),
                             type: 'error',
                             persistent: true,
                         });
@@ -12229,8 +12694,14 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Tawaran Kedutaan Tidak Lagi Memenuhi Syarat',
-                            message: `Hubungan dengan ${diplomaticPartner} harus minimal ${DIPLOMATIC_OFFER_CONFIG.embassy.aiOfferBuildMinimumRelation} untuk menerima tawaran pembangunan Kedutaan.`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.embassyOfferIneligibleTitle',
+                                'side_inbox.resultModals.embassyOfferIneligibleMessage',
+                                {
+                                    country: diplomaticPartner,
+                                    minimumRelation: DIPLOMATIC_OFFER_CONFIG.embassy.aiOfferBuildMinimumRelation,
+                                },
+                            ),
                             type: 'error',
                             persistent: true,
                         });
@@ -12245,8 +12716,11 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Kedutaan Sudah Tersedia',
-                            message: `Kedutaan dengan ${diplomaticPartner} sudah aktif atau sedang dibangun, sehingga tawaran yang tertunda tidak lagi diperlukan.`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.embassyAlreadyAvailableTitle',
+                                'side_inbox.resultModals.embassyAlreadyAvailableMessage',
+                                { country: diplomaticPartner },
+                            ),
                             type: 'info',
                             persistent: true,
                         });
@@ -12313,8 +12787,14 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Transaksi Diblokir oleh Embargo PBB',
-                            message: `Perdagangan dengan ${tNotif.partnerName || 'negara terkait'} tidak dapat dilakukan selama embargo ekonomi PBB masih berlaku.`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.tradeEmbargoTitle',
+                                'side_inbox.resultModals.tradeEmbargoMessage',
+                                {
+                                    country: tNotif.partnerName ||
+                                        getDefaultInboxText('side_inbox.resultModals.unknownPartner'),
+                                },
+                            ),
                             type: 'error',
                             persistent: true,
                             // modal decoupled
@@ -12399,8 +12879,17 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Transaksi Ekspor Berhasil',
-                            message: `Berhasil mengekspor ${tNotif.quantity} unit ${tNotif.productKey} ke ${tNotif.partnerName} senilai +${tNotif.totalPrice.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO! Hubungan bilateral meningkat +5 poin.`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.exportSuccessTitle',
+                                'side_inbox.resultModals.exportSuccessMessage',
+                                {
+                                    quantity: tNotif.quantity,
+                                    country: tNotif.partnerName,
+                                    totalPrice: new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(tNotif.totalPrice),
+                                },
+                                {},
+                                { product: `side_inbox.items.${tNotif.productKey}` },
+                            ),
                             type: 'success',
                             persistent: true,
                             // modal decoupled
@@ -12484,8 +12973,17 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Transaksi Impor Berhasil',
-                            message: `Berhasil mengimpor ${tNotif.quantity} unit ${tNotif.productKey} dari ${tNotif.partnerName} senilai -${tNotif.totalPrice.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO! Hubungan bilateral meningkat +5 poin.`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.importSuccessTitle',
+                                'side_inbox.resultModals.importSuccessMessage',
+                                {
+                                    quantity: tNotif.quantity,
+                                    country: tNotif.partnerName,
+                                    totalPrice: new Intl.NumberFormat(language, { maximumFractionDigits: 2 }).format(tNotif.totalPrice),
+                                },
+                                {},
+                                { product: `side_inbox.items.${tNotif.productKey}` },
+                            ),
                             type: 'success',
                             persistent: true,
                             // modal decoupled
@@ -12537,8 +13035,8 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setResultModal({
                                 isOpen: true,
-                                title: 'Ratifikasi Diblokir oleh Embargo PBB',
-                                message: `Perjanjian dagang dengan ${partner} tidak dapat diratifikasi selama embargo ekonomi PBB masih berlaku.`,
+                                title: t('game.diplomaticRatification.tradeEmbargoTitle'),
+                                message: t('game.diplomaticRatification.tradeEmbargoMessage', { partner: getLocalizedCountryName(partner) }),
                                 type: 'error',
                                 persistent: true,
                                 // modal decoupled
@@ -12554,8 +13052,8 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setResultModal({
                                 isOpen: true,
-                                title: 'Ratifikasi Perjanjian Dagang Gagal',
-                                message: `Gagal meratifikasi Perjanjian Hubungan Dagang! Anda belum membangun Kedutaan Besar di ${partner}. Bangun Kedutaan Besar terlebih dahulu di menu Detail Negara ${partner}.`,
+                                title: t('game.diplomaticRatification.tradeMissingEmbassyTitle'),
+                                message: t('game.diplomaticRatification.tradeMissingEmbassyMessage', { partner: getLocalizedCountryName(partner) }),
                                 type: 'error',
                                 persistent: true,
                                 // modal decoupled
@@ -12574,8 +13072,8 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Perjanjian Hubungan Dagang Resmi',
-                            message: `Berhasil meratifikasi Perjanjian Hubungan Dagang bilateral dengan ${partner}! Sektor perdagangan aktif dibuka dan hubungan bilateral meningkat +5 poin.`,
+                            title: t('game.diplomaticRatification.tradeSuccessTitle'),
+                            message: t('game.diplomaticRatification.tradeSuccessMessage', { partner: getLocalizedCountryName(partner) }),
                             type: 'success',
                             persistent: true,
                             // modal decoupled
@@ -12595,8 +13093,8 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setResultModal({
                                 isOpen: true,
-                                title: 'Ratifikasi Pakta Non-Agresi Gagal',
-                                message: `Gagal meratifikasi Pakta Non-Agresi! Anda belum membangun Kedutaan Besar di ${partner}. Bangun Kedutaan Besar terlebih dahulu di menu Detail Negara ${partner}.`,
+                                title: t('game.diplomaticRatification.pactMissingEmbassyTitle'),
+                                message: t('game.diplomaticRatification.pactMissingEmbassyMessage', { partner: getLocalizedCountryName(partner) }),
                                 type: 'error',
                                 persistent: true,
                                 // modal decoupled
@@ -12632,8 +13130,8 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Pakta Non-Agresi Ratifikasi',
-                            message: `Berhasil meratifikasi Pakta Non-Agresi Bilateral dengan ${partner}! Perdamaian wilayah tetap terjaga dan hubungan bilateral meningkat +5 poin.`,
+                            title: t('game.diplomaticRatification.pactSuccessTitle'),
+                            message: t('game.diplomaticRatification.pactSuccessMessage', { partner: getLocalizedCountryName(partner) }),
                             type: 'success',
                             persistent: true,
                             // modal decoupled
@@ -12653,8 +13151,8 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setResultModal({
                                 isOpen: true,
-                                title: 'Pembentukan Aliansi Pertahanan Gagal',
-                                message: `Gagal membentuk Aliansi Pertahanan! Anda belum membangun Kedutaan Besar di ${partner}. Bangun Kedutaan Besar terlebih dahulu di menu Detail Negara ${partner}.`,
+                                title: t('game.diplomaticRatification.allianceMissingEmbassyTitle'),
+                                message: t('game.diplomaticRatification.allianceMissingEmbassyMessage', { partner: getLocalizedCountryName(partner) }),
                                 type: 'error',
                                 persistent: true,
                                 // modal decoupled
@@ -12673,8 +13171,8 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Aliansi Pertahanan Dibentuk',
-                            message: `Berhasil membentuk Aliansi Pertahanan Militer Bersama dengan ${partner}! Bantuan pertahanan dijamin dan hubungan bilateral meningkat +5 poin.`,
+                            title: t('game.diplomaticRatification.allianceSuccessTitle'),
+                            message: t('game.diplomaticRatification.allianceSuccessMessage', { partner: getLocalizedCountryName(partner) }),
                             type: 'success',
                             persistent: true,
                             // modal decoupled
@@ -12694,8 +13192,8 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setResultModal({
                                 isOpen: true,
-                                title: 'Ratifikasi Kontrak Penelitian Gagal',
-                                message: `Gagal meratifikasi Kontrak Penelitian Joint-R&D! Anda belum membangun Kedutaan Besar di ${partner}. Bangun Kedutaan Besar terlebih dahulu di menu Detail Negara ${partner}.`,
+                                title: t('game.diplomaticRatification.researchMissingEmbassyTitle'),
+                                message: t('game.diplomaticRatification.researchMissingEmbassyMessage', { partner: getLocalizedCountryName(partner) }),
                                 type: 'error',
                                 persistent: true,
                                 // modal decoupled
@@ -12714,8 +13212,8 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Kontrak Penelitian Joint-R&D',
-                            message: `Berhasil meratifikasi Kontrak Penelitian Joint-R&D dengan ${partner}! Durasi seluruh penelitian nasional berkurang 0,1% per negara mitra dan hubungan bilateral meningkat +5 poin.`,
+                            title: t('game.diplomaticRatification.researchSuccessTitle'),
+                            message: t('game.diplomaticRatification.researchSuccessMessage', { partner: getLocalizedCountryName(partner) }),
                             type: 'success',
                             persistent: true,
                             // modal decoupled
@@ -12785,8 +13283,11 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Pemberontakan Berhasil Ditumpas!',
-                            message: `Pasukan pengamanan berhasil dikirim dan meredam pemberontakan. Anggaran terpotong sebesar ${cost.toLocaleString('id-ID')} NEO, dan Peringkat Presiden Anda naik +2 poin!`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.rebellionSuppressedTitle',
+                                'side_inbox.resultModals.rebellionSuppressedMessage',
+                                { cost: new Intl.NumberFormat(language).format(cost) },
+                            ),
                             type: 'success',
                             persistent: true,
                         });
@@ -12816,11 +13317,20 @@ export default function MapPage() {
                         }
                         if (budget < cost) {
                             const warningId = `notif-covert-insufficient-funds-${encodeURIComponent(notif.id)}`;
+                            const warningMessageParams = {
+                                notificationTitle: getInboxNotificationTitle(tNotif, t),
+                                cost: new Intl.NumberFormat(language).format(cost),
+                                budget: new Intl.NumberFormat(language).format(budget),
+                            };
                             const warning: NotificationMessage = {
                                 id: warningId,
-                                title: '⚠️ KAS NEGARA TIDAK MENCUKUPI',
-                                sender: 'Kementerian Keuangan',
-                                message: `Penanganan "${tNotif.title}" membutuhkan ${cost.toLocaleString('id-ID')} NEO, sedangkan kas tersedia ${budget.toLocaleString('id-ID')} NEO. Aksi tidak diproses; notifikasi tetap menunggu respons.`,
+                                title: getDefaultInboxText('side_inbox.resultModals.covertInsufficientFundsTitle'),
+                                titleKey: 'side_inbox.resultModals.covertInsufficientFundsTitle',
+                                sender: getDefaultInboxText('side_inbox.resultModals.covertInsufficientFundsSender'),
+                                senderKey: 'side_inbox.resultModals.covertInsufficientFundsSender',
+                                message: getDefaultInboxText('side_inbox.resultModals.covertInsufficientFundsMessage', warningMessageParams),
+                                messageKey: 'side_inbox.resultModals.covertInsufficientFundsMessage',
+                                messageParams: warningMessageParams,
                                 timestamp: simulationDateString,
                                 type: 'kesejahteraan',
                                 value: 0,
@@ -12833,8 +13343,14 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setResultModal({
                                 isOpen: true,
-                                title: 'Kas Negara Tidak Mencukupi',
-                                message: `Dibutuhkan ${cost.toLocaleString('id-ID')} NEO, tersedia ${budget.toLocaleString('id-ID')} NEO. Agen belum ditangkap dan notifikasi tetap dapat ditangani setelah kas mencukupi.`,
+                                ...translatedResultModalContent(
+                                    'side_inbox.resultModals.covertInsufficientFundsResultTitle',
+                                    'side_inbox.resultModals.covertInsufficientFundsResultMessage',
+                                    {
+                                        cost: new Intl.NumberFormat(language).format(cost),
+                                        budget: new Intl.NumberFormat(language).format(budget),
+                                    },
+                                ),
                                 type: 'error',
                                 persistent: true,
                             });
@@ -12857,10 +13373,18 @@ export default function MapPage() {
                             ? { ...n, isHandled: true, status: 'handled' }
                             : n));
                         setInboxModalOpen(false);
+                        const wasEspionage = tNotif.tradeType === 'spionase';
                         setResultModal({
                             isOpen: true,
-                            title: tNotif.tradeType === 'spionase' ? 'Agen Spionase Ditangkap' : 'Sabotase Berhasil Ditangani',
-                            message: `${tNotif.tradeType === 'spionase' ? 'Agen berhasil ditangkap' : 'Kerusakan berhasil ditangani'}. Biaya operasi sebesar ${cost.toLocaleString('id-ID')} NEO telah dibayarkan; tidak ada dampak spionase atau sabotase yang diterapkan.`,
+                            ...translatedResultModalContent(
+                                wasEspionage
+                                    ? 'side_inbox.resultModals.covertSpyHandledTitle'
+                                    : 'side_inbox.resultModals.covertSabotageHandledTitle',
+                                wasEspionage
+                                    ? 'side_inbox.resultModals.covertSpyHandledMessage'
+                                    : 'side_inbox.resultModals.covertSabotageHandledMessage',
+                                { cost: new Intl.NumberFormat(language).format(cost) },
+                            ),
                             type: 'success',
                             persistent: true,
                         });
@@ -12932,10 +13456,16 @@ export default function MapPage() {
                         }
 
                         setInboxModalOpen(false);
+                        const wasAttacked = tNotif.tradeType === 'diserang';
                         setResultModal({
                             isOpen: true,
-                            title: tNotif.tradeType === 'diserang' ? 'Merespon Serangan Militer' : 'Operasi Pertahanan Berhasil',
-                            message: `Operasi penanganan "${tNotif.title}" sukses dilaksanakan oleh divisi pertahanan & intelijen nasional!`,
+                            ...translatedResultModalContent(
+                                wasAttacked
+                                    ? 'side_inbox.resultModals.defenseAttackHandledTitle'
+                                    : 'side_inbox.resultModals.defenseOperationHandledTitle',
+                                'side_inbox.resultModals.defenseHandledMessage',
+                                { notificationTitle: getInboxNotificationTitle(tNotif, t) },
+                            ),
                             type: 'success',
                             persistent: true,
                         });
@@ -13101,8 +13631,14 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Permintaan Bantuan Ditolak',
-                            message: `Pemerintah menolak permintaan bantuan militer dari ${allyCountry}. Aliansi pertahanan tetap berjalan, namun hubungan bilateral menurun sebesar ${Math.abs(BANTUAN_SEKUTU_CONFIG.relationPenaltyReject)} poin.`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.allyHelpRejectedTitle',
+                                'side_inbox.resultModals.allyHelpRejectedMessage',
+                                {
+                                    country: allyCountry || getDefaultInboxText('side_inbox.resultModals.unknownPartner'),
+                                    penalty: Math.abs(BANTUAN_SEKUTU_CONFIG.relationPenaltyReject),
+                                },
+                            ),
                             type: 'info',
                             persistent: true,
                         });
@@ -13175,8 +13711,11 @@ export default function MapPage() {
                         setInboxModalOpen(false);
                         setResultModal({
                             isOpen: true,
-                            title: 'Bantuan Bencana Ditolak',
-                            message: `Anda menolak memberikan bantuan untuk penanganan "${tNotif.title}". Peringkat Presiden turun -4 poin akibat respon publik yang negatif.`,
+                            ...translatedResultModalContent(
+                                'side_inbox.resultModals.disasterAidRejectedTitle',
+                                'side_inbox.resultModals.disasterAidRejectedMessage',
+                                { notificationTitle: getInboxNotificationTitle(tNotif, t) },
+                            ),
                             type: 'error',
                             persistent: true,
                             // modal decoupled
@@ -13527,12 +14066,23 @@ export default function MapPage() {
                                         attackerCountry: activeWarAnimation.attacker,
                                         targetCountry: activeWarAnimation.target,
                                     }, 'failed');
-                                    const resultMessage = `Pasukan ${activeWarAnimation.attacker} gagal menembus pertahanan ${activeWarAnimation.target}. Tidak ada aneksasi maupun penjarahan.`;
+                                    const resultMessageKey = 'game.mapEvents.failedAttack';
+                                    const resultMessageParams = {
+                                        attacker: activeWarAnimation.attacker,
+                                        target: activeWarAnimation.target,
+                                    };
                                     setNotifications(prev => [{
                                         id: `notif-req-inv-fail-${Date.now()}`,
-                                        title: '❌ MANDAT SERANGAN GAGAL',
-                                        sender: `Komando Tinggi ${activeWarAnimation.attacker}`,
-                                        message: resultMessage,
+                                        title: getDefaultInboxText('game.mapEvents.failedTitle'),
+                                        titleKey: 'game.mapEvents.failedTitle',
+                                        sender: getDefaultInboxText('game.mapEvents.commandSender', {
+                                            attacker: activeWarAnimation.attacker,
+                                        }),
+                                        senderKey: 'game.mapEvents.commandSender',
+                                        senderParams: { attacker: activeWarAnimation.attacker },
+                                        message: getDefaultInboxText(resultMessageKey, resultMessageParams),
+                                        messageKey: resultMessageKey,
+                                        messageParams: resultMessageParams,
                                         timestamp: currentDate.toISOString().slice(0, 10),
                                         type: 'peringkat',
                                         value: 0,
@@ -13540,8 +14090,11 @@ export default function MapPage() {
                                     }, ...prev]);
                                     setWarResultModal({
                                         isOpen: true,
-                                        title: 'AGRESI MILITER GAGAL',
-                                        message: resultMessage,
+                                        title: getDefaultInboxText('game.mapEvents.failedTitle'),
+                                        titleKey: 'game.mapEvents.failedTitle',
+                                        message: getDefaultInboxText(resultMessageKey, resultMessageParams),
+                                        messageKey: resultMessageKey,
+                                        messageParams: resultMessageParams,
                                         type: 'error',
                                         compact: true,
                                     });
@@ -13768,9 +14321,14 @@ export default function MapPage() {
                                     setNewsList(previous => [news, ...previous]);
                                     setNotifications(prev => [{
                                         id: `notif-ai-war-annex-${Date.now()}`,
-                                        title: 'KONFLIK INTERNASIONAL: NEGARA DIANEKSASI',
-                                        sender: `Laporan Perang ${activeWarAnimation.attacker}`,
-                                        message: t('game.mapEvents.countryAnnexed', {
+                                        title: getDefaultInboxText('side_inbox.dynamicNotifications.aiWar.annexTitle', {
+                                            attacker: activeWarAnimation.attacker,
+                                            target: activeWarAnimation.target,
+                                        }),
+                                        sender: getDefaultInboxText('side_inbox.dynamicNotifications.aiWar.sender', {
+                                            attacker: activeWarAnimation.attacker,
+                                        }),
+                                        message: getDefaultInboxText('side_inbox.dynamicNotifications.aiWar.annexMessage', {
                                             attacker: activeWarAnimation.attacker,
                                             target: activeWarAnimation.target,
                                         }),
@@ -13831,9 +14389,11 @@ export default function MapPage() {
                                     const formattedLootCash = new Intl.NumberFormat(language).format(lootedCash);
                                     setNotifications(prev => [{
                                         id: `notif-ai-war-loot-${Date.now()}`,
-                                        title: 'KONFLIK INTERNASIONAL: NEGARA DIJARAH',
-                                        sender: `Laporan Perang ${activeWarAnimation.attacker}`,
-                                        message: t('game.mapEvents.countryLooted', {
+                                        title: getDefaultInboxText('side_inbox.dynamicNotifications.aiWar.lootTitle'),
+                                        sender: getDefaultInboxText('side_inbox.dynamicNotifications.aiWar.sender', {
+                                            attacker: activeWarAnimation.attacker,
+                                        }),
+                                        message: getDefaultInboxText('side_inbox.dynamicNotifications.aiWar.lootMessage', {
                                             attacker: activeWarAnimation.attacker,
                                             target: activeWarAnimation.target,
                                             cash: formattedLootCash,
@@ -13898,7 +14458,7 @@ export default function MapPage() {
 
                                 // Tambahkan hubungan bilateral dengan sekutu sebesar 5 - 10 poin secara acak
                                 const bonusRelation = Math.floor(Math.random() * 6) + 5; // 5 sampai 10
-                                const senderCountry = activeWarAnimation.attacker || playerCountryName || 'Indonesia';
+                                const senderCountry = activeWarAnimation.attacker || playerCountryName || '';
                                 setRelationModifier(senderCountry, activeWarAnimation.target, bonusRelation);
                                 if (typeof window !== 'undefined') {
                                     window.dispatchEvent(new CustomEvent('country_relations_updated'));
@@ -13906,12 +14466,19 @@ export default function MapPage() {
 
                                 setNotifications(prev => [{
                                     id: `notif-peacekeeper-arrived-${Date.now()}`,
-                                    title: '🕊️ PASUKAN PERDAMAIAN TIBA',
-                                    sender: `Markas Pasukan Perdamaian PBB`,
+                                    title: getDefaultInboxText('side_inbox.dynamicNotifications.peacekeeperArrival.title'),
+                                    titleKey: 'side_inbox.dynamicNotifications.peacekeeperArrival.title',
+                                    sender: getDefaultInboxText('side_inbox.dynamicNotifications.peacekeeperArrival.sender'),
+                                    senderKey: 'side_inbox.dynamicNotifications.peacekeeperArrival.sender',
                                     message: t('game.mapEvents.peacekeepersArrived', {
                                         target: activeWarAnimation.target,
                                         bonus: bonusRelation,
                                     }),
+                                    messageKey: 'game.mapEvents.peacekeepersArrived',
+                                    messageParams: {
+                                        target: activeWarAnimation.target,
+                                        bonus: bonusRelation,
+                                    },
                                     timestamp: currentDate.toISOString().slice(0, 10),
                                     type: 'peringkat',
                                     value: 100,
@@ -14108,7 +14675,7 @@ export default function MapPage() {
                                         }
                                         setAnnexedModalData({
                                             isOpen: true,
-                                            countryName: countryDetail?.country || countryDetail?.nama_negara || 'Indonesia',
+                                            countryName: countryDetail?.country || countryDetail?.nama_negara || '',
                                             attackerCountry: activeWarAnimation.isPbbCoalition
                                                 ? 'Perserikatan Bangsa-Bangsa'
                                                 : activeWarAnimation.attacker,
@@ -14621,9 +15188,9 @@ export default function MapPage() {
                                             setNotifications(prev => [{
                                                 id: `holiday-info-${Date.now()}`,
                                                 title: t('game.calendar.holidayTitle'),
-                                                sender: 'Sekretariat Negara',
+                                                sender: t('game.calendar.holidaySender'),
                                                 message: t('game.calendar.holidayActivated'),
-                                                timestamp: simulationDateString || 'Hari Ini',
+                                                timestamp: simulationDateString || new Date().toISOString().slice(0, 10),
                                                 type: 'kepuasan',
                                                 value: 0,
                                                 isRead: false,
@@ -14645,9 +15212,9 @@ export default function MapPage() {
                                             setNotifications(prev => [{
                                                 id: `military-info-${Date.now()}`,
                                                 title: t('game.calendar.militaryTitle'),
-                                                sender: 'Kementerian Pertahanan',
+                                                sender: t('game.calendar.militarySender'),
                                                 message: t('game.calendar.militaryActivated'),
-                                                timestamp: simulationDateString || 'Hari Ini',
+                                                timestamp: simulationDateString || new Date().toISOString().slice(0, 10),
                                                 type: 'peringkat',
                                                 value: 0,
                                                 isRead: false,
@@ -14681,8 +15248,10 @@ export default function MapPage() {
                     : false}
                 onDiplomacyBlocked={() => setResultModal({
                     isOpen: true,
-                    title: 'Aksi Diplomatik Diblokir',
-                    message: 'Aksi diplomatik tidak dapat dilakukan selama Perang Bilateral atau Embargo Ekonomi PBB masih aktif.',
+                    ...translatedResultModalContent(
+                        'side_inbox.resultModals.diplomacyBlockedGenericTitle',
+                        'side_inbox.resultModals.diplomacyBlockedGenericMessage',
+                    ),
                     type: 'error',
                     persistent: true,
                 })}
@@ -14741,7 +15310,11 @@ export default function MapPage() {
                 isSaving={isSaving}
                 isCreatingNewSlot={isCreatingNewSaveSlot}
                 saveName={saveNameInput}
-                dateLabel={calendarRef.current?.display.getDateLabel() || timeManagerRef.current?.getFormattedDate() || '-'}
+                dateLabel={timeManagerRef.current?.getCurrentDate().toLocaleDateString(language, {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                }) || '-'}
                 budget={countryDetail?.anggaran || '-'}
                 onSaveNameChange={setSaveNameInput}
                 onBackToMenu={() => {
@@ -14836,8 +15409,29 @@ export default function MapPage() {
             {/* Modal Hasil Perang & Pertempuran Militer */}
             <ResultModal
                 isOpen={resultModal.isOpen && !isWarAnalysisActive}
-                title={resultModal.title}
-                message={resultModal.message}
+                title={resultModal.titleKey
+                    ? t(resultModal.titleKey, {
+                        ...resultModal.titleParams,
+                        ...(typeof resultModal.titleParams?.country === 'string'
+                            ? { country: getLocalizedCountryName(resultModal.titleParams.country, language) }
+                            : {}),
+                    })
+                    : resultModal.title}
+                message={resultModal.messageKey
+                    ? t(resultModal.messageKey, {
+                        ...resultModal.messageParams,
+                        ...Object.entries(resultModal.messageParamKeys ?? {}).reduce<Record<string, string>>(
+                            (params, [name, key]) => {
+                                params[name] = t(key);
+                                return params;
+                            },
+                            {},
+                        ),
+                        ...(typeof resultModal.messageParams?.country === 'string'
+                            ? { country: getLocalizedCountryName(resultModal.messageParams.country, language) }
+                            : {}),
+                    })
+                    : resultModal.message}
                 losses={resultModal.losses}
                 attackerParty={resultModal.attackerParty}
                 targetParty={resultModal.targetParty}
@@ -14854,6 +15448,8 @@ export default function MapPage() {
                 isOpen={hasilBubarkanState.isOpen && !isWarAnalysisActive}
                 title={hasilBubarkanState.title}
                 message={hasilBubarkanState.message}
+                titleParams={hasilBubarkanState.titleParams}
+                messageParams={hasilBubarkanState.messageParams}
                 type={hasilBubarkanState.type}
                 casualties={hasilBubarkanState.casualties}
                 deadCount={hasilBubarkanState.deadCount}

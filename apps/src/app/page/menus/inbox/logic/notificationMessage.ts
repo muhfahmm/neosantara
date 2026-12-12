@@ -181,6 +181,13 @@ function formatInboxNumber(value: number): string {
  return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value);
 }
 
+function formatInboxDecimal(value: number): string {
+ const locale = typeof document !== 'undefined' && document.documentElement.lang
+ ? document.documentElement.lang
+ : 'id';
+ return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
+}
+
 function getPlayerLootLegacyData(message: string): {
  targetCountry?: string;
  transferredCash?: number;
@@ -440,7 +447,12 @@ function getLocalizedSabotageLosses(
  return losses.map((loss) => {
  let unitName: string;
  if (!infrastructure) {
- unitName = t(`navigation_defense_attack.units.${loss.unitKey}`);
+ const unitKey = loss.unitKey === 'pasukan_infanteri' ? 'barak' : loss.unitKey;
+ const unitTranslationKey = `navigation_defense_attack.units.${unitKey}`;
+ unitName = t(unitTranslationKey);
+ if (!unitName || unitName === unitTranslationKey) {
+ unitName = t('game.warResultModal.unknownUnit');
+ }
  } else if (loss.unitKey.startsWith('pembangkit_listrik_')) {
  unitName = t(`navigation_electricity_grid.plantDescriptions.${loss.unitKey}`);
  } else if (['litium', 'logam_tanah_jarang', 'bijih_besi'].includes(loss.unitKey)) {
@@ -731,6 +743,7 @@ export function getInboxNotificationSender(
  sender: string;
  senderKey?: string;
  senderParams?: InboxMessageParams;
+ senderParamKeys?: Record<string, string>;
  tradeType?: string;
  isOffensive?: boolean;
  partnerCountry?: string;
@@ -832,7 +845,11 @@ export function getInboxNotificationSender(
  country: getLocalizedCountryName(notification.provinceName || ''),
  });
  }
- return t(notification.senderKey, localizeInboxParams({ ...notification.senderParams }, t));
+ const params = localizeInboxParams({ ...notification.senderParams }, t);
+ for (const [name, key] of Object.entries(notification.senderParamKeys ?? {})) {
+ params[name] = t(key);
+ }
+ return t(notification.senderKey, params);
 }
 
 export function getInboxNotificationEffectText(
@@ -928,6 +945,12 @@ export function getInboxNotificationMessage(
  id?: string;
  title?: string;
  attackerCountry?: string;
+ deptId?: string;
+ effectTranslation?: {
+   key: string;
+   params: InboxMessageParams;
+   labelKey?: string;
+ };
  transferredCash?: number;
  lossPercent?: number;
  lootLosses?: Array<{ unitKey: string; quantity: number }>;
@@ -936,9 +959,39 @@ export function getInboxNotificationMessage(
  losses: Array<{ unitKey: string; lostQuantity: number; remainingQuantity: number }>;
  };
  annexationResult?: PlayerAnnexationResult;
+ provinceIncident?: { targetCountry?: string };
+ provinceCrackdownResult?: {
+ casualties: number;
+ increase: number;
+ tension: number;
+ votingEndsAt?: string;
+ referendumStatus?: 'pending' | 'started';
+ };
  },
  t: TranslationFunction
 ): string {
+ if (notification.provinceCrackdownResult) {
+ const result = notification.provinceCrackdownResult;
+ const referendumNote = result.referendumStatus === 'pending'
+ ? t('side_inbox.resultModals.provinceCrackdownPendingReferendumNote')
+ : result.referendumStatus === 'started'
+ ? t('side_inbox.resultModals.provinceCrackdownStartedReferendumNote', {
+ votingEndsAt: result.votingEndsAt || '',
+ })
+ : '';
+ return t('side_inbox.dynamicNotifications.provinceActions.referendumCrackdownMessage', {
+ baseMessage: getInboxNotificationMessage(
+ { ...notification, provinceCrackdownResult: undefined },
+ t,
+ ),
+ casualties: formatInboxNumber(result.casualties),
+ increase: result.increase,
+ target: notification.provinceIncident?.targetCountry || notification.targetCountry || '',
+ tension: result.tension,
+ votingEndsAt: result.votingEndsAt || '',
+ referendumNote,
+ });
+ }
  if (!notification.messageKey && notification.id?.startsWith('notif-npc-war-')) {
  const match = notification.message.match(/^(.+?) melancarkan serangan terhadap (.+?)\./i);
  return t('side_inbox.dynamicNotifications.npcWar.message', {
@@ -1075,6 +1128,14 @@ export function getInboxNotificationMessage(
  return localizeCountryNamesInText(notification.message);
  }
  const params = localizeInboxParams({ ...notification.messageParams }, t);
+ if (notification.messageKey === 'side_inbox.dynamicNotifications.populationCrisis.message') {
+  const netGrowth = typeof params.netGrowth === 'number'
+   ? params.netGrowth
+   : typeof params.netGrowth === 'string'
+    ? parseInboxNumber(params.netGrowth)
+    : undefined;
+  if (netGrowth !== undefined) params.netGrowth = formatInboxDecimal(netGrowth);
+ }
  if (notification.messageKey === 'side_inbox.dynamicNotifications.aiWar.lootMessage') {
  const cash = notification.transferredCash ??
  (typeof params.cash === 'number'
@@ -1094,6 +1155,13 @@ export function getInboxNotificationMessage(
  }
  for (const [name, key] of Object.entries(notification.messageParamKeys ?? {})) {
  params[name] = t(key);
+ }
+ if (notification.tradeType === 'perubahan_kabinet' && notification.effectTranslation) {
+ const effectParams = { ...notification.effectTranslation.params };
+ if (notification.effectTranslation.labelKey) {
+ effectParams.label = t(notification.effectTranslation.labelKey);
+ }
+ params.effect = t(notification.effectTranslation.key, effectParams);
  }
  return t(notification.messageKey, params);
 }

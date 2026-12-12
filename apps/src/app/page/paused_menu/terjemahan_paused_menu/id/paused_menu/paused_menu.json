@@ -55,7 +55,13 @@
     "loading": "Memuat data simpanan...",
     "empty": "Belum ada simpanan sebelumnya.",
     "saveNamePlaceholder": "Masukkan nama simpanan...",
+    "saveNameLabel": "Nama Simpanan",
+    "countryFallback": "Negara",
+    "defaultSaveName": "Simulasi {country} - {date}",
+    "today": "Hari Ini",
+    "dateBudgetSummary": "{date} · Anggaran: {budget} NEO",
     "saveButton": "Simpan",
+    "createSaveButton": "Simpan Baru",
     "savingButton": "Menyimpan...",
     "overwriteWarning": "Simpanan ini akan ditimpa. Lanjutkan?",
     "overwriteTitle": "Timpa \"{name}\"?",
@@ -64,13 +70,28 @@
     "overwriteConfirm": "Ya, Timpa",
     "overwriting": "Menyimpan..."
   },
+  "saveAuthModal": {
+    "saveTitle": "Login Google Diperlukan",
+    "loadTitle": "Akses Cloud Save",
+    "saveSubtitle": "Gagal Menyimpan Permainan",
+    "loadSubtitle": "Gagal Memuat Permainan",
+    "saveDescription": "Silakan login dengan akun Google Anda terlebih dahulu untuk menyimpan progres permainan ke database cloud Neosantara.",
+    "loadDescription": "Silakan login dengan akun Google Anda terlebih dahulu untuk membaca dan memuat file save permainan dari cloud.",
+    "loginError": "Gagal melakukan login dengan Google.",
+    "accessRequired": "Silakan login dengan Google sebelum mengakses save game.",
+    "waitingForLogin": "Menunggu login di browser...",
+    "loginWithGoogle": "Login dengan Google",
+    "close": "Tutup / Batal"
+  },
   "loadGameModal": {
     "title": "Muat Permainan",
     "loading": "Memuat data simpanan...",
     "emptyTitle": "TIDAK ADA DATA SIMPANAN",
     "emptyDesc": "Simpan permainan Anda melalui tombol Simpan Permainan terlebih dahulu.",
     "deleteTitle": "Hapus Save File",
-    "confirmDelete": "Apakah Anda yakin ingin menghapus save file ini secara permanen?"
+    "confirmDelete": "Apakah Anda yakin ingin menghapus save file ini secara permanen?",
+    "deleteError": "Terjadi kesalahan saat menghapus simpanan.",
+    "loadError": "Gagal memuat simpanan. Silakan coba lagi."
   },
   "restartModal": {
     "title": "Atur Ulang Progres?",

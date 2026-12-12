@@ -76,6 +76,14 @@ interface ShopCoinsItemsProps {
 export default function ShopCoinsItems({ onBuy }: ShopCoinsItemsProps) {
   const { t, language } = useLanguage();
   const promo = getActiveShopPromo();
+  const promoBadge = t("side_shop.promos.discount", { percent: promo.discountPercent });
+  const promoLabel = promo.kind
+    ? t(`side_shop.promos.${promo.kind}`, { day: promo.day, month: promo.month })
+    : "";
+  const nextPromoLabel = t("side_shop.promos.nextMatchingDate", {
+    month: promo.nextPromoMonth,
+    percent: promo.nextDiscountPercent,
+  });
 
   return (
     <div className="flex flex-col gap-2.5 sm:gap-3">
@@ -95,13 +103,13 @@ export default function ShopCoinsItems({ onBuy }: ShopCoinsItemsProps) {
           )}
           <span>
             {promo.isActive
-              ? `${promo.label} sedang berlangsung!`
-              : `Promo Berikutnya: ${promo.nextPromoLabel}`}
+              ? t("side_shop.promos.activeLine", { label: promoLabel })
+              : t("side_shop.promos.nextLine", { label: nextPromoLabel })}
           </span>
         </div>
         {promo.isActive && (
           <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-400 text-slate-950">
-            {promo.badgeText}
+            {promoBadge}
           </span>
         )}
       </div>

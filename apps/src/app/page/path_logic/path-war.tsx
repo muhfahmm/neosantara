@@ -985,7 +985,7 @@ export default function WarMap({
   const localizedTargetName = localizedTargetCountry;
   const canViewAttackerForces = isAiAttacker || isPbbCoalition;
   const attackerForceDisplayName = isPbbCoalition
-    ? 'Pasukan Gabungan PBB'
+    ? t('game.attackerForces.pbbCoalition')
     : `Pasukan ${attacker.country}`;
   const effectiveAttackerDeploymentPercent = isAiAttacker
     ? attackerDeploymentPercent
@@ -1241,9 +1241,9 @@ export default function WarMap({
   );
   const attackerForceGroups = useMemo(
     () => [
-      { id: 'darat', label: 'Pasukan Darat' },
-      { id: 'laut', label: 'Pasukan Laut' },
-      { id: 'udara', label: 'Pasukan Udara' },
+      { id: 'darat' },
+      { id: 'laut' },
+      { id: 'udara' },
     ].map(group => ({
       ...group,
       units: attackerForces.filter(unit => unit.group === group.id),
@@ -1755,7 +1755,7 @@ export default function WarMap({
                 ref={battleMarkerRef}
                 transform={`translate(${routeGeometryRef.current?.end.x ?? 0} ${routeGeometryRef.current?.end.y ?? 0})`}
                 role="img"
-                aria-label={`Pertempuran berlangsung di ${target.cityName || target.country}`}
+                aria-label={tr('warResult.battleLocationAria', { location: target.cityName || target.country })}
               >
                 <title>{target.cityName || target.country}</title>
                 <circle r={22} fill="#FF2D55" opacity={0.18}>
@@ -1780,7 +1780,7 @@ export default function WarMap({
                 className="pointer-events-auto cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
                 role="button"
                 tabIndex={0}
-                aria-label={`Lihat jumlah ${attackerForceDisplayName}`}
+                aria-label={tr('warResult.attackerForceCountAria', { force: attackerForceDisplayName })}
                 onClick={event => {
                   event.stopPropagation();
                   setShowAttackerForces(true);
@@ -1970,7 +1970,9 @@ export default function WarMap({
                     className="pointer-events-auto cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)]"
                     role="button"
                     tabIndex={0}
-                    aria-label={`Konvoi ${primaryWar?.attacker?.country || 'Agresor'}`}
+                    aria-label={tr('warResult.convoyAria', {
+                      attacker: primaryWar?.attacker?.country || tr('warResult.attackerFallback'),
+                    })}
                   >
                     <circle r={36} fill={primaryWarAccent} opacity={0.10} />
                     <circle r={24} fill={primaryWarAccent} opacity={0.18} />
@@ -2041,7 +2043,7 @@ export default function WarMap({
                     {attackerForceGroups.map(group => (
                       <section key={group.id} className="min-w-0 rounded-xl border border-root-accent/20 bg-root-canvas/70 p-3">
                         <h3 className="mb-2 break-words text-xs font-bold uppercase tracking-wider text-root-accent">
-                          {group.label}
+                          {t(`game.attackerForces.groups.${group.id}`)}
                         </h3>
                         <ul className="space-y-1.5">
                           {group.units.map(unit => (
@@ -2049,7 +2051,7 @@ export default function WarMap({
                               key={`${group.id}-${unit.kind}`}
                               className="flex min-w-0 items-start justify-between gap-3 text-sm"
                             >
-                              <span className="min-w-0 break-words text-white/75">{unit.displayName || unit.label}</span>
+                              <span className="min-w-0 break-words text-white/75">{tr(`units.${unit.catalogKey}`)}</span>
                               <strong className="shrink-0 tabular-nums text-white">
                                 {Math.round(unit.quantity).toLocaleString(language === 'id' ? 'id-ID' : 'en-US')}
                               </strong>
@@ -2061,20 +2063,20 @@ export default function WarMap({
                   </div>
                 ) : (
                   <p className="break-words rounded-xl bg-white/5 p-3 text-sm text-white/70">
-                    {t('game.attackerForces.notAvailable') || 'Data jumlah pasukan penyerang belum tersedia.'}
+                    {t('game.attackerForces.notAvailable')}
                   </p>
                 )}
 
                 <aside className="mt-5 max-w-full rounded-xl border border-amber-300/25 bg-amber-300/10 p-3 text-xs leading-relaxed text-amber-100/85 [overflow-wrap:anywhere]">
-                  <strong className="mr-1">{t('game.attackerForces.noteTitle') || 'Catatan:'}</strong>
+                  <strong className="mr-1">{t('game.attackerForces.noteTitle')}</strong>
                   {canViewAttackerForces
                     ? t('game.attackerForces.deploymentDesc', {
                         force: isPbbCoalition
-                          ? (t('game.attackerForces.pbbCoalition') || 'Pasukan Gabungan PBB')
-                          : (t('game.attackerForces.attackingCountry') || 'Negara penyerang'),
+                          ? t('game.attackerForces.pbbCoalition')
+                          : t('game.attackerForces.attackingCountry'),
                         percent: effectiveAttackerDeploymentPercent
-                      }) || `${isPbbCoalition ? 'Pasukan Gabungan PBB' : 'Negara penyerang'} mengerahkan ${effectiveAttackerDeploymentPercent}% dari armadanya untuk operasi ini. Persentase pengerahan dipilih secara acak antara 50% dan 75%.`
-                    : (t('game.attackerForces.unitsAdjust') || 'Jumlah unit menyesuaikan persentase pengerahan yang Anda pilih.')}
+                      })
+                    : t('game.attackerForces.unitsAdjust')}
                 </aside>
             </div>
           </section>
@@ -2084,7 +2086,7 @@ export default function WarMap({
       {shouldShowBattleAnalysis && phase === 'comparison' && (
         <PerbandinganPasukan
           key={`comparison-${attacker.country}-${target.country}`}
-          attackerName={isPbbCoalition ? 'Pasukan Gabungan PBB' : attacker.country}
+          attackerName={isPbbCoalition ? t('game.attackerForces.pbbCoalition') : attacker.country}
           attackerIso={attacker.iso || 'cn'}
           attackerPower={attackerPower}
           attackerPowerOverride={Number((attacker as Record<string, unknown>).pbbCoalitionPower) || undefined}

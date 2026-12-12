@@ -107,7 +107,7 @@ export default function NaikkanKepuasanModal({
 
   if (!isOpen) return null;
 
-  const countryName = selectedCountry?.country || "Indonesia";
+  const countryName = selectedCountry?.country || "";
   const anggaran = countryDetail?.anggaran || 0;
   const kepuasan = countryDetail?.kepuasan ?? 50.0;
 

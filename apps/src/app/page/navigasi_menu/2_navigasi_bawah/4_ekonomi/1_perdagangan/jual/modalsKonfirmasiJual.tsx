@@ -449,34 +449,36 @@ export default function JualModalsMenu({
   const handleConfirm = () => {
     const tradeDate = currentDate || new Date();
     if (!canSell) {
-      alert("Akses jual komoditas diblokir karena skor sentralisasi negara Anda mencapai 85 atau lebih.");
+      alert(t("navigation_economy_trade.transaction.alerts.saleBlockedByCentralization"));
       return;
     }
     const detail = countryDetail ?? {};
     const currentBudget = typeof detail.anggaran === "number" ? detail.anggaran : 0;
     const ownCountryName = String(detail.country || detail.nama || '');
     if (isTradeEmbargoActive(ownCountryName, effectiveSelectedCountry)) {
-      alert(`Perdagangan dengan ${effectiveSelectedCountry} diblokir oleh embargo ekonomi PBB yang sedang berlaku.`);
+      alert(t("navigation_economy_trade.transaction.alerts.tradeEmbargo", { country: effectiveSelectedCountry }));
       return;
     }
 
     const armsProduct = getArmsTradeProducts().find(product => product.dataKey === selectedProduct);
     if (armsProduct) {
       if (isArmsSaleEmbargoActive(ownCountryName, effectiveSelectedCountry)) {
-        alert(`Resolusi PBB melarang penjualan alutsista kepada ${effectiveSelectedCountry}.`);
+        alert(t("navigation_economy_trade.transaction.alerts.armsSaleEmbargo", { country: effectiveSelectedCountry }));
         return;
       }
       if (!Number.isInteger(quantity) || quantity <= 0 || quantity > stockAvailable) {
-        alert(`Stok alutsista Anda tidak mencukupi. Tersedia ${stockAvailable.toLocaleString("id-ID")} unit.`);
+        alert(t("navigation_economy_trade.transaction.alerts.armsStockInsufficient", {
+          available: stockAvailable.toLocaleString(language),
+        }));
         return;
       }
       if (!partnerData) {
-        alert("Data negara mitra belum tersedia untuk menyelesaikan transaksi alutsista.");
+        alert(t("navigation_economy_trade.transaction.alerts.partnerDataUnavailable"));
         return;
       }
       const partnerSlug = String(partnerData?.country_slug || "").trim().toLowerCase();
       if (!partnerSlug) {
-        alert("Data negara mitra belum tersedia untuk menyelesaikan transaksi alutsista.");
+        alert(t("navigation_economy_trade.transaction.alerts.partnerDataUnavailable"));
         return;
       }
       const livePartner = applyNpcCountrySimulationState(partnerData);
@@ -493,7 +495,7 @@ export default function JualModalsMenu({
         ...getArmsTransferUpdate(livePartner, armsProduct, quantity),
         anggaran: partnerBudget - transactionTotal,
       })) {
-        alert("Simulasi negara mitra belum siap. Coba lagi setelah data negara selesai dimuat.");
+        alert(t("navigation_economy_trade.transaction.alerts.partnerSimulationNotReady"));
         return;
       }
       setCountryDetail(recordTrade({
@@ -509,13 +511,19 @@ export default function JualModalsMenu({
         counterparty: effectiveSelectedCountry,
       }));
       onConfirm(transactionTotal, `${quantity} unit`);
-      alert(`Berhasil menjual ${quantity} unit ${armsProduct.label} kepada ${effectiveSelectedCountry}.`);
+      alert(t("navigation_economy_trade.transaction.alerts.armsSellSuccess", {
+        quantity: quantity.toLocaleString(language),
+        product: armsProduct.label,
+        country: effectiveSelectedCountry,
+      }));
       onClose();
       return;
     }
 
     if (quantity > stockAvailable) {
-      alert(`Stok Anda tidak mencukupi! Stok tersedia hanya ${stockAvailable.toLocaleString("id-ID", { maximumFractionDigits: 2 })} unit.`);
+      alert(t("navigation_economy_trade.transaction.alerts.stockInsufficient", {
+        available: stockAvailable.toLocaleString(language, { maximumFractionDigits: 2 }),
+      }));
       return;
     }
     const totalPendapatan = Math.round(pricePerUnit * quantity * stateProfitSharePercent / 100);
@@ -541,7 +549,13 @@ export default function JualModalsMenu({
     }));
     markMissionAsClaimable("ekspor_perdagangan");
     onConfirm(totalPendapatan, `${quantity}x Satuan`);
-    alert(`Berhasil menjual ${quantity} ${formatLabel(selectedProduct)} ke ${effectiveSelectedCountry}. Bagian Anggaran Nasional (${stateProfitSharePercent}%) sebesar ${formatTradePrice(totalPendapatan)} NEO telah ditambahkan.`);
+    alert(t("navigation_economy_trade.transaction.alerts.sellSuccess", {
+      quantity: quantity.toLocaleString(language),
+      product: formatLabel(selectedProduct),
+      country: effectiveSelectedCountry,
+      sharePercent: stateProfitSharePercent.toLocaleString(language),
+      amount: formatTradePrice(totalPendapatan, language),
+    }));
     onClose();
   };
 
@@ -737,7 +751,7 @@ export default function JualModalsMenu({
       <PilihItemModal
         isOpen={isProductPickerOpen}
         onClose={() => setIsProductPickerOpen(false)}
-        title="Pilih Komoditas atau Alutsista"
+        title={t("navigation_economy_trade.transaction.chooseProduct")}
         data={groupedProductItems}
         selectedValue={selectedProduct}
         onSelect={(val) => setSelectedProduct(val)}
@@ -747,7 +761,7 @@ export default function JualModalsMenu({
       <PilihItemModal
         isOpen={isCountryPickerOpen}
         onClose={() => setIsCountryPickerOpen(false)}
-        title="Pilih Negara Mitra"
+        title={t("navigation_economy_trade.transaction.choosePartner")}
         data={countryItems}
         selectedValue={effectiveSelectedCountry}
         onSelect={(val) => setSelectedCountry(val)}

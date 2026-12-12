@@ -61,38 +61,64 @@ interface ModalProps {
 
 interface Department {
   id: string;
-  name: string;
   icon: React.ElementType;
   baseIncomeCost: number;
-  description: string;
-  effects: string[];
+  effectCount: number;
 }
 
 // ==================== KONFIGURASI EFEK PER KEMENTERIAN ====================
-const MINISTRY_EFFECTS: Record<string, { stat: string; perLevel: number; unit: string; label: string }> = {
-  infrastruktur: { stat: "infrastruktur", perLevel: 0.01, unit: "%", label: "Kecepatan Pembangunan" },
-  pendidikan: { stat: "produksi_pangan_sda", perLevel: 0.01, unit: "%", label: "Produksi Pangan & Sumber Daya Alam" },
-  sains: { stat: "kecepatan_riset", perLevel: -0.01, unit: "%", label: "Waktu Riset (Lebih Cepat)" },
-  kesehatan: { stat: "kematian_pandemi", perLevel: -0.01, unit: "%", label: "Kematian Akibat Pandemi & Epidemi" },
-  olahraga: { stat: "efektivitas_acara_kepuasan", perLevel: 0.01, unit: "%", label: "Efektivitas Peningkatan Kepuasan Acara" },
-  kehakiman: { stat: "kriminalitas", perLevel: -0.01, unit: "%", label: "Tingkat Kriminalitas" },
-  pertahanan: { stat: "militer", perLevel: 0.01, unit: "%", label: "Kekuatan Militer (Darat/Laut/Udara)" },
-  "luar-negeri": { stat: "peluang_perjanjian", perLevel: 0.01, unit: "%", label: "Peluang Perjanjian dengan Negara Lain" },
-  kebudayaan: { stat: "penurunan_peringkat_presiden", perLevel: -0.01, unit: "%", label: "Penurunan Peringkat Presiden" },
-  pariwisata: { stat: "pendapatan_wisata", perLevel: 0.01, unit: "%", label: "Pendapatan dari Tempat Wisata" },
-  lingkungan: { stat: "kerusakan_bencana", perLevel: -0.01, unit: "%", label: "Peluang & Dampak Kerusakan Bencana Alam" },
-  perumahan: { stat: "kapasitas_perumahan", perLevel: 0.01, unit: "%", label: "Kapasitas Perumahan" },
-  pembangunan: { stat: "infrastruktur", perLevel: 0.01, unit: "%", label: "Kecepatan Pembangunan" },
-  perdagangan: { stat: "perdagangan", perLevel: 0.01, unit: "%", label: "Harga Jual (+1%) & Beli (-1%)" },
-  keuangan: { stat: "pajak", perLevel: 0.01, unit: "%", label: "Penerimaan Pajak" },
+const MINISTRY_EFFECTS: Record<string, { perLevel: number }> = {
+  infrastruktur: { perLevel: 0.01 },
+  pendidikan: { perLevel: 0.01 },
+  sains: { perLevel: -0.01 },
+  kesehatan: { perLevel: -0.01 },
+  olahraga: { perLevel: 0.01 },
+  kehakiman: { perLevel: -0.01 },
+  pertahanan: { perLevel: 0.01 },
+  "luar-negeri": { perLevel: 0.01 },
+  kebudayaan: { perLevel: -0.01 },
+  pariwisata: { perLevel: 0.01 },
+  lingkungan: { perLevel: -0.01 },
+  perumahan: { perLevel: 0.01 },
+  pembangunan: { perLevel: 0.01 },
+  perdagangan: { perLevel: 0.01 },
+  keuangan: { perLevel: 0.01 },
   // Keamanan
-  polisi: { stat: "kriminalitas", perLevel: -0.01, unit: "%", label: "Tingkat Kriminalitas" },
-  "garda-nasional": { stat: "separatisme", perLevel: -0.01, unit: "%", label: "Separatisme di Wilayah Kependudukan" },
-  "komandan-angkatan-darat": { stat: "militer_darat", perLevel: 0.01, unit: "%", label: "Kekuatan Darat" },
-  "komandan-armada": { stat: "militer_laut", perLevel: 0.01, unit: "%", label: "Kekuatan Laut" },
+  polisi: { perLevel: -0.01 },
+  "garda-nasional": { perLevel: -0.01 },
+  "komandan-angkatan-darat": { perLevel: 0.01 },
+  "komandan-armada": { perLevel: 0.01 },
   // Layanan
-  "layanan-darurat": { stat: "kematian_bencana", perLevel: -0.01, unit: "%", label: "Jumlah Kematian Akibat Bencana Alam" },
-  "bank-sentral": { stat: "batas_aman_pinjaman", perLevel: 0.01, unit: "%", label: "Batas Aman Pinjaman" },
+  "layanan-darurat": { perLevel: -0.01 },
+  "bank-sentral": { perLevel: 0.01 },
+};
+
+const getEffectTranslation = (
+  deptId: string,
+  level: number,
+  ministerTier = 0
+): { key: string; params: Record<string, string | number>; labelKey?: string } => {
+  const config = MINISTRY_EFFECTS[deptId];
+  if (!config) return { key: "navigation_ministry_menu.effects.none", params: {} };
+
+  const ministerBonus = ministerTier > 0
+    ? [0, 5, 10, 15, 20, 50][ministerTier] / 100
+    : 0;
+  const totalEffect = config.perLevel * level + Math.sign(config.perLevel) * ministerBonus;
+  if (deptId === "perdagangan") {
+    const value = (Math.abs(totalEffect) * 100).toFixed(1);
+    return {
+      key: "navigation_ministry_menu.effects.trade",
+      params: { sell: value, buy: value },
+    };
+  }
+
+  const value = `${totalEffect >= 0 ? "+" : ""}${(totalEffect * 100).toFixed(1)}%`;
+  return {
+    key: "navigation_ministry_menu.effects.level",
+    params: { value },
+    labelKey: `navigation_ministry_menu.effectLabels.${deptId}`,
+  };
 };
 
 // Fungsi untuk mendapatkan deskripsi efek berdasarkan level
@@ -102,26 +128,24 @@ const getEffectDescription = (
   deptId: string,
   level: number,
   ministerTier = 0,
-  translate?: MinistryTranslate
+  translate: MinistryTranslate
 ): string => {
   const config = MINISTRY_EFFECTS[deptId];
-  if (!config) return translate ? translate("effects.none") : "Tidak ada efek spesifik";
+  if (!config) return translate("effects.none");
   const ministerBonus = ministerTier > 0
     ? [0, 5, 10, 15, 20, 50][ministerTier] / 100
     : 0;
   const totalEffect = config.perLevel * level + Math.sign(config.perLevel) * ministerBonus;
   const sign = totalEffect >= 0 ? "+" : "";
-  const label = translate ? translate(`effectLabels.${deptId}`) : config.label;
+  const label = translate(`effectLabels.${deptId}`);
 
   if (deptId === "perdagangan") {
     const val = (Math.abs(totalEffect) * 100).toFixed(1);
-    return translate
-      ? translate("effects.trade", { sell: val, buy: val })
-      : `Harga Jual +${val}% & Harga Beli -${val}%`;
+    return translate("effects.trade", { sell: val, buy: val });
   }
 
   const value = `${sign}${(totalEffect * 100).toFixed(1)}%`;
-  return translate ? translate("effects.level", { value, label }) : `${value} ${label}`;
+  return translate("effects.level", { value, label });
 };
 
 const MAX_LEVEL = MAX_CABINET_LEVEL; // sumber: departments.ts
@@ -129,181 +153,157 @@ const MAX_LEVEL = MAX_CABINET_LEVEL; // sumber: departments.ts
 const KEMENTERIAN: Department[] = [
   {
     id: "infrastruktur",
-    name: "Kementerian Infrastruktur",
+
     icon: Truck,
     baseIncomeCost: 100,
-    description: "Mengelola pembangunan jalan, jembatan, dan proyek infrastruktur nasional.",
-    effects: ["Kecepatan Pembangunan: +1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "pendidikan",
-    name: "Kementerian Pendidikan",
+
     icon: BookOpen,
     baseIncomeCost: 100,
-    description: "Mengatur kurikulum, sekolah, serta peningkatan produktivitas pangan dan sumber daya alam.",
-    effects: ["Meningkatkan Produksi Pangan dan Sumber Daya Alam: +1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "sains",
-    name: "Sains dan Penelitian",
+
     icon: Microscope,
     baseIncomeCost: 100,
-    description: "Mendanai riset teknologi, inovasi nasional, dan efisiensi waktu penelitian.",
-    effects: ["Mengurangi Kecepatan/Waktu Riset: -1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "kesehatan",
-    name: "Kementerian Kesehatan",
+
     icon: HeartPulse,
     baseIncomeCost: 100,
-    description: "Mengelola rumah sakit, vaksinasi, serta penanggulangan wabah dan pandemi.",
-    effects: ["Mengurangi Kematian Akibat Pandemi dan Epidemi: -1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "olahraga",
-    name: "Kementerian Olahraga",
+
     icon: Trophy,
     baseIncomeCost: 100,
-    description: "Mengembangkan fasilitas olahraga nasional dan meningkatkan persentase efek pada program menaikkan kepuasan.",
-    effects: ["Efektivitas Peningkatan Kepuasan Acara: +1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "kehakiman",
-    name: "Kementerian Kehakiman",
+
     icon: Gavel,
     baseIncomeCost: 100,
-    description: "Menjaga penegakan hukum dan sistem peradilan negara.",
-    effects: ["Tingkat Kriminalitas: -1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "pertahanan",
-    name: "Kementerian Pertahanan",
+
     icon: Shield,
     baseIncomeCost: 100,
-    description: "Mengatur kekuatan militer dan pertahanan nasional.",
-    effects: ["Kekuatan Militer: +1% per level (darat/laut/udara)"],
-  },
+
+  effectCount: 1, },
   {
     id: "luar-negeri",
-    name: "Kementerian Luar Negeri",
+
     icon: Globe2,
     baseIncomeCost: 100,
-    description: "Mengatur hubungan diplomatik dan kerja sama antar negara.",
-    effects: ["Meningkatkan Peluang Perjanjian dengan Negara Lain: +1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "kebudayaan",
-    name: "Kementerian Kebudayaan",
+
     icon: Palette,
     baseIncomeCost: 100,
-    description: "Melestarikan budaya, identitas nasional, dan reputasi kepemimpinan.",
-    effects: ["Menurunkan Penurunan Peringkat Presiden: -1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "pariwisata",
-    name: "Kementerian Pariwisata",
+
     icon: Plane,
     baseIncomeCost: 100,
-    description: "Mengembangkan sektor wisata dan mengoptimalkan devisa destinasi.",
-    effects: ["Pendapatan dari Tempat Wisata: +1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "lingkungan",
-    name: "Kementerian Lingkungan Hidup",
+
     icon: Leaf,
     baseIncomeCost: 100,
-    description: "Mengelola kelestarian alam dan mitigasi risiko bencana hidrometeorologi serta geologi.",
-    effects: ["Mengurangi Peluang & Dampak Kerusakan Bencana Alam: -1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "perumahan",
-    name: "Kementerian Perumahan",
+
     icon: Home,
     baseIncomeCost: 100,
-    description: "Mengatur penyediaan tempat tinggal dan perluasan kapasitas hunian permukiman.",
-    effects: ["Kapasitas Perumahan: +1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "pembangunan",
-    name: "Kementerian Pembangunan",
+
     icon: Building2,
     baseIncomeCost: 100,
-    description: "Mengawasi proyek pembangunan nasional skala besar dan tata ruang wilayah.",
-    effects: ["Kecepatan Pembangunan: +1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "perdagangan",
-    name: "Kementerian Perdagangan",
+
     icon: Handshake,
     baseIncomeCost: 100,
-    description: "Mengatur kebijakan ekspor-impor dan hubungan dagang antar negara.",
-    effects: [
-      "Harga Jual: +1% per level",
-      "Harga Beli: -1% per level",
-    ],
-  },
+
+  effectCount: 2, },
   {
     id: "keuangan",
-    name: "Kementerian Keuangan",
+
     icon: Banknote,
     baseIncomeCost: 100,
-    description: "Mengelola anggaran negara, pajak, dan kebijakan fiskal nasional.",
-    effects: ["Penerimaan Pajak: +1% per level"],
-  },
+
+  effectCount: 1, },
 ];
 
 const KEAMANAN: Department[] = [
   {
     id: "polisi",
-    name: "Polisi",
+
     icon: Siren,
     baseIncomeCost: 100,
-    description: "Menjaga ketertiban umum dan penegakan hukum sehari-hari.",
-    effects: ["Tingkat Kriminalitas: -1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "garda-nasional",
-    name: "Garda Nasional",
+
     icon: Shield,
     baseIncomeCost: 100,
-    description: "Pasukan penjaga stabilitas dalam negeri dan penanganan separatisme di wilayah kependudukan.",
-    effects: ["Mengurangi Separatisme di Wilayah Kependudukan: -1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "komandan-angkatan-darat",
-    name: "Komandan Angkatan Darat",
+
     icon: ShieldAlert,
     baseIncomeCost: 100,
-    description: "Memimpin kekuatan militer darat negara dalam pertahanan wilayah.",
-    effects: ["Kekuatan Militer Darat: +1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "komandan-armada",
-    name: "Komandan Armada",
+
     icon: Ship,
     baseIncomeCost: 100,
-    description: "Memimpin kekuatan angkatan laut dan menjaga perairan negara.",
-    effects: ["Kekuatan Militer Laut: +1% per level"],
-  },
+
+  effectCount: 1, },
 ];
 
 const LAYANAN: Department[] = [
   {
     id: "layanan-darurat",
-    name: "Layanan Darurat",
+
     icon: Ambulance,
     baseIncomeCost: 100,
-    description: "Menangani respons cepat evakuasi medis dan mitigasi korban jiwa bencana alam.",
-    effects: ["Mengurangi Jumlah Kematian Akibat Bencana Alam: -1% per level"],
-  },
+
+  effectCount: 1, },
   {
     id: "bank-sentral",
-    name: "Kepala Bank Sentral",
+
     icon: Coins,
     baseIncomeCost: 100,
-    description: "Mengendalikan kebijakan moneter, kapasitas pinjaman nasional, dan rasio batas aman utang negara.",
-    effects: ["Meningkatkan Jumlah Batas Aman Pinjaman: +1% per level"],
-  },
+
+  effectCount: 1, },
 ];
 
 type TabKey = "kementerian" | "keamanan" | "layanan";
@@ -417,7 +417,7 @@ export default function KementerianModal({ isOpen, onClose, countryDetail, setCo
     if (!effect) return;
     setMinisterDepartment({
       id: dept.id,
-      name: dept.name,
+      name: tr(`departments.${dept.id}.name`),
       effectDirection: effect.perLevel >= 0 ? 1 : -1,
       icon: dept.icon,
     });
@@ -465,9 +465,17 @@ export default function KementerianModal({ isOpen, onClose, countryDetail, setCo
     const canConfirm = canAffordUpgrade(countryDetail, money, dept, fromLevel, targetLevel);
     if (!canConfirm) return;
 
-    const effectLabel = getEffectDescription(dept.id, targetLevel);
+    const effectLabel = getEffectDescription(dept.id, targetLevel, 0, tr);
     const dateStr = countryDetail?.current_date || new Date().toISOString().split('T')[0];
-    const notif = generateKabinetChangeNotification(dept.id, dept.name, fromLevel, targetLevel, effectLabel, dateStr);
+    const notif = generateKabinetChangeNotification(
+      dept.id,
+      tr(`departments.${dept.id}.name`),
+      fromLevel,
+      targetLevel,
+      effectLabel,
+      dateStr,
+      getEffectTranslation(dept.id, targetLevel)
+    );
 
     let newPending = Array.isArray(countryDetail?.pending_notifications) ? [...countryDetail.pending_notifications] : [];
     newPending = [notif, ...newPending];
@@ -490,9 +498,17 @@ export default function KementerianModal({ isOpen, onClose, countryDetail, setCo
     if (!confirmDowngrade) return;
     const { dept, fromLevel, targetLevel } = confirmDowngrade;
 
-    const effectLabel = getEffectDescription(dept.id, targetLevel);
+    const effectLabel = getEffectDescription(dept.id, targetLevel, 0, tr);
     const dateStr = countryDetail?.current_date || new Date().toISOString().split('T')[0];
-    const notif = generateKabinetChangeNotification(dept.id, dept.name, fromLevel, targetLevel, effectLabel, dateStr);
+    const notif = generateKabinetChangeNotification(
+      dept.id,
+      tr(`departments.${dept.id}.name`),
+      fromLevel,
+      targetLevel,
+      effectLabel,
+      dateStr,
+      getEffectTranslation(dept.id, targetLevel)
+    );
 
     let newPending = Array.isArray(countryDetail?.pending_notifications) ? [...countryDetail.pending_notifications] : [];
     newPending = [notif, ...newPending];
@@ -804,7 +820,7 @@ export default function KementerianModal({ isOpen, onClose, countryDetail, setCo
                   {tr("department.effects")}:
                 </p>
                 <ul className="space-y-1.5">
-                  {infoTarget.effects.map((_, i) => (
+                  {Array.from({ length: infoTarget.effectCount }, (_, i) => (
                     <li key={i} className="flex gap-2 text-xs font-semibold text-root-text">
                       <span className="text-root-accent">•</span>
                       {tr(`departments.${infoTarget.id}.effects.${i}`)}

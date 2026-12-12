@@ -289,7 +289,7 @@ export default function DevelopingAIBuilding({
                 />
               )}
               {activePembangunanTab === "produksi_pangan" && (
-                <ProduksiPanganSection countryDetail={liveCountryDetail} metadata={metadata} />
+                <ProduksiPanganSection countryDetail={liveCountryDetail} />
               )}
               {activePembangunanTab === "hunian" && (
                 <HunianPermukimanSection countryDetail={liveCountryDetail} metadata={metadata} />

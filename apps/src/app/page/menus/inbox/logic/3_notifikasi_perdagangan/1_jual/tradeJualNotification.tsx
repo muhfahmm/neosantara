@@ -13,8 +13,14 @@ interface TradeJualNotificationProps {
 export default function TradeJualNotification({ notification, onAccept, onReject }: TradeJualNotificationProps) {
  const { t, language } = useLanguage();
  const rawKey = notification.productKey || '';
- const localizedProduct = t(`side_inbox.items.${rawKey}`) || rawKey.replace(/_/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
- const partner = getLocalizedCountryName(notification.partnerName || 'Mitra');
+ const productTranslationKey = `side_inbox.items.${rawKey}`;
+ const translatedProduct = t(productTranslationKey);
+ const localizedProduct = translatedProduct === productTranslationKey
+  ? rawKey.replace(/_/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase())
+  : translatedProduct;
+ const partner = notification.partnerName
+  ? getLocalizedCountryName(notification.partnerName)
+  : t('side_inbox.trade.defaultPartner');
 
  const title = t('side_inbox.trade.jualTitle', { partner, product: localizedProduct }) ;
  const badge = t('side_inbox.trade.jualBadge');
@@ -50,7 +56,7 @@ export default function TradeJualNotification({ notification, onAccept, onReject
  <div className="bg-root-canvas border border-root-accent/25 rounded-lg p-2.5 mt-2 grid grid-cols-3 gap-2 text-center text-[10px] font-bold text-root-text">
  <div>
  <div className="text-root-body text-[10px] font-extrabold tracking-wide uppercase">{t('side_inbox.trade.exportQty')}</div>
- <div>{notification.quantity?.toLocaleString('id-ID', { maximumFractionDigits: 2 })} Unit</div>
+ <div>{notification.quantity?.toLocaleString(language, { maximumFractionDigits: 2 })} {t('side_inbox.trade.unit')}</div>
  </div>
  <div>
  <div className="text-root-body text-[10px] font-extrabold tracking-wide uppercase">{t('side_inbox.trade.offerPrice')}</div>

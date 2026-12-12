@@ -95,7 +95,7 @@ export default function DetailKematianModal({
     : calculateDailyDeaths(populasi, lifeExpectancy, securityLevel, detailWithDefaults);
 
   const formatNumber = (num: number) => num.toLocaleString(language, { maximumFractionDigits: 2 });
-  const countryDisplayName = selectedCountry?.country || "Indonesia";
+  const countryDisplayName = selectedCountry?.country || "";
 
   return (
     <>
@@ -219,7 +219,7 @@ export default function DetailKematianModal({
                       <Utensils className="h-3.5 w-3.5 text-lime-400" />
                       <h4 className="text-[10px] sm:text-xs font-black uppercase tracking-wide text-root-text">{t("navigation_population_deaths.foodSecurity")}</h4>
                     </div>
-                    <span className="text-[9px] font-black uppercase tracking-wider text-root-accent hover:underline">Buka →</span>
+                    <span className="text-[9px] font-black uppercase tracking-wider text-root-accent hover:underline">{t("navigation_population_deaths.open")} →</span>
                   </div>
                   <div className="flex items-center justify-between text-xs sm:text-sm font-black tabular-nums text-root-text">
                     <span>{indeksKetahananPangan} {t("navigation_population_deaths.points")}</span>

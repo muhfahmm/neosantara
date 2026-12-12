@@ -48,12 +48,12 @@ export type CategoryKey = 'ekonomi' | 'militer' | 'diplomasi';
 interface ResearchEffect {
   stat: string;
   value: number;
-  label: string;
+  format: 'percent' | 'flat';
+  showBaseValue: boolean;
 }
 
 interface Research {
   id: string;
-  name: string;
   category: CategoryKey;
   tier: number;
   cost: number;
@@ -61,7 +61,6 @@ interface Research {
   prerequisites: string[];
   effects: ResearchEffect[];
   icon: React.ElementType;
-  description: string;
 }
 
 const MAX_CARD_LEVEL = 5;
@@ -232,94 +231,94 @@ const RESEARCH_DATA: Research[] = [
   // 1. EKONOMI & INDUSTRI
   // ══════════════════════════════════════════════════════════════════
   // KOLOM 1: MANUFAKTUR → MINERAL & ENERGI
-  { id: 'otomasi_industri', name: 'Otomasi Fabrikasi Elektronik & Mesin', category: 'ekonomi', tier: 1, cost: 2000, duration: 30, prerequisites: [], icon: Cpu, description: 'Otomasi lini Pabrik Semikonduktor dan Pabrik Mesin.', effects: [{ stat: 'manufaktur', value: 2, label: '+2% Produksi Manufaktur' }] },
-  { id: 'manufaktur_material', name: 'Rekayasa Material Manufaktur', category: 'ekonomi', tier: 2, cost: 3500, duration: 60, prerequisites: ['otomasi_industri'], icon: Cpu, description: 'Proses material dan komponen untuk mempercepat pembangunan pabrik manufaktur.', effects: [{ stat: 'waktu_pembangunan_manufaktur', value: -2, label: '-2% Waktu Pembangunan Manufaktur' }] },
-  { id: 'manufaktur_terintegrasi', name: 'Eksplorasi Mineral & Energi', category: 'ekonomi', tier: 3, cost: 6500, duration: 90, prerequisites: ['manufaktur_material'], icon: Beaker, description: 'Teknologi eksplorasi untuk meningkatkan produksi Emas, Uranium, Batu Bara, Minyak Bumi, Gas Alam, Garam, Litium, Logam Tanah Jarang, dan Bijih Besi.', effects: [{ stat: 'mineral_energi', value: 2, label: '+2% Produksi Mineral & Energi' }] },
-  { id: 'manufaktur_lanjut', name: 'Infrastruktur Mineral & Energi Terpadu', category: 'ekonomi', tier: 4, cost: 11000, duration: 120, prerequisites: ['manufaktur_terintegrasi'], icon: Beaker, description: 'Metode konstruksi cepat untuk mempercepat pembangunan tambang dan kilang mineral & energi.', effects: [{ stat: 'waktu_pembangunan_mineral_energi', value: -2, label: '-2% Waktu Pembangunan Mineral & Energi' }] },
+  { id: 'otomasi_industri',  category: 'ekonomi', tier: 1, cost: 2000, duration: 30, prerequisites: [], icon: Cpu,  effects: [{ stat: 'manufaktur', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'manufaktur_material',  category: 'ekonomi', tier: 2, cost: 3500, duration: 60, prerequisites: ['otomasi_industri'], icon: Cpu,  effects: [{ stat: 'waktu_pembangunan_manufaktur', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'manufaktur_terintegrasi',  category: 'ekonomi', tier: 3, cost: 6500, duration: 90, prerequisites: ['manufaktur_material'], icon: Beaker,  effects: [{ stat: 'mineral_energi', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'manufaktur_lanjut',  category: 'ekonomi', tier: 4, cost: 11000, duration: 120, prerequisites: ['manufaktur_terintegrasi'], icon: Beaker,  effects: [{ stat: 'waktu_pembangunan_mineral_energi', value: -2, format: 'percent', showBaseValue: true, }] },
 
   // KOLOM 2: PETERNAKAN → AGRIKULTUR
-  { id: 'peternakan_modern', name: 'Peternakan Presisi', category: 'ekonomi', tier: 1, cost: 1800, duration: 30, prerequisites: [], icon: Beaker, description: 'Peningkatan budidaya Ayam Unggas, Sapi Perah, dan Sapi Potong.', effects: [{ stat: 'peternakan', value: 2, label: '+2% Produksi Peternakan' }] },
-  { id: 'peternakan_genetika', name: 'Genetika & Pakan Ternak', category: 'ekonomi', tier: 2, cost: 3300, duration: 60, prerequisites: ['peternakan_modern'], icon: Beaker, description: 'Rekayasa pakan dan percepatan pembangunan fasilitas peternakan modern.', effects: [{ stat: 'waktu_pembangunan_peternakan', value: -2, label: '-2% Waktu Pembangunan Peternakan' }] },
-  { id: 'perkebunan_komoditas', name: 'Agrikultur Cerdas Multi-Komoditas', category: 'ekonomi', tier: 3, cost: 6000, duration: 90, prerequisites: ['peternakan_genetika'], icon: Wheat, description: 'Pengelolaan Padi, Gandum, Jagung, Sayur, Umbi, Kedelai, Kelapa Sawit, Kopi, Teh, Kakao, Tebu, dan Karet.', effects: [{ stat: 'agrikultur', value: 2, label: '+2% Produksi Agrikultur' }] },
-  { id: 'agrikultur_cerdas', name: 'Agrikultur Tangguh Multi-Komoditas', category: 'ekonomi', tier: 4, cost: 10000, duration: 120, prerequisites: ['perkebunan_komoditas'], icon: Wheat, description: 'Teknologi budidaya tangguh untuk mempercepat pembangunan lahan agrikultur.', effects: [{ stat: 'waktu_pembangunan_agrikultur', value: -2, label: '-2% Waktu Pembangunan Agrikultur' }] },
+  { id: 'peternakan_modern',  category: 'ekonomi', tier: 1, cost: 1800, duration: 30, prerequisites: [], icon: Beaker,  effects: [{ stat: 'peternakan', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'peternakan_genetika',  category: 'ekonomi', tier: 2, cost: 3300, duration: 60, prerequisites: ['peternakan_modern'], icon: Beaker,  effects: [{ stat: 'waktu_pembangunan_peternakan', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'perkebunan_komoditas',  category: 'ekonomi', tier: 3, cost: 6000, duration: 90, prerequisites: ['peternakan_genetika'], icon: Wheat,  effects: [{ stat: 'agrikultur', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'agrikultur_cerdas',  category: 'ekonomi', tier: 4, cost: 10000, duration: 120, prerequisites: ['perkebunan_komoditas'], icon: Wheat,  effects: [{ stat: 'waktu_pembangunan_agrikultur', value: -2, format: 'percent', showBaseValue: true, }] },
 
   // KOLOM 3: PERIKANAN → OLAHAN PANGAN
-  { id: 'perikanan_modern', name: 'Budidaya Perikanan Terpadu', category: 'ekonomi', tier: 1, cost: 1400, duration: 30, prerequisites: [], icon: Leaf, description: 'Peningkatan produksi Ikan, Udang, dan Mutiara melalui budidaya serta armada tangkap.', effects: [{ stat: 'perikanan', value: 2, label: '+2% Produksi Perikanan' }] },
-  { id: 'perikanan_pascapanen', name: 'Teknologi Perikanan & Pascapanen', category: 'ekonomi', tier: 2, cost: 3100, duration: 60, prerequisites: ['perikanan_modern'], icon: Leaf, description: 'Penanganan hasil tangkap untuk mempercepat pembangunan fasilitas perikanan.', effects: [{ stat: 'waktu_pembangunan_perikanan', value: -2, label: '-2% Waktu Pembangunan Perikanan' }] },
-  { id: 'pengolahan_pangan', name: 'Pengolahan Pangan Dasar', category: 'ekonomi', tier: 3, cost: 6300, duration: 90, prerequisites: ['perikanan_pascapanen'], icon: Wheat, description: 'Teknologi produksi Air Mineral, Gula, Roti, Pengolahan Daging, Mi Instan, Minyak Goreng, Susu, dan Beras.', effects: [{ stat: 'olahan_pangan', value: 2, label: '+2% Produksi Olahan Pangan' }] },
-  { id: 'industri_pangan_terpadu', name: 'Industri Pangan Terintegrasi', category: 'ekonomi', tier: 4, cost: 10800, duration: 120, prerequisites: ['pengolahan_pangan'], icon: Wheat, description: 'Integrasi produksi untuk mempercepat pembangunan pabrik olahan pangan.', effects: [{ stat: 'waktu_pembangunan_olahan_pangan', value: -2, label: '-2% Waktu Pembangunan Olahan Pangan' }] },
+  { id: 'perikanan_modern',  category: 'ekonomi', tier: 1, cost: 1400, duration: 30, prerequisites: [], icon: Leaf,  effects: [{ stat: 'perikanan', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'perikanan_pascapanen',  category: 'ekonomi', tier: 2, cost: 3100, duration: 60, prerequisites: ['perikanan_modern'], icon: Leaf,  effects: [{ stat: 'waktu_pembangunan_perikanan', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'pengolahan_pangan',  category: 'ekonomi', tier: 3, cost: 6300, duration: 90, prerequisites: ['perikanan_pascapanen'], icon: Wheat,  effects: [{ stat: 'olahan_pangan', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'industri_pangan_terpadu',  category: 'ekonomi', tier: 4, cost: 10800, duration: 120, prerequisites: ['pengolahan_pangan'], icon: Wheat,  effects: [{ stat: 'waktu_pembangunan_olahan_pangan', value: -2, format: 'percent', showBaseValue: true, }] },
 
   // KOLOM 4: PERMUKIMAN & EKONOMI GLOBAL
-  { id: 'isolasi_total_musuh', name: 'Program Permukiman Terpadu', category: 'ekonomi', tier: 1, cost: 2200, duration: 30, prerequisites: [], icon: Globe2, description: 'Pembangunan kawasan hunian berstandar internasional untuk menampung populasi dan tenaga ahli asing.', effects: [{ stat: 'kapasitas_permukiman', value: 2, label: '+2% Kapasitas Permukiman' }] },
-  { id: 'tatanan_dunia_baru', name: 'Sinergi Ekonomi Global', category: 'ekonomi', tier: 2, cost: 4200, duration: 60, prerequisites: ['isolasi_total_musuh'], icon: Sparkles, description: 'Integrasi ekonomi lintas sektor nasional melalui jaringan diplomasi global untuk mendorong produktivitas semua lini.', effects: [{ stat: 'produksi_semua_lini', value: 2, label: '+2% Produksi Semua Lini' }] },
+  { id: 'isolasi_total_musuh',  category: 'ekonomi', tier: 1, cost: 2200, duration: 30, prerequisites: [], icon: Globe2,  effects: [{ stat: 'kapasitas_permukiman', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'tatanan_dunia_baru',  category: 'ekonomi', tier: 2, cost: 4200, duration: 60, prerequisites: ['isolasi_total_musuh'], icon: Sparkles,  effects: [{ stat: 'produksi_semua_lini', value: 2, format: 'percent', showBaseValue: true, }] },
 
   // TIER 5 EKONOMI
-  { id: 'hegemoni_diplomasi', name: 'Harmonisasi Fiskal Global', category: 'ekonomi', tier: 5, cost: 20000, duration: 150, prerequisites: ['manufaktur_lanjut'], icon: Banknote, description: 'Sinkronisasi kebijakan fiskal dengan standar internasional untuk memaksimalkan penerimaan pajak di semua lini.', effects: [{ stat: 'pajak_semua_lini', value: 2, label: '+2% Penerimaan Pajak Seluruh Lini' }] },
-  { id: 'kriptografi_kuantum', name: 'Diplomasi Perdagangan Strategis', category: 'ekonomi', tier: 5, cost: 22000, duration: 150, prerequisites: ['industri_pangan_terpadu'], icon: Lock, description: 'Jaringan negosiasi dagang tingkat tinggi untuk menekan harga beli dan menaikkan harga jual komoditas nasional.', effects: [{ stat: 'harga_beli', value: -2, label: '-2% Harga Beli Komoditas' }, { stat: 'harga_jual', value: 2, label: '+2% Harga Jual Komoditas' }] },
-  { id: 'intelijen_satelit_quantum', name: 'Alokasi Subsidi Terpadu', category: 'ekonomi', tier: 5, cost: 21000, duration: 150, prerequisites: ['agrikultur_cerdas'], icon: Wifi, description: 'Mengurangi biaya subsidi negara sebesar 2–15% sesuai level penelitian.', effects: [{ stat: 'biaya_subsidi', value: -2, label: '-2% Biaya Subsidi Negara' }] },
+  { id: 'hegemoni_diplomasi',  category: 'ekonomi', tier: 5, cost: 20000, duration: 150, prerequisites: ['manufaktur_lanjut'], icon: Banknote,  effects: [{ stat: 'pajak_semua_lini', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'kriptografi_kuantum',  category: 'ekonomi', tier: 5, cost: 22000, duration: 150, prerequisites: ['industri_pangan_terpadu'], icon: Lock,  effects: [{ stat: 'harga_beli', value: -2, format: 'percent', showBaseValue: true, }, { stat: 'harga_jual', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'intelijen_satelit_quantum',  category: 'ekonomi', tier: 5, cost: 21000, duration: 150, prerequisites: ['agrikultur_cerdas'], icon: Wifi,  effects: [{ stat: 'biaya_subsidi', value: -2, format: 'percent', showBaseValue: true, }] },
 
   // ══════════════════════════════════════════════════════════════════
   // 2. MILITER & PERTAHANAN (16 kartu — 5/5/3/3)
   // ══════════════════════════════════════════════════════════════════
   // TIER 1 — WAKTU PEMBANGUNAN (5 kartu)
-  { id: 'benteng_perbatasan', name: 'Pos Pertahanan Perbatasan', category: 'militer', tier: 1, cost: 2100, duration: 30, prerequisites: [], icon: Shield, description: 'Doktrin konstruksi cepat untuk pembangunan Barak Militer tempat pelatihan pasukan infanteri.', effects: [{ stat: 'waktu_pembangunan_barak_militer', value: -2, label: '-2% Waktu Pembangunan Barak Militer' }] },
-  { id: 'senjata_infanteri', name: 'Senapan Serbu Presisi', category: 'militer', tier: 1, cost: 2000, duration: 30, prerequisites: [], icon: Crosshair, description: 'Standarisasi produksi senjata untuk mempercepat pembangunan Gudang Senjata militer.', effects: [{ stat: 'waktu_pembangunan_gudang_senjata', value: -2, label: '-2% Waktu Pembangunan Gudang Senjata' }] },
-  { id: 'tank_generasi_baru', name: 'Tank Tempur Komposit', category: 'militer', tier: 1, cost: 2500, duration: 30, prerequisites: [], icon: Shield, description: 'Armor komposit ringan untuk mempercepat konstruksi Hangar Tank kendaraan lapis baja.', effects: [{ stat: 'waktu_pembangunan_hangar_tank', value: -2, label: '-2% Waktu Pembangunan Hangar Tank' }] },
-  { id: 'drone_otonom', name: 'Drone Pengintai Taktis', category: 'militer', tier: 1, cost: 2200, duration: 30, prerequisites: [], icon: Wifi, description: 'Sistem kendali drone untuk mempercepat pembangunan Pangkalan Udara & landasan armada udara.', effects: [{ stat: 'waktu_pembangunan_pangkalan_udara', value: -2, label: '-2% Waktu Pembangunan Pangkalan Udara' }] },
-  { id: 'radar_pesisir', name: 'Radar Pesisir Pantai', category: 'militer', tier: 1, cost: 2300, duration: 30, prerequisites: [], icon: Wifi, description: 'Deteksi maritim untuk mempercepat pembangunan Pangkalan Laut & dermaga kapal perang.', effects: [{ stat: 'waktu_pembangunan_pangkalan_laut', value: -2, label: '-2% Waktu Pembangunan Pangkalan Laut' }] },
+  { id: 'benteng_perbatasan',  category: 'militer', tier: 1, cost: 2100, duration: 30, prerequisites: [], icon: Shield,  effects: [{ stat: 'waktu_pembangunan_barak_militer', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'senjata_infanteri',  category: 'militer', tier: 1, cost: 2000, duration: 30, prerequisites: [], icon: Crosshair,  effects: [{ stat: 'waktu_pembangunan_gudang_senjata', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'tank_generasi_baru',  category: 'militer', tier: 1, cost: 2500, duration: 30, prerequisites: [], icon: Shield,  effects: [{ stat: 'waktu_pembangunan_hangar_tank', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'drone_otonom',  category: 'militer', tier: 1, cost: 2200, duration: 30, prerequisites: [], icon: Wifi,  effects: [{ stat: 'waktu_pembangunan_pangkalan_udara', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'radar_pesisir',  category: 'militer', tier: 1, cost: 2300, duration: 30, prerequisites: [], icon: Wifi,  effects: [{ stat: 'waktu_pembangunan_pangkalan_laut', value: -2, format: 'percent', showBaseValue: true, }] },
 
   // TIER 2 — KAPASITAS (5 kartu)
-  { id: 'kapal_stealth', name: 'Kapal Korvet Siluman', category: 'militer', tier: 2, cost: 4000, duration: 60, prerequisites: ['benteng_perbatasan'], icon: Shield, description: 'Teknologi siluman untuk memperluas kapasitas Barak Militer.', effects: [{ stat: 'kapasitas_barak_militer', value: 2, label: '+2% Kapasitas Barak Militer' }] },
-  { id: 'perang_siber', name: 'Komando Siber Ofensif', category: 'militer', tier: 2, cost: 3800, duration: 60, prerequisites: ['senjata_infanteri'], icon: Cpu, description: 'Jaringan komando siber untuk memperluas kapasitas Gudang Senjata.', effects: [{ stat: 'kapasitas_gudang_senjata', value: 2, label: '+2% Kapasitas Gudang Senjata' }] },
-  { id: 'artileri_presisi', name: 'Artileri Roket Otonom', category: 'militer', tier: 2, cost: 4200, duration: 60, prerequisites: ['tank_generasi_baru'], icon: Crosshair, description: 'Sistem bidik otonom untuk memperluas kapasitas Hangar Tank.', effects: [{ stat: 'kapasitas_hangar_tank', value: 2, label: '+2% Kapasitas Hangar Tank' }] },
-  { id: 'kapal_selam_diesel', name: 'Kapal Selam Modern', category: 'militer', tier: 2, cost: 4500, duration: 60, prerequisites: ['drone_otonom'], icon: Shield, description: 'Teknologi patroli laut untuk memperluas kapasitas Pangkalan Udara.', effects: [{ stat: 'kapasitas_pangkalan_udara', value: 2, label: '+2% Kapasitas Pangkalan Udara' }] },
-  { id: 'helikopter_serang', name: 'Helikopter Tempur', category: 'militer', tier: 2, cost: 4100, duration: 60, prerequisites: ['radar_pesisir'], icon: Rocket, description: 'Dukungan udara jarak dekat untuk memperluas kapasitas Pangkalan Laut.', effects: [{ stat: 'kapasitas_pangkalan_laut', value: 2, label: '+2% Kapasitas Pangkalan Laut' }] },
+  { id: 'kapal_stealth',  category: 'militer', tier: 2, cost: 4000, duration: 60, prerequisites: ['benteng_perbatasan'], icon: Shield,  effects: [{ stat: 'kapasitas_barak_militer', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'perang_siber',  category: 'militer', tier: 2, cost: 3800, duration: 60, prerequisites: ['senjata_infanteri'], icon: Cpu,  effects: [{ stat: 'kapasitas_gudang_senjata', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'artileri_presisi',  category: 'militer', tier: 2, cost: 4200, duration: 60, prerequisites: ['tank_generasi_baru'], icon: Crosshair,  effects: [{ stat: 'kapasitas_hangar_tank', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'kapal_selam_diesel',  category: 'militer', tier: 2, cost: 4500, duration: 60, prerequisites: ['drone_otonom'], icon: Shield,  effects: [{ stat: 'kapasitas_pangkalan_udara', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'helikopter_serang',  category: 'militer', tier: 2, cost: 4100, duration: 60, prerequisites: ['radar_pesisir'], icon: Rocket,  effects: [{ stat: 'kapasitas_pangkalan_laut', value: 2, format: 'percent', showBaseValue: true, }] },
 
   // TIER 3 — KEKUATAN & INTELIJEN (5 kartu)
-  { id: 'spionase_strategis', name: 'Spionase Strategis', category: 'militer', tier: 3, cost: 6800, duration: 90, prerequisites: ['kapal_selam_diesel'], icon: Eye, description: 'Pelatihan agen dan analisis intelijen meningkatkan peluang keberhasilan operasi spionase.', effects: [{ stat: 'peluang_spionase', value: 2, label: '+2% Peluang Keberhasilan Spionase' }] },
-  { id: 'sabotase_terarah', name: 'Sabotase Terarah', category: 'militer', tier: 3, cost: 6800, duration: 90, prerequisites: ['helikopter_serang'], icon: Crosshair, description: 'Perencanaan operasi khusus meningkatkan peluang keberhasilan sabotase.', effects: [{ stat: 'peluang_sabotase', value: 2, label: '+2% Peluang Keberhasilan Sabotase' }] },
-  { id: 'tank_generasi5', name: 'Tank Tempur Generasi 5', category: 'militer', tier: 3, cost: 7000, duration: 90, prerequisites: ['kapal_stealth'], icon: Shield, description: 'Teknologi tank terbaru meningkatkan kekuatan tempur pasukan darat.', effects: [{ stat: 'kekuatan_darat', value: 2, label: '+2% Kekuatan Darat' }] },
-  { id: 'jet_superioritas', name: 'Jet Tempur Superioritas', category: 'militer', tier: 3, cost: 7200, duration: 90, prerequisites: ['artileri_presisi'], icon: Rocket, description: 'Jet tempur generasi terbaru meningkatkan kekuatan tempur udara.', effects: [{ stat: 'kekuatan_udara', value: 2, label: '+2% Kekuatan Udara' }] },
-  { id: 'kapal_perang_multiperan', name: 'Kapal Perang Multi-Peran', category: 'militer', tier: 3, cost: 6500, duration: 90, prerequisites: ['helikopter_serang'], icon: Shield, description: 'Kapal perang serbaguna meningkatkan kekuatan tempur laut.', effects: [{ stat: 'kekuatan_laut', value: 2, label: '+2% Kekuatan Laut' }] },
+  { id: 'spionase_strategis',  category: 'militer', tier: 3, cost: 6800, duration: 90, prerequisites: ['kapal_selam_diesel'], icon: Eye,  effects: [{ stat: 'peluang_spionase', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'sabotase_terarah',  category: 'militer', tier: 3, cost: 6800, duration: 90, prerequisites: ['helikopter_serang'], icon: Crosshair,  effects: [{ stat: 'peluang_sabotase', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'tank_generasi5',  category: 'militer', tier: 3, cost: 7000, duration: 90, prerequisites: ['kapal_stealth'], icon: Shield,  effects: [{ stat: 'kekuatan_darat', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'jet_superioritas',  category: 'militer', tier: 3, cost: 7200, duration: 90, prerequisites: ['artileri_presisi'], icon: Rocket,  effects: [{ stat: 'kekuatan_udara', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'kapal_perang_multiperan',  category: 'militer', tier: 3, cost: 6500, duration: 90, prerequisites: ['helikopter_serang'], icon: Shield,  effects: [{ stat: 'kekuatan_laut', value: 2, format: 'percent', showBaseValue: true, }] },
 
   // TIER 4 — HP / DURABILITAS (3 kartu)
-  { id: 'armor_reaktif', name: 'Armor Reaktif Tank', category: 'militer', tier: 4, cost: 11000, duration: 120, prerequisites: ['tank_generasi5'], icon: Shield, description: 'Lapisan armor reaktif meningkatkan daya tahan pasukan darat.', effects: [{ stat: 'hp_darat', value: 2, label: '+2% HP Darat' }] },
-  { id: 'struktur_jet', name: 'Struktur Jet Diperkuat', category: 'militer', tier: 4, cost: 13000, duration: 120, prerequisites: ['jet_superioritas'], icon: Rocket, description: 'Rangka pesawat diperkuat meningkatkan daya tahan armada udara.', effects: [{ stat: 'hp_udara', value: 2, label: '+2% HP Udara' }] },
-  { id: 'hull_kapal_diperkuat', name: 'Hull Kapal Diperkuat', category: 'militer', tier: 4, cost: 10000, duration: 120, prerequisites: ['kapal_perang_multiperan'], icon: Shield, description: 'Lambung kapal diperkuat meningkatkan daya tahan armada laut.', effects: [{ stat: 'hp_laut', value: 2, label: '+2% HP Laut' }] },
+  { id: 'armor_reaktif',  category: 'militer', tier: 4, cost: 11000, duration: 120, prerequisites: ['tank_generasi5'], icon: Shield,  effects: [{ stat: 'hp_darat', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'struktur_jet',  category: 'militer', tier: 4, cost: 13000, duration: 120, prerequisites: ['jet_superioritas'], icon: Rocket,  effects: [{ stat: 'hp_udara', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'hull_kapal_diperkuat',  category: 'militer', tier: 4, cost: 10000, duration: 120, prerequisites: ['kapal_perang_multiperan'], icon: Shield,  effects: [{ stat: 'hp_laut', value: 2, format: 'percent', showBaseValue: true, }] },
 
   // ══════════════════════════════════════════════════════════════════
   // 3. DIPLOMASI & INTELIJEN (25 kartu — 5×5)
   // ══════════════════════════════════════════════════════════════════
   // TIER 1
-  { id: 'manfaat_kedutaan', name: 'Manfaat Kedutaan', category: 'diplomasi', tier: 1, cost: 1800, duration: 30, prerequisites: [], icon: Globe2, description: 'Metode konstruksi cepat untuk kedutaan besar di seluruh dunia.', effects: [{ stat: 'waktu_kedutaan', value: -2, label: '-2% Waktu Pembangunan Kedutaan' }] },
-  { id: 'suara_pbb', name: 'Suara di PBB', category: 'diplomasi', tier: 1, cost: 2000, duration: 30, prerequisites: [], icon: Sparkles, description: 'Meningkatkan jumlah suara negara di forum PBB.', effects: [{ stat: 'suara_pbb', value: 2, label: '+2 Suara PBB' }] },
-  { id: 'biaya_kedutaan', name: 'Efisiensi Biaya Kedutaan', category: 'diplomasi', tier: 1, cost: 1900, duration: 30, prerequisites: [], icon: Banknote, description: 'Mengurangi biaya pembangunan kedutaan dari 10 NEO sesuai level penelitian (2–15%).', effects: [{ stat: 'biaya_kedutaan', value: -2, label: '-2% Biaya Kedutaan Besar' }] },
-  { id: 'kontra_separatisme', name: 'Pencegahan Separatisme', category: 'diplomasi', tier: 1, cost: 1700, duration: 30, prerequisites: [], icon: Shield, description: 'Mengurangi risiko separatisme sebesar 2–15 poin persentase sesuai level penelitian.', effects: [{ stat: 'separatisme', value: -2, label: '-2% Separatisme' }] },
-  { id: 'perjanjian_dagang', name: 'Pakta Perdagangan Bipartit', category: 'diplomasi', tier: 1, cost: 1600, duration: 30, prerequisites: [], icon: Globe2, description: 'Tim negosiator handal untuk mempercepat perjanjian dagang.', effects: [{ stat: 'peluang_dagang', value: 2, label: '+2% Peluang Perjanjian Dagang' }] },
+  { id: 'manfaat_kedutaan',  category: 'diplomasi', tier: 1, cost: 1800, duration: 30, prerequisites: [], icon: Globe2,  effects: [{ stat: 'waktu_kedutaan', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'suara_pbb',  category: 'diplomasi', tier: 1, cost: 2000, duration: 30, prerequisites: [], icon: Sparkles,  effects: [{ stat: 'suara_pbb', value: 2, format: 'flat', showBaseValue: true, }] },
+  { id: 'biaya_kedutaan',  category: 'diplomasi', tier: 1, cost: 1900, duration: 30, prerequisites: [], icon: Banknote,  effects: [{ stat: 'biaya_kedutaan', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'kontra_separatisme',  category: 'diplomasi', tier: 1, cost: 1700, duration: 30, prerequisites: [], icon: Shield,  effects: [{ stat: 'separatisme', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'perjanjian_dagang',  category: 'diplomasi', tier: 1, cost: 1600, duration: 30, prerequisites: [], icon: Globe2,  effects: [{ stat: 'peluang_dagang', value: 2, format: 'percent', showBaseValue: true, }] },
 
   // TIER 2
-  { id: 'pandemi_kontrol', name: 'Kontrol Pandemi Global', category: 'diplomasi', tier: 2, cost: 3500, duration: 60, prerequisites: ['manfaat_kedutaan'], icon: HeartPulse, description: 'Kerja sama internasional mengurangi estimasi korban jiwa epidemi dan pandemi sebesar 2% hingga 15% sesuai level riset.', effects: [{ stat: 'kematian_pandemi', value: -2, label: '-2% Kematian Pandemi/Epidemi' }] },
-  { id: 'efek_acara', name: 'Diplomasi Acara Nasional', category: 'diplomasi', tier: 2, cost: 3800, duration: 60, prerequisites: ['suara_pbb'], icon: Sparkles, description: 'Penyelenggaraan acara internasional yang berdampak luas.', effects: [{ stat: 'efek_acara', value: 2, label: '+2% Efek Acara' }] },
-  { id: 'penyebaran_ideologi', name: 'Penyebaran Ideologi', category: 'diplomasi', tier: 2, cost: 3600, duration: 60, prerequisites: ['kontra_separatisme'], icon: Palette, description: 'Meningkatkan peluang dasar keberhasilan penanaman ideologi sebesar 2–15% sesuai level penelitian.', effects: [{ stat: 'ideologi', value: 2, label: '+2% Keberhasilan Ideologi' }] },
-  { id: 'misionaris', name: 'Misi Keagamaan Internasional', category: 'diplomasi', tier: 2, cost: 3700, duration: 60, prerequisites: ['biaya_kedutaan'], icon: HeartPulse, description: 'Meningkatkan peluang dasar keberhasilan misionaris 75% sebesar 2–15 poin persentase sesuai level penelitian.', effects: [{ stat: 'misionaris', value: 2, label: '+2% Keberhasilan Misionaris' }] },
-  { id: 'pakta_non_agresi', name: 'Pakta Non-Agresi', category: 'diplomasi', tier: 2, cost: 3400, duration: 60, prerequisites: ['perjanjian_dagang'], icon: Shield, description: 'Doktrin diplomasi untuk mempercepat pakta non-agresi.', effects: [{ stat: 'peluang_nap', value: 2, label: '+2% Peluang Pakta Non-Agresi' }] },
+  { id: 'pandemi_kontrol',  category: 'diplomasi', tier: 2, cost: 3500, duration: 60, prerequisites: ['manfaat_kedutaan'], icon: HeartPulse,  effects: [{ stat: 'kematian_pandemi', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'efek_acara',  category: 'diplomasi', tier: 2, cost: 3800, duration: 60, prerequisites: ['suara_pbb'], icon: Sparkles,  effects: [{ stat: 'efek_acara', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'penyebaran_ideologi',  category: 'diplomasi', tier: 2, cost: 3600, duration: 60, prerequisites: ['kontra_separatisme'], icon: Palette,  effects: [{ stat: 'ideologi', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'misionaris',  category: 'diplomasi', tier: 2, cost: 3700, duration: 60, prerequisites: ['biaya_kedutaan'], icon: HeartPulse,  effects: [{ stat: 'misionaris', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'pakta_non_agresi',  category: 'diplomasi', tier: 2, cost: 3400, duration: 60, prerequisites: ['perjanjian_dagang'], icon: Shield,  effects: [{ stat: 'peluang_nap', value: 2, format: 'percent', showBaseValue: true, }] },
 
   // TIER 3
-  { id: 'aliansi_pertahanan', name: 'Aliansi Pertahanan', category: 'diplomasi', tier: 3, cost: 6500, duration: 90, prerequisites: ['pakta_non_agresi'], icon: Shield, description: 'Meningkatkan bobot tawaran aliansi pertahanan dari negara dengan hubungan di atas 80 sesuai level riset.', effects: [{ stat: 'peluang_aliansi', value: 2, label: '+2% Peluang Aliansi Pertahanan' }] },
-  { id: 'mitigasi_bencana', name: 'Mitigasi Bencana Alam', category: 'diplomasi', tier: 3, cost: 6800, duration: 90, prerequisites: ['pandemi_kontrol'], icon: Leaf, description: 'Sistem peringatan & bantuan bencana lintas negara.', effects: [{ stat: 'kematian_bencana', value: -2, label: '-2% Kematian Bencana Alam' }] },
-  { id: 'pertahanan_diri', name: 'Doktrin Pertahanan Diri', category: 'diplomasi', tier: 3, cost: 6200, duration: 90, prerequisites: ['efek_acara'], icon: Shield, description: 'Mengurangi peluang serangan yang dihitung dari hubungan bilateral sebesar 2–15% sesuai level penelitian.', effects: [{ stat: 'peluang_diserang', value: -2, label: '-2% Peluang Diserang Negara Lain' }] },
-  { id: 'perlindungan_perang', name: 'Perlindungan Sipil Perang', category: 'diplomasi', tier: 3, cost: 6400, duration: 90, prerequisites: ['penyebaran_ideologi'], icon: HeartPulse, description: 'Protokol perlindungan sipil saat konflik bersenjata.', effects: [{ stat: 'kematian_perang', value: -2, label: '-2% Kematian Populasi Perang' }] },
-  { id: 'bonus_organisasi_pbb', name: 'Peluang Kontrak Penelitian', category: 'diplomasi', tier: 3, cost: 6000, duration: 90, prerequisites: ['misionaris'], icon: Globe2, description: 'Meningkatkan peluang keberhasilan penawaran dan penerimaan Kontrak Penelitian sebesar 2–15% sesuai level penelitian.', effects: [{ stat: 'peluang_kontrak', value: 2, label: '+2% Peluang Kontrak Penelitian' }] },
+  { id: 'aliansi_pertahanan',  category: 'diplomasi', tier: 3, cost: 6500, duration: 90, prerequisites: ['pakta_non_agresi'], icon: Shield,  effects: [{ stat: 'peluang_aliansi', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'mitigasi_bencana',  category: 'diplomasi', tier: 3, cost: 6800, duration: 90, prerequisites: ['pandemi_kontrol'], icon: Leaf,  effects: [{ stat: 'kematian_bencana', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'pertahanan_diri',  category: 'diplomasi', tier: 3, cost: 6200, duration: 90, prerequisites: ['efek_acara'], icon: Shield,  effects: [{ stat: 'peluang_diserang', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'perlindungan_perang',  category: 'diplomasi', tier: 3, cost: 6400, duration: 90, prerequisites: ['penyebaran_ideologi'], icon: HeartPulse,  effects: [{ stat: 'kematian_perang', value: -2, format: 'percent', showBaseValue: true, }] },
+  { id: 'bonus_organisasi_pbb',  category: 'diplomasi', tier: 3, cost: 6000, duration: 90, prerequisites: ['misionaris'], icon: Globe2,  effects: [{ stat: 'peluang_kontrak', value: 2, format: 'percent', showBaseValue: true, }] },
 
   // TIER 4
-  { id: 'bonus_organisasi_regional', name: 'Kerja Sama Organisasi Internasional', category: 'diplomasi', tier: 4, cost: 11000, duration: 120, prerequisites: ['aliansi_pertahanan'], icon: Globe2, description: 'Memperkuat manfaat organisasi PBB dan regional yang diikuti sebesar 2% hingga 15% sesuai level riset.', effects: [{ stat: 'bonus_organisasi_regional', value: 2, label: '+2% Manfaat Organisasi Internasional' }] },
-  { id: 'kursi_tetap_dewan_pbb', name: 'Kursi Tetap Dewan Keamanan PBB', category: 'diplomasi', tier: 4, cost: 25000, duration: 120, prerequisites: ['bonus_organisasi_pbb'], icon: Sparkles, description: 'Klaim permanen kursi Dewan Keamanan PBB.', effects: [{ stat: 'kursi_dewan_keamanan', value: 1, label: 'Ambil Kursi Tetap Dewan Keamanan PBB' }] },
-  { id: 'bonus_tempat_wisata', name: 'Promosi Wisata Diplomatik', category: 'diplomasi', tier: 4, cost: 9500, duration: 120, prerequisites: ['mitigasi_bencana'], icon: Palette, description: 'Meningkatkan pendapatan destinasi wisata di PDB dan neraca keuangan sebesar 2–15% sesuai level penelitian.', effects: [{ stat: 'bonus_wisata', value: 2, label: '+2% Bonus Tempat Wisata' }] },
-  { id: 'sanksi_ekonomi', name: 'Perangkat Sanksi Ekonomi', category: 'diplomasi', tier: 4, cost: 10800, duration: 120, prerequisites: ['bonus_organisasi_regional'], icon: Banknote, description: 'Pembekuan aset musuh.', effects: [{ stat: 'sanksi', value: 2, label: '+2% Efek Sanksi Musuh' }] },
-  { id: 'suara_dewan_keamanan', name: 'Reformasi Birokrasi Kabinet', category: 'diplomasi', tier: 4, cost: 12500, duration: 120, prerequisites: ['pertahanan_diri'], icon: Globe2, description: 'Restrukturisasi tata kelola Dewan Kabinet Menteri untuk menekan biaya upgrade.', effects: [{ stat: 'biaya_upgrade_kabinet', value: -2, label: '-2% Biaya Upgrade Dewan Kabinet' }] },
+  { id: 'bonus_organisasi_regional',  category: 'diplomasi', tier: 4, cost: 11000, duration: 120, prerequisites: ['aliansi_pertahanan'], icon: Globe2,  effects: [{ stat: 'bonus_organisasi_regional', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'kursi_tetap_dewan_pbb',  category: 'diplomasi', tier: 4, cost: 25000, duration: 120, prerequisites: ['bonus_organisasi_pbb'], icon: Sparkles,  effects: [{ stat: 'kursi_dewan_keamanan', value: 1, format: 'flat', showBaseValue: false, }] },
+  { id: 'bonus_tempat_wisata',  category: 'diplomasi', tier: 4, cost: 9500, duration: 120, prerequisites: ['mitigasi_bencana'], icon: Palette,  effects: [{ stat: 'bonus_wisata', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'sanksi_ekonomi',  category: 'diplomasi', tier: 4, cost: 10800, duration: 120, prerequisites: ['bonus_organisasi_regional'], icon: Banknote,  effects: [{ stat: 'sanksi', value: 2, format: 'percent', showBaseValue: true, }] },
+  { id: 'suara_dewan_keamanan',  category: 'diplomasi', tier: 4, cost: 12500, duration: 120, prerequisites: ['pertahanan_diri'], icon: Globe2,  effects: [{ stat: 'biaya_upgrade_kabinet', value: -2, format: 'percent', showBaseValue: true, }] },
 
   // TIER 5
-  { id: KUDETA_STRATEGIS_RESEARCH_ID, name: 'Operasi Kudeta Strategis', category: 'diplomasi', tier: 5, cost: 25000, duration: 150, prerequisites: ['pertahanan_diri'], icon: Eye, description: 'Doktrin operasi rahasia meningkatkan peluang keberhasilan kudeta sebesar 2–10% sesuai level penelitian.', effects: [{ stat: 'peluang_kudeta', value: 2, label: '+2% Peluang Keberhasilan Kudeta' }] },
+  { id: KUDETA_STRATEGIS_RESEARCH_ID,  category: 'diplomasi', tier: 5, cost: 25000, duration: 150, prerequisites: ['pertahanan_diri'], icon: Eye,  effects: [{ stat: 'peluang_kudeta', value: 2, format: 'percent', showBaseValue: true, }] },
 ];
 
 const CATEGORIES: { key: CategoryKey; icon: React.ElementType }[] = [
@@ -584,11 +583,12 @@ export default function PenelitianPageModal({
     if (searchQuery.trim() === '') return true;
     const q = searchQuery.toLowerCase();
     const translatedName = t(`side_penelitian.categories.${r.category}.researchTitles.${r.id}`).toLowerCase();
+    const translatedDescription = t(`side_penelitian.categories.${r.category}.researchDescriptions.${r.id}`).toLowerCase();
     const translatedEffects = r.effects
       .map((effect) => t(`side_penelitian.categories.${r.category}.effects.${effect.stat}`).toLowerCase());
     return (
       translatedName.includes(q) ||
-      r.description.toLowerCase().includes(q) ||
+      translatedDescription.includes(q) ||
       translatedEffects.some((label) => label.includes(q))
     );
   });
@@ -620,8 +620,7 @@ export default function PenelitianPageModal({
 
   const getResearchTitle = (research: Research) => {
     const key = `side_penelitian.categories.${research.category}.researchTitles.${research.id}`;
-    const translated = t(key);
-    return translated && translated !== key ? translated : research.name;
+    return t(key);
   };
 
   const applyLevelBonus = (
@@ -631,12 +630,15 @@ export default function PenelitianPageModal({
     levelValue?: number,
     category: CategoryKey = activeCategory
   ): string => {
-    const isFlat = !effect.label.includes('%');
+    const isFlat = effect.format === 'flat';
     const key = `side_penelitian.categories.${category}.effects.${effect.stat}`;
-    const translatedLabel = t(key);
-    const localizedLabel = translatedLabel && translatedLabel !== key ? translatedLabel : effect.label.replace(/^([+-]?\d+(?:\.\d+)?%?)\s*/, '');
-    const numericPrefix = effect.label.match(/^([+-]?\d+(?:\.\d+)?%?)\s*/)?.[1];
-    if (level <= 0) return numericPrefix ? `${numericPrefix} ${localizedLabel}` : localizedLabel;
+    const localizedLabel = t(key);
+    if (level <= 0) {
+      if (!effect.showBaseValue) return localizedLabel;
+      const sign = effect.value > 0 ? '+' : '';
+      const unit = effect.format === 'percent' ? '%' : '';
+      return `${sign}${effect.value}${unit} ${localizedLabel}`;
+    }
 
     const bonus = getCardBonus(level);
     const amplified = levelValue ?? (bonus > 0 ? bonus : baseValue);
@@ -644,11 +646,11 @@ export default function PenelitianPageModal({
     const cleanLabel = localizedLabel;
 
     if (isFlat) {
-      const isReduction = effect.label.trim().startsWith('-');
+      const isReduction = effect.value < 0;
       return `${isReduction ? '-' : '+'}${amplified} ${cleanLabel}`;
     }
 
-    const isReduction = effect.label.trim().startsWith('-') ||
+    const isReduction = effect.value < 0 ||
       ['emisi', 'polusi', 'kriminalitas', 'pengangguran', 'penyakit', 'kebocoran', 'inflasi', 'subsidi'].some((s) => effect.stat.includes(s));
 
     const formattedPercent = Number(amplified.toFixed(1)).toString();

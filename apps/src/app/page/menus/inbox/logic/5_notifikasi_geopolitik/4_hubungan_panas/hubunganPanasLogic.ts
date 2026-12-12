@@ -53,7 +53,7 @@ export function evaluateHotRelationsNotifications(
  dateStr: string
 ): HubunganPanasNotification[] {
  const notifications: HubunganPanasNotification[] = [];
- const playerCountry = userCountryName || 'Indonesia';
+ const playerCountry = userCountryName || '';
 
  const targetCountries = COUNTRIES_DATA.filter(
  (c) => c.country.toLowerCase().trim() !== playerCountry.toLowerCase().trim()

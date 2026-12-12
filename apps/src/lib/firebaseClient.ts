@@ -16,6 +16,7 @@ import {
 } from 'firebase/auth';
 import { invoke, isTauri } from '@tauri-apps/api/core';
 import { setGameStateActiveUser } from '@/app/logic/gameStateStorage';
+import type { TranslationKey } from '@/app/page/paused_menu/terjemahan_paused_menu/types';
 import { isDesktopOrAppEnvironment } from './clientEnv';
 
 declare global {
@@ -33,6 +34,21 @@ const desktopGoogleClientId = process.env.NEXT_PUBLIC_GOOGLE_DESKTOP_CLIENT_ID?.
 // PAY-502: client_secret tidak boleh di-inline via NEXT_PUBLIC_* ke bundle klien;
 // Electron main process & Tauri Rust backend membaca GOOGLE_DESKTOP_CLIENT_SECRET secara native.
 const desktopGoogleClientSecret = '';
+
+export type FirebaseAuthErrorCode =
+    | 'googleClientIdMissing'
+    | 'googleTokenMissing'
+    | 'googleLoginTimeout'
+    | 'googleLoginCancelled'
+    | 'desktopAuthUnavailable'
+    | 'googleLoginFailed';
+
+export class FirebaseAuthFlowError extends Error {
+    constructor(readonly code: FirebaseAuthErrorCode) {
+        super(code);
+        this.name = 'FirebaseAuthFlowError';
+    }
+}
 
 const firebaseConfig: FirebaseOptions = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -126,7 +142,7 @@ export async function signInWithGoogle(): Promise<void> {
     // 1. Cabang Tauri Desktop (Windows .exe / macOS / Linux)
     if (isTauri() && typeof navigator !== 'undefined' && !/android/i.test(navigator.userAgent)) {
         if (!desktopGoogleClientId) {
-            throw new Error('Konfigurasi Google Desktop Client ID belum diatur. Harap set NEXT_PUBLIC_GOOGLE_DESKTOP_CLIENT_ID atau GOOGLE_DESKTOP_CLIENT_ID.');
+            throw new FirebaseAuthFlowError('googleClientIdMissing');
         }
 
         try {
@@ -136,7 +152,7 @@ export async function signInWithGoogle(): Promise<void> {
             });
 
             if (!result || !result.idToken) {
-                throw new Error('Gagal menerima token identitas dari autentikasi Google.');
+                throw new FirebaseAuthFlowError('googleTokenMissing');
             }
 
             const credential = GoogleAuthProvider.credential(result.idToken, result.accessToken);
@@ -144,31 +160,32 @@ export async function signInWithGoogle(): Promise<void> {
             return;
         } catch (error) {
             console.error('Desktop Google Sign-In error:', error);
+            if (error instanceof FirebaseAuthFlowError) throw error;
             const msg = error instanceof Error ? error.message : String(error || '');
-            if (msg.toLowerCase().includes('timeout') || msg.toLowerCase().includes('habis')) {
-                throw new Error('Waktu login di browser telah habis (timeout 3 menit). Silakan coba lagi.');
+            if (msg.toLowerCase().includes('timeout')) {
+                throw new FirebaseAuthFlowError('googleLoginTimeout');
             }
-            if (msg.toLowerCase().includes('cancel') || msg.toLowerCase().includes('dibatalkan')) {
-                throw new Error('Proses login dibatalkan oleh pengguna.');
+            if (msg.toLowerCase().includes('cancel')) {
+                throw new FirebaseAuthFlowError('googleLoginCancelled');
             }
-            throw new Error(`Login Google Desktop gagal: ${msg}`);
+            throw new FirebaseAuthFlowError('googleLoginFailed');
         }
     }
 
     if (isDesktopOrAppEnvironment()) {
         if (!desktopGoogleClientId) {
-            throw new Error('Konfigurasi Google Desktop Client ID belum diatur.');
+            throw new FirebaseAuthFlowError('googleClientIdMissing');
         }
 
         const desktopAuth = typeof window !== 'undefined' ? window.neosantaraDesktopAuth : undefined;
         if (!desktopAuth) {
-            throw new Error('Layanan login browser desktop belum siap. Silakan mulai ulang aplikasi.');
+            throw new FirebaseAuthFlowError('desktopAuthUnavailable');
         }
 
         try {
             const result = await desktopAuth.signInWithGoogle(desktopGoogleClientId);
             if (!result?.idToken) {
-                throw new Error('Google tidak mengirim token identitas.');
+                throw new FirebaseAuthFlowError('googleTokenMissing');
             }
 
             const credential = GoogleAuthProvider.credential(result.idToken, result.accessToken);
@@ -176,11 +193,15 @@ export async function signInWithGoogle(): Promise<void> {
             return;
         } catch (error) {
             console.error('Electron Google Sign-In error:', error);
+            if (error instanceof FirebaseAuthFlowError) throw error;
             const message = error instanceof Error ? error.message : String(error || '');
-            if (message.toLowerCase().includes('timeout') || message.toLowerCase().includes('habis')) {
-                throw new Error('Waktu login di browser telah habis. Silakan coba lagi.');
+            if (message.toLowerCase().includes('timeout')) {
+                throw new FirebaseAuthFlowError('googleLoginTimeout');
             }
-            throw new Error(`Login Google Desktop gagal: ${message}`);
+            if (message.toLowerCase().includes('cancel')) {
+                throw new FirebaseAuthFlowError('googleLoginCancelled');
+            }
+            throw new FirebaseAuthFlowError('googleLoginFailed');
         }
     }
 
@@ -203,17 +224,38 @@ export async function signOutFromFirebase(): Promise<void> {
 }
 
 export class AuthRequiredError extends Error {
-    constructor(message: string = 'Silakan login dengan Google sebelum mengakses save game.') {
-        super(message);
+    constructor() {
+        super('AUTH_REQUIRED');
         this.name = 'AuthRequiredError';
     }
 }
 
+const AUTH_ERROR_TRANSLATION_KEYS: Record<FirebaseAuthErrorCode, TranslationKey> = {
+    googleClientIdMissing: 'common.authErrors.googleClientIdMissing',
+    googleTokenMissing: 'common.authErrors.googleTokenMissing',
+    googleLoginTimeout: 'common.authErrors.googleLoginTimeout',
+    googleLoginCancelled: 'common.authErrors.googleLoginCancelled',
+    desktopAuthUnavailable: 'common.authErrors.desktopAuthUnavailable',
+    googleLoginFailed: 'common.authErrors.googleLoginFailed',
+};
+
+export function getFirebaseAuthErrorTranslationKey(error: unknown): TranslationKey | null {
+    if (error instanceof AuthRequiredError) return 'common.authErrors.required';
+    if (error instanceof FirebaseAuthFlowError) return AUTH_ERROR_TRANSLATION_KEYS[error.code];
+    if (typeof error === 'object' && error !== null && 'name' in error) {
+        const errorName = (error as { name?: unknown }).name;
+        if (errorName === 'AuthRequiredError') return 'common.authErrors.required';
+    }
+    return null;
+}
+
 export function isAuthRequiredError(error: unknown): boolean {
     if (error instanceof AuthRequiredError) return true;
-    if (typeof error === 'object' && error !== null && 'name' in error && (error as { name: string }).name === 'AuthRequiredError') return true;
-    const msg = error instanceof Error ? error.message : String(error || '');
-    return msg.toLowerCase().includes('login dengan google') || msg.toLowerCase().includes('sebelum mengakses save');
+    if (typeof error === 'object' && error !== null && 'name' in error) {
+        const errorName = (error as { name?: unknown }).name;
+        if (errorName === 'AuthRequiredError') return true;
+    }
+    return error instanceof Error && error.message === 'AUTH_REQUIRED';
 }
 
 export async function checkIsUserAuthenticated(): Promise<boolean> {
@@ -276,7 +318,7 @@ export async function getFirebaseAccessToken(): Promise<{ uid: string; token: st
             config: getNativePlayGamesAuthConfig(),
         });
         if (!state.uid || !state.idToken) {
-            throw new AuthRequiredError('Silakan login dengan Google sebelum mengakses save game.');
+            throw new AuthRequiredError();
         }
         setGameStateActiveUser(state.uid);
         return { uid: state.uid, token: state.idToken };
@@ -293,13 +335,14 @@ export async function getFirebaseAccessToken(): Promise<{ uid: string; token: st
         });
     });
     if (!user) {
-        throw new AuthRequiredError('Silakan login dengan Google sebelum mengakses save game.');
+        throw new AuthRequiredError();
     }
     setGameStateActiveUser(user.uid);
     return { uid: user.uid, token: await user.getIdToken() };
 }
 
 export function isGooglePopupCancellation(error: unknown): boolean {
+    if (error instanceof FirebaseAuthFlowError && error.code === 'googleLoginCancelled') return true;
     if (typeof error !== 'object' || error === null || !('code' in error)) return false;
     return (error as { code: string }).code === 'auth/popup-closed-by-user' ||
         (error as { code: string }).code === 'auth/cancelled-popup-request';

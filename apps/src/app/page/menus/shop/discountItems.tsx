@@ -17,12 +17,9 @@ import { formatIdrCurrency, formatLocalizedNumber } from "@/lib/formatLocale";
 export interface DiscountShopPackage {
   packageId: string;
   itemType: "neo" | "gems";
-  title: string;
-  subtitle: string;
   amount: number;
   baseIdrPrice: number;
   normalAnchorPrice: number;
-  saveBadge: string;
   accentHex: string;
 }
 
@@ -30,45 +27,33 @@ export const DISCOUNT_PACKAGES: readonly DiscountShopPackage[] = [
   {
     packageId: "discount_neo_starter",
     itemType: "neo",
-    title: "Flash Sale 250.000 NEO",
-    subtitle: "Paket Hemat Kas Negara",
     amount: 250_000,
     baseIdrPrice: 35_000,
     normalAnchorPrice: 65_000,
-    saveBadge: "HEMAT 46%",
     accentHex: "#F59E0B",
   },
   {
     packageId: "discount_neo_mega",
     itemType: "neo",
-    title: "Flash Sale 1.500.000 NEO",
-    subtitle: "Paket Ekspansi Ekonomi Cepat",
     amount: 1_500_000,
     baseIdrPrice: 149_000,
     normalAnchorPrice: 299_000,
-    saveBadge: "HEMAT 50%",
     accentHex: "#EF4444",
   },
   {
     packageId: "discount_gem_starter",
     itemType: "gems",
-    title: "Flash Sale 500 Gems",
-    subtitle: "Paket Gems Populer Diskon",
     amount: 500,
     baseIdrPrice: 39_000,
     normalAnchorPrice: 75_000,
-    saveBadge: "HEMAT 48%",
     accentHex: "#38BDF8",
   },
   {
     packageId: "discount_gem_mega",
     itemType: "gems",
-    title: "Flash Sale 3.000 Gems",
-    subtitle: "Paket Gems Sultan Setengah Harga",
     amount: 3_000,
     baseIdrPrice: 199_000,
     normalAnchorPrice: 399_000,
-    saveBadge: "HEMAT 50%",
     accentHex: "#06B6D4",
   },
 ];
@@ -80,6 +65,10 @@ interface DiscountItemsProps {
 export default function DiscountItems({ onBuy }: DiscountItemsProps) {
   const { t, language } = useLanguage();
   const promo = getActiveShopPromo();
+  const promoBadge = t("side_shop.promos.discount", { percent: promo.discountPercent });
+  const promoLabel = promo.kind
+    ? t(`side_shop.promos.${promo.kind}`, { day: promo.day, month: promo.month })
+    : "";
 
   return (
     <div className="flex flex-col gap-3.5 pb-2">
@@ -99,7 +88,10 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
           )}
           <span>
             {promo.isActive
-              ? `${promo.label} (${promo.badgeText})`
+              ? t("side_shop.promos.activeLineWithBadge", {
+                  label: promoLabel,
+                  badge: promoBadge,
+                })
               : t("side_shop.discountCatalog.bannerDefault")}
           </span>
         </div>
@@ -110,7 +102,9 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
               : "bg-amber-500/20 text-amber-300 border border-amber-500/35"
           }`}
         >
-          {promo.isActive ? `EXTRA ${promo.badgeText}` : "FLASH SALE"}
+          {promo.isActive
+            ? t("side_shop.promos.extra", { badge: promoBadge })
+            : t("side_shop.promos.flashSale")}
         </span>
       </div>
 
@@ -148,13 +142,13 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
                         className="text-xs sm:text-sm font-black leading-tight"
                         style={{ color: "var(--root-color-text)" }}
                       >
-                        {t(`side_shop.discountCatalog.${pkg.packageId}.title`) || pkg.title}
+                        {t(`side_shop.discountCatalog.${pkg.packageId}.title`)}
                       </h4>
                       <p
                         className="text-[11px] font-bold mt-0.5 truncate"
                         style={{ color: pkg.accentHex }}
                       >
-                        {t(`side_shop.discountCatalog.${pkg.packageId}.subtitle`) || pkg.subtitle}
+                        {t(`side_shop.discountCatalog.${pkg.packageId}.subtitle`)}
                       </p>
                     </div>
                   </div>
@@ -162,11 +156,11 @@ export default function DiscountItems({ onBuy }: DiscountItemsProps) {
                   <div className="flex flex-col items-end gap-1 shrink-0">
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-rose-500/20 text-rose-300 border border-rose-500/40">
                       <Tag size={10} />
-                      {t(`side_shop.discountCatalog.${pkg.packageId}.saveBadge`) || pkg.saveBadge}
+                      {t(`side_shop.discountCatalog.${pkg.packageId}.saveBadge`)}
                     </span>
                     {promo.isActive && (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-amber-400 text-slate-950">
-                        <Sparkles size={9} />+{promo.badgeText}
+                        <Sparkles size={9} />+{promoBadge}
                       </span>
                     )}
                   </div>

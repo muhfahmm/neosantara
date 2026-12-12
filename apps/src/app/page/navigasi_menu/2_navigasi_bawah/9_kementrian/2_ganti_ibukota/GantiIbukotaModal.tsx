@@ -48,7 +48,7 @@ export default function GantiIbukotaModal({
     countryDetail?.country ||
     countryDetail?.nama_negara ||
     countryDetail?.name ||
-    "Indonesia";
+    "";
 
   const currentCapital =
     countryDetail?.capital ||
@@ -68,7 +68,7 @@ export default function GantiIbukotaModal({
     cooldownUntilDate && !isNaN(cooldownUntilDate.getTime()) && cooldownUntilDate.getTime() > now.getTime()
   );
 
-  // Kumpulkan semua nama kota yang berada di negara pemain (default Indonesia atau countryName)
+  // Kumpulkan semua nama kota yang berada di negara pemain (countryName)
   const availableCities = useMemo(() => {
     const list: CityOption[] = [];
     const addedNames = new Set<string>();

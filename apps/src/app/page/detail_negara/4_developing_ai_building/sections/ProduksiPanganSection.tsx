@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import {
   Apple,
   Wheat,
@@ -24,9 +24,7 @@ interface SubCategoryFood {
   badgeBg: string;
   items: {
     key: string;
-    label: string;
-    unitSuffix: string;
-    subCatId: "peternakan" | "agrikultur" | "perikanan" | "olahan_pangan";
+    unitSuffixKey: "livestock" | "field" | "farm" | "fleet" | "pond" | "factory";
   }[];
 }
 
@@ -38,10 +36,10 @@ const FOOD_SUB_CATEGORIES: SubCategoryFood[] = [
     borderColor: "border-amber-500/30",
     badgeBg: "bg-amber-500/10 text-amber-400 border-amber-500/30",
     items: [
-      { key: "ayam_unggas", label: "Peternakan Ayam Unggas", unitSuffix: "peternakan", subCatId: "peternakan" },
-      { key: "sapi_perah", label: "Peternakan Sapi Perah", unitSuffix: "peternakan", subCatId: "peternakan" },
-      { key: "sapi_potong", label: "Peternakan Sapi Potong", unitSuffix: "peternakan", subCatId: "peternakan" },
-      { key: "domba_kambing", label: "Peternakan Domba & Kambing", unitSuffix: "peternakan", subCatId: "peternakan" },
+      { key: "ayam_unggas", unitSuffixKey: "livestock" },
+      { key: "sapi_perah", unitSuffixKey: "livestock" },
+      { key: "sapi_potong", unitSuffixKey: "livestock" },
+      { key: "domba_kambing", unitSuffixKey: "livestock" },
     ],
   },
   {
@@ -51,18 +49,18 @@ const FOOD_SUB_CATEGORIES: SubCategoryFood[] = [
     borderColor: "border-emerald-500/30",
     badgeBg: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30",
     items: [
-      { key: "padi", label: "Lahan Padi", unitSuffix: "lahan", subCatId: "agrikultur" },
-      { key: "gandum", label: "Lahan Gandum", unitSuffix: "lahan", subCatId: "agrikultur" },
-      { key: "jagung", label: "Lahan Jagung", unitSuffix: "lahan", subCatId: "agrikultur" },
-      { key: "sayur", label: "Kebun Sayuran", unitSuffix: "kebun", subCatId: "agrikultur" },
-      { key: "umbi", label: "Kebun Umbi-umbian", unitSuffix: "kebun", subCatId: "agrikultur" },
-      { key: "kedelai", label: "Lahan Kedelai", unitSuffix: "lahan", subCatId: "agrikultur" },
-      { key: "kelapa_sawit", label: "Perkebunan Kelapa Sawit", unitSuffix: "kebun", subCatId: "agrikultur" },
-      { key: "kopi", label: "Perkebunan Kopi", unitSuffix: "kebun", subCatId: "agrikultur" },
-      { key: "teh", label: "Perkebunan Teh", unitSuffix: "kebun", subCatId: "agrikultur" },
-      { key: "kakao", label: "Perkebunan Kakao", unitSuffix: "kebun", subCatId: "agrikultur" },
-      { key: "tebu", label: "Perkebunan Tebu", unitSuffix: "kebun", subCatId: "agrikultur" },
-      { key: "karet", label: "Perkebunan Karet", unitSuffix: "kebun", subCatId: "agrikultur" },
+      { key: "padi", unitSuffixKey: "field" },
+      { key: "gandum", unitSuffixKey: "field" },
+      { key: "jagung", unitSuffixKey: "field" },
+      { key: "sayur", unitSuffixKey: "farm" },
+      { key: "umbi", unitSuffixKey: "farm" },
+      { key: "kedelai", unitSuffixKey: "field" },
+      { key: "kelapa_sawit", unitSuffixKey: "farm" },
+      { key: "kopi", unitSuffixKey: "farm" },
+      { key: "teh", unitSuffixKey: "farm" },
+      { key: "kakao", unitSuffixKey: "farm" },
+      { key: "tebu", unitSuffixKey: "farm" },
+      { key: "karet", unitSuffixKey: "farm" },
     ],
   },
   {
@@ -72,9 +70,9 @@ const FOOD_SUB_CATEGORIES: SubCategoryFood[] = [
     borderColor: "border-cyan-500/30",
     badgeBg: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30",
     items: [
-      { key: "ikan", label: "Perikanan Tangkap Laut", unitSuffix: "armada", subCatId: "perikanan" },
-      { key: "udang", label: "Tambak Udang", unitSuffix: "tambak", subCatId: "perikanan" },
-      { key: "mutiara", label: "Budidaya Mutiara", unitSuffix: "tambak", subCatId: "perikanan" },
+      { key: "ikan", unitSuffixKey: "fleet" },
+      { key: "udang", unitSuffixKey: "pond" },
+      { key: "mutiara", unitSuffixKey: "pond" },
     ],
   },
   {
@@ -84,37 +82,41 @@ const FOOD_SUB_CATEGORIES: SubCategoryFood[] = [
     borderColor: "border-pink-500/30",
     badgeBg: "bg-pink-500/10 text-pink-400 border-pink-500/30",
     items: [
-      { key: "beras", label: "Pabrik Pengolahan Beras", unitSuffix: "pabrik", subCatId: "olahan_pangan" },
-      { key: "gula", label: "Pabrik Gula", unitSuffix: "pabrik", subCatId: "olahan_pangan" },
-      { key: "roti", label: "Pabrik Roti", unitSuffix: "pabrik", subCatId: "olahan_pangan" },
-      { key: "mie_instan", label: "Pabrik Mie Instan", unitSuffix: "pabrik", subCatId: "olahan_pangan" },
-      { key: "minyak_goreng", label: "Pabrik Minyak Goreng", unitSuffix: "pabrik", subCatId: "olahan_pangan" },
-      { key: "susu", label: "Pabrik Pengolahan Susu", unitSuffix: "pabrik", subCatId: "olahan_pangan" },
-      { key: "pengolahan_daging", label: "Pabrik Pengolahan Daging", unitSuffix: "pabrik", subCatId: "olahan_pangan" },
-      { key: "air_mineral", label: "Pabrik Air Mineral", unitSuffix: "pabrik", subCatId: "olahan_pangan" },
+      { key: "beras", unitSuffixKey: "factory" },
+      { key: "gula", unitSuffixKey: "factory" },
+      { key: "roti", unitSuffixKey: "factory" },
+      { key: "mie_instan", unitSuffixKey: "factory" },
+      { key: "minyak_goreng", unitSuffixKey: "factory" },
+      { key: "susu", unitSuffixKey: "factory" },
+      { key: "pengolahan_daging", unitSuffixKey: "factory" },
+      { key: "air_mineral", unitSuffixKey: "factory" },
     ],
   },
 ];
 
 const ALL_FOOD_ITEMS = FOOD_SUB_CATEGORIES.flatMap((c) => c.items);
 
-const formatNumber = (val: unknown): string => {
+const formatNumber = (val: unknown, locale: string): string => {
   const num = Number(val ?? 0);
-  return Number.isFinite(num) ? num.toLocaleString("id-ID", { maximumFractionDigits: 0 }) : "0";
+  return Number.isFinite(num) ? num.toLocaleString(locale, { maximumFractionDigits: 0 }) : "0";
 };
 
 interface ProduksiPanganSectionProps {
   countryDetail?: Record<string, any> | null;
-  metadata?: Record<string, any>;
 }
 
 export default function ProduksiPanganSection({
   countryDetail,
-  metadata = {},
 }: ProduksiPanganSectionProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [selectedSubCat, setSelectedSubCat] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
+
+  const getFoodItemLabel = useCallback((key: string) => {
+    const translationKey = `detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.${key}.label`;
+    const translatedLabel = t(translationKey);
+    return translatedLabel !== translationKey ? translatedLabel : key;
+  }, [t]);
 
   // Resolusi nilai bangunan pangan
   const getBuildingCount = (key: string): number => {
@@ -147,13 +149,10 @@ export default function ProduksiPanganSection({
     let items = selectedSubCat === "all" ? ALL_FOOD_ITEMS : activeSubCategoryObj?.items || [];
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
-      items = items.filter((item) => {
-        const itemLabel = metadata?.[item.key]?.label || item.label;
-        return itemLabel.toLowerCase().includes(q);
-      });
+      items = items.filter((item) => getFoodItemLabel(item.key).toLowerCase().includes(q));
     }
     return items;
-  }, [selectedSubCat, activeSubCategoryObj, searchQuery, metadata]);
+  }, [selectedSubCat, activeSubCategoryObj, searchQuery, getFoodItemLabel]);
 
   return (
     <div className="space-y-6">
@@ -184,7 +183,7 @@ export default function ProduksiPanganSection({
               </span>
               <div className="flex items-baseline gap-2">
                 <span className="text-3xl sm:text-4xl font-black text-root-accent">
-                  {formatNumber(stats.totalAll)}
+                  {formatNumber(stats.totalAll, language)}
                 </span>
                 <span className="text-xs font-bold text-gray-300">
                   {t("detail_negara_ai.building.produksiPangan.unitFacility")}
@@ -237,7 +236,7 @@ export default function ProduksiPanganSection({
                 </div>
                 <div className="flex items-baseline justify-between">
                   <span className="text-lg font-black text-root-accent">
-                    {formatNumber(subCount)}
+                    {formatNumber(subCount, language)}
                   </span>
                   <span className="text-[10px] text-gray-400 font-bold">
                     {t("detail_negara_ai.building.produksiPangan.unit")}
@@ -260,7 +259,7 @@ export default function ProduksiPanganSection({
                 : "bg-root-surface text-root-subtle hover:text-root-accent border border-root-accent/20"
             }`}
           >
-            <span>{t("detail_negara_ai.building.produksiPangan.allSubsectors", { count: formatNumber(stats.totalAll) })}</span>
+            <span>{t("detail_negara_ai.building.produksiPangan.allSubsectors", { count: formatNumber(stats.totalAll, language) })}</span>
           </button>
           {FOOD_SUB_CATEGORIES.map((sub) => {
             const isSelected = selectedSubCat === sub.id;
@@ -276,7 +275,7 @@ export default function ProduksiPanganSection({
                 }`}
               >
                 <span>
-                  {subTitle} ({formatNumber(stats.subTotals[sub.id] || 0)})
+                  {subTitle} ({formatNumber(stats.subTotals[sub.id] || 0, language)})
                 </span>
               </button>
             );
@@ -301,11 +300,11 @@ export default function ProduksiPanganSection({
           <h2 className="text-xs font-black uppercase tracking-wider text-root-accent flex items-center gap-2">
             <Layers className="w-4 h-4" />
             {selectedSubCat === "all"
-              ? t("detail_negara_ai.building.produksiPangan.totalProductionUnits", { count: displayedItems.length })
+              ? t("detail_negara_ai.building.produksiPangan.totalProductionUnits", { count: formatNumber(displayedItems.length, language) })
               : t(`detail_negara_ai.building.produksiPangan.subcategories.${selectedSubCat}.desc` as any)}
           </h2>
           <span className="text-[10px] text-root-subtle font-semibold">
-            {t("detail_negara_ai.building.produksiPangan.activeFacilitiesCount", { count: displayedItems.filter((i) => getBuildingCount(i.key) > 0).length })}
+            {t("detail_negara_ai.building.produksiPangan.activeFacilitiesCount", { count: formatNumber(displayedItems.filter((i) => getBuildingCount(i.key) > 0).length, language) })}
           </span>
         </div>
 
@@ -313,9 +312,12 @@ export default function ProduksiPanganSection({
           {displayedItems.map((item) => {
             const count = getBuildingCount(item.key);
             const isZero = count === 0;
-            const bMeta = metadata?.[item.key];
-            const displayLabel = bMeta?.label || item.label;
-            const unitSuffix = bMeta?.unitSuffix || item.unitSuffix || t("detail_negara_ai.building.produksiPangan.unit");
+            const displayLabel = getFoodItemLabel(item.key);
+            const unitSuffixKey = `detail_negara_ai.building.produksiPangan.unitSuffixes.${item.unitSuffixKey}`;
+            const translatedUnitSuffix = t(unitSuffixKey);
+            const unitSuffix = translatedUnitSuffix !== unitSuffixKey && translatedUnitSuffix
+              ? translatedUnitSuffix
+              : t("detail_negara_ai.building.produksiPangan.unit");
 
             return (
               <div
@@ -335,7 +337,7 @@ export default function ProduksiPanganSection({
                         isZero ? "text-root-subtle" : "text-root-text"
                       }`}
                     >
-                      {formatNumber(count)}
+                      {formatNumber(count, language)}
                     </span>
                     <span className="text-[9px] font-bold text-root-subtle uppercase">
                       {unitSuffix}

@@ -27,6 +27,24 @@ interface SistemEkonomiSectionProps {
   countryDetail: Record<string, any> | null;
 }
 
+const NATIONALIZATION_SECTOR_TRANSLATION_KEYS: Record<string, string> = {
+  kelistrikan: "electricity",
+  mineral_energi: "mineralsEnergy",
+  manufaktur: "manufacturing",
+  peternakan: "livestock",
+  agrikultur: "agriculture",
+  perikanan: "fisheries",
+  olahan_pangan: "foodProcessing",
+};
+
+const NATIONALIZATION_LEVEL_TRANSLATION_KEYS: Record<number, string> = {
+  0: "marketFree",
+  25: "strictRegulation",
+  50: "mixed",
+  75: "stateDominance",
+  100: "fullNationalization",
+};
+
 export default function SistemEkonomiSection({
   countryDetail,
 }: SistemEkonomiSectionProps) {
@@ -131,7 +149,11 @@ export default function SistemEkonomiSection({
                 : "bg-cyan-500/15 border-cyan-500/30 text-cyan-300"
             }`}
           >
-            {systemDetails.category === "Terpusat" ? t("detail_negara_ai.building.sistemEkonomi.categoryCentralized") : systemDetails.category === "Pasar Bebas" ? t("detail_negara_ai.building.sistemEkonomi.categoryFreeMarket") : t("detail_negara_ai.building.sistemEkonomi.categoryMixed")}
+            {systemDetails.category === "Terpusat"
+              ? t("navigation_economy_system.spectrum.categories.centralized")
+              : systemDetails.category === "Pasar Bebas"
+              ? t("navigation_economy_system.spectrum.categories.freeMarket")
+              : t("navigation_economy_system.spectrum.categories.mixed")}
           </span>
         </div>
       </div>
@@ -144,7 +166,7 @@ export default function SistemEkonomiSection({
               {t("detail_negara_ai.building.sistemEkonomi.spectrumPosition")}
             </p>
             <h5 className="text-base sm:text-lg font-black text-root-accent uppercase">
-              {systemDetails.title}
+              {t(`navigation_economy_system.spectrum.systems.${systemDetails.id}.title`)}
             </h5>
           </div>
           <div className="text-right">
@@ -169,7 +191,7 @@ export default function SistemEkonomiSection({
         </div>
 
         <p className="text-xs text-root-text bg-root-surface p-3 rounded-xl border border-root-accent/15 font-medium leading-relaxed">
-          {systemDetails.description}
+          {t(`navigation_economy_system.spectrum.systems.${systemDetails.id}.description`)}
         </p>
 
         {/* Parameter Dampak Makro Ekonomi */}
@@ -231,8 +253,9 @@ export default function SistemEkonomiSection({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {ECONOMIC_POLICIES.map((policy) => {
             const currentChoice = policyChoices[policy.id] || "A";
-            const chosenOption = currentChoice === "A" ? policy.optionA : policy.optionB;
             const isOpsiA = currentChoice === "A";
+            const policyKey = `navigation_economy_system.policies.${policy.id}`;
+            const chosenOptionKey = `${policyKey}.option${currentChoice}`;
 
             return (
               <div
@@ -242,7 +265,7 @@ export default function SistemEkonomiSection({
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <h6 className="text-xs font-black text-root-text uppercase tracking-wider">
-                      {policy.name}
+                      {t(`${policyKey}.name`)}
                     </h6>
                     <span
                       className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full border ${
@@ -251,17 +274,19 @@ export default function SistemEkonomiSection({
                           : "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
                       }`}
                     >
-                      {chosenOption.type}
+                      {t(isOpsiA
+                        ? "navigation_economy_system.spectrum.categories.centralized"
+                        : "navigation_economy_system.spectrum.categories.freeMarket")}
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-root-surface border border-root-accent/15 mt-2">
                     <div className="flex items-center gap-1.5 text-root-accent text-xs font-bold mb-0.5">
                       <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                      <span>{chosenOption.label}</span>
+                      <span>{t(`${chosenOptionKey}.label`)}</span>
                     </div>
                     <p className="text-[10px] text-root-subtle font-semibold leading-relaxed">
-                      {chosenOption.effect}
+                      {t(`${chosenOptionKey}.effect`)}
                     </p>
                   </div>
                 </div>
@@ -282,17 +307,18 @@ export default function SistemEkonomiSection({
             const levelVal = getNationalizationLevel(sectorLevels, sector.id);
             const levelObj =
               NATIONALIZATION_LEVELS.find((l) => l.value === levelVal) || NATIONALIZATION_LEVELS[0];
+            const levelKey = NATIONALIZATION_LEVEL_TRANSLATION_KEYS[levelVal] ?? "marketFree";
             return (
               <div
                 key={sector.id}
                 className="bg-root-canvas border border-root-accent/20 rounded-2xl p-3 flex flex-col justify-between shadow-sm"
               >
                 <p className="text-[10px] font-black uppercase tracking-wider text-[#8AB0A8] truncate">
-                  {sector.name}
+                  {t(`navigation_economy_system.ownership.sectors.${NATIONALIZATION_SECTOR_TRANSLATION_KEYS[sector.id] ?? sector.id}`)}
                 </p>
                 <div className="mt-2">
                   <span className="text-[9px] font-bold text-root-accent block leading-tight">
-                    {levelObj.name}
+                    {t(`navigation_economy_system.ownership.levels.${levelKey}.name`)}
                   </span>
                   <span className="text-[8px] text-root-subtle block mt-0.5">
                     {t("detail_negara_ai.building.sistemEkonomi.stateShare", { percent: levelObj.stateProfitSharePercent })}

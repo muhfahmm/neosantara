@@ -135,7 +135,7 @@ export function generateKeamananNotification(
  roll -= event.weight;
  }
 
- const country = countryName || 'Indonesia';
+ const country = countryName || '';
  const korban = Math.min(10, randomInRange(selectedEvent.korbanRange));
  const totalKerugian = roundNeo(randomInRange(selectedEvent.kerugianRange));
  const responseCost = roundNeo(randomInRange(selectedEvent.responseCostRange));

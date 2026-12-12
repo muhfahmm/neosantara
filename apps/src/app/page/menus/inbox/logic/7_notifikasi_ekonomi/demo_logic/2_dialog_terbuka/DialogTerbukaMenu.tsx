@@ -6,7 +6,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
-import { Choice, ChoiceOption, NPCState, PlayerState, confirmPolicyWithNpc, negotiateChoice } from './dialogTerbukaEngine';
+import { Choice, ChoiceOption, NegotiationText, NPCState, PlayerState, confirmPolicyWithNpc, negotiateChoice } from './dialogTerbukaEngine';
 import { 
  ArrowLeft, MessageSquare, ShieldAlert, CheckCircle2, XCircle, 
  Clock, Flame, User, Target, RefreshCw
@@ -38,6 +38,8 @@ type EconomicPolicyMenu = 'tax' | 'price' | 'subsidy';
 type BubarkanReport = {
  title: string;
  message: string;
+ titleParams?: Record<string, string | number>;
+ messageParams?: Record<string, string | number>;
  type: 'success' | 'error' | 'info';
  casualties?: number;
  deadCount?: number;
@@ -83,6 +85,19 @@ function randomChoices(t: Translate): ChoiceOption[] {
  choice,
  text: choices[choice][Math.floor(Math.random() * choices[choice].length)],
  }));
+}
+
+function translateNegotiationText(text: NegotiationText | string, t: Translate): string {
+ if (typeof text === 'string') return text;
+ const params: Record<string, string | number> = { ...text.params };
+ for (const [paramKey, value] of Object.entries(params)) {
+ if (typeof value === 'string' && (paramKey.endsWith('Key') || value.startsWith('side_inbox.'))) {
+ const translatedParamKey = paramKey.endsWith('Key') ? paramKey.slice(0, -3) : paramKey;
+ params[translatedParamKey] = t(value);
+ if (translatedParamKey !== paramKey) delete params[paramKey];
+ }
+ }
+ return t(text.key, params);
 }
 
 function initialMood(
@@ -142,6 +157,9 @@ function contextFromNotification(
  oldRate: Number(details.oldRate ?? 0),
  newRate: Number(details.newRate ?? 0),
  };
+ for (const [name, key] of Object.entries(notification.messageParamKeys ?? {})) {
+ params[name] = t(key);
+ }
  const cause = notification.cause;
  let titleKey: string | undefined;
  let messageKey: string | undefined;
@@ -216,7 +234,7 @@ export default function DialogTerbukaMenu({
  setCountryDetail,
 }: DialogTerbukaMenuProps) {
  const router = useRouter();
- const { t } = useLanguage();
+ const { t, language } = useLanguage();
 
  const handleReturn = (e?: React.MouseEvent) => {
  if (e) e.preventDefault();
@@ -249,7 +267,7 @@ export default function DialogTerbukaMenu({
  const [refreshCount, setRefreshCount] = useState(0);
  const [loading, setLoading] = useState(false);
  const [status, setStatus] = useState<'ongoing' | 'success' | 'riot' | 'walkout'>('ongoing');
- const [events, setEvents] = useState<string[]>([]);
+ const [events, setEvents] = useState<NegotiationText[]>([]);
  const [selectedDemand, setSelectedDemand] = useState<Demand | null>(null);
  const [policyMenu, setPolicyMenu] = useState<EconomicPolicyMenu | null>(null);
  const [isBubarkanModalOpen, setIsBubarkanModalOpen] = useState(false);
@@ -308,7 +326,7 @@ export default function DialogTerbukaMenu({
  const handleChoice = async (option: ChoiceOption, force = false) => {
  if (loading || (status !== 'ongoing' && !force)) return;
  setLoading(true);
- setMessages(prev => [...prev, { id: `player-${Date.now()}`, sender: 'player', text: option.text }]);
+ setMessages(prev => [...prev, { id: `player-${Date.now()}`, sender: 'player', text: translateNegotiationText(option.text, t) }]);
  try {
  const result = await negotiateChoice(option.choice as Choice, npcState, playerState);
  setAngerLevel(result.npc_state.anger_level);
@@ -319,7 +337,7 @@ export default function DialogTerbukaMenu({
  setStatus(result.status);
  setEvents(result.events ?? []);
  setChoices(result.choices ?? []);
- setMessages(prev => [...prev, { id: `npc-${Date.now()}`, sender: 'npc', text: result.npc_response }]);
+ setMessages(prev => [...prev, { id: `npc-${Date.now()}`, sender: 'npc', text: translateNegotiationText(result.npc_response, t) }]);
  } catch (error) {
  console.error('Negotiation request failed', error);
  setMessages(prev => [...prev, { id: `sys-${Date.now()}`, sender: 'system', text: t('side_inbox.demo.negotiationFailed') }]);
@@ -368,7 +386,7 @@ export default function DialogTerbukaMenu({
  setMessages(previous => [...previous, {
  id: `npc-${Date.now()}`,
  sender: 'npc',
- text: result.npc_response,
+ text: translateNegotiationText(result.npc_response, t),
  }]);
  } catch (error) {
  console.error('Policy negotiation request failed', error);
@@ -485,7 +503,7 @@ export default function DialogTerbukaMenu({
  <div className="flex items-center gap-2">
  <Flame className="w-4 h-4 text-rose-400 " />
  <span>
- ⚠️ <strong className="text-white font-mono">{totalMassa.toLocaleString('id-ID')}</strong> {t('side_inbox.demo.mass')} {t('side_inbox.demo.currentlyInStreets')}
+ ⚠️ <strong className="text-white font-mono">{totalMassa.toLocaleString(language)}</strong> {t('side_inbox.demo.mass')} {t('side_inbox.demo.currentlyInStreets')}
  </span>
  </div>
  <span className="text-[10px] uppercase tracking-wider font-mono text-rose-300">
@@ -538,7 +556,7 @@ export default function DialogTerbukaMenu({
  {option.choice === 'HARD_POWER' && <Flame className="inline w-3.5 h-3.5 mr-1 text-rose-400" />}
  {option.choice === 'SOFT_POWER' && <ShieldAlert className="inline w-3.5 h-3.5 mr-1 text-emerald-400" />}
  {option.choice === 'CONCESSION' && <Target className="inline w-3.5 h-3.5 mr-1 text-blue-400" />}
- {option.text}
+ {translateNegotiationText(option.text, t)}
  </button>
  ))}
  </div>
@@ -559,7 +577,7 @@ export default function DialogTerbukaMenu({
  >
  <Flame className="h-3.5 w-3.5 text-rose-400" /> {t('side_inbox.demo.disperseWithPolice')}
  </button>
- {events.map(event => <p key={event} className="mt-3 text-xs font-semibold text-rose-300">{t('side_inbox.demo.warningLabel')}: {event}</p>)}
+ {events.map((event, index) => <p key={`${event.key}-${index}`} className="mt-3 text-xs font-semibold text-rose-300">{t('side_inbox.demo.warningLabel')}: {translateNegotiationText(event, t)}</p>)}
  </div>
  
  </section>

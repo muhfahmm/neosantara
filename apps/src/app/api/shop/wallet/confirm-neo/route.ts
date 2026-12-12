@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { requireUser } from '@/lib/serverAuth';
 import { FirebaseRequestAuthError } from '@/lib/firebaseAdmin';
 import { confirmPendingNeoCredit } from '@/lib/shopDb';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 
 const ConfirmNeoSchema = z
   .object({
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
     const parsed = ConfirmNeoSchema.safeParse(rawBody);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: 'Permintaan konfirmasi klaim NEO tidak valid.' },
+        createApiErrorPayload(API_ERROR_CODES.neoConfirmRequestInvalid),
         { status: 400, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
     const result = confirmPendingNeoCredit(uid, parsed.data.claimId);
     if (!result.confirmed) {
       return NextResponse.json(
-        { error: 'Klaim NEO tidak ditemukan.' },
+        createApiErrorPayload(API_ERROR_CODES.neoClaimNotFound),
         { status: 404, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
       );
     }
     return NextResponse.json(
-      { error: 'Gagal mengonfirmasi klaim NEO.' },
+      createApiErrorPayload(API_ERROR_CODES.neoConfirmFailed),
       { status: 500, headers: { 'Cache-Control': 'no-store' } },
     );
   }

@@ -12,6 +12,15 @@ interface KeywordModalProps {
   onClose: () => void;
 }
 
+const CATEGORY_TRANSLATION_KEYS: Record<ShortcutDefinition['category'], string> = {
+  'Menu Utama': 'mainMenu',
+  'Sub Menu (Angka)': 'subMenu',
+  'Time Controller': 'timeController',
+  'Navigasi Panel': 'panelNavigation',
+  'Zoom & Map': 'zoomMap',
+  'Menu Cepat': 'quickMenu',
+};
+
 export function KeywordModal({ isOpen, onClose }: KeywordModalProps) {
   const { t } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
@@ -20,49 +29,26 @@ export function KeywordModal({ isOpen, onClose }: KeywordModalProps) {
   if (!isOpen) return null;
 
   const categoryKeys: Array<{ key: string; idName: string; label: string }> = [
-    { key: 'all', idName: 'Semua', label: t('paused_menu.keyboardModal.categories.all') || t('paused_menu.keyboardModal.categoryAll') || 'Semua' },
-    { key: 'mainMenu', idName: 'Menu Utama', label: t('paused_menu.keyboardModal.categories.mainMenu') || 'Menu Utama' },
-    { key: 'subMenu', idName: 'Sub Menu (Angka)', label: t('paused_menu.keyboardModal.categories.subMenu') || 'Sub Menu (Angka)' },
-    { key: 'quickMenu', idName: 'Menu Cepat', label: t('paused_menu.keyboardModal.categories.quickMenu') || 'Menu Cepat' },
-    { key: 'timeController', idName: 'Time Controller', label: t('paused_menu.keyboardModal.categories.timeController') || 'Time Controller' },
-    { key: 'panelNavigation', idName: 'Navigasi Panel', label: t('paused_menu.keyboardModal.categories.panelNavigation') || 'Navigasi Panel' },
-    { key: 'zoomMap', idName: 'Zoom & Map', label: t('paused_menu.keyboardModal.categories.zoomMap') || 'Zoom & Map' },
+    { key: 'all', idName: 'Semua', label: t('paused_menu.keyboardModal.categories.all') },
+    { key: 'mainMenu', idName: 'Menu Utama', label: t('paused_menu.keyboardModal.categories.mainMenu') },
+    { key: 'subMenu', idName: 'Sub Menu (Angka)', label: t('paused_menu.keyboardModal.categories.subMenu') },
+    { key: 'quickMenu', idName: 'Menu Cepat', label: t('paused_menu.keyboardModal.categories.quickMenu') },
+    { key: 'timeController', idName: 'Time Controller', label: t('paused_menu.keyboardModal.categories.timeController') },
+    { key: 'panelNavigation', idName: 'Navigasi Panel', label: t('paused_menu.keyboardModal.categories.panelNavigation') },
+    { key: 'zoomMap', idName: 'Zoom & Map', label: t('paused_menu.keyboardModal.categories.zoomMap') },
   ];
 
-  const getLocalizedCategory = (cat: string) => {
-    switch (cat) {
-      case 'Menu Utama':
-        return t('paused_menu.keyboardModal.categories.mainMenu') || cat;
-      case 'Sub Menu (Angka)':
-        return t('paused_menu.keyboardModal.categories.subMenu') || cat;
-      case 'Menu Cepat':
-        return t('paused_menu.keyboardModal.categories.quickMenu') || cat;
-      case 'Time Controller':
-        return t('paused_menu.keyboardModal.categories.timeController') || cat;
-      case 'Navigasi Panel':
-        return t('paused_menu.keyboardModal.categories.panelNavigation') || cat;
-      case 'Zoom & Map':
-        return t('paused_menu.keyboardModal.categories.zoomMap') || cat;
-      default:
-        return cat;
-    }
-  };
+  const getLocalizedCategory = (cat: ShortcutDefinition['category']) =>
+    t(`paused_menu.keyboardModal.categories.${CATEGORY_TRANSLATION_KEYS[cat]}`);
 
-  const getLocalizedDescription = (item: ShortcutDefinition) => {
-    if (item.id) {
-      const translated = t(`paused_menu.keyboardModal.shortcuts.${item.id}`);
-      if (translated && !translated.startsWith('paused_menu.keyboardModal.shortcuts.')) {
-        return translated;
-      }
-    }
-    return item.description;
-  };
+  const getLocalizedDescription = (item: ShortcutDefinition) =>
+    t(`paused_menu.keyboardModal.shortcuts.${item.id}`);
 
   const allShortcuts: ShortcutDefinition[] = Object.values(GAME_SHORTCUTS);
   const query = searchQuery.toLowerCase().trim();
 
   const selectedCategoryObj = categoryKeys.find((c) => c.key === selectedCategoryKey);
-  const selectedCategoryName = selectedCategoryObj ? selectedCategoryObj.idName : 'Semua';
+  const selectedCategoryName = selectedCategoryObj?.idName;
 
   const filteredShortcuts = allShortcuts.filter((item) => {
     const matchesCategory = selectedCategoryKey === 'all' || item.category === selectedCategoryName;
@@ -135,10 +121,10 @@ export function KeywordModal({ isOpen, onClose }: KeywordModalProps) {
               <div className="flex flex-col items-center justify-center gap-2 py-16 text-center">
                 <Command className="h-10 w-10 text-root-subtle/50" />
                 <span className="text-xs font-bold uppercase tracking-wider text-root-subtle">
-                  {t('paused_menu.keyboardModal.emptyTitle') || 'Tidak ada shortcut ditemukan'}
+                  {t('paused_menu.keyboardModal.emptyTitle')}
                 </span>
                 <p className="text-[10px] text-root-subtle/70">
-                  {t('paused_menu.keyboardModal.emptyDesc') || 'Coba ubah kata kunci pencarian atau kategori filter.'}
+                  {t('paused_menu.keyboardModal.emptyDesc')}
                 </p>
               </div>
             ) : (

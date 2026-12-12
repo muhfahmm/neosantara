@@ -13,7 +13,6 @@ interface ProvinceAidItem {
 
 interface ProvinceAidSector {
   id: string;
-  label: string;
   items: ProvinceAidItem[];
 }
 
@@ -22,59 +21,65 @@ interface ProvinceAidModalProps {
   provinceData?: Record<string, unknown> | null;
   provinceTension: number;
   onClose: () => void;
-  onConfirm: (category: string, itemLabel: string) => void;
+  onConfirm: (categoryId: string, itemKey: string) => void;
 }
 
 const AID_SECTORS: ProvinceAidSector[] = [
   {
     id: 'manufaktur',
-    label: 'Manufaktur',
     items: [
-      { key: 'pabrik_semikonduktor', label: 'Pabrik Semikonduktor' },
-      { key: 'pabrik_mesin', label: 'Pabrik Mesin' },
-      { key: 'pabrik_besi', label: 'Pabrik Besi' },
-      { key: 'semen_beton', label: 'Pabrik Beton & Semen' },
-      { key: 'kayu', label: 'Penggergajian Kayu' }
+      { key: 'pabrik_semikonduktor', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.pabrik_semikonduktor.label' },
+      { key: 'pabrik_mesin', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.pabrik_mesin.label' },
+      { key: 'pabrik_besi', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.pabrik_besi.label' },
+      { key: 'semen_beton', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.semen_beton.label' },
+      { key: 'kayu', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.kayu.label' }
     ]
   },
   {
     id: 'peternakan',
-    label: 'Peternakan',
     items: [
-      { key: 'ayam_unggas', label: 'Peternakan Unggas' },
-      { key: 'sapi_perah', label: 'Peternakan Sapi Perah' },
-      { key: 'sapi_potong', label: 'Peternakan Sapi Potong' },
-      { key: 'domba_kambing', label: 'Peternakan Domba & Kambing' }
+      { key: 'ayam_unggas', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.ayam_unggas.label' },
+      { key: 'sapi_perah', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.sapi_perah.label' },
+      { key: 'sapi_potong', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.sapi_potong.label' },
+      { key: 'domba_kambing', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.domba_kambing.label' }
     ]
   },
   {
     id: 'agrikultur',
-    label: 'Agrikultur',
     items: [
-      { key: 'padi', label: 'Padi' }, { key: 'gandum', label: 'Gandum' },
-      { key: 'jagung', label: 'Jagung' }, { key: 'sayur', label: 'Sayur' },
-      { key: 'umbi', label: 'Umbi' }, { key: 'kedelai', label: 'Kedelai' },
-      { key: 'kelapa_sawit', label: 'Kelapa Sawit' }, { key: 'kopi', label: 'Kopi' },
-      { key: 'teh', label: 'Teh' }, { key: 'kakao', label: 'Kakao' },
-      { key: 'tebu', label: 'Tebu' }, { key: 'karet', label: 'Karet' }
+      { key: 'padi', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.padi.label' },
+      { key: 'gandum', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.gandum.label' },
+      { key: 'jagung', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.jagung.label' },
+      { key: 'sayur', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.sayur.label' },
+      { key: 'umbi', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.umbi.label' },
+      { key: 'kedelai', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.kedelai.label' },
+      { key: 'kelapa_sawit', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.kelapa_sawit.label' },
+      { key: 'kopi', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.kopi.label' },
+      { key: 'teh', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.teh.label' },
+      { key: 'kakao', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.kakao.label' },
+      { key: 'tebu', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.tebu.label' },
+      { key: 'karet', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.karet.label' }
     ]
   },
   {
     id: 'perikanan',
-    label: 'Perikanan',
     items: [
-      { key: 'udang', label: 'Udang' }, { key: 'ikan', label: 'Ikan' },
-      { key: 'mutiara', label: 'Mutiara' }
+      { key: 'udang', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.udang.label' },
+      { key: 'ikan', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.ikan.label' },
+      { key: 'mutiara', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.mutiara.label' }
     ]
   },
   {
     id: 'olahan_pangan',
-    label: 'Olahan Pangan',
     items: [
-      { key: 'air_mineral', label: 'Air Mineral' }, { key: 'gula', label: 'Gula' },
-      { key: 'roti', label: 'Roti' }, { key: 'pengolahan_daging', label: 'Pengolahan Daging' },
-      { key: 'mie_instan', label: 'Mie Instan' }, { key: 'minyak_goreng', label: 'Minyak Goreng' },
-      { key: 'susu', label: 'Susu' }, { key: 'beras', label: 'Beras' }
+      { key: 'air_mineral', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.air_mineral.label' },
+      { key: 'gula', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.gula.label' },
+      { key: 'roti', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.roti.label' },
+      { key: 'pengolahan_daging', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.pengolahan_daging.label' },
+      { key: 'mie_instan', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.mie_instan.label' },
+      { key: 'minyak_goreng', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.minyak_goreng.label' },
+      { key: 'susu', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.susu.label' },
+      { key: 'beras', label: 'detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.beras.label' }
     ]
   }
 ];
@@ -145,7 +150,7 @@ export default function ProvinceAidModal({
                   : 'border-root-accent/20 bg-root-canvas text-[#B7D5CD] hover:border-root-accent/50'
               }`}
             >
-              {sector.label}
+              {t(`detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilCategories.${sector.id}.title`)}
             </button>
           ))}
         </div>
@@ -153,7 +158,7 @@ export default function ProvinceAidModal({
         {selectedSector && selectedSector.availableItems.length > 0 ? (
           <div className="mb-5 space-y-2">
             <p className="text-xs font-bold uppercase tracking-wider text-[#B7D5CD]">
-              {t('detail_negara_ai.province.chooseAidItem')} · {selectedSector.label}
+              {t('detail_negara_ai.province.chooseAidItem')} · {t(`detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilCategories.${selectedSector.id}.title`)}
             </p>
             {selectedSector.availableItems.map(item => (
               <button
@@ -166,7 +171,7 @@ export default function ProvinceAidModal({
                     : 'border-root-accent/20 bg-root-canvas text-white hover:border-root-accent/50'
                 }`}
               >
-                <span className="text-sm font-bold">{item.label}</span>
+                <span className="text-sm font-bold">{t(item.label)}</span>
                 <span className="text-xs text-[#B7D5CD]">
                   {t('detail_negara_ai.province.production')}: {Number(provinceData?.[item.key] ?? 0).toLocaleString()}
                 </span>
@@ -192,7 +197,7 @@ export default function ProvinceAidModal({
           <button
             type="button"
             disabled={!selectedSector || !selectedItem}
-            onClick={() => selectedSector && selectedItem && onConfirm(selectedSector.label, selectedItem.label)}
+            onClick={() => selectedSector && selectedItem && onConfirm(selectedSector.id, selectedItem.key)}
             className="flex-1 rounded-lg bg-root-accent px-4 py-3 text-xs font-black uppercase text-root-canvas hover:bg-[#00D991] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {t('detail_negara_ai.province.sendAid')}

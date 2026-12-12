@@ -47,7 +47,8 @@ export function generateDemonstrasiSubsidiNotification(
  subsidyName: string,
  dateStr: string,
  countryPopulation?: number,
- isCritical: boolean = true
+ isCritical: boolean = true,
+ subsidyNameTranslationKey?: string
 ): DemonstrasiNotification {
  const severity = isCritical ? 'ekstrem' : 'tinggi';
  const demonstratorCount = calculateDemonstrators('subsidi', severity, countryPopulation);
@@ -61,9 +62,14 @@ export function generateDemonstrasiSubsidiNotification(
  title: getDefaultInboxText(titleKey, titleParams),
  titleKey,
  titleParams,
+ titleParamKeys: subsidyNameTranslationKey ? { subsidyName: subsidyNameTranslationKey } : undefined,
  sender: getDefaultInboxText(senderKey),
  senderKey,
- ...createInboxNotificationText(messageKey, messageParams),
+ ...createInboxNotificationText(
+  messageKey,
+  messageParams,
+  subsidyNameTranslationKey ? { subsidyName: subsidyNameTranslationKey } : undefined
+ ),
  timestamp: dateStr,
  type: 'kepuasan',
  value: 0,

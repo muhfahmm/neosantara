@@ -26,6 +26,16 @@ export function getDisplayCountryName(value: unknown): string {
   return INDONESIAN_COUNTRY_NAMES[normalizeCountryName(rawName)] || rawName;
 }
 
+export function getCountryIdentity(detail: unknown): string {
+  if (!detail || typeof detail !== 'object') return '';
+  const record = detail as Record<string, unknown>;
+  for (const key of ['country', 'nama_negara', 'name_id', 'name', 'country_name']) {
+    const value = record[key];
+    if (typeof value === 'string' && value.trim()) return value.trim();
+  }
+  return '';
+}
+
 const COUNTRY_ISO_BY_NAME = new Map<string, string>();
 const COUNTRY_ISO_BY_INDONESIAN_NAME = new Map<string, string>();
 const COUNTRY_NAME_SOURCES = new Map<string, string>();

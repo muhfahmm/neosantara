@@ -15,11 +15,8 @@ export interface PremiumItemDefinition {
   id: PremiumItemId;
   packageId: string;
   category: PremiumCategoryId;
-  title: string;
-  subtitle: string;
-  description: string;
   idrPrice: number;
-  badge?: string;
+  hasBadge?: boolean;
   accentHex: string;
 }
 
@@ -31,24 +28,16 @@ export const PREMIUM_ITEM_CATALOG: PremiumItemDefinition[] = [
     id: 'un_permanent_seat',
     packageId: 'premium_un_permanent_seat',
     category: 'pbb',
-    title: 'Duduki Dewan Keamanan Tetap PBB',
-    subtitle: 'Hak Veto & Kursi Permanen',
-    description:
-      'Menjadikan negara Anda Anggota Tetap Dewan Keamanan PBB secara instan beserta hak veto pada resolusi strategis.',
     idrPrice: 149_000,
-    badge: 'EKSKLUSIF',
+    hasBadge: true,
     accentHex: '#F59E0B',
   },
   {
     id: 'un_vote_boost_50',
     packageId: 'premium_un_vote_boost_50',
     category: 'pbb',
-    title: '+50% Tambahan Suara di PBB',
-    subtitle: 'Pengaruh Majelis Umum',
-    description:
-      'Meningkatkan total bobot suara negara Anda di Majelis Umum PBB sebesar +50% secara permanen.',
     idrPrice: 99_000,
-    badge: 'POPULER',
+    hasBadge: true,
     accentHex: '#38BDF8',
   },
 
@@ -57,10 +46,6 @@ export const PREMIUM_ITEM_CATALOG: PremiumItemDefinition[] = [
     id: 'disable_event_disaster',
     packageId: 'premium_disable_event_disaster',
     category: 'event_removal',
-    title: 'Hapus Event Bencana Alam',
-    subtitle: 'Perlindungan Geografis Total',
-    description:
-      'Menghapus seluruh kemunculan event acak bencana alam (gempa, banjir, badai, gunung meletus) di negara Anda.',
     idrPrice: 59_000,
     accentHex: '#10B981',
   },
@@ -68,10 +53,6 @@ export const PREMIUM_ITEM_CATALOG: PremiumItemDefinition[] = [
     id: 'disable_event_pandemic',
     packageId: 'premium_disable_event_pandemic',
     category: 'event_removal',
-    title: 'Hapus Event Pandemi & Epidemi',
-    subtitle: 'Imunitas Kesehatan Nasional',
-    description:
-      'Menonaktifkan sepenuhnya pemicu event wabah epidemi lokal maupun pandemi global terhadap populasi Anda.',
     idrPrice: 79_000,
     accentHex: '#06B6D4',
   },
@@ -79,10 +60,6 @@ export const PREMIUM_ITEM_CATALOG: PremiumItemDefinition[] = [
     id: 'disable_event_rebellion',
     packageId: 'premium_disable_event_rebellion',
     category: 'event_removal',
-    title: 'Hapus Event Pemberontakan',
-    subtitle: 'Stabilitas Domestik Mutlak',
-    description:
-      'Menghapus risiko event separatisme dan pemberontakan bersenjata di seluruh wilayah negara Anda.',
     idrPrice: 69_000,
     accentHex: '#A855F7',
   },
@@ -92,24 +69,16 @@ export const PREMIUM_ITEM_CATALOG: PremiumItemDefinition[] = [
     id: 'unlock_speed_3x',
     packageId: 'premium_unlock_speed_3x',
     category: 'other',
-    title: 'Buka Tombol Kecepatan 3x',
-    subtitle: 'Akselerasi Simulasi Maksimal',
-    description:
-      'Membuka opsi kecepatan simulasi 3x pada kontrol waktu kalender agar progres pembangunan dan diplomasi jauh lebih cepat.',
     idrPrice: 39_000,
-    badge: 'REKOMENDASI',
+    hasBadge: true,
     accentHex: '#EC4899',
   },
   {
     id: 'fast_construction_50',
     packageId: 'premium_fast_construction_50',
     category: 'other',
-    title: 'Percepatan Pembangunan Total',
-    subtitle: 'Bangunan, Produksi & Militer 2x Lebih Cepat',
-    description:
-      'Mempercepat waktu pembangunan seluruh bangunan umum, fasilitas produksi, serta infrastruktur & unit militer sebesar 2x lipat (-50% durasi).',
     idrPrice: 89_000,
-    badge: 'FAVORIT',
+    hasBadge: true,
     accentHex: '#F97316',
   },
 ];

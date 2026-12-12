@@ -29,6 +29,11 @@ export default function MaterialRequirementsDisplay({
 }: MaterialRequirementsDisplayProps) {
   const { t, language } = useLanguage();
   const [showMaterialGrid, setShowMaterialGrid] = useState(defaultShowMaterials);
+  const getMaterialLabel = (resourceKey: string, fallback: string) => {
+    const key = `navigation_military_menu.materials.${resourceKey}`;
+    const translated = t(key);
+    return translated === key ? fallback : translated;
+  };
 
   if (!requirements || requirements.length === 0) {
     return (
@@ -56,7 +61,9 @@ export default function MaterialRequirementsDisplay({
                   isStockZero ? 'border-root-danger/60 bg-root-danger/10' : 'border-root-border'
                 }`}
               >
-                <div className="font-bold text-[9px] text-center text-root-text">{material.label}</div>
+                <div className="font-bold text-[9px] text-center text-root-text">
+                  {getMaterialLabel(material.resourceKey, material.label)}
+                </div>
                 {material.amount !== undefined && (
                   <div className="text-[8px] uppercase tracking-[0.1em] text-root-muted mt-0.5">
                     x{material.amount}
@@ -121,7 +128,9 @@ export default function MaterialRequirementsDisplay({
                 isStockZero ? 'border-root-danger/60 bg-root-danger/10 text-root-danger' : 'border-root-border text-root-text'
               }`}
             >
-              <div className="font-bold text-[10px] text-center">{material.label}</div>
+              <div className="font-bold text-[10px] text-center">
+                {getMaterialLabel(material.resourceKey, material.label)}
+              </div>
               {material.amount !== undefined && (
                 <div className="text-[9px] uppercase tracking-[0.15em] text-root-muted mt-1">
                   x{material.amount}

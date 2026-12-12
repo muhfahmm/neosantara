@@ -260,7 +260,7 @@ export default function PerdaganganModal({
 
   const openJualModals = (partner?: TradePartner) => {
     if (!tradeAccess.canSell) {
-      alert("Akses jual komoditas diblokir karena skor sentralisasi negara Anda mencapai 85 atau lebih.");
+      alert(t("navigation_economy_trade.transaction.alerts.saleBlockedByCentralization"));
       return;
     }
     setActiveTradePartner(partner ?? null);
@@ -305,8 +305,7 @@ export default function PerdaganganModal({
     String(countryDetail?.ideology || ""),
     String(countryDetail?.religion || "")
   );
-  const buyRestrictionMessage =
-    "Negara Anda berada di bawah sanksi ekonomi terbatas. Impor komoditas tidak tersedia.";
+  const buyRestrictionMessage = t("navigation_economy_trade.transaction.alerts.restrictedImport");
   const handleOpenGlobalBuy = () => {
     if (!tradeAccess.canBuy) {
       alert(buyRestrictionMessage);
@@ -753,15 +752,15 @@ export default function PerdaganganModal({
       offer.totalPrice <= 0 ||
       !getArmsTradeProducts().some(product => product.dataKey === offer.productKey)
     ) {
-      alert("Format tawaran alutsista tidak valid.");
+      alert(t("navigation_economy_trade.transaction.alerts.invalidArmsOffer"));
       return;
     }
     if ((isBuying && !tradeAccess.canBuy) || (!isBuying && !tradeAccess.canSell)) {
-      alert(isBuying ? buyRestrictionMessage : "Akses penjualan internasional negara Anda sedang dibatasi.");
+      alert(isBuying ? buyRestrictionMessage : t("navigation_economy_trade.transaction.alerts.internationalSaleRestricted"));
       return;
     }
     if (isTradeEmbargoActive(countryName, offer.partnerName) || isCountryUnderEconomicEmbargo(countryName)) {
-      alert("Transaksi alutsista tidak dapat dilakukan selama embargo atau blokade aktif.");
+      alert(t("navigation_economy_trade.transaction.alerts.armsTradeBlocked"));
       return;
     }
 
@@ -813,7 +812,7 @@ export default function PerdaganganModal({
       setIsOfferOpen(false);
       setIsConfirmBeliOpen(true);
     } else {
-      alert("Mitra tidak ditemukan.");
+      alert(t("navigation_economy_trade.transaction.alerts.partnerNotFound"));
     }
   };
 

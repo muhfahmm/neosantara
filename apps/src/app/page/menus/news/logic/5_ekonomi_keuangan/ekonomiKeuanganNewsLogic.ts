@@ -1,3 +1,5 @@
+import { createInboxNotificationText, getDefaultInboxText } from '@/app/page/menus/inbox/logic/notificationMessage';
+
 export type EconomyNewsType = 'krisis_ekonomi' | 'pajak_baru';
 
 export interface EconomyNewsData {
@@ -17,24 +19,37 @@ interface EconomyNotification {
   message?: string;
   timestamp?: string;
   tradeType?: string;
+  countryName?: string;
 }
 
 export function generateEconomicCrisisNotification(
   countryName: string,
   cashBalance: number,
   dateStr: string,
-  eventNumber: number
+  eventNumber: number,
+  countryNameParamKey?: string
 ) {
+  const titleKey = 'side_inbox.dynamicNotifications.economicCrisis.title';
+  const titleParams = { country: countryName };
+  const senderKey = 'side_inbox.dynamicNotifications.economicCrisis.sender';
+  const messageKey = 'side_inbox.dynamicNotifications.economicCrisis.message';
+  const messageParams = { country: countryName, cash: cashBalance };
+
   return {
     id: `economic-crisis-${dateStr}-${eventNumber}`,
-    title: 'Krisis Ekonomi: Kas Negara Berubah Negatif',
-    sender: 'Kementerian Keuangan',
-    message: `Kas negara ${countryName} telah berubah menjadi negatif (${new Intl.NumberFormat('id-ID').format(cashBalance)} NEO). Pemerintah perlu memulihkan kondisi fiskal.`,
+    title: getDefaultInboxText(titleKey, titleParams),
+    titleKey,
+    titleParams,
+    sender: getDefaultInboxText(senderKey),
+    senderKey,
+    ...createInboxNotificationText(messageKey, messageParams),
+    ...(countryNameParamKey ? { messageParamKeys: { country: countryNameParamKey } } : {}),
     timestamp: dateStr,
     type: 'peringkat' as const,
     value: 0,
     isRead: false,
     tradeType: 'krisis_ekonomi',
+    countryName,
   };
 }
 
@@ -54,8 +69,8 @@ export function generateEconomyNews(
     id: `news-${notification.id || `${timestamp}-${type}`}`,
     type,
     category: 'ekonomi_keuangan',
-    headline: notification.title || (type === 'pajak_baru' ? 'Perubahan Kebijakan Pajak' : 'Krisis Ekonomi'),
-    content: notification.message || '',
+    headline: `side_news.headlines.${type}`,
+    content: `side_news.contents.${type}`,
     timestamp,
     dateStr: timestamp,
   };

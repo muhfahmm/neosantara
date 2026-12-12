@@ -10,6 +10,7 @@ export interface NotificationMessage {
  sender: string;
  senderKey?: string;
  senderParams?: InboxMessageParams;
+ senderParamKeys?: Record<string, string>;
  message: string;
  messageKey?: string;
  messageParams?: InboxMessageParams;
@@ -51,6 +52,13 @@ export interface NotificationMessage {
  kind: 'demonstration' | 'referendum';
  targetCountry: string;
  handled?: boolean;
+ };
+ provinceCrackdownResult?: {
+ casualties: number;
+ increase: number;
+ tension: number;
+ votingEndsAt?: string;
+ referendumStatus?: 'pending' | 'started';
  };
 }
 

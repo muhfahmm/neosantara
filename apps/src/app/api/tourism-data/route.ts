@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { queryDb } from '@/lib/db';
 import { checkRateLimit, createRateLimitErrorResponse, getCorsHeaders } from '@/lib/rateLimit';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -24,7 +25,7 @@ export async function GET(request: Request) {
   const parsed = TourismQueryParamsSchema.safeParse(rawParams);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: 'Parameter query tidak valid: ' + parsed.error.issues.map(i => i.message).join(', ') },
+      createApiErrorPayload(API_ERROR_CODES.queryParametersInvalid),
       { status: 400, headers: cors }
     );
   }
@@ -59,6 +60,6 @@ export async function GET(request: Request) {
     }, { headers: cors });
   } catch (error) {
     console.error('Failed to fetch tourism data:', error);
-    return NextResponse.json({ error: 'Gagal memproses data tempat wisata.' }, { status: 500, headers: cors });
+    return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.tourismDataLoadFailed), { status: 500, headers: cors });
   }
 }

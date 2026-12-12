@@ -17,6 +17,7 @@ import {
   markOrderFailed,
   updateOrderPaymentPayload,
 } from '@/lib/shopDb';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 
 const MAX_PENDING_ORDERS = 3;
 const RATE_LIMIT_WINDOW_MS = 60_000;
@@ -45,7 +46,6 @@ const CheckoutSchema = z
   })
   .strict()
   .refine((val) => val.paymentType !== 'bank_transfer' || Boolean(val.bank), {
-    message: 'Bank tujuan wajib dipilih untuk metode transfer bank.',
     path: ['bank'],
   });
 
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
 
     if (isRateLimited(uid)) {
       return NextResponse.json(
-        { error: 'Terlalu banyak percobaan checkout. Coba lagi dalam 1 menit.' },
+        createApiErrorPayload(API_ERROR_CODES.checkoutRateLimited),
         { status: 429, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -70,8 +70,13 @@ export async function POST(request: Request) {
     const rawBody: unknown = await request.json().catch(() => null);
     const parsed = CheckoutSchema.safeParse(rawBody);
     if (!parsed.success) {
+      const bankRequired = parsed.error.issues.some(
+        (issue) => issue.code === 'custom' && issue.path.includes('bank'),
+      );
       return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || 'Permintaan checkout tidak valid.' },
+        createApiErrorPayload(
+          bankRequired ? API_ERROR_CODES.checkoutBankRequired : API_ERROR_CODES.checkoutInvalid,
+        ),
         { status: 400, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -80,7 +85,7 @@ export async function POST(request: Request) {
     const pkg = getActiveShopPackage(packageId);
     if (!pkg) {
       return NextResponse.json(
-        { error: 'Paket top up tidak ditemukan atau tidak aktif.' },
+        createApiErrorPayload(API_ERROR_CODES.checkoutPackageUnavailable),
         { status: 404, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -89,7 +94,7 @@ export async function POST(request: Request) {
       const itemId = pkg.packageId.slice('premium_'.length);
       if (hasActiveEntitlement(uid, itemId)) {
         return NextResponse.json(
-          { error: 'Item premium ini sudah dimiliki akun Anda.' },
+          createApiErrorPayload(API_ERROR_CODES.checkoutItemAlreadyOwned),
           { status: 409, headers: { 'Cache-Control': 'no-store' } },
         );
       }
@@ -98,7 +103,7 @@ export async function POST(request: Request) {
     const activePending = countActivePendingOrders(uid);
     if (activePending >= MAX_PENDING_ORDERS) {
       return NextResponse.json(
-        { error: `Maksimal ${MAX_PENDING_ORDERS} transaksi menunggu pembayaran secara bersamaan.` },
+        createApiErrorPayload(API_ERROR_CODES.checkoutPendingLimit, { max: MAX_PENDING_ORDERS }),
         { status: 429, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -146,11 +151,10 @@ export async function POST(request: Request) {
         },
         { status: 201, headers: { 'Cache-Control': 'no-store' } },
       );
-    } catch (chargeError) {
+    } catch {
       markOrderFailed(orderId, 'charge_failed');
-      const message = chargeError instanceof Error ? chargeError.message : 'Gagal membuat transaksi Midtrans.';
       return NextResponse.json(
-        { error: message },
+        createApiErrorPayload(API_ERROR_CODES.checkoutPaymentFailed),
         { status: 502, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -162,7 +166,7 @@ export async function POST(request: Request) {
       );
     }
     return NextResponse.json(
-      { error: 'Terjadi kesalahan saat memproses checkout.' },
+      createApiErrorPayload(API_ERROR_CODES.checkoutFailed),
       { status: 500, headers: { 'Cache-Control': 'no-store' } },
     );
   }

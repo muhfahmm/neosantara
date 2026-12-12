@@ -16,9 +16,10 @@ function intimidateProvince({
 
   return {
     succeeded: true,
-    message: actualIncrease > 0
-      ? `Intimidasi terhadap ${targetCountry} berhasil. Ketegangan meningkat ${actualIncrease} poin.`
-      : `Intimidasi terhadap ${targetCountry} tercatat, tetapi ketegangan sudah maksimum.`
+    messageKey: actualIncrease > 0
+      ? 'side_inbox.dynamicNotifications.provinceActions.intimidationIncreased'
+      : 'side_inbox.dynamicNotifications.provinceActions.intimidationAtMaximum',
+    messageParams: { target: targetCountry, increase: actualIncrease },
   };
 }
 

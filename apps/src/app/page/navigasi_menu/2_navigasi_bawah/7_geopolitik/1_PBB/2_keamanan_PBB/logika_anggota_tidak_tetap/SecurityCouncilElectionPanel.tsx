@@ -44,7 +44,7 @@ const renderCountryFlag = (iso: string, name: string) => {
     <div className="w-6 h-4 rounded-sm overflow-hidden border border-root-accent/20 flex-shrink-0 shadow-sm bg-root-canvas relative flex items-center justify-center">
       <Image loading="eager" decoding="sync"
         src={`/images/flags/${flagCode}.png`}
-        alt={`Bendera ${name}`}
+        alt={name}
         width={24}
         height={16}
         unoptimized

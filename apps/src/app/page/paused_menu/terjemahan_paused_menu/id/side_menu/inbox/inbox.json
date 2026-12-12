@@ -45,6 +45,7 @@
     }
   },
   "title": "Kotak Masuk & Notifikasi",
+  "menuButtonLabel": "Kotak masuk — pesan dan notifikasi",
   "empty": "Tidak Ada Pesan",
   "tabAll": "Semua",
   "tabUnread": "Belum Dibaca",
@@ -104,6 +105,14 @@
   },
   "toastTitle": "Pesan Baru Masuk",
   "openInbox": "Buka Kotak Masuk ({count})",
+  "defaultSender": "Pemerintah",
+  "fallbacks": {
+    "partner": "Mitra",
+    "target": "Target",
+    "region": "Wilayah",
+    "disaster": "Bencana",
+    "epidemic": "Epidemi"
+  },
   "nonAggressionOfferTitle": " Penawaran Pakta Non-Agresi: {partner}",
   "nonAggressionRecipient": "Presiden",
   "nonAggressionSender": "Kementerian Luar Negeri & Diplomasi {partner}",
@@ -232,6 +241,8 @@
     "kesejahteraan": "Indeks Kesejahteraan Masyarakat"
   },
   "trade": {
+    "defaultPartner": "Mitra",
+    "unit": "Unit",
     "jualTitle": "PERMINTAAN PASAR: {partner} INGIN MEMBELI {product}",
     "jualBadge": "Mitra Asing",
     "jualSender": "Delegasi Ekonomi {partner}",
@@ -728,7 +739,134 @@
     "negotiationFailed": "Layanan negosiasi tidak dapat dihubungi.",
     "policyNegotiationFailed": "Layanan negosiasi kebijakan tidak dapat dihubungi.",
     "policyChangesConfirmed": "Pemerintah mengonfirmasi tuntutan: {demand}. Perubahan: {changes}.",
-    "policyFollowUpCommitted": "Pemerintah berkomitmen menindaklanjuti tuntutan: {demand}."
+    "policyFollowUpCommitted": "Pemerintah berkomitmen menindaklanjuti tuntutan: {demand}.",
+    "operation": {
+      "notFoundTitle": "Demonstrasi Tidak Ditemukan",
+      "notFoundMessage": "Tidak ada demonstrasi aktif yang dapat dibubarkan.",
+      "budgetTitle": "Anggaran Tidak Cukup",
+      "insufficientBudget": "Anggaran kas negara tidak mencukupi untuk operasi {operationName} ({currentBudget} NEO tersedia dari {requiredBudget} NEO yang dibutuhkan).",
+      "clashTitle": "🔥 Laporan Bentrokan / Kerusuhan",
+      "reportTitle": "🚨 Laporan Operasi Pembubaran Massa",
+      "sender": "Satuan Pengamanan Dalam Negeri",
+      "clashMessage": "Operasi {operationName} gagal meredam aksi. Situasi berkembang menjadi kerusuhan; {injuredCount} warga terluka dan massa tersisa {remainingMassa} orang.",
+      "reportMessage": "Operasi {operationName} selesai. Massa tersisa {remainingMassa} orang; {injuredCount} warga tercatat terluka.",
+      "infrastructureTitle": "⚠️ Peringatan: Infrastruktur Rusak Akibat Kericuhan Unjuk Rasa",
+      "infrastructureSender": "Kementerian Pekerjaan Umum & Keamanan Nasional",
+      "infrastructureMessage": "Upaya pembubaran massa dengan {operationName} gagal meredam aksi dan memicu aksi anarkis. Berbagai fasilitas umum mengalami kerusakan. Segera pulihkan stabilitas nasional!",
+      "unSanctionsTitle": "🚨 PBB Gelar Sidang Darurat: Sanksi Embargo Ekonomi",
+      "unCondemnationTitle": "🌐 Kecaman Internasional: Pelanggaran HAM",
+      "unSender": "Dewan Keamanan & Dewan HAM PBB",
+      "unSanctionsMessage": "Dewan Keamanan PBB menggelar rapat darurat mengecam penggunaan kekuatan militer bersenjata berat di {country} yang menelan hingga {casualties} korban jiwa. Usulan Resolusi Sanksi Embargo Ekonomi segera dimasukkan ke agenda pemungutan suara!",
+      "unCondemnationMessage": "Dewan HAM Perserikatan Bangsa-Bangsa mengecam pengerahan {operationName} di {country} ({casualties} korban tercatat). Hubungan bilateral dengan {affectedCountryCount} negara penggiat HAM merosot tajam!",
+      "resultRiotTitle": "🔥 Operasi Gagal / Ricuh!",
+      "resultWaterCannonFailure": "Water Cannon gagal memukul mundur demonstran! Massa mengejek aparat dan demonstrasi semakin membesar. Kepuasan -{kepuasanPenalty} poin dan Peringkat Presiden -{ratingPenalty} poin.",
+      "resultOperationFailure": "Aparat kewalahan! Pengerahan {operationName} memicu bentrokan ({casualties} korban jiwa). Kepuasan -{kepuasanPenalty} poin dan Peringkat Presiden -{ratingPenalty} poin!",
+      "resultSuccessTitle": "🚨 Operasi Pembubaran Selesai",
+      "resultSuccessWithCasualties": "Massa unjuk rasa berhasil dibubarkan dengan {operationName}. Tercatat {casualties} korban jiwa atau terluka. Kepuasan Rakyat -{kepuasanPenalty} poin dan Peringkat Presiden -{ratingPenalty} poin.",
+      "resultSuccessNoCasualties": "Massa unjuk rasa berhasil dibubarkan dengan {operationName}. Tidak ada korban jiwa. Kepuasan Rakyat -{kepuasanPenalty} poin dan Peringkat Presiden -{ratingPenalty} poin."
+    },
+    "negotiationLines": {
+      "sentence": "{opener} {subject}.",
+      "userOpeners": {
+        "0": "Tegaskan",
+        "1": "Sampaikan",
+        "2": "Umumkan",
+        "3": "Tetapkan",
+        "4": "Berikan",
+        "5": "Nyatakan",
+        "6": "Ajukan",
+        "7": "Buka",
+        "8": "Dorong",
+        "9": "Pastikan"
+      },
+      "userSubjects": {
+        "HARD_POWER": {
+          "0": "batas anggaran pemerintah",
+          "1": "penolakan tuntutan penuh",
+          "2": "peringatan sebelum forum ditutup",
+          "3": "larangan blokade jalan",
+          "4": "penertiban aksi yang mengganggu layanan publik",
+          "5": "garis merah kebijakan fiskal"
+        },
+        "SOFT_POWER": {
+          "0": "meja kerja harga pangan",
+          "1": "jadwal negosiasi tiga hari",
+          "2": "audit bersama atas distribusi beras",
+          "3": "forum perwakilan buruh dan pemerintah",
+          "4": "laporan terbuka tentang PPN",
+          "5": "mediasi dengan tokoh masyarakat"
+        },
+        "CONCESSION": {
+          "0": "subsidi beras bagi keluarga rentan",
+          "1": "bantuan tunai darurat",
+          "2": "evaluasi tarif PPN kebutuhan pokok",
+          "3": "dana stabilisasi harga pasar",
+          "4": "keringanan pajak usaha kecil",
+          "5": "program pangan murah pekan ini"
+        }
+      },
+      "npcOpeners": {
+        "0": "Massa menilai",
+        "1": "Kami mendengar",
+        "2": "Para pekerja merasa",
+        "3": "Warga meminta",
+        "4": "Perwakilan lapangan melihat",
+        "5": "Keluarga yang terdampak menunggu",
+        "6": "Aliansi buruh menegaskan",
+        "7": "Masyarakat di lapangan merasakan",
+        "8": "Kami perlu memastikan",
+        "9": "Rakyat ingin melihat"
+      },
+      "npcSubjects": {
+        "HARD_POWER": {
+          "0": "tekanan tidak akan menurunkan harga pangan",
+          "1": "ancaman bukan jawaban atas beban hidup",
+          "2": "penertiban tanpa solusi akan memperbesar ketegangan",
+          "3": "penolakan total membuat kepercayaan semakin tipis",
+          "4": "pemerintah perlu mendengar sebelum mengambil langkah keras",
+          "5": "forum ini tidak boleh berubah menjadi ruang intimidasi"
+        },
+        "SOFT_POWER": {
+          "0": "jadwal yang jelas akan memberi kami alasan untuk menahan massa",
+          "1": "dialog perlu disertai target yang dapat diawasi",
+          "2": "transparansi adalah awal untuk memulihkan kepercayaan",
+          "3": "kami siap bekerja sama bila ada penanggung jawab yang pasti",
+          "4": "waktu dapat diberikan bila kebutuhan mendesak tetap ditangani",
+          "5": "langkah ini perlu segera dibuktikan di lapangan"
+        },
+        "CONCESSION": {
+          "0": "langkah nyata ini memberi harapan bagi keluarga yang kesulitan",
+          "1": "bantuan segera dapat meredakan keadaan di lapangan",
+          "2": "komitmen ini perlu dikawal sampai benar-benar diterima warga",
+          "3": "kami menghargai keberanian pemerintah mengambil tindakan",
+          "4": "kepercayaan mulai tumbuh ketika kebijakan berpihak pada kebutuhan pokok",
+          "5": "massa akan menilai realisasi, bukan hanya pengumuman"
+        }
+      },
+      "successSubjects": {
+        "0": "kesepakatan ini diterima; kami akan mengawal pelaksanaannya",
+        "1": "jalan damai terbuka dan massa akan membubarkan diri dengan tertib"
+      },
+      "riotResponse": "Penolakan ini memicu kerusuhan. Negosiasi gagal.",
+      "walkoutResponse": "Kesabaran kami habis. Perwakilan massa meninggalkan forum.",
+      "events": {
+        "blockade": "Massa memblokade akses menuju pusat pemerintahan.",
+        "clashes": "Bentrok sporadis mulai terjadi di sekitar lokasi aksi.",
+        "riot": "Kerusuhan meluas; fasilitas umum terancam rusak."
+      },
+      "policySubjects": {
+        "tax": "kebijakan pajak",
+        "price": "harga barang pokok",
+        "subsidy": "alokasi subsidi"
+      },
+      "noDetailedChanges": "belum ada perubahan rinci yang dicatat",
+      "policyResponses": {
+        "riot": "Kami mendengar pemerintah mengonfirmasi tuntutan “{demand}”, termasuk {actionSummary}. Namun, kemarahan massa masih memuncak; pengumuman ini belum cukup untuk menghentikan kerusuhan.",
+        "walkout": "Kami mencatat konfirmasi atas “{demand}” terkait {subject} ({actionSummary}), tetapi kesabaran perwakilan sudah habis. Kami meninggalkan forum dan akan menunggu bukti pelaksanaan di lapangan.",
+        "success": "Kami menerima konfirmasi pemerintah atas tuntutan “{demand}”. Perubahan {subject} yang dicatat adalah {actionSummary}. Kami akan menyampaikan kesepakatan ini kepada massa dan mengawal pelaksanaannya.",
+        "ongoing": "Kami mencatat pemerintah mengonfirmasi tuntutan “{demand}”. Untuk {subject}, perubahan yang disampaikan adalah {actionSummary}. Ini langkah yang relevan; kami akan menunggu pelaksanaannya dan meminta perwakilan rakyat ikut mengawasi."
+      }
+    }
   },
   "economicChange": {
     "tax": {
@@ -773,7 +911,274 @@
     "yearOne": "{count} tahun",
     "yearMany": "{count} tahun"
   },
+  "resultModals": {
+    "provinceReferendumInactiveTitle": "Referendum Tidak Lagi Berlangsung",
+    "provinceReferendumInactiveMessage": "Referendum di {target} sudah selesai atau tidak lagi aktif. Tidak ada tindakan yang dilakukan.",
+    "provinceCrackdownTitle": "Massa Dibubarkan dengan Kekerasan",
+    "provinceCrackdownMessage": "{baseMessage} Pasukan membubarkan massa dengan kekerasan: {casualties} korban jiwa tercatat dan ketegangan naik {increase} poin menjadi {tension}/100.{referendumNote}",
+    "provinceCrackdownPendingReferendumNote": " Penindakan ini memperkuat dukungan kemerdekaan dalam referendum yang sedang berlangsung.",
+    "provinceCrackdownStartedReferendumNote": " Ketegangan mencapai 100; referendum kemerdekaan dimulai dan berlangsung hingga {votingEndsAt}.",
+    "diplomaticActionBlockedTitle": "Aksi Diplomatik Diblokir",
+    "diplomaticActionBlockedMessage": "Tawaran dengan {country} tidak dapat diproses selama Perang Bilateral atau Embargo Ekonomi PBB masih aktif.",
+    "embassyOfferIneligibleTitle": "Tawaran Kedutaan Tidak Lagi Memenuhi Syarat",
+    "embassyOfferIneligibleMessage": "Hubungan dengan {country} harus minimal {minimumRelation} untuk menerima tawaran pembangunan Kedutaan.",
+    "embassyAlreadyAvailableTitle": "Kedutaan Sudah Tersedia",
+    "embassyAlreadyAvailableMessage": "Kedutaan dengan {country} sudah aktif atau sedang dibangun, sehingga tawaran yang tertunda tidak lagi diperlukan.",
+    "tradeEmbargoTitle": "Transaksi Diblokir oleh Embargo PBB",
+    "tradeEmbargoMessage": "Perdagangan dengan {country} tidak dapat dilakukan selama embargo ekonomi PBB masih berlaku.",
+    "unknownPartner": "negara terkait",
+    "exportSuccessTitle": "Transaksi Ekspor Berhasil",
+    "exportSuccessMessage": "Berhasil mengekspor {quantity} unit {product} ke {country} senilai +{totalPrice} NEO! Hubungan bilateral meningkat +5 poin.",
+    "importSuccessTitle": "Transaksi Impor Berhasil",
+    "importSuccessMessage": "Berhasil mengimpor {quantity} unit {product} dari {country} senilai -{totalPrice} NEO! Hubungan bilateral meningkat +5 poin.",
+    "rebellionSuppressedTitle": "Pemberontakan Berhasil Ditumpas!",
+    "rebellionSuppressedMessage": "Pasukan pengamanan berhasil dikirim dan meredam pemberontakan. Anggaran terpotong sebesar {cost} NEO, dan Peringkat Presiden Anda naik +2 poin!",
+    "covertInsufficientFundsTitle": "KAS NEGARA TIDAK MENCUKUPI",
+    "covertInsufficientFundsMessage": "Penanganan \"{notificationTitle}\" membutuhkan {cost} NEO, sedangkan kas tersedia {budget} NEO. Aksi tidak diproses; notifikasi tetap menunggu respons.",
+    "covertInsufficientFundsResultTitle": "Kas Negara Tidak Mencukupi",
+    "covertInsufficientFundsResultMessage": "Dibutuhkan {cost} NEO, tersedia {budget} NEO. Agen belum ditangkap dan notifikasi tetap dapat ditangani setelah kas mencukupi.",
+    "covertSpyHandledTitle": "Agen Spionase Ditangkap",
+    "covertSpyHandledMessage": "Agen berhasil ditangkap. Biaya operasi sebesar {cost} NEO telah dibayarkan; dampak spionase tidak diterapkan.",
+    "covertSabotageHandledTitle": "Sabotase Berhasil Ditangani",
+    "covertSabotageHandledMessage": "Kerusakan berhasil ditangani. Biaya operasi sebesar {cost} NEO telah dibayarkan; dampak sabotase tidak diterapkan.",
+    "defenseAttackHandledTitle": "Merespons Serangan Militer",
+    "defenseOperationHandledTitle": "Operasi Pertahanan Berhasil",
+    "defenseHandledMessage": "Operasi penanganan \"{notificationTitle}\" sukses dilaksanakan oleh divisi pertahanan dan intelijen nasional!",
+    "allyHelpRejectedTitle": "Permintaan Bantuan Ditolak",
+    "allyHelpRejectedMessage": "Pemerintah menolak permintaan bantuan militer dari {country}. Aliansi pertahanan tetap berjalan, namun hubungan bilateral menurun sebesar {penalty} poin.",
+    "disasterAidRejectedTitle": "Bantuan Bencana Ditolak",
+    "disasterAidRejectedMessage": "Anda menolak memberikan bantuan untuk penanganan \"{notificationTitle}\". Peringkat Presiden turun 4 poin akibat respons publik yang negatif.",
+    "diplomacyBlockedGenericTitle": "Aksi Diplomatik Diblokir",
+    "diplomacyBlockedGenericMessage": "Aksi diplomatik tidak dapat dilakukan selama Perang Bilateral atau Embargo Ekonomi PBB masih aktif.",
+    "covertInsufficientFundsSender": "Kementerian Keuangan"
+  },
   "dynamicNotifications": {
+    "economicCrisis": {
+      "title": "Krisis Ekonomi: Kas Negara Berubah Negatif",
+      "sender": "Kementerian Keuangan",
+      "message": "Krisis fiskal di {country}: kas negara berubah menjadi negatif ({cash} NEO). Pemerintah perlu memulihkan kondisi fiskal.",
+      "unknownCountry": "negara ini"
+    },
+    "diplomacyActions": {
+      "sender": "Kementerian Luar Negeri {country}",
+      "rejectedOfferSender": "Pemerintah {country}",
+      "ratificationStartedTitle": "Ratifikasi {agreement} Dimulai",
+      "ratificationStartedMessage": "Ratifikasi {agreement} dengan {country} dimulai. Perjalanan diplomatik diperkirakan tiba pada {arrivalDate}.",
+      "agreements": {
+        "defenseAlliance": "Aliansi Pertahanan",
+        "tradeAgreement": "Perjanjian Dagang",
+        "researchContract": "Kontrak Penelitian"
+      },
+      "sanctionsRemovedTitle": "Sanksi Ekonomi Dicabut",
+      "sanctionsRemovedMessage": "Sanksi ekonomi terhadap {country} telah dicabut.",
+      "embassyDestroyedTitle": "Kedutaan Dihancurkan",
+      "embassyDestroyedMessage": "Kedutaan Besar di {country} telah dihancurkan. Hubungan diplomatik turun {relationLoss} poin (penalti {relationPenalty} poin).",
+      "tradeAgreementEndedTitle": "Perjanjian Dagang Diakhiri",
+      "tradeAgreementEndedMessage": "Perjanjian dagang bilateral dengan {country} telah diakhiri.",
+      "nonAggressionRatificationStartedTitle": "Ratifikasi Pakta Non-Agresi Dimulai",
+      "nonAggressionRatificationStartedMessage": "Pakta Non-Agresi dengan {country} sedang diratifikasi. Perjalanan diplomatik diperkirakan tiba pada {arrivalDate}.",
+      "nonAggressionPactEndedTitle": "Pakta Non-Agresi Diakhiri",
+      "nonAggressionPactEndedMessage": "Pakta Non-Agresi dengan {country} telah diakhiri.",
+      "defenseAllianceEndedTitle": "Aliansi Pertahanan Diakhiri",
+      "defenseAllianceEndedMessage": "Aliansi Pertahanan dengan {country} telah diakhiri.",
+      "researchContractEndedTitle": "Kontrak Penelitian Diakhiri",
+      "researchContractEndedMessage": "Kontrak penelitian bersama {country} telah diakhiri.",
+      "allyCalledTitle": "Sekutu Dipanggil",
+      "allyCalledMessage": "Permintaan bantuan sekutu terkait {country} telah dikirim.",
+      "sanctionsAppliedTitle": "Sanksi Ekonomi Diterapkan",
+      "sanctionsAppliedMessage": "Sanksi ekonomi terhadap {country} telah diterapkan. Hubungan bilateral berkurang {relationPenalty} poin.",
+      "tradeOfferRejectedTitle": "Penawaran Perjanjian Dagang Ditolak",
+      "tradeOfferRejectedMessage": "Negara {country} menolak penawaran perjanjian dagang. Peluang penerimaan saat penawaran diajukan adalah {chance}%.",
+      "nonAggressionOfferRejectedTitle": "Penawaran Pakta Non-Agresi Ditolak",
+      "nonAggressionOfferRejectedMessage": "Negara {country} menolak penawaran Pakta Non-Agresi. Peluang penerimaan saat penawaran diajukan adalah {chance}%."
+    },
+    "diplomacyCompletion": {
+      "sender": "Kementerian Luar Negeri",
+      "pactTitle": "Pakta Non-Agresi Resmi Berlaku",
+      "pactMessage": "Masa ratifikasi telah selesai. Pakta Non-Agresi dengan {country} kini resmi berlaku.",
+      "agreementTitle": "{agreement} Resmi Berlaku",
+      "agreementMessage": "Masa ratifikasi telah selesai. {agreement} dengan {country} kini resmi berlaku.",
+      "agreements": {
+        "defenseAlliance": "Aliansi Pertahanan",
+        "tradeAgreement": "Perjanjian Dagang",
+        "researchContract": "Kontrak Penelitian"
+      }
+    },
+    "provinceActions": {
+      "sender": "Pemerintah {country}",
+      "defaultCountryName": "Negara Pemain",
+      "referendumStartedTitle": "REFERENDUM KEMERDEKAAN DIMULAI",
+      "referendumRejectedTitle": "REFERENDUM MENOLAK KEMERDEKAAN",
+      "actionFailedTitle": "❌ {action} GAGAL",
+      "actionSucceededTitle": "🏛️ {action} SELESAI",
+      "actionRecordedTitle": "🏛️ {action} DICATAT",
+      "actionNames": {
+        "beri_kemerdekaan": "Referendum Kemerdekaan",
+        "referendum_ditolak": "Hasil Referendum",
+        "demonstrasi": "Demonstrasi",
+        "pemberontakan": "Pemberontakan",
+        "intimidasi": "Intimidasi",
+        "jarah_provinsi": "Penjarahan",
+        "kirim_bantuan": "Pengiriman Bantuan",
+        "tanamkan_ideologi": "Penanaman Ideologi",
+        "tugaskan_misionaris": "Penugasan Misionaris",
+        "wajibkan_pajak": "Penerapan Pajak"
+      },
+      "genericSucceededMessage": "Aksi di {target} telah dikonfirmasi dan dicatat.",
+      "genericFailedMessage": "Aksi di {target} gagal diproses.",
+      "demonstrationMessage": "Warga {target} menggelar demonstrasi. Ketegangan berada di {tension} dan peluang demonstrasi pada tingkat ini {chance}%.",
+      "referendumStartedMessage": "Ketegangan {target} mencapai 100. Referendum kemerdekaan dimulai dan pemungutan suara berlangsung hingga {votingEndsAt}.",
+      "referendumCrackdownMessage": "Ketegangan {target} mencapai 100. Referendum kemerdekaan dimulai dan pemungutan suara berlangsung hingga {votingEndsAt}. Pasukan membubarkan massa dengan kekerasan: {casualties} korban jiwa tercatat dan ketegangan naik {increase} poin menjadi {tension}/100.",
+      "referendumApprovedMessage": "Referendum selesai: {voteShare}% warga {target} memilih kemerdekaan.",
+      "referendumRejectedMessage": "Referendum selesai: {voteShare}% warga {target} memilih kemerdekaan, sehingga usulan tidak disetujui. Wilayah tetap menjadi provinsi dan ketegangan turun menjadi 70.",
+      "referendumAfterCrackdownMessage": "Setelah pembubaran massa yang menelan korban jiwa, ketegangan {target} mencapai 100. Referendum kemerdekaan dimulai hingga {votingEndsAt}.",
+      "rebellionMessage": "Warga {target} memberontak. Ketegangan meningkat {increase} poin dan kini mencapai {tension}.",
+      "intimidationIncreased": "Intimidasi terhadap {target} berhasil. Ketegangan meningkat {increase} poin.",
+      "intimidationAtMaximum": "Intimidasi terhadap {target} tercatat, tetapi ketegangan sudah maksimum.",
+      "lootingIncreased": "Penjarahan {target} berhasil. Ketegangan meningkat {increase} poin.",
+      "lootingAtMaximum": "Penjarahan {target} tercatat, tetapi ketegangan sudah maksimum.",
+      "aidSent": "Bantuan {category} berupa {item} berhasil dikirim ke {target}. Ketegangan turun {reduction} poin.",
+      "aidAtMinimum": "Bantuan {category} berupa {item} berhasil dikirim ke {target}. Ketegangan tetap 0 karena sudah mencapai minimum.",
+      "ideologyFailed": "Penanaman ideologi di {target} gagal karena ditolak warga. Ketegangan meningkat {increase} poin. Peluang keberhasilan misi ini {chance}%.",
+      "ideologyFailedAtMaximum": "Penanaman ideologi di {target} gagal karena ditolak warga. Ketegangan sudah maksimum. Peluang keberhasilan misi ini {chance}%.",
+      "ideologySucceeded": "Penanaman ideologi berhasil. Ideologi {target} sekarang mengikuti ideologi negara Anda: {ideology}.",
+      "missionaryFailed": "Penugasan misionaris di {target} gagal karena ditolak warga. Ketegangan meningkat {increase} poin. Tingkat keberhasilan misi ini adalah {chance}%.",
+      "missionaryFailedAtMaximum": "Penugasan misionaris di {target} gagal karena ditolak warga. Ketegangan sudah maksimum. Tingkat keberhasilan misi ini adalah {chance}%.",
+      "missionarySucceeded": "Penugasan misionaris berhasil. Agama {target} sekarang mengikuti agama negara Anda: {religion}.",
+      "taxSucceeded": "Pajak berhasil diberlakukan di {target}. Anggaran bertambah {taxRevenue} (3% anggaran provinsi) dan netto kas negara naik {netBalanceIncrease} (3% netto kas positif provinsi)."
+    },
+    "provinceIndependence": {
+      "pbbTitle": "PENDUDUKAN PBB DIAKHIRI",
+      "referendumTitle": "REFERENDUM KEMERDEKAAN DISETUJUI",
+      "restoredTitle": "KEMERDEKAAN PROVINSI DIPULIHKAN",
+      "pbbSender": "Pasukan Gabungan PBB",
+      "pbbMessage": "{target} telah dibebaskan dari pendudukan PBB dan kedaulatannya dipulihkan.",
+      "referendumMessage": "{voteShare}% warga {target} memilih kemerdekaan dan referendum disetujui. Status aneksasi dicabut, statistik wilayah dipulihkan, dan warna peta diperbarui.",
+      "restoredMessage": "{target} telah merdeka. Status aneksasi dicabut, statistik wilayah dipulihkan, dan warna peta diperbarui."
+    },
+    "provinceIndependenceFailure": {
+      "title": "PEMULIHAN KEMERDEKAAN GAGAL",
+      "sender": "Pemerintah {country}",
+      "message": "Kemerdekaan {target} belum diproses: {error}",
+      "unknownError": "Terjadi kesalahan saat memulihkan data wilayah."
+    },
+    "invasionDecision": {
+      "approvedTitle": "RESOLUSI INVASI DISETUJUI, SERANGAN DIBATALKAN",
+      "rejectedTitle": "NEGARA ANGGOTA MENGHORMATI KEPUTUSAN PBB",
+      "approvedMessage": "Resolusi invasi {proposer} terhadap {target} disetujui, tetapi negara tersebut tidak melanjutkan serangan.",
+      "rejectedMessage": "Resolusi invasi {proposer} terhadap {target} ditolak. Negara tersebut mengurungkan niat menyerang setelah peluang pelanggaran tanpa mandat sebesar 25% tidak berhasil.",
+      "sender": "Sekretariat Perserikatan Bangsa-Bangsa"
+    },
+    "icbmAssembly": {
+      "title": "PERAKITAN SELESAI: {count} Rudal ICBM Siap Tempur!",
+      "sender": "Komando Strategis Nuklir Nasional",
+      "message": "KABAR STRATEGIS KENEGARAAN! Perakitan {count} unit Rudal Balistik Antar-Benua (ICBM) milik negara {country} telah rampung dan siap siaga di pangkalan militer! Total stok ICBM aktif: {total} unit.",
+      "effect": "{count} Unit Rudal ICBM Siap Tempur Ditambahkan ke Arsenal"
+    },
+    "espionageRecovery": {
+      "title": "EFEK SPIONASE BERAKHIR",
+      "sender": "Badan Intelijen Negara",
+      "message": "Efek spionase telah pulih. Kekuatan dan HP militer kembali ke nilai normal; jumlah pasukan dan alutsista tetap tidak berubah."
+    },
+    "peacekeeperArrival": {
+      "title": "PASUKAN PERDAMAIAN TIBA",
+      "sender": "Markas Pasukan Perdamaian PBB"
+    },
+    "requestedInvasion": {
+      "defenseSender": "Kementerian Pertahanan",
+      "foreignAffairsSender": "Kementerian Luar Negeri — {attackerCountry}",
+      "alliedDefenseSender": "Kementerian Pertahanan & Sekutu ({attackerCountry})",
+      "sameCountryTitle": "Serangan Sekutu Dibatalkan",
+      "sameCountryMessage": "Serangan dibatalkan karena {attackerCountry} dan {targetCountry} adalah negara yang sama.",
+      "noCityTitle": "📍 Kota Target Belum Dipilih",
+      "noCityMessage": "Permintaan serangan {attackerCountry} terhadap {targetCountry} dibatalkan karena kota target belum dipilih.",
+      "invalidCityTitle": "📍 Kota Target Tidak Valid",
+      "invalidCityMessage": "Serangan {attackerCountry} terhadap {targetCountry} dibatalkan karena {city} sudah tidak dimiliki negara target atau tidak tersedia pada data peta. Pilih kota target yang masih valid.",
+      "targetCapturedTitle": "⚔️ Permintaan Serangan Dibatalkan",
+      "targetCapturedMessage": "Permintaan serangan terhadap {targetCountry} dibatalkan karena kota {city} sudah dikuasai negara lain.",
+      "attackerGoneTitle": "⚔️ Permintaan Serangan Dibatalkan",
+      "attackerGoneMessage": "Permintaan serangan dibatalkan karena {attackerCountry} tidak lagi memiliki wilayah untuk melancarkan operasi.",
+      "declinedTitle": "📩 Permintaan Serangan Ditolak",
+      "declinedMessage": "{attackerCountry} menolak permintaan serangan terhadap {targetCountry}. Peluang persetujuan dari tawaran {amount} NEO adalah {chance}%.",
+      "warBanTitle": "🕊️ Serangan Dibatalkan oleh Resolusi PBB",
+      "warBanMessage": "Rencana serangan {attackerCountry} terhadap {targetCountry} diblokir karena larangan perang global masih berlaku.",
+      "selfAttackTitle": "Serangan Dibatalkan",
+      "selfAttackMessage": "Serangan dibatalkan karena {targetCountry} adalah negara Anda sendiri.",
+      "acceptedTitle": "⚔️ Operasi Serangan Sekutu Diluncurkan",
+      "acceptedMessage": "Permintaan serangan diterima! Angkatan Bersenjata {attackerCountry} sedang bergerak menuju {targetCountry} setelah menerima tawaran {amount} NEO. Peluang persetujuan: {chance}%."
+    },
+    "militaryOperations": {
+      "retreatTitle": "🏳️ PASUKAN DITARIK MUNDUR",
+      "retreatSender": "Markas Besar Angkatan Bersenjata ({attacker})",
+      "retreatMessage": "Operasi agresi terhadap {target} disudahi. Pasukan ditarik mundur ke markas utama tanpa aneksasi wilayah."
+    },
+    "coup": {
+      "sender": "Komando Operasi Rahasia",
+      "failedTitle": "Operasi Kudeta Gagal",
+      "failedMessages": {
+        "missingData": "Data negara atau ideologi tidak lengkap; kudeta tidak dijalankan.",
+        "selfTarget": "Kudeta terhadap negara sendiri tidak dapat dilakukan.",
+        "updateUnavailable": "Pembaruan data negara tidak tersedia; kudeta tidak dijalankan.",
+        "intercepted": "Operasi kudeta di {target} digagalkan aparat keamanan dan kontra-intelijen setempat (peluang: {chance}%). Hubungan diplomatik merosot tajam.",
+        "saveFailed": "Status negara target tidak dapat disimpan ke simulasi."
+      },
+      "successTitle": "Operasi Kudeta Berhasil",
+      "successMessage": "Operasi kudeta di {target} berhasil. Negara target menjadi boneka dan hubungan diplomatik meningkat {relationIncrease} poin."
+    },
+    "icbmImpact": {
+      "attackerTitle": "💥 DAMPAK HANTAMAN NUKLIR ICBM!",
+      "attackerSender": "Pusat Komando Strategis Nuklir",
+      "attackerMessage": "Hulu ledak ICBM kita berhasil menghancurkan infrastruktur pertahanan dan memangkas 30% kekuatan militer {country}!",
+      "defenderTitle": "☢️ KERUSAKAN MILITER AKIBAT HANTAMAN ICBM!",
+      "defenderSender": "Markas Besar Angkatan Bersenjata",
+      "defenderMessage": "PERINGATAN DARURAT! Ledakan hulu ledak ICBM musuh ({country}) meluluhlantakkan pangkalan militer kita. Negara kehilangan 15% kekuatan militer pertahanan nasional!",
+      "retaliationTitle": "🚨 SERANGAN BALASAN ICBM DILUNCURKAN!",
+      "retaliationSender": "Kementerian Pertahanan & Radar Dini Nasional",
+      "retaliationMessage": "PERINGATAN DARURAT NUKLIR! {attacker} tidak tinggal diam setelah diserang. Mereka mendeteksi peluncuran dan langsung membalas meluncurkan rudal balistik ICBM strategis menuju ibu kota {target}!",
+      "conventionalRetaliationTitle": "⚔️ SERANGAN BALASAN: OPERASI INVASI DILUNCURKAN!",
+      "conventionalRetaliationSender": "Markas Besar Intelijen Militer",
+      "conventionalRetaliationMessage": "DARURAT PERANG! Merespons agresi rudal ICBM kita, angkatan bersenjata {attacker} memobilisasi seluruh armada darat, laut, dan udara untuk melancarkan serangan invasi militer balasan ke {target}!"
+    },
+    "unapprovedInvasion": {
+      "organizationTitle": "🚫 KEANGGOTAAN ORGANISASI INTERNASIONAL DICABUT",
+      "sender": "Sekretariat Perserikatan Bangsa-Bangsa & Komunitas Global",
+      "organizationMessage": "{attacker} dikeluarkan dari organisasi internasional karena melancarkan invasi militer terhadap {target} tanpa mandat Resolusi Invasi PBB.",
+      "councilTitle": "🏛️ KURSI ANGGOTA TIDAK TETAP DK PBB DICABUT",
+      "councilSender": "Presidensi Dewan Keamanan PBB",
+      "councilMessage": "Status {attacker} sebagai Anggota Tidak Tetap Dewan Keamanan PBB dicabut akibat melancarkan agresi militer ilegal terhadap {target} tanpa mandat resolusi PBB. Hak suara istimewa dan pengaruh di DK PBB dibatalkan!",
+      "sanctionsTitle": "💥 KECAMAN INTERNASIONAL & SANKSI BERTUBI-TUBI",
+      "sanctionsSender": "Kementerian Luar Negeri & Komunitas Internasional",
+      "sanctionsMessage": "{attacker} dijatuhi sanksi dan kecaman komunitas global karena memaksakan agresi militer terhadap {target} tanpa mandat PBB. Hubungan diplomatik memburuk di {affectedCountries} negara lain.",
+      "sanctionNoticeTitle": "⚠️ INVASI TANPA RESOLUSI DEWAN KEAMANAN PBB",
+      "sanctionNoticeSender": "Sekretariat Perserikatan Bangsa-Bangsa",
+      "sanctionNoticeMessage": "{attacker} menyerang {target} tanpa mandat Resolusi Invasi PBB yang disetujui dan masih berlaku untuk target tersebut. {sanction} diajukan ke {group}; sanksi hanya berlaku jika resolusi disetujui.",
+      "sanctionTypes": {
+        "arms_embargo": "Embargo Penjualan Senjata",
+        "economic_embargo": "Embargo Ekonomi",
+        "economic": "Blokade Ekonomi",
+        "naval": "Blokade Laut",
+        "full": "Blokade Penuh",
+        "military": "Invasi Militer"
+      },
+      "sanctionGroups": {
+        "generalAssembly": "Sidang Umum PBB",
+        "securityCouncil": "Dewan Keamanan PBB"
+      }
+    },
+    "securityCouncilElection": {
+      "sender": "Sekretariat Majelis Umum Perserikatan Bangsa-Bangsa",
+      "dataTitle": "⚠️ DATA PEMILIHAN DK PBB BELUM LENGKAP",
+      "dataMessage": "Agenda pemilihan tahunan memerlukan profil untuk seluruh 193 negara anggota. Saat ini tersedia {profiledVoters} profil yang cocok; pemungutan suara belum dapat diproses.",
+      "delayedTitle": "⚠️ AGENDA PEMILIHAN DK PBB TERTUNDA",
+      "delayedMessage": "Tahapan agenda pemilihan Dewan Keamanan PBB belum dapat diproses.",
+      "loadFailedTitle": "⚠️ JADWAL PEMILIHAN DK PBB GAGAL DIMUAT",
+      "loadFailedMessage": "Data negara gagal dimuat sehingga agenda pemilihan bulan Juni belum dapat diproses."
+    },
+    "embassyCompletion": {
+      "title": "Pembangunan Kedutaan Selesai",
+      "sender": "Kementerian Luar Negeri",
+      "message": "Kedutaan Besar di {target} telah selesai dibangun dan kini aktif."
+    },
     "militaryAidLate": {
       "title": "Bantuan Militer Tidak Sempat Bergabung",
       "sender": "Kementerian Pertahanan",
@@ -809,7 +1214,8 @@
     "aidDelivery": {
       "title": "Bantuan Sekutu Tiba",
       "sender": "Kementerian Luar Negeri {country}",
-      "message": "Konvoi bantuan dari {country} tiba: {amount} {resource} telah ditambahkan ke inventaris nasional."
+      "message": "Konvoi bantuan dari {country} tiba: {amount} {resource} telah ditambahkan ke inventaris nasional.",
+      "defaultCountryName": "Sekutu"
     },
     "playerLoot": {
       "title": "OPERASI PENJARAHAN BERHASIL",
@@ -1009,6 +1415,24 @@
         "title": " Peringatan Defisit Populasi",
         "sender": "Kementerian Dalam Negeri",
         "message": "Populasi {country} menurun bersih sebanyak {dailyLoss} jiwa per hari. Jika kondisi berlanjut, penurunan diperkirakan mencapai {monthlyLoss} jiwa dalam 30 hari. Tinjau kebijakan pangan, hunian, dan layanan kesehatan."
+      }
+    },
+    "populationCrisis": {
+      "title": "{status}",
+      "sender": "Kementerian Kependudukan",
+      "message": "{factor} memburuk ke Tier {tier}. Pertumbuhan bersih: {netGrowth} jiwa/hari.",
+      "status": {
+        "nationalCrisis": "KRISIS NASIONAL",
+        "foodCrisis": "KRISIS PANGAN",
+        "demographicPressure": "TEKANAN DEMOGRAFI",
+        "needsAttention": "PERLU PERHATIAN",
+        "stable": "STABIL"
+      },
+      "factor": {
+        "pangan": "Krisis pangan",
+        "hunian": "Krisis hunian",
+        "overpopulasi": "Overpopulasi",
+        "kesehatan": "Krisis kesehatan"
       }
     },
     "cabinet": {

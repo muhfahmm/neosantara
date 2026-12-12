@@ -34,7 +34,7 @@ export default function MenuBubarkanMassaModal({
  onSelectOption,
  currentBudget = 100_000_000,
 }: MenuBubarkanMassaModalProps) {
- const { t } = useLanguage();
+ const { t, language } = useLanguage();
  const [selectedId, setSelectedId] = useState<OpsiBubarkanMassa>('brimob');
 
  if (typeof window === 'undefined' || !isOpen) return null;
@@ -59,7 +59,7 @@ export default function MenuBubarkanMassaModal({
  actions={
  <div className="text-right">
  <span className="block text-[9px] font-black uppercase tracking-widest text-rose-300">{t('side_inbox.demo.disperseModalTitle')}</span>
- <span className="text-[10px] text-slate-400 font-bold">{t('side_inbox.demo.treasuryBalance')}: <strong className="text-emerald-400">{currentBudget.toLocaleString('id-ID')} NEO</strong></span>
+ <span className="text-[10px] text-slate-400 font-bold">{t('side_inbox.demo.treasuryBalance')}: <strong className="text-emerald-400">{currentBudget.toLocaleString(language)} NEO</strong></span>
  </div>
  }
  />
@@ -104,7 +104,7 @@ export default function MenuBubarkanMassaModal({
  ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-400' 
  : 'bg-rose-950/60 border-rose-500/40 text-rose-400'
  }`}>
- {option.cost.toLocaleString('id-ID')} NEO
+ {option.cost.toLocaleString(language)} NEO
  </span>
  </div>
  <p className="text-[10px] text-slate-400 truncate mt-0.5 font-medium">
@@ -154,7 +154,7 @@ export default function MenuBubarkanMassaModal({
  <Coins className="w-4 h-4 text-amber-400" /> {t('side_inbox.demo.operationCost')}:
  </span>
  <span className={`font-black ${isBudgetSufficient ? 'text-emerald-400' : 'text-rose-400'}`}>
- {currentSelected.cost.toLocaleString('id-ID')} NEO
+ {currentSelected.cost.toLocaleString(language)} NEO
  </span>
  </div>
 

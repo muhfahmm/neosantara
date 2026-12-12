@@ -13,6 +13,8 @@ interface SubsidiChangeNotificationProps {
 export default function SubsidiChangeNotificationCard({ notification, onAccept, onReject }: SubsidiChangeNotificationProps) {
  const { t } = useLanguage();
  const isSubsidized = notification.isSubsidized;
+ const subsidyNameKey = notification.messageParamKeys?.subsidyName;
+ const subsidyName = subsidyNameKey ? t(subsidyNameKey) : notification.subsidyName;
 
  return (
  <div className={`border-l-4 ${isSubsidized ? 'bg-root-modal-positive-bg border-root-modal-positive' : 'bg-root-modal-negative-bg border-root-modal-negative'} p-4 sm:p-5 rounded-r-2xl shadow-lg flex gap-4 items-start select-none relative overflow-hidden transition-all border ${isSubsidized ? 'border-root-modal-positive-border' : 'border-root-modal-negative/30'}`}>
@@ -39,7 +41,7 @@ export default function SubsidiChangeNotificationCard({ notification, onAccept, 
  </p>
 
  <div className="bg-root-canvas border border-root-border rounded-xl p-2.5 text-xs text-root-body font-bold flex items-center justify-between">
- <span>{t('game.notification.subsidyProgram')}: {notification.subsidyName}</span>
+ <span>{t('game.notification.subsidyProgram')}: {subsidyName}</span>
  <span className={isSubsidized ? 'text-root-modal-positive font-black' : 'text-root-modal-negative font-black'}>
  {t('game.notification.subsidyStatus')}: {t(isSubsidized ? 'game.notification.active' : 'game.notification.inactive')}
  </span>

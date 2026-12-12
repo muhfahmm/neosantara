@@ -1,4 +1,5 @@
 import { fetchWithFirebaseAuth } from '@/lib/firebaseClient';
+import type { ApiErrorResponse } from '@/lib/apiErrors';
 
 export interface GameSaveRecord {
     id: number;
@@ -14,13 +15,13 @@ export interface GameSaveRecord {
 export async function fetchGameSaves(): Promise<GameSaveRecord[]> {
     const response = await fetchWithFirebaseAuth('/api/game-save');
     if (!response.ok) {
-        const errorData = await response.json().catch(() => null);
-        throw new Error(errorData?.error || 'Gagal memuat save file');
+        const errorData = await response.json().catch(() => null) as ApiErrorResponse | null;
+        throw new Error(errorData?.errorCode || errorData?.error || 'SAVE_LIST_REQUEST_FAILED');
     }
 
     const data: unknown = await response.json();
     if (!Array.isArray(data)) {
-        throw new Error('Respons daftar save tidak valid.');
+        throw new Error('INVALID_SAVE_LIST_RESPONSE');
     }
     return data as GameSaveRecord[];
 }
@@ -35,7 +36,7 @@ export async function saveGameToDatabase(payload: Record<string, unknown>): Prom
     });
 
     if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.error || 'Gagal menyimpan permainan');
+        const errorData = await response.json() as ApiErrorResponse;
+        throw new Error(errorData.errorCode || errorData.error || 'SAVE_REQUEST_FAILED');
     }
 }

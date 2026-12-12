@@ -34,6 +34,10 @@ import { calculateSubsidySatisfaction } from "@/app/logic/kepuasanCalculator";
 import { calculateEconomicPopulationImpact } from "@/app/logic/economic_logic/economicPopulationImpact";
 import { markMissionAsClaimable } from "@/app/page/menus/mission/missionModals";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import {
+  getSubsidyLocalizedValues,
+  getSubsidyNameTranslationKey,
+} from "./subsidyTranslations";
 
 interface ModalProps {
   isOpen: boolean;
@@ -80,12 +84,14 @@ export default function SubsidiModal({ isOpen, onClose, countryDetail, setCountr
 
   const toggleSubsidy = (id: string) => {
     let toggledItemName = "";
+    let toggledItemNameKey: string | undefined;
     let nextStatus = false;
     let toggledItemCategory = "";
 
     const nextItems = subsidyItems.map((item) => {
       if (item.id === id) {
-        toggledItemName = item.name;
+        toggledItemName = getSubsidyLocalizedValues(item, t).name;
+        toggledItemNameKey = getSubsidyNameTranslationKey(item.id);
         toggledItemCategory = item.category; // Simpan kategori
         nextStatus = !item.isSubsidized;
         return { ...item, isSubsidized: !item.isSubsidized };
@@ -99,7 +105,9 @@ export default function SubsidiModal({ isOpen, onClose, countryDetail, setCountr
 
     if (setCountryDetail) {
       const dateStr = getCurrentGameDateString();
-      const notif = toggledItemName ? generateSubsidiChangeNotification(toggledItemName, nextStatus, dateStr) : null;
+      const notif = toggledItemName
+        ? generateSubsidiChangeNotification(toggledItemName, nextStatus, dateStr, toggledItemNameKey)
+        : null;
       const subsidyStatesRecord: Record<string, boolean> = {};
       nextItems.forEach((item) => {
         subsidyStatesRecord[item.id] = item.isSubsidized;
@@ -120,13 +128,13 @@ export default function SubsidiModal({ isOpen, onClose, countryDetail, setCountr
         if (isCriticalSubsidy) {
           // Peluang Demo Sangat Tinggi (90%) untuk kebutuhan pokok
           if (Math.random() < 0.90) {
-            const demoNotif = generateDemonstrasiSubsidiNotification(toggledItemName, dateStr, countryPop, true);
+            const demoNotif = generateDemonstrasiSubsidiNotification(toggledItemName, dateStr, countryPop, true, toggledItemNameKey);
             newNotifs.unshift(demoNotif);
           }
         } else if (summary.totalApprovalBonus <= 0) {
           // Logika lama: Jika bukan krusial, tapi total approval udah 0
           if (Math.random() < 0.70) {
-            const demoNotif = generateDemonstrasiSubsidiNotification(toggledItemName, dateStr, countryPop, false);
+            const demoNotif = generateDemonstrasiSubsidiNotification(toggledItemName, dateStr, countryPop, false, toggledItemNameKey);
             newNotifs.unshift(demoNotif);
           }
         }
@@ -183,13 +191,30 @@ export default function SubsidiModal({ isOpen, onClose, countryDetail, setCountr
         const notifications: (
           | ReturnType<typeof generateSubsidiChangeNotification>
           | ReturnType<typeof generateDemonstrasiSubsidiNotification>
-        )[] = [generateSubsidiChangeNotification(item.name, item.isSubsidized, dateStr)];
+        )[] = [generateSubsidiChangeNotification(
+          getSubsidyLocalizedValues(item, t).name,
+          item.isSubsidized,
+          dateStr,
+          getSubsidyNameTranslationKey(item.id),
+        )];
         const isCriticalSubsidy = ["Pangan", "Energi", "Pendidikan & Kesehatan"].includes(item.category)
           || item.id.includes("beras") || item.id.includes("bbm");
         if (!item.isSubsidized && isCriticalSubsidy && Math.random() < 0.9) {
-          notifications.unshift(generateDemonstrasiSubsidiNotification(item.name, dateStr, countryPop, true));
+          notifications.unshift(generateDemonstrasiSubsidiNotification(
+            getSubsidyLocalizedValues(item, t).name,
+            dateStr,
+            countryPop,
+            true,
+            getSubsidyNameTranslationKey(item.id),
+          ));
         } else if (!item.isSubsidized && !isCriticalSubsidy && summary.totalApprovalBonus <= 0 && Math.random() < 0.7) {
-          notifications.unshift(generateDemonstrasiSubsidiNotification(item.name, dateStr, countryPop, false));
+          notifications.unshift(generateDemonstrasiSubsidiNotification(
+            getSubsidyLocalizedValues(item, t).name,
+            dateStr,
+            countryPop,
+            false,
+            getSubsidyNameTranslationKey(item.id),
+          ));
         }
         return notifications;
       });
@@ -207,7 +232,12 @@ export default function SubsidiModal({ isOpen, onClose, countryDetail, setCountr
     const initialItems = resolveSubsidyItemsForCountry(countryDetail);
     const changes = subsidyItems
       .filter(item => initialItems.find(initial => initial.id === item.id)?.isSubsidized !== item.isSubsidized)
-      .map(item => `${item.name}: ${item.isSubsidized ? "subsidi dipulihkan/diaktifkan" : "subsidi dicabut"}`);
+      .map((item) => t(
+        item.isSubsidized
+          ? "navigation_economy_purchasing_power.subsidy.changes.reinstated"
+          : "navigation_economy_purchasing_power.subsidy.changes.revoked",
+        { name: getSubsidyLocalizedValues(item, t).name },
+      ));
     onConfirmChanges?.(changes);
     onClose();
   };

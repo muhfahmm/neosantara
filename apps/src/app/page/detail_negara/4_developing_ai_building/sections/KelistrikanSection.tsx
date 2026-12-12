@@ -29,17 +29,16 @@ interface KelistrikanSectionProps {
   metadata: Record<string, any>;
 }
 
-const formatNumber = (val: unknown): string => {
-  const num = Number(val ?? 0);
-  return Number.isFinite(num) ? num.toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "0";
-};
-
 export default function KelistrikanSection({
   countryDetail,
   metadata,
 }: KelistrikanSectionProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
+  const formatNumber = (val: unknown): string => {
+    const num = Number(val ?? 0);
+    return Number.isFinite(num) ? num.toLocaleString(language, { maximumFractionDigits: 2 }) : "0";
+  };
   const production = useMemo(
     () => {
       const calculation = calculateActualElectricityProduction(countryDetail, metadata);
@@ -59,7 +58,6 @@ export default function KelistrikanSection({
       return {
         key,
         label: bMeta?.label || key.replace(/_/g, " ").toUpperCase(),
-        desc: bMeta?.desc || "Pembangkit energi listrik nasional.",
         count,
         unitProduction: unitProd * plantProduction.bonusMultiplier,
         totalProduction: plantProduction.actual,
@@ -99,8 +97,8 @@ export default function KelistrikanSection({
 
   const populationMillions = useMemo(() => {
     const pop = Number(countryDetail?.jumlah_penduduk) || 0;
-    return (pop / 1_000_000).toLocaleString("id-ID", { maximumFractionDigits: 2 });
-  }, [countryDetail]);
+    return (pop / 1_000_000).toLocaleString(language, { maximumFractionDigits: 2 });
+  }, [countryDetail, language]);
 
   return (
     <div className="space-y-4">
@@ -156,7 +154,9 @@ export default function KelistrikanSection({
               {formatNumber(totalProductionMW)} <span className="text-sm font-bold text-emerald-300">MW</span>
             </p>
             <p className="text-[10px] text-[#8AB0A8] mt-2 font-medium">
-              Dari {powerSources.filter((s) => s.count > 0).length} varian pembangkit energi
+              {t("detail_negara_ai.building.kelistrikan.plantVarietyCount", {
+                count: powerSources.filter((s) => s.count > 0).length.toLocaleString(language),
+              })}
             </p>
           </div>
         </div>
@@ -168,10 +168,10 @@ export default function KelistrikanSection({
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-[10px] font-black uppercase tracking-widest text-rose-400 flex items-center gap-1.5">
-              <TrendingDown className="w-3.5 h-3.5" /> Konsumsi Terestimasi
+              <TrendingDown className="w-3.5 h-3.5" /> {t("detail_negara_ai.building.kelistrikan.estimatedConsumption")}
             </span>
             <span className="text-[9px] font-bold text-rose-300 group-hover:underline flex items-center gap-0.5">
-              Lihat Detail <ChevronRight className="w-3 h-3" />
+              {t("detail_negara_ai.building.kelistrikan.viewDetails")} <ChevronRight className="w-3 h-3" />
             </span>
           </div>
           <div>
@@ -179,7 +179,7 @@ export default function KelistrikanSection({
               {formatNumber(estimatedConsumptionMW)} <span className="text-sm font-bold text-rose-300">MW</span>
             </p>
             <p className="text-[10px] text-[#8AB0A8] mt-2 font-medium">
-              Beban total sektor sipil, industri, hunian & militer
+              {t("detail_negara_ai.building.kelistrikan.estimatedConsumptionDescription")}
             </p>
           </div>
         </div>
@@ -196,7 +196,7 @@ export default function KelistrikanSection({
         >
           <div className="flex items-center justify-between mb-2">
             <span className="text-[10px] font-black uppercase tracking-widest flex items-center gap-1.5">
-              <BatteryCharging className="w-3.5 h-3.5" /> Neraca Daya Nasional
+              <BatteryCharging className="w-3.5 h-3.5" /> {t("detail_negara_ai.building.kelistrikan.electricityBalance")}
             </span>
             <span
               className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
@@ -205,7 +205,9 @@ export default function KelistrikanSection({
                   : "bg-rose-500/20 text-rose-300 animate-pulse"
               }`}
             >
-              {balanceMW >= 0 ? "Surplus Daya" : "Defisit Listrik"}
+              {balanceMW >= 0
+                ? t("detail_negara_ai.building.kelistrikan.surplusCapacity")
+                : t("detail_negara_ai.building.kelistrikan.deficitRisk")}
             </span>
           </div>
           <div>
@@ -352,7 +354,9 @@ export default function KelistrikanSection({
                     <p className="text-[9px] text-root-subtle">
                       {plant.fuelShortage
                         ? t("detail_negara_ai.building.kelistrikan.fuelShortageWarning")
-                        : `${plant.count} unit aktif × ${formatNumber(plant.unitProduction)} MW`}
+                        : `${t("detail_negara_ai.building.kelistrikan.unitsActiveCount", {
+                            count: plant.count.toLocaleString(language),
+                          })} × ${formatNumber(plant.unitProduction)} MW`}
                     </p>
                   </div>
                   <div className="text-right shrink-0">

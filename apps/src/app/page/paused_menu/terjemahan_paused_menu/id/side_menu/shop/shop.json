@@ -56,6 +56,100 @@
     "flashSaleActive": "Flash Sale Harian Aktif",
     "autoDiscountSchedule": "Jadwal Diskon Otomatis (WIB)"
   },
+  "promos": {
+    "matchingDate": "Promo Tanggal Kembar {day}.{month}",
+    "megaSale": "Mega Sale Tanggal Kembar {day}.{month}",
+    "payday": "Promo Gajian Bulanan",
+    "nextMatchingDate": "Tanggal Kembar {month}.{month} (Diskon {percent}%)",
+    "discount": "DISKON {percent}%",
+    "activeLine": "{label} sedang berlangsung!",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "Promo Berikutnya: {label}",
+    "extra": "TAMBAHAN {badge}",
+    "flashSale": "FLASH SALE"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "Gagal menyalin ke clipboard.",
+      "checkoutFailed": "Gagal membuat transaksi pembayaran.",
+      "loginRequired": "Silakan login Google terlebih dahulu untuk melakukan top up."
+    },
+    "playStoreMessage": "Pembelian di aplikasi Google Play menggunakan Google Play Billing.",
+    "backToShop": "Kembali ke Toko",
+    "confirmTopUp": "KONFIRMASI TOP UP",
+    "successTitle": "Pembayaran Berhasil!",
+    "expiredTitle": "Pembayaran Kedaluwarsa",
+    "failedTitle": "Pembayaran Gagal / Dibatalkan",
+    "successMessage": "Saldo {amount} {unit} telah masuk ke dompet akun Anda.",
+    "failedMessage": "Transaksi tidak selesai. Anda dapat membuat pesanan pembayaran baru kapan saja.",
+    "createNewOrder": "Buat Pesanan Baru",
+    "back": "Kembali",
+    "timeRemaining": "Sisa waktu {countdown}",
+    "scanQris": "Scan Kode QRIS",
+    "qrisAlt": "Kode QRIS Pembayaran",
+    "qrPreviewUnavailable": "Pratinjau QR belum termuat. Klik tombol Buka QR di bawah.",
+    "copied": "Tersalin",
+    "copyQr": "Salin QR",
+    "openOrSaveQr": "Buka / Simpan QR",
+    "virtualAccount": "Virtual Account {bank}",
+    "copy": "Salin",
+    "transferInstructions": "Transfer tepat sebesar {amount} melalui Mobile Banking atau ATM {bank}.",
+    "ewalletQrAlt": "Kode QR dompet digital",
+    "openPaymentApp": "Buka Aplikasi {app}",
+    "totalUnits": "Total {amount} {unit}",
+    "totalPayment": "Total Pembayaran",
+    "orderId": "ID Pesanan",
+    "copyOrderId": "Salin ID Pesanan",
+    "paymentInstructionsTitle": "Cara Bayar:",
+    "paymentInstructionSteps": {
+      "amount": "Selesaikan pembayaran sesuai nominal di atas.",
+      "confirmation": "Saldo otomatis masuk setelah Midtrans mengonfirmasi.",
+      "checkStatus": "Klik {action} jika sudah membayar."
+    },
+    "checkPaymentStatus": "Cek Status Pembayaran",
+    "checkingStatus": "Memeriksa Status...",
+    "statusAutoRefresh": "Status diperbarui otomatis setiap {seconds} detik",
+    "chooseAnotherPackage": "Pilih Paket Lain",
+    "step": "Langkah {current} / {total}",
+    "bonusAmount": "+{amount} Bonus",
+    "total": "Total",
+    "choosePaymentMethod": "Pilih Metode Pembayaran",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "Semua E-Wallet & M-Banking"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "Bayar lewat aplikasi GoPay"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "Bayar lewat ShopeePay"
+      },
+      "bankTransfer": {
+        "label": "Virtual Account",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "Pilih Bank Virtual Account",
+    "processingPayment": "Memproses Pembayaran...",
+    "payNow": "Bayar Sekarang • {amount}",
+    "secureProcessing": "Diproses aman melalui Midtrans Core API"
+  },
+  "walletClaim": {
+    "invalidAmount": "Masukkan jumlah NEO yang valid.",
+    "exceedsBalance": "Jumlah melebihi saldo NEO di Dompet Akun.",
+    "success": "{amount} NEO berhasil dicairkan ke Kas Negara. Jangan lupa simpan sesi game Anda.",
+    "failed": "Gagal mencairkan NEO.",
+    "cancel": "Batal",
+    "open": "Cairkan ke Kas Negara",
+    "warning": "Peringatan: NEO yang dicairkan akan masuk ke Kas Negara sesi ini dan akan hilang jika Anda memulai New Game tanpa menyimpan sesi.",
+    "amountPlaceholder": "Jumlah NEO",
+    "all": "Semua",
+    "processing": "Mencairkan...",
+    "confirm": "Konfirmasi Cairkan"
+  },
   "premiumCatalog": {
     "un_permanent_seat": {
       "title": "Duduki Dewan Keamanan Tetap PBB",
@@ -99,6 +193,25 @@
       "description": "Mempercepat waktu pembangunan seluruh bangunan umum, fasilitas produksi, serta infrastruktur & unit militer sebesar 2x lipat (-50% durasi).",
       "badge": "FAVORIT"
     }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "PENAWARAN SPESIAL TERBATAS",
+      "confirmTitle": "KONFIRMASI PENAWARAN SPESIAL",
+      "gemsBadge": "Penawaran Khusus Gems",
+      "neoBadge": "Penawaran Khusus Koin NEO",
+      "description": "Tawaran eksklusif ini hanya muncul sesekali saat Anda melanjutkan sesi permainan.",
+      "later": "Nanti Saja",
+      "accept": "Ambil Tawaran"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "Penawaran Spesial 10.000 Gems", "subtitle": "Paket Kilat Eksklusif Load Game", "saveBadge": "HEMAT 33%"},
+    "offer_gem_15k": {"title": "Penawaran Spesial 15.000 Gems", "subtitle": "Paket Strategis Eksklusif Load Game", "saveBadge": "HEMAT 35%"},
+    "offer_gem_20k": {"title": "Penawaran Spesial 20.000 Gems", "subtitle": "Paket Sultan Eksklusif Load Game", "saveBadge": "HEMAT 37%"},
+    "offer_neo_50m": {"title": "Penawaran Spesial 50 Juta NEO", "subtitle": "Suntikan Dana Darurat Kas Negara", "saveBadge": "HEMAT 38%"},
+    "offer_neo_75m": {"title": "Penawaran Spesial 75 Juta NEO", "subtitle": "Ekspansi Ekonomi & Infrastruktur Besar", "saveBadge": "HEMAT 39%"},
+    "offer_neo_100m": {"title": "Penawaran Spesial 100 Juta NEO", "subtitle": "Cadangan Devisa Superpower Nasional", "saveBadge": "HEMAT 42%"}
   },
   "discountCatalog": {
     "discount_neo_starter": {

@@ -10,6 +10,18 @@
     "populasi": "POPULASI",
     "fpsMonitor": "FPS MONITOR"
   },
+  "fpsDetails": {
+    "title": "Detail Performa Peta",
+    "copyLog": "Salin Log",
+    "renderTime": "Waktu Render",
+    "longTasks": "Tugas Panjang JavaScript",
+    "cityLabels": "Label Kota",
+    "filledPolygons": "Poligon Diisi",
+    "zoomScale": "Skala Zoom",
+    "canvas": "Canvas (Lebar × Tinggi @ DPR)",
+    "cameraEvents": "Peristiwa Kamera",
+    "perSecond": "per detik"
+  },
   "tooltips": {
     "gems": "Klik untuk membuka Toko Gems",
     "gemsTitle": "Saldo Gems Pemain",

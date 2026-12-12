@@ -101,6 +101,9 @@ export default function ProvinsiActionGrid({
     if (!selectedAction) return;
     let actionSucceeded = true;
     let actionMessage: string | undefined;
+    let actionMessageKey: string | undefined;
+    let actionMessageParams: Record<string, string | number> | undefined;
+    let actionMessageParamKeys: Record<string, string> | undefined;
     let successChance: number | undefined;
     try {
       const result = await selectedAction.onConfirm?.({
@@ -128,7 +131,17 @@ export default function ProvinsiActionGrid({
         actionMessage = result;
       } else {
         actionSucceeded = result.succeeded;
-        actionMessage = result.message;
+        actionMessageKey = result.messageKey;
+        actionMessageParams = result.messageParams;
+        actionMessageParamKeys = result.messageParamKeys;
+        actionMessage = actionMessageKey
+          ? t(actionMessageKey, {
+              ...actionMessageParams,
+              ...Object.fromEntries(
+                Object.entries(actionMessageParamKeys ?? {}).map(([name, key]) => [name, t(key)])
+              ),
+            })
+          : result.message;
         successChance = result.successChance;
       }
     } catch (error) {
@@ -152,6 +165,9 @@ export default function ProvinsiActionGrid({
       playerCountry: String(playerCountryDetail?.country || playerCountryDetail?.nama_negara || playerCountryDetail?.country_name || ''),
       actionSucceeded,
       actionMessage,
+      actionMessageKey,
+      actionMessageParams,
+      actionMessageParamKeys,
       successChance
     };
     window.dispatchEvent(new CustomEvent(PROVINCE_ACTION_EVENT, { detail }));

@@ -426,17 +426,6 @@ function ensureLanguageDictionaryLoaded(code: LanguageCode): Promise<LanguageDic
   return loadPromise;
 }
 
-// Inisialisasi awal saat bundle pertama kali dieksekusi di browser:
-// Langsung mulai preload kamus bahasa yang tersimpan di localStorage sebelum React selesai mount
-if (typeof window !== 'undefined') {
-  try {
-    const initialLang = readStoredLanguage();
-    if (initialLang && initialLang !== 'id') {
-      ensureLanguageDictionaryLoaded(initialLang).catch(() => {});
-    }
-  } catch {}
-}
-
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const language = useSyncExternalStore(
     subscribeToLanguageChange,
@@ -531,38 +520,20 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         }
       }
 
-      // 2. Fallback hierarki: ke bahasa Inggris (en) jika tersedia dan bukan bahasa aktif
-      if (language !== 'en') {
-        const enDict = dictionaries['en'];
-        if (enDict && enDict[ns]) {
-          const enFound = resolveNestedValue(enDict[ns] as Record<string, unknown>, keyPath);
-          if (enFound !== undefined && enFound.trim() !== '') {
-            return interpolate(enFound, params);
-          }
+      const idDict = ID_DICTIONARY[ns];
+      if (idDict) {
+        const fallbackValue = resolveNestedValue(idDict as Record<string, unknown>, keyPath);
+        if (fallbackValue !== undefined && fallbackValue.trim() !== '') {
+          return interpolate(fallbackValue, params);
         }
       }
 
-      // 3. Fallback ke bahasa Indonesia (id) HANYA jika bahasa yang dipilih memang Indonesia,
-      // ATAU kamus bahasa aktif sudah siap dimuat tetapi key tersebut memang tidak ditemukan di kamus bahasa aktif
-      if (language === 'id' || isDictionaryReady) {
-        const idDict = ID_DICTIONARY[ns];
-        if (idDict) {
-          const fallbackValue = resolveNestedValue(idDict as Record<string, unknown>, keyPath);
-          if (fallbackValue !== undefined && fallbackValue.trim() !== '') {
-            return interpolate(fallbackValue, params);
-          }
-        }
-      }
-
-      // 4. Jika kamus masih dalam proses loading dan belum siap, jangan flash fallback Indonesia
-      // Kembalikan empty string sementara atau placeholder non-bahasa lain agar tampilan tidak berkedip ke Bahasa Indonesia
-      if (!isDictionaryReady && language !== 'id') {
+      if (!isDictionaryReady) {
         return '';
       }
 
-      // 4. Jika di seluruh fallback tidak ditemukan
       if (process.env.NODE_ENV === 'development') {
-        console.warn(`[i18n] Missing translation for key: "${key}" across chain [${language} -> en -> id]`);
+        console.warn(`[i18n] Missing Indonesian translation for key: "${key}"`);
       }
 
       return key;

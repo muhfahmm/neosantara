@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -72,20 +73,20 @@ export async function POST(request: Request) {
     const requestHost = request.headers.get('x-forwarded-host') || request.headers.get('host');
     const forwardedProtocol = request.headers.get('x-forwarded-proto')?.split(',')[0]?.trim();
     if (!origin || !requestHost) {
-        return NextResponse.json({ error: 'Origin tidak valid.' }, { status: 403 });
+        return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.simulationOriginInvalid), { status: 403 });
     }
     let originUrl: URL;
     try {
         originUrl = new URL(origin);
     } catch {
-        return NextResponse.json({ error: 'Origin tidak valid.' }, { status: 403 });
+        return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.simulationOriginInvalid), { status: 403 });
     }
     const requestProtocol = forwardedProtocol || new URL(request.url).protocol.slice(0, -1);
     let requestHostname: string;
     try {
         requestHostname = new URL(`${requestProtocol}://${requestHost}`).hostname;
     } catch {
-        return NextResponse.json({ error: 'Origin tidak valid.' }, { status: 403 });
+        return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.simulationOriginInvalid), { status: 403 });
     }
 
     const isSameOrigin = originUrl.host === requestHost &&
@@ -95,22 +96,22 @@ export async function POST(request: Request) {
         isLocalDevelopmentHostname(originUrl.hostname) &&
         isLocalDevelopmentHostname(requestHostname);
     if (!isSameOrigin && !isLocalDevelopmentAlias) {
-        return NextResponse.json({ error: 'Origin tidak valid.' }, { status: 403 });
+        return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.simulationOriginInvalid), { status: 403 });
     }
 
     const contentLength = Number(request.headers.get('content-length') || 0);
     if (contentLength > 2048) {
-        return NextResponse.json({ error: 'Payload terlalu besar.' }, { status: 413 });
+        return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.simulationPayloadTooLarge), { status: 413 });
     }
 
     let payload: unknown;
     try {
         payload = await request.json();
     } catch {
-        return NextResponse.json({ error: 'Payload JSON tidak valid.' }, { status: 400 });
+        return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.simulationJsonInvalid), { status: 400 });
     }
     if (!isSimulationDateTiming(payload)) {
-        return NextResponse.json({ error: 'Data timing pergantian tanggal tidak valid.' }, { status: 400 });
+        return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.simulationTimingInvalid), { status: 400 });
     }
 
     console.info(

@@ -296,7 +296,7 @@ function generateIncidentNotification(
  // For natural disasters, emergency aid is calculated at 1 NEO per affected person.
  const bantuanCost = korban;
 
- const country = userCountryName || 'Indonesia';
+ const country = userCountryName || '';
  const eventName = getDefaultInboxText(selectedEvent.nameKey);
  const categoryKeyByLabel: Record<string, string> = {
  'Bencana Geologi': 'side_inbox.dynamicEventTranslations.disaster.categories.geological',

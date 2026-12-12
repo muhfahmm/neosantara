@@ -99,38 +99,38 @@ export default function DoktrinKeterbukaanModal({
   const getRegimeStatus = (score: number) => {
     if (score <= 20) {
       return {
-        label: t('nav_sosial_budaya_doktrin.regimes.autarki.label') || "Negara Terisolasi Total (Autarki)",
+        label: t('nav_sosial_budaya_doktrin.regimes.autarki.label'),
         color: "bg-rose-950/80 text-rose-300 border-rose-500/50",
-        badge: t('nav_sosial_budaya_doktrin.regimes.autarki.badge') || "Isolasionis Ekstrem",
-        desc: t('nav_sosial_budaya_doktrin.regimes.autarki.desc') || "Negara memutus hubungan dengan dunia luar, mengontrol ketat pers, agama, demonstrasi, internet, perbatasan, dan autarki ekonomi.",
+        badge: t('nav_sosial_budaya_doktrin.regimes.autarki.badge'),
+        desc: t('nav_sosial_budaya_doktrin.regimes.autarki.desc'),
       };
     } else if (score <= 40) {
       return {
-        label: t('nav_sosial_budaya_doktrin.regimes.proteksionis.label') || "Negara Proteksionis & Otoriter",
+        label: t('nav_sosial_budaya_doktrin.regimes.proteksionis.label'),
         color: "bg-amber-950/80 text-amber-300 border-amber-500/50",
-        badge: t('nav_sosial_budaya_doktrin.regimes.proteksionis.badge') || "Tipe Terbatas",
-        desc: t('nav_sosial_budaya_doktrin.regimes.proteksionis.desc') || "Pemerintah membatasi imigrasi, menyaring media, serta memperketat izin demonstrasi dan transparansi anggaran.",
+        badge: t('nav_sosial_budaya_doktrin.regimes.proteksionis.badge'),
+        desc: t('nav_sosial_budaya_doktrin.regimes.proteksionis.desc'),
       };
     } else if (score <= 60) {
       return {
-        label: t('nav_sosial_budaya_doktrin.regimes.moderat.label') || "Negara Moderat & Campuran",
+        label: t('nav_sosial_budaya_doktrin.regimes.moderat.label'),
         color: "bg-cyan-950/80 text-cyan-300 border-cyan-500/50",
-        badge: t('nav_sosial_budaya_doktrin.regimes.moderat.badge') || "Tipe Moderat",
-        desc: t('nav_sosial_budaya_doktrin.regimes.moderat.desc') || "Menyeimbangkan antara kebebasan sipil, kontrol ketertiban publik, dan keterbukaan ekonomi luar negeri.",
+        badge: t('nav_sosial_budaya_doktrin.regimes.moderat.badge'),
+        desc: t('nav_sosial_budaya_doktrin.regimes.moderat.desc'),
       };
     } else if (score <= 80) {
       return {
-        label: t('nav_sosial_budaya_doktrin.regimes.demokratis.label') || "Negara Terbuka & Demokratis",
+        label: t('nav_sosial_budaya_doktrin.regimes.demokratis.label'),
         color: "bg-emerald-950/80 text-emerald-300 border-emerald-500/50",
-        badge: t('nav_sosial_budaya_doktrin.regimes.demokratis.badge') || "Tipe Demokratis",
-        desc: t('nav_sosial_budaya_doktrin.regimes.demokratis.desc') || "Kebebasan pers & beragama terjamin, perbatasan terbuka, internet bebas, dan transparansi pemerintah yang tinggi.",
+        badge: t('nav_sosial_budaya_doktrin.regimes.demokratis.badge'),
+        desc: t('nav_sosial_budaya_doktrin.regimes.demokratis.desc'),
       };
     } else {
       return {
-        label: t('nav_sosial_budaya_doktrin.regimes.globalis.label') || "Negara Globalis & Pasar Bebas",
+        label: t('nav_sosial_budaya_doktrin.regimes.globalis.label'),
         color: "bg-teal-950/80 text-root-accent border-root-accent/50",
-        badge: t('nav_sosial_budaya_doktrin.regimes.globalis.badge') || "Hegemon Pasar Bebas",
-        desc: t('nav_sosial_budaya_doktrin.regimes.globalis.desc') || "Jaminan penuh HAM, kebebasan pers & demonstrasi total, internet terbuka penuh, visa bebas, dan pasar bebas tanpa batas.",
+        badge: t('nav_sosial_budaya_doktrin.regimes.globalis.badge'),
+        desc: t('nav_sosial_budaya_doktrin.regimes.globalis.desc'),
       };
     }
   };
@@ -266,21 +266,21 @@ export default function DoktrinKeterbukaanModal({
               </div>
               <div>
                 <h2 className="root-modal-util-6b4648c53a root-modal-util-c2385a463d">
-                  {t('nav_sosial_budaya_doktrin.title') || "Doktrin & Keterbukaan Negara"}
+                  {t('nav_sosial_budaya_doktrin.title')}
                 </h2>
               </div>
             </div>
           </div>
           <div className="root-modal-util-6cfc7e6ab3">
             <MenuInfoButton
-              title={t('nav_sosial_budaya_doktrin.title') || "Doktrin & Keterbukaan"}
-              description={t('nav_sosial_budaya_doktrin.subtitle') || "Atur kebijakan keterbukaan negara pada kebebasan sipil dan HAM, media dan informasi, serta perbatasan dan geopolitik. Perubahan indikator memengaruhi karakter kebijakan dalam negeri dan hubungan dengan dunia."}
+              title={t('nav_sosial_budaya_doktrin.title')}
+              description={t('nav_sosial_budaya_doktrin.subtitle')}
             >
               <div className="mt-4 space-y-3 rounded-2xl border border-root-accent/20 bg-root-canvas p-4 shadow-md sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-root-subtle">
-                      {t('nav_sosial_budaya_doktrin.scoreLabel') || "Status Keterbukaan Nasional"}
+                      {t('nav_sosial_budaya_doktrin.scoreLabel')}
                     </span>
                     <div className="mt-0.5 flex flex-wrap items-center gap-2">
                       <h3 className="text-base font-bold text-root-text sm:text-lg">{regime.label}</h3>
@@ -290,7 +290,7 @@ export default function DoktrinKeterbukaanModal({
                     </div>
                   </div>
                   <div className="text-right">
-                    <span className="block text-xs font-bold uppercase text-root-subtle">{t('nav_sosial_budaya_doktrin.scoreLabel') || "Indeks Keterbukaan"}</span>
+                    <span className="block text-xs font-bold uppercase text-root-subtle">{t('nav_sosial_budaya_doktrin.scoreLabel')}</span>
                     <span className="text-xl font-black text-root-accent sm:text-2xl">{overallScore} / 100</span>
                   </div>
                 </div>
@@ -298,10 +298,10 @@ export default function DoktrinKeterbukaanModal({
                 <div className="space-y-1 pt-1">
                   <div className="flex justify-between text-[10px] font-bold uppercase">
                     <span className="flex items-center gap-1 text-rose-400">
-                      <Lock className="h-3 w-3" /> {t('nav_sosial_budaya_doktrin.thresholdLowLabel') || "Tertutup Total (<30%)"}
+                      <Lock className="h-3 w-3" /> {t('nav_sosial_budaya_doktrin.thresholdLowLabel')}
                     </span>
                     <span className="flex items-center gap-1 text-root-accent">
-                      {t('nav_sosial_budaya_doktrin.thresholdHighLabel') || "Terbuka Bebas (>70%)"} <Unlock className="h-3 w-3" />
+                      {t('nav_sosial_budaya_doktrin.thresholdHighLabel')} <Unlock className="h-3 w-3" />
                     </span>
                   </div>
                   <div className="relative h-2.5 w-full overflow-hidden rounded-full border border-root-accent/20 bg-root-surface sm:h-3">
@@ -321,7 +321,7 @@ export default function DoktrinKeterbukaanModal({
         </div>
 
         <RootModalSidebarLayout
-          ariaLabel="Bagian doktrin dan keterbukaan"
+          ariaLabel={t('nav_sosial_budaya_doktrin.ariaLabel')}
           activeItemId={activeTab}
           contentClassName="root-modal-util-9c12d57a09 space-y-4"
           items={DOCTRINE_TABS.map((tab) => ({
@@ -348,10 +348,10 @@ export default function DoktrinKeterbukaanModal({
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
-                          {t('nav_sosial_budaya_doktrin.indicators.speechScore.title') || "Kebebasan Berbicara & Berekspresi"}
+                          {t('nav_sosial_budaya_doktrin.indicators.speechScore.title')}
                         </h4>
                         <p className="text-xs text-root-subtle">
-                          {t('nav_sosial_budaya_doktrin.indicators.speechScore.desc') || "Jaminan hak berpendapat tanpa rasa takut akan penangkapan politik."}
+                          {t('nav_sosial_budaya_doktrin.indicators.speechScore.desc')}
                         </p>
                       </div>
                     </div>
@@ -372,11 +372,11 @@ export default function DoktrinKeterbukaanModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
                     <div className="p-2 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300">
                       <span className="font-bold block">🔒 (&lt;30%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.speechScore.lowNotice') || "+15% Stabilitas Operasional Opini Publik."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.speechScore.lowNotice')}</span>
                     </div>
                     <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
                       <span className="font-bold block">🗣️ (&gt;70%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.speechScore.highNotice') || "+10 Indeks Hak Asasi Manusia (HAM), +5 Kepuasan Warga."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.speechScore.highNotice')}</span>
                     </div>
                   </div>
                 </div>
@@ -390,10 +390,10 @@ export default function DoktrinKeterbukaanModal({
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
-                          {t('nav_sosial_budaya_doktrin.indicators.religionScore.title') || "Kebebasan Beragama & Kepercayaan"}
+                          {t('nav_sosial_budaya_doktrin.indicators.religionScore.title')}
                         </h4>
                         <p className="text-xs text-root-subtle">
-                          {t('nav_sosial_budaya_doktrin.indicators.religionScore.desc') || "Hak beribadah, pendirian tempat ibadah, dan pengakuan aliran kepercayaan."}
+                          {t('nav_sosial_budaya_doktrin.indicators.religionScore.desc')}
                         </p>
                       </div>
                     </div>
@@ -414,11 +414,11 @@ export default function DoktrinKeterbukaanModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
                     <div className="p-2 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300">
                       <span className="font-bold block">🔒 (&lt;30%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.religionScore.lowNotice') || "Agama resmi tunggal atau ateisme negara (seperti Korut)."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.religionScore.lowNotice')}</span>
                     </div>
                     <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
                       <span className="font-bold block">🕊️ (&gt;70%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.religionScore.highNotice') || "Kerukunan antar pemeluk agama & perlindungan minoritas."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.religionScore.highNotice')}</span>
                     </div>
                   </div>
                 </div>
@@ -432,10 +432,10 @@ export default function DoktrinKeterbukaanModal({
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
-                          {t('nav_sosial_budaya_doktrin.indicators.demoScore.title') || "Hak Demonstrasi & Unjuk Rasa"}
+                          {t('nav_sosial_budaya_doktrin.indicators.demoScore.title')}
                         </h4>
                         <p className="text-xs text-root-subtle">
-                          {t('nav_sosial_budaya_doktrin.indicators.demoScore.desc') || "Legalitas aksi damai, pemogokan buruh, dan kumpul massa di muka umum."}
+                          {t('nav_sosial_budaya_doktrin.indicators.demoScore.desc')}
                         </p>
                       </div>
                     </div>
@@ -456,11 +456,11 @@ export default function DoktrinKeterbukaanModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
                     <div className="p-2 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300">
                       <span className="font-bold block">🚫 (&lt;30%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.demoScore.lowNotice') || "Nol aksi unjuk rasa, risko pembangkangan tersembunyi."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.demoScore.lowNotice')}</span>
                     </div>
                     <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
                       <span className="font-bold block">📢 (&gt;70%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.demoScore.highNotice') || "Penyaluran aspirasi terbuka, risiko kemacetan & gelombang protes."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.demoScore.highNotice')}</span>
                     </div>
                   </div>
                 </div>
@@ -474,10 +474,10 @@ export default function DoktrinKeterbukaanModal({
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
-                          {t('nav_sosial_budaya_doktrin.indicators.transparencyScore.title') || "Transparansi Pemerintah & Akuntabilitas"}
+                          {t('nav_sosial_budaya_doktrin.indicators.transparencyScore.title')}
                         </h4>
                         <p className="text-xs text-root-subtle">
-                          {t('nav_sosial_budaya_doktrin.indicators.transparencyScore.desc') || "Keterbukaan informasi anggaran negara dan audit publik."}
+                          {t('nav_sosial_budaya_doktrin.indicators.transparencyScore.desc')}
                         </p>
                       </div>
                     </div>
@@ -498,11 +498,11 @@ export default function DoktrinKeterbukaanModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
                     <div className="p-2 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300">
                       <span className="font-bold block">🔒 (&lt;30%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.transparencyScore.lowNotice') || "Pengeluaran pejabat tidak diaudit publik."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.transparencyScore.lowNotice')}</span>
                     </div>
                     <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
                       <span className="font-bold block">🔍 (&gt;70%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.transparencyScore.highNotice') || "Anggaran dapat diawasi publik, +Kepuasan Publik."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.transparencyScore.highNotice')}</span>
                     </div>
                   </div>
                 </div>
@@ -521,10 +521,10 @@ export default function DoktrinKeterbukaanModal({
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
-                          {t('nav_sosial_budaya_doktrin.indicators.mediaScore.title') || "Kebebasan Media Konvensional & Sosmed"}
+                          {t('nav_sosial_budaya_doktrin.indicators.mediaScore.title')}
                         </h4>
                         <p className="text-xs text-root-subtle">
-                          {t('nav_sosial_budaya_doktrin.indicators.mediaScore.desc') || "Izin stasiun TV, radio, koran, portals berita online, dan platform media sosial."}
+                          {t('nav_sosial_budaya_doktrin.indicators.mediaScore.desc')}
                         </p>
                       </div>
                     </div>
@@ -545,11 +545,11 @@ export default function DoktrinKeterbukaanModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
                     <div className="p-2 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300">
                       <span className="font-bold block">📺 (&lt;30%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.mediaScore.lowNotice') || "Hanya media TV/Koran pemerintah yang diizinkan beroperasi."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.mediaScore.lowNotice')}</span>
                     </div>
                     <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
                       <span className="font-bold block">📱 (&gt;70%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.mediaScore.highNotice') || "Media swasta & sosmed bebas beroperasi tanpa sensor politik."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.mediaScore.highNotice')}</span>
                     </div>
                   </div>
                 </div>
@@ -563,10 +563,10 @@ export default function DoktrinKeterbukaanModal({
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
-                          {t('nav_sosial_budaya_doktrin.indicators.internetScore.title') || "Kebebasan Internet (Internet Freedom)"}
+                          {t('nav_sosial_budaya_doktrin.indicators.internetScore.title')}
                         </h4>
                         <p className="text-xs text-root-subtle">
-                          {t('nav_sosial_budaya_doktrin.indicators.internetScore.desc') || "Akses jaringan internet global tanpa firewall/blokir situs asing."}
+                          {t('nav_sosial_budaya_doktrin.indicators.internetScore.desc')}
                         </p>
                       </div>
                     </div>
@@ -587,11 +587,11 @@ export default function DoktrinKeterbukaanModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
                     <div className="p-2 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300">
                       <span className="font-bold block">🔒 (&lt;30%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.internetScore.lowNotice') || "Memutus akses ke situs web & aplikasi luar negeri."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.internetScore.lowNotice')}</span>
                     </div>
                     <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
                       <span className="font-bold block">🌐 (&gt;70%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.internetScore.highNotice') || "Meningkatkan pertumbuhan ekonomi digital & teknologi."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.internetScore.highNotice')}</span>
                     </div>
                   </div>
                 </div>
@@ -610,10 +610,10 @@ export default function DoktrinKeterbukaanModal({
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
-                          {t('nav_sosial_budaya_doktrin.indicators.borderScore.title') || "Akses Perbatasan & Imigrasi"}
+                          {t('nav_sosial_budaya_doktrin.indicators.borderScore.title')}
                         </h4>
                         <p className="text-xs text-root-subtle">
-                          {t('nav_sosial_budaya_doktrin.indicators.borderScore.desc') || "Pengawasan perbatasan, kemudahan visa, dan aturan masuk/keluar wilayah."}
+                          {t('nav_sosial_budaya_doktrin.indicators.borderScore.desc')}
                         </p>
                       </div>
                     </div>
@@ -634,11 +634,11 @@ export default function DoktrinKeterbukaanModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
                     <div className="p-2 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300">
                       <span className="font-bold block">🔒 (&lt;30%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.borderScore.lowNotice') || "+12% Stabilitas Internal, Warga dilarang keluar negeri."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.borderScore.lowNotice')}</span>
                     </div>
                     <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
                       <span className="font-bold block">✈️ (&gt;70%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.borderScore.highNotice') || "+15% Pertumbuhan Wisata, +10% Riset & Inovasi."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.borderScore.highNotice')}</span>
                     </div>
                   </div>
                 </div>
@@ -652,10 +652,10 @@ export default function DoktrinKeterbukaanModal({
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
-                          {t('nav_sosial_budaya_doktrin.indicators.tradeScore.title') || "Perdagangan Bebas & Investasi Asing (PMA)"}
+                          {t('nav_sosial_budaya_doktrin.indicators.tradeScore.title')}
                         </h4>
                         <p className="text-xs text-root-subtle">
-                          {t('nav_sosial_budaya_doktrin.indicators.tradeScore.desc') || "Keterbukaan pasar domestik untuk barang impor, saham asing, dan perusahaan multinasional."}
+                          {t('nav_sosial_budaya_doktrin.indicators.tradeScore.desc')}
                         </p>
                       </div>
                     </div>
@@ -676,11 +676,11 @@ export default function DoktrinKeterbukaanModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
                     <div className="p-2 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300">
                       <span className="font-bold block">🔒 (&lt;30%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.tradeScore.lowNotice') || "Proteksi pasar domestik total, embargo barang luar."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.tradeScore.lowNotice')}</span>
                     </div>
                     <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
                       <span className="font-bold block">📈 (&gt;70%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.tradeScore.highNotice') || "+20% Investasi Asing (PMA), Kemudahan Ekspor/Impor."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.tradeScore.highNotice')}</span>
                     </div>
                   </div>
                 </div>
@@ -694,10 +694,10 @@ export default function DoktrinKeterbukaanModal({
                       </div>
                       <div>
                         <h4 className="text-sm font-bold text-root-text">
-                          {t('nav_sosial_budaya_doktrin.indicators.diplomacyScore.title') || "Kerjasama Multilateral & Aliansi Global"}
+                          {t('nav_sosial_budaya_doktrin.indicators.diplomacyScore.title')}
                         </h4>
                         <p className="text-xs text-root-subtle">
-                          {t('nav_sosial_budaya_doktrin.indicators.diplomacyScore.desc') || "Partisipasi dalam aliansi internasional, PBB, dan pakta pertahanan bersama."}
+                          {t('nav_sosial_budaya_doktrin.indicators.diplomacyScore.desc')}
                         </p>
                       </div>
                     </div>
@@ -718,11 +718,11 @@ export default function DoktrinKeterbukaanModal({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
                     <div className="p-2 rounded bg-rose-950/40 border border-rose-500/30 text-rose-300">
                       <span className="font-bold block">🛡️ (&lt;30%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.diplomacyScore.lowNotice') || "Bebas dari Intervensi Luar Negeri, Kemandirian Militer."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.diplomacyScore.lowNotice')}</span>
                     </div>
                     <div className="p-2 rounded bg-emerald-950/40 border border-emerald-500/30 text-emerald-300">
                       <span className="font-bold block">🤝 (&gt;70%):</span>
-                      <span>{t('nav_sosial_budaya_doktrin.indicators.diplomacyScore.highNotice') || "+15% Reputasi Diplomatik, Pengaruh Luar Negeri Kuat."}</span>
+                      <span>{t('nav_sosial_budaya_doktrin.indicators.diplomacyScore.highNotice')}</span>
                     </div>
                   </div>
                 </div>

@@ -28,25 +28,36 @@ async function instillProvinceIdeology({
 }: ProvinceActionContext): Promise<ProvinceActionResult> {
   const ideology = String(playerIdeology || '').trim();
   if (!ideology || ideology === '-' || ideology.toLowerCase() === 'belum tersedia') {
-    throw new Error('Ideologi negara pemain belum tersedia.');
+    return {
+      succeeded: false,
+      messageKey: 'detail_negara_ai.province.validation.missingIdeology',
+    };
   }
   if (!updateTargetIdeology) {
-    throw new Error('Data ideologi provinsi tidak dapat diperbarui.');
+    return {
+      succeeded: false,
+      messageKey: 'detail_negara_ai.province.validation.ideologyUpdateUnavailable',
+    };
   }
 
   const successChance = getIdeologySuccessChancePercent(playerCountryDetail);
   if (Math.random() * 100 >= successChance) {
     if (!Number.isFinite(provinceTension) || !adjustProvinceTension) {
-      throw new Error('Data ketegangan provinsi tidak tersedia.');
+      return {
+        succeeded: false,
+        successChance,
+        messageKey: 'detail_negara_ai.province.validation.tensionUnavailable',
+      };
     }
     const tensionIncrease = Math.min(100 - Number(provinceTension), 2 + Math.floor(Math.random() * 24));
     adjustProvinceTension(tensionIncrease);
     return {
       succeeded: false,
       successChance,
-      message: tensionIncrease > 0
-        ? `Penanaman ideologi di ${targetCountry} gagal karena ditolak warga. Ketegangan meningkat ${tensionIncrease} poin. Peluang keberhasilan misi ini ${successChance}%.`
-        : `Penanaman ideologi di ${targetCountry} gagal karena ditolak warga. Ketegangan sudah maksimum. Peluang keberhasilan misi ini ${successChance}%.`
+      messageKey: tensionIncrease > 0
+        ? 'side_inbox.dynamicNotifications.provinceActions.ideologyFailed'
+        : 'side_inbox.dynamicNotifications.provinceActions.ideologyFailedAtMaximum',
+      messageParams: { target: targetCountry, increase: tensionIncrease, chance: successChance },
     };
   }
 
@@ -64,7 +75,8 @@ async function instillProvinceIdeology({
   return {
     succeeded: true,
     successChance,
-    message: `Penanaman ideologi berhasil. Ideologi ${targetCountry} sekarang mengikuti ideologi negara Anda: ${ideology}.`
+    messageKey: 'side_inbox.dynamicNotifications.provinceActions.ideologySucceeded',
+    messageParams: { target: targetCountry, ideology },
   };
 }
 

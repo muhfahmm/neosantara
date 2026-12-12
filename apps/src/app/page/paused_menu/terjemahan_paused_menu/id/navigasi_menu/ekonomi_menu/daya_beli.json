@@ -26,6 +26,10 @@
     "viewItemDetails": "Lihat rincian subsidi {item}",
     "enableItem": "Aktifkan subsidi {item}",
     "disableItem": "Nonaktifkan subsidi {item}",
+    "changes": {
+      "reinstated": "{name}: subsidi dipulihkan/diaktifkan",
+      "revoked": "{name}: subsidi dicabut"
+    },
     "info": {
       "title": "Informasi Alokasi & Kebijakan Subsidi",
       "description": "Pilih program subsidi untuk berbagai sektor dan tinjau biaya bulanannya sebelum mengubah alokasi. Subsidi menggunakan anggaran negara serta dapat memengaruhi dukungan kepuasan rakyat dan pertumbuhan populasi.",
@@ -85,6 +89,68 @@
     "statusActive": "Subsidi Aktif",
     "statusInactive": "Non-Aktif",
     "revokeSubsidy": "Cabut Subsidi",
-    "activateSubsidy": "Aktifkan Subsidi"
+    "activateSubsidy": "Aktifkan Subsidi",
+    "revocationRiskLevels": {
+      "low": "Rendah",
+      "medium": "Sedang",
+      "high": "Tinggi",
+      "critical": "Kritis"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Menjaga harga bahan bakar tetap terjangkau untuk kendaraan armada publik, distribusi logistik, dan masyarakat."
+      },
+      "sub_listrik": {
+        "description": "Bantuan tarif tenaga listrik khusus rumah tangga berpenghasilan rendah dan fasilitas pelayanan publik."
+      },
+      "sub_lpg": {
+        "description": "Menjamin ketersediaan tabung gas bersubsidi untuk kebutuhan memasak keluarga kurang mampu dan usaha mikro."
+      },
+      "sub_pdam": {
+        "description": "Tarif suplai air minum bersubsidi untuk kawasan permukiman padat dan daerah rawan krisis air."
+      },
+      "sub_pupuk": {
+        "description": "Alokasi pupuk dan benih bersubsidi untuk memangkas biaya produksi tani dan menjaga pasokan pangan nasional."
+      },
+      "sub_sembako": {
+        "description": "Intervensi pasar pasokan gandum, beras, minyak masak, dan gula saat terjadi lonjakan inflasi."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Distribusi paket bahan pangan pokok bulanan secara gratis untuk keluarga penerima manfaat sosial."
+      },
+      "sub_pendidikan": {
+        "description": "Pembebasan uang sekolah negeri dan beasiswa penuh bagi pelajar serta mahasiswa berprestasi kurang mampu."
+      },
+      "sub_bpjs": {
+        "description": "Pembayaran iuran asuransi kesehatan publik gratis bagi masyarakat tidak mampu dan pekerja sektor informal."
+      },
+      "sub_vaksin": {
+        "description": "Program imunisasi dasar anak dan vaksinasi kesehatan publik tanpa biaya di seluruh klinik dan rumah sakit daerah."
+      },
+      "sub_transport_publik": {
+        "description": "Diskon tarif komuter kereta api publik dan armada bus kota untuk menekan emisi dan beban pengeluaran warga."
+      },
+      "sub_perumahan": {
+        "description": "Bantuan suku bunga rendah dan insentif hunian bersubsidi bagi keluarga berpenghasilan rendah."
+      },
+      "sub_ev": {
+        "description": "Potongan harga dan insentif pajak untuk adopsi kendaraan bermotor berbasis energi ramah lingkungan."
+      },
+      "sub_kur": {
+        "description": "Bantuan suku bunga ringan untuk pinjaman modal usaha kecil, pedagang mandiri, dan kewirausahaan lokal."
+      },
+      "sub_pajak_umkm": {
+        "description": "Pembebasan kewajiban pajak penghasilan bagi usaha skala mikro yang baru berkembang."
+      },
+      "sub_blt": {
+        "description": "Transfer dana tunai langsung bagi masyarakat kelompok terbawah untuk menjaga daya beli."
+      },
+      "sub_pensiun": {
+        "description": "Bantuan santunan dana pensiun dan jaminan sosial bulanan bagi lansia serta pejuang veteran."
+      },
+      "sub_bencana": {
+        "description": "Dana tak terduga untuk pemulihan infrastruktur publik dan jaringan pengaman sosial saat krisis atau bencana."
+      }
+    }
   }
 }

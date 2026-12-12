@@ -19,6 +19,7 @@ import {
 } from "../../../../../../../json/5_database_kebijakan_subsidi/index";
 import { calculateSubsidySatisfaction } from "@/app/logic/kepuasanCalculator";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getSubsidyLocalizedValues } from "@/app/page/navigasi_menu/2_navigasi_bawah/4_ekonomi/6_daya_beli/2_kebijakan_subsidi/subsidyTranslations";
 
 interface SubsidiSectionProps {
   countryDetail: Record<string, any> | null;
@@ -91,20 +92,25 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
     return calculateSubsidySatisfaction(subsidyItems);
   }, [subsidyItems]);
 
+  const localizedItems = useMemo(() => subsidyItems.map((item) => ({
+    item,
+    localized: getSubsidyLocalizedValues(item, t),
+  })), [subsidyItems, t]);
+
   const categories = useMemo(() => {
     const setCats = new Set(subsidyItems.map((i) => i.category));
     return ["all", ...Array.from(setCats)];
   }, [subsidyItems]);
 
   const filteredItems = useMemo(() => {
-    return subsidyItems.filter((item) => {
+    return localizedItems.filter(({ item, localized }) => {
       const matchCat = selectedCategory === "all" || item.category === selectedCategory;
       const matchQuery =
-        item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.description.toLowerCase().includes(searchQuery.toLowerCase());
+        localized.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        localized.description.toLowerCase().includes(searchQuery.toLowerCase());
       return matchCat && matchQuery;
     });
-  }, [subsidyItems, selectedCategory, searchQuery]);
+  }, [localizedItems, selectedCategory, searchQuery]);
 
   return (
     <div className="space-y-4">
@@ -227,7 +233,7 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
 
       {/* GRID KARTU DAFTAR SUBSIDI */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-        {filteredItems.map((item) => {
+        {filteredItems.map(({ item, localized }) => {
           return (
             <div
               key={item.id}
@@ -240,7 +246,7 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <span className="text-[9px] font-black uppercase px-2 py-0.5 rounded-full bg-root-surface border border-root-accent/20 text-[#8AB0A8]">
-                    {item.category}
+                    {localized.category}
                   </span>
                   <span
                     className={`text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full flex items-center gap-1 border ${
@@ -262,10 +268,10 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
                 </div>
 
                 <h5 className="text-xs font-black text-root-text uppercase tracking-wider mb-1">
-                  {item.name}
+                  {localized.name}
                 </h5>
                 <p className="text-[10px] text-root-subtle line-clamp-2 leading-relaxed">
-                  {item.description}
+                  {localized.description}
                 </p>
               </div>
 

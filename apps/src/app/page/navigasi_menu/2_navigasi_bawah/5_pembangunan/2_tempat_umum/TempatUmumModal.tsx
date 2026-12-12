@@ -116,6 +116,11 @@ export default function TempatUmumModal({
     }
     return tr(`confirmation.${key}`, params);
   };
+  const localizedMaterialLabel = (resourceKey: string, fallback: string) => {
+    const key = `side_reward.items.${resourceKey}`;
+    const translated = t(key);
+    return translated === key ? fallback : translated;
+  };
   // 🔥 FIX 3: Pastikan nama state adalah activeTabId dan setActiveTabId
   const [activeTabId, setActiveTabId] = useState<string>(initialTab);
   const [selectedGroupInfo, setSelectedGroupInfo] = useState<{ title: string; description: string; capacity: string } | null>(null);
@@ -775,7 +780,7 @@ export default function TempatUmumModal({
               <div className="bg-root-canvas border border-rose-500/30 rounded-xl p-4 flex flex-col gap-2 text-xs font-bold text-root-text">
                 {insufficientMaterials.map((mat, idx) => (
                   <div key={idx} className="flex justify-between items-center">
-                    <span className="text-root-text">{mat.label}</span>
+                    <span className="text-root-text">{localizedMaterialLabel(mat.resourceKey, mat.label)}</span>
                     <span className="text-rose-400 font-black">0</span>
                   </div>
                 ))}

@@ -40,7 +40,7 @@ function resolveNotificationForeignCountryIso(notif: any): string | null {
     if (typeof candidate === 'string' && candidate.trim()) {
       const clean = candidate.trim();
       const lower = clean.toLowerCase();
-      if (!['mitra', 'target', 'pemerintah', 'un', 'pbb', 'indonesia'].includes(lower)) {
+      if (!['mitra', 'target', 'pemerintah', 'un', 'pbb'].includes(lower)) {
         const iso = getIsoForCountryName(clean);
         if (iso && iso !== 'un') return iso;
       }
@@ -125,13 +125,20 @@ function getLocalizedInboxTitle(notif: any, t: (key: any, params?: any) => strin
   ) {
     return getInboxNotificationTitle(notif, t);
   }
+  const fallbacks = {
+    partner: t('side_inbox.fallbacks.partner'),
+    target: t('side_inbox.fallbacks.target'),
+    region: t('side_inbox.fallbacks.region'),
+    disaster: t('side_inbox.fallbacks.disaster'),
+    epidemic: t('side_inbox.fallbacks.epidemic'),
+  };
   const tradeType = notif.tradeType || notif.type;
 
   // 1. Trade Jual
   if (tradeType === 'jual' || rawTitle.toLowerCase().includes('ingin membeli')) {
     const rawKey = notif.productKey || '';
     const localizedProduct = t(`side_inbox.items.${rawKey}`) || rawKey.replace(/_/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
-    const partner = getLocalizedCountryName(notif.partnerName || notif.partnerCountry || 'Mitra');
+    const partner = getLocalizedCountryName(notif.partnerName || notif.partnerCountry || fallbacks.partner);
     const res = t('side_inbox.listTitles.tradeJual', { partner, product: localizedProduct });
     if (res && res !== 'side_inbox.listTitles.tradeJual') return res;
   }
@@ -140,42 +147,42 @@ function getLocalizedInboxTitle(notif: any, t: (key: any, params?: any) => strin
   if (tradeType === 'beli' || rawTitle.toLowerCase().includes('penawaran dagang: beli')) {
     const rawKey = notif.productKey || '';
     const localizedProduct = t(`side_inbox.items.${rawKey}`) || rawKey.replace(/_/g, ' ').replace(/\b\w/g, (c: string) => c.toUpperCase());
-    const partner = getLocalizedCountryName(notif.partnerName || notif.partnerCountry || 'Mitra');
+    const partner = getLocalizedCountryName(notif.partnerName || notif.partnerCountry || fallbacks.partner);
     const res = t('side_inbox.listTitles.tradeBeli', { partner, product: localizedProduct });
     if (res && res !== 'side_inbox.listTitles.tradeBeli') return res;
   }
 
   // 3. Trade Relation
   if (tradeType === 'hubungan_dagang' || rawTitle.toLowerCase().includes('hubungan dagang bilateral')) {
-    const partner = getLocalizedCountryName(notif.partnerCountry || 'Mitra');
+    const partner = getLocalizedCountryName(notif.partnerCountry || fallbacks.partner);
     const res = t('side_inbox.listTitles.tradeRelation', { partner });
     if (res && res !== 'side_inbox.listTitles.tradeRelation') return res;
   }
 
   // 4. Non-Agresi
   if (tradeType === 'pakta_non_agresi' || rawTitle.toLowerCase().includes('pakta non-agresi')) {
-    const partner = getLocalizedCountryName(notif.partnerCountry || 'Mitra');
+    const partner = getLocalizedCountryName(notif.partnerCountry || fallbacks.partner);
     const res = t('side_inbox.nonAggressionOfferTitle', { partner });
     if (res && res !== 'side_inbox.nonAggressionOfferTitle') return res;
   }
 
   // 5. Aliansi Pertahanan
   if (tradeType === 'aliansi_pertahanan' || rawTitle.toLowerCase().includes('aliansi pertahanan')) {
-    const partner = getLocalizedCountryName(notif.partnerCountry || 'Mitra');
+    const partner = getLocalizedCountryName(notif.partnerCountry || fallbacks.partner);
     const res = t('side_inbox.listTitles.defenseAlliance', { partner });
     if (res && res !== 'side_inbox.listTitles.defenseAlliance') return res;
   }
 
   // 6. Kontrak Penelitian
   if (tradeType === 'kontrak_penelitian' || rawTitle.toLowerCase().includes('kontrak penelitian')) {
-    const partner = getLocalizedCountryName(notif.partnerCountry || 'Mitra');
+    const partner = getLocalizedCountryName(notif.partnerCountry || fallbacks.partner);
     const res = t('side_inbox.listTitles.researchContract', { partner });
     if (res && res !== 'side_inbox.listTitles.researchContract') return res;
   }
 
   // 7. Hubungan Panas
   if (tradeType === 'hubungan_panas' || rawTitle.toLowerCase().includes('ketegangan diplomatik')) {
-    const partner = getLocalizedCountryName(notif.partnerCountry || 'Mitra');
+    const partner = getLocalizedCountryName(notif.partnerCountry || fallbacks.partner);
     const res = t('side_inbox.listTitles.hubunganPanas', { partner });
     if (res && res !== 'side_inbox.listTitles.hubunganPanas') return res;
   }
@@ -189,7 +196,7 @@ function getLocalizedInboxTitle(notif: any, t: (key: any, params?: any) => strin
   // 9. Keamanan PBB
   if (tradeType === 'usulan_keamanan_pbb' || rawTitle.toLowerCase().includes('dewan keamanan pbb')) {
     const proposer = getLocalizedCountryName(notif.proposerCountry || 'PBB');
-    const rawTarget = notif.targetCountry || 'Target';
+    const rawTarget = notif.targetCountry || fallbacks.target;
     const target = isGlobalCountryTarget(rawTarget)
       ? t('side_inbox.geopolitics.globalTarget')
       : getLocalizedCountryName(rawTarget);
@@ -199,21 +206,21 @@ function getLocalizedInboxTitle(notif: any, t: (key: any, params?: any) => strin
 
   // 10. Sabotase
   if (tradeType === 'sabotase' || rawTitle.toLowerCase().includes('sabotase')) {
-    const partner = getLocalizedCountryName(notif.partnerCountry || 'Target');
+    const partner = getLocalizedCountryName(notif.partnerCountry || fallbacks.target);
     const res = t('side_inbox.listTitles.sabotase', { partner });
     if (res && res !== 'side_inbox.listTitles.sabotase') return res;
   }
 
   // 11. Spionase
   if (tradeType === 'spionase' || rawTitle.toLowerCase().includes('spionase')) {
-    const partner = getLocalizedCountryName(notif.partnerCountry || 'Target');
+    const partner = getLocalizedCountryName(notif.partnerCountry || fallbacks.target);
     const res = t('side_inbox.listTitles.spionase', { partner });
     if (res && res !== 'side_inbox.listTitles.spionase') return res;
   }
 
   // 12. Pemberontakan
   if (tradeType === 'pemberontakan' || rawTitle.toLowerCase().includes('pemberontakan')) {
-    const country = getLocalizedCountryName(notif.provinceName || 'Wilayah');
+    const country = getLocalizedCountryName(notif.provinceName || fallbacks.region);
     const res = t('side_inbox.listTitles.pemberontakan', { country });
     if (res && res !== 'side_inbox.listTitles.pemberontakan') return res;
   }
@@ -232,16 +239,16 @@ function getLocalizedInboxTitle(notif: any, t: (key: any, params?: any) => strin
 
   // 15. Bencana Alam
   if (tradeType === 'bencana' || rawTitle.toLowerCase().includes('bencana alam')) {
-    const name = notif.bencanaType || 'Bencana';
-    const province = notif.provinceName || 'Wilayah';
+    const name = notif.bencanaType || fallbacks.disaster;
+    const province = notif.provinceName || fallbacks.region;
     const res = t('side_inbox.listTitles.bencana', { name, province });
     if (res && res !== 'side_inbox.listTitles.bencana') return res;
   }
 
   // 16. Wabah Penyakit
   if (tradeType === 'wabah' || rawTitle.toLowerCase().includes('wabah')) {
-    const name = notif.wabahName || 'Epidemi';
-    const province = notif.provinceName || 'Wilayah';
+    const name = notif.wabahName || fallbacks.epidemic;
+    const province = notif.provinceName || fallbacks.region;
     const res = t('side_inbox.listTitles.wabah', { name, province });
     if (res && res !== 'side_inbox.listTitles.wabah') return res;
   }
@@ -778,7 +785,7 @@ export default function TopLeftIcon({
             <h4 className="font-bold text-root-accent text-sm uppercase">{getLocalizedInboxTitle(notif, t) || notif.title}</h4>
             <div className="text-xs text-root-subtle mt-1">
               {t('side_inbox.senderPrefix', {
-                sender: getInboxNotificationSender(notif, t) || notif.sender || 'Pemerintah',
+                sender: getInboxNotificationSender(notif, t) || notif.sender || t('side_inbox.defaultSender'),
                 date: notif.timestamp,
               })}
             </div>
@@ -801,7 +808,7 @@ export default function TopLeftIcon({
                 setShowToast(false);
                 if (onClick) onClick();
               }}
-              aria-label="Inbox - Pesan dan Notifikasi"
+              aria-label={t('side_inbox.menuButtonLabel')}
               className="side-floating-btn pointer-events-auto !static"
             >
               <div className="relative flex h-full w-full items-center justify-center">
@@ -839,7 +846,7 @@ export default function TopLeftIcon({
             <div className="flex items-center justify-between border-b border-root-accent/30 pb-1.5">
               <span className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-root-accent">
                 <span className={`h-2 w-2 rounded-full bg-root-accent ${showToast ? 'animate-ping' : ''}`} />
-                {t('side_inbox.toastTitle') || 'Pesan Baru Masuk'}
+                {t('side_inbox.toastTitle')}
               </span>
               <SharedModalCloseButton
                 onClick={(e) => {
@@ -858,7 +865,7 @@ export default function TopLeftIcon({
             <div className="mt-auto flex items-center justify-between border-t border-root-accent/10 pt-1">
               <span className="text-[8px] font-semibold text-root-subtle">{toastNotification?.timestamp}</span>
               <span className="text-[9px] font-black text-root-accent underline transition-transform group-hover:translate-x-1">
-                {t('side_inbox.openInbox', { count: unreadCount }) || `Buka Inbox (${unreadCount}) →`}
+                {t('side_inbox.openInbox', { count: unreadCount })} →
               </span>
             </div>
           </div>
@@ -907,7 +914,7 @@ export default function TopLeftIcon({
                     <div className="flex-1 overflow-y-auto custom-scrollbar p-2 sm:p-2.5 space-y-1.5">
                       {orderedNotifications.map((notif) => {
                         const isSelected = selectedNotification?.id === notif.id;
-                        const notifSender = getInboxNotificationSender(notif, t) || notif.sender || 'Pemerintah';
+                        const notifSender = getInboxNotificationSender(notif, t) || notif.sender || t('side_inbox.defaultSender');
                         const countryIso = resolveNotificationForeignCountryIso(notif);
                         const isUrgent = notif.title?.toLowerCase().includes('peringatan') || notif.title?.toLowerCase().includes('krisis') || notif.title?.toLowerCase().includes('diserang');
 

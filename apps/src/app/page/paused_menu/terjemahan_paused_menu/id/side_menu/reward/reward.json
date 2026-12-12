@@ -52,7 +52,18 @@
     "susu": "Susu Segar",
     "beras": "Beras"
   },
+  "categories": {
+    "mineralEnergy": "Mineral & Energi",
+    "manufacturing": "Manufaktur",
+    "livestock": "Peternakan",
+    "agriculture": "Agrikultur",
+    "fisheries": "Perikanan",
+    "processedFood": "Olahan Pangan"
+  },
+  "claimSuccessTitle": "Hadiah Diklaim!",
+  "claimSuccessMessage": "Anda mendapatkan {amount} {item} dari sektor {category}.",
   "cannotClaimTitle": "Hadiah Belum Dapat Diklaim",
   "cannotClaimDesc": "Pilih atau muat negara terlebih dahulu sebelum mengklaim hadiah.",
-  "closeFeedback": "Tutup feedback"
+  "closeFeedback": "Tutup feedback",
+  "buttonAriaLabel": "Hadiah - Bonus dan Reward"
 }

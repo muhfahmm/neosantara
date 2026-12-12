@@ -64,9 +64,7 @@ interface MissionCard {
   categoryLabel: string;
   icon: React.ElementType;
   accent: string;
-  title: string;
   progress?: string;
-  description?: string;
 }
 
 export interface MissionNavigationTarget {
@@ -1076,227 +1074,85 @@ function getMissionRoute(mission: Pick<MissionCard, 'id' | 'category'>): Mission
   return target;
 }
 
-export function getLocalizedMissionTitle(card: MissionCard, t?: (key: string, params?: any) => string): string {
-  if (!t) return card.title;
-  const tr = t(`side_misi.missions.${card.id}.title`);
-  return tr && tr !== `side_misi.missions.${card.id}.title` ? tr : card.title;
+export function getLocalizedMissionTitle(card: MissionCard, t: (key: string) => string): string {
+  const key = `side_misi.missions.${card.id}.title`;
+  const translation = t(key);
+  return translation !== key ? translation : card.id;
 }
 
-export function getLocalizedMissionCategory(card: MissionCard, t?: (key: string, params?: any) => string): string {
-  if (!t) return card.categoryLabel;
-  const labelTr = t(`side_misi.labels.${card.categoryLabel}`);
-  if (labelTr && labelTr !== `side_misi.labels.${card.categoryLabel}`) return labelTr;
-  const catTr = t(`side_misi.categories.${card.category}`);
-  if (catTr && catTr !== `side_misi.categories.${card.category}`) return catTr;
-  return card.categoryLabel;
+export function getLocalizedMissionCategory(card: MissionCard, t: (key: string) => string): string {
+  const labelKey = `side_misi.labels.${card.categoryLabel}`;
+  const labelTranslation = t(labelKey);
+  if (labelTranslation !== labelKey) return labelTranslation;
+
+  const categoryKey = `side_misi.categories.${card.category}`;
+  const categoryTranslation = t(categoryKey);
+  return categoryTranslation !== categoryKey ? categoryTranslation : card.category;
 }
 
 /** Helper untuk memberikan penjelasan detail instruksi apa yang harus dilakukan pemain untuk menyelesaikan misi */
 export function getMissionInstruction(
   card: MissionCard,
   completionCount = 0,
-  t?: (key: string, params?: Record<string, string | number>) => string
+  t: (key: string, params?: Record<string, string | number>) => string
 ): string {
-  if (card.description) return card.description;
-
   const id = card.id;
-  const title = t ? getLocalizedMissionTitle(card, t) : card.title;
+  const title = getLocalizedMissionTitle(card, t);
   const reqTarget = getMissionRequiredTarget(card, completionCount);
 
-  // Jika ada translation function t, gunakan template dinamis dari JSON bahasa
-  if (t) {
-    if (card.category === 'event') {
-      if (id === 'kepuasan_target') return t('side_misi.instructions.kepuasan_target');
-      return t('side_misi.instructions.event', { title });
-    }
-    if (card.category === 'kesejahteraan') {
-      return t('side_misi.instructions.kesejahteraan', { title });
-    }
-    if (card.category === 'ekonomi') {
-      if (id === 'pinjam_negara') return t('side_misi.instructions.pinjam_negara');
-      if (id === 'pinjam_bank') return t('side_misi.instructions.pinjam_bank');
-      if (id === 'hutang_lunas') return t('side_misi.instructions.hutang_lunas');
-      if (id === 'pajak_naik' || id === 'pajak_turun' || id === 'pajak_kelola') return t('side_misi.instructions.pajak');
-      return t('side_misi.instructions.ekonomi_default', { title });
-    }
-    if (reqTarget !== null) {
-      if (id.startsWith('bangun_plt')) return t('side_misi.instructions.plt_target', { target: reqTarget, title });
-      if (id.startsWith('tambang_') || id.startsWith('kilang_')) return t('side_misi.instructions.sda_target', { target: reqTarget, title });
-      if (id.startsWith('pabrik_')) return t('side_misi.instructions.pabrik_target', { target: reqTarget, title });
-      if (id.startsWith('peternakan_')) return t('side_misi.instructions.peternakan_target', { target: reqTarget, title });
-      if (id.startsWith('sawah_') || id.startsWith('ladang_') || id.startsWith('kebun_')) return t('side_misi.instructions.agrikultur_target', { target: reqTarget, title });
-      if (id.startsWith('tambak_') || id.startsWith('budidaya_') || id.startsWith('perikanan_')) return t('side_misi.instructions.perikanan_target', { target: reqTarget, title });
-      return t('side_misi.instructions.pangan_target', { target: reqTarget, title });
-    }
-    if (card.category === 'produksi' || card.category === 'pangan') {
-      if (id.startsWith('bangun_plt')) return t('side_misi.instructions.plt', { title });
-      return t('side_misi.instructions.produksi_default', { title });
-    }
-    if (card.category === 'layanan_publik') {
-      const targetText = reqTarget === null ? '' : t('side_misi.instructions.unitMin', { target: reqTarget });
-      if (id.startsWith('infra_')) return t('side_misi.instructions.infra', { targetText, title });
-      if (id.startsWith('hukum_')) return t('side_misi.instructions.hukum', { targetText, title });
-      if (id.startsWith('sport_')) return t('side_misi.instructions.sport', { targetText, title });
-      if (id.startsWith('komersial_')) return t('side_misi.instructions.komersial', { targetText, title });
-      return t('side_misi.instructions.layanan_default', { targetText, title });
-    }
-    if (card.category === 'hunian') {
-      return t('side_misi.instructions.hunian', { target: reqTarget ?? BASE_PRODUCTION_TARGET, title });
-    }
-    if (card.category === 'penelitian') return t('side_misi.instructions.penelitian', { title });
-    if (card.category === 'pertahanan') return t('side_misi.instructions.pertahanan', { title });
-    if (card.category === 'geopolitik') return t('side_misi.instructions.geopolitik', { title });
-    if (card.category === 'resolusi_pbb' || card.category === 'resolusi_dk_pbb') return t('side_misi.instructions.pbb', { title });
-    if (card.category === 'organisasi_pbb') return t('side_misi.instructions.organisasi_pbb', { title });
-    if (card.category === 'organisasi_regional') return t('side_misi.instructions.organisasi_regional', { title });
-    if (card.category === 'sosial_budaya') {
-      if (id === 'ideologi_negara' || id === 'ganti_ideologi') return t('side_misi.instructions.ideologi');
-      if (id === 'toleransi_agama' || id === 'ganti_agama') return t('side_misi.instructions.agama');
-      return t('side_misi.instructions.sosial_default', { title });
-    }
-    if (card.category === 'kementerian' || card.category === 'kabinet') return t('side_misi.instructions.kementerian', { title });
-    if (card.category === 'krisis') return t('side_misi.instructions.krisis', { title });
-    if (card.category === 'populasi') return t('side_misi.instructions.populasi', { title });
-    return t('side_misi.instructions.default', { title });
-  }
-
-  // Gelar Acara
   if (card.category === 'event') {
-    if (id === 'kepuasan_target') {
-      return 'Tingkatkan indeks kepuasan rakyat hingga mencapai minimal 80% melalui perayaan acara atau kebijakan publik.';
-    }
-    return `Buka menu Kepuasan Rakyat lalu pilih dan selenggarakan acara "${title}" untuk membahagiakan warga.`;
+    if (id === 'kepuasan_target') return t('side_misi.instructions.kepuasan_target');
+    return t('side_misi.instructions.event', { title });
   }
-
-  // Kesejahteraan
   if (card.category === 'kesejahteraan') {
-    return `Buka menu Populasi & Kesejahteraan lalu luncurkan program "${title}" untuk mengangkat taraf hidup rakyat.`;
+    return t('side_misi.instructions.kesejahteraan', { title });
   }
-
-  // Ekonomi & Pajak / Pinjaman
   if (card.category === 'ekonomi') {
-    if (id === 'pinjam_negara') {
-      return 'Buka menu Keuangan & Hutang lalu lakukan pengajuan pinjaman modal bilateral dari negara mitra.';
-    }
-    if (id === 'pinjam_bank') {
-      return 'Buka menu Keuangan & Hutang lalu ajukan pinjaman dana darurat kepada Bank Internasional.';
-    }
-    if (id === 'hutang_lunas') {
-      return 'Buka menu Keuangan & Hutang lalu bayar dan lunasi cicilan pinjaman negara yang sedang berjalan.';
-    }
-    if (id === 'pajak_naik' || id === 'pajak_turun' || id === 'pajak_kelola') {
-      return 'Buka menu Pajak Negara lalu atur penyesuaian tarif pajak nasional sesuai arahan.';
-    }
-    return `Buka menu Ekonomi & Anggaran Nasional lalu terapkan langkah kebijakan "${title}".`;
+    if (id === 'pinjam_negara') return t('side_misi.instructions.pinjam_negara');
+    if (id === 'pinjam_bank') return t('side_misi.instructions.pinjam_bank');
+    if (id === 'hutang_lunas') return t('side_misi.instructions.hutang_lunas');
+    if (id === 'pajak_naik' || id === 'pajak_turun' || id === 'pajak_kelola') return t('side_misi.instructions.pajak');
+    return t('side_misi.instructions.ekonomi_default', { title });
   }
-
-  // Produksi & Pangan: Target Progressive Khusus (Mineral & Energi, Manufaktur, Peternakan, Agrikultur, Perikanan, Olahan Pangan)
   if (reqTarget !== null) {
-    if (id.startsWith('bangun_plt')) {
-      return `Buka menu Produksi Kelistrikan lalu bangun minimal ${reqTarget} unit pembangkit listrik ${title}.`;
-    }
-    if (id.startsWith('tambang_') || id.startsWith('kilang_')) {
-      return `Buka menu Produksi SDA lalu bangun minimal ${reqTarget} unit fasilitas ${title}.`;
-    }
-    if (id.startsWith('pabrik_')) {
-      return `Buka menu Industri & Manufaktur lalu dirikan minimal ${reqTarget} unit ${title}.`;
-    }
-    if (id.startsWith('peternakan_')) {
-      return `Buka sektor Peternakan lalu kembangkan minimal ${reqTarget} unit fasilitas ${title}.`;
-    }
-    if (id.startsWith('sawah_') || id.startsWith('ladang_') || id.startsWith('kebun_')) {
-      return `Buka sektor Agrikultur lalu bangun minimal ${reqTarget} unit ${title}.`;
-    }
-    if (id.startsWith('tambak_') || id.startsWith('budidaya_') || id.startsWith('perikanan_')) {
-      return `Buka sektor Perikanan lalu kembangkan minimal ${reqTarget} unit ${title}.`;
-    }
-    return `Buka menu Produksi Pangan lalu dirikan minimal ${reqTarget} unit ${title}.`;
+    if (id.startsWith('bangun_plt')) return t('side_misi.instructions.plt_target', { target: reqTarget, title });
+    if (id.startsWith('tambang_') || id.startsWith('kilang_')) return t('side_misi.instructions.sda_target', { target: reqTarget, title });
+    if (id.startsWith('pabrik_')) return t('side_misi.instructions.pabrik_target', { target: reqTarget, title });
+    if (id.startsWith('peternakan_')) return t('side_misi.instructions.peternakan_target', { target: reqTarget, title });
+    if (id.startsWith('sawah_') || id.startsWith('ladang_') || id.startsWith('kebun_')) return t('side_misi.instructions.agrikultur_target', { target: reqTarget, title });
+    if (id.startsWith('tambak_') || id.startsWith('budidaya_') || id.startsWith('perikanan_')) return t('side_misi.instructions.perikanan_target', { target: reqTarget, title });
+    return t('side_misi.instructions.pangan_target', { target: reqTarget, title });
   }
-
-  // Produksi Kelistrikan
   if (card.category === 'produksi' || card.category === 'pangan') {
-    if (id.startsWith('bangun_plt')) {
-      return `Buka menu Produksi Kelistrikan lalu bangun unit pembangkit listrik ${title}.`;
-    }
-    return `Buka menu Produksi Nasional lalu bangun fasilitas ${title}.`;
+    if (id.startsWith('bangun_plt')) return t('side_misi.instructions.plt', { title });
+    return t('side_misi.instructions.produksi_default', { title });
   }
-
-  // Layanan Publik (Infrastruktur, Penegakan Hukum, Olahraga, Komersial)
   if (card.category === 'layanan_publik') {
-    const targetText = reqTarget === null ? '' : `minimal ${reqTarget} unit `;
-    if (id.startsWith('infra_')) {
-      return `Buka menu Fasilitas Publik lalu bangun dan sediakan ${targetText}infrastruktur transportasi ${title}.`;
-    }
-    if (id.startsWith('hukum_')) {
-      return `Buka menu Penegakan Hukum & Keamanan lalu dirikan ${targetText}fasilitas ${title} demi ketertiban.`;
-    }
-    if (id.startsWith('sport_')) {
-      return `Buka menu Olahraga & Hiburan lalu bangun ${targetText}sarana rekreasi ${title} bagi masyarakat.`;
-    }
-    if (id.startsWith('komersial_')) {
-      return `Buka sektor Komersial Publik lalu kembangkan ${targetText}pusat bisnis ${title}.`;
-    }
-    return `Buka menu Tempat Umum lalu bangun ${targetText}fasilitas ${title}.`;
+    const targetText = reqTarget === null ? '' : t('side_misi.instructions.unitMin', { target: reqTarget });
+    if (id.startsWith('infra_')) return t('side_misi.instructions.infra', { targetText, title });
+    if (id.startsWith('hukum_')) return t('side_misi.instructions.hukum', { targetText, title });
+    if (id.startsWith('sport_')) return t('side_misi.instructions.sport', { targetText, title });
+    if (id.startsWith('komersial_')) return t('side_misi.instructions.komersial', { targetText, title });
+    return t('side_misi.instructions.layanan_default', { targetText, title });
   }
-
-  // Hunian
   if (card.category === 'hunian') {
-    return `Buka menu Hunian & Permukiman lalu bangun minimal ${reqTarget ?? BASE_PRODUCTION_TARGET} unit proyek perumahan ${title}.`;
+    return t('side_misi.instructions.hunian', { target: reqTarget ?? BASE_PRODUCTION_TARGET, title });
   }
-
-  // Riset & Penelitian
-  if (card.category === 'penelitian') {
-    return `Buka menu Laboratorium Riset & Teknologi lalu kembangkan proyek inovasi ${title}.`;
-  }
-
-  // Pertahanan & Militer
-  if (card.category === 'pertahanan') {
-    return `Buka menu Pertahanan & Militer lalu laksanakan tindakan strategis ${title}.`;
-  }
-
-  // Geopolitik & Kedutaan Besar
-  if (card.category === 'geopolitik') {
-    return `Buka menu Diplomasi & Kedutaan Besar lalu lakukan kerja sama bilateral berupa ${title}.`;
-  }
-
-  // PBB & Dewan Keamanan
-  if (card.category === 'resolusi_pbb' || card.category === 'resolusi_dk_pbb') {
-    return `Buka forum Sidang PBB lalu ajukan atau ikuti pemungutan suara untuk agenda "${title}".`;
-  }
-
-  // Organisasi Internasional & Regional
-  if (card.category === 'organisasi_pbb') {
-    return `Buka menu Hubungan Internasional lalu jalin kerja sama atau keanggotaan dengan badan ${title}.`;
-  }
-  if (card.category === 'organisasi_regional') {
-    return `Buka menu Organisasi Regional lalu aktifkan hubungan diplomasi atau kerja sama dengan blok ${title}.`;
-  }
-
-  // Sosial Budaya & Ideologi
+  if (card.category === 'penelitian') return t('side_misi.instructions.penelitian', { title });
+  if (card.category === 'pertahanan') return t('side_misi.instructions.pertahanan', { title });
+  if (card.category === 'geopolitik') return t('side_misi.instructions.geopolitik', { title });
+  if (card.category === 'resolusi_pbb' || card.category === 'resolusi_dk_pbb') return t('side_misi.instructions.pbb', { title });
+  if (card.category === 'organisasi_pbb') return t('side_misi.instructions.organisasi_pbb', { title });
+  if (card.category === 'organisasi_regional') return t('side_misi.instructions.organisasi_regional', { title });
   if (card.category === 'sosial_budaya') {
-    if (id === 'ideologi_negara' || id === 'ganti_ideologi') {
-      return 'Buka menu Nilai & Ideologi Negara lalu ambil tindakan penguatan atau pembaruan falsafah kenegaraan.';
-    }
-    if (id === 'toleransi_agama' || id === 'ganti_agama') {
-      return 'Buka menu Kehidupan Beragama lalu kelola kerukunan dan kebijakan kepercayaan negara.';
-    }
-    return `Buka menu Sosial Budaya lalu terapkan kebijakan ${title}.`;
+    if (id === 'ideologi_negara' || id === 'ganti_ideologi') return t('side_misi.instructions.ideologi');
+    if (id === 'toleransi_agama' || id === 'ganti_agama') return t('side_misi.instructions.agama');
+    return t('side_misi.instructions.sosial_default', { title });
   }
-
-  // Kementerian & Kabinet
-  if (card.category === 'kementerian' || card.category === 'kabinet') {
-    return `Buka menu Kabinet & Kementerian lalu lakukan pengangkatan atau peningkatan kapasitas pada ${title}.`;
-  }
-
-  // Krisis & Populasi
-  if (card.category === 'krisis') {
-    return `Buka panel Tanggap Darurat lalu salurkan tindakan penanganan krisis "${title}".`;
-  }
-  if (card.category === 'populasi') {
-    return `Buka indikator Kependudukan lalu buat program kebijakan untuk ${title}.`;
-  }
-
-  return `Lakukan tindakan "${title}" melalui menu terkait untuk menyelesaikan misi ini.`;
+  if (card.category === 'kementerian' || card.category === 'kabinet') return t('side_misi.instructions.kementerian', { title });
+  if (card.category === 'krisis') return t('side_misi.instructions.krisis', { title });
+  if (card.category === 'populasi') return t('side_misi.instructions.populasi', { title });
+  return t('side_misi.instructions.default', { title });
 }
 
 // =====================================================================
@@ -1304,291 +1160,291 @@ export function getMissionInstruction(
 // =====================================================================
 const MISSION_CARDS: MissionCard[] = [
   // ═══ 1. GELAR ACARA ═══
-  { id: 'event_konser',           category: 'event', categoryLabel: 'Gelar Acara', icon: Music,        accent: '#FBBF24', title: 'Konser' },
-  { id: 'event_festival',         category: 'event', categoryLabel: 'Gelar Acara', icon: PartyPopper,  accent: '#FBBF24', title: 'Festival' },
-  { id: 'event_karnaval',         category: 'event', categoryLabel: 'Gelar Acara', icon: Trophy,       accent: '#FBBF24', title: 'Karnaval' },
-  { id: 'event_piala_davis',      category: 'event', categoryLabel: 'Gelar Acara', icon: Trophy,       accent: '#FBBF24', title: 'Piala Davis' },
-  { id: 'event_piala_rugbi',      category: 'event', categoryLabel: 'Gelar Acara', icon: Trophy,       accent: '#FBBF24', title: 'Piala Dunia Rugbi' },
-  { id: 'event_olimpiade',        category: 'event', categoryLabel: 'Gelar Acara', icon: Award,        accent: '#FBBF24', title: 'Olimpiade' },
-  { id: 'event_piala_fifa',       category: 'event', categoryLabel: 'Gelar Acara', icon: Trophy,       accent: '#FBBF24', title: 'Piala Dunia FIFA' },
-  { id: 'event_balap_f1',         category: 'event', categoryLabel: 'Gelar Acara', icon: Rocket,       accent: '#FBBF24', title: 'Balap F1' },
-  { id: 'kepuasan_target',        category: 'event', categoryLabel: 'Gelar Acara', icon: Smile,        accent: '#FBBF24', title: 'Capai Indeks Kepuasan Rakyat 80%' },
+  { id: 'event_konser',           category: 'event', categoryLabel: 'Gelar Acara', icon: Music,        accent: '#FBBF24' },
+  { id: 'event_festival',         category: 'event', categoryLabel: 'Gelar Acara', icon: PartyPopper,  accent: '#FBBF24' },
+  { id: 'event_karnaval',         category: 'event', categoryLabel: 'Gelar Acara', icon: Trophy,       accent: '#FBBF24' },
+  { id: 'event_piala_davis',      category: 'event', categoryLabel: 'Gelar Acara', icon: Trophy,       accent: '#FBBF24' },
+  { id: 'event_piala_rugbi',      category: 'event', categoryLabel: 'Gelar Acara', icon: Trophy,       accent: '#FBBF24' },
+  { id: 'event_olimpiade',        category: 'event', categoryLabel: 'Gelar Acara', icon: Award,        accent: '#FBBF24' },
+  { id: 'event_piala_fifa',       category: 'event', categoryLabel: 'Gelar Acara', icon: Trophy,       accent: '#FBBF24' },
+  { id: 'event_balap_f1',         category: 'event', categoryLabel: 'Gelar Acara', icon: Rocket,       accent: '#FBBF24' },
+  { id: 'kepuasan_target',        category: 'event', categoryLabel: 'Gelar Acara', icon: Smile,        accent: '#FBBF24' },
 
   // ═══ 2. KESEJAHTERAAN ═══
-  { id: 'kes_bantuan_tunai',      category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: Banknote,   accent: '#22D3EE', title: 'Bantuan Tunai Langsung' },
-  { id: 'kes_subsidi_pangan',     category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: Wheat,      accent: '#22D3EE', title: 'Subsidi Pangan Pokok' },
-  { id: 'kes_bantuan_pendidikan', category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: BookOpen,   accent: '#22D3EE', title: 'Bantuan Pendidikan Siswa' },
-  { id: 'kes_jaminan_kesehatan',  category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: HeartPulse, accent: '#22D3EE', title: 'Jaminan Kesehatan Universal' },
-  { id: 'kes_perbaikan_rumah',    category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: Home,       accent: '#22D3EE', title: 'Perbaikan Perumahan Rakyat' },
-  { id: 'kes_pasar_murah',        category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: Tag,        accent: '#22D3EE', title: 'Pasar Murah Nasional' },
+  { id: 'kes_bantuan_tunai',      category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: Banknote,   accent: '#22D3EE' },
+  { id: 'kes_subsidi_pangan',     category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: Wheat,      accent: '#22D3EE' },
+  { id: 'kes_bantuan_pendidikan', category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: BookOpen,   accent: '#22D3EE' },
+  { id: 'kes_jaminan_kesehatan',  category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: HeartPulse, accent: '#22D3EE' },
+  { id: 'kes_perbaikan_rumah',    category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: Home,       accent: '#22D3EE' },
+  { id: 'kes_pasar_murah',        category: 'kesejahteraan', categoryLabel: 'Bantuan Sosial', icon: Tag,        accent: '#22D3EE' },
 
   // ═══ 3. SISTEM EKONOMI ═══
-  { id: 'pajak_naik',             category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: TrendingUp,   accent: '#00FFAA', title: 'Naikkan Tarif Pajak' },
-  { id: 'pajak_turun',            category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: TrendingDown, accent: '#00FFAA', title: 'Turunkan Tarif Pajak' },
-  { id: 'pajak_kelola',           category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: FileText,     accent: '#00FFAA', title: 'Manajemen Kebijakan Pajak' },
-  { id: 'pinjam_bank',            category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Landmark,     accent: '#00FFAA', title: 'Pinjam dari Bank Internasional' },
-  { id: 'pinjam_negara',          category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Coins,        accent: '#00FFAA', title: 'Pinjam dari Negara Lain' },
-  { id: 'hutang_lunas',           category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: CreditCard,   accent: '#00FFAA', title: 'Lunasi Cicilan Pinjaman & Hutang' },
-  { id: 'harga_pokok',            category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Tag,          accent: '#00FFAA', title: 'Sesuaikan Harga Barang Pokok' },
-  { id: 'sistem_ekonomi',         category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Scale,        accent: '#00FFAA', title: 'Perubahan Sistem Ekonomi' },
-  { id: 'subsidi',                category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: HandHelping,  accent: '#00FFAA', title: 'Alokasi & Kebijakan Subsidi' },
-  { id: 'ekspor_perdagangan',     category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Coins,        accent: '#00FFAA', title: 'Ekspor Komoditas Perdagangan' },
-  { id: 'impor_perdagangan',      category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Coins,        accent: '#00FFAA', title: 'Impor Kebutuhan Barang Pokok' },
-  { id: 'surplus_apbn',           category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: TrendingUp,   accent: '#00FFAA', title: 'Capai Surplus Anggaran Nasional' },
-  { id: 'pdb_ranking',            category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Trophy,       accent: '#00FFAA', title: 'Naikkan Peringkat PDB Nasional' },
+  { id: 'pajak_naik',             category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: TrendingUp,   accent: '#00FFAA' },
+  { id: 'pajak_turun',            category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: TrendingDown, accent: '#00FFAA' },
+  { id: 'pajak_kelola',           category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: FileText,     accent: '#00FFAA' },
+  { id: 'pinjam_bank',            category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Landmark,     accent: '#00FFAA' },
+  { id: 'pinjam_negara',          category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Coins,        accent: '#00FFAA' },
+  { id: 'hutang_lunas',           category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: CreditCard,   accent: '#00FFAA' },
+  { id: 'harga_pokok',            category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Tag,          accent: '#00FFAA' },
+  { id: 'sistem_ekonomi',         category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Scale,        accent: '#00FFAA' },
+  { id: 'subsidi',                category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: HandHelping,  accent: '#00FFAA' },
+  { id: 'ekspor_perdagangan',     category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Coins,        accent: '#00FFAA' },
+  { id: 'impor_perdagangan',      category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Coins,        accent: '#00FFAA' },
+  { id: 'surplus_apbn',           category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: TrendingUp,   accent: '#00FFAA' },
+  { id: 'pdb_ranking',            category: 'ekonomi', categoryLabel: 'Sistem Ekonomi', icon: Trophy,       accent: '#00FFAA' },
 
   // ═══ 4. PRODUKSI — KELISTRIKAN ═══
-  { id: 'bangun_pltn',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Atom,      accent: '#8B5CF6', title: 'PLT Nuklir (PLTN)' },
-  { id: 'bangun_plta',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Droplet,   accent: '#8B5CF6', title: 'PLT Air (PLTA)' },
-  { id: 'bangun_plts',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Zap,       accent: '#8B5CF6', title: 'PLT Surya (PLTS)' },
-  { id: 'bangun_pltu',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Factory,   accent: '#8B5CF6', title: 'PLT Uap (PLTU)' },
-  { id: 'bangun_pltg',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Zap,       accent: '#8B5CF6', title: 'PLT Gas (PLTG)' },
-  { id: 'bangun_pltb',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Wind,      accent: '#8B5CF6', title: 'PLT Angin (PLTB)' },
-  { id: 'bangun_pltp',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Waves,     accent: '#8B5CF6', title: 'PLT Panas Bumi (PLTP)' },
-  { id: 'bangun_plth',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Battery,   accent: '#8B5CF6', title: 'PLT Hidrogen (PLTH)' },
-  { id: 'bangun_pltgl',           category: 'produksi', categoryLabel: 'Kelistrikan', icon: Waves,     accent: '#8B5CF6', title: 'PLT Gelombang Laut (PLTGL)' },
-  { id: 'bangun_pltfn',           category: 'produksi', categoryLabel: 'Kelistrikan', icon: Atom,      accent: '#8B5CF6', title: 'PLT Fusi Nuklir (PLTFN)' },
+  { id: 'bangun_pltn',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Atom,      accent: '#8B5CF6' },
+  { id: 'bangun_plta',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Droplet,   accent: '#8B5CF6' },
+  { id: 'bangun_plts',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Zap,       accent: '#8B5CF6' },
+  { id: 'bangun_pltu',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Factory,   accent: '#8B5CF6' },
+  { id: 'bangun_pltg',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Zap,       accent: '#8B5CF6' },
+  { id: 'bangun_pltb',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Wind,      accent: '#8B5CF6' },
+  { id: 'bangun_pltp',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Waves,     accent: '#8B5CF6' },
+  { id: 'bangun_plth',            category: 'produksi', categoryLabel: 'Kelistrikan', icon: Battery,   accent: '#8B5CF6' },
+  { id: 'bangun_pltgl',           category: 'produksi', categoryLabel: 'Kelistrikan', icon: Waves,     accent: '#8B5CF6' },
+  { id: 'bangun_pltfn',           category: 'produksi', categoryLabel: 'Kelistrikan', icon: Atom,      accent: '#8B5CF6' },
 
   // ═══ 5. PRODUKSI — MINERAL & ENERGI ═══
-  { id: 'tambang_emas',           category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6', title: 'Tambang Emas' },
-  { id: 'tambang_uranium',        category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Atom,     accent: '#8B5CF6', title: 'Tambang Uranium' },
-  { id: 'tambang_batu_bara',      category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6', title: 'Tambang Batu Bara' },
-  { id: 'kilang_minyak_bumi',     category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Droplet,  accent: '#8B5CF6', title: 'Kilang Minyak Bumi' },
-  { id: 'kilang_gas_alam',        category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Wind,     accent: '#8B5CF6', title: 'Kilang Gas Alam' },
-  { id: 'tambang_garam',          category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6', title: 'Tambang Garam' },
-  { id: 'tambang_litium',         category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Battery,  accent: '#8B5CF6', title: 'Tambang Litium' },
-  { id: 'tambang_ltj',            category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6', title: 'Tambang Logam Tanah Jarang' },
-  { id: 'tambang_bijih_besi',     category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6', title: 'Tambang Bijih Besi' },
+  { id: 'tambang_emas',           category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6' },
+  { id: 'tambang_uranium',        category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Atom,     accent: '#8B5CF6' },
+  { id: 'tambang_batu_bara',      category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6' },
+  { id: 'kilang_minyak_bumi',     category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Droplet,  accent: '#8B5CF6' },
+  { id: 'kilang_gas_alam',        category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Wind,     accent: '#8B5CF6' },
+  { id: 'tambang_garam',          category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6' },
+  { id: 'tambang_litium',         category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Battery,  accent: '#8B5CF6' },
+  { id: 'tambang_ltj',            category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6' },
+  { id: 'tambang_bijih_besi',     category: 'produksi', categoryLabel: 'Mineral & Energi', icon: Gem,      accent: '#8B5CF6' },
 
   // ═══ 6. PRODUKSI — MANUFAKTUR ═══
-  { id: 'pabrik_semikonduktor',   category: 'produksi', categoryLabel: 'Manufaktur', icon: Factory,   accent: '#8B5CF6', title: 'Pabrik Semikonduktor' },
-  { id: 'pabrik_mesin',           category: 'produksi', categoryLabel: 'Manufaktur', icon: Factory,   accent: '#8B5CF6', title: 'Pabrik Mesin Mobil & Motor' },
-  { id: 'pabrik_besi',            category: 'produksi', categoryLabel: 'Manufaktur', icon: Factory,   accent: '#8B5CF6', title: 'Pabrik Besi Baja' },
-  { id: 'pabrik_semen_beton',     category: 'produksi', categoryLabel: 'Manufaktur', icon: Building2, accent: '#8B5CF6', title: 'Pabrik Semen Beton' },
-  { id: 'pabrik_kayu',            category: 'produksi', categoryLabel: 'Manufaktur', icon: Leaf,      accent: '#8B5CF6', title: 'Pabrik Pengolahan Kayu' },
+  { id: 'pabrik_semikonduktor',   category: 'produksi', categoryLabel: 'Manufaktur', icon: Factory,   accent: '#8B5CF6' },
+  { id: 'pabrik_mesin',           category: 'produksi', categoryLabel: 'Manufaktur', icon: Factory,   accent: '#8B5CF6' },
+  { id: 'pabrik_besi',            category: 'produksi', categoryLabel: 'Manufaktur', icon: Factory,   accent: '#8B5CF6' },
+  { id: 'pabrik_semen_beton',     category: 'produksi', categoryLabel: 'Manufaktur', icon: Building2, accent: '#8B5CF6' },
+  { id: 'pabrik_kayu',            category: 'produksi', categoryLabel: 'Manufaktur', icon: Leaf,      accent: '#8B5CF6' },
 
   // ═══ 7. PANGAN — PETERNAKAN ═══
-  { id: 'peternakan_ayam',        category: 'pangan', categoryLabel: 'Peternakan', icon: Egg,   accent: '#F97316', title: 'Peternakan Ayam Unggas' },
-  { id: 'peternakan_sapi_perah',  category: 'pangan', categoryLabel: 'Peternakan', icon: Milk,  accent: '#F97316', title: 'Peternakan Sapi Perah' },
-  { id: 'peternakan_sapi_potong', category: 'pangan', categoryLabel: 'Peternakan', icon: Beef,  accent: '#F97316', title: 'Peternakan Sapi Potong' },
-  { id: 'peternakan_domba',       category: 'pangan', categoryLabel: 'Peternakan', icon: Beef,  accent: '#F97316', title: 'Peternakan Domba & Kambing' },
+  { id: 'peternakan_ayam',        category: 'pangan', categoryLabel: 'Peternakan', icon: Egg,   accent: '#F97316' },
+  { id: 'peternakan_sapi_perah',  category: 'pangan', categoryLabel: 'Peternakan', icon: Milk,  accent: '#F97316' },
+  { id: 'peternakan_sapi_potong', category: 'pangan', categoryLabel: 'Peternakan', icon: Beef,  accent: '#F97316' },
+  { id: 'peternakan_domba',       category: 'pangan', categoryLabel: 'Peternakan', icon: Beef,  accent: '#F97316' },
 
   // ═══ 8. PANGAN — AGRIKULTUR ═══
-  { id: 'sawah_padi',             category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316', title: 'Sawah Padi' },
-  { id: 'ladang_gandum',          category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316', title: 'Ladang Gandum' },
-  { id: 'ladang_jagung',          category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316', title: 'Ladang Jagung' },
-  { id: 'kebun_sayur',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316', title: 'Kebun Sayur Mayur' },
-  { id: 'ladang_umbi',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316', title: 'Ladang Umbi-umbian' },
-  { id: 'ladang_kedelai',         category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316', title: 'Ladang Kedelai' },
-  { id: 'kebun_sawit',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316', title: 'Kebun Kelapa Sawit' },
-  { id: 'kebun_kopi',             category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316', title: 'Kebun Kopi' },
-  { id: 'kebun_teh',              category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316', title: 'Kebun Teh' },
-  { id: 'kebun_kakao',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316', title: 'Kebun Kakao' },
-  { id: 'kebun_tebu',             category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316', title: 'Kebun Tebu' },
-  { id: 'kebun_karet',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316', title: 'Kebun Karet' },
+  { id: 'sawah_padi',             category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316' },
+  { id: 'ladang_gandum',          category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316' },
+  { id: 'ladang_jagung',          category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316' },
+  { id: 'kebun_sayur',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316' },
+  { id: 'ladang_umbi',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316' },
+  { id: 'ladang_kedelai',         category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316' },
+  { id: 'kebun_sawit',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316' },
+  { id: 'kebun_kopi',             category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316' },
+  { id: 'kebun_teh',              category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316' },
+  { id: 'kebun_kakao',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316' },
+  { id: 'kebun_tebu',             category: 'pangan', categoryLabel: 'Agrikultur', icon: Wheat, accent: '#F97316' },
+  { id: 'kebun_karet',            category: 'pangan', categoryLabel: 'Agrikultur', icon: Leaf,  accent: '#F97316' },
 
   // ═══ 9. PANGAN — PERIKANAN ═══
-  { id: 'tambak_udang',           category: 'pangan', categoryLabel: 'Perikanan', icon: Fish, accent: '#F97316', title: 'Tambak Udang' },
-  { id: 'budidaya_mutiara',       category: 'pangan', categoryLabel: 'Perikanan', icon: Gem,  accent: '#F97316', title: 'Budidaya Mutiara' },
-  { id: 'perikanan_ikan',         category: 'pangan', categoryLabel: 'Perikanan', icon: Fish, accent: '#F97316', title: 'Tambak & Armada Ikan' },
+  { id: 'tambak_udang',           category: 'pangan', categoryLabel: 'Perikanan', icon: Fish, accent: '#F97316' },
+  { id: 'budidaya_mutiara',       category: 'pangan', categoryLabel: 'Perikanan', icon: Gem,  accent: '#F97316' },
+  { id: 'perikanan_ikan',         category: 'pangan', categoryLabel: 'Perikanan', icon: Fish, accent: '#F97316' },
 
   // ═══ 10. PANGAN — OLAHAN PANGAN ═══
-  { id: 'pabrik_air_mineral',     category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Droplet,   accent: '#F97316', title: 'Pabrik Air Mineral' },
-  { id: 'pabrik_gula',            category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Package,   accent: '#F97316', title: 'Pabrik Gula' },
-  { id: 'pabrik_roti',            category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Utensils,  accent: '#F97316', title: 'Pabrik Roti' },
-  { id: 'pabrik_daging',          category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Beef,      accent: '#F97316', title: 'Pengolahan Daging' },
-  { id: 'pabrik_mie_instan',      category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Utensils,  accent: '#F97316', title: 'Pabrik Mie Instan' },
-  { id: 'pabrik_minyak_goreng',   category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Droplet,   accent: '#F97316', title: 'Pabrik Minyak Goreng' },
-  { id: 'pabrik_susu',            category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Milk,      accent: '#F97316', title: 'Pabrik Susu & Olahan' },
-  { id: 'pabrik_beras',           category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Wheat,     accent: '#F97316', title: 'Pabrik Penggilingan Beras' },
+  { id: 'pabrik_air_mineral',     category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Droplet,   accent: '#F97316' },
+  { id: 'pabrik_gula',            category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Package,   accent: '#F97316' },
+  { id: 'pabrik_roti',            category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Utensils,  accent: '#F97316' },
+  { id: 'pabrik_daging',          category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Beef,      accent: '#F97316' },
+  { id: 'pabrik_mie_instan',      category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Utensils,  accent: '#F97316' },
+  { id: 'pabrik_minyak_goreng',   category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Droplet,   accent: '#F97316' },
+  { id: 'pabrik_susu',            category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Milk,      accent: '#F97316' },
+  { id: 'pabrik_beras',           category: 'pangan', categoryLabel: 'Olahan Pangan', icon: Wheat,     accent: '#F97316' },
 
   // ═══ 11. LAYANAN PUBLIK — INFRASTRUKTUR ═══
-  { id: 'infra_jalur_sepeda',     category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Bike,    accent: '#0EA5E9', title: 'Jalur Sepeda' },
-  { id: 'infra_jalan_raya',       category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Route,   accent: '#0EA5E9', title: 'Jalan Raya Nasional' },
-  { id: 'infra_terminal_bus',     category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Bus,     accent: '#0EA5E9', title: 'Terminal Bus' },
-  { id: 'infra_stasiun_kereta',   category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Train,   accent: '#0EA5E9', title: 'Stasiun Kereta Api' },
-  { id: 'infra_kereta_bawah',     category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Train,   accent: '#0EA5E9', title: 'Kereta Bawah Tanah' },
-  { id: 'infra_pelabuhan',        category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Ship,    accent: '#0EA5E9', title: 'Pelabuhan Internasional' },
-  { id: 'infra_bandara',          category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Plane,   accent: '#0EA5E9', title: 'Bandara Internasional' },
-  { id: 'infra_helipad',          category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Plane,   accent: '#0EA5E9', title: 'Helipad & Pangkalan Udara Sipil' },
+  { id: 'infra_jalur_sepeda',     category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Bike,    accent: '#0EA5E9' },
+  { id: 'infra_jalan_raya',       category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Route,   accent: '#0EA5E9' },
+  { id: 'infra_terminal_bus',     category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Bus,     accent: '#0EA5E9' },
+  { id: 'infra_stasiun_kereta',   category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Train,   accent: '#0EA5E9' },
+  { id: 'infra_kereta_bawah',     category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Train,   accent: '#0EA5E9' },
+  { id: 'infra_pelabuhan',        category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Ship,    accent: '#0EA5E9' },
+  { id: 'infra_bandara',          category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Plane,   accent: '#0EA5E9' },
+  { id: 'infra_helipad',          category: 'layanan_publik', categoryLabel: 'Infrastruktur', icon: Plane,   accent: '#0EA5E9' },
 
   // ═══ 12. LAYANAN PUBLIK — PENDIDIKAN ═══
-  { id: 'edukasi_prasekolah',     category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9', title: 'Pras Binaan & PAUD' },
-  { id: 'edukasi_dasar',          category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9', title: 'Sekolah Dasar' },
-  { id: 'edukasi_menengah',       category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9', title: 'Sekolah Menengah' },
-  { id: 'edukasi_lanjutan',       category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9', title: 'Sekolah Lanjutan Atas' },
-  { id: 'edukasi_universitas',    category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9', title: 'Universitas Negeri' },
-  { id: 'edukasi_lembaga',        category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9', title: 'Lembaga Pendidikan Khusus' },
-  { id: 'edukasi_laboratorium',   category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: Microscope, accent: '#0EA5E9', title: 'Laboratorium Riset' },
-  { id: 'edukasi_observatorium',  category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: Microscope, accent: '#0EA5E9', title: 'Observatorium Astronomi' },
-  { id: 'edukasi_pusat_riset',    category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: Microscope, accent: '#0EA5E9', title: 'Pusat Penelitian Nasional' },
-  { id: 'edukasi_pusat_kembang',  category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: Microscope, accent: '#0EA5E9', title: 'Pusat Pengembangan Teknologi' },
+  { id: 'edukasi_prasekolah',     category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9' },
+  { id: 'edukasi_dasar',          category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9' },
+  { id: 'edukasi_menengah',       category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9' },
+  { id: 'edukasi_lanjutan',       category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9' },
+  { id: 'edukasi_universitas',    category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9' },
+  { id: 'edukasi_lembaga',        category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: BookOpen,   accent: '#0EA5E9' },
+  { id: 'edukasi_laboratorium',   category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: Microscope, accent: '#0EA5E9' },
+  { id: 'edukasi_observatorium',  category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: Microscope, accent: '#0EA5E9' },
+  { id: 'edukasi_pusat_riset',    category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: Microscope, accent: '#0EA5E9' },
+  { id: 'edukasi_pusat_kembang',  category: 'layanan_publik', categoryLabel: 'Pendidikan', icon: Microscope, accent: '#0EA5E9' },
 
   // ═══ 13. LAYANAN PUBLIK — KESEHATAN ═══
-  { id: 'medis_rs_besar',         category: 'layanan_publik', categoryLabel: 'Kesehatan', icon: HeartPulse, accent: '#0EA5E9', title: 'Rumah Sakit Besar' },
-  { id: 'medis_rs_kecil',         category: 'layanan_publik', categoryLabel: 'Kesehatan', icon: HeartPulse, accent: '#0EA5E9', title: 'Rumah Sakit Kecil' },
-  { id: 'medis_pusat_diagnostik', category: 'layanan_publik', categoryLabel: 'Kesehatan', icon: Activity,   accent: '#0EA5E9', title: 'Pusat Diagnostik' },
+  { id: 'medis_rs_besar',         category: 'layanan_publik', categoryLabel: 'Kesehatan', icon: HeartPulse, accent: '#0EA5E9' },
+  { id: 'medis_rs_kecil',         category: 'layanan_publik', categoryLabel: 'Kesehatan', icon: HeartPulse, accent: '#0EA5E9' },
+  { id: 'medis_pusat_diagnostik', category: 'layanan_publik', categoryLabel: 'Kesehatan', icon: Activity,   accent: '#0EA5E9' },
 
   // ═══ 14. LAYANAN PUBLIK — PENEGAKAN HUKUM ═══
-  { id: 'hukum_bantuan',          category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Gavel,  accent: '#0EA5E9', title: 'Pusat Bantuan Hukum' },
-  { id: 'hukum_pengadilan',       category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Gavel,  accent: '#0EA5E9', title: 'Pengadilan Negeri' },
-  { id: 'hukum_kejaksaan',        category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Gavel,  accent: '#0EA5E9', title: 'Kejaksaan Agung' },
-  { id: 'hukum_pos_polisi',       category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Siren,  accent: '#0EA5E9', title: 'Pos Polisi' },
-  { id: 'hukum_akademi_polisi',   category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Shield, accent: '#0EA5E9', title: 'Akademi Kepolisian' },
+  { id: 'hukum_bantuan',          category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Gavel,  accent: '#0EA5E9' },
+  { id: 'hukum_pengadilan',       category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Gavel,  accent: '#0EA5E9' },
+  { id: 'hukum_kejaksaan',        category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Gavel,  accent: '#0EA5E9' },
+  { id: 'hukum_pos_polisi',       category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Siren,  accent: '#0EA5E9' },
+  { id: 'hukum_akademi_polisi',   category: 'layanan_publik', categoryLabel: 'Penegakan Hukum', icon: Shield, accent: '#0EA5E9' },
 
   // ═══ 15. LAYANAN PUBLIK — OLAHRAGA & HIBURAN ═══
-  { id: 'sport_kolam_renang',     category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Waves,    accent: '#0EA5E9', title: 'Kolam Renang Umum' },
-  { id: 'sport_sirkuit_balap',    category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Rocket,   accent: '#0EA5E9', title: 'Sirkuit Balap' },
-  { id: 'sport_stadion',          category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Trophy,   accent: '#0EA5E9', title: 'Stadion Nasional' },
-  { id: 'sport_stadion_intl',     category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Trophy,   accent: '#0EA5E9', title: 'Stadion Internasional' },
-  { id: 'sport_gym',              category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Activity, accent: '#0EA5E9', title: 'Gym & Pusat Kebugaran' },
-  { id: 'sport_golf',             category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Trophy,   accent: '#0EA5E9', title: 'Lapangan Golf' },
-  { id: 'sport_esports',          category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Gamepad2, accent: '#0EA5E9', title: 'Arena Esports' },
-  { id: 'sport_gokart',           category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Rocket,   accent: '#0EA5E9', title: 'Sirkuit Gokart' },
-  { id: 'sport_bioskop',          category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Film,     accent: '#0EA5E9', title: 'Bioskop & Cinema' },
-  { id: 'sport_teater',           category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Theater,  accent: '#0EA5E9', title: 'Gedung Teater' },
+  { id: 'sport_kolam_renang',     category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Waves,    accent: '#0EA5E9' },
+  { id: 'sport_sirkuit_balap',    category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Rocket,   accent: '#0EA5E9' },
+  { id: 'sport_stadion',          category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Trophy,   accent: '#0EA5E9' },
+  { id: 'sport_stadion_intl',     category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Trophy,   accent: '#0EA5E9' },
+  { id: 'sport_gym',              category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Activity, accent: '#0EA5E9' },
+  { id: 'sport_golf',             category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Trophy,   accent: '#0EA5E9' },
+  { id: 'sport_esports',          category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Gamepad2, accent: '#0EA5E9' },
+  { id: 'sport_gokart',           category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Rocket,   accent: '#0EA5E9' },
+  { id: 'sport_bioskop',          category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Film,     accent: '#0EA5E9' },
+  { id: 'sport_teater',           category: 'layanan_publik', categoryLabel: 'Olahraga & Hiburan', icon: Theater,  accent: '#0EA5E9' },
 
   // ═══ 16. LAYANAN PUBLIK — KOMERSIAL ═══
-  { id: 'komersial_mall',         category: 'layanan_publik', categoryLabel: 'Komersial', icon: Building2, accent: '#0EA5E9', title: 'Mall & Pusat Belanja' },
-  { id: 'komersial_hotel',        category: 'layanan_publik', categoryLabel: 'Komersial', icon: Building2, accent: '#0EA5E9', title: 'Hotel & Penginapan' },
-  { id: 'komersial_grosir',       category: 'layanan_publik', categoryLabel: 'Komersial', icon: Building2, accent: '#0EA5E9', title: 'Pusat Grosir Tekstil' },
+  { id: 'komersial_mall',         category: 'layanan_publik', categoryLabel: 'Komersial', icon: Building2, accent: '#0EA5E9' },
+  { id: 'komersial_hotel',        category: 'layanan_publik', categoryLabel: 'Komersial', icon: Building2, accent: '#0EA5E9' },
+  { id: 'komersial_grosir',       category: 'layanan_publik', categoryLabel: 'Komersial', icon: Building2, accent: '#0EA5E9' },
 
   // ═══ 17. HUNIAN & PERMUKIMAN ═══
-  { id: 'hunian_subsidi',         category: 'hunian', categoryLabel: 'Hunian', icon: Home,      accent: '#10B981', title: 'Perumahan Subsidi Rakyat' },
-  { id: 'hunian_apartemen',       category: 'hunian', categoryLabel: 'Hunian', icon: Building2, accent: '#10B981', title: 'Apartemen Modern & High-Rise' },
-  { id: 'hunian_mansion',         category: 'hunian', categoryLabel: 'Hunian', icon: Home,      accent: '#10B981', title: 'Kompleks Mansion Mewah' },
+  { id: 'hunian_subsidi',         category: 'hunian', categoryLabel: 'Hunian', icon: Home,      accent: '#10B981' },
+  { id: 'hunian_apartemen',       category: 'hunian', categoryLabel: 'Hunian', icon: Building2, accent: '#10B981' },
+  { id: 'hunian_mansion',         category: 'hunian', categoryLabel: 'Hunian', icon: Home,      accent: '#10B981' },
 
   // ═══ 18. PERTAHANAN — INFRASTRUKTUR MILITER ═══
-  { id: 'bangun_barak',           category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Radio,   accent: '#FB7185', title: 'Barak Militer' },
-  { id: 'bangun_gudang_senjata',  category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Radio,   accent: '#FB7185', title: 'Gudang Senjata' },
-  { id: 'bangun_hangar_tank',     category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Radio,   accent: '#FB7185', title: 'Hangar Tank' },
-  { id: 'bangun_pangkalan_udara', category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Plane,   accent: '#FB7185', title: 'Pangkalan Udara' },
-  { id: 'bangun_pangkalan_laut',  category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Ship,    accent: '#FB7185', title: 'Pangkalan Laut' },
+  { id: 'bangun_barak',           category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Radio,   accent: '#FB7185' },
+  { id: 'bangun_gudang_senjata',  category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Radio,   accent: '#FB7185' },
+  { id: 'bangun_hangar_tank',     category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Radio,   accent: '#FB7185' },
+  { id: 'bangun_pangkalan_udara', category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Plane,   accent: '#FB7185' },
+  { id: 'bangun_pangkalan_laut',  category: 'pertahanan', categoryLabel: 'Infrastruktur Militer', icon: Ship,    accent: '#FB7185' },
 
   // ═══ 19. PERTAHANAN — ARMADA AKTIF ═══
-  { id: 'upgrade_darat',          category: 'pertahanan', categoryLabel: 'Armada Aktif', icon: Swords,  accent: '#FB7185', title: 'Peningkatan Kekuatan Darat' },
-  { id: 'upgrade_udara',          category: 'pertahanan', categoryLabel: 'Armada Aktif', icon: Plane,   accent: '#FB7185', title: 'Peningkatan Kekuatan Udara' },
-  { id: 'upgrade_laut',           category: 'pertahanan', categoryLabel: 'Armada Aktif', icon: Ship,    accent: '#FB7185', title: 'Peningkatan Kekuatan Laut' },
+  { id: 'upgrade_darat',          category: 'pertahanan', categoryLabel: 'Armada Aktif', icon: Swords,  accent: '#FB7185' },
+  { id: 'upgrade_udara',          category: 'pertahanan', categoryLabel: 'Armada Aktif', icon: Plane,   accent: '#FB7185' },
+  { id: 'upgrade_laut',           category: 'pertahanan', categoryLabel: 'Armada Aktif', icon: Ship,    accent: '#FB7185' },
 
   // ═══ 20. PERTAHANAN — INTELIJEN ═══
-  { id: 'operasi_spionase',       category: 'pertahanan', categoryLabel: 'Intelijen', icon: Eye,  accent: '#FB7185', title: 'Operasi Spionase Rahasia' },
-  { id: 'operasi_sabotase',       category: 'pertahanan', categoryLabel: 'Intelijen', icon: Eye,  accent: '#FB7185', title: 'Operasi Sabotase Infrastruktur Musuh' },
+  { id: 'operasi_spionase',       category: 'pertahanan', categoryLabel: 'Intelijen', icon: Eye,  accent: '#FB7185' },
+  { id: 'operasi_sabotase',       category: 'pertahanan', categoryLabel: 'Intelijen', icon: Eye,  accent: '#FB7185' },
 
   // ═══ 21. PERTAHANAN — OPERASI MILITER ═══
-  { id: 'operasi_serang_negara',  category: 'pertahanan', categoryLabel: 'Operasi Militer', icon: Swords, accent: '#FB7185', title: 'Deklarasi Invasi Militer' },
-  { id: 'pertahankan_wilayah',    category: 'pertahanan', categoryLabel: 'Wilayah Kependudukan', icon: Globe, accent: '#FB7185', title: 'Kelola Wilayah yang Direbut / Aneksasi' },
+  { id: 'operasi_serang_negara',  category: 'pertahanan', categoryLabel: 'Operasi Militer', icon: Swords, accent: '#FB7185' },
+  { id: 'pertahankan_wilayah',    category: 'pertahanan', categoryLabel: 'Wilayah Kependudukan', icon: Globe, accent: '#FB7185' },
 
   // ═══ 22. PERTAHANAN — SENJATA STRATEGIS ═══
-  { id: 'program_icbm',           category: 'pertahanan', categoryLabel: 'Senjata Strategis', icon: Atom, accent: '#FB7185', title: 'Pengembangan Fasilitas Rudal ICBM' },
-  { id: 'silo_nuklir',            category: 'pertahanan', categoryLabel: 'Senjata Strategis', icon: Atom, accent: '#FB7185', title: 'Kesiapan Peluncuran Hulu Ledak Nuklir' },
+  { id: 'program_icbm',           category: 'pertahanan', categoryLabel: 'Senjata Strategis', icon: Atom, accent: '#FB7185' },
+  { id: 'silo_nuklir',            category: 'pertahanan', categoryLabel: 'Senjata Strategis', icon: Atom, accent: '#FB7185' },
 
   // ═══ 23. GEOPOLITIK ═══
-  { id: 'bangun_kedubes',         category: 'geopolitik', categoryLabel: 'Kedutaan Besar',   icon: Landmark,       accent: '#38BDF8', title: 'Bangun Kedutaan Besar Bilateral' },
-  { id: 'naikkan_hubungan',       category: 'geopolitik', categoryLabel: 'Tingkat Hubungan', icon: HeartHandshake, accent: '#38BDF8', title: 'Tingkatkan Hubungan Bilateral Positif' },
-  { id: 'pakta_non_agresi',       category: 'geopolitik', categoryLabel: 'Diplomasi',         icon: HeartHandshake, accent: '#38BDF8', title: 'Ratifikasi Pakta Non-Agresi' },
-  { id: 'aliansi_pertahanan',     category: 'geopolitik', categoryLabel: 'Diplomasi',         icon: Shield,         accent: '#38BDF8', title: 'Bentuk Aliansi Pertahanan Militer' },
-  { id: 'kontrak_penelitian',     category: 'geopolitik', categoryLabel: 'Diplomasi',         icon: Atom,           accent: '#38BDF8', title: 'Kerja Sama Kontrak Penelitian Internasional' },
+  { id: 'bangun_kedubes',         category: 'geopolitik', categoryLabel: 'Kedutaan Besar',   icon: Landmark,       accent: '#38BDF8' },
+  { id: 'naikkan_hubungan',       category: 'geopolitik', categoryLabel: 'Tingkat Hubungan', icon: HeartHandshake, accent: '#38BDF8' },
+  { id: 'pakta_non_agresi',       category: 'geopolitik', categoryLabel: 'Diplomasi',         icon: HeartHandshake, accent: '#38BDF8' },
+  { id: 'aliansi_pertahanan',     category: 'geopolitik', categoryLabel: 'Diplomasi',         icon: Shield,         accent: '#38BDF8' },
+  { id: 'kontrak_penelitian',     category: 'geopolitik', categoryLabel: 'Diplomasi',         icon: Atom,           accent: '#38BDF8' },
 
   // ═══ 24. RESOLUSI PBB ═══
-  { id: 'resolusi_larangan_perang',    category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Shield,   accent: '#38BDF8', title: 'Larangan Perang' },
-  { id: 'resolusi_embargo_senjata',    category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Swords,   accent: '#38BDF8', title: 'Embargo Penjualan Senjata' },
-  { id: 'resolusi_embargo_ekonomi',    category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Banknote, accent: '#38BDF8', title: 'Embargo Ekonomi' },
-  { id: 'resolusi_invasi',             category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Globe,    accent: '#38BDF8', title: 'Resolusi Invasi' },
-  { id: 'resolusi_larangan_produksi',  category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Factory,  accent: '#38BDF8', title: 'Larangan Produksi' },
+  { id: 'resolusi_larangan_perang',    category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Shield,   accent: '#38BDF8' },
+  { id: 'resolusi_embargo_senjata',    category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Swords,   accent: '#38BDF8' },
+  { id: 'resolusi_embargo_ekonomi',    category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Banknote, accent: '#38BDF8' },
+  { id: 'resolusi_invasi',             category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Globe,    accent: '#38BDF8' },
+  { id: 'resolusi_larangan_produksi',  category: 'resolusi_pbb', categoryLabel: 'Resolusi PBB', icon: Factory,  accent: '#38BDF8' },
 
   // ═══ 25. RESOLUSI DEWAN KEAMANAN PBB ═══
-  { id: 'dk_invasi_militer',      category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Swords,         accent: '#A78BFA', title: 'Invasi Militer' },
-  { id: 'dk_dukung_negara',       category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: HeartHandshake, accent: '#A78BFA', title: 'Dukung Negara' },
-  { id: 'dk_blokade_ekonomi',     category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Banknote,       accent: '#A78BFA', title: 'Blokade Ekonomi' },
-  { id: 'dk_blokade_laut',        category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Ship,           accent: '#A78BFA', title: 'Blokade Laut' },
-  { id: 'dk_blokade_penuh',       category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Shield,         accent: '#A78BFA', title: 'Blokade Penuh' },
-  { id: 'dk_bantuan_logistik',    category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Package,        accent: '#A78BFA', title: 'Bantuan Logistik' },
+  { id: 'dk_invasi_militer',      category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Swords,         accent: '#A78BFA' },
+  { id: 'dk_dukung_negara',       category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: HeartHandshake, accent: '#A78BFA' },
+  { id: 'dk_blokade_ekonomi',     category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Banknote,       accent: '#A78BFA' },
+  { id: 'dk_blokade_laut',        category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Ship,           accent: '#A78BFA' },
+  { id: 'dk_blokade_penuh',       category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Shield,         accent: '#A78BFA' },
+  { id: 'dk_bantuan_logistik',    category: 'resolusi_dk_pbb', categoryLabel: 'Dewan Keamanan', icon: Package,        accent: '#A78BFA' },
 
   // ═══ 26. ORGANISASI PBB ═══
-  { id: 'pbb_interpol',           category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Shield,     accent: '#0EA5E9', title: 'Interpol' },
-  { id: 'pbb_who',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: HeartPulse, accent: '#0EA5E9', title: 'WHO - Organisasi Kesehatan Dunia' },
-  { id: 'pbb_unesco',             category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Star,       accent: '#0EA5E9', title: 'UNESCO' },
-  { id: 'pbb_wto',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Coins,      accent: '#0EA5E9', title: 'WTO - Organisasi Perdagangan Dunia' },
-  { id: 'pbb_ilo',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Users2,     accent: '#0EA5E9', title: 'ILO - Organisasi Buruh Internasional' },
-  { id: 'pbb_fao',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Wheat,      accent: '#0EA5E9', title: 'FAO - Organisasi Pangan & Pertanian' },
-  { id: 'pbb_imo',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Ship,       accent: '#0EA5E9', title: 'IMO - Organisasi Maritim Internasional' },
-  { id: 'pbb_itu',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Radio,      accent: '#0EA5E9', title: 'ITU - Organisasi Telekomunikasi' },
-  { id: 'pbb_wmo',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Wind,       accent: '#0EA5E9', title: 'WMO - Organisasi Meteorologi Dunia' },
+  { id: 'pbb_interpol',           category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Shield,     accent: '#0EA5E9' },
+  { id: 'pbb_who',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: HeartPulse, accent: '#0EA5E9' },
+  { id: 'pbb_unesco',             category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Star,       accent: '#0EA5E9' },
+  { id: 'pbb_wto',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Coins,      accent: '#0EA5E9' },
+  { id: 'pbb_ilo',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Users2,     accent: '#0EA5E9' },
+  { id: 'pbb_fao',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Wheat,      accent: '#0EA5E9' },
+  { id: 'pbb_imo',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Ship,       accent: '#0EA5E9' },
+  { id: 'pbb_itu',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Radio,      accent: '#0EA5E9' },
+  { id: 'pbb_wmo',                category: 'organisasi_pbb', categoryLabel: 'Badan PBB', icon: Wind,       accent: '#0EA5E9' },
 
   // ═══ 27. ORGANISASI REGIONAL ═══
-  { id: 'reg_asean',              category: 'organisasi_regional', categoryLabel: 'Regional', icon: Globe,   accent: '#10B981', title: 'ASEAN - Asia Tenggara' },
-  { id: 'reg_eu',                 category: 'organisasi_regional', categoryLabel: 'Regional', icon: Star,    accent: '#10B981', title: 'Uni Eropa (EU)' },
-  { id: 'reg_liga_arab',          category: 'organisasi_regional', categoryLabel: 'Regional', icon: Globe,   accent: '#10B981', title: 'Liga Arab' },
-  { id: 'reg_uni_afrika',         category: 'organisasi_regional', categoryLabel: 'Regional', icon: Globe,   accent: '#10B981', title: 'Uni Afrika (AU)' },
-  { id: 'reg_oki',                category: 'organisasi_regional', categoryLabel: 'Regional', icon: Star,    accent: '#10B981', title: 'OKI - Organisasi Kerja Sama Islam' },
-  { id: 'reg_brics',              category: 'organisasi_regional', categoryLabel: 'Regional', icon: Coins,   accent: '#10B981', title: 'BRICS' },
-  { id: 'reg_nato',               category: 'organisasi_regional', categoryLabel: 'Regional', icon: Shield,  accent: '#10B981', title: 'NATO - Pakta Pertahanan Atlantik Utara' },
-  { id: 'reg_opec',               category: 'organisasi_regional', categoryLabel: 'Regional', icon: Droplet, accent: '#10B981', title: 'OPEC - Negara Pengekspor Minyak' },
-  { id: 'reg_g20',                category: 'organisasi_regional', categoryLabel: 'Regional', icon: Globe,   accent: '#10B981', title: 'G20 - Kelompok Duapuluh' },
+  { id: 'reg_asean',              category: 'organisasi_regional', categoryLabel: 'Regional', icon: Globe,   accent: '#10B981' },
+  { id: 'reg_eu',                 category: 'organisasi_regional', categoryLabel: 'Regional', icon: Star,    accent: '#10B981' },
+  { id: 'reg_liga_arab',          category: 'organisasi_regional', categoryLabel: 'Regional', icon: Globe,   accent: '#10B981' },
+  { id: 'reg_uni_afrika',         category: 'organisasi_regional', categoryLabel: 'Regional', icon: Globe,   accent: '#10B981' },
+  { id: 'reg_oki',                category: 'organisasi_regional', categoryLabel: 'Regional', icon: Star,    accent: '#10B981' },
+  { id: 'reg_brics',              category: 'organisasi_regional', categoryLabel: 'Regional', icon: Coins,   accent: '#10B981' },
+  { id: 'reg_nato',               category: 'organisasi_regional', categoryLabel: 'Regional', icon: Shield,  accent: '#10B981' },
+  { id: 'reg_opec',               category: 'organisasi_regional', categoryLabel: 'Regional', icon: Droplet, accent: '#10B981' },
+  { id: 'reg_g20',                category: 'organisasi_regional', categoryLabel: 'Regional', icon: Globe,   accent: '#10B981' },
 
   // ═══ 28. SOSIAL, BUDAYA & IDEOLOGI ═══
-  { id: 'toleransi_agama',        category: 'sosial_budaya', categoryLabel: 'Agama',       icon: Star,   accent: '#E879F9', title: 'Harmoni & Kehidupan Beragama' },
-  { id: 'ganti_agama',            category: 'sosial_budaya', categoryLabel: 'Agama',       icon: Star,   accent: '#E879F9', title: 'Ganti Agama / Kepercayaan Resmi Negara' },
-  { id: 'ideologi_negara',        category: 'sosial_budaya', categoryLabel: 'Ideologi',    icon: Shield, accent: '#E879F9', title: 'Penguatan Dasar Ideologi Negara' },
-  { id: 'ganti_ideologi',         category: 'sosial_budaya', categoryLabel: 'Ideologi',    icon: Shield, accent: '#E879F9', title: 'Ganti Ideologi Negara' },
-  { id: 'doktrin_keterbukaan',    category: 'sosial_budaya', categoryLabel: 'Keterbukaan', icon: Globe,  accent: '#E879F9', title: 'Ubah Doktrin & Keterbukaan Negara' },
+  { id: 'toleransi_agama',        category: 'sosial_budaya', categoryLabel: 'Agama',       icon: Star,   accent: '#E879F9' },
+  { id: 'ganti_agama',            category: 'sosial_budaya', categoryLabel: 'Agama',       icon: Star,   accent: '#E879F9' },
+  { id: 'ideologi_negara',        category: 'sosial_budaya', categoryLabel: 'Ideologi',    icon: Shield, accent: '#E879F9' },
+  { id: 'ganti_ideologi',         category: 'sosial_budaya', categoryLabel: 'Ideologi',    icon: Shield, accent: '#E879F9' },
+  { id: 'doktrin_keterbukaan',    category: 'sosial_budaya', categoryLabel: 'Keterbukaan', icon: Globe,  accent: '#E879F9' },
 
   // ═══ 29. KEMENTERIAN & KABINET ═══
-  { id: 'upgrade_kemenkeu',       category: 'kementerian', categoryLabel: 'Kementerian', icon: Banknote,   accent: '#F97316', title: 'Upgrade Kementerian Keuangan' },
-  { id: 'upgrade_kemendag',       category: 'kementerian', categoryLabel: 'Kementerian', icon: Coins,      accent: '#F97316', title: 'Upgrade Kementerian Perdagangan' },
-  { id: 'upgrade_kemenhan',       category: 'kementerian', categoryLabel: 'Kementerian', icon: Shield,     accent: '#F97316', title: 'Upgrade Kementerian Pertahanan' },
-  { id: 'upgrade_kemendikbud',    category: 'kementerian', categoryLabel: 'Kementerian', icon: BookOpen,   accent: '#F97316', title: 'Upgrade Kementerian Pendidikan' },
-  { id: 'upgrade_kemenkes',       category: 'kementerian', categoryLabel: 'Kementerian', icon: HeartPulse, accent: '#F97316', title: 'Upgrade Kementerian Kesehatan' },
-  { id: 'upgrade_kemenpar',       category: 'kementerian', categoryLabel: 'Kementerian', icon: Plane,      accent: '#F97316', title: 'Upgrade Kementerian Pariwisata' },
-  { id: 'upgrade_kemenlh',        category: 'kementerian', categoryLabel: 'Kementerian', icon: Leaf,       accent: '#F97316', title: 'Upgrade Kementerian Lingkungan Hidup' },
-  { id: 'upgrade_kemenkumham',    category: 'kementerian', categoryLabel: 'Kementerian', icon: Gavel,      accent: '#F97316', title: 'Upgrade Kementerian Kehakiman' },
-  { id: 'upgrade_kemensains',     category: 'kementerian', categoryLabel: 'Kementerian', icon: Microscope, accent: '#F97316', title: 'Upgrade Kementerian Sains & Riset' },
-  { id: 'upgrade_polisi',         category: 'kementerian', categoryLabel: 'Keamanan',    icon: Siren,      accent: '#F97316', title: 'Peningkatan Efektivitas Kepolisian' },
-  { id: 'upgrade_garda_nasional', category: 'kementerian', categoryLabel: 'Keamanan',    icon: Shield,     accent: '#F97316', title: 'Pemberdayaan Garda Nasional' },
-  { id: 'layanan_darurat',        category: 'kementerian', categoryLabel: 'Layanan Darurat', icon: Ambulance, accent: '#F97316', title: 'Kesiapan Unit Layanan Darurat Medis' },
-  { id: 'kebijakan_bank_sentral', category: 'kementerian', categoryLabel: 'Bank Sentral', icon: Coins,     accent: '#F97316', title: 'Optimalisasi Batas Aman Bank Sentral' },
+  { id: 'upgrade_kemenkeu',       category: 'kementerian', categoryLabel: 'Kementerian', icon: Banknote,   accent: '#F97316' },
+  { id: 'upgrade_kemendag',       category: 'kementerian', categoryLabel: 'Kementerian', icon: Coins,      accent: '#F97316' },
+  { id: 'upgrade_kemenhan',       category: 'kementerian', categoryLabel: 'Kementerian', icon: Shield,     accent: '#F97316' },
+  { id: 'upgrade_kemendikbud',    category: 'kementerian', categoryLabel: 'Kementerian', icon: BookOpen,   accent: '#F97316' },
+  { id: 'upgrade_kemenkes',       category: 'kementerian', categoryLabel: 'Kementerian', icon: HeartPulse, accent: '#F97316' },
+  { id: 'upgrade_kemenpar',       category: 'kementerian', categoryLabel: 'Kementerian', icon: Plane,      accent: '#F97316' },
+  { id: 'upgrade_kemenlh',        category: 'kementerian', categoryLabel: 'Kementerian', icon: Leaf,       accent: '#F97316' },
+  { id: 'upgrade_kemenkumham',    category: 'kementerian', categoryLabel: 'Kementerian', icon: Gavel,      accent: '#F97316' },
+  { id: 'upgrade_kemensains',     category: 'kementerian', categoryLabel: 'Kementerian', icon: Microscope, accent: '#F97316' },
+  { id: 'upgrade_polisi',         category: 'kementerian', categoryLabel: 'Keamanan',    icon: Siren,      accent: '#F97316' },
+  { id: 'upgrade_garda_nasional', category: 'kementerian', categoryLabel: 'Keamanan',    icon: Shield,     accent: '#F97316' },
+  { id: 'layanan_darurat',        category: 'kementerian', categoryLabel: 'Layanan Darurat', icon: Ambulance, accent: '#F97316' },
+  { id: 'kebijakan_bank_sentral', category: 'kementerian', categoryLabel: 'Bank Sentral', icon: Coins,     accent: '#F97316' },
 
   // ═══ 30. POPULASI & DEMOGRAFI ═══
-  { id: 'angka_kelahiran',        category: 'populasi', categoryLabel: 'Populasi', icon: Users2,     accent: '#10B981', title: 'Tingkatkan Angka Kelahiran Nasional' },
-  { id: 'tekan_kematian',         category: 'populasi', categoryLabel: 'Populasi', icon: HeartPulse, accent: '#10B981', title: 'Tekan Angka Kematian & Wabah' },
-  { id: 'hapus_tunawisma',        category: 'populasi', categoryLabel: 'Populasi', icon: Home,       accent: '#10B981', title: 'Entaskan Warga Tunawisma ke Hunian Layak' },
-  { id: 'indeks_kesejahteraan',   category: 'populasi', categoryLabel: 'Populasi', icon: Activity,   accent: '#10B981', title: 'Capai Indeks Kesejahteraan Rakyat 75%' },
+  { id: 'angka_kelahiran',        category: 'populasi', categoryLabel: 'Populasi', icon: Users2,     accent: '#10B981' },
+  { id: 'tekan_kematian',         category: 'populasi', categoryLabel: 'Populasi', icon: HeartPulse, accent: '#10B981' },
+  { id: 'hapus_tunawisma',        category: 'populasi', categoryLabel: 'Populasi', icon: Home,       accent: '#10B981' },
+  { id: 'indeks_kesejahteraan',   category: 'populasi', categoryLabel: 'Populasi', icon: Activity,   accent: '#10B981' },
 
   // ═══ 31. RISET & PENELITIAN ═══
-  { id: 'riset_otomasi',          category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA', title: 'Riset Otomasi Fabrikasi & Semikonduktor' },
-  { id: 'riset_rekayasa_material',category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA', title: 'Riset Rekayasa Material Manufaktur' },
-  { id: 'riset_eksplorasi_sda',   category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA', title: 'Riset Eksplorasi Mineral & Energi' },
-  { id: 'riset_peternakan_presisi',category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA', title: 'Riset Peternakan Presisi Modern' },
-  { id: 'riset_agrikultur_cerdas',category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA', title: 'Riset Agrikultur Cerdas Multi-Komoditas' },
-  { id: 'riset_perikanan_terpadu',category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA', title: 'Riset Budidaya Perikanan Terpadu' },
-  { id: 'riset_pangan_dasar',     category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA', title: 'Riset Pengolahan Pangan Dasar' },
-  { id: 'riset_pos_perbatasan',   category: 'penelitian', categoryLabel: 'Riset Militer', icon: Shield,     accent: '#FB7185', title: 'Riset Pos Pertahanan Perbatasan' },
-  { id: 'riset_senjata_presisi',  category: 'penelitian', categoryLabel: 'Riset Militer', icon: Target,     accent: '#FB7185', title: 'Riset Senapan Serbu Presisi' },
-  { id: 'riset_tank_komposit',    category: 'penelitian', categoryLabel: 'Riset Militer', icon: Shield,     accent: '#FB7185', title: 'Riset Tank Tempur Komposit' },
-  { id: 'riset_drone_otonom',     category: 'penelitian', categoryLabel: 'Riset Militer', icon: Radio,      accent: '#FB7185', title: 'Riset Drone Pengintai Taktis' },
-  { id: 'riset_radar_pesisir',    category: 'penelitian', categoryLabel: 'Riset Militer', icon: Radio,      accent: '#FB7185', title: 'Riset Radar Pesisir Pantai' },
-  { id: 'riset_tank_gen5',        category: 'penelitian', categoryLabel: 'Riset Militer', icon: Shield,     accent: '#FB7185', title: 'Riset Tank Tempur Generasi 5' },
-  { id: 'riset_jet_tempur',       category: 'penelitian', categoryLabel: 'Riset Militer', icon: Plane,      accent: '#FB7185', title: 'Riset Jet Tempur Superioritas' },
-  { id: 'riset_diplomasi_kedubes',category: 'penelitian', categoryLabel: 'Riset Diplomasi', icon: Landmark, accent: '#38BDF8', title: 'Riset Optimalisasi Manfaat Kedutaan' },
-  { id: 'riset_aliansi_tahan',    category: 'penelitian', categoryLabel: 'Riset Diplomasi', icon: Shield,   accent: '#38BDF8', title: 'Riset Protokol Aliansi Pertahanan' },
-  { id: 'riset_harmonisasi_fiskal',category: 'penelitian', categoryLabel: 'Riset Diplomasi', icon: Coins,   accent: '#38BDF8', title: 'Riset Harmonisasi Fiskal Global' },
-  { id: 'riset_mitigasi_bencana', category: 'penelitian', categoryLabel: 'Riset Diplomasi', icon: Leaf,    accent: '#38BDF8', title: 'Riset Mitigasi Bencana Alam Global' },
-  { id: 'riset_upgrade_card',     category: 'penelitian', categoryLabel: 'Riset Umum',     icon: Sparkles, accent: '#00FFAA', title: 'Tingkatkan Kartu Riset ke Level II / III' },
+  { id: 'riset_otomasi',          category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA' },
+  { id: 'riset_rekayasa_material',category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA' },
+  { id: 'riset_eksplorasi_sda',   category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA' },
+  { id: 'riset_peternakan_presisi',category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA' },
+  { id: 'riset_agrikultur_cerdas',category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA' },
+  { id: 'riset_perikanan_terpadu',category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA' },
+  { id: 'riset_pangan_dasar',     category: 'penelitian', categoryLabel: 'Riset Ekonomi', icon: Microscope, accent: '#00FFAA' },
+  { id: 'riset_pos_perbatasan',   category: 'penelitian', categoryLabel: 'Riset Militer', icon: Shield,     accent: '#FB7185' },
+  { id: 'riset_senjata_presisi',  category: 'penelitian', categoryLabel: 'Riset Militer', icon: Target,     accent: '#FB7185' },
+  { id: 'riset_tank_komposit',    category: 'penelitian', categoryLabel: 'Riset Militer', icon: Shield,     accent: '#FB7185' },
+  { id: 'riset_drone_otonom',     category: 'penelitian', categoryLabel: 'Riset Militer', icon: Radio,      accent: '#FB7185' },
+  { id: 'riset_radar_pesisir',    category: 'penelitian', categoryLabel: 'Riset Militer', icon: Radio,      accent: '#FB7185' },
+  { id: 'riset_tank_gen5',        category: 'penelitian', categoryLabel: 'Riset Militer', icon: Shield,     accent: '#FB7185' },
+  { id: 'riset_jet_tempur',       category: 'penelitian', categoryLabel: 'Riset Militer', icon: Plane,      accent: '#FB7185' },
+  { id: 'riset_diplomasi_kedubes',category: 'penelitian', categoryLabel: 'Riset Diplomasi', icon: Landmark, accent: '#38BDF8' },
+  { id: 'riset_aliansi_tahan',    category: 'penelitian', categoryLabel: 'Riset Diplomasi', icon: Shield,   accent: '#38BDF8' },
+  { id: 'riset_harmonisasi_fiskal',category: 'penelitian', categoryLabel: 'Riset Diplomasi', icon: Coins,   accent: '#38BDF8' },
+  { id: 'riset_mitigasi_bencana', category: 'penelitian', categoryLabel: 'Riset Diplomasi', icon: Leaf,    accent: '#38BDF8' },
+  { id: 'riset_upgrade_card',     category: 'penelitian', categoryLabel: 'Riset Umum',     icon: Sparkles, accent: '#00FFAA' },
 
   // ═══ 32. REKRUTMEN MENTERI & KABINET ═══
-  { id: 'menteri_rekrut_keuangan',   category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: Banknote,   accent: '#F97316', title: 'Angkat Menteri Keuangan Profesional' },
-  { id: 'menteri_rekrut_pertahanan', category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: Shield,     accent: '#F97316', title: 'Angkat Menteri Pertahanan Veteran' },
-  { id: 'menteri_rekrut_pendidikan', category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: BookOpen,   accent: '#F97316', title: 'Angkat Menteri Pendidikan Cendekiawan' },
-  { id: 'menteri_rekrut_kesehatan',  category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: HeartPulse, accent: '#F97316', title: 'Angkat Menteri Kesehatan Spesialis' },
-  { id: 'menteri_rekrut_polisi',     category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: Siren,      accent: '#F97316', title: 'Angkat Kepala Polisi Berintegritas' },
-  { id: 'menteri_rekrut_tier_tinggi',category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: Crown,      accent: '#F97316', title: 'Rekrut Tokoh Menteri Berbakat (Tier IV / V)' },
+  { id: 'menteri_rekrut_keuangan',   category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: Banknote,   accent: '#F97316' },
+  { id: 'menteri_rekrut_pertahanan', category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: Shield,     accent: '#F97316' },
+  { id: 'menteri_rekrut_pendidikan', category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: BookOpen,   accent: '#F97316' },
+  { id: 'menteri_rekrut_kesehatan',  category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: HeartPulse, accent: '#F97316' },
+  { id: 'menteri_rekrut_polisi',     category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: Siren,      accent: '#F97316' },
+  { id: 'menteri_rekrut_tier_tinggi',category: 'kabinet', categoryLabel: 'Rekrutmen Menteri', icon: Crown,      accent: '#F97316' },
 
   // ═══ 33. KRISIS, BENCANA & TANGGAP DARURAT ═══
-  { id: 'krisis_bencana_alam',    category: 'krisis', categoryLabel: 'Tanggap Darurat', icon: Waves,      accent: '#EF4444', title: 'Salurkan Bantuan Darurat Bencana Alam' },
-  { id: 'krisis_wabah_penyakit',  category: 'krisis', categoryLabel: 'Tanggap Darurat', icon: HeartPulse, accent: '#EF4444', title: 'Tangani Wabah Penyakit & Salurkan Vaksin' },
-  { id: 'krisis_operasi_polisi',  category: 'krisis', categoryLabel: 'Keamanan Nasional',icon: Siren,     accent: '#EF4444', title: 'Danai Operasi Penumpasan Kriminalitas' },
-  { id: 'krisis_separatisme',     category: 'krisis', categoryLabel: 'Keamanan Nasional',icon: Shield,    accent: '#EF4444', title: 'Redam Ketegangan Separatisme Provinsi' },
-  { id: 'krisis_klaim_hadiah',    category: 'krisis', categoryLabel: 'Logistik',        icon: Package,   accent: '#EF4444', title: 'Klaim Hadiah Bantuan SDA Harian' },
+  { id: 'krisis_bencana_alam',    category: 'krisis', categoryLabel: 'Tanggap Darurat', icon: Waves,      accent: '#EF4444' },
+  { id: 'krisis_wabah_penyakit',  category: 'krisis', categoryLabel: 'Tanggap Darurat', icon: HeartPulse, accent: '#EF4444' },
+  { id: 'krisis_operasi_polisi',  category: 'krisis', categoryLabel: 'Keamanan Nasional',icon: Siren,     accent: '#EF4444' },
+  { id: 'krisis_separatisme',     category: 'krisis', categoryLabel: 'Keamanan Nasional',icon: Shield,    accent: '#EF4444' },
+  { id: 'krisis_klaim_hadiah',    category: 'krisis', categoryLabel: 'Logistik',        icon: Package,   accent: '#EF4444' },
 ];
 
 // =====================================================================
@@ -1722,10 +1578,7 @@ export default function MissionModals({
     }
     const cardObj = MISSION_CARDS.find(c => c.id === cardId);
     const localizedTitle = cardObj ? getLocalizedMissionTitle(cardObj, t) : title;
-    setClaimFeedback(
-      t('side_misi.claimSuccess', { title: localizedTitle, reward: rewardText }) ||
-      `🎉 Selamat! Hadiah misi "${localizedTitle}" berhasil diklaim: ${rewardText}!`
-    );
+    setClaimFeedback(t('side_misi.claimSuccess', { title: localizedTitle, reward: rewardText }));
     setTimeout(() => {
       setClaimFeedback(null);
     }, 5000);
@@ -1851,13 +1704,13 @@ export default function MissionModals({
                   className="satisfaction-modal-tabs"
                   items={[
                     {
-                      label: t('side_pencapaian.tabMisi') || 'Misi',
+                      label: t('side_pencapaian.tabMisi'),
                       isActive: activeTab === 'misi',
                       onClick: () => setActiveTab('misi'),
                       onPointerDown: () => setActiveTab('misi'),
                     },
                     {
-                      label: t('side_pencapaian.tabPencapaian') || 'Pencapaian',
+                      label: t('side_pencapaian.tabPencapaian'),
                       isActive: activeTab === 'pencapaian',
                       onClick: () => setActiveTab('pencapaian'),
                       onPointerDown: () => setActiveTab('pencapaian'),

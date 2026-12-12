@@ -72,7 +72,7 @@ export default function ProgramNuklirModals({
       const startDateStr = existingBuilds.length > 0 ? existingBuilds[existingBuilds.length - 1].endDate : safeCurrentDate;
       const endDateStr = addDays(startDateStr, 1); // data logika durasi pembangunan nuklir
 
-      const userCountryName = prev?.country || prev?.nama || "Indonesia";
+      const userCountryName = prev?.country || prev?.nama || "";
       const startNotif = generateProgramNuklirDimulaiNotification(userCountryName, endDateStr, safeCurrentDate);
       const existingPending = Array.isArray(prev?.pending_notifications) ? prev.pending_notifications : [];
 

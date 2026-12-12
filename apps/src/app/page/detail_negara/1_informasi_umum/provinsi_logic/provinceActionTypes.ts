@@ -9,7 +9,10 @@ export interface ProvinceAction {
 }
 
 export interface ProvinceActionResult {
-  message: string;
+  message?: string;
+  messageKey?: string;
+  messageParams?: Record<string, string | number>;
+  messageParamKeys?: Record<string, string>;
   succeeded: boolean;
   successChance?: number;
 }
@@ -41,9 +44,13 @@ export interface ProvinceActionEventDetail {
   actionLabel: string;
   targetCountry: string;
   occupyingCountry: string;
+  occupyingCountryParamKey?: string;
   playerCountry?: string;
   actionSucceeded?: boolean;
   actionMessage?: string;
+  actionMessageKey?: string;
+  actionMessageParams?: Record<string, string | number>;
+  actionMessageParamKeys?: Record<string, string>;
   successChance?: number;
   triggeredByReferendum?: boolean;
   referendumVoteShare?: number;

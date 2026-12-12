@@ -190,7 +190,7 @@ export function FpsMonitoring({
             {isExpanded && (
                 <div className={`absolute top-full z-[240] mt-2 w-64 max-w-[calc(100vw-1rem)] rounded-xl border border-root-accent/40 bg-root-canvas/[.97] p-3 text-white shadow-2xl ${isMobileDevice ? 'right-0' : 'left-0'}`}>
                     <div className="mb-2 flex items-center justify-between border-b border-root-accent/25 pb-1.5">
-                        <span className="text-[10px] font-bold text-root-accent">DETAIL PERFORMA PETA</span>
+                        <span className="text-[10px] font-bold text-root-accent">{t('navbar.fpsDetails.title')}</span>
                         <button
                             type="button"
                             onClick={() => {
@@ -201,20 +201,20 @@ export function FpsMonitoring({
                             className="flex cursor-pointer items-center gap-1 rounded bg-root-accent/15 px-1.5 py-1 text-[9px] text-root-accent hover:bg-root-accent/25"
                         >
                             <Copy className="h-3 w-3" />
-                            Salin Log
+                            {t('navbar.fpsDetails.copyLog')}
                         </button>
                     </div>
                     <div className="space-y-1 text-[10px]">
-                        <Stat label="Waktu Render" value={`${stats.frameTimeMs} ms`} />
+                        <Stat label={t('navbar.fpsDetails.renderTime')} value={`${stats.frameTimeMs} ms`} />
                         <Stat
-                            label="JS Long Tasks"
+                            label={t('navbar.fpsDetails.longTasks')}
                             value={stats.longTaskMs === null ? 'N/A' : `${stats.longTaskMs} ms`}
                         />
-                        <Stat label="Label Kota" value={stats.labelsDrawn} />
-                        <Stat label="Poligon Diisi" value={stats.polysDrawn} />
-                        <Stat label="Zoom Scale" value={`${stats.scale}x`} />
-                        <Stat label="Canvas (WxH @ DPR)" value={`${stats.canvasW}x${stats.canvasH} @ ${stats.dpr}x`} />
-                        <Stat label="Camera Events" value={`${stats.camEventsPerSec}/detik`} />
+                        <Stat label={t('navbar.fpsDetails.cityLabels')} value={stats.labelsDrawn} />
+                        <Stat label={t('navbar.fpsDetails.filledPolygons')} value={stats.polysDrawn} />
+                        <Stat label={t('navbar.fpsDetails.zoomScale')} value={`${stats.scale}x`} />
+                        <Stat label={t('navbar.fpsDetails.canvas')} value={`${stats.canvasW}x${stats.canvasH} @ ${stats.dpr}x`} />
+                        <Stat label={t('navbar.fpsDetails.cameraEvents')} value={`${stats.camEventsPerSec} ${t('navbar.fpsDetails.perSecond')}`} />
                     </div>
                 </div>
             )}

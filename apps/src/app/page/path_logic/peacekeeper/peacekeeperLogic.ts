@@ -54,7 +54,7 @@ export function getStationedPeacekeeperUnitQuantities(
       peacekeeper.deployedUnits || {},
       true,
     ).flatMap((unit) => {
-      if (!unit.catalogKey || !Number.isFinite(unit.quantity) || unit.quantity <= 0) return [];
+      if (!Number.isFinite(unit.quantity) || unit.quantity <= 0) return [];
       return [[unit.catalogKey === "barak" ? "pasukan_infanteri" : unit.catalogKey, unit.quantity]];
     }),
   );

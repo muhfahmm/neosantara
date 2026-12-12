@@ -54,7 +54,7 @@ export default function IdeologiInfoModal({
             <>
               <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-root-accent">
                 <Info aria-hidden="true" className="h-3 w-3" />
-                {t('nav_sosial_budaya_ideologi.infoModal.title') || 'Informasi Ideologi'}
+                {t('nav_sosial_budaya_ideologi.infoModal.title')}
               </span>
               <span className="block truncate">{localizedTitle}</span>
             </>
@@ -78,7 +78,7 @@ export default function IdeologiInfoModal({
           </div>
           <div className="rounded-xl border border-root-accent/30 bg-root-accent/10 p-4 text-center sm:p-6">
             <span className="mb-2 block text-xs font-bold uppercase tracking-widest text-root-accent">
-              {t('nav_sosial_budaya_ideologi.infoModal.sectionBonuses') || 'Bonus & Efek Utama Negara'}
+              {t('nav_sosial_budaya_ideologi.infoModal.sectionBonuses')}
             </span>
             <p className="text-lg sm:text-xl font-extrabold text-root-text">
               {localizedBonus || 'Tidak ada bonus spesifik'}

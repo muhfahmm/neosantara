@@ -5,6 +5,7 @@ import { Calendar, Globe, Trash2 } from 'lucide-react';
 import type { LoadGameSave } from './loadGameLogic';
 import { PausedMenuHeader } from '../../root_modals_design_menu/PausedMenuHeader';
 import { useLanguage } from '../terjemahan_paused_menu/languageLogic';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 interface LoadGameViewProps {
     saves: LoadGameSave[];
@@ -15,7 +16,7 @@ interface LoadGameViewProps {
 }
 
 export function LoadGameView({ saves, isLoading, onBack, onLoad, onDelete }: LoadGameViewProps) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
 
     return (
         <div className="flex flex-1 flex-col justify-between overflow-hidden">
@@ -54,9 +55,9 @@ export function LoadGameView({ saves, isLoading, onBack, onLoad, onDelete }: Loa
                             <div className="min-w-0">
                                 <p className="truncate text-xs font-black text-root-text group-hover:text-root-accent">{save.save_name}</p>
                                 <p className="mt-1 flex items-center gap-2 text-[9px] font-bold text-root-subtle">
-                                    <Globe className="h-3 w-3" />{save.country_name}
+                                    <Globe className="h-3 w-3" />{getLocalizedCountryName(save.country_name, language)}
                                     <Calendar className="h-3 w-3" />
-                                    {new Date(save.game_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
+                                    {new Date(save.game_date).toLocaleDateString(language, { day: 'numeric', month: 'short' })}
                                 </p>
                             </div>
                         </div>

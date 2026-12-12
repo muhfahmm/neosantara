@@ -157,7 +157,7 @@ export function findNearbyNeighborCountries(
 export function executeIcbmTestLaunch(
   currentIcbmCount: number,
   testDate: string,
-  countryName = "Indonesia",
+  countryName = "",
   rawTargetLocation = "Area Koordinat Terpilih",
   coordinates?: { x: number; y: number },
   translate?: (key: string, params?: Record<string, string | number>) => string

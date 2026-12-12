@@ -262,8 +262,9 @@ export function TutorialOverlay({
   if (!mounted || !active || !step) return null;
   if (!layout) return null;
 
-  const stepTitle = t(`tutorial.steps.${step.id.replace(/-([a-z])/g, (_, c) => c.toUpperCase())}.title`, { defaultValue: step.title });
-  const stepBody = t(`tutorial.steps.${step.id.replace(/-([a-z])/g, (_, c) => c.toUpperCase())}.body`, { defaultValue: step.body });
+  const stepKey = `tutorial.steps.${step.id.replace(/-([a-z])/g, (_, c) => c.toUpperCase())}`;
+  const stepTitle = t(`${stepKey}.title`);
+  const stepBody = t(`${stepKey}.body`);
 
   return createPortal(
     <div data-tutorial-overlay className="fixed inset-0 z-[100000000] pointer-events-none font-sans">

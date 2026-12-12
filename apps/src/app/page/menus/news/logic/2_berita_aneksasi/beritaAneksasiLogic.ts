@@ -8,6 +8,7 @@ export interface AnnexationNewsData {
   attackerColor: string;
   targetCountry: string;
   targetIso: string;
+  targetCityName?: string;
   headline: string;
   content: string;
   timestamp: string;
@@ -34,15 +35,6 @@ export function generateAnnexationNews(
   targetCityName?: string
 ): { news: AnnexationNewsData; mapPayload: MapStateUpdatePayload } {
   const timestamp = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-  const headline = targetCityName
-    ? `🚩 ANEKSASI KOTA: ${targetCityName} di ${targetCountry} Jatuh ke Tangan ${attackerCountry}!`
-    : `🚩 ANEKSASI WILAYAH: ${targetCountry} Sepenuhnya Jatuh ke Tangan ${attackerCountry}!`;
-  const content = targetCityName
-    ? `Pasukan ${attackerCountry} memenangkan pertempuran dan menguasai Kota ${targetCityName} di ${targetCountry}. Kota tersebut kini berada di bawah kendali ${attackerCountry}; kota lain di ${targetCountry} tetap berada di bawah pemiliknya masing-masing.`
-    : `Kemenangan mutlak! Pertahanan ${targetCountry} telah runtuh total. Militer ${attackerCountry} mengumumkan penguasaan penuh atas seluruh kedaulatan wilayah ${targetCountry}. Peta politik dunia resmi berubah seiring terintegrasinya wilayah target ke dalam kekuasaan ${attackerCountry}!
-
-⚠️ Peta Diperbarui: Warna wilayah ${targetCountry} telah disesuaikan dengan warna ${attackerCountry}! Refresh halaman untuk melihat perubahan visual di peta.`;
-
   const news: AnnexationNewsData = {
     id: `news-aneksasi-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     type: 'aneksasi',
@@ -52,8 +44,9 @@ export function generateAnnexationNews(
     attackerColor,
     targetCountry,
     targetIso,
-    headline,
-    content,
+    targetCityName,
+    headline: targetCityName ? 'side_news.headlines.aneksasiCity' : 'side_news.headlines.aneksasi',
+    content: targetCityName ? 'side_news.contents.aneksasiCity' : 'side_news.contents.aneksasi',
     timestamp,
     dateStr
   };

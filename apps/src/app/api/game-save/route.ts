@@ -6,6 +6,7 @@ import { ensureGameSavesTable } from '@/lib/initGameSavesTable';
 import { requireUser } from '@/lib/serverAuth';
 import { FirebaseRequestAuthError } from '@/lib/firebaseAdmin';
 import { normalizeCountryFinancialState, roundNeo } from '@/app/logic/economic_logic/neoCurrency';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 import {
     checkRateLimit,
     createRateLimitErrorResponse,
@@ -141,7 +142,7 @@ export async function POST(request: Request) {
         const contentLength = Number(request.headers.get('content-length') || 0);
         if (contentLength > 15 * 1024 * 1024) {
             return withSecurityHeaders(
-                NextResponse.json({ error: 'Payload save file melebihi batas ukuran 15MB.' }, { status: 413 }),
+                NextResponse.json(createApiErrorPayload(API_ERROR_CODES.savePayloadTooLarge), { status: 413 }),
                 request
             );
         }
@@ -151,7 +152,7 @@ export async function POST(request: Request) {
             rawBody = await request.json();
         } catch {
             return withSecurityHeaders(
-                NextResponse.json({ error: 'Format JSON payload tidak valid.' }, { status: 400 }),
+                NextResponse.json(createApiErrorPayload(API_ERROR_CODES.saveJsonInvalid), { status: 400 }),
                 request
             );
         }
@@ -159,7 +160,7 @@ export async function POST(request: Request) {
         const parseResult = SavePayloadSchema.safeParse(rawBody);
         if (!parseResult.success) {
             return withSecurityHeaders(
-                NextResponse.json({ error: 'Payload tidak valid: ' + parseResult.error.issues.map(i => i.message).join(', ') }, { status: 400 }),
+                NextResponse.json(createApiErrorPayload(API_ERROR_CODES.savePayloadInvalid), { status: 400 }),
                 request
             );
         }
@@ -222,7 +223,7 @@ export async function POST(request: Request) {
             // SEC-004: Wajibkan expectedVersion (>= 1) saat menimpa save existing
             if (expectedVersion === undefined || expectedVersion === null || !Number.isInteger(expectedVersion) || expectedVersion < 1) {
                 return withSecurityHeaders(
-                    NextResponse.json({ error: 'expectedVersion (integer >= 1) wajib disertakan saat memperbarui save.' }, { status: 400 })
+                    NextResponse.json(createApiErrorPayload(API_ERROR_CODES.saveVersionRequired), { status: 400 })
                 );
             }
 
@@ -239,7 +240,7 @@ export async function POST(request: Request) {
             const previousBudget = Number(checkResult.rows[0].budget ?? 0);
             if (currentVersion > expectedVersion) {
                 return withSecurityHeaders(NextResponse.json({
-                    error: 'Konflik save: Data telah diperbarui di perangkat atau tab lain.',
+                    ...createApiErrorPayload(API_ERROR_CODES.saveConflict),
                     code: 'SAVE_CONFLICT',
                     currentVersion,
                 }, { status: 409 }));
@@ -314,7 +315,8 @@ export async function POST(request: Request) {
                 insertId: result.rows[0]?.id,
                 saveUuid: result.rows[0]?.save_uuid,
                 version: result.rows[0]?.version ?? 1,
-                message: 'Save file berhasil diperbarui.',
+                message: 'Game save updated successfully.',
+                messageCode: 'gameSaveUpdated',
             }));
         }
 

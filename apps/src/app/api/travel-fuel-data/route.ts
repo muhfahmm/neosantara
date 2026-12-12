@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { queryDb } from "@/lib/db";
 import { checkRateLimit, createRateLimitErrorResponse, getCorsHeaders } from "@/lib/rateLimit";
+import { API_ERROR_CODES, createApiErrorPayload } from "@/lib/apiErrors";
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -16,9 +17,7 @@ interface TravelFuelRow {
 const TravelFuelParamsSchema = z.object({
   origin: z.string().trim().min(1).max(100),
   target: z.string().trim().min(1).max(100),
-}).strict().refine(data => data.origin.toLowerCase() !== data.target.toLowerCase(), {
-  message: "Asal (origin) dan tujuan (target) tidak boleh sama",
-});
+}).strict().refine(data => data.origin.toLowerCase() !== data.target.toLowerCase());
 
 export async function GET(request: Request) {
   const cors = getCorsHeaders(request);
@@ -34,8 +33,11 @@ export async function GET(request: Request) {
 
   const parsed = TravelFuelParamsSchema.safeParse(rawParams);
   if (!parsed.success) {
+    const sameRoute = parsed.error.issues.some((issue) => issue.code === 'custom');
     return NextResponse.json(
-      { error: "Parameter tidak valid: " + parsed.error.issues.map(i => i.message).join(", ") },
+      createApiErrorPayload(
+        sameRoute ? API_ERROR_CODES.travelRouteSame : API_ERROR_CODES.queryParametersInvalid,
+      ),
       { status: 400, headers: cors }
     );
   }
@@ -53,7 +55,7 @@ export async function GET(request: Request) {
     );
     const row = rows[0];
     if (!row) {
-      return NextResponse.json({ error: "Data konsumsi bahan bakar rute tidak ditemukan." }, { status: 404, headers: cors });
+      return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.travelFuelRouteNotFound), { status: 404, headers: cors });
     }
 
     const consumption = Number(row.konsumsi_minyak);
@@ -68,6 +70,6 @@ export async function GET(request: Request) {
     }, { headers: cors });
   } catch (error) {
     console.error("Error querying database_perjalanan_antar_negara:", error);
-    return NextResponse.json({ error: "Gagal memproses data rute perjalanan." }, { status: 500, headers: cors });
+    return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.travelFuelDataLoadFailed), { status: 500, headers: cors });
   }
 }

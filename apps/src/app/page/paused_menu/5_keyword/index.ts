@@ -8,7 +8,7 @@ import { useEffect } from 'react';
  */
 
 export interface ShortcutDefinition {
-  id?: string;
+  id: string;
   key: string;
   code?: string;
   label: string;

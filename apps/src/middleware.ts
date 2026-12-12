@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { getCorsHeaders } from './lib/cors';
+import idCommon from './app/page/paused_menu/terjemahan_paused_menu/id/common.json';
 
 /**
  * Adds API CORS handling and restricts game pages to desktop/mobile clients.
@@ -58,6 +59,7 @@ export function middleware(request: NextRequest) {
   // Jika mengakses root '/' atau rute game ('/page/*') tapi BUKAN dari desktop/mobile app
   if ((pathname === '/' || pathname.startsWith('/page')) && !isDesktopOrApp) {
     if (secFetchDest === 'document' || request.headers.get('accept')?.includes('text/html')) {
+      const accessCopy = idCommon.desktopOnlyGuard;
       const htmlResponse = `<!DOCTYPE html>
 <html lang="id">
 <head>
@@ -137,13 +139,13 @@ export function middleware(request: NextRequest) {
 <body>
   <div class="card">
     <div class="icon">🛡️</div>
-    <h1>Akses Browser Dibatasi</h1>
+    <h1>${accessCopy.title}</h1>
     <span class="badge">API & CLIENT ONLY</span>
     <p>
-      Server web ini difungsikan sebagai <strong>Backend & API Hub</strong> Neosantara. Game tidak dapat dimainkan langsung melalui browser biasa.
+      ${accessCopy.description}
     </p>
     <div class="hint">
-      Jalankan <code>npm run dev</code> atau <code>npm run electron:start</code> di terminal untuk membuka game melalui Electron Desktop.
+      ${accessCopy.middlewareHint}
     </div>
   </div>
 </body>

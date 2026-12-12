@@ -6,6 +6,7 @@ import PausedMenuFrame from '../../root_modals_design_menu/rootFrameMenu';
 import { PausedMenuHeader } from '../../root_modals_design_menu/PausedMenuHeader';
 import type { GameSaveRecord } from './saveGameLogic';
 import { useLanguage } from '../terjemahan_paused_menu/languageLogic';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 interface SaveGameModalProps {
     selectedCountry: { country: string; iso: string } | null;
@@ -38,7 +39,7 @@ export function SaveGameModal({
     onBackToSlots,
     onSave,
 }: SaveGameModalProps) {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
     const [saveToOverwrite, setSaveToOverwrite] = useState<GameSaveRecord | null>(null);
     const handleBack = () => {
         if (isCreatingNewSlot && existingSaveFiles.length > 0) {
@@ -86,7 +87,7 @@ export function SaveGameModal({
                                             <p className="mt-1 flex items-center gap-2 text-[10px] text-root-subtle">
                                                 <Globe className="h-3 w-3" />{save.country_name}
                                                 <Calendar className="h-3 w-3" />
-                                                {new Date(save.game_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
+                                                {new Date(save.game_date).toLocaleDateString(language, { day: 'numeric', month: 'short', year: 'numeric' })}
                                             </p>
                                         </div>
                                         <button
@@ -105,23 +106,35 @@ export function SaveGameModal({
                         <div className="flex flex-1 flex-col justify-between gap-6">
                             <div className="space-y-4">
                                 <div className="rounded-lg border border-root-accent/25 bg-root-canvas p-3">
-                                    <p className="text-xs font-black">{selectedCountry?.country ?? 'Negara'}</p>
-                                    <p className="mt-1 text-[10px] text-root-subtle">{dateLabel} · Anggaran: {budget || '-'} NEO</p>
+                                    <p className="text-xs font-black">
+                                        {selectedCountry
+                                            ? getLocalizedCountryName(selectedCountry.country, language)
+                                            : t('paused_menu.saveGameModal.countryFallback')}
+                                    </p>
+                                    <p className="mt-1 text-[10px] text-root-subtle">
+                                        {t('paused_menu.saveGameModal.dateBudgetSummary', {
+                                            date: dateLabel,
+                                            budget: budget || '-',
+                                        })}
+                                    </p>
                                 </div>
                                 <label className="block text-[10px] font-bold uppercase text-root-subtle">
-                                    Nama Simpanan
+                                    {t('paused_menu.saveGameModal.saveNameLabel')}
                                     <input
                                         value={saveName}
                                         onChange={event => onSaveNameChange(event.target.value)}
                                         maxLength={100}
                                         autoFocus
+                                        placeholder={t('paused_menu.saveGameModal.saveNamePlaceholder')}
                                         className="mt-2 w-full rounded border border-root-accent/30 bg-root-canvas px-3 py-2 text-sm text-root-text outline-none focus-visible:ring-2 focus-visible:ring-[var(--root-color-accent)] focus:border-root-accent"
                                     />
                                 </label>
                             </div>
                             <div className="flex justify-end border-t border-root-accent/15 pt-4">
                                 <button type="button" onClick={() => onSave(null, saveName)} disabled={isSaving} className="rounded border border-root-accent/60 bg-root-accent/20 px-5 py-2.5 text-xs font-extrabold uppercase text-root-accent disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed">
-                                    {isSaving ? 'Menyimpan...' : 'Simpan Baru'}
+                                    {isSaving
+                                        ? t('paused_menu.saveGameModal.savingButton')
+                                        : t('paused_menu.saveGameModal.createSaveButton')}
                                 </button>
                             </div>
                         </div>

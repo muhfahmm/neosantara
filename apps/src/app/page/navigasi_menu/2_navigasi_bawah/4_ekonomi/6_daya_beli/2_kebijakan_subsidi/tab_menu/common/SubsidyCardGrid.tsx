@@ -6,36 +6,7 @@ import { Info } from "lucide-react";
 import { rootBorderRadius } from "@/app/page/root_modals_design_menu/rootBorderRadius";
 import { SubsidyItem } from "../../../../../../../../../../../json/5_database_kebijakan_subsidi/index";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
-
-const subsidyNameKeys: Record<string, string> = {
-  sub_bbm: "fuel",
-  sub_listrik: "electricity",
-  sub_lpg: "cookingGas",
-  sub_pdam: "water",
-  sub_pupuk: "fertilizer",
-  sub_sembako: "staplePrice",
-  sub_bantuan_pangan: "emergencyFood",
-  sub_pendidikan: "education",
-  sub_bpjs: "healthcare",
-  sub_vaksin: "vaccination",
-  sub_transport_publik: "publicTransport",
-  sub_perumahan: "housing",
-  sub_ev: "greenTransport",
-  sub_kur: "microcredit",
-  sub_pajak_umkm: "microTax",
-  sub_blt: "cashAid",
-  sub_pensiun: "pension",
-  sub_bencana: "disaster",
-};
-
-const categoryKeys: Record<string, string> = {
-  Energi: "energy",
-  Pangan: "food",
-  "Pendidikan & Kesehatan": "educationHealth",
-  "Transportasi & Perumahan": "transportHousing",
-  "UMKM & Ekonomi": "smallBusiness",
-  "Perlindungan Sosial": "socialProtection",
-};
+import { getSubsidyLocalizedValues } from "../../subsidyTranslations";
 
 interface Props {
   items: SubsidyItem[];
@@ -48,14 +19,7 @@ export default function SubsidyCardGrid({ items, toggleSubsidy, onOpenDetail }: 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-4 max-w-full">
       {items.map((item) => {
-        const itemNameKey = subsidyNameKeys[item.id];
-        const categoryKey = categoryKeys[item.category];
-        const itemName = itemNameKey
-          ? t(`navigation_economy_income.subsidies.items.${itemNameKey}`)
-          : item.name;
-        const category = categoryKey
-          ? t(`navigation_economy_income.subsidies.categories.${categoryKey}`)
-          : item.category;
+        const { name: itemName, category } = getSubsidyLocalizedValues(item, t);
 
         return (
         <div

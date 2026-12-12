@@ -15,7 +15,7 @@ interface ModalsAnnexedGameOverProps {
 
 export default function ModalsAnnexedGameOver({
     isOpen,
-    countryName = "Indonesia",
+    countryName = "",
     attackerCountry,
     onRestart,
 }: ModalsAnnexedGameOverProps) {

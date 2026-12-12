@@ -27,6 +27,11 @@ export interface AiNewsItem {
   countTo?: number;
   completionDate?: string;
   constructionSection?: "sipil" | "militer";
+  operationName?: string;
+  casualties?: number;
+  eventCategoryKey?: string;
+  eventActionKey?: string;
+  targetLocation?: string;
 }
 
 export const AI_NEWS_UPDATED_EVENT = "neosantara:ai-news-updated";
@@ -301,8 +306,8 @@ export function buatBeritaPerubahanKebijakan(
  */
 export function buatBeritaEventAI(
   negaraNama: string,
-  judulEvent: string,
-  tindakan: string,
+  eventCategory: string,
+  actionTaken: string,
   kategori: AiNewsItem["category"],
   dateStr: string,
   countrySlug?: string,
@@ -311,12 +316,14 @@ export function buatBeritaEventAI(
     id: `news-event-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,
     type: "update_geopolitik",
     category: kategori,
-    headline: `Langkah Strategis ${negaraNama}: ${judulEvent}`,
-    content: `Menghadapi situasi terkini, pemerintah ${negaraNama} mengambil keputusan: ${tindakan}.`,
+    headline: "side_news.headlines.aiStrategicEvent",
+    content: "side_news.contents.aiStrategicEvent",
     timestamp: dateStr,
     dateStr,
     countryName: negaraNama,
     countrySlug,
+    eventCategoryKey: `side_news.aiEventCategories.${eventCategory}`,
+    eventActionKey: `side_news.aiEventActions.${actionTaken}`,
   };
 }
 
@@ -331,20 +338,16 @@ export function buatBeritaProgramNuklirAI(
   countrySlug?: string,
 ): AiNewsItem {
   const isDimulai = tahap === "dimulai";
-  const headline = isDimulai
-    ? `☢️ ${negaraNama} Memulai Pengembangan Program Nuklir!`
-    : `⚛️ Program Nuklir ${negaraNama} Resmi Beroperasi Penuh!`;
-
-  const content = isDimulai
-    ? `Intelijen pertahanan mengonfirmasi bahwa pemerintah ${negaraNama} telah resmi mengalokasikan anggaran dan memulai riset pengayaan bahan bakar nuklir strategis. Fasilitas reaktor dan laboratorium diproyeksikan selesai pada ${completionDate || dateStr}.`
-    : `Pemerintah ${negaraNama} secara resmi mengumumkan keberhasilan pengaktifan fasilitas Program Nuklir Nasional. Dengan pencapaian ini, ${negaraNama} kini masuk ke dalam jajaran negara dengan kapabilitas teknologi nuklir strategis global.`;
-
   return {
     id: `news-nuclear-${tahap}-${negaraNama.replace(/\s+/g, "_").toLowerCase()}-${dateStr}-${Date.now().toString(36)}`,
     type: "update_geopolitik",
     category: "pencapaian_militer",
-    headline,
-    content,
+    headline: isDimulai
+      ? "side_news.headlines.nuclearProgramStarted"
+      : "side_news.headlines.nuclearProgramCompleted",
+    content: isDimulai
+      ? "side_news.contents.nuclearProgramStarted"
+      : "side_news.contents.nuclearProgramCompleted",
     timestamp: dateStr,
     dateStr,
     countryName: negaraNama,
@@ -366,20 +369,16 @@ export function buatBeritaIcbmAI(
   countrySlug?: string,
 ): AiNewsItem {
   const isDimulai = tahap === "dimulai";
-  const headline = isDimulai
-    ? `🚀 ${negaraNama} Mengembangkan ${jumlah} Rudal Balistik Antar-Benua (ICBM)!`
-    : `💥 Gudang Rudal ${negaraNama} Resmi Memperoleh ${jumlah} Unit Rudal ICBM Siap Luncur!`;
-
-  const content = isDimulai
-    ? `Otoritas Komando Strategis ${negaraNama} telah menandatangani perintah produksi perakitan ${jumlah} unit Rudal Balistik Antar-Benua (ICBM). Rudal jelajah antar-benua ini diperkirakan tuntas dirakit pada ${completionDate || dateStr}.`
-    : `Sebanyak ${jumlah} unit Rudal Balistik Antar-Benua (ICBM) milik ${negaraNama} telah selesai dirakit dan dinyatakan siap tempur di silo peluncuran. Hal ini menaikkan status pencegahan nuklir negara tersebut secara drastis di panggung geopolitik dunia.`;
-
   return {
     id: `news-icbm-${tahap}-${negaraNama.replace(/\s+/g, "_").toLowerCase()}-${dateStr}-${Date.now().toString(36)}`,
     type: "update_geopolitik",
     category: "pencapaian_militer",
-    headline,
-    content,
+    headline: isDimulai
+      ? "side_news.headlines.icbmProductionStarted"
+      : "side_news.headlines.icbmProductionCompleted",
+    content: isDimulai
+      ? "side_news.contents.icbmProductionStarted"
+      : "side_news.contents.icbmProductionCompleted",
     timestamp: dateStr,
     dateStr,
     countryName: negaraNama,

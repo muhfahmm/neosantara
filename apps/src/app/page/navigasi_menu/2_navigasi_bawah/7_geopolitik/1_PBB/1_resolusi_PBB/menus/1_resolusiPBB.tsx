@@ -57,7 +57,7 @@ export const renderFlag = (iso: string | undefined, altName: string, size: "sm" 
     return (
       <span
         role="img"
-        aria-label={`Bendera ${altName} tidak tersedia`}
+        aria-label={altName}
         className={`${wClass} rounded-sm flex-shrink-0 flex items-center justify-center bg-root-canvas text-[10px]`}
       >
         🏳️
@@ -181,7 +181,7 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
         }));
       setCountries(formatted);
     } else {
-      setCountries([{ id: 0, name: "Indonesia (Fallback)", iso: "id", continent: "Asia" }]);
+      setCountries([]);
     }
   }, [annexationRevision]);
 
@@ -218,7 +218,7 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
 
   const activeCountryBreakdown = useMemo(() => {
     if (!activeModalResolution) return { supporters: [], opponents: [], abstain: [] };
-    const userCountryName = selectedCountry?.country || 'Indonesia';
+    const userCountryName = selectedCountry?.country || '';
     return getResolutionCountryBreakdown(activeModalResolution, countries, userCountryName);
   }, [activeModalResolution, countries, selectedCountry]);
 
@@ -438,7 +438,7 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
     const currentBreakdown = getResolutionCountryBreakdown(
       targetRes,
       countries,
-      selectedCountry?.country || 'Indonesia'
+      selectedCountry?.country || ''
     );
     const normalizedIso = countryIso.toLowerCase();
     const currentVote = currentBreakdown.supporters.some(candidate => candidate.iso.toLowerCase() === normalizedIso)
@@ -511,10 +511,10 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
       ? calculate206AIVotes(
           30,
           isSelectedCountryAnnexed ? null : 'yes',
-          selectedCountry?.country || 'Indonesia',
+          selectedCountry?.country || '',
           selectedTarget?.name || 'Seluruh Dunia (Global)',
           selectedType,
-          selectedCountry?.country || 'Indonesia'
+          selectedCountry?.country || ''
         )
       : { supportersCount: 1, opponentsCount: 0, abstainCount: 0 };
 
@@ -533,8 +533,8 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
     const newRes: ActiveResolutionItem = {
       id: `res-user-${Date.now()}`,
       proposer: {
-        name: selectedCountry?.country || 'Indonesia',
-        iso: getIsoForCountryName(selectedCountry?.country || 'Indonesia')
+        name: selectedCountry?.country || '',
+        iso: getIsoForCountryName(selectedCountry?.country || '')
       },
       target: {
         name: targetName,

@@ -184,7 +184,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
         }));
       setCountries(formatted);
     } else {
-      setCountries([{ id: 0, name: "Indonesia (Fallback)", iso: "id", continent: "Asia" }]);
+      setCountries([]);
     }
   }, [annexationRevision]);
 
@@ -378,7 +378,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
 
   const activeBreakdown = useMemo(() => {
     if (!activeModalItem) return { supporters: [], opponents: [], abstain: [], veto: [] };
-    const userCountryName = selectedCountry?.country || 'Indonesia';
+    const userCountryName = selectedCountry?.country || '';
     return getSecurityCouncilCountryBreakdown(activeModalItem, countries, userCountryName);
   }, [activeModalItem, activeSecurityCouncilItems, countries, selectedCountry]);
 
@@ -500,18 +500,18 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
       ? calculate15SecurityCouncilVotes(
           30,
           isSelectedCountryAnnexed ? null : 'yes',
-          selectedCountry?.country || 'Indonesia',
+          selectedCountry?.country || '',
           selectedTarget.name,
           selectedType,
-          selectedCountry?.country || 'Indonesia'
+          selectedCountry?.country || ''
         )
       : { supportersCount: 1, opponentsCount: 0, abstainCount: 0, vetoCount: 0 };
 
     const newItem: ActiveSecurityCouncilItem = {
       id: `sec-user-${Date.now()}`,
       proposer: {
-        name: selectedCountry?.country || 'Indonesia',
-        iso: getIsoForCountryName(selectedCountry?.country || 'Indonesia')
+        name: selectedCountry?.country || '',
+        iso: getIsoForCountryName(selectedCountry?.country || '')
       },
       target: {
         name: selectedTarget.name,
@@ -620,7 +620,7 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
         <div className={`transition-all duration-500 ease-in-out overflow-hidden ${isMembershipOpen ? 'max-h-[1500px] opacity-100' : 'max-h-0 opacity-0'}`}>
           <div className="p-6 bg-root-canvas border-t border-root-accent/15">
             {(() => {
-              const userCountryName = selectedCountry?.country || (countryDetail as any)?.country || (countryDetail as any)?.nama_negara || "Indonesia";
+              const userCountryName = selectedCountry?.country || (countryDetail as any)?.country || (countryDetail as any)?.nama_negara || "";
               const userIso = (selectedCountry?.iso || (countryDetail as any)?.iso || "id").toLowerCase();
               const userHasPermanentSeat = hasPermanentSecurityCouncilSeatResearch(countryDetail);
 

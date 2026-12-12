@@ -113,7 +113,7 @@ export default function IcbmBuildStatusModal({
           Number(countryDetail?.icbm_consumed || 0)
       );
 
-  const userCountryName = countryDetail?.country || countryDetail?.nama_negara || "Indonesia";
+  const userCountryName = countryDetail?.country || countryDetail?.nama_negara || "";
   const consumedCount = Math.max(0, Number(countryDetail?.icbm_consumed || 0));
 
   return (

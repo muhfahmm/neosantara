@@ -10,6 +10,7 @@ import {
     isFirebaseConfigured,
     signInWithGoogle,
     isGooglePopupCancellation,
+    getFirebaseAuthErrorTranslationKey,
 } from '@/lib/firebaseClient';
 
 export interface SaveAuthRequiredModalProps {
@@ -49,17 +50,28 @@ export function SaveAuthRequiredModal({
                 return;
             }
             console.error('Google Sign-in failed in SaveAuthRequiredModal:', error);
-            setAuthError(error instanceof Error ? error.message : 'Gagal melakukan login dengan Google.');
+            const translationKey = getFirebaseAuthErrorTranslationKey(error);
+            let localizedError = t('paused_menu.saveAuthModal.loginError');
+            if (translationKey) {
+                localizedError = t(translationKey);
+            } else if (error instanceof Error) {
+                localizedError = error.message;
+            }
+            setAuthError(localizedError);
             setIsLoggingIn(false);
         }
     };
 
     const isSaveAction = actionContext === 'save';
-    const title = isSaveAction ? 'Login Google Diperlukan' : 'Akses Cloud Save';
-    const subtitle = isSaveAction ? 'Gagal Menyimpan Permainan' : 'Gagal Memuat Permainan';
+    const title = t(isSaveAction
+        ? 'paused_menu.saveAuthModal.saveTitle'
+        : 'paused_menu.saveAuthModal.loadTitle');
+    const subtitle = t(isSaveAction
+        ? 'paused_menu.saveAuthModal.saveSubtitle'
+        : 'paused_menu.saveAuthModal.loadSubtitle');
     const description = errorMessage || (isSaveAction
-        ? 'Silakan login dengan akun Google Anda terlebih dahulu untuk menyimpan progres permainan ke database cloud Neosantara.'
-        : 'Silakan login dengan akun Google Anda terlebih dahulu untuk membaca dan memuat file save permainan dari cloud.');
+        ? t('paused_menu.saveAuthModal.saveDescription')
+        : t('paused_menu.saveAuthModal.loadDescription'));
 
     const content = (
         <PausedMenuFrame zIndexClass="z-[9999999999]" ornamentCount={7}>
@@ -67,7 +79,7 @@ export function SaveAuthRequiredModal({
                 <PausedMenuHeader
                     title={title}
                     onBack={onClose}
-                    backLabel={t('paused_menu.exitModal.backLabel') || 'Kembali'}
+                    backLabel={t('paused_menu.exitModal.backLabel')}
                 />
 
                 {/* Konten Utama */}
@@ -112,12 +124,12 @@ export function SaveAuthRequiredModal({
                             {isLoggingIn ? (
                                 <>
                                     <Loader2 className="h-5 w-5 animate-spin text-slate-600" />
-                                    <span>Menunggu login di browser...</span>
+                                    <span>{t('paused_menu.saveAuthModal.waitingForLogin')}</span>
                                 </>
                             ) : (
                                 <>
                                     <span aria-hidden="true" className="text-lg font-black text-[#4285F4]">G</span>
-                                    <span>Login dengan Google</span>
+                                    <span>{t('paused_menu.saveAuthModal.loginWithGoogle')}</span>
                                 </>
                             )}
                         </button>
@@ -129,7 +141,7 @@ export function SaveAuthRequiredModal({
                             className="flex w-full items-center justify-center gap-2 rounded-lg border border-root-accent/30 bg-root-canvas/60 px-5 py-2.5 text-xs font-bold text-root-subtle transition hover:bg-root-surface hover:text-white cursor-pointer"
                         >
                             <X className="h-4 w-4" />
-                            <span>Tutup / Batal</span>
+                            <span>{t('paused_menu.saveAuthModal.close')}</span>
                         </button>
                     </div>
                 </div>

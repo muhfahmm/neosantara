@@ -10,7 +10,8 @@ export interface SubsidiChangeNotification extends NotificationMessage {
 export function generateSubsidiChangeNotification(
  subsidyName: string,
  isSubsidized: boolean,
- dateStr: string
+ dateStr: string,
+ subsidyNameTranslationKey?: string
 ): SubsidiChangeNotification {
  const action = isSubsidized ? 'granted' : 'withdrawn';
  const titleKey = `side_inbox.economicChange.subsidy.${action}Title`;
@@ -24,9 +25,14 @@ export function generateSubsidiChangeNotification(
  title: getDefaultInboxText(titleKey, titleParams),
  titleKey,
  titleParams,
+ titleParamKeys: subsidyNameTranslationKey ? { subsidyName: subsidyNameTranslationKey } : undefined,
  sender: getDefaultInboxText(senderKey),
  senderKey,
- ...createInboxNotificationText(messageKey, messageParams),
+ ...createInboxNotificationText(
+ messageKey,
+ messageParams,
+ subsidyNameTranslationKey ? { subsidyName: subsidyNameTranslationKey } : undefined
+ ),
  timestamp: dateStr,
  type: isSubsidized ? 'kesejahteraan' : 'kepuasan',
  value: 0,

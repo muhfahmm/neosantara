@@ -58,9 +58,6 @@ export function generateInvasionNews(
   dateStr: string
 ): InvasionNewsData {
   const timestamp = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-  const headline = `⚔️ DEKLARASI PERANG: ${attackerCountry} Menginvasi ${targetCountry}!`;
-  const content = `Ketegangan militer mencapai puncaknya! Angkatan Bersenjata ${attackerCountry} secara resmi menerobos perbatasan dan melancarkan invasi militer berskala besar terhadap ${targetCountry}. Pasukan garda depan saat ini sedang melakukan pertempuran sengit di berbagai wilayah perbatasan!`;
-
   return {
     id: `news-invasi-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     type: 'invasi',
@@ -69,8 +66,8 @@ export function generateInvasionNews(
     attackerIso,
     targetCountry,
     targetIso,
-    headline,
-    content,
+    headline: 'side_news.headlines.invasi',
+    content: 'side_news.contents.invasi',
     timestamp,
     dateStr
   };
@@ -104,7 +101,7 @@ export function evaluateAnnualHotRelationsInvasion(
   dateStr: string,
   userCountryName?: string
 ): InvasionNewsData[] {
-  const playerCountry = (userCountryName || 'Indonesia').toLowerCase().trim();
+  const playerCountry = String(userCountryName || '').toLowerCase().trim();
 
   // Filter negara valid yang bukan player
   const validCountries = COUNTRIES_DATA.filter(

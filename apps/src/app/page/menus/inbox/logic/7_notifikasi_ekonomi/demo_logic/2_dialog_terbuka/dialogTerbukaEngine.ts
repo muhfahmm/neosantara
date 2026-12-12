@@ -2,6 +2,11 @@ export type Choice = 'HARD_POWER' | 'SOFT_POWER' | 'CONCESSION';
 export type ConfirmedPolicyType = 'tax' | 'price' | 'subsidy';
 export type NegotiationStatus = 'ongoing' | 'success' | 'riot' | 'walkout';
 
+export interface NegotiationText {
+  key: string;
+  params?: Record<string, string | number>;
+}
+
 export interface NPCState {
   anger_level: number;
   trust_level: number;
@@ -15,16 +20,16 @@ export interface PlayerState {
 
 export interface ChoiceOption {
   choice: Choice;
-  text: string;
+  text: NegotiationText | string;
 }
 
 export interface NegotiationResponse {
   status: NegotiationStatus;
   npc_state: NPCState;
   player_state: PlayerState;
-  npc_response: string;
+  npc_response: NegotiationText;
   choices: ChoiceOption[] | null;
-  events: string[];
+  events: NegotiationText[];
 }
 
 const CHOICES: Choice[] = ['HARD_POWER', 'SOFT_POWER', 'CONCESSION'];
@@ -37,63 +42,28 @@ const ACTION_EFFECTS: Record<Choice, { anger: number; trust: number; patience: n
   CONCESSION: { anger: -18, trust: 22, patience: 0, budget: -20_000 },
 };
 
-const USER_OPENERS = [
-  'Tegaskan', 'Sampaikan', 'Umumkan', 'Tetapkan', 'Berikan',
-  'Nyatakan', 'Ajukan', 'Buka', 'Dorong', 'Pastikan',
-];
+const USER_OPENERS = Array.from({ length: 10 }, (_, index) =>
+  `side_inbox.demo.negotiationLines.userOpeners.${index}`
+);
 const USER_SUBJECTS: Record<Choice, string[]> = {
-  HARD_POWER: [
-    'batas anggaran pemerintah', 'penolakan tuntutan penuh', 'peringatan sebelum forum ditutup',
-    'larangan blokade jalan', 'penertiban aksi yang mengganggu layanan publik', 'garis merah kebijakan fiskal',
-  ],
-  SOFT_POWER: [
-    'meja kerja harga pangan', 'jadwal negosiasi tiga hari', 'audit bersama atas distribusi beras',
-    'forum perwakilan buruh dan pemerintah', 'laporan terbuka tentang PPN', 'mediasi dengan tokoh masyarakat',
-  ],
-  CONCESSION: [
-    'subsidi beras bagi keluarga rentan', 'bantuan tunai darurat', 'evaluasi tarif PPN kebutuhan pokok',
-    'dana stabilisasi harga pasar', 'keringanan pajak usaha kecil', 'program pangan murah pekan ini',
-  ],
+  HARD_POWER: Array.from({ length: 6 }, (_, index) => `side_inbox.demo.negotiationLines.userSubjects.HARD_POWER.${index}`),
+  SOFT_POWER: Array.from({ length: 6 }, (_, index) => `side_inbox.demo.negotiationLines.userSubjects.SOFT_POWER.${index}`),
+  CONCESSION: Array.from({ length: 6 }, (_, index) => `side_inbox.demo.negotiationLines.userSubjects.CONCESSION.${index}`),
 };
-
-const NPC_OPENERS = [
-  'Massa menilai', 'Kami mendengar', 'Para pekerja merasa', 'Warga meminta', 'Perwakilan lapangan melihat',
-  'Keluarga yang terdampak menunggu', 'Aliansi buruh menegaskan', 'Masyarakat di lapangan merasakan',
-  'Kami perlu memastikan', 'Rakyat ingin melihat',
-];
+const NPC_OPENERS = Array.from({ length: 10 }, (_, index) =>
+  `side_inbox.demo.negotiationLines.npcOpeners.${index}`
+);
 const NPC_SUBJECTS: Record<Choice, string[]> = {
-  HARD_POWER: [
-    'tekanan tidak akan menurunkan harga pangan', 'ancaman bukan jawaban atas beban hidup',
-    'penertiban tanpa solusi akan memperbesar ketegangan', 'penolakan total membuat kepercayaan semakin tipis',
-    'pemerintah perlu mendengar sebelum mengambil langkah keras',
-    'forum ini tidak boleh berubah menjadi ruang intimidasi',
-  ],
-  SOFT_POWER: [
-    'jadwal yang jelas akan memberi kami alasan untuk menahan massa',
-    'dialog perlu disertai target yang dapat diawasi', 'transparansi adalah awal untuk memulihkan kepercayaan',
-    'kami siap bekerja sama bila ada penanggung jawab yang pasti',
-    'waktu dapat diberikan bila kebutuhan mendesak tetap ditangani',
-    'langkah ini perlu segera dibuktikan di lapangan',
-  ],
-  CONCESSION: [
-    'langkah nyata ini memberi harapan bagi keluarga yang kesulitan',
-    'bantuan segera dapat meredakan keadaan di lapangan',
-    'komitmen ini perlu dikawal sampai benar-benar diterima warga',
-    'kami menghargai keberanian pemerintah mengambil tindakan',
-    'kepercayaan mulai tumbuh ketika kebijakan berpihak pada kebutuhan pokok',
-    'massa akan menilai realisasi, bukan hanya pengumuman',
-  ],
+  HARD_POWER: Array.from({ length: 6 }, (_, index) => `side_inbox.demo.negotiationLines.npcSubjects.HARD_POWER.${index}`),
+  SOFT_POWER: Array.from({ length: 6 }, (_, index) => `side_inbox.demo.negotiationLines.npcSubjects.SOFT_POWER.${index}`),
+  CONCESSION: Array.from({ length: 6 }, (_, index) => `side_inbox.demo.negotiationLines.npcSubjects.CONCESSION.${index}`),
 };
+const SUCCESS_SUBJECTS = [0, 1].map(index => `side_inbox.demo.negotiationLines.successSubjects.${index}`);
 
-const SUCCESS_SUBJECTS = [
-  'kesepakatan ini diterima; kami akan mengawal pelaksanaannya',
-  'jalan damai terbuka dan massa akan membubarkan diri dengan tertib',
-];
-
-const POLICY_EFFECTS: Record<ConfirmedPolicyType, { anger: number; trust: number; subject: string }> = {
-  tax: { anger: -12, trust: 16, subject: 'kebijakan pajak' },
-  price: { anger: -14, trust: 18, subject: 'harga barang pokok' },
-  subsidy: { anger: -18, trust: 22, subject: 'alokasi subsidi' },
+const POLICY_EFFECTS: Record<ConfirmedPolicyType, { anger: number; trust: number; subjectKey: string }> = {
+  tax: { anger: -12, trust: 16, subjectKey: 'side_inbox.demo.negotiationLines.policySubjects.tax' },
+  price: { anger: -14, trust: 18, subjectKey: 'side_inbox.demo.negotiationLines.policySubjects.price' },
+  subsidy: { anger: -18, trust: 22, subjectKey: 'side_inbox.demo.negotiationLines.policySubjects.subsidy' },
 };
 
 function copyAndValidateState(npc: NPCState, player: PlayerState): [NPCState, PlayerState] {
@@ -119,24 +89,31 @@ function copyAndValidateState(npc: NPCState, player: PlayerState): [NPCState, Pl
   ];
 }
 
-function randomText(openers: string[], subjects: string[], npc: NPCState): string {
-  const options = openers.flatMap(opener => subjects.map(subject => `${opener} ${subject}.`));
+function randomText(openers: string[], subjects: string[], npc: NPCState): NegotiationText {
+  const options = openers.flatMap(openerKey => subjects.map(subjectKey => ({
+    openerKey,
+    subjectKey,
+    id: `${openerKey}|${subjectKey}`,
+  })));
   const previous = npc.memory.last_text;
-  const available = options.filter(text => text !== previous);
+  const available = options.filter(text => text.id !== previous);
   const pool = available.length > 0 ? available : options;
-  const text = pool[Math.floor(Math.random() * pool.length)];
-  npc.memory.last_text = text;
-  return text;
+  const selected = pool[Math.floor(Math.random() * pool.length)];
+  npc.memory.last_text = selected.id;
+  return {
+    key: 'side_inbox.demo.negotiationLines.sentence',
+    params: { openerKey: selected.openerKey, subjectKey: selected.subjectKey },
+  };
 }
 
-function choiceText(choice: Choice, npc: NPCState): string {
+function choiceText(choice: Choice, npc: NPCState): NegotiationText {
   return randomText(USER_OPENERS, USER_SUBJECTS[choice], npc);
 }
 
-function reactionText(choice: Choice, status: NegotiationStatus, npc: NPCState): string {
+function reactionText(choice: Choice, status: NegotiationStatus, npc: NPCState): NegotiationText {
   if (status === 'success') return randomText(NPC_OPENERS, SUCCESS_SUBJECTS, npc);
-  if (status === 'riot') return 'Penolakan ini memicu kerusuhan. Negosiasi gagal.';
-  if (status === 'walkout') return 'Kesabaran kami habis. Perwakilan massa meninggalkan forum.';
+  if (status === 'riot') return { key: 'side_inbox.demo.negotiationLines.riotResponse' };
+  if (status === 'walkout') return { key: 'side_inbox.demo.negotiationLines.walkoutResponse' };
   return randomText(NPC_OPENERS, NPC_SUBJECTS[choice], npc);
 }
 
@@ -146,11 +123,11 @@ function normalizeState(npc: NPCState): void {
   npc.patience = Math.max(0, npc.patience);
 }
 
-function getEvents(npc: NPCState): string[] {
+function getEvents(npc: NPCState): NegotiationText[] {
   if (npc.anger_level < 80 || npc.trust_level > 20) return [];
-  const events = ['Massa memblokade akses menuju pusat pemerintahan.'];
-  if (npc.anger_level >= 90) events.push('Bentrok sporadis mulai terjadi di sekitar lokasi aksi.');
-  if (npc.anger_level >= 100) events.push('Kerusuhan meluas; fasilitas umum terancam rusak.');
+  const events = [{ key: 'side_inbox.demo.negotiationLines.events.blockade' }];
+  if (npc.anger_level >= 90) events.push({ key: 'side_inbox.demo.negotiationLines.events.clashes' });
+  if (npc.anger_level >= 100) events.push({ key: 'side_inbox.demo.negotiationLines.events.riot' });
   return events;
 }
 
@@ -163,8 +140,8 @@ function getStatus(npc: NPCState): NegotiationStatus {
 
 function finishNegotiation(
   status: NegotiationStatus,
-  response: string,
-  events: string[],
+  response: NegotiationText,
+  events: NegotiationText[],
   npc: NPCState,
   player: PlayerState,
 ): NegotiationResponse {
@@ -233,19 +210,22 @@ function applyPolicyConfirmation(
   const status = getStatus(npc);
   const actionSummary = policyChanges.length > 0
     ? policyChanges.join('; ')
-    : 'belum ada perubahan rinci yang dicatat';
+    : 'side_inbox.demo.negotiationLines.noDetailedChanges';
   const events = getEvents(npc);
-  let response: string;
-
-  if (status === 'riot') {
-    response = `Kami mendengar pemerintah mengonfirmasi tuntutan “${demandText}”, termasuk ${actionSummary}. Namun, kemarahan massa masih memuncak; pengumuman ini belum cukup untuk menghentikan kerusuhan.`;
-  } else if (status === 'walkout') {
-    response = `Kami mencatat konfirmasi atas “${demandText}” terkait ${effects.subject} (${actionSummary}), tetapi kesabaran perwakilan sudah habis. Kami meninggalkan forum dan akan menunggu bukti pelaksanaan di lapangan.`;
-  } else if (status === 'success') {
-    response = `Kami menerima konfirmasi pemerintah atas tuntutan “${demandText}”. Perubahan ${effects.subject} yang dicatat adalah ${actionSummary}. Kami akan menyampaikan kesepakatan ini kepada massa dan mengawal pelaksanaannya.`;
-  } else {
-    response = `Kami mencatat pemerintah mengonfirmasi tuntutan “${demandText}”. Untuk ${effects.subject}, perubahan yang disampaikan adalah ${actionSummary}. Ini langkah yang relevan; kami akan menunggu pelaksanaannya dan meminta perwakilan rakyat ikut mengawasi.`;
-  }
+  const responseKeyByStatus: Record<NegotiationStatus, string> = {
+    riot: 'side_inbox.demo.negotiationLines.policyResponses.riot',
+    walkout: 'side_inbox.demo.negotiationLines.policyResponses.walkout',
+    success: 'side_inbox.demo.negotiationLines.policyResponses.success',
+    ongoing: 'side_inbox.demo.negotiationLines.policyResponses.ongoing',
+  };
+  const response: NegotiationText = {
+    key: responseKeyByStatus[status],
+    params: {
+      demand: demandText,
+      actionSummary,
+      subjectKey: effects.subjectKey,
+    },
+  };
 
   return finishNegotiation(status, response, events, npc, player);
 }

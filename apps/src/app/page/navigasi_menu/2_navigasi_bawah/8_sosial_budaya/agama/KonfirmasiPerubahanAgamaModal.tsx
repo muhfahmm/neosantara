@@ -5,7 +5,6 @@ import { Coins, Church } from "lucide-react";
 import NotebookModalWrapper from "../../NotebookModalWrapper";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
-import { SOCIAL_CULTURAL_CHANGE_DELAY_DAYS } from "@/app/page/menus/inbox/logic/10_sosial_budaya/socialCulturalChangeLogic";
 
 interface AgamaConfirmModalProps {
   isOpen: boolean;
@@ -30,7 +29,7 @@ export default function AgamaConfirmModal({
   bonusText,
   cost,
 }: AgamaConfirmModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -54,7 +53,7 @@ export default function AgamaConfirmModal({
         className="w-full overflow-hidden rounded-xl bg-root-surface"
       >
         <RootInfoModalHeader
-          title={isInfoMode ? (t('nav_sosial_budaya_agama.confirmModal.titleInfo') || "Efektivitas Agama") : (t('nav_sosial_budaya_agama.confirmModal.titleConfirm') || "Konfirmasi Perubahan Agama")}
+          title={isInfoMode ? t('nav_sosial_budaya_agama.confirmModal.titleInfo') : t('nav_sosial_budaya_agama.confirmModal.titleConfirm')}
           onClose={onClose}
           size="standard"
           icon={<Church aria-hidden="true" className="text-root-accent" />}
@@ -74,7 +73,7 @@ export default function AgamaConfirmModal({
             <h3 className="text-xl font-bold text-root-text mt-4 text-center">{title}</h3>
             {isInfoMode && (
               <span className="mt-2 text-[10px] font-black uppercase tracking-wider text-root-subtle">
-                {t('nav_sosial_budaya_agama.confirmModal.activeEffects') || 'Efek agama yang sedang aktif'}
+                {t('nav_sosial_budaya_agama.confirmModal.activeEffects')}
               </span>
             )}
             <p className="text-root-accent text-sm font-semibold mt-1 text-center">{bonusText}</p>
@@ -82,13 +81,13 @@ export default function AgamaConfirmModal({
             {!isInfoMode && (
               <div className="flex items-center gap-2.5 mt-4 text-sm font-bold text-root-text bg-[#051111] px-4 py-2 rounded-xl border border-root-accent/20">
                 <Coins className="w-4 h-4 text-root-accent" />
-                <span>{cost.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO</span>
+                <span>{cost.toLocaleString(language, { maximumFractionDigits: 2 })} NEO</span>
               </div>
             )}
 
             {!isInfoMode && (
               <p className="mt-3 text-center text-xs text-root-subtle">
-                {t('nav_sosial_budaya_agama.confirmModal.warningText') || `Pilih Seketika untuk perubahan langsung atau Ubah untuk perubahan dalam ${SOCIAL_CULTURAL_CHANGE_DELAY_DAYS} hari.`}
+                {t('nav_sosial_budaya_agama.confirmModal.warningText')}
               </p>
             )}
 
@@ -99,14 +98,14 @@ export default function AgamaConfirmModal({
                   onClick={onInstantChange}
                   className="flex-1 py-2.5 rounded-xl bg-root-accent hover:brightness-110 text-root-canvas font-extrabold text-xs uppercase shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  {t('nav_sosial_budaya_agama.confirmModal.btnInstant', { cost: cost.toLocaleString('id-ID') }) || 'Seketika'}
+                  {t('nav_sosial_budaya_agama.confirmModal.btnInstant', { cost: cost.toLocaleString(language) })}
                 </button>
                 <button
                   type="button"
                   onClick={onConfirm}
                   className="flex-1 py-2.5 rounded-xl bg-root-accent hover:brightness-110 text-root-canvas font-extrabold text-xs uppercase shadow-md active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  {t('nav_sosial_budaya_agama.confirmModal.btnGradual') || 'Ubah'}
+                  {t('nav_sosial_budaya_agama.confirmModal.btnGradual')}
                 </button>
               </div>
             )}

@@ -308,7 +308,7 @@ export default function RingkasanPopulasiModal({
     }));
   };
 
-  const activeCountryName = countryName || "Indonesia";
+  const activeCountryName = countryName || '';
   const populationPolicyImpactContent = (
     <section
       aria-label={t("navigation_population_summary.impact.ariaLabel")}

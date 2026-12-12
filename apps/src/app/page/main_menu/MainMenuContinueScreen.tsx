@@ -3,6 +3,7 @@
 import { useState, type MouseEvent } from 'react';
 import { ArrowLeft, CalendarDays, Globe, Landmark, Trash2, LogIn, AlertTriangle, Loader2 } from 'lucide-react';
 import { useLanguage } from '../paused_menu/terjemahan_paused_menu/languageLogic';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 import { signInWithGoogle, isGooglePopupCancellation } from '@/lib/firebaseClient';
 
 export interface MainMenuSave {
@@ -34,7 +35,7 @@ export function MainMenuContinueScreen({
   onDelete,
   onLoginSuccess,
 }: MainMenuContinueScreenProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
 
@@ -51,7 +52,7 @@ export function MainMenuContinueScreen({
         return;
       }
       console.error('Google Sign-in failed in MainMenuContinueScreen:', error);
-      setAuthError(error instanceof Error ? error.message : 'Gagal melakukan login dengan Google.');
+      setAuthError(t('menu_utama.continue_auth.login_error'));
       setIsLoggingIn(false);
     }
   };
@@ -101,13 +102,13 @@ export function MainMenuContinueScreen({
 
               <div className="space-y-2 max-w-md">
                 <div className="text-[11px] font-black uppercase tracking-[0.25em] text-root-warning">
-                  GAGAL MEMUAT PERMAINAN
+                  {t('menu_utama.continue_auth.load_error')}
                 </div>
                 <h2 className="text-xl sm:text-2xl font-black text-root-text tracking-tight uppercase">
-                  Akses Cloud Save
+                  {t('menu_utama.continue_auth.cloud_save_title')}
                 </h2>
                 <p className="text-xs sm:text-sm font-semibold text-root-muted leading-relaxed">
-                  Silakan login dengan akun Google Anda terlebih dahulu untuk membaca dan memuat file save permainan dari cloud.
+                  {t('menu_utama.continue_auth.cloud_save_description')}
                 </p>
               </div>
 
@@ -127,7 +128,7 @@ export function MainMenuContinueScreen({
                   {isLoggingIn ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin text-slate-800" />
-                      <span>MENGHUBUNGKAN...</span>
+                      <span>{t('menu_utama.continue_auth.connecting')}</span>
                     </>
                   ) : (
                     <>
@@ -149,7 +150,7 @@ export function MainMenuContinueScreen({
                           d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                         />
                       </svg>
-                      <span>Login dengan Google</span>
+                      <span>{t('menu_utama.continue_auth.login_google')}</span>
                     </>
                   )}
                 </button>
@@ -159,7 +160,7 @@ export function MainMenuContinueScreen({
                   onClick={onBack}
                   className="w-full py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-root-canvas border border-root-border text-root-muted hover:text-root-text hover:bg-root-surface transition-all cursor-pointer"
                 >
-                  Kembali ke Menu Utama
+                  {t('menu_utama.continue_auth.back_to_menu')}
                 </button>
               </div>
             </div>
@@ -217,11 +218,11 @@ export function MainMenuContinueScreen({
                           <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-bold text-root-muted">
                             <span className="inline-flex items-center gap-1.5">
                               <Globe className="h-3.5 w-3.5 text-root-accent" />
-                              {save.country_name}
+                              {getLocalizedCountryName(save.country_name, language)}
                             </span>
                             <span className="inline-flex items-center gap-1.5">
                               <CalendarDays className="h-3.5 w-3.5 text-blue-400" />
-                              {new Date(save.game_date).toLocaleDateString('id-ID', {
+                              {new Date(save.game_date).toLocaleDateString(language, {
                                 day: 'numeric',
                                 month: 'short',
                                 year: 'numeric',
@@ -230,7 +231,7 @@ export function MainMenuContinueScreen({
                             {save.anggaran !== undefined && (
                               <span className="inline-flex items-center gap-1.5">
                                 <Landmark className="h-3.5 w-3.5 text-root-warning" />
-                                {save.anggaran.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO
+                                {save.anggaran.toLocaleString(language, { maximumFractionDigits: 2 })} NEO
                               </span>
                             )}
                             {save.ideology && (

@@ -41,15 +41,6 @@ export function generateResourceLootNews(
   dateStr: string
 ): ResourceLootNewsData {
   const timestamp = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-  const formattedCash = new Intl.NumberFormat('id-ID').format(lootedCash);
-  const resourceSummary = Object.entries(lootedResources)
-    .filter(([_, qty]) => qty > 0)
-    .map(([res, qty]) => `${res}: +${qty.toLocaleString('id-ID', { maximumFractionDigits: 2 })}`)
-    .join(', ');
-
-  const headline = `💰 PERAMPASAN ASET: ${attackerCountry} Merampas Kas & SDA ${targetCountry}!`;
-  const content = `Invasi kilat berhasil! Pasukan ${attackerCountry} menaklukkan fasilitas vital ${targetCountry} tanpa mencaplok wilayah. Seluruh simpanan kas sebesar ${formattedCash} NEO serta cadangan Sumber Daya Alam (${resourceSummary || 'SDA Strategis'}) milik ${targetCountry} telah disita dan dipindahkan sepenuhnya ke perbendaharaan ${attackerCountry}.`;
-
   return {
     id: `news-loot-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     type: 'pengambilan_sda',
@@ -60,8 +51,8 @@ export function generateResourceLootNews(
     targetIso,
     lootedCash,
     lootedResources,
-    headline,
-    content,
+    headline: 'side_news.headlines.pengambilan_sda',
+    content: 'side_news.contents.pengambilan_sda',
     timestamp,
     dateStr
   };

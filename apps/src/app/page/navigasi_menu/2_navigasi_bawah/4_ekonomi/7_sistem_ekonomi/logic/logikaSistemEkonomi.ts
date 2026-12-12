@@ -1,6 +1,7 @@
 // Path: d:\project-sendiri\em\apps\src\app\page\navigasi_menu\2_navigasi_bawah\4_ekonomi\7_sistem_ekonomi\logic\logikaSistemEkonomi.ts
 
 export interface EconomicSystemEffect {
+  id: 'command' | 'marketSocialism' | 'mixed' | 'regulatedMarket' | 'laissezFaire';
   title: string;
   category: 'Terpusat' | 'Campuran' | 'Pasar Bebas';
   description: string;
@@ -15,6 +16,7 @@ export interface EconomicSystemEffect {
 export const getEconomicSystemDetails = (sliderValue: number): EconomicSystemEffect => {
   if (sliderValue <= 20) {
     return {
+      id: "command",
       title: "Ekonomi Komando (Command Economy)",
       category: "Terpusat",
       description: "Pemerintah memegang kendali mutlak atas penetapan harga, kuota produksi, dan alokasi sumber daya. BUMN mendominasi seluruh sektor ekonomi.",
@@ -27,6 +29,7 @@ export const getEconomicSystemDetails = (sliderValue: number): EconomicSystemEff
     };
   } else if (sliderValue <= 40) {
     return {
+      id: "marketSocialism",
       title: "Sosialisme Pasar (Market Socialism)",
       category: "Terpusat",
       description: "Sektor vital dikuasai oleh negara dengan regulasi ketat, sementara usaha kecil dan menengah diizinkan beroperasi dengan aturan imbal hasil yang dibatasi.",
@@ -39,6 +42,7 @@ export const getEconomicSystemDetails = (sliderValue: number): EconomicSystemEff
     };
   } else if (sliderValue <= 60) {
     return {
+      id: "mixed",
       title: "Ekonomi Campuran (Mixed Economy)",
       category: "Campuran",
       description: "Keseimbangan ideal antara peran regulasi pemerintah dan kebebasan mekanisme pasar swasta. Negara mengelola layanan publik mendasar.",
@@ -51,6 +55,7 @@ export const getEconomicSystemDetails = (sliderValue: number): EconomicSystemEff
     };
   } else if (sliderValue <= 80) {
     return {
+      id: "regulatedMarket",
       title: "Pasar Bebas Terregulasi (Regulated Market)",
       category: "Pasar Bebas",
       description: "Pasar swasta menjadi penggerak utama pertumbuhan ekonomi. Pemerintah hanya berfokus pada pengawasan persaingan usaha dan stabilitas makro.",
@@ -63,6 +68,7 @@ export const getEconomicSystemDetails = (sliderValue: number): EconomicSystemEff
     };
   } else {
     return {
+      id: "laissezFaire",
       title: "Laissez-Faire / Kapitalisme Bebas",
       category: "Pasar Bebas",
       description: "Deregulasi penuh dan kebebasan pasar tanpa batas. Kompetisi bisnis berjalan murni sesuai hukum penawaran dan permintaan.",

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Skull, RotateCcw, Globe, Crown, Flame, Swords } from 'lucide-react';
+import { Skull, RotateCcw, Globe } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
@@ -17,38 +17,18 @@ interface ModalsKudetaProps {
 }
 
 const kudetaContent: Record<KudetaType, {
-    icon: React.ReactNode;
-    title: string;
-    subtitle: string;
-    desc: string;
-    valueLabel: string;
     accentColor: string;
     bgColor: string;
 }> = {
     peringkat: {
-        icon: <Crown className="w-10 h-10" />,
-        title: "ANDA TELAH DIKUDETA",
-        subtitle: "Peringkat Kepresidenan Jatuh",
-        desc: "Kepercayaan rakyat dan parlemen terhadap Anda telah mencapai titik nol. Parlemen bersidang darurat dan dengan suara bulat memakzulkan Anda dari jabatan Presiden. Rakyat turun ke jalan merayakan kejatuhan pemerintahan Anda. Masa kepresidenan Anda resmi berakhir.",
-        valueLabel: "Peringkat Akhir:",
         accentColor: "text-red-600",
         bgColor: "from-red-950 to-slate-950",
     },
     kepuasan: {
-        icon: <Flame className="w-10 h-10" />,
-        title: "REVOLUSI RAKYAT",
-        subtitle: "Kepuasan Rakyat Mencapai Titik Nol",
-        desc: "Rakyat tak lagi percaya pada pemerintahan Anda. Demo besar-besaran berubah menjadi revolusi nasional. Militer memilih berpihak kepada rakyat dan Anda terpaksa mengundurkan diri. Pemerintahan transisi akan dibentuk untuk memulihkan kepercayaan bangsa.",
-        valueLabel: "Kepuasan Terakhir:",
         accentColor: "text-orange-500",
         bgColor: "from-orange-950 to-slate-950",
     },
     kesejahteraan: {
-        icon: <Swords className="w-10 h-10" />,
-        title: "KRISIS KEMANUSIAAN TOTAL",
-        subtitle: "Indeks Kesejahteraan Rakyat Nol",
-        desc: "Kualitas hidup rakyat telah jatuh ke tingkat yang tidak dapat ditoleransi. PBB menjatuhkan sanksi internasional. Rakyat yang kelaparan dan tanpa tempat tinggal memaksa Anda mundur. Negara Anda dinyatakan dalam kondisi darurat kemanusiaan oleh lembaga internasional.",
-        valueLabel: "Kesejahteraan Terakhir:",
         accentColor: "text-rose-500",
         bgColor: "from-rose-950 to-slate-950",
     },

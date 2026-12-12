@@ -164,7 +164,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
         ? "research-contract"
         : "trade-agreement";
   const travelFuelQuote = useTravelFuelQuote(
-    playerCountryName || "Indonesia",
+    playerCountryName,
     countryName,
     travelFuelType,
     travelFuelModalOpen,
@@ -229,47 +229,56 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
 
   const withDiplomacyNotification = (
     detail: Record<string, any>,
-    title: string,
-    message: string,
-    value = 0,
-    translation?: {
+    translation: {
       titleKey: string;
       titleParams?: Record<string, string | number>;
+      titleParamKeys?: Record<string, string>;
       senderKey: string;
       senderParams?: Record<string, string | number>;
       messageKey: string;
       messageParams?: Record<string, string | number>;
+      messageParamKeys?: Record<string, string>;
     },
+    value = 0,
     arrival?: { date: string; days: number }
-  ) => ({
-    ...detail,
-    pending_notifications: [{
-      id: `diplomacy-action-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-      title,
-      ...(translation ? {
+  ) => {
+    const titleParams = { ...translation.titleParams };
+    for (const [name, key] of Object.entries(translation.titleParamKeys ?? {})) {
+      titleParams[name] = getDefaultInboxText(key);
+    }
+    const messageParams = { ...translation.messageParams };
+    for (const [name, key] of Object.entries(translation.messageParamKeys ?? {})) {
+      messageParams[name] = getDefaultInboxText(key);
+    }
+    const senderParams = translation.senderParams ?? {
+      country: playerCountryName,
+    };
+    return {
+      ...detail,
+      pending_notifications: [{
+        id: `diplomacy-action-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        title: getDefaultInboxText(translation.titleKey, titleParams),
         titleKey: translation.titleKey,
         titleParams: translation.titleParams,
-      } : {}),
-      sender: `Kementerian Luar Negeri ${playerCountryName || 'Indonesia'}`,
-      ...(translation ? {
+        titleParamKeys: translation.titleParamKeys,
+        sender: getDefaultInboxText(translation.senderKey, senderParams),
         senderKey: translation.senderKey,
-        senderParams: translation.senderParams,
-      } : {}),
-      message,
-      ...(translation ? {
+        senderParams,
+        message: getDefaultInboxText(translation.messageKey, messageParams),
         messageKey: translation.messageKey,
         messageParams: translation.messageParams,
-      } : {}),
-      timestamp: getCurrentDateString(),
-      ...(arrival ? {
-        diplomacyArrivalDate: arrival.date,
-        diplomacyArrivalDays: arrival.days,
-      } : {}),
-      type: 'peringkat' as const,
-      value,
-      isRead: false,
-    }, ...(Array.isArray(detail.pending_notifications) ? detail.pending_notifications : [])],
-  });
+        messageParamKeys: translation.messageParamKeys,
+        timestamp: getCurrentDateString(),
+        ...(arrival ? {
+          diplomacyArrivalDate: arrival.date,
+          diplomacyArrivalDays: arrival.days,
+        } : {}),
+        type: 'peringkat' as const,
+        value,
+        isRead: false,
+      }, ...(Array.isArray(detail.pending_notifications) ? detail.pending_notifications : [])],
+    };
+  };
   const startDiplomacyPath = (
     kind: 'non-aggression-pact' | 'defense-alliance' | 'trade-agreement' | 'research-contract',
     pathId = `diplomacy-path-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
@@ -278,7 +287,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
       detail: {
         pathId,
         kind,
-        senderCountry: playerCountryName || 'Indonesia',
+        senderCountry: playerCountryName,
         targetCountry: countryName,
       },
     }));
@@ -307,7 +316,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
   const getDiplomacyTravelArrival = (
     kind?: 'defense-alliance' | 'trade-agreement' | 'research-contract' | 'non-aggression-pact' | 'serang-negara',
   ) => {
-    const senderCountry = playerCountryName || 'Indonesia';
+    const senderCountry = playerCountryName;
     const travelEstimate = estimateTravelTime(senderCountry, countryName, {
       diplomacyKind: kind || 'non-aggression-pact',
     });
@@ -361,7 +370,20 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
             durationDays: arrival.days,
           },
         ],
-      }, 'Ratifikasi Diplomatik Dimulai', `Ratifikasi ${kind === 'defense-alliance' ? 'Aliansi Pertahanan' : kind === 'trade-agreement' ? 'Perjanjian Dagang' : 'Kontrak Penelitian'} dengan ${countryName} dimulai. Perjalanan diplomatik diperkirakan tiba pada ${arrival.date}.`);
+      }, {
+        titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.ratificationStartedTitle',
+        titleParams: { agreement: '' },
+        titleParamKeys: {
+          agreement: `side_inbox.dynamicNotifications.diplomacyActions.agreements.${kind === 'defense-alliance' ? 'defenseAlliance' : kind === 'trade-agreement' ? 'tradeAgreement' : 'researchContract'}`,
+        },
+        senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+        senderParams: { country: playerCountryName },
+        messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.ratificationStartedMessage',
+        messageParams: { country: countryName, arrivalDate: arrival.date, agreement: '' },
+        messageParamKeys: {
+          agreement: `side_inbox.dynamicNotifications.diplomacyActions.agreements.${kind === 'defense-alliance' ? 'defenseAlliance' : kind === 'trade-agreement' ? 'tradeAgreement' : 'researchContract'}`,
+        },
+      });
     });
     startDiplomacyPath(kind, pathId);
     return true;
@@ -387,7 +409,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
 
   const embassyCost = getEffectiveEmbassyCost(10, playerCountryDetail);
   const estimatedEmbassyBuildTimeDays =
-    estimateEmbassyConstructionDays(playerCountryName || 'Indonesia', countryName);
+    estimateEmbassyConstructionDays(playerCountryName, countryName);
   const embassyBuildTimeDays =
     estimatedEmbassyBuildTimeDays ?? MIN_EMBASSY_CONSTRUCTION_DAYS;
   const embassyBuildInitiator: 'AI' | 'USER' = autoBuildEmbassy ? 'AI' : 'USER';
@@ -395,12 +417,12 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
     ? DIPLOMATIC_OFFER_CONFIG.embassy.aiOfferBuildMinimumRelation
     : DIPLOMATIC_OFFER_CONFIG.embassy.userBuildMinimumRelation;
   const embassyRelation = getRelationValue(
-    playerCountryName || 'Indonesia',
+    playerCountryName,
     countryName,
     currentDate || undefined
   );
   const isDiplomacyBlockedNow = () => isDiplomaticInteractionBlocked({
-    playerUnderEmbargo: isCountryUnderEconomicEmbargo(playerCountryName || 'Indonesia'),
+    playerUnderEmbargo: isCountryUnderEconomicEmbargo(playerCountryName),
     partnerUnderEmbargo: isCountryUnderEconomicEmbargo(countryName),
     bilateralWar: isBilateralWar,
   });
@@ -710,7 +732,12 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                       ([name]) => name.trim().toLowerCase() !== countryName.trim().toLowerCase()
                     )
                   );
-                  return withDiplomacyNotification({ ...previous, economicSanctions: remainingSanctions }, 'Sanksi Ekonomi Dicabut', `Sanksi ekonomi terhadap ${countryName} telah dicabut.`);
+                  return withDiplomacyNotification({ ...previous, economicSanctions: remainingSanctions }, {
+                    titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.sanctionsRemovedTitle',
+                    senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+                    messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.sanctionsRemovedMessage',
+                    messageParams: { country: countryName },
+                  });
                 });
               }
               console.log(`Sanksi ekonomi terhadap ${countryName} dicabut. ${previousCount} sanksi dihapus; netto kas kembali tanpa pengurangan sanksi.`);
@@ -730,7 +757,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
         onClose={() => setIsDestroyModalOpen(false)}
         onConfirm={() => {
           if (blockDiplomaticAction()) return;
-          const relationCountry = playerCountryName || 'Indonesia';
+          const relationCountry = playerCountryName;
           const relationBeforeDestruction = getRelationValue(
             relationCountry,
             countryName,
@@ -805,7 +832,16 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                 economicSanctions: Object.fromEntries(
                   Object.entries(sanctions).filter(([partner]) => normalizeDiplomaticPartner(partner) !== normCountryName)
                 ),
-              }, 'Kedutaan Dihancurkan', `Kedutaan Besar di ${countryName} telah dihancurkan. Hubungan diplomatik turun ${actualRelationLoss} poin (penalti ${relationPenalty} poin).`);
+              }, {
+                titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.embassyDestroyedTitle',
+                senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+                messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.embassyDestroyedMessage',
+                messageParams: {
+                  country: countryName,
+                  relationLoss: actualRelationLoss,
+                  relationPenalty,
+                },
+              });
             });
           }
           window.dispatchEvent(new CustomEvent('neosantara_cancel_diplomacy_path', {
@@ -835,7 +871,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
           }
           if (estimatedEmbassyBuildTimeDays === null) {
             console.error('[Embassy] Unable to estimate construction duration', {
-              originCountry: playerCountryName || 'Indonesia',
+              originCountry: playerCountryName,
               targetCountry: countryName,
               fallbackDays: MIN_EMBASSY_CONSTRUCTION_DAYS,
             });
@@ -871,14 +907,14 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                     continent: continentLabel
                   }
                 ]
-              }, 'Pembangunan Kedutaan Dimulai', `Pembangunan Kedutaan Besar di ${countryName} dimulai dan dijadwalkan selesai pada ${endDateStr}.`, 0, {
+              }, {
                 titleKey: 'side_inbox.dynamicNotifications.embassyConstruction.title',
                 titleParams: { target: countryName },
                 senderKey: 'side_inbox.dynamicNotifications.embassyConstruction.sender',
-                senderParams: { country: playerCountryName || 'Indonesia' },
+                senderParams: { country: playerCountryName },
                 messageKey: 'side_inbox.dynamicNotifications.embassyConstruction.message',
                 messageParams: { target: countryName, date: endDateStr },
-              });
+              }, 0);
             });
           }
 
@@ -921,7 +957,12 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                   ),
                   countryName
                 ])),
-              }, 'Perjanjian Dagang Diakhiri', `Perjanjian dagang bilateral dengan ${countryName} telah diakhiri.`);
+              }, {
+                titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.tradeAgreementEndedTitle',
+                senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+                messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.tradeAgreementEndedMessage',
+                messageParams: { country: countryName },
+              });
             });
           }
           console.log(`Perjanjian dagang dengan ${countryName} diputus.`);
@@ -948,9 +989,17 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                   ...prev,
                   pending_notifications: [{
                     id: `trade-offer-rejected-${Date.now()}`,
-                    title: 'Penawaran Perjanjian Dagang Ditolak',
-                    sender: `Pemerintah ${countryName}`,
-                    message: `Negara ${countryName} menolak penawaran perjanjian dagang. Peluang penerimaan saat penawaran diajukan adalah ${Math.round(tradeAcceptanceChance)}%.`,
+                    title: getDefaultInboxText('side_inbox.dynamicNotifications.diplomacyActions.tradeOfferRejectedTitle'),
+                    titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.tradeOfferRejectedTitle',
+                    sender: getDefaultInboxText('side_inbox.dynamicNotifications.diplomacyActions.rejectedOfferSender', { country: countryName }),
+                    senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.rejectedOfferSender',
+                    senderParams: { country: countryName },
+                    message: getDefaultInboxText('side_inbox.dynamicNotifications.diplomacyActions.tradeOfferRejectedMessage', {
+                      country: countryName,
+                      chance: Math.round(tradeAcceptanceChance),
+                    }),
+                    messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.tradeOfferRejectedMessage',
+                    messageParams: { country: countryName, chance: Math.round(tradeAcceptanceChance) },
                     timestamp: getCurrentDateString(),
                     type: 'peringkat',
                     value: Math.round(tradeAcceptanceChance),
@@ -988,9 +1037,19 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                   ...prev,
                   pending_notifications: [{
                     id: `non-aggression-pact-rejected-${Date.now()}`,
-                    title: 'Penawaran Pakta Non-Agresi Ditolak',
-                    sender: `Pemerintah ${countryName}`,
-                    message: `Negara ${countryName} menolak penawaran Pakta Non-Agresi. Peluang penerimaan saat penawaran diajukan adalah ${Math.round(nonAggressionPactAcceptanceChance)}%.`,
+                    title: getDefaultInboxText('side_inbox.dynamicNotifications.diplomacyActions.nonAggressionOfferRejectedTitle'),
+                    titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.nonAggressionOfferRejectedTitle',
+                    sender: getDefaultInboxText('side_inbox.dynamicNotifications.diplomacyActions.sender', {
+                      country: countryName,
+                    }),
+                    senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+                    senderParams: { country: countryName },
+                    message: getDefaultInboxText('side_inbox.dynamicNotifications.diplomacyActions.nonAggressionOfferRejectedMessage', {
+                      country: countryName,
+                      chance: Math.round(nonAggressionPactAcceptanceChance),
+                    }),
+                    messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.nonAggressionOfferRejectedMessage',
+                    messageParams: { country: countryName, chance: Math.round(nonAggressionPactAcceptanceChance) },
                     timestamp: getCurrentDateString(),
                     type: 'peringkat',
                     value: Math.round(nonAggressionPactAcceptanceChance),
@@ -1009,7 +1068,12 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
           setPlayerCountryDetail?.((prev: Record<string, unknown> | null) => {
             if (!prev) return prev;
             const ongoing = Array.isArray(prev.ongoingNonAggressionPactRatifications) ? prev.ongoingNonAggressionPactRatifications : [];
-            return withDiplomacyNotification({ ...prev, ongoingNonAggressionPactRatifications: [...ongoing.filter((p: any) => String(p.targetCountry || '').toLowerCase().trim() !== normCountryName), { id: `pact-${Date.now()}`, targetCountry: countryName, startDate: getCurrentDateString(), endDate: arrival.date, durationDays: arrival.days }] }, 'Ratifikasi Pakta Non-Agresi Dimulai', `Pakta Non-Agresi dengan ${countryName} sedang diratifikasi. Perjalanan diplomatik diperkirakan tiba pada ${arrival.date}.`);
+            return withDiplomacyNotification({ ...prev, ongoingNonAggressionPactRatifications: [...ongoing.filter((p: any) => String(p.targetCountry || '').toLowerCase().trim() !== normCountryName), { id: `pact-${Date.now()}`, targetCountry: countryName, startDate: getCurrentDateString(), endDate: arrival.date, durationDays: arrival.days }] }, {
+              titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.nonAggressionRatificationStartedTitle',
+              senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+              messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.nonAggressionRatificationStartedMessage',
+              messageParams: { country: countryName, arrivalDate: arrival.date },
+            });
           });
           startDiplomacyPath('non-aggression-pact', pathId);
           console.log(`Ratifikasi Pakta Non-Agresi dengan ${countryName} dimulai. Estimasi tiba: ${arrival.date} (${arrival.days} hari).`);
@@ -1039,7 +1103,12 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                     ? { ...period, endDate: getCurrentDateString() }
                     : period
                 ),
-              }, 'Pakta Non-Agresi Diakhiri', `Pakta Non-Agresi dengan ${countryName} telah diakhiri.`);
+              }, {
+                titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.nonAggressionPactEndedTitle',
+                senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+                messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.nonAggressionPactEndedMessage',
+                messageParams: { country: countryName },
+              });
             });
           }
           console.log(`Pakta Non-Agresi dengan ${countryName} diputus.`);
@@ -1071,7 +1140,12 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
             setPlayerCountryDetail((prev: any) => withDiplomacyNotification({
               ...prev,
               defenseAlliances: (prev?.defenseAlliances || []).filter((c: string) => String(c).toLowerCase().trim() !== normCountryName)
-            }, 'Aliansi Pertahanan Diakhiri', `Aliansi Pertahanan dengan ${countryName} telah diakhiri.`));
+            }, {
+              titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.defenseAllianceEndedTitle',
+              senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+              messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.defenseAllianceEndedMessage',
+              messageParams: { country: countryName },
+            }));
           }
           console.log(`Aliansi Pertahanan dengan ${countryName} diputus.`);
         }}
@@ -1102,7 +1176,12 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
             setPlayerCountryDetail((prev: any) => withDiplomacyNotification({
               ...prev,
               researchContracts: (prev?.researchContracts || []).filter((c: string) => String(c).toLowerCase().trim() !== normCountryName)
-            }, 'Kontrak Penelitian Diakhiri', `Kontrak penelitian bersama ${countryName} telah diakhiri.`));
+            }, {
+              titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.researchContractEndedTitle',
+              senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+              messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.researchContractEndedMessage',
+              messageParams: { country: countryName },
+            }));
           }
           console.log(`Kontrak Penelitian dengan ${countryName} diputus.`);
         }}
@@ -1139,7 +1218,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
             playerCountryDetail?.nama_negara ||
             playerCountryDetail?.name_id ||
             playerCountryDetail?.name_en ||
-            'Indonesia'
+            ''
           );
 
           // Potong armada user yang dikerahkan sebagai penjaga perdamaian
@@ -1167,9 +1246,6 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
           };
           setPlayerCountryDetail(withDiplomacyNotification(
             updatedDetail,
-            getDefaultInboxText(titleKey, titleParams),
-            getDefaultInboxText(messageKey, messageParams),
-            0,
             {
               titleKey,
               titleParams,
@@ -1178,6 +1254,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
               messageKey,
               messageParams,
             },
+            0,
             arrival,
           ));
 
@@ -1247,7 +1324,12 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
         countryName={countryName}
         onClose={() => setIsPanggilSekutuModalOpen(false)}
         onConfirm={() => {
-          setPlayerCountryDetail?.((prev: Record<string, any> | null) => prev ? withDiplomacyNotification(prev, 'Sekutu Dipanggil', `Permintaan bantuan sekutu terkait ${countryName} telah dikirim.`) : prev);
+          setPlayerCountryDetail?.((prev: Record<string, any> | null) => prev ? withDiplomacyNotification(prev, {
+            titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.allyCalledTitle',
+            senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+            messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.allyCalledMessage',
+            messageParams: { country: countryName },
+          }) : prev);
           console.log(`Sekutu dipanggil terkait ${countryName}.`);
         }}
       />
@@ -1264,7 +1346,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
             onConfirm={() => {
               const relationPenalty = Math.floor(Math.random() * 16) + 15;
               const sanctionCount = addEconomicSanction(countryName);
-              const player = playerCountryName || 'Indonesia';
+              const player = playerCountryName;
               const relationSanctionTotal = addRelationSanctionModifier(player, countryName, -relationPenalty);
               window.dispatchEvent(new CustomEvent('country_relations_updated'));
               if (setPlayerCountryDetail) {
@@ -1284,7 +1366,12 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                     ...previous,
                     economicSanctions: { ...savedSanctions, [countryName]: sanctionCount },
                     relationSanctionModifiers: { ...savedRelationSanctions, [countryName]: relationSanctionTotal },
-                  }, 'Sanksi Ekonomi Diterapkan', `Sanksi ekonomi terhadap ${countryName} telah diterapkan. Hubungan bilateral berkurang ${relationPenalty} poin.`);
+                  }, {
+                    titleKey: 'side_inbox.dynamicNotifications.diplomacyActions.sanctionsAppliedTitle',
+                    senderKey: 'side_inbox.dynamicNotifications.diplomacyActions.sender',
+                    messageKey: 'side_inbox.dynamicNotifications.diplomacyActions.sanctionsAppliedMessage',
+                    messageParams: { country: countryName, relationPenalty },
+                  });
                 });
               }
               console.log(`Sanksi terhadap ${countryName} diterapkan: hubungan -${relationPenalty}, netto kas -${sanctionPercent}% (sanksi ke-${sanctionCount}).`);

@@ -373,9 +373,7 @@ export function clearActiveResolutionsForSession(): void {
 }
 
 export function getActiveUserCountryName(userCountryName?: string): string {
-  if (userCountryName && userCountryName.toLowerCase() !== 'indonesia') {
-    return userCountryName;
-  }
+  if (userCountryName?.trim()) return userCountryName.trim();
   if (typeof window !== 'undefined') {
     try {
       const saveStr = sessionStorage.getItem('presiden_simulator_load_save');
@@ -385,14 +383,14 @@ export function getActiveUserCountryName(userCountryName?: string): string {
       }
     } catch (e) {}
   }
-  return userCountryName || 'Indonesia';
+  return '';
 }
 
 /**
  * Default awal game / setelah refresh: KOSONG.
  * Sidang baru muncul dari pemicu harian dengan peluang tahunan 15% atau dibuat oleh pemain.
  */
-export function getInitialActiveResolutions(_userCountryName: string = 'Indonesia'): ActiveResolutionItem[] {
+export function getInitialActiveResolutions(_userCountryName: string = ''): ActiveResolutionItem[] {
   return [];
 }
 
@@ -686,15 +684,13 @@ export function tickPBBResolutions(
 export function getResolutionCountryBreakdown(
   resItem: ActiveResolutionItem,
   allCountries: { id: number; name: string; iso: string; continent: string }[],
-  activeUserCountry: string = 'Indonesia'
+  activeUserCountry: string = ''
 ): {
   supporters: { id: number; name: string; iso: string; continent: string; isProposer?: boolean; isTarget?: boolean; isUser?: boolean }[];
   opponents: { id: number; name: string; iso: string; continent: string; isProposer?: boolean; isTarget?: boolean; isUser?: boolean }[];
   abstain: { id: number; name: string; iso: string; continent: string; isProposer?: boolean; isTarget?: boolean; isUser?: boolean }[];
 } {
-  const safeCountries = Array.isArray(allCountries) && allCountries.length > 0
-    ? allCountries
-    : [{ id: 1, name: 'Indonesia', iso: 'id', continent: 'Asia' }];
+  const safeCountries = Array.isArray(allCountries) ? allCountries : [];
 
   const targetSupporterCount = Math.max(0, resItem.voteStats.supportersCount);
   const targetOpponentCount = Math.max(0, resItem.voteStats.opponentsCount);

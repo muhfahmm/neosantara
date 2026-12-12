@@ -20,9 +20,19 @@ function sendProvinceAid({
   adjustProvinceTension(-actualReduction);
   return {
     succeeded: true,
-    message: actualReduction > 0
-      ? `Bantuan ${aidCategory} berupa ${aidItemLabel} berhasil dikirim ke ${targetCountry}. Ketegangan turun ${actualReduction} poin.`
-      : `Bantuan ${aidCategory} berupa ${aidItemLabel} berhasil dikirim ke ${targetCountry}. Ketegangan tetap 0 karena sudah mencapai minimum.`
+    messageKey: actualReduction > 0
+      ? 'side_inbox.dynamicNotifications.provinceActions.aidSent'
+      : 'side_inbox.dynamicNotifications.provinceActions.aidAtMinimum',
+    messageParams: {
+      category: aidCategory,
+      item: aidItemLabel,
+      target: targetCountry,
+      reduction: actualReduction,
+    },
+    messageParamKeys: {
+      category: `detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilCategories.${aidCategory}.title`,
+      item: `detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.${aidItemLabel}.label`,
+    },
   };
 }
 

@@ -8,7 +8,7 @@ import { getRelationValue, setRelationModifier } from "../../../../../../../json
 import { COUNTRIES_DATA } from "@/app/page/map_system/map-data";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
-import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import { getCountryIdentity, getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 interface TingkatkanHubunganModalProps {
 	isOpen: boolean;
@@ -47,7 +47,7 @@ export default function TingkatkanHubunganModal({
 		: countryName
 			? getLocalizedCountryName(countryName, language)
 			: targetCountryName;
-	const playerCountryName = playerCountryDetail?.country || playerCountryDetail?.nama || playerCountryDetail?.country_name || "Indonesia";
+	const playerCountryName = getCountryIdentity(playerCountryDetail);
 	const playerBudget = Number(playerCountryDetail?.anggaran || 0);
 
 	const currentRelation = getRelationValue(playerCountryName, targetCountryName);

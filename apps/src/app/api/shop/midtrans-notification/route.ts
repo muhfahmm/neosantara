@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 import {
   getMidtransConfig,
   getMidtransTransactionStatus,
@@ -34,7 +35,7 @@ export async function POST(request: Request) {
     try {
       payload = JSON.parse(rawText) as MidtransNotificationBody;
     } catch {
-      return NextResponse.json({ error: 'Payload tidak valid.' }, { status: 400 });
+      return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.midtransPayloadInvalid), { status: 400 });
     }
 
     const orderId = typeof payload.order_id === 'string' ? payload.order_id.trim() : '';
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
 
     const { serverKey } = getMidtransConfig();
     if (!verifyMidtransSignature(orderId, statusCode, grossAmount, signatureKey, serverKey)) {
-      return NextResponse.json({ error: 'Signature tidak valid.' }, { status: 403 });
+      return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.midtransSignatureInvalid), { status: 403 });
     }
 
     const order = getOrderById(orderId);
@@ -53,19 +54,19 @@ export async function POST(request: Request) {
     }
 
     if (!isGrossAmountEqual(order.gross_amount, grossAmount)) {
-      return NextResponse.json({ error: 'Nominal transaksi tidak sesuai.' }, { status: 400 });
+      return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.midtransAmountMismatch), { status: 400 });
     }
 
     // Konfirmasi status transaksi langsung ke server Midtrans
     const verifiedStatus = await getMidtransTransactionStatus(orderId);
     if (verifiedStatus.order_id && verifiedStatus.order_id !== order.order_id) {
-      return NextResponse.json({ error: 'Order ID status Midtrans tidak sesuai.' }, { status: 400 });
+      return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.midtransOrderMismatch), { status: 400 });
     }
     if (verifiedStatus.currency && verifiedStatus.currency.toUpperCase() !== 'IDR') {
-      return NextResponse.json({ error: 'Mata uang transaksi tidak didukung.' }, { status: 400 });
+      return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.midtransCurrencyUnsupported), { status: 400 });
     }
     if (!isGrossAmountEqual(order.gross_amount, verifiedStatus.gross_amount)) {
-      return NextResponse.json({ error: 'Nominal status Midtrans tidak sesuai.' }, { status: 400 });
+      return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.midtransAmountMismatch), { status: 400 });
     }
 
     const decision = resolveMidtransStatusDecision(
@@ -89,6 +90,6 @@ export async function POST(request: Request) {
     // Selalu balas 200 setelah diproses agar Midtrans tidak retry tanpa henti
     return NextResponse.json({ ok: true }, { status: 200, headers: { 'Cache-Control': 'no-store' } });
   } catch {
-    return NextResponse.json({ error: 'Gagal memproses notifikasi.' }, { status: 500 });
+    return NextResponse.json(createApiErrorPayload(API_ERROR_CODES.midtransNotificationFailed), { status: 500 });
   }
 }

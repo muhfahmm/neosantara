@@ -49,7 +49,7 @@ export default function UjicobaIcbmModal({
 
   const safeCurrentDate = formatDateString(currentDate) || formatDateString(new Date());
   const userCountryName =
-    countryDetail?.country || countryDetail?.nama_negara || countryDetail?.nama || "Indonesia";
+    countryDetail?.country || countryDetail?.nama_negara || countryDetail?.nama || "";
 
   // Tangani event saat user memilih titik di map
   useEffect(() => {

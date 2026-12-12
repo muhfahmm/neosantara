@@ -322,7 +322,9 @@ export default function DiplomacyTracking({
                 }
                 setIsTrackingOpen(open => !open);
               }}
-              aria-label={isTrackingOpen ? 'Tutup pelacakan aktivitas' : 'Buka pelacakan aktivitas'}
+              aria-label={t(isTrackingOpen
+                ? 'side_pelacakan_aktivitas.actions.close'
+                : 'side_pelacakan_aktivitas.actions.open')}
               aria-expanded={isTrackingOpen}
               className="side-floating-btn side-btn-tracking"
             >

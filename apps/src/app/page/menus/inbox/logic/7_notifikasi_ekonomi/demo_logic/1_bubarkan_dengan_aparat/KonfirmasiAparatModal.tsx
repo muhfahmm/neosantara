@@ -17,7 +17,7 @@ export default function KonfirmasiAparatModal({
  onConfirm,
  cost = 250000,
 }: KonfirmasiAparatModalProps) {
- const { t } = useLanguage();
+ const { t, language } = useLanguage();
  if (typeof window === 'undefined' || !isOpen) return null;
 
  return createPortal(
@@ -45,7 +45,7 @@ export default function KonfirmasiAparatModal({
  </p>
  <div className="pt-2 border-t border-rose-500/20 text-[11px] text-rose-300 flex items-start gap-1.5 font-bold">
  <AlertTriangle className="w-4 h-4 shrink-0 text-amber-400" />
- <span>{t('side_inbox.demo.operationCost')}: <strong className="text-white font-black">{cost.toLocaleString('id-ID')} NEO</strong></span>
+ <span>{t('side_inbox.demo.operationCost')}: <strong className="text-white font-black">{cost.toLocaleString(language)} NEO</strong></span>
  </div>
  </div>
  <p className="text-xs text-slate-400 text-center font-bold uppercase tracking-wider">

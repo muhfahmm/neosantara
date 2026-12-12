@@ -188,7 +188,7 @@ export function generateKelistrikanKurangNotification(
  // Get affected areas
  const affectedAreas = selectedEvent.affectedAreasTemplate();
  
- const country = userCountryName || 'Indonesia';
+ const country = userCountryName || '';
  const eventName = getDefaultInboxText(selectedEvent.nameKey);
  const severityKey = `side_inbox.dynamicEventTranslations.electricity.severities.${actualSeverity}`;
  const titleKey = 'side_inbox.dynamicEventTranslations.electricity.title';

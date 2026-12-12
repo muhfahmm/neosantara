@@ -7,5 +7,9 @@
     "target":  "Tujuan",
     "intercept":  "Cegat / Batalkan",
     "title":  "Pelacakan Aktivitas",
-    "empty":  "Tidak ada aktivitas yang sedang berlangsung."
+    "empty":  "Tidak ada aktivitas yang sedang berlangsung.",
+    "actions": {
+        "open": "Buka pelacakan aktivitas",
+        "close": "Tutup pelacakan aktivitas"
+    }
 }

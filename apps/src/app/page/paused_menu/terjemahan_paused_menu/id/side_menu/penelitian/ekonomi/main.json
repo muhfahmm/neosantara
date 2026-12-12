@@ -39,5 +39,24 @@
     "biaya_subsidi": "Biaya Subsidi Negara",
     "kapasitas_permukiman": "Kapasitas Permukiman",
     "produksi_semua_lini": "Produksi Semua Lini"
+  },
+  "researchDescriptions": {
+    "otomasi_industri": "Otomasi lini Pabrik Semikonduktor dan Pabrik Mesin.",
+    "manufaktur_material": "Proses material dan komponen untuk mempercepat pembangunan pabrik manufaktur.",
+    "manufaktur_terintegrasi": "Teknologi eksplorasi untuk meningkatkan produksi Emas, Uranium, Batu Bara, Minyak Bumi, Gas Alam, Garam, Litium, Logam Tanah Jarang, dan Bijih Besi.",
+    "manufaktur_lanjut": "Metode konstruksi cepat untuk mempercepat pembangunan tambang dan kilang mineral & energi.",
+    "peternakan_modern": "Peningkatan budidaya Ayam Unggas, Sapi Perah, dan Sapi Potong.",
+    "peternakan_genetika": "Rekayasa pakan dan percepatan pembangunan fasilitas peternakan modern.",
+    "perkebunan_komoditas": "Pengelolaan Padi, Gandum, Jagung, Sayur, Umbi, Kedelai, Kelapa Sawit, Kopi, Teh, Kakao, Tebu, dan Karet.",
+    "agrikultur_cerdas": "Teknologi budidaya tangguh untuk mempercepat pembangunan lahan agrikultur.",
+    "perikanan_modern": "Peningkatan produksi Ikan, Udang, dan Mutiara melalui budidaya serta armada tangkap.",
+    "perikanan_pascapanen": "Penanganan hasil tangkap untuk mempercepat pembangunan fasilitas perikanan.",
+    "pengolahan_pangan": "Teknologi produksi Air Mineral, Gula, Roti, Pengolahan Daging, Mi Instan, Minyak Goreng, Susu, dan Beras.",
+    "industri_pangan_terpadu": "Integrasi produksi untuk mempercepat pembangunan pabrik olahan pangan.",
+    "isolasi_total_musuh": "Pembangunan kawasan hunian berstandar internasional untuk menampung populasi dan tenaga ahli asing.",
+    "tatanan_dunia_baru": "Integrasi ekonomi lintas sektor nasional melalui jaringan diplomasi global untuk mendorong produktivitas semua lini.",
+    "hegemoni_diplomasi": "Sinkronisasi kebijakan fiskal dengan standar internasional untuk memaksimalkan penerimaan pajak di semua lini.",
+    "kriptografi_kuantum": "Jaringan negosiasi dagang tingkat tinggi untuk menekan harga beli dan menaikkan harga jual komoditas nasional.",
+    "intelijen_satelit_quantum": "Mengurangi biaya subsidi negara sebesar 2–15% sesuai level penelitian."
   }
 }

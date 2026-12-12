@@ -22,7 +22,12 @@ interface ExecuteCoupInput {
 
 export type ExecuteCoupResult =
   | { success: true; relationIncrease: number; chanceBreakdown: CoupChanceBreakdown }
-  | { success: false; reason: string; chanceBreakdown?: CoupChanceBreakdown };
+  | {
+      success: false;
+      reasonKey: 'missingData' | 'selfTarget' | 'updateUnavailable' | 'intercepted' | 'saveFailed';
+      reasonParams?: Record<string, string | number>;
+      chanceBreakdown?: CoupChanceBreakdown;
+    };
 
 const normalizeCountryName = (value: unknown) => String(value || '')
   .normalize('NFD')
@@ -44,13 +49,13 @@ export function executeCoup({
   deterministicRoll,
 }: ExecuteCoupInput): ExecuteCoupResult {
   if (!playerCountryName || !targetCountryName || !targetCountrySlug || !playerIdeology) {
-    return { success: false, reason: 'Data negara atau ideologi tidak lengkap; kudeta tidak dijalankan.' };
+    return { success: false, reasonKey: 'missingData' };
   }
   if (normalizeCountryName(playerCountryName) === normalizeCountryName(targetCountryName)) {
-    return { success: false, reason: 'Kudeta terhadap negara sendiri tidak dapat dilakukan.' };
+    return { success: false, reasonKey: 'selfTarget' };
   }
   if (!updatePlayerCountryDetail) {
-    return { success: false, reason: 'Pembaruan data negara tidak tersedia; kudeta tidak dijalankan.' };
+    return { success: false, reasonKey: 'updateUnavailable' };
   }
 
   const relationBefore = getRelationValue(playerCountryName, targetCountryName);
@@ -76,7 +81,8 @@ export function executeCoup({
 
     return {
       success: false,
-      reason: `Operasi kudeta di ${targetCountryName} digagalkan oleh aparat keamanan dan kontra-intelijen setempat (Peluang: ${chanceBreakdown.totalChance}%). Hubungan diplomatik merosot tajam.`,
+      reasonKey: 'intercepted',
+      reasonParams: { target: targetCountryName, chance: chanceBreakdown.totalChance },
       chanceBreakdown,
     };
   }
@@ -86,7 +92,7 @@ export function executeCoup({
     ideology: playerIdeology,
     isPuppet: true,
   })) {
-    return { success: false, reason: 'Status negara target tidak dapat disimpan ke simulasi.', chanceBreakdown };
+    return { success: false, reasonKey: 'saveFailed', chanceBreakdown };
   }
 
   updateTargetCountryDetail?.(previous => previous

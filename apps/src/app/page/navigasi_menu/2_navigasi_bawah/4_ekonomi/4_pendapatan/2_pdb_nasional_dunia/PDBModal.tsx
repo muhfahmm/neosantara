@@ -417,7 +417,7 @@ export default function PDBModal({ isOpen, onClose, countryDetail, selectedCount
   const { language, t } = useLanguage();
   const [isInfoOpen, setIsInfoOpen] = useState(false);
   if (!isOpen) return null;
-  const rawCountryName = selectedCountry?.country || countryDetail?.country || countryDetail?.nama_negara || countryDetail?.name_id || "Indonesia";
+  const rawCountryName = selectedCountry?.country || countryDetail?.country || countryDetail?.nama_negara || countryDetail?.name_id || "";
   const countryName = getLocalizedCountryName(rawCountryName, language);
 
   return (

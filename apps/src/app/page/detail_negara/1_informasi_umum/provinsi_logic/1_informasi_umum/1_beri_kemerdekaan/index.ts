@@ -45,7 +45,7 @@ export async function releaseAnnexedProvince({
   updateCountryDetail,
   adjustPlayerNetBalance,
   updateCountryColorOverrides
-}: ReleaseAnnexedProvinceContext): Promise<string> {
+}: ReleaseAnnexedProvinceContext): Promise<{ wasPbbOccupied: boolean }> {
   const targetCountry = detail.targetCountry;
   const currentPlayerCountry = detail.playerCountry || detail.occupyingCountry;
   const targetNorm = normalizeName(targetCountry);
@@ -252,9 +252,7 @@ export async function releaseAnnexedProvince({
     detail: { targetCountry, released: true }
   }));
 
-  return annexedInfo?.isPbbOccupied
-    ? `${targetCountry} telah dibebaskan dari pendudukan PBB dan kedaulatannya dipulihkan.`
-    : `${targetCountry} telah merdeka. Status aneksasi dicabut, statistik wilayah dikembalikan dari negara, dan warna peta dipulihkan.`;
+  return { wasPbbOccupied: Boolean(annexedInfo?.isPbbOccupied) };
 }
 
 const action: ProvinceAction = {

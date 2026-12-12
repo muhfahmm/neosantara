@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/serverAuth';
 import { FirebaseRequestAuthError } from '@/lib/firebaseAdmin';
 import { creditOrderAtomically, getOrderByIdForOwner, markOrderFailed } from '@/lib/shopDb';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 import {
   getMidtransTransactionStatus,
   isGrossAmountEqual,
@@ -22,7 +23,7 @@ export async function GET(
     const cleanId = (orderId || '').trim();
     if (!cleanId) {
       return NextResponse.json(
-        { error: 'Order tidak ditemukan.' },
+        createApiErrorPayload(API_ERROR_CODES.orderNotFound),
         { status: 404, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -30,7 +31,7 @@ export async function GET(
     let order = getOrderByIdForOwner(cleanId, uid);
     if (!order) {
       return NextResponse.json(
-        { error: 'Order tidak ditemukan.' },
+        createApiErrorPayload(API_ERROR_CODES.orderNotFound),
         { status: 404, headers: { 'Cache-Control': 'no-store' } },
       );
     }
@@ -101,7 +102,7 @@ export async function GET(
       );
     }
     return NextResponse.json(
-      { error: 'Gagal memuat status pesanan.' },
+      createApiErrorPayload(API_ERROR_CODES.orderStatusLoadFailed),
       { status: 500, headers: { 'Cache-Control': 'no-store' } },
     );
   }

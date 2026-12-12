@@ -46,15 +46,15 @@ export function generateDiplomacyNews(
 
   const timestamp = notification.timestamp || new Date().toISOString().slice(0, 10);
   return {
-    id: `news-${notification.id || `${timestamp}-${title}`}`,
+    id: `news-${notification.id || `${timestamp}-${matchedType}`}`,
     type: matchedType,
     category: 'diplomasi',
     targetCountry: notification.partnerCountry ||
       notification.partnerName ||
       notification.proposerCountry ||
       notification.targetCountry,
-    headline: title,
-    content: notification.message || '',
+    headline: `side_news.headlines.${matchedType}`,
+    content: `side_news.contents.${matchedType}`,
     timestamp,
     dateStr: timestamp,
   };

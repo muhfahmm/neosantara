@@ -34,7 +34,6 @@ export interface DynamicAchievementInfo {
   current: number;
   isUnlocked: boolean;
   extraBadges?: Array<{ label: string; colorClass: string; icon?: React.ElementType }>;
-  dynamicDescription?: string;
   dynamicTitle?: string;
 }
 
@@ -55,7 +54,6 @@ export interface AchievementItem {
     isUnlocked: boolean;
     target?: number;
     extraBadges?: Array<{ label: string; colorClass: string; icon?: React.ElementType }>;
-    dynamicDescription?: string;
     dynamicTitle?: string;
   };
 }
@@ -585,7 +583,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current: currentVal,
         target: targetVal,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Tingkatkan indeks kesejahteraan nasional hingga mencapai ${targetVal}/100. Rawat kebutuhan pokok, fasilitas medis, dan subsidi masyarakat.`,
         extraBadges: [
           {
             label: `Target Kesejahteraan: ${targetVal}/100`,
@@ -617,7 +614,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current: currentVal,
         target: targetVal,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Tingkatkan indeks kepuasan rakyat hingga mencapai ${targetVal}%. Buat inisiatif acara rakyat atau optimalkan sektor-sektor pelayanan publik.`,
         extraBadges: [
           {
             label: `Target Kepuasan: ${targetVal}%`,
@@ -892,7 +888,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current: currentVal,
         target: targetVal,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Pertahankan indeks kepuasan rakyat atas harga barang pokok hingga mencapai minimal ${targetVal}/100. Atur harga kebutuhan pokok pada Menu Daya Beli atau aktifkan subsidi harga.`,
         extraBadges: [
           {
             label: `Target Tahap ${tierIndex + 1}: ${targetVal}/100`,
@@ -973,7 +968,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: 'Petunjuk: Selesaikan seluruh 12 proyek penelitian di sektor Riset Ekonomi & Industri pada Pusat Penelitian & Riset Nasional.',
         extraBadges: [
           {
             label: isUnlocked ? 'Sektor Selesai (12/12)' : 'Target: Selesaikan 12 Riset',
@@ -1002,7 +996,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: 'Petunjuk: Selesaikan seluruh 18 proyek penelitian di sektor Riset Militer & Pertahanan pada Pusat Penelitian & Riset Nasional.',
         extraBadges: [
           {
             label: isUnlocked ? 'Sektor Selesai (18/18)' : 'Target: Selesaikan 18 Riset',
@@ -1031,7 +1024,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: 'Petunjuk: Selesaikan seluruh 25 proyek penelitian di sektor Riset Diplomasi & Intelijen pada Pusat Penelitian & Riset Nasional.',
         extraBadges: [
           {
             label: isUnlocked ? 'Sektor Selesai (25/25)' : 'Target: Selesaikan 25 Riset',
@@ -1061,7 +1053,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current: maxedCount,
         target: totalCount,
         isUnlocked,
-        dynamicDescription: 'Petunjuk: Tingkatkan seluruh 15 kementerian pada tab Kementerian hingga mencapai Level 20/20 (seluruh 20 kotak terisi).',
         extraBadges: [
           {
             label: isUnlocked ? 'Seluruh 20 Kotak Terisi (15/15)' : 'Target: 15 Kementerian Level 20/20',
@@ -1089,7 +1080,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current: maxedCount,
         target: totalCount,
         isUnlocked,
-        dynamicDescription: 'Petunjuk: Tingkatkan seluruh 4 departemen keamanan pada tab Keamanan hingga mencapai Level 20/20 (seluruh 20 kotak terisi).',
         extraBadges: [
           {
             label: isUnlocked ? 'Seluruh 20 Kotak Terisi (4/4)' : 'Target: 4 Keamanan Level 20/20',
@@ -1117,7 +1107,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current: maxedCount,
         target: totalCount,
         isUnlocked,
-        dynamicDescription: 'Petunjuk: Tingkatkan seluruh 2 institusi layanan pada tab Layanan hingga mencapai Level 20/20 (seluruh 20 kotak terisi).',
         extraBadges: [
           {
             label: isUnlocked ? 'Seluruh 20 Kotak Terisi (2/2)' : 'Target: 2 Layanan Level 20/20',
@@ -1149,7 +1138,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Bangun kedutaan besar resmi di seluruh ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Kedutaan Lengkap (${target}/${target})` : `Target: ${target} Negara`,
@@ -1180,7 +1168,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Sepakati dan tandatangani perjanjian pakta non-agresi bersama seluruh ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Pakta Lengkap (${target}/${target})` : `Target: ${target} Negara`,
@@ -1211,7 +1198,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Bentuk pakta pertahanan militer aliansi bersama seluruh ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Aliansi Lengkap (${target}/${target})` : `Target: ${target} Negara`,
@@ -1241,7 +1227,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Jalin kerja sama kemitraan ekonomi dan ratifikasi perjanjian dagang bilateral dengan seluruh ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Perjanjian Lengkap (${target}/${target})` : `Target: ${target} Negara`,
@@ -1272,7 +1257,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Sepakati kontrak kerja sama riset dan sains bilateral bersama seluruh ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Kontrak Lengkap (${target}/${target})` : `Target: ${target} Negara`,
@@ -1303,7 +1287,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Salurkan kontribusi bantuan pasukan tentara militer ke seluruh ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Bantuan Lengkap (${target}/${target})` : `Target: ${target} Negara`,
@@ -1334,7 +1317,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Kirimkan dana bantuan dan hibah hadiah diplomasi ke seluruh ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Hadiah Lengkap (${target}/${target})` : `Target: ${target} Negara`,
@@ -1365,7 +1347,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Lakukan diplomasi bilateral intensif guna meningkatkan hubungan dengan seluruh ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Hubungan Lengkap (${target}/${target})` : `Target: ${target} Negara`,
@@ -1396,7 +1377,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Ajukan dan terima permohonan bantuan diplomasi dari seluruh ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Bantuan Lengkap (${target}/${target})` : `Target: ${target} Negara`,
@@ -1427,7 +1407,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Selesaikan kesepakatan geopolitik transfer wilayah dengan ${target} negara mitra di dunia.`,
         extraBadges: [
           {
             label: isUnlocked ? `Transfer Selesai (${target}/${target})` : `Target: ${target} Negara`,
@@ -1459,7 +1438,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Saat ini ${current} dari ${target} negara di dunia menganut ${data.userReligion}. Selaraskan keyakinan dunia untuk mencapai kesatuan keyakinan global.`,
         extraBadges: [
           {
             label: `Agama: ${data.userReligion}`,
@@ -1489,7 +1467,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Saat ini ${current} dari ${target} negara di dunia berideologi ${data.userIdeology}. Perluas pengaruh doktrin ideologi Anda ke seluruh negara di dunia.`,
         extraBadges: [
           {
             label: `Ideologi: ${data.userIdeology}`,
@@ -1623,7 +1600,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Salurkan bantuan dan selesaikan penanganan terhadap ${target} peristiwa bencana alam yang melanda negara.`,
         extraBadges: [
           {
             label: isUnlocked ? `Bencana Teratasi (${target}/${target})` : `Target: ${target} Bencana`,
@@ -1653,7 +1629,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Tanggapi, berikan tindakan karantina, dan pulihkan kondisi kesehatan nasional dari ${target} krisis pandemi global.`,
         extraBadges: [
           {
             label: isUnlocked ? `Pandemi Teratasi (${target}/${target})` : `Target: ${target} Pandemi`,
@@ -1683,7 +1658,6 @@ const ACHIEVEMENT_DEFINITIONS: AchievementItem[] = [
         current,
         target,
         isUnlocked,
-        dynamicDescription: `Petunjuk: Salurkan bantuan medis darurat dan tangani ${target} wabah epidemi lokal hingga penyebarannya terkendali.`,
         extraBadges: [
           {
             label: isUnlocked ? `Epidemi Teratasi (${target}/${target})` : `Target: ${target} Epidemi`,
@@ -1925,7 +1899,6 @@ export function PencapaianContent({ countryDetail, setCountryDetail, currentDate
         isClaimed,
         isReadyToClaim,
         extraBadges: computed.extraBadges,
-        dynamicDescription: computed.dynamicDescription,
         dynamicTitle: computed.dynamicTitle,
       };
     });
@@ -2139,7 +2112,9 @@ export function PencapaianContent({ countryDetail, setCountryDetail, currentDate
         {filteredList.map((item) => {
           const Icon = item.icon;
           let title = item.dynamicTitle || t(`side_pencapaian.items.${item.id}.title`) || item.id;
-          let description = t(`side_pencapaian.items.${item.id}.description`) || item.dynamicDescription || '';
+          const descriptionKey = `side_pencapaian.items.${item.id}.description`;
+          let description = t(descriptionKey);
+          if (description === descriptionKey) description = '';
 
           // Format dinamis untuk 17 kategori pembangunan & militer bertahap
           if (item.id.startsWith('bangun_')) {
@@ -2171,7 +2146,7 @@ export function PencapaianContent({ countryDetail, setCountryDetail, currentDate
           if (item.id === 'anggaran_sehat') {
             const now = currentDate || new Date();
             const targetYear = now.getFullYear() + 1;
-            const oneYearText = t('side_pencapaian.oneYear') || '1 Tahun';
+            const oneYearText = t('side_pencapaian.oneYear');
             description = description
               .replace('{periodText}', oneYearText)
               .replace('{targetDate}', `31/12/${targetYear}`);
@@ -2310,7 +2285,7 @@ export function PencapaianContent({ countryDetail, setCountryDetail, currentDate
 
         {filteredList.length === 0 && (
           <div className="p-8 text-center text-root-subtle text-xs">
-            {t('side_pencapaian.noAchievements') || 'Tidak ada pencapaian yang sesuai dengan filter.'}
+            {t('side_pencapaian.noAchievements')}
           </div>
         )}
       </div>

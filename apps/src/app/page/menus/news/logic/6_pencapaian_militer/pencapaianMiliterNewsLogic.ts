@@ -35,8 +35,8 @@ export function generateMilitaryAchievementNews(
     id: `news-${notification.id || `${timestamp}-${notification.tradeType}`}`,
     type: 'program_nuklir',
     category: 'pencapaian_militer',
-    headline: notification.title || 'Pencapaian Rudal & Nuklir Strategis',
-    content: notification.message || '',
+    headline: 'side_news.headlines.program_nuklir',
+    content: 'side_news.contents.program_nuklir',
     timestamp,
     dateStr: timestamp,
   };

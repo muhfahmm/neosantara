@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireUser } from '@/lib/serverAuth';
 import { FirebaseRequestAuthError } from '@/lib/firebaseAdmin';
 import { getActiveEntitlementsForUser, getOrCreateWallet, getPendingNeoCreditsForUser } from '@/lib/shopDb';
+import { API_ERROR_CODES, createApiErrorPayload } from '@/lib/apiErrors';
 
 export async function GET(request: Request) {
   try {
@@ -28,7 +29,7 @@ export async function GET(request: Request) {
       );
     }
     return NextResponse.json(
-      { error: 'Gagal memuat saldo wallet.' },
+      createApiErrorPayload(API_ERROR_CODES.walletLoadFailed),
       { status: 500, headers: { 'Cache-Control': 'no-store' } },
     );
   }

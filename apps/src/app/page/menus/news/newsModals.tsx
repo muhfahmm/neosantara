@@ -131,7 +131,7 @@ export default function TopRightNewsIcon({
   onOpenNewsCountry,
   isMenuButtonHidden = false,
 }: TopRightNewsIconProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [mounted, setMounted] = useState(false);
   const viewportMode = useViewportMode();
   const isLandscapePhone = viewportMode === 'landscapePhone';
@@ -184,29 +184,51 @@ export default function TopRightNewsIcon({
 
   const displayNews = cappedNewsList;
 
-  const typeLabels: Record<NewsType, string> = {
-    invasi: 'Invasi Militer',
-    aneksasi: 'Aneksasi Wilayah',
-    pengambilan_sda: 'Perampasan Aset & SDA',
-    pakta_non_agresi: 'Pakta Non-Agresi',
-    aliansi_pertahanan: 'Aliansi Pertahanan',
-    perjanjian_dagang: 'Perjanjian Dagang',
-    kontrak_penelitian: 'Kontrak Penelitian',
-    sanksi_ekonomi: 'Sanksi Ekonomi',
-    krisis_ekonomi: 'Krisis Ekonomi',
-    pajak_baru: 'Pajak Baru',
-    program_nuklir: 'Program Nuklir',
-    invasi_gabungan_pbb: 'Invasi Gabungan PBB',
-    kebijakan_negara: 'Penyesuaian Kebijakan Negara',
-    pembangunan_sipil: 'Pembangunan Fasilitas Sipil',
-    ekspansi_militer: 'Pembangunan Infrastruktur Militer',
-    pengadaan_armada: 'Penambahan Unit Militer',
-    update_geopolitik: 'Langkah Geopolitik AI',
+  const translateNewsText = (news: NewsItemData, section: 'headlines' | 'contents') => {
+    const rawText = section === 'headlines' ? news.headline : news.content;
+    const fallbackKey = `side_news.${section}.${news.type}`;
+    const key = rawText.startsWith(`side_news.${section}.`) ? rawText : fallbackKey;
+    const params: Record<string, string | number> = {};
+    const actorName =
+      ('attackerCountry' in news && news.attackerCountry) ||
+      ('proposer' in news && news.proposer?.name) ||
+      ('countryName' in news && news.countryName) ||
+      '';
+    const actorIso = 'attackerIso' in news
+      ? news.attackerIso
+      : ('proposer' in news ? news.proposer?.iso : undefined);
+    const partnerName =
+      ('targetCountry' in news && news.targetCountry) ||
+      ('target' in news && news.target?.name) ||
+      '';
+    const partnerIso =
+      'targetIso' in news ? news.targetIso : ('target' in news ? news.target?.iso : undefined);
+
+    if (actorName) params.actor = getLocalizedNewsCountry(actorName, actorIso);
+    if (partnerName) params.partner = getLocalizedNewsCountry(partnerName, partnerIso);
+    if ('targetCityName' in news && news.targetCityName) params.city = news.targetCityName;
+    if ('operationName' in news && news.operationName) params.operationName = t(news.operationName);
+    if ('casualties' in news && typeof news.casualties === 'number') params.casualties = news.casualties;
+    if ('eventCategoryKey' in news && news.eventCategoryKey) params.eventCategory = t(news.eventCategoryKey);
+    if ('eventActionKey' in news && news.eventActionKey) params.eventAction = t(news.eventActionKey);
+    if ('completionDate' in news && news.completionDate) params.completionDate = news.completionDate;
+    if ('countTo' in news && typeof news.countTo === 'number') {
+      params.unitCount = new Intl.NumberFormat(language).format(news.countTo);
+    }
+    if ('targetLocation' in news && news.targetLocation) params.targetLocation = news.targetLocation;
+    if ('lootedCash' in news) {
+      params.cash = new Intl.NumberFormat(language).format(news.lootedCash);
+      params.resourceCount = Object.values(news.lootedResources).filter(quantity => quantity > 0).length;
+    }
+
+    const translated = t(key, params);
+    return translated !== key ? translated : localizeCountryNamesInText(rawText);
   };
 
   const renderBadge = (type: NewsItemData['type']) => {
-    const trBadge = type ? t(`side_news.badges.${type}`) : '';
-    const label = (trBadge && trBadge !== `side_news.badges.${type}`) ? trBadge : (typeLabels[type] || type);
+    const badgeKey = `side_news.badges.${type}`;
+    const trBadge = type ? t(badgeKey) : '';
+    const label = trBadge !== badgeKey ? trBadge : type;
     switch (type) {
       case 'invasi':
         return (
@@ -362,7 +384,7 @@ export default function TopRightNewsIcon({
             <div className="flex items-center justify-between pb-1.5 border-b border-root-accent/30">
               <span className="text-[10px] font-black text-root-accent uppercase tracking-wider flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-root-accent animate-ping" />
-                {t('side_news.contents.toastTitle') || 'Berita Geopolitik Baru!'}
+                {t('side_news.contents.toastTitle')}
               </span>
               <SharedModalCloseButton
                 onClick={(e) => {
@@ -379,16 +401,13 @@ export default function TopRightNewsIcon({
             </div>
             <h5 className="mt-1.5 line-clamp-2 whitespace-normal break-words text-[11px] font-bold leading-snug text-root-text group-hover:text-root-accent transition-colors">
               {(() => {
-                const tr = toastNews.type ? t(`side_news.headlines.${toastNews.type}`) : '';
-                return (tr && tr !== `side_news.headlines.${toastNews.type}`)
-                  ? tr
-                  : localizeCountryNamesInText(toastNews.headline);
+                return translateNewsText(toastNews, 'headlines');
               })()}
             </h5>
             <div className="mt-auto flex items-center justify-between border-t border-root-accent/10 pt-1 text-[9px] text-root-subtle">
               <span>{toastNews.timestamp}</span>
               <span className="font-extrabold text-root-accent group-hover:underline">
-                {t('side_news.contents.openMenu') || 'Buka Menu →'}
+                {t('side_news.contents.openMenu')} →
               </span>
             </div>
           </div>
@@ -460,7 +479,13 @@ export default function TopRightNewsIcon({
                       }}
                       role={canNavigate ? 'button' : undefined}
                       tabIndex={canNavigate ? 0 : undefined}
-                      title={canOpenConstruction ? `Klik untuk melihat pembangunan di ${displayTargetCountry}` : canOpenCountry ? `Klik untuk melihat negara ${displayTargetCountry}` : canOpenParticipants ? 'Klik untuk melihat negara peserta' : undefined}
+                      title={canOpenConstruction
+                        ? t('side_news.clickToViewConstruction', { country: displayTargetCountry })
+                        : canOpenCountry
+                          ? t('side_news.clickToViewCountry', { country: displayTargetCountry })
+                          : canOpenParticipants
+                            ? t('side_news.clickToViewParticipants')
+                            : undefined}
                       className={`bg-root-surface border border-root-accent/25 p-4 sm:p-5 rounded-2xl shadow-lg relative space-y-3 hover:border-root-accent/50 transition-all ${canNavigate ? 'cursor-pointer' : ''}`}
                     >
                       <div className="flex items-start gap-3.5">
@@ -470,10 +495,7 @@ export default function TopRightNewsIcon({
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <h3 className="text-sm sm:text-base font-black text-white tracking-wide leading-tight">
                               {(() => {
-                                const tr = news.type ? t(`side_news.headlines.${news.type}`) : '';
-                                return (tr && tr !== `side_news.headlines.${news.type}`)
-                                  ? tr
-                                  : localizeCountryNamesInText(news.headline);
+                                return translateNewsText(news, 'headlines');
                               })()}
                             </h3>
                             {renderBadge(news.type)}
@@ -492,20 +514,7 @@ export default function TopRightNewsIcon({
                           </div>
 
                           <p className="text-xs font-medium text-slate-300 leading-relaxed pt-1">
-                            {(() => {
-                              if (news.type) {
-                                const contentKey = `side_news.contents.${news.type}`;
-                                const actorName = ('countryName' in news && news.countryName) || ('attackerCountry' in news && news.attackerCountry) || '';
-                                const actorIso = 'attackerIso' in news ? news.attackerIso : undefined;
-                                const partnerName = ('targetCountry' in news && news.targetCountry) || ('target' in news && news.target?.name) || '';
-                                const partnerIso = 'targetIso' in news ? news.targetIso : ('target' in news ? news.target?.iso : undefined);
-                                const actor = actorName ? getLocalizedNewsCountry(actorName, actorIso) : '';
-                                const partner = partnerName ? getLocalizedNewsCountry(partnerName, partnerIso) : '';
-                                const translatedContent = t(contentKey, { actor, partner });
-                                if (translatedContent !== contentKey) return translatedContent;
-                              }
-                              return localizeCountryNamesInText(news.content);
-                            })()}
+                            {translateNewsText(news, 'contents')}
                           </p>
 
                           {/* Extra info spesifik tipe berita */}
@@ -516,8 +525,7 @@ export default function TopRightNewsIcon({
                                 {t('side_news.mapUpdatedAnnexation', {
                                   target: getLocalizedNewsCountry(news.targetCountry, news.targetIso),
                                   attacker: getLocalizedNewsCountry(news.attackerCountry, news.attackerIso),
-                                }) ||
-                                  `Peta Diperbarui: Warna wilayah ${getLocalizedNewsCountry(news.targetCountry, news.targetIso)} telah disesuaikan dengan warna ${getLocalizedNewsCountry(news.attackerCountry, news.attackerIso)}!`}
+                                })}
                               </span>
                             </div>
                           )}
@@ -526,15 +534,13 @@ export default function TopRightNewsIcon({
                             <div className="bg-[#051111] border border-emerald-500/30 rounded-xl p-2.5 text-xs text-emerald-300 font-bold flex items-center justify-between mt-2">
                               <span className="flex items-center gap-1.5">
                                 <Coins className="w-3.5 h-3.5 text-emerald-400" />
-                                {t('side_news.assetLootTransfer', { cash: new Intl.NumberFormat('id-ID').format(news.lootedCash) }) ||
-                                  `Transfer Aset: Kas +${new Intl.NumberFormat('id-ID').format(news.lootedCash)} NEO & Seluruh SDA Berhasil Diambil`}
+                                {t('side_news.assetLootTransfer', { cash: new Intl.NumberFormat(language).format(news.lootedCash) })}
                               </span>
                             </div>
                           )}
                           {news.type === 'invasi_gabungan_pbb' && (
                             <div className="mt-2 text-xs font-bold text-cyan-300">
-                              {t('side_news.unParticipantsNotice', { count: news.participants.length }) ||
-                                `Klik untuk melihat ${news.participants.length} negara anggota Dewan Keamanan yang terlibat.`}
+                              {t('side_news.unParticipantsNotice', { count: news.participants.length })}
                             </div>
                           )}
 
@@ -585,7 +591,7 @@ export default function TopRightNewsIcon({
                     >
                       <span className="font-bold text-white">{getLocalizedNewsCountry(participant.name, participant.iso)}</span>
                       <span className="shrink-0 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-1 text-[10px] font-bold uppercase text-cyan-300">
-                        {participant.role}
+                        {t(`side_news.${participant.role === 'permanent' ? 'permanentMember' : 'nonPermanentMember'}`)}
                       </span>
                     </div>
                   ))}
