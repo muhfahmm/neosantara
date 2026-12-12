@@ -127,8 +127,7 @@ export function buildCachedApiResponse(
     });
   }
 
-  const acceptEncoding = request.headers.get('accept-encoding') || '';
-  let body: Buffer = payload.rawBuffer;
+  const body: Buffer = payload.rawBuffer;
   const headers = new Headers({
     'Content-Type': payload.contentType,
     'ETag': payload.etag,
@@ -137,14 +136,6 @@ export function buildCachedApiResponse(
     ...corsHeaders,
     'Vary': 'Accept-Encoding, Origin',
   });
-
-  if (acceptEncoding.includes('br')) {
-    headers.set('Content-Encoding', 'br');
-    body = payload.brBuffer;
-  } else if (acceptEncoding.includes('gzip')) {
-    headers.set('Content-Encoding', 'gzip');
-    body = payload.gzipBuffer;
-  }
 
   headers.set('Content-Length', body.byteLength.toString());
 
