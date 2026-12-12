@@ -21,6 +21,20 @@ running; code and layout changes are sent to connected browsers with Fast Refres
 If the LAN address cannot be reached, allow Node.js through the computer's private
 network firewall and retry.
 
+The development launcher warms the country-selection and map routes plus their main
+data APIs after Next.js reports ready. Its `[dev-warmup]` timings are separate from
+Next.js compile messages; the first cold compile is a development-only cost. To
+measure runtime performance, build and run production mode:
+
+```bash
+npm run build -w frontend
+npm run start -w frontend -- --hostname 127.0.0.1 --port 3300
+```
+
+In the game, compare from **MULAI SIMULASI** to the first interactive map frame.
+The map engine and selected-country detail are prefetched on the selection screen;
+large country-list parsing is deferred/offloaded from the main thread.
+
 The dialog-negotiation and battle-simulation game logic runs in TypeScript. Running
 the app does not require a local Python interpreter or FastAPI service for these
 features.
@@ -114,7 +128,7 @@ verification as web requests.
 
 Run `npm run tauri:build` from the repository root. The Tauri-only frontend
 build exports static assets to `apps/out`; it temporarily excludes
-`apps/src/app/api` and `apps/src/middleware.ts` from Next.js route discovery,
+`apps/src/app/api` and `apps/src/proxy.ts` from Next.js route discovery,
 then restores both source paths even if the build fails. The API source remains
 available for the hosted Next.js backend and is not included in the desktop app.
 

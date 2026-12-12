@@ -11,8 +11,8 @@ const excludedPaths = [
     name: "api",
   },
   {
-    source: path.join(appDirectory, "src", "middleware.ts"),
-    name: "middleware.ts",
+    source: path.join(appDirectory, "src", "proxy.ts"),
+    name: "proxy.ts",
   },
 ];
 const backupDirectory = path.join(

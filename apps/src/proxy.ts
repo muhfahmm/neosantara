@@ -6,7 +6,7 @@ import idCommon from './app/page/paused_menu/terjemahan_paused_menu/id/common.js
 /**
  * Adds API CORS handling and restricts game pages to desktop/mobile clients.
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith('/api/')) {

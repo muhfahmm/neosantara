@@ -92,6 +92,63 @@ function probeHttpStatus(url, timeoutMs = 1000) {
   });
 }
 
+function warmupRequest(port, requestPath) {
+  return new Promise((resolve) => {
+    const startedAt = Date.now();
+    const req = http.get({
+      hostname: "127.0.0.1",
+      port,
+      path: requestPath,
+      headers: {
+        "user-agent": "NeosantaraClient/dev-warmup",
+        accept: "text/html,application/json",
+      },
+    }, (res) => {
+      res.resume();
+      res.on("end", () => resolve({
+        path: requestPath,
+        status: res.statusCode ?? 500,
+        durationMs: Date.now() - startedAt,
+      }));
+    });
+    req.setTimeout(30_000, () => req.destroy(new Error("warmup request timed out")));
+    req.on("error", (error) => resolve({
+      path: requestPath,
+      status: "error",
+      durationMs: Date.now() - startedAt,
+      error: error.message,
+    }));
+  });
+}
+
+async function warmupDevServer(port, nextProcess) {
+  const readyUrl = `http://127.0.0.1:${port}/api/country-data?summary=true`;
+  const timeoutAt = Date.now() + 60_000;
+  while (Date.now() < timeoutAt) {
+    if (nextProcess.exitCode !== null) return;
+    if (await probeHttpStatus(readyUrl, 1000) !== null) break;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  if (Date.now() >= timeoutAt) {
+    console.error("[dev-warmup] Next.js belum siap; warmup dilewati.");
+    return;
+  }
+
+  const routes = [
+    "/page/map_system/pilih-negara",
+    "/page/map_system?country=Afganistan",
+    "/api/game-bootstrap",
+    "/api/country-data?summary=true",
+    "/api/country-data?path=asia/54_afganistan.ts",
+    "/api/country-data?all=true",
+  ];
+  console.log("[dev-warmup] Memanaskan rute utama dan API setelah Next.js siap...");
+  for (const requestPath of routes) {
+    const result = await warmupRequest(port, requestPath);
+    console.log(`[dev-warmup] ${result.status} ${result.durationMs}ms ${result.path}`);
+  }
+}
+
 function getLatestMtimeMs(targetPath) {
   if (!existsSync(targetPath)) return 0;
   const stat = statSync(targetPath);
@@ -310,6 +367,9 @@ async function main() {
     },
   );
   pipeNextOutput(nextProcess);
+  if (!productionMode) {
+    void warmupDevServer(frontendPort, nextProcess);
+  }
   const children = apiProcess ? [apiProcess, nextProcess] : [nextProcess];
   let stopping = false;
 

@@ -1,7 +1,6 @@
 // Run: node --test "tests/*.test.mjs"   (from apps/)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { gunzipSync, brotliDecompressSync } from 'node:zlib';
 import {
   setCachedResponse,
   getCachedResponse,
@@ -9,14 +8,13 @@ import {
   invalidateCache,
 } from '../src/lib/apiResponseCache.ts';
 
-test('apiResponseCache: sets pre-serialized and pre-compressed buffers with ETag', async () => {
+test('apiResponseCache: stores serialized JSON and ETag', async () => {
   invalidateCache();
   const sample = { hello: 'world', numbers: [1, 2, 3] };
   const payload = await setCachedResponse('sample_key', sample);
 
   assert.ok(payload.etag.startsWith('W/"'));
-  assert.equal(gunzipSync(payload.gzipBuffer).toString('utf8'), JSON.stringify(sample));
-  assert.equal(brotliDecompressSync(payload.brBuffer).toString('utf8'), JSON.stringify(sample));
+  assert.equal(payload.rawBuffer.toString('utf8'), JSON.stringify(sample));
   assert.equal(getCachedResponse('sample_key'), payload);
 });
 
@@ -33,28 +31,16 @@ test('apiResponseCache: serves 304 Not Modified when ETag matches If-None-Match'
   assert.equal(res.headers.get('Access-Control-Allow-Origin'), '*');
 });
 
-test('apiResponseCache: serves Brotli or Gzip based on Accept-Encoding', async () => {
+test('apiResponseCache: leaves compression to the HTTP server', async () => {
   invalidateCache();
   const payload = await setCachedResponse('test_comp', { data: 'compressed-test-data' });
 
-  // Test Brotli
-  const reqBr = new Request('http://localhost/api/test', {
+  const req = new Request('http://localhost/api/test', {
     headers: { 'Accept-Encoding': 'gzip, deflate, br' },
   });
-  const resBr = buildCachedApiResponse(reqBr, payload);
-  assert.equal(resBr.status, 200);
-  assert.equal(resBr.headers.get('Content-Encoding'), 'br');
-  const bufBr = Buffer.from(await resBr.arrayBuffer());
-  assert.equal(brotliDecompressSync(bufBr).toString('utf8'), JSON.stringify({ data: 'compressed-test-data' }));
-
-  // Test Gzip
-  const reqGz = new Request('http://localhost/api/test', {
-    headers: { 'Accept-Encoding': 'gzip, deflate' },
-  });
-  const resGz = buildCachedApiResponse(reqGz, payload);
-  assert.equal(resGz.status, 200);
-  assert.equal(resGz.headers.get('Content-Encoding'), 'gzip');
-  const bufGz = Buffer.from(await resGz.arrayBuffer());
-  assert.equal(gunzipSync(bufGz).toString('utf8'), JSON.stringify({ data: 'compressed-test-data' }));
+  const response = buildCachedApiResponse(req, payload);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('Content-Encoding'), null);
+  assert.equal(await response.text(), JSON.stringify({ data: 'compressed-test-data' }));
 });
 

@@ -21,7 +21,7 @@ export class MapEngine {
      * @param {string} geojson_str
      */
     append_provinces_data_chunk(geojson_str) {
-        const ptr0 = passStringToWasm0(geojson_str, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const ptr0 = passStringToWasm0(geojson_str, wasm.__wbindgen_export, wasm.__wbindgen_export2);
         const len0 = WASM_VECTOR_LEN;
         wasm.mapengine_append_provinces_data_chunk(this.__wbg_ptr, ptr0, len0);
     }
@@ -128,7 +128,7 @@ export class MapEngine {
      * @param {any[]} capitals
      */
     set_capitals(capitals) {
-        const ptr0 = passArrayJsValueToWasm0(capitals, wasm.__wbindgen_malloc);
+        const ptr0 = passArrayJsValueToWasm0(capitals, wasm.__wbindgen_export);
         const len0 = WASM_VECTOR_LEN;
         wasm.mapengine_set_capitals(this.__wbg_ptr, ptr0, len0);
     }
@@ -136,7 +136,7 @@ export class MapEngine {
      * @param {any[]} cities
      */
     set_city_ownership(cities) {
-        const ptr0 = passArrayJsValueToWasm0(cities, wasm.__wbindgen_malloc);
+        const ptr0 = passArrayJsValueToWasm0(cities, wasm.__wbindgen_export);
         const len0 = WASM_VECTOR_LEN;
         wasm.mapengine_set_city_ownership(this.__wbg_ptr, ptr0, len0);
     }
@@ -144,7 +144,7 @@ export class MapEngine {
      * @param {any[]} countries
      */
     set_countries(countries) {
-        const ptr0 = passArrayJsValueToWasm0(countries, wasm.__wbindgen_malloc);
+        const ptr0 = passArrayJsValueToWasm0(countries, wasm.__wbindgen_export);
         const len0 = WASM_VECTOR_LEN;
         wasm.mapengine_set_countries(this.__wbg_ptr, ptr0, len0);
     }
@@ -152,7 +152,7 @@ export class MapEngine {
      * @param {string} geojson_str
      */
     set_data(geojson_str) {
-        const ptr0 = passStringToWasm0(geojson_str, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const ptr0 = passStringToWasm0(geojson_str, wasm.__wbindgen_export, wasm.__wbindgen_export2);
         const len0 = WASM_VECTOR_LEN;
         wasm.mapengine_set_data(this.__wbg_ptr, ptr0, len0);
     }
@@ -163,7 +163,7 @@ export class MapEngine {
      */
     set_feature_colors(colors, beat_selected) {
         const val2 = +beat_selected;
-        const ptr0 = passArrayJsValueToWasm0(colors, wasm.__wbindgen_malloc);
+        const ptr0 = passArrayJsValueToWasm0(colors, wasm.__wbindgen_export);
         const len0 = WASM_VECTOR_LEN;
         wasm.mapengine_set_feature_colors(this.__wbg_ptr, ptr0, len0, val2);
     }
@@ -178,7 +178,7 @@ export class MapEngine {
      * @param {string} geojson_str
      */
     set_provinces_data(geojson_str) {
-        const ptr0 = passStringToWasm0(geojson_str, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const ptr0 = passStringToWasm0(geojson_str, wasm.__wbindgen_export, wasm.__wbindgen_export2);
         const len0 = WASM_VECTOR_LEN;
         wasm.mapengine_set_provinces_data(this.__wbg_ptr, ptr0, len0);
     }
@@ -188,7 +188,7 @@ export class MapEngine {
      */
     set_selected_country(iso, should_center) {
         const val2 = +should_center;
-        var ptr0 = isLikeNone(iso) ? 0 : passStringToWasm0(iso, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        var ptr0 = isLikeNone(iso) ? 0 : passStringToWasm0(iso, wasm.__wbindgen_export, wasm.__wbindgen_export2);
         var len0 = WASM_VECTOR_LEN;
         wasm.mapengine_set_selected_country(this.__wbg_ptr, ptr0, len0, val2);
     }
@@ -211,7 +211,7 @@ if (Symbol.dispose) MapEngine.prototype[Symbol.dispose] = MapEngine.prototype.fr
  * @param {string} provinces_geojson
  */
 export function append_provinces_chunk_on_map(provinces_geojson) {
-    const ptr0 = passStringToWasm0(provinces_geojson, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const ptr0 = passStringToWasm0(provinces_geojson, wasm.__wbindgen_export, wasm.__wbindgen_export2);
     const len0 = WASM_VECTOR_LEN;
     wasm.append_provinces_chunk_on_map(ptr0, len0);
 }
@@ -258,7 +258,7 @@ export function pan_map_by_on_map(delta_x, delta_y) {
  * @param {any[]} capitals
  */
 export function set_capitals_on_map(capitals) {
-    const ptr0 = passArrayJsValueToWasm0(capitals, wasm.__wbindgen_malloc);
+    const ptr0 = passArrayJsValueToWasm0(capitals, wasm.__wbindgen_export);
     const len0 = WASM_VECTOR_LEN;
     wasm.set_capitals_on_map(ptr0, len0);
 }
@@ -267,7 +267,7 @@ export function set_capitals_on_map(capitals) {
  * @param {any[]} cities
  */
 export function set_city_ownership_on_map(cities) {
-    const ptr0 = passArrayJsValueToWasm0(cities, wasm.__wbindgen_malloc);
+    const ptr0 = passArrayJsValueToWasm0(cities, wasm.__wbindgen_export);
     const len0 = WASM_VECTOR_LEN;
     wasm.set_city_ownership_on_map(ptr0, len0);
 }
@@ -278,7 +278,7 @@ export function set_city_ownership_on_map(cities) {
  */
 export function set_feature_colors_on_map(colors, beat_selected) {
     const val2 = +beat_selected;
-    const ptr0 = passArrayJsValueToWasm0(colors, wasm.__wbindgen_malloc);
+    const ptr0 = passArrayJsValueToWasm0(colors, wasm.__wbindgen_export);
     const len0 = WASM_VECTOR_LEN;
     wasm.set_feature_colors_on_map(ptr0, len0, val2);
 }
@@ -294,7 +294,7 @@ export function set_map_horizontal_wrap(enabled) {
  * @param {string} provinces_geojson
  */
 export function set_provinces_on_map(provinces_geojson) {
-    const ptr0 = passStringToWasm0(provinces_geojson, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const ptr0 = passStringToWasm0(provinces_geojson, wasm.__wbindgen_export, wasm.__wbindgen_export2);
     const len0 = WASM_VECTOR_LEN;
     wasm.set_provinces_on_map(ptr0, len0);
 }
@@ -305,7 +305,7 @@ export function set_provinces_on_map(provinces_geojson) {
  */
 export function set_selected_country_on_map(iso, should_center) {
     const val2 = +should_center;
-    const ptr0 = passStringToWasm0(iso, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const ptr0 = passStringToWasm0(iso, wasm.__wbindgen_export, wasm.__wbindgen_export2);
     const len0 = WASM_VECTOR_LEN;
     wasm.set_selected_country_on_map(ptr0, len0, val2);
 }
@@ -324,20 +324,27 @@ export function set_show_province_borders_on_map(show) {
  * @param {any} capitals_json
  */
 export function start_map_engine(canvas_id, world_text, countries_json, capitals_json) {
-    let ptr0, len0, ptr1, len1;
     try {
-        ptr0 = passStringToWasm0(canvas_id, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        len0 = WASM_VECTOR_LEN;
-        ptr1 = passStringToWasm0(world_text, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
-        len1 = WASM_VECTOR_LEN;
-    } catch (e) {
-        if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
-        if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
-        throw e;
-    }
-    const ret = wasm.start_map_engine(ptr0, len0, ptr1, len1, countries_json, capitals_json);
-    if (ret[1]) {
-        throw takeFromExternrefTable0(ret[0]);
+        const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passStringToWasm0(canvas_id, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(world_text, wasm.__wbindgen_export, wasm.__wbindgen_export2);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_export3(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_export3(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        wasm.start_map_engine(retptr, ptr0, len0, ptr1, len1, countries_json, capitals_json);
+        var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+        var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+        if (r1) {
+            throw takeFromExternrefTable0(r0);
+        }
+    } finally {
+        wasm.__wbindgen_add_to_stack_pointer(16);
     }
 }
 
@@ -358,7 +365,7 @@ function __wbg_get_imports() {
         },
         __wbg_String_8564e559799eccda: function(arg0, arg1) {
             const ret = String(arg1);
-            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
             const len1 = WASM_VECTOR_LEN;
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
@@ -370,7 +377,7 @@ function __wbg_get_imports() {
         },
         __wbg___wbindgen_debug_string_f249a2a76caa9a55: function(arg0, arg1) {
             const ret = debugString(arg1);
-            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
             const len1 = WASM_VECTOR_LEN;
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
@@ -413,7 +420,7 @@ function __wbg_get_imports() {
         __wbg___wbindgen_string_get_7ce8eee7fd327545: function(arg0, arg1) {
             const obj = arg1;
             const ret = typeof(obj) === 'string' ? obj : undefined;
-            var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            var ptr1 = isLikeNone(ret) ? 0 : passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
             var len1 = WASM_VECTOR_LEN;
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
@@ -487,7 +494,7 @@ function __wbg_get_imports() {
                 deferred0_1 = arg1;
                 console.error(getStringFromWasm0(arg0, arg1));
             } finally {
-                wasm.__wbindgen_free(deferred0_0, deferred0_1, 1);
+                wasm.__wbindgen_export3(deferred0_0, deferred0_1, 1);
             }
         },
         __wbg_error_9b95f63d905893d2: function(arg0, arg1) {
@@ -765,14 +772,14 @@ function __wbg_get_imports() {
         },
         __wbg_slice_984d22ab53865879: function(arg0, arg1) {
             const ret = arg1.slice();
-            const ptr1 = passArrayJsValueToWasm0(ret, wasm.__wbindgen_malloc);
+            const ptr1 = passArrayJsValueToWasm0(ret, wasm.__wbindgen_export);
             const len1 = WASM_VECTOR_LEN;
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
         },
         __wbg_stack_575c4e0918581b9c: function(arg0, arg1) {
             const ret = arg1.stack;
-            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
             const len1 = WASM_VECTOR_LEN;
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
@@ -807,7 +814,7 @@ function __wbg_get_imports() {
         },
         __wbg_userAgent_a20b4771d027eeaa: function() { return handleError(function (arg0, arg1) {
             const ret = arg1.userAgent;
-            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_export, wasm.__wbindgen_export2);
             const len1 = WASM_VECTOR_LEN;
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 1, len1, true);
             getDataViewMemory0().setInt32((arg0 >>> 0) + 4 * 0, ptr1, true);
@@ -817,18 +824,18 @@ function __wbg_get_imports() {
             return ret;
         },
         __wbindgen_generic_0000000000000001: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [F64], shim_idx: 26, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___f64______true_);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [F64], shim_idx: 6, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_173);
             return ret;
         },
         __wbindgen_generic_0000000000000002: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MouseEvent")], shim_idx: 23, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true_);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MouseEvent")], shim_idx: 3, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_170);
             return ret;
         },
         __wbindgen_generic_0000000000000003: function(arg0, arg1) {
-            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("WheelEvent")], shim_idx: 23, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__44);
+            // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("WheelEvent")], shim_idx: 3, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_170_44);
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0) {
@@ -866,16 +873,16 @@ function __wbg_get_imports() {
     };
 }
 
-function wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true_(arg0, arg1, arg2) {
-    wasm.wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true_(arg0, arg1, arg2);
+function __wasm_bindgen_func_elem_170(arg0, arg1, arg2) {
+    wasm.__wasm_bindgen_func_elem_170(arg0, arg1, arg2);
 }
 
-function wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__44(arg0, arg1, arg2) {
-    wasm.wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___web_sys_f8766af5db251e07___features__gen_MouseEvent__MouseEvent______true__44(arg0, arg1, arg2);
+function __wasm_bindgen_func_elem_170_44(arg0, arg1, arg2) {
+    wasm.__wasm_bindgen_func_elem_170_44(arg0, arg1, arg2);
 }
 
-function wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___f64______true_(arg0, arg1, arg2) {
-    wasm.wasm_bindgen_3c9eef736fb71b8c___convert__closures_____invoke___f64______true_(arg0, arg1, arg2);
+function __wasm_bindgen_func_elem_173(arg0, arg1, arg2) {
+    wasm.__wasm_bindgen_func_elem_173(arg0, arg1, arg2);
 }
 
 const MapEngineFinalization = (typeof FinalizationRegistry === 'undefined')
@@ -883,14 +890,14 @@ const MapEngineFinalization = (typeof FinalizationRegistry === 'undefined')
     : new FinalizationRegistry(ptr => wasm.__wbg_mapengine_free(ptr, 1));
 
 function addToExternrefTable0(obj) {
-    const idx = wasm.__externref_table_alloc();
+    const idx = wasm.__wbindgen_export5();
     wasm.__wbindgen_externrefs.set(idx, obj);
     return idx;
 }
 
 const CLOSURE_DTORS = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
-    : new FinalizationRegistry(state => wasm.__wbindgen_destroy_closure(state.a, state.b));
+    : new FinalizationRegistry(state => wasm.__wbindgen_export7(state.a, state.b));
 
 function debugString(val) {
     switch (typeof val) {
@@ -981,7 +988,7 @@ function handleError(f, args) {
         return f.apply(this, args);
     } catch (e) {
         const idx = addToExternrefTable0(e);
-        wasm.__wbindgen_exn_store(idx);
+        wasm.__wbindgen_export4(idx);
     }
 }
 
@@ -1008,7 +1015,7 @@ function makeMutClosure(arg0, arg1, f) {
     };
     real._wbg_cb_unref = () => {
         if (--state.cnt === 0) {
-            wasm.__wbindgen_destroy_closure(state.a, state.b);
+            wasm.__wbindgen_export7(state.a, state.b);
             state.a = 0;
             CLOSURE_DTORS.unregister(state);
         }
@@ -1066,7 +1073,7 @@ function passStringToWasm0(arg, malloc, realloc) {
 
 function takeFromExternrefTable0(idx) {
     const value = wasm.__wbindgen_externrefs.get(idx);
-    wasm.__externref_table_dealloc(idx);
+    wasm.__wbindgen_export8(idx);
     return value;
 }
 
