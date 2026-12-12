@@ -4,6 +4,7 @@ import {
   getCachedResponse,
   setCachedResponse,
   buildCachedApiResponse,
+  type CachedPayload,
 } from '@/lib/apiResponseCache';
 
 const CACHE_KEY = 'api_game_bootstrap_v2';
@@ -52,13 +53,40 @@ interface KebijakanSubsidiRow {
   demo_risk: string;
 }
 
+let bootstrapRefresh: Promise<CachedPayload> | null = null;
+
+function refreshBootstrap(): Promise<CachedPayload> {
+  if (!bootstrapRefresh) {
+    bootstrapRefresh = loadBootstrapPayload().finally(() => {
+      bootstrapRefresh = null;
+    });
+  }
+  return bootstrapRefresh;
+}
+
 export async function GET(request: Request) {
   try {
     const cached = getCachedResponse(CACHE_KEY, CACHE_TTL);
     if (cached) {
       return buildCachedApiResponse(request, cached);
     }
+    // Stale-while-revalidate sisi server: sajikan data lama, segarkan di latar belakang.
+    const stale = getCachedResponse(CACHE_KEY, Number.POSITIVE_INFINITY);
+    if (stale) {
+      void refreshBootstrap().catch((error: unknown) => console.error('game-bootstrap refresh failed:', error));
+      return buildCachedApiResponse(request, stale);
+    }
+    const payload = await refreshBootstrap();
+    return buildCachedApiResponse(request, payload);
+  } catch (error) {
+    console.error('Error in /api/game-bootstrap:', error);
+    const message = error instanceof Error ? error.message : 'Unknown database error';
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
 
+async function loadBootstrapPayload(): Promise<CachedPayload> {
+  {
     const [relations, embassies, tradeAgreements, buildingRows, subsidyPolicies] = await Promise.all([
       queryDb<RelationRow[]>(
         'SELECT country_id, country_slug, target_country_id, relation FROM database_hubungan_antar_negara ORDER BY country_id, target_country_id'
@@ -126,11 +154,6 @@ export async function GET(request: Request) {
       subsidyPolicies,
     };
 
-    const payload = await setCachedResponse(CACHE_KEY, bundle);
-    return buildCachedApiResponse(request, payload);
-  } catch (error) {
-    console.error('Error in /api/game-bootstrap:', error);
-    const message = error instanceof Error ? error.message : 'Unknown database error';
-    return NextResponse.json({ error: message }, { status: 500 });
+    return setCachedResponse(CACHE_KEY, bundle);
   }
 }
