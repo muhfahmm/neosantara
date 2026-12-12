@@ -221,6 +221,15 @@ export function Navbar({
 
     useEffect(() => {
         const updateMapZoom = () => {
+            const camera = (window as Window & {
+                __neosantara_map_camera?: { scale?: number };
+            }).__neosantara_map_camera;
+            const cameraScale = camera?.scale;
+            if (typeof cameraScale === 'number' && Number.isFinite(cameraScale)) {
+                setMapZoom(previous => Math.abs(previous - cameraScale) < 0.01 ? previous : cameraScale);
+                return;
+            }
+
             const wasmModule = wasmModuleRef.current ||
                 (window as Window & {
                     __neosantara_wasm?: FpsMonitorWasmModule;
@@ -232,20 +241,11 @@ export function Navbar({
                         const scale = stats.scale;
                         if (typeof scale === 'number' && Number.isFinite(scale)) {
                             setMapZoom(previous => Math.abs(previous - scale) < 0.01 ? previous : scale);
-                            return;
                         }
                     }
                 } catch (error) {
                     console.warn('Gagal membaca skala zoom peta dari WASM:', error);
                 }
-            }
-
-            const camera = (window as Window & {
-                __neosantara_map_camera?: { scale?: number };
-            }).__neosantara_map_camera;
-            const cameraScale = camera?.scale;
-            if (typeof cameraScale === 'number' && Number.isFinite(cameraScale)) {
-                setMapZoom(previous => Math.abs(previous - cameraScale) < 0.01 ? previous : cameraScale);
             }
         };
 
