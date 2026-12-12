@@ -121,7 +121,8 @@ import {
 import { convertBarakToSoldiers } from '../navigasi_menu/2_navigasi_bawah/6_pertahanan/4_armada/logic/1_barak_logic';
 import { fetchBuildingMetadata } from '@/lib/buildingMetadata';
 import { NEOSANTARA_ALL_BUILDING_KEYS } from '@/lib/buildingRegistryKeys';
-import { loadCountryProfileSummaries } from '@/lib/countryProfileSummaryRegistry';
+import { fetchAllCountriesData } from '@/lib/allCountriesCache';
+import { fetchClientJson, parseJsonInWorker } from '@/lib/clientJsonCache';
 import {
     hasActiveNationalization,
     syncNationalizationDiplomacyRelations,
@@ -138,6 +139,7 @@ import {
     clearActiveNpcCountrySimulationState,
     updateNpcCountrySimulationState,
     NPC_COUNTRY_SIMULATION_UPDATED_EVENT,
+    type CountryRecord,
 } from '@/app/logic/npc_country_simulation/npcCountrySimulation';
 import { setCurrentGameDateString } from '@/app/logic/gameSessionState';
 import {
@@ -856,11 +858,14 @@ let cityBoundaryCellsPromise: Promise<void> | null = null;
 function loadCityBoundaryCells(path: string): Promise<void> {
     if (!cityBoundaryCellsPromise) {
         const pending = fetch(path)
-            .then(res => {
+            .then(async res => {
                 if (!res.ok) {
                     throw new Error(`Failed to load city boundary data from ${path}: HTTP ${res.status}`);
                 }
-                return res.json();
+                const text = await res.text();
+                return text.length > 150_000
+                    ? parseJsonInWorker<unknown>(text)
+                    : JSON.parse(text) as unknown;
             })
             .then(data => {
                 if (data && typeof data === 'object') {
@@ -1560,12 +1565,40 @@ export default function MapPage() {
     }, [language, setCountryDetail]);
 
     useEffect(() => {
-        initCountryIsoFromDatabase().catch(err => console.error("Failed to init country ISO from DB:", err));
-        fetchBuildingMetadata()
-            .then(data => setMetadata(data || {}))
-            .catch(err => console.error("Failed to load metadata in MapPage:", err));
-        loadCountryProfileSummaries()
-            .catch(error => console.error('Failed to preload country profile summaries:', error));
+        const idleWindow = window as Window & {
+            requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+            cancelIdleCallback?: (id: number) => void;
+        };
+        let cancelled = false;
+        let idleCallbackId: number | null = null;
+        let timeoutId: number | null = null;
+        const loadSecondaryData = () => {
+            if (cancelled) return;
+            initCountryIsoFromDatabase().catch(err => console.error("Failed to init country ISO from DB:", err));
+            fetchBuildingMetadata()
+                .then(data => setMetadata(data || {}))
+                .catch(err => console.error("Failed to load metadata in MapPage:", err));
+        };
+        const scheduleLoad = () => {
+            if (idleWindow.requestIdleCallback) {
+                idleCallbackId = idleWindow.requestIdleCallback(() => {
+                    idleCallbackId = null;
+                    loadSecondaryData();
+                }, { timeout: 2000 });
+            } else {
+                timeoutId = window.setTimeout(() => {
+                    timeoutId = null;
+                    loadSecondaryData();
+                }, 250);
+            }
+        };
+        const frameId = window.requestAnimationFrame(scheduleLoad);
+        return () => {
+            cancelled = true;
+            window.cancelAnimationFrame(frameId);
+            if (idleCallbackId !== null) idleWindow.cancelIdleCallback?.(idleCallbackId);
+            if (timeoutId !== null) window.clearTimeout(timeoutId);
+        };
     }, []);
     const [playerNetBalanceAdjustment, setPlayerNetBalanceAdjustment] = useState<number>(0);
     const [isPaused, setIsPaused] = useState(true);
@@ -5137,15 +5170,9 @@ export default function MapPage() {
             let targetDetailData = resolveCountryDetail(detail.target, detail.targetCountryDetail);
             if (!attackerDetailData || !targetDetailData || detail.isPbbCoalition) {
                 try {
-                    const response = await fetch('/api/country-data?all=true');
-                    if (response.ok) {
-                        const data: unknown = await response.json();
-                        if (Array.isArray(data)) {
-                            countries = data;
-                            attackerDetailData = attackerDetailData || resolveCountryDetail(detail.attacker, detail.attackerCountryDetail);
-                            targetDetailData = targetDetailData || resolveCountryDetail(detail.target, detail.targetCountryDetail);
-                        }
-                    }
+                    countries = await fetchAllCountriesData();
+                    attackerDetailData = attackerDetailData || resolveCountryDetail(detail.attacker, detail.attackerCountryDetail);
+                    targetDetailData = targetDetailData || resolveCountryDetail(detail.target, detail.targetCountryDetail);
                 } catch (error) {
                     console.warn('[WarAnimation] Unable to load country military data from API', error);
                 }
@@ -5311,10 +5338,7 @@ export default function MapPage() {
             }
             if (!countries) {
                 try {
-                    const response = await fetch('/api/country-data?all=true');
-                    if (!response.ok) throw new Error(`Country data request failed with status ${response.status}.`);
-                    const data: unknown = await response.json();
-                    if (!Array.isArray(data)) throw new Error('Country data response was not a country list.');
+                    const data = await fetchAllCountriesData();
                     countries = data.filter((entry): entry is Record<string, unknown> => (
                         entry !== null && typeof entry === 'object' && !Array.isArray(entry)
                     ));
@@ -9007,17 +9031,6 @@ export default function MapPage() {
         return String.fromCodePoint(...codePoints);
     };
 
-    const loadDefaultPrices = async (countryName: string) => {
-        try {
-            const res = await fetch(`/api/price-data?country=${encodeURIComponent(countryName)}`);
-            const data = await res.json();
-            return data?.prices || null;
-        } catch (e) {
-            console.warn(`Failed to load default prices for ${countryName}:`, e);
-            return null;
-        }
-    };
-
     const religionCacheKey = (countrySlug: string) =>
         `neosantara_country_religion_${countrySlug.trim().toLowerCase()}`;
 
@@ -9040,8 +9053,9 @@ export default function MapPage() {
         if (!relPath) return;
 
         try {
-            const res = await fetch(`/api/country-data?path=${relPath}`);
-            const responseData = await res.json();
+            const responseData = await fetchClientJson<CountryRecord>(
+                `/api/country-data?path=${encodeURIComponent(relPath)}`
+            );
             if (requestId !== countryStatsRequestRef.current) return;
             const mergedData = applyNpcCountrySimulationState(responseData);
             const {
@@ -9061,8 +9075,6 @@ export default function MapPage() {
                 cacheDatabaseReligion(mergedData.country_slug, mergedData.religion);
             }
 
-            const defaultPricesPromise = loadDefaultPrices(countryName);
-
             const loadedCountryDetail = {
                 ...countryData,
                 country: countryName,
@@ -9075,7 +9087,7 @@ export default function MapPage() {
                 kepuasan: mergedData.kepuasan ?? 50,
                 harga: mergedData?.harga || {},
                 price_rice: mergedData?.harga?.harga_beras,
-                price_fuel: mergedData?.harga?.harga_bbm,
+                price_fuel: mergedData?.harga?.harga_minyak_goreng,
                 // Preserve satisfaction field if it exists
                 satisfaction: mergedData.satisfaction || {},
                 // Tax fields
@@ -9145,22 +9157,6 @@ export default function MapPage() {
                 icbm_consumed: Number(mergedData.icbm_consumed || 0),
             };
             setCountryDetail(loadedCountryDetail);
-
-            void defaultPricesPromise.then(defaultPrices => {
-                if (!defaultPrices || requestId !== countryStatsRequestRef.current) return;
-                setCountryDetail((previous: Record<string, unknown> | null) => {
-                    const activeCountry = String(
-                        previous?.country || previous?.nama_negara || ''
-                    ).trim().toLowerCase();
-                    if (!previous || activeCountry !== countryName.trim().toLowerCase()) return previous;
-                    return {
-                        ...previous,
-                        harga: defaultPrices,
-                        price_rice: defaultPrices.harga_beras ?? previous.price_rice,
-                        price_fuel: defaultPrices.harga_minyak_goreng ?? previous.price_fuel,
-                    };
-                });
-            });
         } catch (e) {
             console.error("Failed to load country data:", e);
         }
