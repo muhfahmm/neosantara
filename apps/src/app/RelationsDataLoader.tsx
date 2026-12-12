@@ -144,6 +144,8 @@ async function getClientCacheQuickly<T>(key: string): Promise<{ data: T; etag: s
   }
 }
 
+let bootstrapSessionLoad: Promise<void> | null = null;
+
 export default function RelationsDataLoader({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const hasStartedLoad = useRef(false);
@@ -153,7 +155,17 @@ export default function RelationsDataLoader({ children }: { children: React.Reac
 
     hasStartedLoad.current = true;
 
-    async function loadRelationData() {
+    function loadRelationData(): Promise<void> {
+      // Satu kali per sesi: pemuatan ulang akibat remount/perubahan rute memakai promise yang sama.
+      if (!bootstrapSessionLoad) {
+        bootstrapSessionLoad = runBootstrapLoad().then(ok => {
+          if (!ok) bootstrapSessionLoad = null;
+        });
+      }
+      return bootstrapSessionLoad;
+    }
+
+    async function runBootstrapLoad(): Promise<boolean> {
       try {
         const cached = await getClientCacheQuickly<BootstrapBundle>(BOOTSTRAP_CACHE_KEY);
         if (cached && cached.data) {
@@ -166,7 +178,7 @@ export default function RelationsDataLoader({ children }: { children: React.Reac
           }).catch(err => {
             console.warn('Background revalidation skipped:', err);
           });
-          return;
+          return true;
         }
 
         const { bundle, etag } = await fetchBootstrapBundle(null);
@@ -174,13 +186,46 @@ export default function RelationsDataLoader({ children }: { children: React.Reac
           applyBundleData(bundle);
           void setClientCache(BOOTSTRAP_CACHE_KEY, bundle, etag);
         }
+        return true;
       } catch (error) {
         hasStartedLoad.current = false;
         console.error('Failed to load database-backed game metadata:', error);
+        return false;
       }
     }
 
-    void loadRelationData();
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleCallbackId: number | null = null;
+    let timeoutId: number | null = null;
+    let loadStarted = false;
+    const startLoad = () => {
+      loadStarted = true;
+      void loadRelationData();
+    };
+    const scheduleLoad = () => {
+      if (idleWindow.requestIdleCallback) {
+        idleCallbackId = idleWindow.requestIdleCallback(() => {
+          idleCallbackId = null;
+          startLoad();
+        }, { timeout: 1500 });
+      } else {
+        timeoutId = window.setTimeout(() => {
+          timeoutId = null;
+          startLoad();
+        }, 250);
+      }
+    };
+    const frameId = window.requestAnimationFrame(scheduleLoad);
+
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      if (idleCallbackId !== null) idleWindow.cancelIdleCallback?.(idleCallbackId);
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+      if (!loadStarted) hasStartedLoad.current = false;
+    };
   }, [pathname]);
 
   return children;
