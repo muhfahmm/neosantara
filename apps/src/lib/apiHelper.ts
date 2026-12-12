@@ -1,5 +1,26 @@
 import { handleLocalMasterDataRequest } from './localMasterData';
 
+interface CachedApiResponse {
+  response: Response;
+  expiresAt: number;
+}
+
+const API_RESPONSE_TTL_MS = 2 * 60 * 1000;
+const apiResponseCache = new Map<string, CachedApiResponse>();
+const apiResponseInFlight = new Map<string, Promise<Response>>();
+
+function isCacheableApiRequest(url: URL, method: string): boolean {
+  if (method !== 'GET' || url.searchParams.has('force')) return false;
+  if (url.pathname === '/api/game-bootstrap' || url.pathname === '/api/building-metadata') return true;
+  if (url.pathname === '/api/country-data') {
+    return url.searchParams.has('summary') || url.searchParams.has('all') || url.searchParams.has('path');
+  }
+  return (
+    (url.pathname === '/api/sda-data' || url.pathname === '/api/price-data') &&
+    url.searchParams.has('country')
+  );
+}
+
 /**
  * Resolves API paths to absolute URLs when running inside Tauri Mobile WebView,
  * or returns relative paths when Next.js proxies API requests to the Rust service.
@@ -58,12 +79,34 @@ export function patchGlobalFetch() {
 
   const originalFetch = window.fetch;
   window.fetch = async function (input: RequestInfo | URL, init?: RequestInit) {
-    let urlString = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    const urlString = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
     const requestUrl = new URL(urlString, window.location.origin);
 
-    if (requestUrl.pathname.startsWith('/api/')) {
-      if (process.env.NEXT_PUBLIC_LOCAL_MASTER_DATA === '1') {
-        const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
+    const method = (init?.method ?? (input instanceof Request ? input.method : 'GET')).toUpperCase();
+    const requestHeaders = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
+    const requestCache = init?.cache ?? (input instanceof Request ? input.cache : 'default');
+    const isSessionCountryDatasetRequest =
+      method === 'GET' &&
+      requestUrl.pathname === '/api/country-data' &&
+      requestUrl.searchParams.get('all') === 'true' &&
+      !requestUrl.searchParams.has('force');
+    const canCache = isCacheableApiRequest(requestUrl, method) &&
+      (requestCache !== 'no-store' || isSessionCountryDatasetRequest) &&
+      !requestHeaders.has('if-none-match');
+    const cacheKey = requestUrl.href;
+
+    if (canCache) {
+      const cached = apiResponseCache.get(cacheKey);
+      if (cached && cached.expiresAt > Date.now()) return cached.response.clone();
+      if (cached) apiResponseCache.delete(cacheKey);
+
+      const pending = apiResponseInFlight.get(cacheKey);
+      if (pending) return (await pending).clone();
+    }
+
+    const request = (async () => {
+      if (requestUrl.pathname.startsWith('/api/')) {
+        if (process.env.NEXT_PUBLIC_LOCAL_MASTER_DATA === '1') {
         const localResponse = await handleLocalMasterDataRequest(
           `${requestUrl.pathname}${requestUrl.search}`,
           originalFetch,
@@ -72,17 +115,38 @@ export function patchGlobalFetch() {
         if (localResponse) return localResponse;
       }
 
-      if (urlString.startsWith('/api/') || urlString.startsWith('/api?')) {
-        const resolved = resolveApiUrl(urlString);
-        if (typeof input === 'string') {
-          input = resolved;
-        } else if (input instanceof URL) {
-          input = new URL(resolved);
-        } else {
-          input = new Request(resolved, input);
+        if (urlString.startsWith('/api/') || urlString.startsWith('/api?')) {
+          const resolved = resolveApiUrl(urlString);
+          if (typeof input === 'string') {
+            input = resolved;
+          } else if (input instanceof URL) {
+            input = new URL(resolved);
+          } else {
+            input = new Request(resolved, input);
+          }
         }
       }
+
+      return originalFetch.call(this, input, init);
+    })();
+
+    if (!canCache) return request;
+    apiResponseInFlight.set(cacheKey, request);
+    try {
+      const response = await request;
+      if (response.ok) {
+        apiResponseCache.set(cacheKey, {
+          response: response.clone(),
+          expiresAt: isSessionCountryDatasetRequest
+            ? Number.POSITIVE_INFINITY
+            : Date.now() + API_RESPONSE_TTL_MS,
+        });
+      }
+      return response.clone();
+    } finally {
+      if (apiResponseInFlight.get(cacheKey) === request) {
+        apiResponseInFlight.delete(cacheKey);
+      }
     }
-    return originalFetch.call(this, input, init);
   };
 }
