@@ -15,6 +15,24 @@ const CACHE_KEY_SUMMARY = 'api_country_data_summary';
 const CACHE_TTL = 120 * 1000;
 // Data level kabinet dibaca dari MySQL (database_level_kabinet table) via kabinetMap
 
+async function buildCountryDetailResponse(
+  request: Request,
+  country: Record<string, unknown>,
+  startedAt: number,
+): Promise<Response> {
+  const slug = normalizeKey(String(country.country_slug ?? country.__fileName ?? ''));
+  const cacheKey = `api_country_data_detail_${slug}`;
+  const cached = getCachedResponse(cacheKey, CACHE_TTL);
+  const payload = cached ?? await setCachedResponse(cacheKey, country);
+  const response = buildCachedApiResponse(
+    request,
+    payload,
+    'public, max-age=60, stale-while-revalidate=300',
+  );
+  response.headers.set('Server-Timing', `application;dur=${(performance.now() - startedAt).toFixed(1)}`);
+  return response;
+}
+
 const extractFileOrder = (fileName: string): number => {
   const match = fileName.match(/^(\d+)_/);
   return match ? parseInt(match[1], 10) : 9999;
@@ -490,6 +508,7 @@ async function loadAllCountriesFromMySQL(forceRefresh: boolean = false) {
 }
 
 export async function GET(request: Request) {
+  const startedAt = performance.now();
   const { searchParams } = new URL(request.url);
   const countryPath = searchParams.get('path');
   const requestAll = searchParams.get('all') === 'true';
@@ -550,10 +569,10 @@ export async function GET(request: Request) {
     const slugOnly = normalizeKey(baseName.replace(/^\d+_/, ''));
 
     if (cachedCountryMap.has(normInput)) {
-      return NextResponse.json(cachedCountryMap.get(normInput));
+      return buildCountryDetailResponse(request, cachedCountryMap.get(normInput), startedAt);
     }
     if (cachedCountryMap.has(slugOnly)) {
-      return NextResponse.json(cachedCountryMap.get(slugOnly));
+      return buildCountryDetailResponse(request, cachedCountryMap.get(slugOnly), startedAt);
     }
 
     const matched = allData.find((c) => {
@@ -577,7 +596,7 @@ export async function GET(request: Request) {
     if (matched) {
       cachedCountryMap.set(normInput, matched);
       if (slugOnly) cachedCountryMap.set(slugOnly, matched);
-      return NextResponse.json(matched);
+      return buildCountryDetailResponse(request, matched, startedAt);
     }
 
     return NextResponse.json({ error: 'Country not found', requestedPath: countryPath }, { status: 404 });
