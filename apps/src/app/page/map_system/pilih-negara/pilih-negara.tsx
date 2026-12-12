@@ -57,6 +57,7 @@ import { renderInstantMobileCanvasPreview } from '../rust_map_mobile';
 import { calculateCountryNetBalance, calculateGoldIncome, calculateTotalTaxIncome, calculateTotalMinistryCostPerDay } from '@/app/logic/economic_logic/treasuryUpdater';
 import { KEMENTERIAN, KEAMANAN, LAYANAN } from '@/app/logic/economic_logic/departments';
 import { clearActiveNpcCountrySimulationState } from '@/app/logic/npc_country_simulation/npcCountrySimulation';
+import { fetchClientJson } from '@/lib/clientJsonCache';
 
 // Type untuk SDA data per negara
 interface SDAData {
@@ -85,6 +86,31 @@ interface Country {
   color?: string;
   flag?: string;
   name_id?: string;
+}
+
+function getNestedTaxRate(country: Record<string, unknown>, taxKey: string): number | undefined {
+  const taxes = country.pajak;
+  if (typeof taxes !== 'object' || taxes === null) return undefined;
+  const tax = (taxes as Record<string, unknown>)[taxKey];
+  if (typeof tax !== 'object' || tax === null) return undefined;
+  const rate = (tax as Record<string, unknown>).tarif;
+  return typeof rate === 'number' ? rate : undefined;
+}
+
+function readSdaData(value: unknown): SDAData | null {
+  if (typeof value !== 'object' || value === null) return null;
+  const data = value as Record<string, unknown>;
+  return {
+    emas: Boolean(data.emas),
+    uranium: Boolean(data.uranium),
+    batu_bara: Boolean(data.batu_bara),
+    minyak_bumi: Boolean(data.minyak_bumi),
+    gas_alam: Boolean(data.gas_alam),
+    garam: Boolean(data.garam),
+    litium: Boolean(data.litium),
+    logam_tanah_jarang: Boolean(data.logam_tanah_jarang),
+    bijih_besi: Boolean(data.bijih_besi),
+  };
 }
 
 // === LOGIKA KALKULASI EKONOMI UNTUK NAVBAR (SAMA PERSIS DENGAN MODAL) ===
@@ -155,17 +181,6 @@ export default function PilihNegaraPage() {
 
   // Gunakan sdaData sebagai sumber ketersediaan SDA
   const getCurrentSDA = sdaData;
-
-  const loadDefaultPrices = async (countryName: string) => {
-    try {
-      const res = await fetch(`/api/price-data?country=${encodeURIComponent(countryName)}`);
-      const data = await res.json();
-      return data?.prices || null;
-    } catch (e) {
-      console.warn(`Failed to load default prices for ${countryName}:`, e);
-      return null;
-    }
-  };
 
   useEffect(() => {
     // Pastikan seluruh state NPC dan game simulasi sebelumnya dibersihkan saat kembali ke menu Pilih Negara
@@ -289,7 +304,7 @@ export default function PilihNegaraPage() {
       return;
     }
 
-    if (selected && hasInteracted) {
+    if (selected) {
       let cancelled = false;
       const countryKey = selected.country.toLowerCase();
 
@@ -305,34 +320,35 @@ export default function PilihNegaraPage() {
           ([name]) => name.toLowerCase() === key
         )?.[1];
 
-        const promise = Promise.all([
-          relPath ? fetch(`/api/country-data?path=${relPath}`).then(r => r.json()).catch(() => null) : Promise.resolve(null),
-          loadDefaultPrices(countryName),
-          fetch(`/api/sda-data?country=${encodeURIComponent(countryName)}`).then(r => r.ok ? r.json() : null).catch(() => null)
-        ])
-          .then(([resData, defaultPrices, sdaRes]) => {
-            const detail = resData && !resData.error
+        const promise = (relPath
+          ? fetchClientJson<Record<string, unknown>>(
+              `/api/country-data?path=${relPath}`,
+            ).then(resData => {
+              const sda = readSdaData(resData.sda);
+              const prices = typeof resData.harga === 'object' && resData.harga !== null
+                ? resData.harga as Record<string, unknown>
+                : {};
+              const detail = !('error' in resData)
               ? {
                   ...resData,
-                  ppn: resData.pajak?.ppn?.tarif,
-                  corporate: resData.pajak?.korporasi?.tarif,
-                  income_tax: resData.pajak?.penghasilan?.tarif,
-                  cigarette_tax: resData.pajak?.bea_cukai?.tarif,
-                  environment_tax: resData.pajak?.lingkungan?.tarif,
-                  harga: defaultPrices || resData?.harga || {},
-                  price_rice: defaultPrices?.harga_beras ?? resData?.harga?.harga_beras,
-                  price_fuel: defaultPrices?.harga_minyak_goreng ?? resData?.harga?.harga_bbm,
+                  ppn: getNestedTaxRate(resData, 'ppn'),
+                  corporate: getNestedTaxRate(resData, 'korporasi'),
+                  income_tax: getNestedTaxRate(resData, 'penghasilan'),
+                  cigarette_tax: getNestedTaxRate(resData, 'bea_cukai'),
+                  environment_tax: getNestedTaxRate(resData, 'lingkungan'),
+                  harga: prices,
+                  price_rice: prices.harga_beras,
+                  price_fuel: prices.harga_minyak_goreng,
                   un_vote: resData.un_vote,
                   reputation: resData.reputasi_diplomatik,
                   kepuasan: resData.kepuasan ?? 50,
                 }
               : null;
-            const result = { detail, sda: sdaRes };
-            if (detail) {
-              countryPreviewCache.set(key, result);
-            }
-            return result;
-          })
+              const result = { detail, sda };
+              if (detail) countryPreviewCache.set(key, result);
+              return result;
+            })
+          : Promise.resolve({ detail: null, sda: null }))
           .finally(() => {
             countryPreviewInFlight.delete(key);
           });
@@ -341,45 +357,39 @@ export default function PilihNegaraPage() {
         return promise;
       };
 
+      router.prefetch(`/page/map_system?country=${encodeURIComponent(selected.country)}`);
       const cached = countryPreviewCache.get(countryKey);
-      if (cached) {
-        setSdaData(cached.sda);
-        setCountryDetail(cached.detail);
-      } else {
-        void fetchCountryPreview(selected.country)
-          .then(({ detail, sda }) => {
-            if (cancelled) return;
-            setSdaData(sda);
-            setCountryDetail(detail);
-          })
-          .catch((e) => {
-            if (cancelled) return;
-            console.error('Failed to load country data directly:', e);
-            setCountryDetail(null);
-          });
-      }
-
-      // Prefetch negara sebelum dan sesudahnya di background agar tombol Next/Prev instan
-      if (filteredCountries.length > 1) {
-        const nextItem = filteredCountries[(currentIndex + 1) % filteredCountries.length];
-        const prevItem = filteredCountries[(currentIndex - 1 + filteredCountries.length) % filteredCountries.length];
-        if (nextItem) void fetchCountryPreview(nextItem.country);
-        if (prevItem && prevItem.country !== nextItem?.country) void fetchCountryPreview(prevItem.country);
-      }
-
-      if (wasmModule) {
-        try {
-          wasmModule.set_selected_country_on_map(selected.iso, true);
-        } catch (e) {
-          console.error('Failed to sync selection to map:', e);
-        }
-      }
+      const debounceTimer = window.setTimeout(() => {
+        const previewPromise = cached
+          ? Promise.resolve(cached)
+          : fetchCountryPreview(selected.country);
+        void previewPromise.then(({ detail, sda }) => {
+          if (cancelled || !hasInteracted) return;
+          setSdaData(sda);
+          setCountryDetail(detail);
+        }).catch((e) => {
+          if (cancelled) return;
+          console.error('Failed to load country data directly:', e);
+          setCountryDetail(null);
+        });
+      }, 250);
 
       return () => {
         cancelled = true;
+        window.clearTimeout(debounceTimer);
       };
     }
-  }, [currentIndex, hasInteracted, filteredCountries, wasmModule]);
+  }, [currentIndex, hasInteracted, filteredCountries, router]);
+
+  useEffect(() => {
+    const selected = filteredCountries[currentIndex];
+    if (!hasInteracted || !selected || !wasmModule) return;
+    try {
+      wasmModule.set_selected_country_on_map(selected.iso, true);
+    } catch (e) {
+      console.error('Failed to sync selection to map:', e);
+    }
+  }, [currentIndex, filteredCountries, hasInteracted, wasmModule]);
 
   const nextCountry = () => {
     if (filteredCountries.length === 0) return;
@@ -905,7 +915,6 @@ export default function PilihNegaraPage() {
             onClick={() => {
               const currentCountry = filteredCountries[currentIndex];
               if (!hasInteracted || !currentCountry) return;
-
               if (typeof window !== 'undefined') {
                 gameStateStorage.removeItem('dailyRewardData');
                 gameStateStorage.removeItem('presiden_simulator_mission_completions');
