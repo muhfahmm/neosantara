@@ -1,13 +1,14 @@
 import { applyNpcCountrySimulationStates } from '@/app/logic/npc_country_simulation/npcCountrySimulation';
+import { fetchClientJson } from './clientJsonCache';
 
 let allCountriesPromise: Promise<any[]> | null = null;
 let allCountriesCache: any[] | null = null;
 
 async function doFetchAllCountries(): Promise<any[]> {
   try {
-    const res = await fetch('/api/country-data?all=true');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const data = await fetchClientJson<unknown[]>('/api/country-data?all=true', {
+      parseOffMainThread: true,
+    });
     if (Array.isArray(data)) {
       allCountriesCache = data;
       return data;
