@@ -1,4 +1,5 @@
 import initializeWasm, {
+  compute_diplomacy_route_frame,
   great_circle_distance_km,
   project_map_point,
   project_route_geometry,
@@ -47,6 +48,10 @@ export function initializeRouteMathRust(): Promise<void> {
 
 export function isRouteMathRustReady(): boolean {
   return ready;
+}
+
+if (typeof window !== 'undefined') {
+  void initializeRouteMathRust();
 }
 
 export function projectMapPointRust(
@@ -165,5 +170,55 @@ export function greatCircleDistanceKmRust(
   return ready
     ? great_circle_distance_km(originLat, originLng, targetLat, targetLng)
     : null;
+}
+
+export function computeDiplomacyRouteFrameRust(
+  originLat: number,
+  originLng: number,
+  targetLat: number,
+  targetLng: number,
+  rectLeft: number,
+  rectTop: number,
+  rectWidth: number,
+  rectHeight: number,
+  canvasWidth: number,
+  canvasHeight: number,
+  scale: number,
+  offsetX: number,
+  offsetY: number,
+  worldCssWidth: number,
+  viewWidth: number,
+  viewHeight: number,
+  curvature: number,
+  progress: number,
+  nowMs: number,
+  isPanning: boolean,
+  outBuf: Float64Array,
+): boolean {
+  if (!ready || outBuf.length < 26) return false;
+  compute_diplomacy_route_frame(
+    originLat,
+    originLng,
+    targetLat,
+    targetLng,
+    rectLeft,
+    rectTop,
+    rectWidth,
+    rectHeight,
+    canvasWidth,
+    canvasHeight,
+    scale,
+    offsetX,
+    offsetY,
+    worldCssWidth,
+    viewWidth,
+    viewHeight,
+    curvature,
+    progress,
+    nowMs,
+    isPanning,
+    outBuf,
+  );
+  return true;
 }
 
