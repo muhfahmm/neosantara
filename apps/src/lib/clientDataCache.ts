@@ -34,7 +34,7 @@ function openDatabase(): Promise<IDBDatabase | null> {
   });
 }
 
-export async function getClientCache<T>(key: string): Promise<{ data: T; etag: string | null } | null> {
+export async function getClientCache<T>(key: string): Promise<{ data: T; etag: string | null; timestamp: number } | null> {
   const db = await openDatabase();
   if (!db) return null;
 
@@ -46,7 +46,7 @@ export async function getClientCache<T>(key: string): Promise<{ data: T; etag: s
       req.onsuccess = () => {
         const entry = req.result as CacheEntry<T> | undefined;
         if (entry && entry.data) {
-          resolve({ data: entry.data, etag: entry.etag });
+          resolve({ data: entry.data, etag: entry.etag, timestamp: entry.timestamp });
         } else {
           resolve(null);
         }
