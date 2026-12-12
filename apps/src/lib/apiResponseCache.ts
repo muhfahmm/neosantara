@@ -1,11 +1,8 @@
-import { brotliCompress, constants as zlibConstants, gzip } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { getCorsHeaders } from './cors';
 
 export interface CachedPayload {
   rawBuffer: Buffer;
-  gzipBuffer: Buffer;
-  brBuffer: Buffer;
   etag: string;
   contentType: string;
   timestamp: number;
@@ -14,36 +11,8 @@ export interface CachedPayload {
 const memoryStore = new Map<string, CachedPayload>();
 const pendingPayloads = new Map<string, Promise<CachedPayload>>();
 
-function compressGzip(buffer: Buffer): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    gzip(buffer, { level: 6 }, (error, compressed) => {
-      if (error) {
-        reject(error);
-        return;
-      }
-      resolve(compressed);
-    });
-  });
-}
-
-function compressBrotli(buffer: Buffer): Promise<Buffer> {
-  return new Promise((resolve, reject) => {
-    brotliCompress(
-      buffer,
-      { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 } },
-      (error, compressed) => {
-        if (error) {
-          reject(error);
-          return;
-        }
-        resolve(compressed);
-      }
-    );
-  });
-}
-
 /**
- * Creates pre-serialized, pre-compressed buffers and generates ETag.
+ * Creates a pre-serialized payload and generates its ETag.
  */
 export async function setCachedResponse<T>(
   key: string,
@@ -60,15 +29,8 @@ export async function setCachedResponse<T>(
     const hash = createHash('md5').update(rawBuffer).digest('base64url').slice(0, 16);
     const etag = `W/"${hash}-${rawBuffer.length}"`;
 
-    const [gzipBuffer, brBuffer] = await Promise.all([
-      compressGzip(rawBuffer),
-      compressBrotli(rawBuffer),
-    ]);
-
     const payload: CachedPayload = {
       rawBuffer,
-      gzipBuffer,
-      brBuffer,
       etag,
       contentType,
       timestamp: Date.now(),
@@ -106,7 +68,7 @@ export function invalidateCache(key?: string): void {
 }
 
 /**
- * Builds HTTP Response with proper 304 Not Modified, Content-Encoding, CORS, and Cache-Control.
+ * Builds an uncompressed response so Next.js can apply the negotiated encoding.
  */
 export function buildCachedApiResponse(
   request: Request,
@@ -127,19 +89,16 @@ export function buildCachedApiResponse(
     });
   }
 
-  const body: Buffer = payload.rawBuffer;
   const headers = new Headers({
     'Content-Type': payload.contentType,
     'ETag': payload.etag,
     'Cache-Control': cacheControl,
     'Access-Control-Expose-Headers': 'ETag',
     ...corsHeaders,
-    'Vary': 'Accept-Encoding, Origin',
+    'Vary': 'Origin',
   });
 
-  headers.set('Content-Length', body.byteLength.toString());
-
-  return new Response(body as unknown as BodyInit, {
+  return new Response(payload.rawBuffer as unknown as BodyInit, {
     status: 200,
     headers,
   });
