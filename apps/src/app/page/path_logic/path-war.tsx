@@ -255,13 +255,13 @@ export function getMapCanvasTransform(): MapCanvasTransform | null {
 
   const isPanningActive = Boolean((window as any).neosantara_map_pan_active);
   const nowTs = performance.now();
-  if (!cachedRect || cachedRectEl !== canvasEl || isPanningActive || nowTs - cachedRectAt > 100) {
+  // Hindari forced synchronous layout (getBoundingClientRect) saat panning berlangsung; resize window sudah mereset cachedRect.
+  if (!cachedRect || cachedRectEl !== canvasEl || (!isPanningActive && nowTs - cachedRectAt > 1000)) {
     cachedRect = canvasEl.getBoundingClientRect();
     cachedRectAt = nowTs;
     cachedRectEl = canvasEl;
   }
   const rect = cachedRect;
-  const ctx = canvasEl.getContext('2d');
 
   let scale = 1;
   let offsetX = 0;
@@ -272,11 +272,14 @@ export function getMapCanvasTransform(): MapCanvasTransform | null {
     scale = hookCam.scale;
     offsetX = hookCam.offsetX;
     offsetY = hookCam.offsetY;
-  } else if (ctx && typeof ctx.getTransform === 'function') {
-    const matrix = ctx.getTransform();
-    scale = matrix.a || 1;
-    offsetX = matrix.e || 0;
-    offsetY = matrix.f || 0;
+  } else {
+    const ctx = canvasEl.getContext('2d');
+    if (ctx && typeof ctx.getTransform === 'function') {
+      const matrix = ctx.getTransform();
+      scale = matrix.a || 1;
+      offsetX = matrix.e || 0;
+      offsetY = matrix.f || 0;
+    }
   }
 
   const canvasWidth = canvasEl.width || rect.width || 1000;
@@ -355,12 +358,12 @@ export function getMapRouteGeometry(
     const key = `${originLat},${originLng},${targetLat},${targetLng},${routeCurvature},${t.scale},${t.offsetX},${t.offsetY},${t.rect.left},${t.rect.top},${t.rect.width},${t.rect.height},${window.innerWidth}`;
     const hit = routeMemo.get(key);
     if (hit) return hit;
-    const val = computeMapRouteGeometry(originLat, originLng, targetLat, targetLng, routeCurvature);
+    const val = computeMapRouteGeometry(originLat, originLng, targetLat, targetLng, routeCurvature, t);
     if (routeMemo.size > 64) routeMemo.clear();
     routeMemo.set(key, val);
     return val;
   }
-  return computeMapRouteGeometry(originLat, originLng, targetLat, targetLng, routeCurvature);
+  return computeMapRouteGeometry(originLat, originLng, targetLat, targetLng, routeCurvature, t);
 }
 
 function computeMapRouteGeometry(
@@ -368,9 +371,10 @@ function computeMapRouteGeometry(
   originLng: number,
   targetLat: number,
   targetLng: number,
-  routeCurvature = 0.18
+  routeCurvature = 0.18,
+  existingTransform?: MapCanvasTransform | null
 ): MapRouteGeometry {
-  const transform = getMapCanvasTransform();
+  const transform = existingTransform !== undefined ? existingTransform : getMapCanvasTransform();
   if (!transform) {
     const start = { x: 0, y: 0 };
     const end = { x: 0, y: 0 };
