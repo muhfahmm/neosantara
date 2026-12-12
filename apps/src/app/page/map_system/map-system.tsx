@@ -95,11 +95,9 @@ import { buildCapitalPoint, getCapitalCoord } from '../path_logic/path-war';
 import {
     doesRouteArriveBefore,
     estimateTravelTime,
-    getTravelArrivalDateString,
     getSimulationDayPosition,
     MAX_TRAVEL_DAYS,
 } from '../path_logic/time_logic';
-import { dispatchAidDeliveryPath } from '../path_logic/path-helper';
 import {
     applyWarLossesToUserArmada,
     restoreCommittedArmyDeployment,
@@ -141,26 +139,6 @@ import {
     NPC_COUNTRY_SIMULATION_UPDATED_EVENT,
 } from '@/app/logic/npc_country_simulation/npcCountrySimulation';
 import { setCurrentGameDateString } from '@/app/logic/gameSessionState';
-import { AUTO_AID_CONFIG, type AutoAidType } from '@/app/logic/aidConfig';
-import {
-    createAutoAidOffer,
-    deferAutoAidPlan,
-    ensureAnnualAidPlans,
-    ensureSituationalAidPlans,
-    getAidReasonKey,
-    getAidTypeKey,
-    countActiveAutoAidDeliveries,
-    hasAutoAidQuota,
-    isAutoAidCoolingDown,
-    isAutoAidDonorEligible,
-    listDueAutoAidPlans,
-    markAutoAidPlanCancelled,
-    markAutoAidPlanSent,
-    parseAutoAidScheduleState,
-    seededRandom,
-    type AutoAidDonor,
-    type AutoAidSituationInput,
-} from '@/app/logic/autoAidLogic';
 import {
     captureGameSaveStorage,
     clearPendingGameSave,
@@ -196,7 +174,6 @@ const TopRightGiftIcon = dynamic(() => import('../menus/reward/rewardModals'), {
 const TopRightNewsIcon = dynamic(() => import('../menus/news/newsModals'), { ssr: false });
 import {
     acknowledgeAiNews,
-    buatBeritaEventAI,
     clearPendingAiNews,
     clearStoredAiNews,
     takePendingAiNews,
@@ -1375,55 +1352,6 @@ function setMilitaryAttackRelation(
     }
 }
 
-interface AutoAidArrivalDetail {
-    id: string;
-    senderCountry: string;
-    aidType: AutoAidType;
-    aidReason?: string;
-    amount: number;
-}
-
-function createAutoAidArrivalNotification(
-    detail: AutoAidArrivalDetail,
-    date: string,
-): NotificationMessage {
-    const titleKey = 'side_inbox.dynamicNotifications.autoAidDelivery.title';
-    const senderKey = 'side_inbox.dynamicNotifications.aidDelivery.sender';
-    const messageKey = 'side_inbox.dynamicNotifications.autoAidDelivery.message';
-    const senderParams = { country: detail.senderCountry };
-    const typeKey = getAidTypeKey(detail.aidType);
-    const reasonKey = detail.aidReason || getAidReasonKey('yearly');
-    const messageParams = {
-        country: detail.senderCountry,
-        amount: detail.amount,
-        type: getDefaultInboxText(typeKey),
-        unit: 'NEO',
-        reason: getDefaultInboxText(reasonKey),
-    };
-    return {
-        id: `auto-aid-arrived-${detail.id}`,
-        title: getDefaultInboxText(titleKey),
-        titleKey,
-        sender: getDefaultInboxText(senderKey, senderParams),
-        senderKey,
-        senderParams,
-        message: getDefaultInboxText(messageKey, messageParams),
-        messageKey,
-        messageParams,
-        messageParamKeys: { type: typeKey, reason: reasonKey },
-        timestamp: date,
-        type: 'peringkat',
-        value: 0,
-        isRead: false,
-        priority: 'critical',
-    };
-}
-
-function isAutoAidType(value: unknown): value is AutoAidType {
-    return value === 'economic' || value === 'food' || value === 'medical' ||
-        value === 'military' || value === 'energy';
-}
-
 function getMarketProducers(
     countries: readonly Record<string, unknown>[],
     metadata: Record<string, unknown>,
@@ -1534,29 +1462,18 @@ export default function MapPage() {
                 amount?: number;
                 senderCountry?: string;
                 aidType?: string;
-                aidReason?: string;
-                automaticAid?: boolean;
                 attackerCountry?: string;
             }>).detail;
-            if (detail?.aidType === 'military' && detail.automaticAid !== true) {
+            if (detail?.aidType === 'military') {
                 window.dispatchEvent(new CustomEvent('neosantara_military_aid_arrived', { detail }));
                 return;
             }
             const resourceKey = String(detail?.resourceKey || '');
             const amount = Number(detail?.amount) || 0;
-            const addsToTreasury = detail?.automaticAid === true || detail?.aidType === 'economic';
+            const addsToTreasury = detail?.aidType === 'economic';
             if (!detail?.id || (!resourceKey && !addsToTreasury) || amount < 5000) return;
             const aidId = detail.id;
 
-            const automaticNotification = detail.automaticAid && isAutoAidType(detail.aidType)
-                ? createAutoAidArrivalNotification({
-                    id: aidId,
-                    senderCountry: detail.senderCountry || 'Sekutu',
-                    aidType: detail.aidType,
-                    aidReason: detail.aidReason,
-                    amount,
-                }, new Date().toISOString().slice(0, 10))
-                : null;
             const titleKey = 'side_inbox.dynamicNotifications.aidDelivery.title';
             const senderKey = 'side_inbox.dynamicNotifications.aidDelivery.sender';
             const messageKey = 'side_inbox.dynamicNotifications.aidDelivery.message';
@@ -1604,7 +1521,7 @@ export default function MapPage() {
                     ...(addsToTreasury ? { anggaran: (Number(previous.anggaran) || 0) + amount } : { inventory }),
                     receivedAidDeliveryIds: [...receivedIds, aidId],
                     ongoingAidDeliveries: remainingDeliveries,
-                    pending_notifications: [automaticNotification || {
+                    pending_notifications: [{
                         id: `aid-arrived-${aidId}`,
                         title: getDefaultInboxText(titleKey),
                         titleKey,
@@ -1622,76 +1539,10 @@ export default function MapPage() {
                     }, ...(Array.isArray(previous.pending_notifications) ? previous.pending_notifications : [])],
                 };
             });
-            if (automaticNotification) {
-                window.dispatchEvent(new CustomEvent(
-                    'neosantara_auto_aid_notification',
-                    { detail: automaticNotification },
-                ));
-            }
         };
         window.addEventListener('neosantara_aid_arrived', handleAidArrival);
         return () => window.removeEventListener('neosantara_aid_arrived', handleAidArrival);
     }, [language, setCountryDetail]);
-
-    useEffect(() => {
-        if (!countryDetail || typeof window === 'undefined') return;
-        const receivedIds = new Set([
-            ...(Array.isArray(countryDetail.receivedAidDeliveryIds)
-                ? countryDetail.receivedAidDeliveryIds.filter((id: unknown): id is string => typeof id === 'string')
-                : []),
-            ...(Array.isArray(countryDetail.receivedMilitaryAidIds)
-                ? countryDetail.receivedMilitaryAidIds.filter((id: unknown): id is string => typeof id === 'string')
-                : []),
-        ]);
-        const deliveries = Array.isArray(countryDetail.ongoingAidDeliveries)
-            ? countryDetail.ongoingAidDeliveries
-            : [];
-        const staleDeliveries = deliveries.filter((delivery: unknown) =>
-            typeof delivery === 'object' && delivery !== null &&
-            typeof (delivery as Record<string, unknown>).id === 'string' &&
-            receivedIds.has((delivery as Record<string, unknown>).id as string)
-        );
-        for (const delivery of deliveries) {
-            if (typeof delivery !== 'object' || delivery === null) continue;
-            const record = delivery as Record<string, unknown>;
-            if (
-                record.automaticAid !== true ||
-                typeof record.id !== 'string' ||
-                typeof record.senderCountry !== 'string' ||
-                typeof record.targetCountry !== 'string' ||
-                !isAutoAidType(record.aidType) ||
-                receivedIds.has(record.id)
-            ) continue;
-            const amount = Number(record.amount);
-            dispatchAidDeliveryPath({
-                pathId: record.id,
-                senderCountry: record.senderCountry,
-                targetCountry: record.targetCountry,
-                aidType: record.aidType,
-                aidReason: typeof record.aidReason === 'string' ? record.aidReason : undefined,
-                automaticAid: true,
-                attackerCountry: typeof record.attackerCountry === 'string' ? record.attackerCountry : undefined,
-                resourceKey: typeof record.resourceKey === 'string' ? record.resourceKey : undefined,
-                amount: Number.isFinite(amount) ? amount : undefined,
-            });
-        }
-        if (staleDeliveries.length > 0) {
-            const staleIds = new Set(staleDeliveries.map(
-                (delivery: unknown) => (delivery as Record<string, unknown>).id,
-            ));
-            setCountryDetail((previous: Record<string, unknown> | null) => {
-                if (!previous || !Array.isArray(previous.ongoingAidDeliveries)) return previous;
-                return {
-                    ...previous,
-                    ongoingAidDeliveries: previous.ongoingAidDeliveries.filter(
-                        (delivery: unknown) =>
-                            typeof delivery !== 'object' || delivery === null ||
-                            !staleIds.has((delivery as Record<string, unknown>).id),
-                    ),
-                };
-            });
-        }
-    }, [countryDetail, setCountryDetail]);
 
     useEffect(() => {
         initCountryIsoFromDatabase().catch(err => console.error("Failed to init country ISO from DB:", err));
@@ -1733,8 +1584,13 @@ export default function MapPage() {
     ].join('-');
     useNpcCountrySimulation(currentDate, countryDetail?.country_slug, metadata, isPaused);
 
+    const countryDetailLatestRef = useRef(countryDetail);
+    countryDetailLatestRef.current = countryDetail;
+    const hasCountryDetail = Boolean(countryDetail);
+
     useEffect(() => {
-        const country = String(countryDetail?.country || countryDetail?.nama || '').trim().toLowerCase();
+        const latestDetail = countryDetailLatestRef.current;
+        const country = String(latestDetail?.country || latestDetail?.nama || '').trim().toLowerCase();
         if (!country) return;
 
         const day = Math.floor(Date.UTC(
@@ -1743,32 +1599,70 @@ export default function MapPage() {
             currentDate.getDate(),
         ) / (24 * 60 * 60 * 1000));
         const previous = tradePriceProgressRef.current;
-        tradePriceProgressRef.current = { country, day };
-        if (!previous || previous.country !== country || day <= previous.day) return;
+        if (!previous || previous.country !== country) {
+            tradePriceProgressRef.current = { country, day };
+            return;
+        }
+        if (day <= previous.day) return;
 
-        const randomFactors = createDailyMarketPriceFactors(currentDate);
-        const npcSnapshot = getNpcCountrySimulationSnapshot();
-        const productionCountries = [
-            ...(npcSnapshot ? Object.values(npcSnapshot.countries) : []),
-            ...(countryDetail ? [countryDetail] : []),
-        ];
-        const globalProduction = calculateGlobalProduction(
-            productionCountries,
-            metadata,
-            Object.keys(COMMODITY_CLASS),
-        );
-        setCountryDetail((previousDetail: Record<string, unknown>) => (
-            advanceTradePriceHistoriesForSimulationDay(
-                previousDetail,
-                currentDate,
-                randomFactors,
-                globalProduction,
-            )
-        ));
-    }, [countryDetail, currentDate]);
+        let cancelled = false;
+        const applyTradePriceTick = () => {
+            if (cancelled) return;
+            if (
+                typeof window !== 'undefined' &&
+                Boolean((window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active)
+            ) {
+                return;
+            }
+            const curPrev = tradePriceProgressRef.current;
+            if (curPrev && curPrev.country === country && day <= curPrev.day) return;
+            tradePriceProgressRef.current = { country, day };
+
+            const detailSnap = countryDetailLatestRef.current;
+            const randomFactors = createDailyMarketPriceFactors(currentDate);
+            const npcSnapshot = getNpcCountrySimulationSnapshot();
+            const productionCountries = [
+                ...(npcSnapshot ? Object.values(npcSnapshot.countries) : []),
+                ...(detailSnap ? [detailSnap] : []),
+            ];
+            const globalProduction = calculateGlobalProduction(
+                productionCountries,
+                metadata,
+                Object.keys(COMMODITY_CLASS),
+            );
+            setCountryDetail((previousDetail: Record<string, unknown>) => (
+                advanceTradePriceHistoriesForSimulationDay(
+                    previousDetail,
+                    currentDate,
+                    randomFactors,
+                    globalProduction,
+                )
+            ));
+        };
+
+        if (
+            typeof window !== 'undefined' &&
+            Boolean((window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active)
+        ) {
+            window.addEventListener('neosantara:map-pan-ended', applyTradePriceTick, { once: true });
+            return () => {
+                cancelled = true;
+                window.removeEventListener('neosantara:map-pan-ended', applyTradePriceTick);
+            };
+        }
+
+        applyTradePriceTick();
+        return () => {
+            cancelled = true;
+        };
+    }, [currentDate, hasCountryDetail, metadata]);
 
     useEffect(() => {
         const refreshNpcCountryDetail = () => {
+            const latest = countryDetailLatestRef.current;
+            if (!latest) return;
+            const probe = applyNpcCountrySimulationState(latest);
+            if (probe === latest) return;
             setCountryDetail((previous: Record<string, unknown> | null) => {
                 if (!previous) return previous;
                 const updated = applyNpcCountrySimulationState(previous);
@@ -5680,17 +5574,6 @@ export default function MapPage() {
             return pruneNotificationHistory(result.length === next.length ? next : result);
         }));
     }, []);
-    useEffect(() => {
-        const handleAutoAidNotification = (event: Event) => {
-            const notification = (event as CustomEvent<NotificationMessage>).detail;
-            if (!notification || typeof notification.id !== 'string') return;
-            setNotifications(previous => previous.some(item => item.id === notification.id)
-                ? previous
-                : [notification, ...previous]);
-        };
-        window.addEventListener('neosantara_auto_aid_notification', handleAutoAidNotification);
-        return () => window.removeEventListener('neosantara_auto_aid_notification', handleAutoAidNotification);
-    }, [setNotifications]);
     const handleRequestAllyDefense = useCallback((notification: NotificationMessage) => {
         const attackNotification = notification as NotificationMessage & {
             tradeType?: string;
@@ -5782,9 +5665,6 @@ export default function MapPage() {
             const detail = (event as CustomEvent<
                 Pick<AllyDefenseDeployment, 'id' | 'senderCountry' | 'targetCountry' | 'attackerCountry'> & {
                     aidType?: string;
-                    aidReason?: string;
-                    automaticAid?: boolean;
-                    amount?: number;
                 }
             >).detail;
             if (
@@ -5796,15 +5676,7 @@ export default function MapPage() {
             ) return;
 
             const arrivalDate = simulationDateString || new Date().toISOString().slice(0, 10);
-            const arrival = detail.automaticAid && isAutoAidType(detail.aidType)
-                ? createAutoAidArrivalNotification({
-                    id: detail.id,
-                    senderCountry: detail.senderCountry,
-                    aidType: detail.aidType,
-                    aidReason: detail.aidReason,
-                    amount: Number(detail.amount) || 0,
-                }, arrivalDate)
-                : createAllyDefenseArrivalNotification(detail, arrivalDate);
+            const arrival = createAllyDefenseArrivalNotification(detail, arrivalDate);
             setCountryDetail((previous: Record<string, unknown> | null) => {
                 if (!previous) return previous;
                 const receivedIds = Array.isArray(previous.receivedMilitaryAidIds)
@@ -5840,7 +5712,7 @@ export default function MapPage() {
             });
             setNotifications(previous => previous.some(item => item.id === arrival.id)
                 ? previous
-                : [detail.automaticAid ? { ...arrival, priority: 'critical' } : arrival, ...previous]);
+                : [arrival, ...previous]);
         };
 
         window.addEventListener('neosantara_military_aid_arrived', handleMilitaryAidArrival);
@@ -8086,240 +7958,6 @@ export default function MapPage() {
                 nextTempatUmumNotificationDate = currentDateStr;
             }
 
-            const npcSimulationCountries = getNpcCountrySimulationSnapshot()?.countries || {};
-            const currentPlayerEmbassies: unknown[] = Array.isArray(countryDetail.embassies)
-                ? countryDetail.embassies
-                : [];
-            const removedPlayerEmbassies: string[] = Array.isArray(countryDetail.removedEmbassies)
-                ? countryDetail.removedEmbassies.filter((country: unknown): country is string => typeof country === 'string')
-                : [];
-            const playerHasActiveEmbassy = (partnerCountry: string): boolean => {
-                if (removedPlayerEmbassies.some(country => areSameWarCountry(country, partnerCountry))) return false;
-                const hasCustomEmbassy = currentPlayerEmbassies.some(embassy => {
-                    if (typeof embassy === 'string') return areSameWarCountry(embassy, partnerCountry);
-                    if (typeof embassy !== 'object' || embassy === null) return false;
-                    const record = embassy as Record<string, unknown>;
-                    const name = record.mitra ?? record.nama_negara;
-                    const status = record.status;
-                    return typeof name === 'string' &&
-                        areSameWarCountry(name, partnerCountry) &&
-                        (typeof status !== 'string' || status.toLowerCase() === 'aktif');
-                });
-                return hasCustomEmbassy ||
-                    getEmbassiesForCountry(userCountryName).some(country => areSameWarCountry(country, partnerCountry)) ||
-                    getEmbassiesForCountry(partnerCountry).some(country => areSameWarCountry(country, userCountryName));
-            };
-            const autoAidDonors: AutoAidDonor[] = COUNTRIES_DATA
-                .filter(country => country.country.trim() && !areSameWarCountry(country.country, userCountryName))
-                .map(country => {
-                    const slug = resolveCountrySlug({ country: country.country }, country.country);
-                    const simulationCountry = npcSimulationCountries[slug] || {};
-                    const budget = Number(
-                        simulationCountry.anggaran ??
-                        simulationCountry.kas_negara ??
-                        simulationCountry.kas ??
-                        0
-                    );
-                    return {
-                        slug,
-                        name: country.country,
-                        hasEmbassy: playerHasActiveEmbassy(country.country),
-                        relation: getRelationValue(userCountryName, country.country, currentDateStr),
-                        embargoWithPlayer:
-                            isCountryUnderEconomicEmbargo(userCountryName) ||
-                            isCountryUnderEconomicEmbargo(country.country),
-                        economicCrisis: simulationCountry.economic_crisis_active === true || budget < 0,
-                        budget,
-                    };
-                });
-            const currentYear = currentDate.getFullYear();
-            const aidSeedSalt = `${AUTO_AID_CONFIG.seedSalt}:${userCountryName}:${String(
-                countryDetail.game_start_date || countryDetail.game_start_year || '',
-            )}`;
-            let autoAidState = parseAutoAidScheduleState(
-                countryDetail.autoAidSchedule,
-                currentYear,
-            );
-            autoAidState = ensureAnnualAidPlans(
-                autoAidState,
-                autoAidDonors,
-                currentDateStr,
-                String(countryDetail.game_start_date || `${countryDetail.game_start_year || currentYear}-01-01`),
-                aidSeedSalt,
-            );
-
-            const autoAidSituations: AutoAidSituationInput[] = [];
-            const addActiveAidSituations = (
-                values: unknown,
-                type: 'disaster' | 'pandemic',
-            ) => {
-                if (!Array.isArray(values)) return;
-                for (const value of values) {
-                    if (typeof value !== 'object' || value === null) continue;
-                    const id = (value as Record<string, unknown>).id;
-                    if (typeof id === 'string' && id) {
-                        autoAidSituations.push({ id: `${type}:${id}`, type });
-                    }
-                }
-            };
-            addActiveAidSituations(countryDetail.active_disaster_effects, 'disaster');
-            addActiveAidSituations(countryDetail.active_outbreaks, 'pandemic');
-            if (pendingDisasterEffect && typeof pendingDisasterEffect.id === 'string') {
-                autoAidSituations.push({ id: `disaster:${pendingDisasterEffect.id}`, type: 'disaster' });
-            }
-            if (pendingOutbreakEffect && typeof pendingOutbreakEffect.id === 'string') {
-                autoAidSituations.push({ id: `pandemic:${pendingOutbreakEffect.id}`, type: 'pandemic' });
-            }
-            if (countryDetail.economic_crisis_active === true || Number(countryDetail.anggaran) < 0) {
-                autoAidSituations.push({
-                    id: `economic-crisis:${Number(countryDetail.economic_crisis_event_count) || currentDateStr}`,
-                    type: 'economicCrisis',
-                });
-            }
-            const playerAtWar = COUNTRIES_DATA.some(country =>
-                country.country.trim() && isBilateralWarWithCountry(country.country)
-            );
-            if (playerAtWar && !autoAidState.warActive) {
-                autoAidSituations.push({ id: `war-start:${currentDateStr}`, type: 'war' });
-            }
-            autoAidState = {
-                ...autoAidState,
-                warActive: playerAtWar,
-            };
-            autoAidState = ensureSituationalAidPlans(
-                autoAidState,
-                autoAidDonors,
-                autoAidSituations,
-                currentDateStr,
-                aidSeedSalt,
-            );
-
-            const playerNeeds = {
-                food: weightedFoodCoverage < 0.95,
-                medical: calculateKesehatanScore(countryDetail) < 70,
-                energy: totalElectricityProd < totalElectricityCons,
-            };
-            const playerAtWarWith = COUNTRIES_DATA.find(country =>
-                country.country.trim() && isBilateralWarWithCountry(country.country)
-            )?.country;
-            const autoAidDeliveries: Array<Record<string, unknown>> = [];
-            const existingAidDeliveries = Array.isArray(countryDetail.ongoingAidDeliveries)
-                ? countryDetail.ongoingAidDeliveries
-                : [];
-            const receivedAutoAidIds = Array.isArray(countryDetail.receivedAidDeliveryIds)
-                ? countryDetail.receivedAidDeliveryIds.filter((id: unknown): id is string => typeof id === 'string')
-                : [];
-            let activeAutoAidDeliveries = countActiveAutoAidDeliveries(
-                existingAidDeliveries,
-                receivedAutoAidIds,
-            );
-            for (const plan of listDueAutoAidPlans(autoAidState, currentDateStr)) {
-                if (activeAutoAidDeliveries >= AUTO_AID_CONFIG.maxConcurrentDeliveries) {
-                    autoAidState = deferAutoAidPlan(autoAidState, plan, currentDateStr);
-                    continue;
-                }
-                const donor = autoAidDonors.find(candidate => candidate.slug === plan.countrySlug);
-                if (!donor) {
-                    autoAidState = markAutoAidPlanCancelled(autoAidState, plan);
-                    continue;
-                }
-                if (
-                    !isAutoAidDonorEligible(donor) ||
-                    isAutoAidCoolingDown(autoAidState, donor.slug, currentDateStr) ||
-                    !hasAutoAidQuota(autoAidState, currentDateStr)
-                ) {
-                    autoAidState = AUTO_AID_CONFIG.retryBlockedSchedule
-                        ? deferAutoAidPlan(autoAidState, plan, currentDateStr)
-                        : markAutoAidPlanCancelled(autoAidState, plan);
-                    continue;
-                }
-                const offer = createAutoAidOffer(
-                    donor,
-                    playerNeeds,
-                    plan.id,
-                    playerAtWar,
-                );
-                if (!offer) {
-                    autoAidState = markAutoAidPlanCancelled(autoAidState, plan);
-                    continue;
-                }
-                const route = estimateTravelTime(donor.name, userCountryName, {
-                    diplomacyKind: 'aid-delivery',
-                });
-                const arrivalDate = route
-                    ? getTravelArrivalDateString(currentDate, route.days)
-                    : null;
-                if (!route || !arrivalDate) {
-                    console.error('[AutoAid] Unable to estimate an aid route.', {
-                        senderCountry: donor.name,
-                        targetCountry: userCountryName,
-                        planId: plan.id,
-                    });
-                    continue;
-                }
-                const attackerCountry = offer.type === 'military' ? playerAtWarWith : undefined;
-                if (offer.type === 'military' && !attackerCountry) {
-                    autoAidState = deferAutoAidPlan(autoAidState, plan, currentDateStr);
-                    continue;
-                }
-
-                const stockKey = 'anggaran';
-                const previousStock = donor.budget;
-                const updated = updateNpcCountrySimulationState(donor.slug, {
-                    [stockKey]: Math.max(0, previousStock - offer.amount),
-                });
-                if (!updated) {
-                    console.error('[AutoAid] Unable to deduct aid from the donor country.', {
-                        senderCountry: donor.name,
-                        planId: plan.id,
-                        stockKey,
-                    });
-                    continue;
-                }
-                const dispatched = dispatchAidDeliveryPath({
-                    pathId: plan.id,
-                    senderCountry: donor.name,
-                    targetCountry: userCountryName,
-                    amount: offer.amount,
-                    aidType: offer.type,
-                    aidReason: getAidReasonKey(plan.reason),
-                    automaticAid: true,
-                    attackerCountry,
-                });
-                if (!dispatched) {
-                    updateNpcCountrySimulationState(donor.slug, { [stockKey]: previousStock });
-                    continue;
-                }
-
-                const relationBonus = 2 + Math.floor(seededRandom(`${plan.id}:relation`)() * 4);
-                setRelationModifier(donor.name, userCountryName, relationBonus);
-                window.dispatchEvent(new CustomEvent('country_relations_updated'));
-                autoAidState = markAutoAidPlanSent(autoAidState, plan, currentDateStr, offer);
-                autoAidDeliveries.push({
-                    id: plan.id,
-                    senderCountry: donor.name,
-                    targetCountry: userCountryName,
-                    amount: offer.amount,
-                    aidType: offer.type,
-                    aidReason: getAidReasonKey(plan.reason),
-                    automaticAid: true,
-                    attackerCountry,
-                    endDate: arrivalDate,
-                    durationDays: route.days,
-                });
-                activeAutoAidDeliveries += 1;
-                const aidTypeLabel = getDefaultInboxText(getAidTypeKey(offer.type));
-                const reasonLabel = getDefaultInboxText(getAidReasonKey(plan.reason));
-                terbitkanBeritaAI(buatBeritaEventAI(
-                    donor.name,
-                    'Bantuan Otomatis',
-                    `mengirim ${offer.amount.toLocaleString('id-ID')} NEO ${aidTypeLabel} kepada ${userCountryName}. Alasan: ${reasonLabel}.`,
-                    'diplomasi',
-                    currentDateStr,
-                    donor.slug,
-                ));
-            }
-
             // Pisahkan notifikasi critical (bantuan sekutu, diserang, sanksi) agar tidak tersaring generator cap
             const criticalNotifs = newNotifsToAdd.filter(n =>
                 n && (n.priority === 'critical' || n.tradeType === 'bantuan_sekutu' || n.tradeType === 'diserang')
@@ -8465,11 +8103,6 @@ export default function MapPage() {
                     const id = (delivery as Record<string, unknown>).id;
                     if (typeof id === 'string') aidDeliveriesById.set(id, delivery);
                 }
-                for (const delivery of autoAidDeliveries) {
-                    const id = delivery.id;
-                    if (typeof id === 'string') aidDeliveriesById.set(id, delivery);
-                }
-
                 const nextState = {
                     ...prev,
                     jumlah_penduduk: nextPop,
@@ -8488,7 +8121,6 @@ export default function MapPage() {
                     last_notified_hunian_date: nextHunianNotificationDate,
                     last_notified_pangan_date: nextPanganNotificationDate,
                     last_notified_tempat_umum_date: nextTempatUmumNotificationDate,
-                    autoAidSchedule: autoAidState,
                     ongoingAidDeliveries: Array.from(aidDeliveriesById.values()),
                     ...(diplomaticOfferStateForSave
                         ? { diplomaticOfferState: diplomaticOfferStateForSave }
@@ -8642,6 +8274,7 @@ export default function MapPage() {
     const mapFeatureColorSyncRef = useRef<() => void>(() => {});
     const hasInitRef = useRef(false);
     const wheelIdleTimerRef = useRef<NodeJS.Timeout | null>(null);
+    const panEndGraceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const isTimeControllerHoveredRef = useRef(false);
     const playerDailyTickInFlightRef = useRef(false);
     const playerDailyTickRerunRef = useRef(false);
@@ -8683,7 +8316,7 @@ export default function MapPage() {
             dateCommitTimerRef.current = null;
         }
 
-        const commit = () => {
+        const commit = (wasDeferred: boolean) => {
             dateCommitTimerRef.current = null;
             if (!pendingDateRef.current) return;
             const pendingDate = pendingDateRef.current;
@@ -8692,11 +8325,30 @@ export default function MapPage() {
             const pendingTiming = pendingDateTimingRef.current;
             if (pendingTiming?.dateKey === dateKey) {
                 pendingTiming.commitStartedAt = performance.now();
+                if (wasDeferred) {
+                    pendingTiming.source = 'date-commit';
+                }
             }
             startTransition(() => setCurrentDate(pendingDate));
         };
 
-        commit();
+        const isPanOrHoverActive =
+            !force &&
+            typeof window !== 'undefined' &&
+            (Boolean((window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active) ||
+                isTimeControllerHoveredRef.current);
+
+        if (isPanOrHoverActive) {
+            // Tunda commit React state selama user sedang menggeser/zoom peta agar main thread 100% fokus ke 60fps rendering canvas;
+            // teks tanggal & progress bar di HUD tetap jalan real-time via DOM ref.
+            dateCommitTimerRef.current = setTimeout(() => {
+                dateCommitTimerRef.current = null;
+                schedulePendingDateCommit(false);
+            }, 180);
+            return;
+        }
+
+        commit(false);
     }, []);
 
     useEffect(() => {
@@ -10017,6 +9669,8 @@ export default function MapPage() {
             }
         }
 
+        if (!countryDetail) return;
+
         const resourceKeys = [
             "pembangkit_listrik_tenaga_nuklir", "pembangkit_listrik_tenaga_air", "pembangkit_listrik_tenaga_surya",
             "pembangkit_listrik_tenaga_uap", "pembangkit_listrik_tenaga_gas", "pembangkit_listrik_tenaga_angin",
@@ -10926,27 +10580,39 @@ export default function MapPage() {
     useEffect(() => {
         if (!countryDetail || !metadata || Object.keys(metadata).length === 0) return;
 
-        if (!countryDetail.satisfaction_sector_baseline) {
+        const runKepuasanSync = () => {
+            const detail = countryDetailLatestRef.current;
+            if (!detail) return;
+            if (!detail.satisfaction_sector_baseline) {
+                setCountryDetail((prev: any) => {
+                    if (!prev || prev.satisfaction_sector_baseline) return prev;
+                    return {
+                        ...prev,
+                        satisfaction_sector_baseline: createSatisfactionSectorBaseline(prev, metadata),
+                    };
+                });
+                return;
+            }
+
+            const newKepuasan = calculateKepuasan(detail, metadata);
+            const currentKepuasan = detail?.kepuasan ?? 50;
+            if (Math.abs(currentKepuasan - newKepuasan) < 0.1) return;
+
             setCountryDetail((prev: any) => {
-                if (!prev || prev.satisfaction_sector_baseline) return prev;
-                return {
-                    ...prev,
-                    satisfaction_sector_baseline: createSatisfactionSectorBaseline(prev, metadata),
-                };
+                if (!prev) return prev;
+                return { ...prev, kepuasan: newKepuasan };
             });
-            return;
+        };
+
+        if (
+            typeof window !== 'undefined' &&
+            Boolean((window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active)
+        ) {
+            window.addEventListener('neosantara:map-pan-ended', runKepuasanSync, { once: true });
+            return () => window.removeEventListener('neosantara:map-pan-ended', runKepuasanSync);
         }
 
-        const newKepuasan = calculateKepuasan(countryDetail, metadata);
-
-        // Hanya update jika berubah signifikan (> 0.1) untuk mencegah infinite loop
-        const currentKepuasan = countryDetail?.kepuasan ?? 50;
-        if (Math.abs(currentKepuasan - newKepuasan) < 0.1) return;
-
-        setCountryDetail((prev: any) => {
-            if (!prev) return prev;
-            return { ...prev, kepuasan: newKepuasan };
-        });
+        runKepuasanSync();
     }, [countryDetail, metadata]);
 
     // ─── Auto-refresh kesejahteraan di navbar ────────────────────────────────
@@ -10954,26 +10620,39 @@ export default function MapPage() {
     useEffect(() => {
         if (!countryDetail || !metadata || Object.keys(metadata).length === 0) return;
 
-        const kesejahteraanResult = calculateKesejahteraan(
-            countryDetail,
-            metadata,
-            countryDetail?.kesejahteraan
-        );
+        const runKesejahteraanSync = () => {
+            const detail = countryDetailLatestRef.current;
+            if (!detail) return;
+            const kesejahteraanResult = calculateKesejahteraan(
+                detail,
+                metadata,
+                detail?.kesejahteraan
+            );
 
-        // Hanya update jika berubah signifikan (> 1 poin) untuk mencegah infinite loop
-        const currentKesejahteraan = countryDetail?.kesejahteraan ?? 50;
-        if (Math.abs(currentKesejahteraan - kesejahteraanResult.overallScore) < 1) return;
+            const currentKesejahteraan = detail?.kesejahteraan ?? 50;
+            if (Math.abs(currentKesejahteraan - kesejahteraanResult.overallScore) < 1) return;
 
-        setCountryDetail((prev: any) => {
-            if (!prev) return prev;
-            return {
-                ...prev,
-                kesejahteraan: kesejahteraanResult.overallScore,
-                kesejahteraanTrend: kesejahteraanResult.trend,
-            };
-        });
+            setCountryDetail((prev: any) => {
+                if (!prev) return prev;
+                return {
+                    ...prev,
+                    kesejahteraan: kesejahteraanResult.overallScore,
+                    kesejahteraanTrend: kesejahteraanResult.trend,
+                };
+            });
 
-        setKesejahteraan(kesejahteraanResult.overallScore);
+            setKesejahteraan(kesejahteraanResult.overallScore);
+        };
+
+        if (
+            typeof window !== 'undefined' &&
+            Boolean((window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active)
+        ) {
+            window.addEventListener('neosantara:map-pan-ended', runKesejahteraanSync, { once: true });
+            return () => window.removeEventListener('neosantara:map-pan-ended', runKesejahteraanSync);
+        }
+
+        runKesejahteraanSync();
     }, [countryDetail, metadata]);
 
     const handleRestart = async () => {
@@ -11622,43 +11301,49 @@ export default function MapPage() {
                             color,
                             country: countryForAlias(key),
                         }));
-                    const countryOverrideColors = new Map<string, string>();
-                    validOverrides.forEach(({ country, color }) => {
-                        if (country) countryOverrideColors.set(normalizeCountryKey(country.iso), color);
+                    // Pre-index O(1) lookup table instead of scanning COUNTRIES_DATA (195x) per GeoJSON feature (4,500x)
+                    const directOverrideLookup = new Map<string, string>();
+                    validOverrides.forEach(({ alias, country, color }) => {
+                        if (alias) directOverrideLookup.set(alias, color);
+                        if (country) {
+                            const cIso = normalizeCountryKey(country.iso);
+                            const cName = normalizeCountryKey(country.country);
+                            if (cIso) directOverrideLookup.set(cIso, color);
+                            if (cName) directOverrideLookup.set(cName, color);
+                        }
                     });
 
                     const getFeatureOverrideColor = (feature: { properties?: Record<string, unknown> }) => {
                         const properties = feature?.properties;
-                        if (!properties || validOverrides.length === 0) return null;
-                        const featureIsoKeys = [
+                        if (!properties || directOverrideLookup.size === 0) return null;
+                        for (const rawVal of [
                             properties.ISO_A2_EH,
                             properties.ISO_A2,
-                        ].map(value => {
-                            const iso = typeof value === 'string' ? value.trim() : '';
-                            const parts = iso.split('-');
-                            const suffix = parts[parts.length - 1] || iso;
-                            return normalizeCountryKey(suffix);
-                        }).filter(Boolean);
-                        const featureKeys = new Set([
-                            properties.ISO_A2, properties.ISO_A2_EH, properties.ISO_A3, properties.ISO_A3_EH,
-                            `iso_${properties.ISO_A2 || properties.ISO_A2_EH || ''}`,
-                            `iso_${properties.ISO_A3 || properties.ISO_A3_EH || ''}`,
-                            properties.NAME, properties.ADMIN, properties.NAME_LONG, properties.GEOUNIT,
-                            properties.NAME_ID, properties.NAME_EN, properties.NAME_IND
-                        ].filter((key): key is string => typeof key === 'string' && key.length > 0)
-                            .map(normalizeCountryKey));
-                        const featureCountry = COUNTRIES_DATA.find(country => {
-                            const countryIso = normalizeCountryKey(country.iso);
-                            const countryName = normalizeCountryKey(country.country);
-                            return featureIsoKeys.includes(countryIso) ||
-                                featureKeys.has(countryIso) ||
-                                featureKeys.has(countryName);
-                        });
-                        if (featureCountry) {
-                            const countryColor = countryOverrideColors.get(normalizeCountryKey(featureCountry.iso));
-                            if (countryColor) return countryColor;
+                            properties.ISO_A3,
+                            properties.ISO_A3_EH,
+                            properties.NAME,
+                            properties.ADMIN,
+                            properties.NAME_LONG,
+                            properties.GEOUNIT,
+                            properties.NAME_ID,
+                            properties.NAME_EN,
+                            properties.NAME_IND,
+                        ]) {
+                            if (typeof rawVal !== 'string' || rawVal.length === 0) continue;
+                            const trimmed = rawVal.trim();
+                            const normFull = normalizeCountryKey(trimmed);
+                            const hitFull = directOverrideLookup.get(normFull);
+                            if (hitFull) return hitFull;
+                            const hitIsoPrefixed = directOverrideLookup.get(`iso${normFull}`);
+                            if (hitIsoPrefixed) return hitIsoPrefixed;
+                            if (trimmed.includes('-')) {
+                                const parts = trimmed.split('-');
+                                const suffix = normalizeCountryKey(parts[parts.length - 1] || trimmed);
+                                const hitSuffix = directOverrideLookup.get(suffix);
+                                if (hitSuffix) return hitSuffix;
+                            }
                         }
-                        return validOverrides.find(({ alias }) => featureKeys.has(alias))?.color ?? null;
+                        return null;
                     };
 
                     let colors: Array<string | null>;
@@ -11736,7 +11421,7 @@ export default function MapPage() {
                                         };
                                         if (!(window as any).__neosantara_cam_notify) {
                                             (window as any).__neosantara_cam_notify = true;
-                                            queueMicrotask(() => {
+                                            requestAnimationFrame(() => {
                                                 (window as any).__neosantara_cam_notify = false;
                                                 window.dispatchEvent(new Event('neosantara_map_camera'));
                                             });
@@ -12081,30 +11766,50 @@ export default function MapPage() {
     }, []);
 
     const handleMapGestureStart = useCallback(() => {
-        window.dispatchEvent(new Event('neosantara:map-pan-started'));
-        (window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active = true;
+        if (panEndGraceTimerRef.current !== null) {
+            clearTimeout(panEndGraceTimerRef.current);
+            panEndGraceTimerRef.current = null;
+        }
+        if (!(window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active) {
+            window.dispatchEvent(new Event('neosantara:map-pan-started'));
+            (window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active = true;
+        }
         markMapInteraction();
         isMapFocusedRef.current = false;
     }, [markMapInteraction]);
 
     const handleMapGestureEnd = useCallback(() => {
-        signalMapPanEnded();
         lastMapInteractionAtRef.current = Date.now();
-        schedulePendingDateCommit();
+        if (panEndGraceTimerRef.current !== null) {
+            clearTimeout(panEndGraceTimerRef.current);
+        }
+        // Beri grace window 200ms antar-flick agar geseran berturut-turut (drag -> lepas sebentar -> drag lagi)
+        // tidak langsung dipotong oleh commit simulasi harian tepat saat flick berikutnya dimulai.
+        panEndGraceTimerRef.current = setTimeout(() => {
+            panEndGraceTimerRef.current = null;
+            signalMapPanEnded();
+            schedulePendingDateCommit();
+        }, 200);
     }, [schedulePendingDateCommit, signalMapPanEnded]);
 
     const handleCanvasWheel = useCallback(() => {
-        window.dispatchEvent(new Event('neosantara:map-pan-started'));
+        if (panEndGraceTimerRef.current !== null) {
+            clearTimeout(panEndGraceTimerRef.current);
+            panEndGraceTimerRef.current = null;
+        }
+        if (!(window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active) {
+            window.dispatchEvent(new Event('neosantara:map-pan-started'));
+            (window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active = true;
+        }
         markMapInteraction();
-        (window as Window & { neosantara_map_pan_active?: boolean }).neosantara_map_pan_active = true;
         if (wheelIdleTimerRef.current !== null) {
             clearTimeout(wheelIdleTimerRef.current);
         }
         wheelIdleTimerRef.current = setTimeout(() => {
             wheelIdleTimerRef.current = null;
             signalMapPanEnded();
-        }, 150);
-        schedulePendingDateCommit();
+            schedulePendingDateCommit();
+        }, 200);
     }, [markMapInteraction, schedulePendingDateCommit, signalMapPanEnded]);
 
     const handleCanvasContextMenu = useCallback((event: React.MouseEvent<HTMLCanvasElement>) => {
