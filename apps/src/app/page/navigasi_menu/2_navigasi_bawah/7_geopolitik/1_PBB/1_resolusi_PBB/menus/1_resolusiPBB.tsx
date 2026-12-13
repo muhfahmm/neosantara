@@ -519,10 +519,10 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
       : { supportersCount: 1, opponentsCount: 0, abstainCount: 0 };
 
     const targetName = isWarBan
-      ? 'Seluruh Dunia (Global)'
+      ? pbb('resolution.globalTarget')
       : isProductionBan
-        ? `Larangan Produksi Global: ${selectedProductName || 'Produk'}`
-        : selectedTarget?.name || 'Target';
+        ? pbb('resolution.globalProductionBanTarget', { product: selectedProductName || pbb('resolution.productFallback') })
+        : selectedTarget?.name || pbb('common.target');
 
     const targetIso = isWarBan
       ? 'un'
@@ -542,10 +542,10 @@ export default function ResolusiPBB({ selectedCountry, countryDetail, setCountry
       },
       type: selectedType,
       label: isProductionBan && selectedProductName
-        ? `${activeAction?.label || 'Larangan Produksi'}: ${selectedProductName}`
-        : activeAction?.label || 'Resolusi PBB',
+        ? `${activeAction?.label || pbb('resolution.productionBan')}: ${selectedProductName}`
+        : activeAction?.label || pbb('resolution.defaultResolutionLabel'),
       desc: isProductionBan && selectedProductName
-        ? `Produksi ${selectedProductName} dihentikan selama periode yang dipilih.`
+        ? pbb('resolution.productionBanSelectedDesc', { product: selectedProductName })
         : activeAction?.desc || '',
       duration: selectedDuration,
       productKey: selectedProductKey || undefined,

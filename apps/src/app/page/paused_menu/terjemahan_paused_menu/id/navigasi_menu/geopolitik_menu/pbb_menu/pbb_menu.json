@@ -80,7 +80,12 @@
     "targetPlaceholder": "-- Pilih Negara --",
     "voteClosed": "Voting Ditutup:",
     "yourVote": "Suara Anda:",
-    "activeAgenda": "Daftar Resolusi Sedang Dibahas ({count})"
+    "activeAgenda": "Daftar Resolusi Sedang Dibahas ({count})",
+    "globalTarget": "Seluruh Dunia (Global)",
+    "globalProductionBanTarget": "Larangan Produksi Global: {product}",
+    "productFallback": "Produk",
+    "defaultResolutionLabel": "Resolusi PBB",
+    "productionBanSelectedDesc": "Produksi {product} dihentikan selama periode yang dipilih."
   },
   "council": {
     "actionMilitary": "Invasi Militer",

@@ -1351,7 +1351,27 @@
         "scheduledTitle": "Perubahan Agama Dijadwalkan: {from} {to}",
         "message": "Pemerintah mengubah status agama resmi negara dari {from} menjadi {to}. Keputusan ini memicu dinamika sosial di tengah masyarakat.",
         "scheduledMessage": "Perubahan agama dari {from} menjadi {to} dijadwalkan selesai pada {completionDate}. Perubahan akan berlaku setelah tanggal tersebut.",
-        "sender": "Kementerian Agama & Kebudayaan Nasional"
+        "sender": "Kementerian Agama & Kebudayaan Nasional",
+        "eventChains": {
+          "atheism_1_msg": "Demonstrasi besar digelar di depan masjid & gereja utama.",
+          "atheism_1_eff": "-10% Stabilitas",
+          "atheism_2_msg": "Tokoh-tokoh agama nasional menuntut referendum keagamaan.",
+          "atheism_2_eff": "-5% Approval",
+          "atheism_3_msg": "Hubungan diplomatik dengan negara-negara religius memburuk.",
+          "atheism_3_eff": "-15 Diplomasi",
+          "atheism_islam_1_msg": "Kebangkitan kegiatan keagamaan dan sosial di seluruh negeri.",
+          "atheism_islam_1_eff": "+10% Kepuasan",
+          "atheism_islam_2_msg": "Pembangunan pusat studi dan tempat ibadah baru berlangsung masif.",
+          "atheism_islam_2_eff": "+5% Pembangunan",
+          "atheism_islam_3_msg": "Investasi dan hibah dari negara-negara Timur Tengah mengalir.",
+          "atheism_islam_3_eff": "+15% Modal",
+          "atheism_catholic_1_msg": "Kebangkitan spiritual dan aksi kemanusiaan keagamaan.",
+          "atheism_catholic_1_eff": "+10% Kepuasan",
+          "atheism_catholic_2_msg": "Pembangunan sarana ibadah dan pendidikan agama masif.",
+          "atheism_catholic_2_eff": "+5% Pembangunan",
+          "atheism_catholic_3_msg": "Kerja sama erat dengan Vatikan dan lembaga donor Eropa.",
+          "atheism_catholic_3_eff": "+10 Diplomasi"
+        }
       },
       "ideology": {
         "title": " Perubahan Ideologi Negara: {from} {to}",

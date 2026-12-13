@@ -65,21 +65,21 @@ const RELIGION_MATRIX: Record<string, { mood: 'protes' | 'senang' | 'campuran' |
  },
 };
 
-const RELIGION_EVENT_CHAIN_MAP: Record<string, ReligionEventChainItem[]> = {
+const RELIGION_EVENT_CHAIN_KEY_MAP: Record<string, Array<{ delayDays: number; msgKey: string; effKey: string }>> = {
  'Ateisme': [
- { delayDays: 7, message: 'Demonstrasi besar digelar di depan masjid & gereja utama.', effect: '-10% Stabilitas' },
- { delayDays: 7, message: 'Tokoh-tokoh agama nasional menuntut referendum keagamaan.', effect: '-5% Approval' },
- { delayDays: 7, message: 'Hubungan diplomatik dengan negara-negara religius memburuk.', effect: '-15 Diplomasi' },
+ { delayDays: 7, msgKey: 'atheism_1_msg', effKey: 'atheism_1_eff' },
+ { delayDays: 7, msgKey: 'atheism_2_msg', effKey: 'atheism_2_eff' },
+ { delayDays: 7, msgKey: 'atheism_3_msg', effKey: 'atheism_3_eff' },
  ],
  'Ateisme->Islam': [
- { delayDays: 7, message: 'Kebangkitan kegiatan keagamaan dan sosial di seluruh negeri.', effect: '+10% Kepuasan' },
- { delayDays: 7, message: 'Pembangunan pusat studi dan tempat ibadah baru berlangsung masif.', effect: '+5% Pembangunan' },
- { delayDays: 7, message: 'Investasi dan hibah dari negara-negara Timur Tengah mengalir.', effect: '+15% Modal' },
+ { delayDays: 7, msgKey: 'atheism_islam_1_msg', effKey: 'atheism_islam_1_eff' },
+ { delayDays: 7, msgKey: 'atheism_islam_2_msg', effKey: 'atheism_islam_2_eff' },
+ { delayDays: 7, msgKey: 'atheism_islam_3_msg', effKey: 'atheism_islam_3_eff' },
  ],
  'Ateisme->Katolik': [
- { delayDays: 7, message: 'Kebangkitan spiritual dan aksi kemanusiaan keagamaan.', effect: '+10% Kepuasan' },
- { delayDays: 7, message: 'Pembangunan sarana ibadah dan pendidikan agama masif.', effect: '+5% Pembangunan' },
- { delayDays: 7, message: 'Kerja sama erat dengan Vatikan dan lembaga donor Eropa.', effect: '+10 Diplomasi' },
+ { delayDays: 7, msgKey: 'atheism_catholic_1_msg', effKey: 'atheism_catholic_1_eff' },
+ { delayDays: 7, msgKey: 'atheism_catholic_2_msg', effKey: 'atheism_catholic_2_eff' },
+ { delayDays: 7, msgKey: 'atheism_catholic_3_msg', effKey: 'atheism_catholic_3_eff' },
  ],
 };
 
@@ -107,7 +107,12 @@ export function generateReligionChangeNotification(
  const approvalDelta = matched?.approvalDelta || (fromReligion === toReligion ? 0 : -5);
 
  const chainKey = fromReligion === 'Ateisme' ? `Ateisme->${toReligion}` : toReligion;
- const eventChain = RELIGION_EVENT_CHAIN_MAP[chainKey];
+ const chainItems = RELIGION_EVENT_CHAIN_KEY_MAP[chainKey];
+ const eventChain = chainItems?.map((item) => ({
+   delayDays: item.delayDays,
+   message: getDefaultInboxText(`${textPrefix}.eventChains.${item.msgKey}`),
+   effect: getDefaultInboxText(`${textPrefix}.eventChains.${item.effKey}`),
+ }));
 
  return {
  id: `religion-change-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`,

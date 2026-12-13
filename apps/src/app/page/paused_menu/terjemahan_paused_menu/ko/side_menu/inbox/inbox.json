@@ -1351,7 +1351,27 @@
         "scheduledTitle": "종교 변경 예정: {from} {to}",
         "message": "정부는 국가의 공식 종교 상태를 {from}에서 {to}로 변경했습니다. 이 결정은 사회의 사회적 역동성을 촉발시켰습니다.",
         "scheduledMessage": "{from}에서 {to}로의 종교 변경은 {completionDate}에 완료될 예정입니다. 변경사항은 해당 날짜 이후부터 적용됩니다.",
-        "sender": "종교민족문화부"
+        "sender": "종교민족문화부",
+        "eventChains": {
+          "atheism_1_msg": "주요 모스크와 교회 앞에서 대규모 시위가 열렸습니다.",
+          "atheism_1_eff": "-10% 안정성",
+          "atheism_2_msg": "국가 종교 지도자들이 종교 국민투표를 요구하고 있습니다.",
+          "atheism_2_eff": "-5% 지지도",
+          "atheism_3_msg": "종교 국가들과의 외교 관계가 악화되었습니다.",
+          "atheism_3_eff": "-15 외교",
+          "atheism_islam_1_msg": "전국적으로 종교 및 사회 활동이 부흥하고 있습니다.",
+          "atheism_islam_1_eff": "+10% 만족도",
+          "atheism_islam_2_msg": "연구 센터와 새로운 예배 장소의 대규모 건설이 진행 중입니다.",
+          "atheism_islam_2_eff": "+5% 개발",
+          "atheism_islam_3_msg": "중동 국가들의 투자와 보조금이 유입되고 있습니다.",
+          "atheism_islam_3_eff": "+15% 자본",
+          "atheism_catholic_1_msg": "영적 부흥과 종교적 인도주의 활동이 활발해졌습니다.",
+          "atheism_catholic_1_eff": "+10% 만족도",
+          "atheism_catholic_2_msg": "예배 시설 및 종교 교육 기관의 대규모 건설이 이루어졌습니다.",
+          "atheism_catholic_2_eff": "+5% 개발",
+          "atheism_catholic_3_msg": "바티칸 및 유럽 원조 기관과의 긴밀한 협력이 이루어졌습니다.",
+          "atheism_catholic_3_eff": "+10 외교"
+        }
       },
       "ideology": {
         "title": "국가 이념의 변화: {from} {to}",

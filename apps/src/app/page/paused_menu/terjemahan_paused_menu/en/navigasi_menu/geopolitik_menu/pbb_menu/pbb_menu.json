@@ -80,7 +80,12 @@
     "targetPlaceholder": "-- Choose a Country --",
     "voteClosed": "Voting Closed:",
     "yourVote": "Your Vote:",
-    "activeAgenda": "Resolutions Under Discussion ({count})"
+    "activeAgenda": "Resolutions Under Discussion ({count})",
+    "globalTarget": "The Whole World (Global)",
+    "globalProductionBanTarget": "Global Production Ban: {product}",
+    "productFallback": "Product",
+    "defaultResolutionLabel": "UN Resolution",
+    "productionBanSelectedDesc": "Production of {product} is halted for the selected period."
   },
   "council": {
     "actionMilitary": "Military Invasion",

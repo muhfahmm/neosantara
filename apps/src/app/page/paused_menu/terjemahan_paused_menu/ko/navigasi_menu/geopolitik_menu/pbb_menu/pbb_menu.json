@@ -80,7 +80,12 @@
     "targetPlaceholder": "-- 국가를 선택하세요 --",
     "voteClosed": "투표 마감:",
     "yourVote": "귀하의 투표:",
-    "activeAgenda": "논의 중인 결의안({count})"
+    "activeAgenda": "논의 중인 결의안({count})",
+    "globalTarget": "전 세계 (글로벌)",
+    "globalProductionBanTarget": "글로벌 생산 금지: {product}",
+    "productFallback": "제품",
+    "defaultResolutionLabel": "유엔 결의안",
+    "productionBanSelectedDesc": "선택한 기간 동안 {product} 생산이 중단됩니다."
   },
   "council": {
     "actionMilitary": "군사 침공",

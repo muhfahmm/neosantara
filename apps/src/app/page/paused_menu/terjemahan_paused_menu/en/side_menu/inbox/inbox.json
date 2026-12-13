@@ -1351,7 +1351,27 @@
         "scheduledTitle": "Religion Change Scheduled: {from} {to}",
         "message": "The government changed the state's official religion from {from} to {to}. The decision is affecting social dynamics.",
         "scheduledMessage": "The religion change from {from} to {to} is scheduled to complete on {completionDate}. It will take effect after that date.",
-        "sender": "Ministry of Religion & National Culture"
+        "sender": "Ministry of Religion & National Culture",
+        "eventChains": {
+          "atheism_1_msg": "Large demonstrations were held in front of major mosques & churches.",
+          "atheism_1_eff": "-10% Stability",
+          "atheism_2_msg": "National religious leaders demand a religious referendum.",
+          "atheism_2_eff": "-5% Approval",
+          "atheism_3_msg": "Diplomatic relations with religious countries deteriorated.",
+          "atheism_3_eff": "-15 Diplomacy",
+          "atheism_islam_1_msg": "A revival of religious and social activities across the country.",
+          "atheism_islam_1_eff": "+10% Satisfaction",
+          "atheism_islam_2_msg": "Massive construction of study centers and new places of worship.",
+          "atheism_islam_2_eff": "+5% Development",
+          "atheism_islam_3_msg": "Investments and grants from Middle Eastern countries are flowing in.",
+          "atheism_islam_3_eff": "+15% Capital",
+          "atheism_catholic_1_msg": "Spiritual revival and religious humanitarian actions.",
+          "atheism_catholic_1_eff": "+10% Satisfaction",
+          "atheism_catholic_2_msg": "Massive construction of places of worship and religious education.",
+          "atheism_catholic_2_eff": "+5% Development",
+          "atheism_catholic_3_msg": "Close cooperation with the Vatican and European donor agencies.",
+          "atheism_catholic_3_eff": "+10 Diplomacy"
+        }
       },
       "ideology": {
         "title": " National Ideology Changed: {from} {to}",
