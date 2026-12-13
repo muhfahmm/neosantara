@@ -16,8 +16,13 @@ interface KontrakPenelitianModalProps {
 }
 
 export default function KontrakPenelitianModal({ isOpen, countryName, onClose, onConfirm, travelFuelStatus }: KontrakPenelitianModalProps) {
-	const { t } = useLanguage();
+	const { t, language } = useLanguage();
 	if (!isOpen) return null;
+	const bonusPercent = new Intl.NumberFormat(language, {
+		style: "percent",
+		minimumFractionDigits: 1,
+		maximumFractionDigits: 1,
+	}).format(0.001);
 	const modalContent = (
 		<NotebookModalWrapper compact zIndexClass="z-[100000001]" frameClassName="root-confirm-modal-frame">
 			{/* Container Modal Lebih Lebar dan Panjang */}
@@ -28,7 +33,8 @@ export default function KontrakPenelitianModal({ isOpen, countryName, onClose, o
 					<RootInfoModalHeader title={t("detail_negara_ai.research.buildTitle")} onClose={onClose} size="compact" />
 					
 					<p className="text-sm sm:text-base text-root-text mb-6 leading-relaxed">
-						{t("detail_negara_ai.research.buildPromptPrefix")} <strong className="text-white">{countryName}</strong>? {t("detail_negara_ai.research.buildPromptMid")} <strong className="text-root-accent">0,1%</strong> {t("detail_negara_ai.research.buildPromptSuffix")}
+						{t("detail_negara_ai.research.buildPromptPrefix")} <strong className="text-white">{countryName}</strong>?{" "}
+						{t("detail_negara_ai.research.buildBonusDescription", { percent: bonusPercent })}
 					</p>
 					{travelFuelStatus && <TravelFuelCostPanel status={travelFuelStatus} />}
 				</div>

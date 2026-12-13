@@ -44,41 +44,39 @@ type ArmadaMatra = 'darat' | 'laut' | 'udara';
 interface UnitDefinition {
   key: string;
   dataKey: string;
-  label: string;
   matra: ArmadaMatra;
   infraKey: string;
-  infraLabel: string;
 }
 
 const UNIT_CATALOG: Record<ArmadaMatra, UnitDefinition[]> = {
   darat: [
-    { key: 'barak', dataKey: 'pasukan_infanteri', label: 'Pasukan Infanteri', matra: 'darat', infraKey: 'barak', infraLabel: 'Barak Militer' },
-    { key: 'tank_tempur_utama', dataKey: 'tank_tempur_utama', label: 'Tank Tempur Utama (MBT)', matra: 'darat', infraKey: 'hangar_tank', infraLabel: 'Hangar Tank' },
-    { key: 'apc_ifv', dataKey: 'apc_ifv', label: 'APC / IFV', matra: 'darat', infraKey: 'hangar_tank', infraLabel: 'Hangar Tank' },
-    { key: 'artileri_berat', dataKey: 'artileri_berat', label: 'Artileri Berat', matra: 'darat', infraKey: 'gudang_senjata', infraLabel: 'Gudang Senjata' },
-    { key: 'sistem_peluncur_roket', dataKey: 'sistem_peluncur_roket', label: 'Sistem Peluncur Roket', matra: 'darat', infraKey: 'gudang_senjata', infraLabel: 'Gudang Senjata' },
-    { key: 'pertahanan_udara_mobile', dataKey: 'pertahanan_udara_mobile', label: 'Pertahanan Udara Mobile', matra: 'darat', infraKey: 'gudang_senjata', infraLabel: 'Gudang Senjata' },
-    { key: 'kendaraan_taktis', dataKey: 'kendaraan_taktis', label: 'Kendaraan Taktis', matra: 'darat', infraKey: 'gudang_senjata', infraLabel: 'Gudang Senjata' },
+    { key: 'barak', dataKey: 'pasukan_infanteri', matra: 'darat', infraKey: 'barak' },
+    { key: 'tank_tempur_utama', dataKey: 'tank_tempur_utama', matra: 'darat', infraKey: 'hangar_tank' },
+    { key: 'apc_ifv', dataKey: 'apc_ifv', matra: 'darat', infraKey: 'hangar_tank' },
+    { key: 'artileri_berat', dataKey: 'artileri_berat', matra: 'darat', infraKey: 'gudang_senjata' },
+    { key: 'sistem_peluncur_roket', dataKey: 'sistem_peluncur_roket', matra: 'darat', infraKey: 'gudang_senjata' },
+    { key: 'pertahanan_udara_mobile', dataKey: 'pertahanan_udara_mobile', matra: 'darat', infraKey: 'gudang_senjata' },
+    { key: 'kendaraan_taktis', dataKey: 'kendaraan_taktis', matra: 'darat', infraKey: 'gudang_senjata' },
   ],
   laut: [
-    { key: 'kapal_induk', dataKey: 'kapal_induk', label: 'Kapal Induk', matra: 'laut', infraKey: 'pangkalan_laut', infraLabel: 'Pangkalan Laut' },
-    { key: 'kapal_induk_nuklir', dataKey: 'kapal_induk_nuklir', label: 'Kapal Induk Nuklir', matra: 'laut', infraKey: 'pangkalan_laut', infraLabel: 'Pangkalan Laut' },
-    { key: 'kapal_destroyer', dataKey: 'kapal_destroyer', label: 'Kapal Destroyer', matra: 'laut', infraKey: 'pangkalan_laut', infraLabel: 'Pangkalan Laut' },
-    { key: 'kapal_korvet', dataKey: 'kapal_korvet', label: 'Kapal Korvet', matra: 'laut', infraKey: 'pangkalan_laut', infraLabel: 'Pangkalan Laut' },
-    { key: 'kapal_selam_nuklir', dataKey: 'kapal_selam_nuklir', label: 'Kapal Selam Nuklir', matra: 'laut', infraKey: 'pangkalan_laut', infraLabel: 'Pangkalan Laut' },
-    { key: 'kapal_selam_regular', dataKey: 'kapal_selam_regular', label: 'Kapal Selam Reguler', matra: 'laut', infraKey: 'pangkalan_laut', infraLabel: 'Pangkalan Laut' },
-    { key: 'kapal_ranjau', dataKey: 'kapal_ranjau', label: 'Kapal Ranjau', matra: 'laut', infraKey: 'pangkalan_laut', infraLabel: 'Pangkalan Laut' },
-    { key: 'kapal_logistik', dataKey: 'kapal_logistik', label: 'Kapal Logistik', matra: 'laut', infraKey: 'pangkalan_laut', infraLabel: 'Pangkalan Laut' },
+    { key: 'kapal_induk', dataKey: 'kapal_induk', matra: 'laut', infraKey: 'pangkalan_laut' },
+    { key: 'kapal_induk_nuklir', dataKey: 'kapal_induk_nuklir', matra: 'laut', infraKey: 'pangkalan_laut' },
+    { key: 'kapal_destroyer', dataKey: 'kapal_destroyer', matra: 'laut', infraKey: 'pangkalan_laut' },
+    { key: 'kapal_korvet', dataKey: 'kapal_korvet', matra: 'laut', infraKey: 'pangkalan_laut' },
+    { key: 'kapal_selam_nuklir', dataKey: 'kapal_selam_nuklir', matra: 'laut', infraKey: 'pangkalan_laut' },
+    { key: 'kapal_selam_regular', dataKey: 'kapal_selam_regular', matra: 'laut', infraKey: 'pangkalan_laut' },
+    { key: 'kapal_ranjau', dataKey: 'kapal_ranjau', matra: 'laut', infraKey: 'pangkalan_laut' },
+    { key: 'kapal_logistik', dataKey: 'kapal_logistik', matra: 'laut', infraKey: 'pangkalan_laut' },
   ],
   udara: [
-    { key: 'jet_tempur_siluman', dataKey: 'jet_tempur_siluman', label: 'Jet Tempur Siluman', matra: 'udara', infraKey: 'pangkalan_udara', infraLabel: 'Pangkalan Udara' },
-    { key: 'jet_tempur_interceptor', dataKey: 'jet_tempur_interceptor', label: 'Jet Tempur Interceptor', matra: 'udara', infraKey: 'pangkalan_udara', infraLabel: 'Pangkalan Udara' },
-    { key: 'pesawat_pengebom', dataKey: 'pesawat_pengebom', label: 'Pesawat Pengebom', matra: 'udara', infraKey: 'pangkalan_udara', infraLabel: 'Pangkalan Udara' },
-    { key: 'helikopter_serang', dataKey: 'helikopter_serang', label: 'Helikopter Serang', matra: 'udara', infraKey: 'pangkalan_udara', infraLabel: 'Pangkalan Udara' },
-    { key: 'pesawat_pengintai', dataKey: 'pesawat_pengintai', label: 'Pesawat Pengintai', matra: 'udara', infraKey: 'pangkalan_udara', infraLabel: 'Pangkalan Udara' },
-    { key: 'drone_intai_uav', dataKey: 'drone_intai_uav', label: 'Drone Intai UAV', matra: 'udara', infraKey: 'pangkalan_udara', infraLabel: 'Pangkalan Udara' },
-    { key: 'drone_kamikaze', dataKey: 'drone_kamikaze', label: 'Drone Kamikaze', matra: 'udara', infraKey: 'pangkalan_udara', infraLabel: 'Pangkalan Udara' },
-    { key: 'pesawat_angkut', dataKey: 'pesawat_angkut', label: 'Pesawat Angkut', matra: 'udara', infraKey: 'pangkalan_udara', infraLabel: 'Pangkalan Udara' },
+    { key: 'jet_tempur_siluman', dataKey: 'jet_tempur_siluman', matra: 'udara', infraKey: 'pangkalan_udara' },
+    { key: 'jet_tempur_interceptor', dataKey: 'jet_tempur_interceptor', matra: 'udara', infraKey: 'pangkalan_udara' },
+    { key: 'pesawat_pengebom', dataKey: 'pesawat_pengebom', matra: 'udara', infraKey: 'pangkalan_udara' },
+    { key: 'helikopter_serang', dataKey: 'helikopter_serang', matra: 'udara', infraKey: 'pangkalan_udara' },
+    { key: 'pesawat_pengintai', dataKey: 'pesawat_pengintai', matra: 'udara', infraKey: 'pangkalan_udara' },
+    { key: 'drone_intai_uav', dataKey: 'drone_intai_uav', matra: 'udara', infraKey: 'pangkalan_udara' },
+    { key: 'drone_kamikaze', dataKey: 'drone_kamikaze', matra: 'udara', infraKey: 'pangkalan_udara' },
+    { key: 'pesawat_angkut', dataKey: 'pesawat_angkut', matra: 'udara', infraKey: 'pangkalan_udara' },
   ],
 };
 
@@ -198,7 +196,7 @@ export default function BeriTentaraModal({
     Object.entries(giftAmounts).forEach(([uKey, count]) => {
       if (count <= 0) return;
       if (uKey === 'barak') {
-        const curr = getUnitQuantity(clone, { key: 'barak', dataKey: 'pasukan_infanteri', label: '', matra: 'darat', infraKey: 'barak', infraLabel: '' });
+        const curr = getUnitQuantity(clone, { key: 'barak', dataKey: 'pasukan_infanteri', matra: 'darat', infraKey: 'barak' });
         const updated = Math.max(0, curr - count);
         clone.pasukan_infanteri = updated;
         if (clone.armada) {
@@ -225,7 +223,7 @@ export default function BeriTentaraModal({
     Object.entries(giftAmounts).forEach(([uKey, count]) => {
       if (count <= 0) return;
       if (uKey === 'barak') {
-        const curr = getUnitQuantity(clone, { key: 'barak', dataKey: 'pasukan_infanteri', label: '', matra: 'darat', infraKey: 'barak', infraLabel: '' });
+        const curr = getUnitQuantity(clone, { key: 'barak', dataKey: 'pasukan_infanteri', matra: 'darat', infraKey: 'barak' });
         const updated = curr + count;
         clone.pasukan_infanteri = updated;
         if (clone.armada) {
@@ -306,7 +304,7 @@ export default function BeriTentaraModal({
           Object.entries(giftAmounts).forEach(([uKey, count]) => {
             if (count <= 0) return;
             if (uKey === 'barak') {
-              const curr = getUnitQuantity(next, { key: 'barak', dataKey: 'pasukan_infanteri', label: '', matra: 'darat', infraKey: 'barak', infraLabel: '' });
+              const curr = getUnitQuantity(next, { key: 'barak', dataKey: 'pasukan_infanteri', matra: 'darat', infraKey: 'barak' });
               const updated = Math.max(0, curr - count);
               next.pasukan_infanteri = updated;
               if (next.armada) next.armada.pasukan_infanteri = updated;
@@ -331,7 +329,7 @@ export default function BeriTentaraModal({
           Object.entries(giftAmounts).forEach(([uKey, count]) => {
             if (count <= 0) return;
             if (uKey === 'barak') {
-              const curr = getUnitQuantity(next, { key: 'barak', dataKey: 'pasukan_infanteri', label: '', matra: 'darat', infraKey: 'barak', infraLabel: '' });
+              const curr = getUnitQuantity(next, { key: 'barak', dataKey: 'pasukan_infanteri', matra: 'darat', infraKey: 'barak' });
               const updated = curr + count;
               next.pasukan_infanteri = updated;
               if (next.armada) next.armada.pasukan_infanteri = updated;

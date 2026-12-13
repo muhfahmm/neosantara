@@ -119,8 +119,8 @@ export const getEmbassyButtonLabel = (
   removedTradePartners?: string[]
 ): string => {
   return playerHasEmbassyOrTradePartners(viewedCountryName, playerCountryName, playerEmbassies, removedEmbassies, removedTradePartners)
-    ? 'Hancurkan Kedutaan'
-    : 'Bangun Kedutaan';
+    ? 'detail_negara_ai.actions.destroyEmbassy'
+    : 'detail_negara_ai.actions.buildEmbassy';
 };
 
 export const getEmbassyButtonClass = (

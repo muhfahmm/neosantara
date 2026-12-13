@@ -125,8 +125,7 @@
     "destroyConfirm": "Hentikan Kontrak",
     "buildTitle": "Konfirmasi Kontrak Penelitian",
     "buildPromptPrefix": "Mulai kontrak penelitian dengan",
-    "buildPromptMid": "Kolaborasi ini mengurangi durasi semua penelitian nasional sebesar",
-    "buildPromptSuffix": "per negara mitra.",
+    "buildBonusDescription": "Kolaborasi ini mengurangi durasi semua penelitian nasional sebesar {percent} per negara mitra.",
     "buildConfirm": "Mulai Kontrak"
   },
   "sendTroops": {

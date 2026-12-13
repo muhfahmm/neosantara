@@ -59,7 +59,7 @@ export const getTradeButtonLabel = (
   removedTradePartners?: string[],
   addedTradePartners?: string[]
 ): string => {
-  return playerHasTradeWith(viewedCountryName, playerCountryName, removedTradePartners, addedTradePartners) ? 'Putus Hubungan Dagang' : 'Perjanjian Dagang';
+  return playerHasTradeWith(viewedCountryName, playerCountryName, removedTradePartners, addedTradePartners) ? 'detail_negara_ai.actions.endTrade' : 'detail_negara_ai.actions.trade';
 };
 
 export default {

@@ -140,7 +140,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
   const [embassyActive, setEmbassyActive] = useState<boolean>(false);
   const [isDestroyTradeModalOpen, setIsDestroyTradeModalOpen] = useState(false);
   const [isBuildTradeModalOpen, setIsBuildTradeModalOpen] = useState(false);
-  const [tradeActive, setTradeActive] = useState<boolean>(() => getTradeButtonLabel(countryName, playerCountryName) === 'Putus Hubungan Dagang');
+  const [tradeActive, setTradeActive] = useState<boolean>(() => getTradeButtonLabel(countryName, playerCountryName) === 'detail_negara_ai.actions.endTrade');
   const [isPaktaModalOpen, setIsPaktaModalOpen] = useState(false);
   const [isAliansiModalOpen, setIsAliansiModalOpen] = useState(false);
   const [isKontrakModalOpen, setIsKontrakModalOpen] = useState(false);
@@ -450,8 +450,8 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
   const embassyLabel = getEmbassyButtonLabel(countryName, playerCountryName, playerEmbassies, removedEmbassies, removedTradePartners);
   const hasUsableEmbassy = embassyActive && !isAnnexedTerritory;
   const embassyClass = getEmbassyButtonClass(countryName, playerCountryName, playerEmbassies, removedEmbassies, removedTradePartners);
-  const embassyIconClass = embassyLabel === 'Hancurkan Kedutaan' ? 'text-root-accent' : undefined;
-  const embassyLabelClass = embassyLabel === 'Hancurkan Kedutaan' ? 'text-root-accent' : undefined;
+  const embassyIconClass = embassyLabel === 'detail_negara_ai.actions.destroyEmbassy' ? 'text-root-accent' : undefined;
+  const embassyLabelClass = embassyLabel === 'detail_negara_ai.actions.destroyEmbassy' ? 'text-root-accent' : undefined;
 
   // Extract active treaties from playerCountryDetail
   const nonAggressionPacts = Array.isArray(playerCountryDetail?.nonAggressionPacts) ? playerCountryDetail.nonAggressionPacts : [];
@@ -481,7 +481,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
   const isAllianceRatifying = hasUsableEmbassy && !!allianceRatification;
   const isTradeRatifying = hasUsableEmbassy && !!tradeRatification;
   const isResearchRatifying = hasUsableEmbassy && !!researchRatification;
-  const hasTrade = getTradeButtonLabel(countryName, playerCountryName, removedTradePartners, addedTradePartners) === 'Putus Hubungan Dagang';
+  const hasTrade = getTradeButtonLabel(countryName, playerCountryName, removedTradePartners, addedTradePartners) === 'detail_negara_ai.actions.endTrade';
   const tradeIsActive = hasUsableEmbassy && !isTradeRatifying && (hasTrade || tradeActive);
   const tradeLabel = tradeIsActive ? t('detail_negara_ai.actions.endTrade') : t('detail_negara_ai.actions.trade');
   const tradeClass = getTradeButtonClass(countryName, playerCountryName, removedTradePartners, addedTradePartners);
@@ -504,9 +504,9 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
     }
     const embassyLabelNow = getEmbassyButtonLabel(countryName, playerCountryName, playerEmbassies, removedEmbassies, removedTradePartners);
     const tradeLabelNow = getTradeButtonLabel(countryName, playerCountryName, removedTradePartners, addedTradePartners);
-    setEmbassyActive(embassyLabelNow === 'Hancurkan Kedutaan');
+    setEmbassyActive(embassyLabelNow === 'detail_negara_ai.actions.destroyEmbassy');
     // Mark trade as active if registry indicates an existing trade agreement.
-    setTradeActive(tradeLabelNow === 'Putus Hubungan Dagang');
+    setTradeActive(tradeLabelNow === 'detail_negara_ai.actions.endTrade');
     setPaktaActive(hasPaktaInDetail);
     setAliansiActive(hasAliansiInDetail);
     setKontrakActive(hasKontrakInDetail);

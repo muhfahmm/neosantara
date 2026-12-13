@@ -22,7 +22,7 @@ export default function BerikanSanksiModal({
 	onClose,
 	onConfirm,
 }: BerikanSanksiModalProps) {
-	const { t } = useLanguage();
+	const { t, language } = useLanguage();
 	if (!isOpen) return null;
 
 	const netBalanceMultiplier = currentNetBalance >= 0
@@ -30,7 +30,7 @@ export default function BerikanSanksiModal({
 		: 1 + reductionPercent / 100;
 	const reducedNetBalance = currentNetBalance * netBalanceMultiplier;
 	const formatNetBalance = (value: number) =>
-		`${value >= 0 ? '+' : ''}${value.toLocaleString('id-ID', { maximumFractionDigits: 0 })} NEO`;
+		`${value >= 0 ? '+' : ''}${value.toLocaleString(language, { maximumFractionDigits: 0 })} NEO`;
 
 	const modalContent = (
 		<NotebookModalWrapper compact zIndexClass="z-[100000001]" frameClassName="root-confirm-modal-frame">
