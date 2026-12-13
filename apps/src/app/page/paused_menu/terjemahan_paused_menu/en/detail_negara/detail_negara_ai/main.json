@@ -70,7 +70,7 @@
     "buildTitle": "Confirm Embassy Construction",
     "buildConfirm": "Build Embassy",
     "insufficientBudget": "Insufficient Treasury",
-    "buildPromptPrefix": "Would you like to build an embassy in",
+    "buildPromptPrefix": "Would you like to build an embassy in {country}?",
     "buildCostIn": "Construction cost in",
     "is": "is",
     "withBuildTime": "with a construction time of",
@@ -80,69 +80,69 @@
     "destroyTitle": "Confirm Embassy Destruction",
     "destroyConfirm": "Destroy Embassy",
     "destroyPrompt": "Are you sure you want to destroy the embassy in {country}? This action cannot be undone.",
-    "destroyPromptPrefix": "Are you sure you want to destroy the embassy in",
+    "destroyPromptPrefix": "Are you sure you want to destroy the embassy in {country}?",
     "cannotUndo": "This action cannot be undone.",
     "relationReqTitle": "Embassy Cannot Be Built Yet",
     "understood": "Understood",
-    "relationReqPrefix": "Relations with",
+    "relationReqPrefix": "Relations with {country}",
     "relationReqMid": "must reach at least",
     "relationReqSuffix": "to build an embassy. Current relations"
   },
   "pact": {
     "destroyTitle": "Confirm Ending Non-Aggression Pact",
-    "destroyPromptPrefix": "Are you sure you want to end the non-aggression pact with",
+    "destroyPromptPrefix": "Are you sure you want to end the non-aggression pact with {country}?",
     "destroyPromptSuffix": "This action may affect diplomatic relations.",
     "destroyConfirm": "End Pact",
     "buildTitle": "Confirm Non-Aggression Pact",
-    "buildPromptPrefix": "Would you like to propose a Non-Aggression Pact to",
+    "buildPromptPrefix": "Would you like to propose a Non-Aggression Pact to {country}?",
     "buildDescription": "If accepted, this pact will affirm that both countries will refrain from attacking each other for the agreed duration.",
     "buildConfirm": "Establish Pact"
   },
   "alliance": {
     "buildTitle": "Confirm Defense Alliance",
-    "buildPromptPrefix": "Would you like to propose a Defense Alliance with",
+    "buildPromptPrefix": "Would you like to propose a Defense Alliance with {country}?",
     "buildPromptSuffix": "If accepted, both countries will come to each other's aid when attacked.",
     "buildConfirm": "Propose Alliance",
     "destroyTitle": "Confirm Ending Defense Alliance",
-    "destroyPromptPrefix": "Are you sure you want to end the Defense Alliance with",
+    "destroyPromptPrefix": "Are you sure you want to end the Defense Alliance with {country}?",
     "destroyPromptSuffix": "This may affect future military support.",
     "destroyConfirm": "End Alliance"
   },
   "trade": {
     "buildTitle": "Confirm Trade Agreement",
-    "buildPromptPrefix": "Would you like to propose a Trade Agreement to",
+    "buildPromptPrefix": "Would you like to propose a Trade Agreement to {country}?",
     "buildPromptSuffix": "If accepted, this will open trade routes between the two countries.",
     "buildConfirm": "Establish Agreement",
     "destroyTitle": "Confirm Ending Trade Relations",
-    "destroyPromptPrefix": "Are you sure you want to end trade relations with",
+    "destroyPromptPrefix": "Are you sure you want to end trade relations with {country}?",
     "destroyPromptSuffix": "You can establish them again through the Partners menu.",
     "destroyConfirm": "End Trade Relations"
   },
   "research": {
     "destroyTitle": "Confirm Ending Research Contract",
-    "destroyPromptPrefix": "Are you sure you want to end the research contract with",
+    "destroyPromptPrefix": "Are you sure you want to end the research contract with {country}?",
     "destroyPromptSuffix": "Ending the contract will bring research collaboration to a close.",
     "destroyConfirm": "End Contract",
     "buildTitle": "Confirm Research Contract",
-    "buildPromptPrefix": "Start a research contract with",
+    "buildPromptPrefix": "Start a research contract with {country}?",
     "buildBonusDescription": "This collaboration reduces the duration of all national research by {percent} per partner country.",
     "buildConfirm": "Start Contract"
   },
   "sendTroops": {
     "title": "Confirm Sending Troops",
-    "promptPrefix": "Send troops to",
+    "promptPrefix": "Send troops to {country}?",
     "promptSuffix": "This may affect diplomatic relations and trigger a military response.",
     "confirm": "Send Troops"
   },
   "callAlly": {
     "title": "Confirm Calling Ally",
-    "promptPrefix": "Would you like to call on your Ally to help fight",
+    "promptPrefix": "Would you like to call on your Ally to help fight {country}?",
     "promptSuffix": "Your Ally may send military support or other aid.",
     "confirm": "Call Ally"
   },
   "sanction": {
     "title": "Confirm Imposing Sanctions",
-    "promptPrefix": "Impose sanctions on",
+    "promptPrefix": "Impose sanctions on {country}?",
     "promptMid": "Imposing sanctions will reduce diplomatic relations with that country",
     "currentNetBalance": "Current net treasury balance",
     "impactPerSanction": "Impact per sanction",
@@ -221,7 +221,7 @@
   "geopolitics": {
     "requestHelpTitle": "Confirm Aid Request",
     "requestHelpConfirm": "Request",
-    "requestHelpPromptPrefix": "Would you like to request aid from",
+    "requestHelpPromptPrefix": "Would you like to request aid from {country}?",
     "requestHelpPromptSuffix": "Aid may include military, economic, or humanitarian support.",
     "aidRequestInProgressTitle": "Aid Request in Progress",
     "aidRequestInProgressMessage": "Your aid request to {country} is being processed or the aid is already on its way. Wait for it to arrive before requesting more from this country.",
@@ -310,7 +310,7 @@
     "attackBlockedTitle": "Attack Unavailable",
     "selfAttackPrefix": "The target",
     "selfAttackSuffix": "is your own country. A country cannot attack itself.",
-    "pactAttackPrefix": "You cannot attack",
+    "pactAttackPrefix": "You cannot attack {country} while the Non-Aggression Pact is in effect.",
     "pactAttackMid": "because that country is still bound by a",
     "pactAttackSuffix": "with your country.",
     "pactAttackNote": "End the non-aggression pact through the Country Details menu before launching an attack.",
@@ -1223,7 +1223,7 @@
             "unitLabel": "units"
           },
           "apc_ifv": {
-            "label": "APC / IFV",
+            "label": "Armored Personnel Carrier and Infantry Fighting Vehicle",
             "unitLabel": "units"
           },
           "artileri_berat": {
@@ -1295,7 +1295,7 @@
             "unitLabel": "units"
           },
           "drone_intai_uav": {
-            "label": "UAV Reconnaissance Drone",
+            "label": "Reconnaissance Drone",
             "unitLabel": "units"
           },
           "drone_kamikaze": {

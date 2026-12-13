@@ -1,0 +1,40 @@
+{
+  "title": "세금",
+  "infoButton": "세금 정책 정보",
+  "confirm": "확인",
+  "taxes": {
+    "policyTitle": "재정세 정책",
+    "vat": "부가가치세",
+    "corporate": "법인세",
+    "personalIncome": "개인소득세",
+    "excise": "소비세",
+    "environmental": "환경세"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "동방 정교회 보너스: 개인 세수 +{percent}%",
+    "buddhaEnvironmental": "불교 보너스: 환경세 수입 +{percent}%",
+    "ministry": "재무부 보너스: 모든 세수 +{percent}% (+{amount} NEO)",
+    "democracy": "민주주의 보너스: 모든 세수 +{percent}%",
+    "capitalism": "자본주의 보너스: 모든 세수 +{percent}%",
+    "liberalism": "자유주의 보너스: 모든 세수 +{percent}%",
+    "conservatism": "보수주의 보너스: 모든 세수 +{percent}%",
+    "fiscalHarmony": "글로벌 재정 조화 보너스: 모든 세수 +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "총 세입",
+    "bonus": "+ 보너스 ({percent}%) =",
+    "populationImpact": "인구에 대한 세금 영향: {percent}%/월"
+  },
+  "info": {
+    "title": "세금 정책 정보",
+    "description": "군비 지출과 공공 인프라에 자금을 지원하기 위해 국가 세율을 조정합니다. ",
+    "satisfaction": "국민만족도(세금)"
+  },
+  "confirmation": {
+    "title": "세금 요구 확인",
+    "changesApply": "선택한 세율 변경 사항이 적용됩니다. ",
+    "noChanges": "세율은 변경되지 않았습니다. ",
+    "back": "뒤로",
+    "yes": "예, 확인합니다"
+  }
+}

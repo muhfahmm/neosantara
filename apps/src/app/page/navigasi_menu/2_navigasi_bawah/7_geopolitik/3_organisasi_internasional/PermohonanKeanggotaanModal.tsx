@@ -12,6 +12,7 @@ import { getDaysElapsed, formatDate } from "@/app/logic/production_logic";
 import { getCurrentGameDateString } from "@/app/logic/gameSessionState";
 import DanaTidakCukupOrganisasiModal from "./DanaTidakCukupOrganisasiModal";
 import { useGeopoliticsMenuTranslation } from "@/app/page/paused_menu/terjemahan_paused_menu/useGeopoliticsMenuTranslation";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 const ORGANIZATION_KEYS: Record<string, string> = {
   "Interpol": "interpol",
@@ -62,6 +63,7 @@ export default function PermohonanKeanggotaanModal({
   setCountryDetail,
 }: PermohonanKeanggotaanModalProps) {
   const { organizations, language } = useGeopoliticsMenuTranslation();
+  const localizedCountryName = getLocalizedCountryName(countryName, language);
   const [mounted, setMounted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [currentApp, setCurrentApp] = useState<OrgApplication | undefined>(undefined);
@@ -169,7 +171,7 @@ export default function PermohonanKeanggotaanModal({
                 {organizations("application.pendingTitle")}
               </h4>
               <p className="text-xs text-[#8AA4A4] max-w-sm mx-auto leading-relaxed">
-                {organizations("application.pendingDescription", { country: countryName, organization: organizations(`organizationNames.${orgKey}`) })}
+                {organizations("application.pendingDescription", { country: localizedCountryName, organization: organizations(`organizationNames.${orgKey}`) })}
               </p>
               <div className="grid grid-cols-2 gap-3 pt-2 text-[11px]">
                 <div className="p-3 rounded-xl bg-root-canvas border border-root-accent/20">
@@ -191,7 +193,7 @@ export default function PermohonanKeanggotaanModal({
                 {organizations("application.acceptedTitle")}
               </h4>
               <p className="text-xs text-[#8AA4A4] max-w-sm mx-auto leading-relaxed">
-                {organizations("application.acceptedDescription", { country: countryName, organization: organizations(`organizationNames.${orgKey}`), rate: currentApp.approvalRate })}
+                {organizations("application.acceptedDescription", { country: localizedCountryName, organization: organizations(`organizationNames.${orgKey}`), rate: currentApp.approvalRate })}
               </p>
             </div>
           ) : currentApp?.status === "rejected" ? (
@@ -203,7 +205,7 @@ export default function PermohonanKeanggotaanModal({
                 {organizations("application.rejectedTitle")}
               </h4>
               <p className="text-xs text-[#8AA4A4] max-w-sm mx-auto leading-relaxed">
-                {organizations("application.rejectedDescription", { country: countryName })}
+                {organizations("application.rejectedDescription", { country: localizedCountryName })}
               </p>
             </div>
           ) : (
@@ -215,7 +217,7 @@ export default function PermohonanKeanggotaanModal({
               <div className="grid grid-cols-2 gap-2 border-t border-root-accent/10 pt-1 text-[11px]">
                 <div>
                   <span className="text-root-subtle block">{organizations("application.applicantCountry")}</span>
-                  <span className="font-bold text-root-text">{countryName || organizations("application.defaultCountry")}</span>
+                  <span className="font-bold text-root-text">{localizedCountryName || organizations("application.defaultCountry")}</span>
                 </div>
                 <div>
                   <span className="text-root-subtle block">{organizations("application.targetOrganization")}</span>

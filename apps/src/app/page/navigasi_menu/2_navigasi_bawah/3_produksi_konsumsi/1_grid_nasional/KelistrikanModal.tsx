@@ -311,7 +311,7 @@ export default function KelistrikanModal({ isOpen, onClose, countryDetail, setCo
                     <div className={`root-modal-util-aa624b5175 root-modal-util-5f22e64f22`}>
                       <p className={"root-modal-util-14d6efe9ef"}>✓ {t("navigation_electricity_grid.totalProduction")}</p>
                       <p className={"root-modal-util-2db284c577"}>
-                        {formatElectricityMW(totalCapacityMW, language)} MW
+                        {formatElectricityMW(totalCapacityMW, language)} {t("navigation_electricity_grid.megawattUnit")}
                       </p>
                     </div>
                     
@@ -321,10 +321,10 @@ export default function KelistrikanModal({ isOpen, onClose, countryDetail, setCo
                     >
                       <div className={"root-modal-util-d27e953630"}>
                         <p className={"root-modal-util-14d6efe9ef"}>✗ {t("navigation_electricity_grid.estimatedConsumption")}</p>
-                        <span className={"root-modal-util-cd303386bb"}>{t("navigation_electricity_grid.detail")} →</span>
+                        <span className={"root-modal-util-cd303386bb"}>{t("navigation_electricity_grid.viewDetails")} →</span>
                       </div>
                       <p className={"root-modal-util-7a65e083b3"}>
-                        {formatElectricityMW(estimatedConsumptionMW, language)} MW
+                        {formatElectricityMW(estimatedConsumptionMW, language)} {t("navigation_electricity_grid.megawattUnit")}
                       </p>
                     </div>
 
@@ -340,7 +340,7 @@ export default function KelistrikanModal({ isOpen, onClose, countryDetail, setCo
                           balanceMW < 0 ? "root-modal-util-35f302741d" :
                             "root-modal-util-8d44cef396"
                         }`}>
-                        {balanceMW > 0 ? '+' : balanceMW < 0 ? '-' : ''}{formatElectricityMW(Math.abs(balanceMW), language)} MW
+                        {balanceMW > 0 ? '+' : balanceMW < 0 ? '-' : ''}{formatElectricityMW(Math.abs(balanceMW), language)} {t("navigation_electricity_grid.megawattUnit")}
                       </p>
                     </div>
                   </div>
@@ -367,7 +367,7 @@ export default function KelistrikanModal({ isOpen, onClose, countryDetail, setCo
                         </div>
                         <div className={"root-modal-util-4a90ed8d74"}>
                           <p className={"root-modal-util-8b089e3b8c"}>
-                            {formatElectricityMW(source.actualProduction, language)} MW
+                            {formatElectricityMW(source.actualProduction, language)} {t("navigation_electricity_grid.megawattUnit")}
                           </p>
                           <p className={"root-modal-util-d8fb0b4a8a"}>
                             {source.fuelShortage

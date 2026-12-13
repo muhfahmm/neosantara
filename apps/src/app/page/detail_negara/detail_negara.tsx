@@ -36,6 +36,7 @@ import {
 } from './3_operasi_militer/6_minta_serang_negara/requestedInvasionLogic';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import { getPlayerCountryIdentity } from '@/app/page/map_system/diplomaticOfferLogic';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 // Import 3 komponen terpisah
 import InformasiUmum from "./1_informasi_umum/informasi_umum";
@@ -876,9 +877,14 @@ export function CountryDetailModal({
 
   const displayCountryName = isPlayerOccupiedProvince
     ? t('detail_negara_ai.annexedProvinceName', {
-        name: cityOwnerInfo && selectedCity ? selectedCity : countryName,
+        name: cityOwnerInfo && selectedCity
+          ? selectedCity
+          : getLocalizedCountryName(countryName, language),
       })
-    : (isPbbOccupied ? countryName : annexedInfo?.attackerCountry || countryName);
+    : getLocalizedCountryName(
+        isPbbOccupied ? countryName : annexedInfo?.attackerCountry || countryName,
+        language,
+      );
 
   // Wilayah tetap menggunakan nama dan ibukota aslinya, tetapi memakai bendera penguasa.
   const originalIso = mapData?.iso || detailData?.iso || "";
@@ -937,11 +943,13 @@ export function CountryDetailModal({
       {territoryOriginalIso && (
         <Image loading="eager" decoding="sync"
           src={`/images/flags/${territoryOriginalIso}.png`}
-          alt={countryName || ''}
+          alt={getLocalizedCountryName(countryName, language)}
           width={80}
           height={53}
           unoptimized
-          title={t('detail_negara_ai.originalTerritory', { country: countryName || '' })}
+          title={t('detail_negara_ai.originalTerritory', {
+            country: getLocalizedCountryName(countryName, language),
+          })}
           className="h-7 w-10 shrink-0 rounded-sm object-fill"
           onError={(e) => { e.currentTarget.style.display = 'none'; }}
         />

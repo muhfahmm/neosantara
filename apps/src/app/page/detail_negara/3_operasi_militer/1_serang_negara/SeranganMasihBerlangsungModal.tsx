@@ -4,6 +4,7 @@ import { AlertTriangle } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 interface SeranganMasihBerlangsungModalProps {
   isOpen: boolean;
@@ -16,7 +17,8 @@ export default function SeranganMasihBerlangsungModal({
   countryName,
   onClose,
 }: SeranganMasihBerlangsungModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const localizedCountryName = getLocalizedCountryName(countryName, language);
   if (!isOpen || typeof document === 'undefined') return null;
 
   return createPortal(
@@ -40,7 +42,7 @@ export default function SeranganMasihBerlangsungModal({
         <div className="space-y-4 p-5 sm:p-6">
           <p className="text-sm leading-relaxed text-root-text">
             {t("detail_negara_ai.military.attackInProgressPrefix")}{' '}
-            <strong className="text-white">{countryName}</strong>. {t("detail_negara_ai.military.attackInProgressMid")}
+            <strong className="text-white">{localizedCountryName}</strong>. {t("detail_negara_ai.military.attackInProgressMid")}
           </p>
           <p className="text-sm leading-relaxed text-root-subtle">
             {t("detail_negara_ai.military.attackInProgressSub")}

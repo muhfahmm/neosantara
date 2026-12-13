@@ -10,6 +10,7 @@ import ProvinceAidModal from './1_informasi_umum/4_kirim_bantuan/ProvinceAidModa
 import NotebookModalWrapper from '@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper';
 import { applyProvinceTensionChange } from './ketegangan_provinsi';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 interface MissionaryResult {
   actionId: string;
@@ -64,6 +65,7 @@ export default function ProvinsiActionGrid({
   provinceData
 }: ProvinsiActionGridProps) {
   const { t, language } = useLanguage();
+  const localizedTargetCountry = getLocalizedCountryName(targetCountry, language);
   const [selectedAction, setSelectedAction] = useState<ProvinceAction | null>(null);
   const [missionaryResult, setMissionaryResult] = useState<MissionaryResult | null>(null);
   const isProvinceModalOpen = Boolean(selectedAction || missionaryResult);
@@ -256,8 +258,8 @@ export default function ProvinsiActionGrid({
               size="compact"
             />
             <p className="text-sm text-[#B7D5CD] mb-6 leading-relaxed">
-              {t(`detail_negara_ai.province.actionOptions.${selectedAction.id}.description`, { province: targetCountry })}
-              {!provinceNameInDescription && <> {t('detail_negara_ai.province.targetLabel')}: <strong>{targetCountry}</strong>.</>}
+              {t(`detail_negara_ai.province.actionOptions.${selectedAction.id}.description`, { province: localizedTargetCountry })}
+              {!provinceNameInDescription && <> {t('detail_negara_ai.province.targetLabel')}: <strong>{localizedTargetCountry}</strong>.</>}
             </p>
             <div className="mt-2 flex flex-col sm:flex-row gap-3 justify-end pt-4 border-t border-root-accent/20">
               <button

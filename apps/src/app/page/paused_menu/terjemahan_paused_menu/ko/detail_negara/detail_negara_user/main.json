@@ -1,0 +1,18 @@
+{
+  "subtitle": "자신의 국가 세부정보",
+  "badge": "귀하의 국가",
+  "capital": "수도",
+  "population": "인구",
+  "treasury": "국고",
+  "ideology": "이데올로기",
+  "religion": "주요 종교",
+  "dailyGdp": "일일 국내총생산",
+  "faithVictory": "종교의 승리",
+  "ideologyVictory": "이데올로기의 승리",
+  "militaryPower": "총 군사력(전력)",
+  "land": "토지",
+  "sea": "바다",
+  "air": "공군",
+  "footer": "당신이 이끄는 국가입니다.",
+  "loadError": "국가 데이터를 로드하지 못했습니다: {error}"
+}

@@ -116,6 +116,8 @@ export default function KedutaanBesarModal({ isOpen, onClose, countryDetail, set
     );
     return found?.iso?.toLowerCase() || "";
   };
+  const getLocalizedPartnerName = (name: string) =>
+    getLocalizedCountryName(getIsoFromName(name) || name, language);
 
   // Fungsi helper untuk merender bendera (Anti broken image)
   const renderFlag = (iso: string, altName: string) => {
@@ -163,7 +165,7 @@ export default function KedutaanBesarModal({ isOpen, onClose, countryDetail, set
     setConfirmModal({ isOpen: false, partnerName: null });
     setSuccessModal({
       isOpen: true,
-      message: embassy('success.message', { country: partnerName }),
+      message: embassy('success.message', { country: getLocalizedPartnerName(partnerName) }),
     });
   };
 
@@ -213,7 +215,7 @@ export default function KedutaanBesarModal({ isOpen, onClose, countryDetail, set
                 <div className="flex w-full flex-col gap-3">
                   {embassies.map((item: any, idx: number) => {
                     const iso = getIsoFromName(item.mitra);
-                    const displayName = getLocalizedCountryName(iso || item.mitra, language);
+                    const displayName = getLocalizedPartnerName(item.mitra);
                     return (
                       <div key={idx} className="flex w-full flex-col items-stretch gap-3 rounded-xl border border-root-accent/20 bg-root-canvas p-3 transition-colors hover:border-root-accent/50 hover:bg-root-accent/5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
                         {/* Bagian Informasi Kedutaan */}
@@ -270,7 +272,7 @@ export default function KedutaanBesarModal({ isOpen, onClose, countryDetail, set
         zIndexClass="z-[100]"
       >
         <p className="text-sm text-root-subtle font-medium leading-relaxed my-2 [overflow-wrap:anywhere]">
-          {embassy('confirm.message', { country: confirmModal.partnerName ?? '' })}
+          {embassy('confirm.message', { country: confirmModal.partnerName ? getLocalizedPartnerName(confirmModal.partnerName) : '' })}
         </p>
       </RootConfirmModal>
 

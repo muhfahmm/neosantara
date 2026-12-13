@@ -125,6 +125,13 @@
     "details": "{year} Election · Cohort {cohort} · 5 seats this year · 2-year term",
     "activeMembers": "10 non-permanent members serve at a time; 5 seats rotate each year.",
     "location": "June · UN Headquarters, New York · UN General Assembly",
+    "regions": {
+      "africa": "Africa",
+      "asiaPacific": "Asia-Pacific",
+      "latinAmericaCaribbean": "Latin America & Caribbean",
+      "westernEurope": "Western Europe",
+      "easternEurope": "Eastern Europe"
+    },
     "phaseWaiting": "Waiting for schedule",
     "phaseNomination": "Nominations",
     "phaseCampaign": "Diplomatic Campaign",

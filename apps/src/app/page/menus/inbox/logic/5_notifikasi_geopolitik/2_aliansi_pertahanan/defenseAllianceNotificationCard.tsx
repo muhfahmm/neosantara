@@ -2,8 +2,7 @@ import React from 'react';
 import { ShieldCheck, Check, X, Shield } from 'lucide-react';
 import { DefenseAllianceOfferNotification } from './defenseAllianceLogic';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
-import { getInboxNotificationMessage, getInboxNotificationSender } from '../../notificationMessage';
-import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import { getInboxNotificationMessage, getInboxNotificationSender, getLocalizedInboxPartner } from '../../notificationMessage';
 
 interface DefenseAllianceNotificationCardProps {
  notification: DefenseAllianceOfferNotification;
@@ -19,7 +18,7 @@ export default function DefenseAllianceNotificationCard({
  const { t } = useLanguage();
  const isHandled = notification.isHandled;
  const status = notification.status;
- const partner = getLocalizedCountryName(notification.partnerCountry || 'Mitra');
+ const partner = getLocalizedInboxPartner(notification.partnerCountry, t);
 
  return (
  <div className={`border-l-4 ${isHandled ? (status === 'rejected' ? 'bg-rose-950/30 border-rose-500' : 'bg-emerald-950/30 border-emerald-500') : 'bg-indigo-950/40 border-indigo-400'} p-4 sm:p-5 rounded-r-2xl shadow-lg flex gap-4 items-start select-none relative overflow-hidden transition-all border border-indigo-500/20`}>

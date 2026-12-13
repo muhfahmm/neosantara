@@ -5,6 +5,7 @@ import { getRelationValue } from "../../../../../../../../../../json/4_database_
 import type { CountryProfile } from "@/../../json/semua_fitur_negara/0_profiles";
 import { createInboxNotificationText, getDefaultInboxText } from "@/app/page/menus/inbox/logic/notificationMessage";
 import type { NotificationMessage } from "@/app/page/menus/inbox/logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 /* ------------------------------------------------------------------ */
 /* Tipe                                                                */
@@ -16,6 +17,14 @@ export type CouncilRegion =
   | "Amerika Latin & Karibia"
   | "Eropa Barat"
   | "Eropa Timur";
+
+export const COUNCIL_REGION_TRANSLATION_KEYS: Record<CouncilRegion, string> = {
+  Afrika: "election.regions.africa",
+  "Asia-Pasifik": "election.regions.asiaPacific",
+  "Amerika Latin & Karibia": "election.regions.latinAmericaCaribbean",
+  "Eropa Barat": "election.regions.westernEurope",
+  "Eropa Timur": "election.regions.easternEurope",
+};
 
 export interface SecurityCouncilMember {
   name: string;
@@ -1092,13 +1101,16 @@ function createElectionScheduleNotification(
   year: number,
   stage: number,
   dateStr: string,
-  election?: SecurityCouncilElectionState
+  election?: SecurityCouncilElectionState,
+  locale = "id"
 ): NotificationMessage {
   const schedule = ELECTION_SCHEDULE[stage - 1];
   const translationPrefix = "side_inbox.notificationMessages.securityCouncilElection";
   const titleKey = `${translationPrefix}.${schedule.titleKey}`;
   const messageKey = `${translationPrefix}.${schedule.messageKey}`;
-  const winners = election?.history.at(-1)?.winners.join(", ") ||
+  const winners = election?.history.at(-1)?.winners
+    .map(winner => getLocalizedCountryName(winner, locale))
+    .join(", ") ||
     getDefaultInboxText(`${translationPrefix}.noResults`);
   return {
     id: `pbb-security-election-${year}-${stage}`,
@@ -1170,7 +1182,8 @@ export function loadSecurityCouncilElectionState(
 export function tickSecurityCouncilElectionSchedule(
   dateStr: string,
   existing: unknown,
-  profiles: CountryProfile[]
+  profiles: CountryProfile[],
+  locale = "id"
 ): ElectionScheduleResult | null {
   const date = new Date(`${dateStr.slice(0, 10)}T00:00:00`);
   if (!Number.isFinite(date.getTime())) return null;
@@ -1249,7 +1262,7 @@ export function tickSecurityCouncilElectionSchedule(
     state = { ...state, scheduleStage: nextStage };
     const notificationDate =
       `${state.year}-06-${String(ELECTION_SCHEDULE[nextStage - 1].day).padStart(2, "0")}`;
-    notifications.push(createElectionScheduleNotification(state.year, nextStage, notificationDate, state));
+    notifications.push(createElectionScheduleNotification(state.year, nextStage, notificationDate, state, locale));
   }
 
   if (isVotingPeriod && state.phase === "voting") {

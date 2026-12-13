@@ -1,0 +1,289 @@
+{
+  "common": {
+    "close": "닫기",
+    "cancel": "취소",
+    "understand": "알았어요"
+  },
+  "menu": {
+    "title": "국제기구",
+    "infoTitle": "국제기구",
+    "infoDescription": "국제연합 산하 기구와 전문기관, 지역기구를 살펴보세요."
+  },
+  "tabs": {
+    "un": "국제연합 기구 및 전문기관",
+    "regional": "지역기구 및 경제권"
+  },
+  "cards": {
+    "viewMembership": "{organization} 멤버십 보기",
+    "information": "{organization} 정보"
+  },
+  "organizationNames": {
+    "default": "국제기구",
+    "interpol": "인터폴",
+    "who": "세계보건기구",
+    "unesco": "국제연합 교육과학문화기구",
+    "wto": "세계무역기구",
+    "ilo": "국제노동기구",
+    "fao": "국제연합 식량농업기구",
+    "imo": "국제해사기구",
+    "itu": "국제전기통신연합",
+    "wmo": "세계기상기구",
+    "asean": "동남아시아국가연합",
+    "eu": "유럽연합",
+    "arabLeague": "아랍연맹",
+    "africanUnion": "아프리카 연합",
+    "oic": "이슬람협력기구",
+    "brics": "브라질·러시아·인도·중국·남아프리카공화국 협력 포럼",
+    "nato": "북대서양조약기구",
+    "opec": "석유수출국기구",
+    "g20": "주요 20개국 협의체",
+    "apec": "아시아태평양경제협력체",
+    "sco": "상하이협력기구",
+    "oas": "미주기구",
+    "gcc": "걸프협력회의",
+    "mercosur": "남미공동시장",
+    "commonwealth": "영연방",
+    "g7": "주요 7개국 협의체",
+    "quad": "4자 안보 대화",
+    "oecd": "경제협력개발기구"
+  },
+  "organizationInfo": {
+    "default": {
+      "description": "회원국을 위한 국제협력 포럼입니다.",
+      "focus": "구성원 간 대화 및 정책 조정."
+    },
+    "interpol": {
+      "description": "회원국의 경찰이 국경을 넘는 범죄에 맞서 협력할 수 있도록 돕는 조직입니다.",
+      "focus": "경찰 정보 교환, 국제 지원 조정 및 국경 간 범죄 집행."
+    },
+    "who": {
+      "description": "보건 분야의 국제 협력을 주도하고 조정하는 국제연합 산하 기구입니다.",
+      "focus": "공중 보건, 발병 대응 및 글로벌 보건 지침."
+    },
+    "unesco": {
+      "description": "교육, 과학, 문화 분야에서 국가 간 협력을 촉진하는 국제연합 산하 기구입니다.",
+      "focus": "교육, 유산 보존, 과학, 표현의 자유."
+    },
+    "wto": {
+      "description": "국제 무역에 관한 규칙을 제공하고 무역 분쟁 해결을 위한 포럼을 제공하는 조직입니다.",
+      "focus": "회원 간의 무역 규칙, 협상 및 분쟁 해결."
+    },
+    "ilo": {
+      "description": "노동자의 권리와 적절한 노동 기준을 향상시키는 국제연합 산하 기구입니다.",
+      "focus": "노동 기준, 근로자 보호, 정부, 고용주, ​​근로자 간의 대화."
+    },
+    "fao": {
+      "description": "기아 종식과 식량 안보 개선을 위한 국제적 노력을 주도하는 국제연합 산하 기구입니다.",
+      "focus": "농업, 식품, 영양, 지속 가능한 천연자원 관리."
+    },
+    "imo": {
+      "description": "국제 운송에 대한 안전 및 환경 보호 규칙을 개발하는 국제연합 산하 기구입니다.",
+      "focus": "선박안전, 해상보안, 해양오염 방지."
+    },
+    "itu": {
+      "description": "무선 스펙트럼, 위성 궤도 및 통신 표준을 조정하는 국제연합 산하 기구입니다.",
+      "focus": "글로벌 연결성과 정보통신기술의 발전."
+    },
+    "wmo": {
+      "description": "날씨, 기후, 수질 관측에 대한 국제 협력을 촉진하는 국제연합 산하 기구입니다.",
+      "focus": "기상 데이터, 조기 경보, 기후 및 수문학."
+    },
+    "asean": {
+      "description": "동남아시아 국가 간의 협력과 통합을 촉진하는 지역 조직입니다.",
+      "focus": "지역 정치·안보, 경제, 사회문화 협력.",
+      "requirement": "국가는 동남아시아에 있어야 합니다."
+    },
+    "eu": {
+      "description": "다양한 분야에 걸쳐 제도와 정책을 공유하는 유럽 국가들의 정치적, 경제적 연합입니다.",
+      "focus": "공동 시장, 국경 간 정책, 지역 협력.",
+      "requirement": "국가는 유럽에 있어야 합니다."
+    },
+    "arabLeague": {
+      "description": "아랍 회원국 간의 조정과 관계를 촉진하는 지역 조직입니다.",
+      "focus": "정치, 경제, 문화, 사회적 협의와 협력.",
+      "requirement": "국가는 중동 또는 북아프리카에 있어야 합니다."
+    },
+    "africanUnion": {
+      "description": "아프리카 전역의 단결, 평화, 발전을 촉진하는 대륙 조직입니다.",
+      "focus": "아프리카 통합, 분쟁 해결 및 지속 가능한 개발.",
+      "requirement": "그 나라는 아프리카에 있어야 합니다."
+    },
+    "oic": {
+      "description": "회원국 간 협력과 결속을 강화하는 정부간 기구.",
+      "focus": "이슬람 세계에 영향을 미치는 정치 협의, 개발, 인도주의적 지원 및 문제.",
+      "requirement": "국가의 주요 종교는 이슬람교여야 합니다."
+    },
+    "brics": {
+      "description": "브라질, 러시아, 인도, 중국, 남아프리카공화국 간의 대화와 협력을 강화하는 포럼입니다.",
+      "focus": "글로벌 거버넌스에서의 경제 협력, 개발 및 조정.",
+      "requirement": "중국과 러시아와의 관계 점수는 모두 50점 이상이어야 합니다."
+    },
+    "nato": {
+      "description": "북대서양과 유럽 회원국들의 집단방위동맹.",
+      "focus": "동맹조약에 따른 안보협의와 집단방위.",
+      "requirement": "국가는 북미 또는 유럽에 있어야 합니다."
+    },
+    "opec": {
+      "description": "회원들의 석유 정책을 조정하는 석유 수출국의 조직입니다.",
+      "focus": "석유 정책 조정 및 에너지 시장 안정성.",
+      "requirement": "국가는 석유를 생산해야 한다."
+    },
+    "g20": {
+      "description": "주요 경제권과 유럽연합, 아프리카연합이 참여하는 국제경제협력 포럼입니다.",
+      "focus": "글로벌 경제 조정, 금융 안정성 및 개발.",
+      "requirement": "국가는 국내총생산 기준으로 세계 상위 20위 안에 들어야 합니다."
+    }
+  },
+  "info": {
+    "title": "조직정보",
+    "about": "조직에 대하여",
+    "focus": "초점 분야",
+    "membershipBenefit": "멤버십 효과/보너스:",
+    "researchBonus": "국제기구 협력 연구: +{percent}% 혜택",
+    "benefitInactive": "귀하의 국가가 회원이 되면 혜택이 활성화됩니다."
+  },
+  "benefits": {
+    "interpol": "범죄율 {value}%",
+    "who": "전염병 및 전염병 위험 {value}%",
+    "unesco": "과학 연구 속도 {value}%",
+    "wto": "판매 가격 {sell}%, 구매 가격 {buy}%",
+    "ilo": "제조 생산 {value}%",
+    "fao": "식량 생산 {value}%",
+    "imo": "어업 생산량 {value}%",
+    "itu": "연구 속도 {value}%",
+    "wmo": "자연재해 위험 {value}%",
+    "asean": "구성 속도 {value}%",
+    "eu": "세입 {value}%",
+    "arabLeague": "외교적 영향력 +{value} 국제연합 표결",
+    "africanUnion": "구성 속도 {value}%",
+    "oic": "식량 생산 {value}%",
+    "brics": "국민소득 {value}%",
+    "nato": "군사력 {value}%",
+    "opec": "유가 {value}%",
+    "g20": "국민소득 {value}%"
+  },
+  "eligibility": {
+    "title": "회원 자격 요건",
+    "loading": "요구사항을 확인하기 위해 국가 데이터를 로드하는 중...",
+    "error": "요구사항 확인 데이터를 로드할 수 없습니다. ",
+    "requirements": {
+      "geography": {
+        "asean": "동남아시아 국가만 가입할 수 있습니다.",
+        "eu": "유럽 ​​국가만 가입할 수 있습니다.",
+        "nato": "북미나 유럽 국가만 가입할 수 있습니다.",
+        "arabLeague": "중동이나 북아프리카 국가만 가입할 수 있습니다.",
+        "africanUnion": "아프리카 국가만 가입할 수 있습니다."
+      },
+      "oil-production": {
+        "opec": "국가는 석유를 생산해야 한다."
+      },
+      "diplomacy": {
+        "brics": "중국과 러시아와의 관계 점수는 모두 50점 이상이어야 합니다."
+      },
+      "gdp-ranking": {
+        "g20": "국가는 국내총생산 기준으로 세계 상위 20위 안에 들어야 합니다."
+      },
+      "religion": {
+        "oic": "이슬람교가 국가의 주요 종교여야 합니다."
+      }
+    },
+    "reasons": {
+      "geography": {
+        "asean": {
+          "eligible": "귀하의 국가({country})는 동남아시아에 있습니다.",
+          "ineligible": "귀하의 국가({country})는 동남아시아에 있지 않습니다.",
+          "unknown": "해당 국가의 국가 식별 코드를 사용할 수 없습니다. "
+        },
+        "eu": {
+          "eligible": "귀하의 국가({country})는 유럽에 있습니다.",
+          "ineligible": "귀하의 국가({country})가 유럽에 있지 않습니다.",
+          "unknown": "해당 국가의 대륙 데이터를 사용할 수 없습니다."
+        },
+        "nato": {
+          "eligible": "귀하의 국가({country})는 북미 또는 유럽에 있습니다.",
+          "ineligible": "귀하의 국가({country})가 북미나 유럽에 있지 않습니다.",
+          "unknown": "해당 국가의 대륙 데이터를 사용할 수 없습니다."
+        },
+        "arabLeague": {
+          "eligible": "귀하의 국가({country})는 중동 또는 북아프리카에 있습니다.",
+          "ineligible": "귀하의 국가({country})는 중동이나 북아프리카에 있지 않습니다.",
+          "unknown": "해당 국가의 국가 식별 코드를 사용할 수 없습니다. "
+        },
+        "africanUnion": {
+          "eligible": "귀하의 국가({country})는 아프리카에 있습니다.",
+          "ineligible": "귀하의 국가({country})는 아프리카에 있지 않습니다.",
+          "unknown": "해당 국가의 대륙 데이터를 사용할 수 없습니다."
+        }
+      },
+      "oil": {
+        "eligible": "귀하의 국가({country})는 {value} 석유를 생산합니다.",
+        "ineligible": "귀하의 국가({country})는 석유(생산량: {value})를 생산하지 않습니다.",
+        "unknown": "해당 국가의 석유 생산량 데이터는 제공되지 않습니다."
+      },
+      "diplomacy": {
+        "eligible": "중국({china}) 및 러시아({russia})와의 관계 점수가 요구 사항을 충족합니다.",
+        "ineligible": "중국({china}) 및 러시아({russia})와의 관계 점수는 모두 50 이상이어야 합니다.",
+        "unknown": "외교 관계 데이터를 사용할 수 없습니다. ",
+        "loading": "외교관계 점수를 불러오는 중입니다.",
+        "details": "중국과의 관계: {china}; 러시아와의 관계: {russia}."
+      },
+      "gdp": {
+        "eligible": "귀하의 국가({country})는 순 국내총생산 기준으로 세계 상위 20위 안에 듭니다.",
+        "ineligible": "귀하의 국가({country})는 {rank} 등급입니다. ",
+        "unknown": "사용 가능한 국가 데이터로 해당 국가의 국내총생산 순위를 계산할 수 없습니다.",
+        "details": "순 국내총생산 순위: {total}개 국가 중 {rank}위."
+      },
+      "religion": {
+        "eligible": "귀하 국가의 ({country}) 주요 종교는 이슬람교입니다.",
+        "ineligible": "귀하 국가({country})의 주요 종교는 이슬람교가 아닌 {religion}입니다.",
+        "unknown": "해당 국가의 주요 종교 데이터는 제공되지 않습니다."
+      },
+      "default": "회원 자격을 확인할 수 없습니다."
+    }
+  },
+  "members": {
+    "benefitTitle": "멤버십 효과/혜택",
+    "alreadyMember": "이미 회원입니다",
+    "activeMember": "정회원",
+    "reviewing": "검토 중({days}일)",
+    "requirementsUnmet": "회원 자격 요건이 충족되지 않았거나 확인할 수 없습니다.",
+    "apply": "신청서 제출",
+    "listTitle": "회원국({count})",
+    "loading": "회원 데이터 로드 중...",
+    "empty": "이 조직에 대한 회원 데이터가 없습니다.",
+    "you": "너",
+    "permanent": "영구회원",
+    "regular": "회원"
+  },
+  "application": {
+    "defaultCountry": "인도네시아 공화국",
+    "title": "회원가입 신청",
+    "pendingTitle": "신청서 검토 중(30일)",
+    "pendingDescription": "{country}의 멤버십 신청서는 {organization} 회원 협의회에서 검토 중입니다.",
+    "reviewPeriod": "검토기간",
+    "daysRemaining": "{days}일 남음",
+    "approvalChance": "합격 확률",
+    "acceptedTitle": "신청이 승인되었습니다!",
+    "acceptedDescription": "축하합니다! {country}의 {organization} 가입 신청이 승인되었습니다(승인 확률: {rate}%). 모든 가입 혜택이 활성화됩니다.",
+    "rejectedTitle": "신청이 거부됨",
+    "rejectedDescription": "{country}의 이전 멤버십 신청이 회원 협의회에 의해 거부되었습니다. ",
+    "summaryTitle": "지원서 요약",
+    "applicantCountry": "신청 국가:",
+    "targetOrganization": "대상 조직:",
+    "processingTime": "처리 시간:",
+    "simulationDays": "{days} 시뮬레이션 일수",
+    "estimatedAcceptance": "예상 승인:",
+    "highChance": "높음(65%~90%)",
+    "fee": "신청비:",
+    "sending": "제출 중...",
+    "submit": "신청서 제출"
+  },
+  "insufficientFunds": {
+    "title": "자금 부족",
+    "close": "자금 부족 정보 폐쇄",
+    "description": "국고에는 회원가입비를 지불할 자금이 부족합니다.",
+    "fee": "신청비:",
+    "available": "사용 가능한 자금:",
+    "shortage": "부족:"
+  }
+}

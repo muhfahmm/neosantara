@@ -9,6 +9,7 @@ import { getCovertPersonnel, recruitPersonnel, COVERT_PERSONNEL_UPDATED_EVENT } 
 import { SABOTASE_TARGET_OPTIONS } from "@/app/page/detail_negara/3_operasi_militer/3_sabotase/sabotaseTargetOptions";
 import RekrutPenyabotModal from "@/app/page/detail_negara/3_operasi_militer/3_sabotase/RekrutPenyabotModal";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 interface KonfirmasiSabotaseModalsProps {
   isOpen: boolean;
@@ -71,7 +72,9 @@ export default function KonfirmasiSabotaseModals({
 
   if (!isOpen || !targetCountry) return null;
 
-  const targetName = targetCountry.countryName || tr('menu.targetFallback');
+  const targetName = targetCountry.countryName
+    ? getLocalizedCountryName(targetCountry.countryName, language)
+    : tr('menu.targetFallback');
   const hasAgent = penyabotCount >= 1;
   const isFuelOk = travelFuelStatus ? travelFuelStatus.ok : true;
   const maxPersonnelToSend = penyabotCount;

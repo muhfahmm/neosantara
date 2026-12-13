@@ -11,7 +11,8 @@
     "inResearch": "In Research",
     "noData": "Data unavailable.",
     "unknownCountry": "Unknown country",
-    "playerCountry": "Player's Country"
+    "playerCountry": "Player's Country",
+    "uranium": "Uranium"
   },
   "dashboard": {
     "title": "Nuclear Strategic Command",

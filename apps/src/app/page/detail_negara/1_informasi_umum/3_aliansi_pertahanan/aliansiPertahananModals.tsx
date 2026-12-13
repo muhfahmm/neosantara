@@ -7,6 +7,7 @@ import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModa
 import TravelFuelCostPanel from "@/app/page/navigasi_menu/2_navigasi_bawah/3_produksi_konsumsi/fuelLogic/TravelFuelCostPanel";
 import type { TravelFuelStatus } from "@/app/page/navigasi_menu/2_navigasi_bawah/3_produksi_konsumsi/fuelLogic/travelFuelLogic";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import CountryPrompt from "../CountryPrompt";
 interface AliansiPertahananModalProps {
 	isOpen: boolean;
 	countryName?: string | null;
@@ -28,7 +29,7 @@ export default function AliansiPertahananModal({ isOpen, countryName, onClose, o
 					<RootInfoModalHeader title={t("detail_negara_ai.alliance.buildTitle")} onClose={onClose} size="compact" />
 					
 					<p className="text-sm sm:text-base text-root-text mb-6 leading-relaxed">
-						{t("detail_negara_ai.alliance.buildPromptPrefix")} <strong className="text-white">{countryName}</strong>? {t("detail_negara_ai.alliance.buildPromptSuffix")}
+						<CountryPrompt template={t("detail_negara_ai.alliance.buildPromptPrefix")} countryName={countryName} /> {t("detail_negara_ai.alliance.buildPromptSuffix")}
 					</p>
 					{travelFuelStatus && <TravelFuelCostPanel status={travelFuelStatus} />}
 				</div>

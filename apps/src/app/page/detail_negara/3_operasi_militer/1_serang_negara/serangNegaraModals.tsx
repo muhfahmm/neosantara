@@ -9,6 +9,7 @@ import KonfirmasiSerangModals from "@/app/page/navigasi_menu/2_navigasi_bawah/6_
 import { areSameWarCountry, getWarCountryIdentity } from './warCountryIdentity';
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
 import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
+import CountryPrompt from "../../1_informasi_umum/CountryPrompt";
 
 import { getArmadaPowerSummary } from "@/app/page/navigasi_menu/2_navigasi_bawah/6_pertahanan/4_armada/logic/armadaLogic";
 import { applyWarLossesToUserArmada } from './war_algoritm/battleEngine';
@@ -104,8 +105,8 @@ export default function SerangNegaraModal({
 					<div className="space-y-5 p-5 sm:p-6">
 						<p className="text-sm leading-relaxed text-root-text">
 							{isSelfAttack
-								? <>{t("detail_negara_ai.military.selfAttackPrefix")} <strong className="text-white">{countryName}</strong> {t("detail_negara_ai.military.selfAttackSuffix")}</>
-								: <>{t("detail_negara_ai.military.pactAttackPrefix")} <strong className="text-white">{countryName}</strong> {t("detail_negara_ai.military.pactAttackMid")} <strong className="text-amber-300">{t("detail_negara_ai.actions.nonAggressionPact")}</strong> {t("detail_negara_ai.military.pactAttackSuffix")}</>}
+								? <>{t("detail_negara_ai.military.selfAttackPrefix")} <strong className="text-white">{getLocalizedCountryName(countryName, language)}</strong> {t("detail_negara_ai.military.selfAttackSuffix")}</>
+								: <CountryPrompt template={t("detail_negara_ai.military.pactAttackPrefix")} countryName={countryName} />}
 						</p>
 						{!isSelfAttack && <p className="text-xs leading-relaxed text-root-subtle">
 							{t("detail_negara_ai.military.pactAttackNote")}

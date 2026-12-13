@@ -1,0 +1,101 @@
+{
+  "menu": "메뉴",
+  "profile": "프로필",
+  "statusBar": {
+    "gems": "보석",
+    "kesejahteraan": "복지",
+    "peringkat": "계급",
+    "kepuasan": "만족",
+    "kasNegara": "국고",
+    "populasi": "인구",
+    "fpsMonitor": "초당 프레임 수 모니터"
+  },
+  "fpsDetails": {
+    "title": "지도 성능 세부정보",
+    "copyLog": "로그 복사",
+    "renderTime": "렌더링 시간",
+    "longTasks": "긴 JavaScript 작업",
+    "cityLabels": "도시 라벨",
+    "filledPolygons": "채워진 다각형",
+    "zoomScale": "줌 배율",
+    "canvas": "캔버스(너비 × 높이 @ 기기 픽셀 비율)",
+    "cameraEvents": "카메라 이벤트",
+    "perSecond": "초당"
+  },
+  "tooltips": {
+    "gems": "보석 상점을 열려면 클릭하세요.",
+    "gemsTitle": "플레이어 보석 잔액",
+    "gemsDesc": "보석 상점에서 보석을 구매하려면 클릭하세요.",
+    "kesejahteraan": "복지정보를 보시려면 클릭하세요",
+    "peringkat": "순위 세부정보를 보려면 클릭하세요.",
+    "kepuasan": "만족도 세부정보를 보려면 클릭하세요.",
+    "kasNegara": "내셔널 트레저리 샵(NEO)을 열려면 클릭하세요.",
+    "kasNegaraTitle": "국고예산",
+    "kasNegaraDesc": "NEO 상점에서 국고에 자금을 추가하려면 클릭하세요.",
+    "populasi": "인구 세부정보를 보려면 클릭하세요.",
+    "populationTitle": "인구통계학적 세부정보",
+    "births": "출생",
+    "deaths": "사망자",
+    "netGrowth": "순증가",
+    "fps": "초당 프레임 수 모니터 세부 정보 열기"
+  },
+  "actions": {
+    "quickSave": "빠른 저장",
+    "restart": "다시 시작",
+    "openMenu": "일시정지 메뉴 열기",
+    "zoom": "줌"
+  },
+  "navigation": {
+    "gameMenu": "게임 메뉴",
+    "mainMenu": "메인 메뉴 탐색",
+    "subMenu": "하위 메뉴 탐색",
+    "mainMap": "메인 시뮬레이션",
+    "globalMap": "세계지도",
+    "top": {
+      "groupLabel": "지도 보기 탐색",
+      "map": "전술 지도",
+      "diplomacy": "외교관계",
+      "focusHome": "귀하의 국가에 초점을 맞추고 확대/축소하세요"
+    },
+    "main": {
+      "kepuasan": "만족",
+      "populasi": "인구",
+      "produksiKonsumsi": "생산과 소비",
+      "ekonomi": "경제",
+      "pembangunan": "건설",
+      "pertahanan": "방어",
+      "geopolitik": "지정학",
+      "sosialBudaya": "사회와 문화",
+      "kementerian": "사역"
+    },
+    "sub": {
+      "kepuasanStatistics": "만족도 통계",
+      "increaseSatisfaction": "만족도 향상",
+      "populationSummary": "인구 요약",
+      "trade": "거래",
+      "tax": "구실",
+      "loans": "대출",
+      "income": "소득",
+      "purchasingPower": "구매력",
+      "economicSystem": "경제 시스템",
+      "production": "생산",
+      "publicFacilities": "공공시설",
+      "housing": "주택 및 정착지",
+      "nationalGrid": "국가 전력망",
+      "foodIndustry": "식품 산업",
+      "attackCountry": "국가 공격",
+      "intelligence": "정보·첩보",
+      "capturedTerritory": "점령된 영토",
+      "fleet": "함대",
+      "icbm": "대륙간 탄도 미사일",
+      "un": "유엔",
+      "embassy": "대사관",
+      "internationalOrganizations": "국제기구",
+      "relationLevel": "관계 수준",
+      "religion": "종교 및 신념",
+      "nationalIdeology": "국가 이데올로기",
+      "opennessDoctrine": "개방 정책",
+      "ministry": "사역"
+    }
+  }
+}

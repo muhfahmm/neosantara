@@ -5,6 +5,7 @@ import React, { useState, useMemo } from "react";
 import { X, Zap, Building2, Home, Factory, Search, Shield } from "lucide-react";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 interface CountryDetailKonsumsiModalProps {
   isOpen: boolean;
@@ -24,6 +25,7 @@ export default function CountryDetailKonsumsiModal({
   const [searchQuery, setSearchQuery] = useState("");
 
   const countryName = countryData?.name_id || countryData?.name || countryData?.country || t("game.consumptionDetailModal.unknownCountry");
+  const localizedCountryName = getLocalizedCountryName(countryName, language);
 
   // Utility findMeta
   const findMeta = (key: string) => {
@@ -215,7 +217,7 @@ export default function CountryDetailKonsumsiModal({
             </div>
             <div>
               <h2 className="text-[length:var(--modal-font-title)] font-bold text-rose-400 tracking-tight leading-none uppercase">
-                {t("game.consumptionDetailModal.title", { country: countryName })}
+                {t("game.consumptionDetailModal.title", { country: localizedCountryName })}
               </h2>
               <p className="text-[10px] text-root-subtle font-semibold mt-0.5">{t("game.consumptionDetailModal.subtitle")}</p>
             </div>
@@ -239,7 +241,7 @@ export default function CountryDetailKonsumsiModal({
               <div>
                 <p className="text-[9px] font-black uppercase tracking-wider text-rose-400">{t("game.consumptionDetailModal.totalEstimated")}</p>
                 <p className="text-lg sm:text-xl font-black text-rose-400 mt-1 break-words">
-                  {totalAllBreakdownConsumption.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalAllBreakdownConsumption.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-rose-300/70 mt-1.5 font-medium">{t("game.consumptionDetailModal.nationalEnergyLoad")}</p>
@@ -252,7 +254,7 @@ export default function CountryDetailKonsumsiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("game.consumptionDetailModal.productionMining")}</p>
                 </div>
                 <p className="text-base sm:text-lg font-black text-root-accent">
-                  {totalProduksiConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalProduksiConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("game.consumptionDetailModal.industryTypes", { count: String(produksiBreakdown.filter(p => p.count > 0).length) })}</p>
@@ -265,7 +267,7 @@ export default function CountryDetailKonsumsiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("game.consumptionDetailModal.publicPlaces")}</p>
                 </div>
                 <p className="text-base sm:text-lg font-black text-root-accent">
-                  {totalTempatUmumConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalTempatUmumConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("game.consumptionDetailModal.publicFacilities", { count: String(tempatUmumBreakdown.filter(t => t.count > 0).length) })}</p>
@@ -278,7 +280,7 @@ export default function CountryDetailKonsumsiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("game.consumptionDetailModal.defenseSecurity")}</p>
                 </div>
                 <p className="text-base sm:text-lg font-black text-root-accent">
-                  {totalPertahananConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalPertahananConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("game.consumptionDetailModal.basesInfrastructure", { count: String(pertahananBreakdown.filter(p => p.count > 0).length) })}</p>
@@ -291,7 +293,7 @@ export default function CountryDetailKonsumsiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("game.consumptionDetailModal.housingSettlement")}</p>
                 </div>
                 <p className="text-base sm:text-lg font-black text-root-accent">
-                  {totalHunianConsumption.toLocaleString(language, { maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalHunianConsumption.toLocaleString(language, { maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("game.consumptionDetailModal.householdLoad")}</p>
@@ -391,13 +393,13 @@ export default function CountryDetailKonsumsiModal({
                     <div>
                       <p className="text-[9px] text-root-subtle">{t("game.consumptionDetailModal.consumptionPerUnit")}</p>
                       <p className="text-xs font-bold text-root-text">
-                        {item.rate.toLocaleString(language, { maximumFractionDigits: 4 })} MW
+                        {item.rate.toLocaleString(language, { maximumFractionDigits: 4 })} {t("navigation_electricity_grid.megawattUnit")}
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="text-[9px] text-rose-400 font-bold">{t("game.consumptionDetailModal.totalLoad")}</p>
                       <p className="text-sm font-black text-rose-400">
-                        {item.total.toLocaleString(language, { maximumFractionDigits: 2 })} MW
+                        {item.total.toLocaleString(language, { maximumFractionDigits: 2 })} {t("navigation_electricity_grid.megawattUnit")}
                       </p>
                     </div>
                   </div>

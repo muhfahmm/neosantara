@@ -2031,9 +2031,9 @@ export function PencapaianContent({ countryDetail, setCountryDetail, currentDate
 
     const title = item.dynamicTitle || t(`side_pencapaian.items.${item.id}.title`) || item.id;
     const rewardText = [
-      item.reward.gems ? `${item.reward.gems} Gems` : null,
+      item.reward.gems ? `${item.reward.gems} ${t('side_shop.gemUnit')}` : null,
       item.reward.neo ? `${item.reward.neo.toLocaleString('id-ID')} NEO` : null,
-      item.reward.xp ? `+${item.reward.xp} XP` : null,
+      item.reward.xp ? `+${item.reward.xp} ${t('side_misi.xpUnit')}` : null,
     ].filter(Boolean).join(' + ');
 
     const toast = (t('side_pencapaian.claimedToast') || '🎉 Selamat! Hadiah {title} diklaim: {reward}')
@@ -2239,14 +2239,14 @@ export function PencapaianContent({ countryDetail, setCountryDetail, currentDate
                   {item.reward.gems !== undefined && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-400/40 text-root-body font-black text-[10px]">
                       <Gem className="h-3 w-3 text-cyan-300" />
-                      {item.reward.gems} Gems
+                      {item.reward.gems} {t('side_shop.gemUnit')}
                     </span>
                   )}
 
                   {item.reward.xp !== undefined && (
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-400/40 text-root-body font-black text-[10px]">
                       <Sparkles className="h-3 w-3 text-purple-300" />
-                      +{item.reward.xp} XP
+                      +{item.reward.xp} {t('side_misi.xpUnit')}
                     </span>
                   )}
                 </div>

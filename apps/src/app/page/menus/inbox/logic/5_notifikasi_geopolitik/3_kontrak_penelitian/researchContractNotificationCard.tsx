@@ -2,8 +2,7 @@ import React from 'react';
 import { FlaskConical, Check, X, Atom } from 'lucide-react';
 import { ResearchContractOfferNotification } from './researchContractLogic';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
-import { getInboxNotificationMessage, getInboxNotificationSender } from '../../notificationMessage';
-import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import { getInboxNotificationMessage, getInboxNotificationSender, getLocalizedInboxPartner } from '../../notificationMessage';
 
 interface ResearchContractNotificationCardProps {
  notification: ResearchContractOfferNotification;
@@ -19,7 +18,7 @@ export default function ResearchContractNotificationCard({
  const { t } = useLanguage();
  const isHandled = notification.isHandled;
  const status = notification.status;
- const partner = getLocalizedCountryName(notification.partnerCountry || 'Mitra');
+ const partner = getLocalizedInboxPartner(notification.partnerCountry, t);
 
  return (
  <div className={`border-l-4 ${isHandled ? (status === 'rejected' ? 'bg-rose-950/30 border-rose-500' : 'bg-emerald-950/30 border-emerald-500') : 'bg-purple-950/40 border-purple-500'} p-4 sm:p-5 rounded-r-2xl shadow-lg flex gap-4 items-start select-none relative overflow-hidden transition-all border border-purple-500/20`}>

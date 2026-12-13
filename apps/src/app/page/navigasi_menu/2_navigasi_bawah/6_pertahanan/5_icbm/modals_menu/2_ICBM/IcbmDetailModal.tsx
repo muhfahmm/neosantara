@@ -240,7 +240,7 @@ export default function IcbmDetailModal({ isOpen, onClose, countryDetail, curren
                       <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center lg:gap-3">
                         <div className="flex shrink-0 flex-col gap-1 text-[10px] font-bold text-rose-400">
                           <span className="whitespace-nowrap">-{totalCashCost.toLocaleString(language, { maximumFractionDigits: 0 })} NEO</span>
-                          <span className="whitespace-nowrap">-{totalUraniumCost} uranium</span>
+                          <span className="whitespace-nowrap">-{totalUraniumCost} {translate("common.uranium")}</span>
                         </div>
                         <div className="flex min-w-0 flex-1 items-center">
                           <button

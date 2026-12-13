@@ -1,0 +1,15 @@
+{
+  "source": "출발지",
+  "ongoingCount": "진행 중인 활동 {count}건",
+  "subtitle": "외교 및 국방 활동",
+  "activeSince": "활동 시작",
+  "eta": "도착 예정",
+  "target": "목적지",
+  "intercept": "차단/취소",
+  "title": "활동 추적",
+  "empty": "진행 중인 활동이 없습니다.",
+  "actions": {
+    "open": "활동 추적 열기",
+    "close": "활동 추적 닫기"
+  }
+}

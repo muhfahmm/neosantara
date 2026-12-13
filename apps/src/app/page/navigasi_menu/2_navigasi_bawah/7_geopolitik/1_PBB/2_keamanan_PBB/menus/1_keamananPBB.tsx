@@ -29,6 +29,8 @@ import {
 import { hasPermanentSecurityCouncilSeatResearch } from "@/app/page/bonus_logic";
 import { hasActiveGlobalWarBan } from "../../1_resolusi_PBB/logic/1_warBanLogic";
 import { getIsoForCountryName } from "../../pbbCountryIso";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
+import { COUNCIL_REGION_TRANSLATION_KEYS } from "../logika_anggota_tidak_tetap/securityCouncilElection";
 
 interface KeamananPBBProps {
   selectedCountry: any;
@@ -660,12 +662,13 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                         const clean = norm.replace(/[^a-z0-9]/g, '');
                         const isAnnexed = Boolean(annexedStore[raw] || annexedStore[norm] || (clean && annexedStore[clean]) || annexedStore[m.iso]);
                         const isUserCountry = norm === userCountryName.toLowerCase().trim() || m.iso.toLowerCase() === userIso;
+                        const localizedName = getLocalizedCountryName(m.iso, language);
 
                         if (isAnnexed) {
                           return (
                             <div key={m.iso} className="bg-root-surface/40 border border-dashed border-rose-500/40 p-3 rounded-lg flex flex-col items-center justify-center text-center relative shadow-sm opacity-60">
                               <span className="text-[9px] font-black text-rose-400 uppercase tracking-widest">{pbb("council.emptySlot")}</span>
-                              <span className="text-[10px] font-bold text-root-subtle mt-1 line-through">{m.name}</span>
+                              <span className="text-[10px] font-bold text-root-subtle mt-1 line-through">{localizedName}</span>
                               <span className="text-[8px] font-bold text-rose-500/80 uppercase mt-0.5">{pbb("council.annexed")}</span>
                             </div>
                           );
@@ -681,8 +684,8 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                             }`}
                           >
                             <div className="absolute -top-2 -right-2 bg-amber-500 text-root-canvas text-[8px] font-black px-1.5 py-0.5 rounded-lg uppercase tracking-wider shadow-sm">{pbb("council.veto")}</div>
-                            {renderFlag(m.iso, m.name)}
-                            <span className={`text-[10px] font-black mt-1 leading-tight ${isUserCountry ? 'text-root-accent' : 'text-root-text'}`}>{m.name}</span>
+                            {renderFlag(m.iso, localizedName)}
+                            <span className={`text-[10px] font-black mt-1 leading-tight ${isUserCountry ? 'text-root-accent' : 'text-root-text'}`}>{localizedName}</span>
                           </div>
                         );
                       })}
@@ -702,12 +705,13 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                         const clean = norm.replace(/[^a-z0-9]/g, '');
                         const isAnnexed = Boolean(annexedStore[raw] || annexedStore[norm] || (clean && annexedStore[clean]) || annexedStore[m.iso]);
                         const isUserCountry = norm === userCountryName.toLowerCase().trim() || m.iso.toLowerCase() === userIso;
+                        const localizedName = getLocalizedCountryName(m.iso, language);
 
                         if (isAnnexed) {
                           return (
                             <div key={m.iso} className="bg-root-surface/40 border border-dashed border-cyan-500/40 p-3 rounded-lg flex flex-col items-center justify-center text-center relative shadow-sm opacity-60">
                               <span className="text-[9px] font-black text-cyan-400 uppercase tracking-widest">{pbb("council.emptySlot")}</span>
-                              <span className="text-[10px] font-bold text-root-subtle mt-1 line-through">{m.name}</span>
+                              <span className="text-[10px] font-bold text-root-subtle mt-1 line-through">{localizedName}</span>
                               <span className="text-[8px] font-bold text-cyan-500/80 uppercase mt-0.5">{pbb("council.annexed")}</span>
                             </div>
                           );
@@ -722,9 +726,9 @@ export default function KeamananPBB({ selectedCountry, countryDetail, setCountry
                                 : 'bg-root-canvas border border-root-accent/20 hover:border-root-accent/40'
                             }`}
                           >
-                            {renderFlag(m.iso, m.name)}
-                            <span className={`text-[10px] font-bold mt-1 leading-tight ${isUserCountry ? 'text-root-accent' : 'text-root-text'}`}>{m.name}</span>
-                            <span className="mt-1 text-[8px] text-root-muted">{m.region} · {pbb("council.memberUntil", { year: m.termEndYear })}</span>
+                            {renderFlag(m.iso, localizedName)}
+                            <span className={`text-[10px] font-bold mt-1 leading-tight ${isUserCountry ? 'text-root-accent' : 'text-root-text'}`}>{localizedName}</span>
+                            <span className="mt-1 text-[8px] text-root-muted">{pbb(COUNCIL_REGION_TRANSLATION_KEYS[m.region])} · {pbb("council.memberUntil", { year: m.termEndYear })}</span>
                             <span className={`mt-1 text-[8px] font-bold ${m.vetoUsed ? 'text-rose-300' : 'text-amber-300'}`}>
                               {m.vetoUsed ? pbb("council.vetoUsed") : pbb("council.vetoAvailable")}
                             </span>

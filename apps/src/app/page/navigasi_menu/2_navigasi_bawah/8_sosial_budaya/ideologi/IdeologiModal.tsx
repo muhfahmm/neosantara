@@ -289,6 +289,7 @@ export default function IdeologiModal({ isOpen, onClose, onOpenDebt, countryDeta
       <IdeologiInfoModal
         isOpen={Boolean(infoTarget)}
         onClose={() => setInfoTarget(null)}
+        ideologyKey={infoTargetKey}
         title={infoTarget ? t(`nav_sosial_budaya_ideologi.ideologies.${infoTargetKey}`) : ''}
         icon={infoTarget ? IDEOLOGY_ICONS[infoTarget] : <Shield className="w-5 h-5" />}
         bonusText={infoTargetBonusText}

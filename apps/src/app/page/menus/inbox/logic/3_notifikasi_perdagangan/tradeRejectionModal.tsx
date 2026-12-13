@@ -27,7 +27,9 @@ export default function TradeRejectionModal({
  const { t } = useLanguage();
  if (!isOpen) return null;
 
- const partner = getLocalizedCountryName(partnerCountry || 'Mitra');
+ const partner = partnerCountry
+ ? getLocalizedCountryName(partnerCountry)
+ : t('side_inbox.trade.defaultPartner');
  const isClosedEconomy = reason === 'closed_system';
  const isHighCentralization = reason === 'high_centralization';
 
@@ -46,8 +48,8 @@ export default function TradeRejectionModal({
 
  if (isHighCentralization) {
  return {
- title: t('side_inbox.tradeModals.closedAlertTitle'),
- description: t('side_inbox.tradeModals.closedAlertDesc', { partner }),
+ title: t('side_inbox.tradeValidation.highCentralization.title'),
+ description: t('side_inbox.tradeModals.highCentralizationDesc'),
  recommendations: defaultRecommendations,
  };
  }

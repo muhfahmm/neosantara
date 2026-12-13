@@ -1,0 +1,97 @@
+{
+  "menu": {
+    "title": "사보타주",
+    "targetFallback": "목표",
+    "infoTitle": "정보",
+    "infoDescription": "사보타주를 사용해 다른 국가에 비밀 공작을 펼치세요. 모든 작전에는 예산이 필요하며 외교적 영향을 초래할 수 있습니다. 위험과 기대 결과를 고려해 목표를 선택하세요.",
+    "searchPlaceholder": "목표 국가 검색...",
+    "searchAriaLabel": "목표 국가 검색",
+    "spionageTab": "첩보",
+    "sabotageTab": "사보타주"
+  },
+  "table": {
+    "number": "번호",
+    "country": "국가",
+    "land": "육군",
+    "sea": "해군",
+    "air": "공군",
+    "totalPower": "총 전력",
+    "actions": "작전",
+    "actionTitle": "사보타주 작전을 실행",
+    "actionAria": "{country}에서 사보타주 작전 실행"
+  },
+  "confirmation": {
+    "title": "{target} 사보타주 확인",
+    "operationTarget": "사보타주 대상 시설",
+    "personnelTitle": "사보타주 요원",
+    "personnelCount": "사보타주 요원: {count}",
+    "recruit": "모집",
+    "sendPersonnel": "투입 인원:",
+    "maximum": "최대 ({count})",
+    "decrease": "사보타주 요원 줄이기",
+    "increase": "사보타주 요원 늘리기",
+    "countAria": "사보타주 요원 수",
+    "cancel": "취소",
+    "launch": "사보타주 실행",
+    "depleted": "요원 없음",
+    "insufficientPersonnel": "사용 가능한 요원이 {available}명뿐이지만 이 작전에는 {required}명이 필요합니다.",
+    "targets": {
+      "pabrik_militer": {
+        "label": "군사 시설 및 공장",
+        "legacyLabel": "군사 시설",
+        "description": "적의 탄약고, 전차 공장, 항공기 격납고 또는 군함 부두를 폭파합니다."
+      },
+      "infrastruktur_energi": {
+        "label": "전력 및 에너지 기반 시설",
+        "description": "발전소 변전소, 정유시설 또는 전력 원자로 시설을 마비시킵니다."
+      },
+      "rantai_pasok": {
+        "label": "식량 생산 사보타주",
+        "description": "축산, 농업, 수산 및 가공식품 건물의 5%를 파괴합니다(종류별 최소 1개)."
+      },
+      "manufaktur": {
+        "label": "제조업 사보타주",
+        "description": "반도체, 기계, 철, 시멘트 및 목재 공장의 5%를 파괴합니다(종류별 최소 1개)."
+      }
+    }
+  },
+  "fuel": {
+    "label": "이동 비용",
+    "calculating": "계산 중...",
+    "barrels": "배럴",
+    "stock": "비축량",
+    "remaining": "잔여량",
+    "fallback": "데이터베이스 요금을 사용할 수 없습니다. 임시 예상 비용을 적용합니다.",
+    "insufficient": "석유 비축량 부족",
+    "warning": "경고: 남은 기름이 발전소 일일 소모량({amount}배럴)보다 부족합니다."
+  },
+  "recruit": {
+    "title": "사보타주 요원 모집",
+    "personnelNow": "현재 사보타주 요원:",
+    "person": "명",
+    "costPerPerson": "1인당 비용:",
+    "count": "모집 인원:",
+    "maximum": "최대 ({count})",
+    "totalCost": "총 모집 비용:",
+    "availableBalance": "사용 가능한 국고:",
+    "confirm": "모집 ({count})",
+    "insufficientFunds": "NEO 부족"
+  },
+  "result": {
+    "title": "사보타주 작전 결과",
+    "success": "사보타주 성공",
+    "failure": "사보타주 실패",
+    "successMessage": "{target}에서의 사보타주 작전{operationTarget}이 성공했습니다. 목표 시설이 파괴되거나 마비되었습니다.",
+    "failureMessage": "{target}에서의 사보타주 작전{operationTarget}이 실패했습니다. 상대 보안부대가 요원을 저지했습니다.",
+    "lossTitleMilitary": "적 군사 시설 피해",
+    "lossTitleEnergy": "적 에너지 기반 시설 피해",
+    "lossTitleFood": "적 식량 생산 건물 피해",
+    "lossTitleManufacturing": "적 제조 시설 피해",
+    "lossDescriptionMilitary": "사보타주로 목표의 군사 장비 시설 5%가 마비되었습니다. 파괴된 장비:",
+    "lossDescriptionEnergy": "사보타주로 목표의 발전 및 에너지 광물 건물 5%가 파괴되었습니다(종류별 최소 1개). 피해 내역:",
+    "lossDescriptionFood": "사보타주로 목표의 식량 생산 4개 탭 건물 5%가 파괴되었습니다(종류별 최소 1개). 파괴된 건물:",
+    "lossDescriptionManufacturing": "사보타주로 목표의 제조업 건물 5%가 파괴되었습니다(종류별 최소 1개). 파괴된 건물:",
+    "successChance": "작전 실행 시 성공 확률:",
+    "close": "닫기"
+  }
+}

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import CountryPrompt from "../CountryPrompt";
 interface DestroyPaktaModalProps {
   isOpen: boolean;
   countryName?: string | null;
@@ -20,7 +21,7 @@ export default function DestroyPaktaModal({ isOpen, countryName, onClose, onConf
     <NotebookModalWrapper compact zIndexClass="z-[100000001]" frameClassName="root-confirm-modal-frame">
       <div className="w-full flex flex-col p-4 sm:p-5 font-sans text-white">
         <RootInfoModalHeader title={t("detail_negara_ai.pact.destroyTitle")} onClose={onClose} size="compact" />
-        <p className="text-xs sm:text-sm text-root-text mb-6 leading-relaxed">{t("detail_negara_ai.pact.destroyPromptPrefix")} <strong className="text-white">{countryName}</strong>? {t("detail_negara_ai.pact.destroyPromptSuffix")}</p>
+        <p className="text-xs sm:text-sm text-root-text mb-6 leading-relaxed"><CountryPrompt template={t("detail_negara_ai.pact.destroyPromptPrefix")} countryName={countryName} /> {t("detail_negara_ai.pact.destroyPromptSuffix")}</p>
 
         <div className="flex gap-3 justify-end">
           <button

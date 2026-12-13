@@ -10,24 +10,15 @@ import {
   ChevronLeft,
   ChevronRight,
   Search,
-  Shield,
   Play,
   ArrowLeft,
-  User,
-  Building,
-  Factory,
   Users,
-  Coins,
   Landmark,
-  HelpCircle,
   MapPin,
   TrendingUp,
   Home,
   Scale,
-  Bug,
-  Banknote,
   Gem,
-  Plane,
   Droplet,
   Flame,
   Mountain,
@@ -51,11 +42,9 @@ import {
   resetSharedMapFeatureColors,
 } from '../mapLoader';
 import { attachMapGestureController, type MapCameraApi } from '../mapGestureController';
-import { renderInstantMobileCanvasPreview } from '../rust_map_mobile';
 
 // Import logika ekonomi dari folder logic agar kalkulasi sama persis
 import { calculateCountryNetBalance, calculateGoldIncome, calculateTotalTaxIncome, calculateTotalMinistryCostPerDay } from '@/app/logic/economic_logic/treasuryUpdater';
-import { KEMENTERIAN, KEAMANAN, LAYANAN } from '@/app/logic/economic_logic/departments';
 import { clearActiveNpcCountrySimulationState } from '@/app/logic/npc_country_simulation/npcCountrySimulation';
 import { fetchClientJson } from '@/lib/clientJsonCache';
 
@@ -71,21 +60,6 @@ interface SDAData {
   logam_tanah_jarang?: boolean;
   bijih_besi?: boolean;
   [key: string]: boolean | undefined;
-}
-
-interface Country {
-  id: number;
-  country: string;
-  capital: string;
-  iso: string;
-  latitude?: number;
-  longitude?: number;
-  lat?: number;
-  lng?: number;
-  continent: string;
-  color?: string;
-  flag?: string;
-  name_id?: string;
 }
 
 function getNestedTaxRate(country: Record<string, unknown>, taxKey: string): number | undefined {
@@ -131,6 +105,95 @@ const getFlagEmoji = (iso: string) => {
     .map((c) => 127397 + c.charCodeAt(0));
   return String.fromCodePoint(...codePoints);
 };
+
+const IDEOLOGY_TRANSLATION_KEYS: Record<string, string> = {
+  demokrasi: 'nav_sosial_budaya_ideologi.ideologies.demokrasi',
+  democracy: 'nav_sosial_budaya_ideologi.ideologies.demokrasi',
+  monarki: 'nav_sosial_budaya_ideologi.ideologies.monarki',
+  monarchy: 'nav_sosial_budaya_ideologi.ideologies.monarki',
+  kapitalisme: 'nav_sosial_budaya_ideologi.ideologies.kapitalisme',
+  capitalism: 'nav_sosial_budaya_ideologi.ideologies.kapitalisme',
+  sosialisme: 'nav_sosial_budaya_ideologi.ideologies.sosialisme',
+  socialism: 'nav_sosial_budaya_ideologi.ideologies.sosialisme',
+  komunisme: 'nav_sosial_budaya_ideologi.ideologies.komunisme',
+  communism: 'nav_sosial_budaya_ideologi.ideologies.komunisme',
+  nasionalisme: 'nav_sosial_budaya_ideologi.ideologies.nasionalisme',
+  nationalism: 'nav_sosial_budaya_ideologi.ideologies.nasionalisme',
+  konservatisme: 'nav_sosial_budaya_ideologi.ideologies.konservatisme',
+  conservatism: 'nav_sosial_budaya_ideologi.ideologies.konservatisme',
+  liberalisme: 'nav_sosial_budaya_ideologi.ideologies.liberalisme',
+  liberalism: 'nav_sosial_budaya_ideologi.ideologies.liberalisme',
+  otoritarianisme: 'nav_sosial_budaya_ideologi.ideologies.otoritarianisme',
+  authoritarianism: 'nav_sosial_budaya_ideologi.ideologies.otoritarianisme',
+  민주주의: 'nav_sosial_budaya_ideologi.ideologies.demokrasi',
+  군주제: 'nav_sosial_budaya_ideologi.ideologies.monarki',
+  자본주의: 'nav_sosial_budaya_ideologi.ideologies.kapitalisme',
+  사회주의: 'nav_sosial_budaya_ideologi.ideologies.sosialisme',
+  공산주의: 'nav_sosial_budaya_ideologi.ideologies.komunisme',
+  민족주의: 'nav_sosial_budaya_ideologi.ideologies.nasionalisme',
+  보수주의: 'nav_sosial_budaya_ideologi.ideologies.konservatisme',
+  자유주의: 'nav_sosial_budaya_ideologi.ideologies.liberalisme',
+  권위주의: 'nav_sosial_budaya_ideologi.ideologies.otoritarianisme',
+};
+
+const RELIGION_TRANSLATION_KEYS: Record<string, string> = {
+  islam: 'nav_sosial_budaya_agama.religions.islam',
+  katolik: 'nav_sosial_budaya_agama.religions.katolik',
+  catholicism: 'nav_sosial_budaya_agama.religions.katolik',
+  protestan: 'nav_sosial_budaya_agama.religions.protestan',
+  protestantism: 'nav_sosial_budaya_agama.religions.protestan',
+  kristen_ortodoks: 'nav_sosial_budaya_agama.religions.kristen_ortodoks',
+  eastern_orthodoxy: 'nav_sosial_budaya_agama.religions.kristen_ortodoks',
+  orthodox: 'nav_sosial_budaya_agama.religions.kristen_ortodoks',
+  hindu: 'nav_sosial_budaya_agama.religions.hindu',
+  hinduism: 'nav_sosial_budaya_agama.religions.hindu',
+  buddha: 'nav_sosial_budaya_agama.religions.buddha',
+  buddhism: 'nav_sosial_budaya_agama.religions.buddha',
+  yahudi: 'nav_sosial_budaya_agama.religions.yahudi',
+  judaism: 'nav_sosial_budaya_agama.religions.yahudi',
+  shinto: 'nav_sosial_budaya_agama.religions.shinto',
+  ateisme: 'nav_sosial_budaya_agama.religions.ateisme',
+  atheisme: 'nav_sosial_budaya_agama.religions.ateisme',
+  atheism: 'nav_sosial_budaya_agama.religions.ateisme',
+  이슬람교: 'nav_sosial_budaya_agama.religions.islam',
+  이슬람: 'nav_sosial_budaya_agama.religions.islam',
+  카톨릭: 'nav_sosial_budaya_agama.religions.katolik',
+  개신교: 'nav_sosial_budaya_agama.religions.protestan',
+  동방정교: 'nav_sosial_budaya_agama.religions.kristen_ortodoks',
+  정교회: 'nav_sosial_budaya_agama.religions.kristen_ortodoks',
+  힌두교: 'nav_sosial_budaya_agama.religions.hindu',
+  불교: 'nav_sosial_budaya_agama.religions.buddha',
+  유대교: 'nav_sosial_budaya_agama.religions.yahudi',
+  신토: 'nav_sosial_budaya_agama.religions.shinto',
+  무신론: 'nav_sosial_budaya_agama.religions.ateisme',
+};
+
+function normalizeCultureKey(value: unknown): string {
+  return String(value || '')
+    .trim()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase('en')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '');
+}
+
+function getLocalizedCultureValue(
+  value: unknown,
+  translationKeys: Record<string, string>,
+  t: (key: string) => string,
+): string {
+  const raw = String(value || '').trim();
+  if (!raw || raw === '-') return '-';
+  const key = translationKeys[raw] || translationKeys[normalizeCultureKey(raw)];
+  return key ? t(key) : raw;
+}
+
+function getNumberLocale(language: string): string {
+  if (language === 'ko') return 'ko-KR';
+  if (language === 'en') return 'en-US';
+  return 'id-ID';
+}
 
 // --- LOGIKA PARIWISATA DIHAPUS ---
 // =================================================
@@ -558,12 +621,14 @@ export default function PilihNegaraPage() {
             <StatusItem
               icon={<Users className="w-3 h-3 xl:w-3.5 xl:h-3.5 text-root-accent" />}
               label={t('pilih_negara.population')}
-              value={hasInteracted && countryDetail ? (countryDetail?.jumlah_penduduk?.toLocaleString('id-ID', { maximumFractionDigits: 2 }) || '0') : '-'}
+              value={hasInteracted && countryDetail ? (countryDetail?.jumlah_penduduk?.toLocaleString(getNumberLocale(language), { maximumFractionDigits: 2 }) || '0') : '-'}
             />
             <StatusItem
               icon={<Landmark className="w-3 h-3 xl:w-3.5 xl:h-3.5 text-root-accent" />}
               label={t('pilih_negara.treasury')}
-              value={hasInteracted && countryDetail ? `${countryDetail?.anggaran || 0} NEO` : '-'}
+              value={hasInteracted && countryDetail
+                ? `${Number(countryDetail?.anggaran || 0).toLocaleString(getNumberLocale(language), { maximumFractionDigits: 0 })} NEO`
+                : '-'}
             />
 
             <StatusItem
@@ -572,8 +637,8 @@ export default function PilihNegaraPage() {
               value={
                 hasInteracted && countryDetail && Object.keys(countryDetail).length > 0
                   ? netBalance >= 0
-                    ? `+ ${netBalance.toLocaleString('id-ID', { maximumFractionDigits: 0 })}`
-                    : `- ${Math.abs(netBalance).toLocaleString('id-ID', { maximumFractionDigits: 0 })}`
+                    ? `+ ${netBalance.toLocaleString(getNumberLocale(language), { maximumFractionDigits: 0 })}`
+                    : `- ${Math.abs(netBalance).toLocaleString(getNumberLocale(language), { maximumFractionDigits: 0 })}`
                   : '-'
               }
               color={
@@ -588,12 +653,16 @@ export default function PilihNegaraPage() {
             <StatusItem
               icon={<Home className="w-3.5 h-3.5 text-root-accent" />}
               label={t('pilih_negara.majority_religion')}
-              value={hasInteracted && countryDetail ? (countryDetail?.religion || '-') : '-'}
+              value={hasInteracted && countryDetail
+                ? getLocalizedCultureValue(countryDetail?.religion, RELIGION_TRANSLATION_KEYS, t)
+                : '-'}
             />
             <StatusItem
               icon={<Scale className="w-3.5 h-3.5 text-root-accent" />}
               label={t('pilih_negara.ideology')}
-              value={hasInteracted && countryDetail ? (countryDetail?.ideology || '-') : '-'}
+              value={hasInteracted && countryDetail
+                ? getLocalizedCultureValue(countryDetail?.ideology, IDEOLOGY_TRANSLATION_KEYS, t)
+                : '-'}
             />
 
             {/* UN Vote Badge */}

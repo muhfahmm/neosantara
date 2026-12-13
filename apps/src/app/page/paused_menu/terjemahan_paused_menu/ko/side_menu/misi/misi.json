@@ -1,0 +1,813 @@
+{
+  "title": "대통령의 사명",
+  "mainMissions": "활성 임무",
+  "claimReward": "보상 받기",
+  "completed": "완료",
+  "dailyMissions": "일일 임무",
+  "progress": "진행상황",
+  "noActiveMissions": "현재 진행 중인 임무가 없습니다.",
+  "expTotal": "총 경험치",
+  "xpUnit": "경험치",
+  "suggestedReward": "추천 보상",
+  "start": "시작",
+  "previousRewards": "이전 미션 보상",
+  "unclaimed": "미수령",
+  "instructions": {
+    "kepuasan_target": "행사 축하 행사나 공공 정책을 통해 국민 만족도 지수를 최소 80%에 도달할 때까지 높이세요.",
+    "event": "국민만족 메뉴를 열고 '{title}' 이벤트를 선택해 주최해 국민을 행복하게 만들어보세요.",
+    "kesejahteraan": "인구 및 복지 메뉴를 열고 사람들의 생활 수준을 높이기 위한 \"{title}\" 프로그램을 시작하세요.",
+    "pinjam_negara": "재정 및 대출 메뉴를 열고 파트너 국가에 양자간 대출을 신청하세요.",
+    "pinjam_bank": "금융 및 부채 메뉴를 열고 국제 은행에 긴급 대출을 신청하세요.",
+    "hutang_lunas": "재정 및 부채 메뉴를 열고 현재 진행 중인 주 대출금을 지불하고 갚으세요.",
+    "pajak": "국세 메뉴를 열고 안내에 따라 국세율 조정을 조정하세요.",
+    "ekonomi_default": "경제 및 국가 예산 메뉴를 열고 정책 단계 \"{title}\"를 적용하세요.",
+    "plt_target": "전기 생산 메뉴를 열고 최소 {target} 발전 장치 {title}를 건설하세요.",
+    "sda_target": "천연 자원 생산 메뉴를 열고 최소 {target} 시설 단위 {title}를 건설하세요.",
+    "pabrik_target": "산업 및 제조 메뉴를 열고 최소 {target} 단위 {title}를 만드세요.",
+    "peternakan_target": "가축 부문을 열고 최소 {target} 시설 단위 {title}를 개발하십시오.",
+    "agrikultur_target": "농업 부문을 열고 최소 {target} 단위 {title}를 건설하세요.",
+    "perikanan_target": "어업 부문을 열고 최소 {target} {title} 시설 단위를 개발하십시오.",
+    "pangan_target": "식량 생산 메뉴를 열고 최소 {target} 단위 {title}를 생산하세요.",
+    "plt": "전기 생산 메뉴를 열고 {title} 전기 생성 장치를 만드세요.",
+    "produksi_default": "국가 생산 메뉴를 열고 {title} 시설을 건설하세요.",
+    "infra": "공공 시설 메뉴를 열고 {targetText}교통 인프라 {title}를 구축하고 제공하세요.",
+    "hukum": "법 집행 및 보안 메뉴를 열고 주문을 위해 {targetText}시설 {title}을 구축하세요.",
+    "sport": "스포츠 및 엔터테인먼트 메뉴를 열고 커뮤니티를 위한 {targetText}레크리에이션 시설 {title}을 건설하세요.",
+    "komersial": "공공 상업 부문을 열고 {targetText}비즈니스 센터 {title}를 개발합니다.",
+    "layanan_default": "공공 장소 메뉴를 열고 {targetText}시설 {title}을 구축하세요.",
+    "hunian": "보호소 및 정착지 메뉴를 열고 최소 {target} 주택 프로젝트 단위 {title}를 건설하세요.",
+    "penelitian": "연구 및 기술 연구소 메뉴를 열고 {title} 혁신 프로젝트를 개발하세요.",
+    "pertahanan": "국방 및 군사 메뉴를 열고 전략적 행동 {title}을 수행하세요.",
+    "geopolitik": "외교 및 대사관 메뉴를 열고 {title} 형식으로 양자 협력을 수행하세요.",
+    "pbb": "유엔 총회 포럼에 가서 \"{title}\" 안건을 제출하거나 투표하세요.",
+    "organisasi_pbb": "국제 관계 메뉴를 열고 {title} 기관과의 협력 또는 멤버십을 설정하세요.",
+    "organisasi_regional": "지역 조직 메뉴를 열고 {title} 블록을 사용하여 외교 관계나 협력을 활성화하세요.",
+    "ideologi": "국가 가치 및 이데올로기 메뉴를 열고 국가 철학을 강화하거나 업데이트하는 조치를 취하세요.",
+    "agama": "종교생활 메뉴를 열고 화합을 관리하고 신앙정책을 명시하세요.",
+    "sosial_default": "사회문화 메뉴를 열고 {title} 정책을 적용하세요.",
+    "kementerian": "내각 및 사역 메뉴를 열고 {title}에서 약속을 정하거나 수용 인원을 늘리세요.",
+    "krisis": "비상 대응 패널을 열고 위기 대응 조치 \"{title}\"를 전달합니다.",
+    "populasi": "인구 지표를 열고 {title}에 대한 정책 프로그램을 만듭니다.",
+    "default": "이 임무를 완료하려면 관련 메뉴를 통해 \"{title}\" 작업을 수행하세요.",
+    "unitMin": "최소 {target} 단위"
+  },
+  "missions": {
+    "aliansi_pertahanan": {
+      "title": "국방동맹 결성"
+    },
+    "angka_kelahiran": {
+      "title": "전국 출생률 증가"
+    },
+    "bangun_barak": {
+      "title": "군 막사"
+    },
+    "bangun_gudang_senjata": {
+      "title": "무기고"
+    },
+    "bangun_hangar_tank": {
+      "title": "탱크 격납고"
+    },
+    "bangun_kedubes": {
+      "title": "양국 대사관 건설"
+    },
+    "bangun_pangkalan_laut": {
+      "title": "해양 기지"
+    },
+    "bangun_pangkalan_udara": {
+      "title": "공군기지"
+    },
+    "bangun_plta": {
+      "title": "수력발전소"
+    },
+    "bangun_pltb": {
+      "title": "풍력 발전소"
+    },
+    "bangun_pltfn": {
+      "title": "핵융합 발전소"
+    },
+    "bangun_pltg": {
+      "title": "가스 발전소"
+    },
+    "bangun_pltgl": {
+      "title": "파력 발전소"
+    },
+    "bangun_plth": {
+      "title": "수소 발전소"
+    },
+    "bangun_pltn": {
+      "title": "원자력 발전소"
+    },
+    "bangun_pltp": {
+      "title": "지열 발전소"
+    },
+    "bangun_plts": {
+      "title": "태양광 발전소"
+    },
+    "bangun_pltu": {
+      "title": "화력 발전소"
+    },
+    "budidaya_mutiara": {
+      "title": "진주 재배"
+    },
+    "dk_bantuan_logistik": {
+      "title": "물류 지원"
+    },
+    "dk_blokade_ekonomi": {
+      "title": "경제 봉쇄"
+    },
+    "dk_blokade_laut": {
+      "title": "해군 봉쇄"
+    },
+    "dk_blokade_penuh": {
+      "title": "완전한 봉쇄"
+    },
+    "dk_dukung_negara": {
+      "title": "국가를 지원하다"
+    },
+    "dk_invasi_militer": {
+      "title": "군사 침공"
+    },
+    "doktrin_keterbukaan": {
+      "title": "교리 및 국가 개방성 변경"
+    },
+    "edukasi_dasar": {
+      "title": "초등학교"
+    },
+    "edukasi_laboratorium": {
+      "title": "연구실"
+    },
+    "edukasi_lanjutan": {
+      "title": "고등학교"
+    },
+    "edukasi_lembaga": {
+      "title": "특수 교육 기관"
+    },
+    "edukasi_menengah": {
+      "title": "중학교"
+    },
+    "edukasi_observatorium": {
+      "title": "천문대"
+    },
+    "edukasi_prasekolah": {
+      "title": "유아 교육"
+    },
+    "edukasi_pusat_kembang": {
+      "title": "기술개발센터"
+    },
+    "edukasi_pusat_riset": {
+      "title": "국립연구센터"
+    },
+    "edukasi_universitas": {
+      "title": "주립대학교"
+    },
+    "ekspor_perdagangan": {
+      "title": "무역 상품 수출"
+    },
+    "event_balap_f1": {
+      "title": "포뮬러 원 경주"
+    },
+    "event_festival": {
+      "title": "축제"
+    },
+    "event_karnaval": {
+      "title": "카니발"
+    },
+    "event_konser": {
+      "title": "콘서트"
+    },
+    "event_olimpiade": {
+      "title": "올림픽"
+    },
+    "event_piala_davis": {
+      "title": "데이비스컵"
+    },
+    "event_piala_fifa": {
+      "title": "국제축구연맹 월드컵"
+    },
+    "event_piala_rugbi": {
+      "title": "럭비 월드컵"
+    },
+    "ganti_agama": {
+      "title": "국가의 공식 종교/신앙을 변경합니다."
+    },
+    "ganti_ideologi": {
+      "title": "국가 이념 변경"
+    },
+    "hapus_tunawisma": {
+      "title": "노숙자 주민들에게 괜찮은 주택을 제공하세요"
+    },
+    "harga_pokok": {
+      "title": "기본 물품 가격 조정"
+    },
+    "hukum_akademi_polisi": {
+      "title": "경찰학원"
+    },
+    "hukum_bantuan": {
+      "title": "법률구조센터"
+    },
+    "hukum_kejaksaan": {
+      "title": "법무장관실"
+    },
+    "hukum_pengadilan": {
+      "title": "지방법원"
+    },
+    "hukum_pos_polisi": {
+      "title": "경찰서"
+    },
+    "hunian_apartemen": {
+      "title": "현대적이고 고층 아파트"
+    },
+    "hunian_mansion": {
+      "title": "럭셔리 맨션 콤플렉스"
+    },
+    "hunian_subsidi": {
+      "title": "공공 보조금 주택"
+    },
+    "hutang_lunas": {
+      "title": "대출금 및 부채 상환"
+    },
+    "ideologi_negara": {
+      "title": "국가의 기본이념 강화"
+    },
+    "impor_perdagangan": {
+      "title": "기본 물품 수입"
+    },
+    "indeks_kesejahteraan": {
+      "title": "인민복지지수 75% 달성"
+    },
+    "infra_bandara": {
+      "title": "국제공항"
+    },
+    "infra_helipad": {
+      "title": "헬리콥터 착륙장 및 민간 공군 기지"
+    },
+    "infra_jalan_raya": {
+      "title": "국도"
+    },
+    "infra_jalur_sepeda": {
+      "title": "자전거 도로"
+    },
+    "infra_kereta_bawah": {
+      "title": "지하철"
+    },
+    "infra_pelabuhan": {
+      "title": "국제항"
+    },
+    "infra_stasiun_kereta": {
+      "title": "기차역"
+    },
+    "infra_terminal_bus": {
+      "title": "버스 터미널"
+    },
+    "kebijakan_bank_sentral": {
+      "title": "중앙은행 안전 한도 최적화"
+    },
+    "kebun_kakao": {
+      "title": "코코아 농장"
+    },
+    "kebun_karet": {
+      "title": "러버 가든"
+    },
+    "kebun_kopi": {
+      "title": "커피 가든"
+    },
+    "kebun_sawit": {
+      "title": "팜유 농장"
+    },
+    "kebun_sayur": {
+      "title": "채소밭"
+    },
+    "kebun_tebu": {
+      "title": "사탕수수 농장"
+    },
+    "kebun_teh": {
+      "title": "티 가든"
+    },
+    "kepuasan_target": {
+      "title": "국민 만족도 지수 80% 달성"
+    },
+    "kes_bantuan_pendidikan": {
+      "title": "학생 교육 지원"
+    },
+    "kes_bantuan_tunai": {
+      "title": "직접 현금 지원"
+    },
+    "kes_jaminan_kesehatan": {
+      "title": "보편적 건강 보장"
+    },
+    "kes_pasar_murah": {
+      "title": "국립 저렴한 시장"
+    },
+    "kes_perbaikan_rumah": {
+      "title": "공공 주택 개선"
+    },
+    "kes_subsidi_pangan": {
+      "title": "주식 보조금"
+    },
+    "kilang_gas_alam": {
+      "title": "천연가스 정제소"
+    },
+    "kilang_minyak_bumi": {
+      "title": "석유 정제소"
+    },
+    "komersial_grosir": {
+      "title": "섬유도매센터"
+    },
+    "komersial_hotel": {
+      "title": "스타 호텔"
+    },
+    "komersial_mall": {
+      "title": "쇼핑몰 및 쇼핑센터"
+    },
+    "komersial_restoran": {
+      "title": "레스토랑 및 요리 센터"
+    },
+    "kontrak_penelitian": {
+      "title": "국제연구계약협력"
+    },
+    "krisis_bencana_alam": {
+      "title": "자연재해에 대한 긴급 구호품 배포"
+    },
+    "krisis_klaim_hadiah": {
+      "title": "일일 천연자원 지원 보상 수령"
+    },
+    "krisis_operasi_polisi": {
+      "title": "자금 범죄 진압 작전"
+    },
+    "krisis_separatisme": {
+      "title": "지방 분리주의의 긴장 완화"
+    },
+    "krisis_wabah_penyakit": {
+      "title": "질병 발생 처리 및 백신 배포"
+    },
+    "ladang_gandum": {
+      "title": "밀밭"
+    },
+    "ladang_jagung": {
+      "title": "옥수수밭"
+    },
+    "ladang_kedelai": {
+      "title": "콩농장"
+    },
+    "ladang_umbi": {
+      "title": "튜버 농장"
+    },
+    "layanan_darurat": {
+      "title": "응급 의료 서비스 부서 준비 상태"
+    },
+    "medis_pusat_diagnostik": {
+      "title": "진단센터"
+    },
+    "medis_rs_besar": {
+      "title": "큰병원"
+    },
+    "medis_rs_kecil": {
+      "title": "작은 병원"
+    },
+    "menteri_rekrut_kesehatan": {
+      "title": "전문 보건부 장관 임명"
+    },
+    "menteri_rekrut_keuangan": {
+      "title": "전문 재무장관 임명"
+    },
+    "menteri_rekrut_pendidikan": {
+      "title": "학술교육부장관 임명"
+    },
+    "menteri_rekrut_pertahanan": {
+      "title": "베테랑 국방장관 임명"
+    },
+    "menteri_rekrut_polisi": {
+      "title": "청렴한 경찰서장 임명"
+    },
+    "menteri_rekrut_tier_tinggi": {
+      "title": "유능한 장관 후보 모집(4/5등급)"
+    },
+    "naikkan_hubungan": {
+      "title": "긍정적인 양국 관계 강화"
+    },
+    "operasi_sabotase": {
+      "title": "적 인프라 파괴 작전"
+    },
+    "operasi_serang_negara": {
+      "title": "군사침략 선언"
+    },
+    "operasi_spionase": {
+      "title": "비밀 간첩 작전"
+    },
+    "pabrik_air_mineral": {
+      "title": "미네랄 워터 공장"
+    },
+    "pabrik_beras": {
+      "title": "정미 공장"
+    },
+    "pabrik_besi": {
+      "title": "철강공장"
+    },
+    "pabrik_daging": {
+      "title": "육류 가공"
+    },
+    "pabrik_gula": {
+      "title": "설탕 공장"
+    },
+    "pabrik_kayu": {
+      "title": "목재가공공장"
+    },
+    "pabrik_mesin": {
+      "title": "자동차 및 오토바이 엔진 공장"
+    },
+    "pabrik_mie_instan": {
+      "title": "인스턴트 누들 공장"
+    },
+    "pabrik_minyak_goreng": {
+      "title": "식용유 공장"
+    },
+    "pabrik_roti": {
+      "title": "베이커리 공장"
+    },
+    "pabrik_semen_beton": {
+      "title": "콘크리트 시멘트 공장"
+    },
+    "pabrik_semikonduktor": {
+      "title": "반도체공장"
+    },
+    "pabrik_susu": {
+      "title": "유제품 및 가공공장"
+    },
+    "pajak_kelola": {
+      "title": "조세정책 관리"
+    },
+    "pajak_naik": {
+      "title": "세율 인상"
+    },
+    "pajak_turun": {
+      "title": "낮은 세율"
+    },
+    "pakta_non_agresi": {
+      "title": "불가침 조약 비준"
+    },
+    "pbb_fao": {
+      "title": "유엔식량농업기구"
+    },
+    "pbb_ilo": {
+      "title": "국제노동기구"
+    },
+    "pbb_imf": {
+      "title": "국제통화기금"
+    },
+    "pbb_imo": {
+      "title": "국제해사기구"
+    },
+    "pbb_interpol": {
+      "title": "인터폴"
+    },
+    "pbb_itu": {
+      "title": "국제전기통신연합"
+    },
+    "pbb_unesco": {
+      "title": "유엔 교육과학문화기구"
+    },
+    "pbb_unhcr": {
+      "title": "유엔 난민기구"
+    },
+    "pbb_unicef": {
+      "title": "유니세프 - 유엔아동기금"
+    },
+    "pbb_who": {
+      "title": "세계보건기구"
+    },
+    "pbb_wmo": {
+      "title": "세계기상기구"
+    },
+    "pbb_world_bank": {
+      "title": "세계은행 - 국제 금융 기관"
+    },
+    "pbb_wto": {
+      "title": "세계무역기구"
+    },
+    "pdb_ranking": {
+      "title": "국내총생산 순위 올리기"
+    },
+    "perikanan_ikan": {
+      "title": "연못 및 함대"
+    },
+    "pertahankan_wilayah": {
+      "title": "점령/합병된 영토 관리"
+    },
+    "peternakan_ayam": {
+      "title": "가금류 닭 사육"
+    },
+    "peternakan_domba": {
+      "title": "양 및 염소 사육"
+    },
+    "peternakan_sapi_perah": {
+      "title": "낙농업"
+    },
+    "peternakan_sapi_potong": {
+      "title": "육우 사육"
+    },
+    "pinjam_bank": {
+      "title": "국제 은행에서 대출"
+    },
+    "pinjam_negara": {
+      "title": "다른 나라에서 빌리다"
+    },
+    "program_icbm": {
+      "title": "대륙간 탄도 미사일 시설 개발"
+    },
+    "reg_arab_league": {
+      "title": "아랍 연맹 - 아랍 지역 연맹"
+    },
+    "reg_asean": {
+      "title": "동남아시아국가연합"
+    },
+    "reg_au": {
+      "title": "아프리카 연합 - 아프리카 대륙의 통합"
+    },
+    "reg_brics": {
+      "title": "브릭스 협력체 - 신흥 경제권"
+    },
+    "reg_eu": {
+      "title": "유럽연합 - 유럽 단일 시장"
+    },
+    "reg_g20": {
+      "title": "주요 20개국 협의체"
+    },
+    "reg_liga_arab": {
+      "title": "아랍연맹"
+    },
+    "reg_nato": {
+      "title": "북대서양조약기구"
+    },
+    "reg_oas": {
+      "title": "미주기구"
+    },
+    "reg_oki": {
+      "title": "이슬람협력기구"
+    },
+    "reg_opec": {
+      "title": "석유수출국기구"
+    },
+    "reg_uni_afrika": {
+      "title": "아프리카 연합"
+    },
+    "resolusi_embargo_ekonomi": {
+      "title": "경제적 금수조치"
+    },
+    "resolusi_embargo_senjata": {
+      "title": "무기 판매 금지"
+    },
+    "resolusi_invasi": {
+      "title": "침략 해결"
+    },
+    "resolusi_larangan_perang": {
+      "title": "전쟁금지"
+    },
+    "resolusi_larangan_produksi": {
+      "title": "생산 금지"
+    },
+    "riset_agrikultur_cerdas": {
+      "title": "다중 상품 스마트 농업 연구"
+    },
+    "riset_aliansi_tahan": {
+      "title": "국방동맹 프로토콜 연구"
+    },
+    "riset_diplomasi_kedubes": {
+      "title": "대사관 혜택 최적화 연구"
+    },
+    "riset_drone_otonom": {
+      "title": "전술감시드론 연구"
+    },
+    "riset_eksplorasi_sda": {
+      "title": "광물 및 에너지 탐사 연구"
+    },
+    "riset_harmonisasi_fiskal": {
+      "title": "글로벌 재정 조화 연구"
+    },
+    "riset_jet_tempur": {
+      "title": "우수 전투기 연구"
+    },
+    "riset_mitigasi_bencana": {
+      "title": "글로벌 자연재해 완화 연구"
+    },
+    "riset_otomasi": {
+      "title": "제조 및 반도체 자동화 연구"
+    },
+    "riset_pangan_dasar": {
+      "title": "식품가공기초연구"
+    },
+    "riset_perikanan_terpadu": {
+      "title": "통합수산재배연구"
+    },
+    "riset_peternakan_presisi": {
+      "title": "현대 정밀 축산업 연구"
+    },
+    "riset_pos_perbatasan": {
+      "title": "국경수비대 연구"
+    },
+    "riset_radar_pesisir": {
+      "title": "해안 레이더 연구"
+    },
+    "riset_rekayasa_material": {
+      "title": "제조재료공학연구"
+    },
+    "riset_senjata_presisi": {
+      "title": "정밀돌격소총 연구"
+    },
+    "riset_tank_gen5": {
+      "title": "세대 전투 탱크 연구 5"
+    },
+    "riset_tank_komposit": {
+      "title": "복합전차 연구"
+    },
+    "riset_upgrade_card": {
+      "title": "연구 카드를 2/3단계로 업그레이드"
+    },
+    "sawah_padi": {
+      "title": "논"
+    },
+    "silo_nuklir": {
+      "title": "핵탄두 발사 준비 상태"
+    },
+    "sistem_ekonomi": {
+      "title": "경제 시스템의 변화"
+    },
+    "sport_bioskop": {
+      "title": "영화 및 영화"
+    },
+    "sport_esports": {
+      "title": "e스포츠 경기장"
+    },
+    "sport_gokart": {
+      "title": "고카트 서킷"
+    },
+    "sport_golf": {
+      "title": "골프장"
+    },
+    "sport_gym": {
+      "title": "체육관 및 피트니스 센터"
+    },
+    "sport_kolam_renang": {
+      "title": "공공 수영장"
+    },
+    "sport_sirkuit_balap": {
+      "title": "레이싱 서킷"
+    },
+    "sport_stadion": {
+      "title": "국립 경기장"
+    },
+    "sport_stadion_intl": {
+      "title": "국제경기장"
+    },
+    "sport_teater": {
+      "title": "극장 건물"
+    },
+    "subsidi": {
+      "title": "보조금 할당 및 정책"
+    },
+    "surplus_apbn": {
+      "title": "국가예산 흑자 달성"
+    },
+    "tambak_udang": {
+      "title": "새우 연못"
+    },
+    "tambang_batu_bara": {
+      "title": "석탄 광산"
+    },
+    "tambang_bijih_besi": {
+      "title": "철광석 광산"
+    },
+    "tambang_emas": {
+      "title": "금광"
+    },
+    "tambang_garam": {
+      "title": "소금 광산"
+    },
+    "tambang_litium": {
+      "title": "리튬 광산"
+    },
+    "tambang_ltj": {
+      "title": "희토류 금속 채굴"
+    },
+    "tambang_uranium": {
+      "title": "우라늄 광산"
+    },
+    "tekan_kematian": {
+      "title": "언론 사망 및 발병률"
+    },
+    "toleransi_agama": {
+      "title": "조화와 종교생활"
+    },
+    "upgrade_darat": {
+      "title": "토지 강도 증가"
+    },
+    "upgrade_garda_nasional": {
+      "title": "방위군 역량 강화"
+    },
+    "upgrade_kemendag": {
+      "title": "무역부 업그레이드"
+    },
+    "upgrade_kemendikbud": {
+      "title": "교육부 업그레이드"
+    },
+    "upgrade_kemenhan": {
+      "title": "국방부 업그레이드"
+    },
+    "upgrade_kemenkes": {
+      "title": "보건부 업그레이드"
+    },
+    "upgrade_kemenkeu": {
+      "title": "재무부를 업그레이드하다"
+    },
+    "upgrade_kemenkumham": {
+      "title": "법무부 업그레이드"
+    },
+    "upgrade_kemenlh": {
+      "title": "환경부 업그레이드"
+    },
+    "upgrade_kemenpar": {
+      "title": "관광부 업그레이드"
+    },
+    "upgrade_kemensains": {
+      "title": "과학연구부 업그레이드"
+    },
+    "upgrade_laut": {
+      "title": "해상 전력 증가"
+    },
+    "upgrade_polisi": {
+      "title": "경찰의 효율성 증대"
+    },
+    "upgrade_udara": {
+      "title": "향상된 공군력"
+    }
+  },
+  "categories": {
+    "ekonomi": "경제 및 세금",
+    "event": "이벤트 제목",
+    "geopolitik": "지정학 및 외교",
+    "hunian": "주거용 및 주거용",
+    "kabinet": "내각 및 장관",
+    "kementerian": "사역 및 보안",
+    "kesejahteraan": "사회 지원 및 복지",
+    "krisis": "위기 및 비상 관리",
+    "layanan_publik": "공공 서비스 및 시설",
+    "organisasi_pbb": "유엔 기관 및 조직",
+    "organisasi_regional": "국제지역기구",
+    "pangan": "식품 및 농업",
+    "penelitian": "연구 및 실험실",
+    "pertahanan": "국방 및 군사",
+    "populasi": "인구 및 인구통계",
+    "produksi": "천연자원 및 에너지 생산",
+    "resolusi_dk_pbb": "유엔 안전보장이사회",
+    "resolusi_pbb": "유엔 총회",
+    "sosial_budaya": "사회문화와 이념"
+  },
+  "labels": {
+    "Agama": "종교",
+    "Agrikultur": "농업",
+    "Armada Aktif": "활성 함대",
+    "Badan PBB": "유엔기구",
+    "Bank Sentral": "중앙은행",
+    "Bantuan Sosial": "사회복지",
+    "Dewan Keamanan": "안보리",
+    "Diplomasi": "외교",
+    "Gelar Acara": "이벤트 제목",
+    "Hunian": "주거용",
+    "Ideologi": "이데올로기",
+    "Infrastruktur": "인프라",
+    "Infrastruktur Militer": "군사 인프라",
+    "Intelijen": "지능",
+    "Keamanan": "보안",
+    "Keamanan Nasional": "국가 안보",
+    "Kedutaan Besar": "대사관",
+    "Kelistrikan": "전기",
+    "Kementerian": "사역",
+    "Kesehatan": "건강",
+    "Keterbukaan": "개방성",
+    "Komersial": "상업용",
+    "Layanan Darurat": "응급 서비스",
+    "Logistik": "물류",
+    "Manufaktur": "제조",
+    "Mineral & Energi": "광물 및 에너지",
+    "Olahan Pangan": "식품 가공",
+    "Olahraga & Hiburan": "스포츠 및 엔터테인먼트",
+    "Operasi Militer": "군사작전",
+    "Pendidikan": "교육",
+    "Penegakan Hukum": "법 집행",
+    "Perikanan": "수산업",
+    "Peternakan": "농장",
+    "Populasi": "인구",
+    "Regional": "지역",
+    "Rekrutmen Menteri": "장관 모집",
+    "Resolusi PBB": "유엔 결의안",
+    "Riset Diplomasi": "외교연구",
+    "Riset Ekonomi": "경제 연구",
+    "Riset Militer": "군사 연구",
+    "Riset Umum": "일반 연구",
+    "Senjata Strategis": "전략무기",
+    "Sistem Ekonomi": "경제 시스템",
+    "Tanggap Darurat": "비상 대응",
+    "Tingkat Hubungan": "관계 수준",
+    "Wilayah Kependudukan": "인구 지역"
+  },
+  "claimSuccess": "축하합니다! 임무 보상 \"{title}\"이(가) 성공적으로 청구되었습니다: {reward}!"
+}

@@ -236,6 +236,7 @@ export default function ModalsKonfirmasiBeli({
   const formatLabel = (key: string) => key.replace(/_/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase());
 
   const targetCountry = selectedCountry || partners[0]?.nama_negara || "";
+  const localizedTargetCountry = getLocalizedCountryName(targetCountry, language);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -646,7 +647,7 @@ export default function ModalsKonfirmasiBeli({
     const currentBudget = typeof detail.anggaran === "number" ? detail.anggaran : 0;
     const ownCountryName = String(detail.country || detail.nama || '');
     if (isTradeEmbargoActive(ownCountryName, targetCountry)) {
-      alert(t("navigation_economy_trade.transaction.alerts.tradeEmbargo", { country: targetCountry }));
+      alert(t("navigation_economy_trade.transaction.alerts.tradeEmbargo", { country: localizedTargetCountry }));
       return;
     }
 
@@ -702,7 +703,7 @@ export default function ModalsKonfirmasiBeli({
       alert(t("navigation_economy_trade.transaction.alerts.armsBuySuccess", {
         quantity: quantity.toLocaleString(language),
         product: armsProduct.label,
-        country: targetCountry,
+        country: localizedTargetCountry,
       }));
       onClose();
       return;
@@ -761,7 +762,7 @@ export default function ModalsKonfirmasiBeli({
     alert(t("navigation_economy_trade.transaction.alerts.buySuccess", {
       quantity: quantity.toLocaleString(language),
       product: formatLabel(effectiveSelectedProduct),
-      country: targetCountry,
+      country: localizedTargetCountry,
     }));
     onClose();
   };

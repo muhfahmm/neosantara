@@ -2,7 +2,7 @@ import React from 'react';
 import { ShieldAlert, Check, Handshake } from 'lucide-react';
 import { DiserangNotification } from './diserangLogic';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
-import { getInboxNotificationMessage, getInboxNotificationSender } from '@/app/page/menus/inbox/logic/notificationMessage';
+import { getInboxNotificationEffectText, getInboxNotificationMessage, getInboxNotificationSender } from '@/app/page/menus/inbox/logic/notificationMessage';
 
 export interface DiserangNotificationProps {
  notification: DiserangNotification;
@@ -43,7 +43,7 @@ export default function DiserangNotificationCard({
  </p>
 
  <div className="bg-root-canvas border border-rose-500/30 rounded-xl p-2.5 text-xs text-rose-300 font-bold flex items-center justify-between">
- <span>{t('side_inbox.defense.impact')}: {notification.effectTextKey ? t(notification.effectTextKey) : notification.effectText}</span>
+ <span>{t('side_inbox.defense.impact')}: {getInboxNotificationEffectText(notification, t)}</span>
  <span className="text-rose-400 font-black">{t('side_inbox.defense.mobilizationCost')}: {notification.costEM} NEO</span>
  </div>
 

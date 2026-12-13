@@ -1,6 +1,6 @@
 import type { NotificationMessage } from '../1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic';
 import { areSameWarCountry } from '../../../../detail_negara/3_operasi_militer/1_serang_negara/warCountryIdentity';
-import { createInboxNotificationText } from '../notificationMessage';
+import { createInboxNotificationText, getDefaultInboxText } from '../notificationMessage';
 
 /**
  * Konfigurasi Permintaan Bantuan Pertahanan dari Sekutu AI ke User
@@ -224,16 +224,20 @@ export function createAllyHelpRequest(
  ].join('-');
 
  const uniqueId = `bantuan-sekutu-${context.targetCountry}-${context.attackerCountry}-${context.currentDateStr}`.replace(/\s+/g, '-').toLowerCase();
+ const titleKey = 'side_inbox.dynamicNotifications.alliedAid.title';
+ const titleParams = { target: context.targetCountry };
+ const senderKey = 'side_inbox.dynamicNotifications.alliedAid.sender';
+ const senderParams = { target: context.targetCountry };
 
  const notification: BantuanSekutuNotification = {
  id: uniqueId,
  requestId: uniqueId,
- title: `🛡️ PERMINTAAN BANTUAN MILITER: ${context.targetCountry.toUpperCase()}`,
- titleKey: 'side_inbox.dynamicNotifications.alliedAid.title',
- titleParams: { target: context.targetCountry },
- sender: `KEMENTERIAN PERTAHANAN — ${context.targetCountry.toUpperCase()}`,
- senderKey: 'side_inbox.dynamicNotifications.alliedAid.sender',
- senderParams: { target: context.targetCountry },
+ title: getDefaultInboxText(titleKey, titleParams),
+ titleKey,
+ titleParams,
+ sender: getDefaultInboxText(senderKey, senderParams),
+ senderKey,
+ senderParams,
  ...createInboxNotificationText('side_inbox.notificationMessages.alliedAidRequest', {
  target: context.targetCountry,
  attacker: context.attackerCountry,

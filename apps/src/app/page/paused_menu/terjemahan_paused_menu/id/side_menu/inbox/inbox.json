@@ -3,11 +3,11 @@
     "securityCouncilElection": {
       "sender": "Sekretariat Majelis Umum Perserikatan Bangsa-Bangsa",
       "nominationTitle": " NOMINASI ANGGOTA TIDAK TETAP DK PBB DIBUKA",
-      "nominationMessage": "Pencalonan untuk memilih 5 dari 10 anggota tidak tetap Dewan Keamanan PBB tahun {year} telah dibuka. Nominasi berlangsung pada 114 Juni di Markas Besar PBB, New York.",
+      "nominationMessage": "Pencalonan untuk memilih 5 dari 10 anggota tidak tetap Dewan Keamanan PBB tahun {year} telah dibuka. Nominasi berlangsung pada 1–14 Juni di Markas Besar PBB, New York.",
       "campaignTitle": "KAMPANYE PEMILIHAN DK PBB DIMULAI",
-      "campaignMessage": "Kampanye diplomatik kandidat untuk pemilihan tahun {year} berlangsung pada 1524 Juni. Pemungutan suara akan dimulai pada 25 Juni.",
+      "campaignMessage": "Kampanye diplomatik kandidat untuk pemilihan tahun {year} berlangsung pada 15–24 Juni. Pemungutan suara dimulai pada 25 Juni.",
       "votingTitle": " PEMUNGUTAN SUARA ANGGOTA TIDAK TETAP DK PBB DIMULAI",
-      "votingMessage": "Majelis Umum PBB mulai memilih 5 anggota tidak tetap Dewan Keamanan tahun {year}. Pemungutan suara berlangsung pada 2530 Juni.",
+      "votingMessage": "Majelis Umum PBB mulai memilih 5 anggota tidak tetap Dewan Keamanan tahun {year}. Pemungutan suara berlangsung pada 25–29 Juni.",
       "resultsTitle": " HASIL PEMILIHAN ANGGOTA TIDAK TETAP DK PBB",
       "resultsMessage": "Hasil pemilihan Dewan Keamanan PBB tahun {year}: {winners}. Para anggota terpilih akan menjabat mulai 1 Januari {startYear} hingga 31 Desember {endYear}.",
       "noResults": "hasil belum tersedia"
@@ -113,10 +113,10 @@
     "disaster": "Bencana",
     "epidemic": "Epidemi"
   },
-  "nonAggressionOfferTitle": " Penawaran Pakta Non-Agresi: {partner}",
+  "nonAggressionOfferTitle": "Penawaran Pakta Non-Agresi: {partner}",
   "nonAggressionRecipient": "Presiden",
   "nonAggressionSender": "Kementerian Luar Negeri & Diplomasi {partner}",
-  "nonAggressionMessage": "Presiden {user}, pemerintah {partner} secara resmi mengajukan Pakta Non-Agresi bilateral. Kedua negara berjanji menjaga perdamaian, tidak melakukan agresi militer, serta menjaga stabilitas perbatasan. Apakah Anda bersedia menandatangani perjanjian non-agresi ini?",
+  "nonAggressionMessage": "Pemerintah {partner} secara resmi mengajukan Pakta Non-Agresi bilateral. Kedua negara berjanji menjaga perdamaian, tidak melakukan agresi militer, serta menjaga stabilitas perbatasan. Apakah Anda bersedia menandatangani perjanjian ini?",
   "diplomacyPeaceBadge": "Diplomasi & Perdamaian",
   "senderPrefix": "Pengirim: {sender} | Tanggal: {date}",
   "economicChangeLabels": {
@@ -133,8 +133,8 @@
   "acceptPact": "Ratifikasi Pakta Non-Agresi",
   "pactRejected": "PAKTA NON-AGRESI DENGAN {partner} DITOLAK",
   "pactAccepted": "PAKTA NON-AGRESI DENGAN {partner} RESMI BERLAKU",
-  "pbbSecurityCouncilTitle": " DEWAN KEAMANAN PBB: {proposer} {target}",
-  "pbbSecurityCouncilSender": "Dewan Keamanan Tertinggi PBB",
+  "pbbSecurityCouncilTitle": "DEWAN KEAMANAN PBB: {proposer} → {target}",
+  "pbbSecurityCouncilSender": "Dewan Keamanan PBB",
   "pbbSecurityCouncilEmergency": "DARURAT DEWAN KEAMANAN PBB! Negara {proposer} secara resmi mengajukan draf Operasi Kritis \"{actionTitle}\" terhadap {target} selama {duration} akibat hubungan diplomatik yang sangat buruk (Skor: {score}/100). Tindakan ini: {actionDesc}. Pemungutan suara Dewan Keamanan akan segera diselenggarakan!",
   "pbbActions": {
     "military": {
@@ -215,7 +215,7 @@
     "researchContract": "Penawaran Kontrak Penelitian: {partner}",
     "hubunganPanas": "Ketegangan Diplomatik Meningkat: {partner}",
     "resolusiPBB": "Resolusi PBB: {title}",
-    "keamananPBB": "Dewan Keamanan PBB: {proposer} {target}",
+    "keamananPBB": "Dewan Keamanan PBB: {proposer} → {target}",
     "bencana": "Bencana Alam: {name} di {province}",
     "wabah": "Wabah Penyakit: {name} di {province}",
     "listrik": "Krisis Energi: Defisit Kelistrikan",
@@ -475,6 +475,7 @@
     "closedSub": "Regulasi Pasar Tertutup",
     "closedAlertTitle": "Sistem Ekonomi Tertutup / Sosialis Terpusat",
     "closedAlertDesc": "Negara mitra ({partner}) menolak atau membatalkan penawaran dagang karena pasar domestik Anda menerapkan kontrol negara mutlak.",
+    "highCentralizationDesc": "Rata-rata sentralisasi sektor ekonomi Anda melampaui batas yang diizinkan untuk perdagangan internasional.",
     "indicatorsTitle": "Indikator Sentralisasi Pasar",
     "scoreCentralization": "Skor Sentralisasi",
     "nationalization": "Nasionalisasi",

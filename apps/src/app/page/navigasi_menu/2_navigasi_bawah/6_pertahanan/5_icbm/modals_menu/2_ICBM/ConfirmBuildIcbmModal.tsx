@@ -52,7 +52,7 @@ export default function ConfirmBuildIcbmModal({
             </p>
             <ul className="space-y-2 pl-4 list-disc marker:text-root-accent">
               <li>{totalCashCost.toLocaleString(language, { maximumFractionDigits: 0 })} NEO</li>
-              <li>{totalUraniumCost.toLocaleString(language)} uranium</li>
+              <li>{totalUraniumCost.toLocaleString(language)} {translate("common.uranium")}</li>
               <li>{translate("buildConfirm.duration", { count: totalBuildDays.toLocaleString(language) })}</li>
               <li>{translate("buildConfirm.completion", { date: completionDate })}</li>
             </ul>

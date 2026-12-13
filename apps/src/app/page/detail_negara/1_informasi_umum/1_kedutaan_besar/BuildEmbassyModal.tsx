@@ -3,6 +3,7 @@ import React from "react";
 import RootConfirmModal from "@/app/page/root_modals_design_menu/RootConfirmModal";
 import { getEffectiveEmbassyBuildTime } from "@/app/page/bonus_logic";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import CountryPrompt from "../CountryPrompt";
 
 interface BuildEmbassyModalProps {
   isOpen: boolean;
@@ -52,8 +53,8 @@ export default function BuildEmbassyModal({
     >
       <div className="flex-1">
         <p className="text-sm sm:text-base text-root-text mb-4 leading-relaxed">
-          {t("detail_negara_ai.embassy.buildPromptPrefix")}{" "}
-          <strong className="text-white">{countryName}</strong>? {t("detail_negara_ai.embassy.buildCostIn")}{" "}
+          <CountryPrompt template={t("detail_negara_ai.embassy.buildPromptPrefix")} countryName={countryName} />{" "}
+          {t("detail_negara_ai.embassy.buildCostIn")}{" "}
           <strong className="text-white">{continentLabel}</strong> {t("detail_negara_ai.embassy.is")}{" "}
           {embassyCostDiscountPct > 0 ? (
             <span>

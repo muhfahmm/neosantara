@@ -14,7 +14,9 @@ interface TradeRelationNotificationProps {
 export default function TradeRelationNotification({ notification, onAccept, onReject }: TradeRelationNotificationProps) {
  const { t } = useLanguage();
  const isHandled = notification.isHandled;
- const partner = getLocalizedCountryName(notification.partnerCountry || 'Mitra');
+ const partner = notification.partnerCountry
+ ? getLocalizedCountryName(notification.partnerCountry)
+ : t('side_inbox.trade.defaultPartner');
 
  return (
  <div className={`border-l-4 ${isHandled ? 'bg-emerald-950/30 border-emerald-500' : 'bg-cyan-950/40 border-cyan-500'} p-4 sm:p-5 rounded-r-2xl shadow-lg flex gap-4 items-start select-none relative overflow-hidden transition-all border border-cyan-500/20`}>

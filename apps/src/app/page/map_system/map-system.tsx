@@ -7562,7 +7562,16 @@ export default function MapPage() {
 
                 if (candidateNuclearCountries.length > 0) {
                     const chosenTester = candidateNuclearCountries[Math.floor(Math.random() * candidateNuclearCountries.length)];
-                    const targetLoc = getRealisticTargetLocationName(chosenTester.name, chosenTester.name);
+                    const targetLoc = getRealisticTargetLocationName(
+                        chosenTester.name,
+                        chosenTester.name,
+                        (key, params) => t(`navigation_icbm_menu.${key}`, {
+                            ...params,
+                            ...(typeof params?.country === 'string'
+                                ? { country: getLocalizedCountryName(params.country, language) }
+                                : {}),
+                        })
+                    );
                     const targetLocationName = targetLoc.realisticName;
 
                     // Kurangi 1 ICBM jika negara memiliki stok ICBM
@@ -12856,7 +12865,7 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setClosedTradeRejectionState({
                                 isOpen: true,
-                                partnerCountry: tNotif.partnerName || 'Mitra Dagang',
+                                partnerCountry: tNotif.partnerName || '',
                                 centralizationScore: userTradeAccess.centralizationScore,
                                 averageNationalization: userTradeAccess.averageNationalization,
                                 ideologyModifier: userTradeAccess.ideologyModifier,
@@ -12872,7 +12881,7 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setTradeRejectionState({
                                 isOpen: true,
-                                partnerCountry: tNotif.partnerName || 'Mitra Dagang',
+                                partnerCountry: tNotif.partnerName || '',
                                 tradeType: 'jual',
                                 reason: reason as any,
                                 ekonomiNegara,
@@ -12884,13 +12893,18 @@ export default function MapPage() {
                         const myStock = Number(countryDetail?.[tNotif.productKey] || 0);
                         if (myStock < tNotif.quantity) {
                             setInboxModalOpen(false);
+                            const productTranslationKey = `side_inbox.items.${tNotif.productKey}`;
+                            const translatedProduct = t(productTranslationKey);
+                            const product = translatedProduct === productTranslationKey
+                                ? tNotif.productKey.replace(/_/g, ' ').replace(/\b\w/g, (character: string) => character.toUpperCase())
+                                : translatedProduct;
                             setResultModal({
                                 isOpen: true,
                                 title: t('game.notification.exportFailedTitle'),
                                 message: t('game.notification.exportFailedStock', {
-                                    product: tNotif.productKey,
-                                    stock: myStock,
-                                    required: tNotif.quantity,
+                                    product,
+                                    stock: myStock.toLocaleString(language, { maximumFractionDigits: 2 }),
+                                    required: tNotif.quantity.toLocaleString(language, { maximumFractionDigits: 2 }),
                                 }),
                                 type: 'error',
                                 persistent: true,
@@ -12951,7 +12965,7 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setClosedTradeRejectionState({
                                 isOpen: true,
-                                partnerCountry: tNotif.partnerName || 'Mitra Dagang',
+                                partnerCountry: tNotif.partnerName || '',
                                 centralizationScore: userTradeAccess.centralizationScore,
                                 averageNationalization: userTradeAccess.averageNationalization,
                                 ideologyModifier: userTradeAccess.ideologyModifier,
@@ -12967,7 +12981,7 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setTradeRejectionState({
                                 isOpen: true,
-                                partnerCountry: tNotif.partnerName || 'Mitra Dagang',
+                                partnerCountry: tNotif.partnerName || '',
                                 tradeType: 'beli',
                                 reason: reason as any,
                                 ekonomiNegara,
@@ -12983,8 +12997,8 @@ export default function MapPage() {
                                 isOpen: true,
                                 title: t('game.notification.importFailedTitle'),
                                 message: t('game.notification.importFailedBudget', {
-                                    available: budget.toLocaleString('id-ID', { maximumFractionDigits: 2 }),
-                                    required: tNotif.totalPrice.toLocaleString('id-ID', { maximumFractionDigits: 2 }),
+                                    available: budget.toLocaleString(language, { maximumFractionDigits: 2 }),
+                                    required: tNotif.totalPrice.toLocaleString(language, { maximumFractionDigits: 2 }),
                                 }),
                                 type: 'error',
                                 persistent: true,
@@ -13063,7 +13077,7 @@ export default function MapPage() {
                             setInboxModalOpen(false);
                             setClosedTradeRejectionState({
                                 isOpen: true,
-                                partnerCountry: partner || 'Mitra Dagang',
+                                partnerCountry: partner || '',
                                 centralizationScore: userTradeAccess.centralizationScore,
                                 averageNationalization: userTradeAccess.averageNationalization,
                                 ideologyModifier: userTradeAccess.ideologyModifier,

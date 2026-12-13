@@ -10,6 +10,8 @@
   "statsTitle": "Statistik Grid",
   "totalProduction": "Total Produksi Listrik",
   "estimatedConsumption": "Konsumsi Terestimasi",
+  "viewDetails": "Lihat Rincian",
+  "megawattUnit": "MW",
   "detail": {
     "title": "Rincian Konsumsi Listrik Terestimasi",
     "activePlants": "Pembangkit aktif",

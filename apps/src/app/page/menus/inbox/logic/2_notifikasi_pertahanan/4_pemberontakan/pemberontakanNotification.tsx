@@ -2,7 +2,7 @@ import React from 'react';
 import { Flame, Check, X, ShieldAlert } from 'lucide-react';
 import { PemberontakanNotification } from './pemberontakanLogic';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
-import { getInboxNotificationMessage } from '@/app/page/menus/inbox/logic/notificationMessage';
+import { getInboxNotificationEffectText, getInboxNotificationMessage } from '@/app/page/menus/inbox/logic/notificationMessage';
 import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 interface PemberontakanNotificationProps {
@@ -14,10 +14,10 @@ interface PemberontakanNotificationProps {
 export default function PemberontakanNotificationCard({ notification, onAccept, onReject }: PemberontakanNotificationProps) {
  const { t } = useLanguage();
  const isHandled = notification.isHandled;
- const country = getLocalizedCountryName(notification.provinceName || 'Wilayah');
- const risk = notification.effectTextKey
- ? t(notification.effectTextKey, notification.effectTextParams)
- : notification.effectText || '';
+ const country = notification.provinceName
+ ? getLocalizedCountryName(notification.provinceName)
+ : t('side_inbox.fallbacks.region');
+ const risk = getInboxNotificationEffectText(notification, t);
  const cost = notification.costEM ?? 250;
 
  return (

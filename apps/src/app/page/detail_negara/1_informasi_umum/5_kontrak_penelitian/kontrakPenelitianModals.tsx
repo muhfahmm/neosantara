@@ -7,6 +7,7 @@ import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModa
 import TravelFuelCostPanel from "@/app/page/navigasi_menu/2_navigasi_bawah/3_produksi_konsumsi/fuelLogic/TravelFuelCostPanel";
 import type { TravelFuelStatus } from "@/app/page/navigasi_menu/2_navigasi_bawah/3_produksi_konsumsi/fuelLogic/travelFuelLogic";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import CountryPrompt from "../CountryPrompt";
 interface KontrakPenelitianModalProps {
 	isOpen: boolean;
 	countryName?: string | null;
@@ -33,7 +34,7 @@ export default function KontrakPenelitianModal({ isOpen, countryName, onClose, o
 					<RootInfoModalHeader title={t("detail_negara_ai.research.buildTitle")} onClose={onClose} size="compact" />
 					
 					<p className="text-sm sm:text-base text-root-text mb-6 leading-relaxed">
-						{t("detail_negara_ai.research.buildPromptPrefix")} <strong className="text-white">{countryName}</strong>?{" "}
+						<CountryPrompt template={t("detail_negara_ai.research.buildPromptPrefix")} countryName={countryName} />{" "}
 						{t("detail_negara_ai.research.buildBonusDescription", { percent: bonusPercent })}
 					</p>
 					{travelFuelStatus && <TravelFuelCostPanel status={travelFuelStatus} />}

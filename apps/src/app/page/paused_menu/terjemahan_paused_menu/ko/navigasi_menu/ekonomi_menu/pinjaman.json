@@ -1,0 +1,119 @@
+{
+  "title": "대출 및 부채",
+  "infoButton": "대출 및 부채 정보",
+  "dayUnit": "날",
+  "monthUnit": "개월",
+  "tabs": {
+    "bilateral": "기타 국가",
+    "multilateral": "국제 기관",
+    "history": "역사"
+  },
+  "search": {
+    "placeholder": "차용 국가 검색...",
+    "ariaLabel": "차용인 국가 검색"
+  },
+  "summary": {
+    "debtRatio": "국내총생산 대비 부채 비율",
+    "safeLimit": "안전 한도:",
+    "totalDebt": "총 부채 부담"
+  },
+  "institutions": {
+    "imf": "국제통화기금",
+    "worldBank": "세계은행"
+  },
+  "bilateral": {
+    "noResults": "검색어와 일치하는 국가가 없습니다.",
+    "maximum": "한계",
+    "gracePeriod": "유예기간",
+    "borrow": "빌리다"
+  },
+  "institution": {
+    "restrictedBanner": "국제통화기금과 세계은행 대출이 차단되었습니다. 평균 국유화율이 50%를 넘는 공산주의 이념입니다.",
+    "blocked": "애플리케이션이 차단되었습니다.",
+    "available": "지금 대출 가능",
+    "cooldownRemaining": "{date}에서 다시 사용 가능",
+    "interest": "{percent}% 이자",
+    "amount": "대출금액",
+    "decreaseAmount": "100만 감소",
+    "setMaximumAmount": "1500만으로 설정",
+    "repaymentTerm": "상환기간",
+    "submit": "크레딧 신청",
+    "errors": {
+      "restricted": "평균 국유화율이 50%를 넘는 공산주의 국가에서는 국제통화기금과 세계은행 대출을 이용할 수 없습니다.",
+      "cooldown": "{date} 이후에 다른 대출을 신청할 수 있습니다.",
+      "invalidAmount": "유효한 대출 금액을 입력하세요.",
+      "maximum": "{institution}의 최대 대출은 {amount} NEO입니다.",
+      "termRange": "180일에서 1,825일 사이에서 기간을 선택하세요."
+    }
+  },
+  "terms": {
+    "title": "용어를 선택하세요",
+    "selected": "선택된",
+    "shortDefault": "6개월",
+    "options": {
+      "sixMonths": "6개월",
+      "nineMonths": "9개월",
+      "oneYear": "1년",
+      "twoYears": "2년",
+      "threeYears": "3년",
+      "fourYears": "4년",
+      "fiveYears": "5년"
+    }
+  },
+  "history": {
+    "active": "활성 부채({count})",
+    "paid": "지불 완료({count})",
+    "emptyActive": "활성 부채가 없습니다.",
+    "emptyPaid": "아직 대출금이 상환되지 않았습니다.",
+    "paymentAria": "{source}에 대한 대출 지불 확인",
+    "headers": {
+      "source": "국가",
+      "principal": "대출 원금",
+      "interest": "초기이자",
+      "paid": "유급의",
+      "penalty": "패널티",
+      "currentTotal": "현재 합계",
+      "dueDate": "마감일"
+    }
+  },
+  "confirmation": {
+    "title": "대출 확인",
+    "source": "대출처",
+    "amount": "대출금액",
+    "interest": "관심",
+    "term": "유예기간",
+    "totalPayment": "총 결제금액",
+    "summary": "대출 요약",
+    "cashBalance": "국고잔고",
+    "outstanding": "총 미결제 금액",
+    "ready": "대출 확인 준비 완료",
+    "approvalNote": "대출금은 승인되는 대로 국고에 추가됩니다.",
+    "cancel": "취소",
+    "confirm": "대출 확인"
+  },
+  "payment": {
+    "title": "결제 확인",
+    "amountDue": "{amount}를 지불하려고 합니다.",
+    "sourceLabel": "대출을 위해",
+    "insufficientAlert": "국고에는 이 지불을 위한 충분한 자금이 없습니다.",
+    "insufficient": "이 대출금을 전액 갚을 자금이 충분하지 않습니다.",
+    "payNow": "지금 결제"
+  },
+  "penalties": {
+    "generalTitle": "연체 벌금 설명",
+    "detailTitle": "연체 벌금 세부사항",
+    "loanData": "대출 데이터",
+    "accumulated": "누적 페널티",
+    "missed": "연체",
+    "general": {
+      "paragraphOne": "대출 만기가 되었는데 전액을 갚을 수 없을 때에는 국고에서 최대한 많은 금액을 갚아준다.",
+      "paragraphTwo": "잔액이 남아 있으면 대출이 연체로 표시되고 매달 벌금이 추가됩니다.",
+      "paragraphThree": "이는 양자간 대출과 다자간 대출 모두에 적용됩니다."
+    }
+  },
+  "info": {
+    "title": "대출 및 부채 정보",
+    "paragraphOne": "다른 나라나 국제 기관으로부터의 대출은 국가의 총 부채뿐만 아니라 국고에 추가됩니다. ",
+    "paragraphTwo": "국내총생산 대비 부채 비율은 총부채를 국가 경제 규모와 비교합니다."
+  }
+}

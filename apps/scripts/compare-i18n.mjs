@@ -8,7 +8,9 @@ const localeRoot = path.resolve(
   '../src/app/page/paused_menu/terjemahan_paused_menu'
 );
 const sourceRoot = path.join(localeRoot, 'id');
-const targetRoot = path.join(localeRoot, 'en');
+const localeArgument = process.argv.find((argument) => argument.startsWith('--locale='));
+const targetLocale = localeArgument?.slice('--locale='.length) || 'en';
+const targetRoot = path.join(localeRoot, targetLocale);
 const summaryOnly = process.argv.includes('--summary');
 
 function listJsonFiles(directory) {
@@ -88,7 +90,7 @@ for (const relativePath of allNames) {
   const targetFile = targetByName.get(relativePath);
   if (!sourceFile) {
     issues.extraFiles.push(relativePath);
-    const targetJson = loadJson(targetFile, relativePath, 'en');
+    const targetJson = loadJson(targetFile, relativePath, targetLocale);
     if (targetJson !== undefined) {
       const targetEntries = flatten(targetJson);
       targetTotal += targetEntries.size;
@@ -97,7 +99,7 @@ for (const relativePath of allNames) {
         issues.extraKeys.push(`${relativePath}:${key}`);
       }
     } else {
-      issues.invalidJson.push(`en/${relativePath}`);
+      issues.invalidJson.push(`${targetLocale}/${relativePath}`);
     }
     continue;
   }
@@ -118,10 +120,10 @@ for (const relativePath of allNames) {
   }
 
   const sourceJson = loadJson(sourceFile, relativePath, 'id');
-  const targetJson = loadJson(targetFile, relativePath, 'en');
+  const targetJson = loadJson(targetFile, relativePath, targetLocale);
   if (sourceJson === undefined || targetJson === undefined) {
     if (sourceJson === undefined) issues.invalidJson.push(`id/${relativePath}`);
-    if (targetJson === undefined) issues.invalidJson.push(`en/${relativePath}`);
+    if (targetJson === undefined) issues.invalidJson.push(`${targetLocale}/${relativePath}`);
     continue;
   }
 
@@ -172,7 +174,7 @@ for (const relativePath of targetByName.keys()) {
   }
 }
 
-console.log('| File | Jumlah key id | Jumlah key en | Selisih | Status |');
+console.log(`| File | Jumlah key id | Jumlah key ${targetLocale} | Selisih | Status |`);
 console.log('|---|---:|---:|---:|---|');
 for (const count of fileCounts) {
   const difference = count.en - count.id;
@@ -180,8 +182,8 @@ for (const count of fileCounts) {
     `| ${count.file} | ${count.id} | ${count.en} | ${difference} | ${difference === 0 ? 'OK' : 'BERBEDA'} |`
   );
 }
-console.log(`\nTotal file: id=${sourceFiles.length}, en=${targetFiles.length}`);
-console.log(`Total key: id=${sourceTotal}, en=${targetTotal}, selisih=${targetTotal - sourceTotal}`);
+console.log(`\nTotal file: id=${sourceFiles.length}, ${targetLocale}=${targetFiles.length}`);
+console.log(`Total key: id=${sourceTotal}, ${targetLocale}=${targetTotal}, selisih=${targetTotal - sourceTotal}`);
 
 for (const [label, values] of Object.entries(issues)) {
   console.log(`\n${label} (${values.length})`);

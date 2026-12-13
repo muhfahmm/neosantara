@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "외국대사관"
+  },
+  "info": {
+    "title": "대사관",
+    "description": "외교 사절단을 관리하고 해당 국가의 대사관이나 파트너 목록을 확인하세요. "
+  },
+  "empty": {
+    "title": "아직 등록된 외국 대사관이 없습니다.",
+    "description": "국가 세부 정보 페이지를 통해 대사관을 설립하여 외교 관계 구축을 시작하세요."
+  },
+  "status": {
+    "active": "활성"
+  },
+  "types": {
+    "embassy": "대사관",
+    "trade": "거래"
+  },
+  "labels": {
+    "continent": "대륙"
+  },
+  "actions": {
+    "viewDetails": "세부정보 보기",
+    "destroyEmbassy": "대사관 파괴",
+    "close": "닫기"
+  },
+  "confirm": {
+    "title": "대사관 파괴 확인",
+    "message": "{country}에 있는 대사관을 파괴하시겠습니까? "
+  },
+  "success": {
+    "title": "성공",
+    "message": "{country}의 대사관이 파괴되었습니다."
+  }
+}

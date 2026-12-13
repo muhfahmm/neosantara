@@ -3,6 +3,7 @@
 import SharedModalCloseButton from '@/app/page/root_modals_design_menu/ModalCloseButton';
 import { ArrowLeft, Flag, Skull, Swords, Trophy, X } from "lucide-react";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 interface HasilPertempuranProps {
 	isVictory: boolean;
@@ -19,9 +20,11 @@ export default function HasilPertempuran({
 	onClose,
 	onSelectAction,
 }: HasilPertempuranProps) {
-	const { t } = useLanguage();
+	const { t, language } = useLanguage();
 	const tr = (key: string, params?: Record<string, string | number>) =>
 		t(`navigation_defense_attack.${key}`, params);
+	const localizedPlayerName = getLocalizedCountryName(playerName, language);
+	const localizedCountryName = getLocalizedCountryName(countryName, language);
 
 	return (
 		<div className="fixed inset-0 z-50 flex items-center justify-center  p-4 animate-in fade-in duration-200">
@@ -52,7 +55,7 @@ export default function HasilPertempuran({
 								{tr("result.victory")}
 							</h2>
 							<p className="text-xs text-emerald-200/90 font-medium">
-								{tr("result.victoryDescription", { player: playerName, country: countryName })}
+								{tr("result.victoryDescription", { player: localizedPlayerName, country: localizedCountryName })}
 							</p>
 						</div>
 					) : (
@@ -64,7 +67,7 @@ export default function HasilPertempuran({
 								{tr("result.defeat")}
 							</h2>
 							<p className="text-xs text-rose-200/90 font-medium">
-								{tr("result.defeatDescription", { country: countryName })}
+								{tr("result.defeatDescription", { country: localizedCountryName })}
 							</p>
 						</div>
 					)}
@@ -85,7 +88,7 @@ export default function HasilPertempuran({
 									<div>
 										<span className="text-xs font-black text-root-accent block uppercase">{tr("result.annex")}</span>
 										<span className="text-[10px] text-emerald-300/80 leading-tight block mt-1">
-											{tr("result.annexDescription", { country: countryName, player: playerName })}
+											{tr("result.annexDescription", { country: localizedCountryName, player: localizedPlayerName })}
 										</span>
 									</div>
 								</button>
@@ -99,7 +102,7 @@ export default function HasilPertempuran({
 									<div>
 										<span className="text-xs font-black text-amber-400 block uppercase">{tr("result.plunder")}</span>
 										<span className="text-[10px] text-[#8ab0b8] leading-tight block mt-1">
-											{tr("result.plunderDescription", { country: countryName })}
+											{tr("result.plunderDescription", { country: localizedCountryName })}
 										</span>
 									</div>
 								</button>

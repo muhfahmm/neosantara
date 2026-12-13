@@ -125,6 +125,13 @@
     "details": "Pemilihan {year} Kohor {cohort} 5 kursi tahun ini masa jabatan 2 tahun",
     "activeMembers": "Total 10 anggota tidak tetap aktif; 5 kursi berganti setiap tahun.",
     "location": "Juni · Markas Besar PBB, New York · Sidang Majelis Umum PBB",
+    "regions": {
+      "africa": "Afrika",
+      "asiaPacific": "Asia-Pasifik",
+      "latinAmericaCaribbean": "Amerika Latin & Karibia",
+      "westernEurope": "Eropa Barat",
+      "easternEurope": "Eropa Timur"
+    },
     "phaseWaiting": "Menunggu jadwal",
     "phaseNomination": "Nominasi",
     "phaseCampaign": "Kampanye diplomatik",
@@ -151,7 +158,7 @@
     "currentMemberIneligible": "Anggota tetap atau anggota DK PBB yang sedang menjabat, serta negara yang menjabat sebagai anggota tidak tetap pada tahun sebelumnya, tidak dapat mencalonkan diri.",
     "campaign": "Kampanye kontribusi ({count}/3)",
     "completeVote": "Selesaikan pemungutan suara",
-    "nextSchedule": "Jadwal pemilu: Juni {year}\nNominasi: 114 Juni\nKampanye: 1524 Juni\nVoting: 2530 Juni (hasil 30 Juni)\nAnggota baru mulai menjabat: 1 Januari {startYear}.",
+    "nextSchedule": "Jadwal pemilu: Juni {year}\nNominasi: 1–14 Juni\nKampanye: 15–24 Juni\nPemungutan suara: 25–30 Juni (hasil pada 30 Juni)\nAnggota baru mulai menjabat: 1 Januari {startYear}.",
     "nominationSchedule": "Nominasi dibuka sampai 14 Juni. Kampanye dimulai otomatis pada 15 Juni.",
     "votingSchedule": "Sidang pemungutan suara dimulai otomatis hari ini; hasil resmi dijadwalkan 30 Juni.",
     "score": "Skor {score}",

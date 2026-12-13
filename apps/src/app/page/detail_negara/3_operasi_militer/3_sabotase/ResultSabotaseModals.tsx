@@ -7,6 +7,7 @@ import { CheckCircle2, Bomb, XCircle } from "lucide-react";
 import type { SabotaseOperationResult } from "./logic/sabotaseLogic";
 import { normalizeSabotaseTargetId } from "./sabotaseTargetOptions";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 interface ResultSabotaseModalsProps {
   result: SabotaseOperationResult | null;
@@ -102,7 +103,7 @@ export default function ResultSabotaseModals({
             <p className="mt-2 text-sm text-root-text">
               {tr(result.succeeded ? 'result.successMessage' : 'result.failureMessage', {
                 operationTarget,
-                target: result.targetCountry,
+                target: getLocalizedCountryName(result.targetCountry, language),
               })}
             </p>
           </div>

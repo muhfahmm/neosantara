@@ -61,7 +61,7 @@
   "units": {
     "barak": "Infantry",
     "tank_tempur_utama": "Main Battle Tank",
-    "apc_ifv": "APC / IFV",
+    "apc_ifv": "Armored Personnel Carrier and Infantry Fighting Vehicle",
     "artileri_berat": "Heavy Artillery",
     "sistem_peluncur_roket": "Rocket Launcher System",
     "pertahanan_udara_mobile": "Mobile Air Defense",
@@ -79,7 +79,7 @@
     "pesawat_pengebom": "Bomber",
     "helikopter_serang": "Attack Helicopter",
     "pesawat_pengintai": "Reconnaissance Aircraft",
-    "drone_intai_uav": "UAV Reconnaissance Drone",
+    "drone_intai_uav": "Reconnaissance Drone",
     "drone_kamikaze": "Kamikaze Drone",
     "pesawat_angkut": "Transport Aircraft"
   },

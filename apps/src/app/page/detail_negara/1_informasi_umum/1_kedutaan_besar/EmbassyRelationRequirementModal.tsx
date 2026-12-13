@@ -1,6 +1,7 @@
 "use client";
 import RootConfirmModal from "@/app/page/root_modals_design_menu/RootConfirmModal";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import CountryPrompt from "../CountryPrompt";
 interface EmbassyRelationRequirementModalProps {
   isOpen: boolean;
   countryName?: string | null;
@@ -27,7 +28,7 @@ export default function EmbassyRelationRequirementModal({
       footerBorderClassName="border-amber-400/20"
     >
       <p className="text-sm sm:text-base text-root-text leading-relaxed">
-        {t("detail_negara_ai.embassy.relationReqPrefix")} <strong className="text-white">{countryName}</strong> {t("detail_negara_ai.embassy.relationReqMid")}{" "}
+        <CountryPrompt template={t("detail_negara_ai.embassy.relationReqPrefix")} countryName={countryName} /> {t("detail_negara_ai.embassy.relationReqMid")}{" "}
         <strong className="text-amber-300">{minimumRelation}</strong> {t("detail_negara_ai.embassy.relationReqSuffix")}{" "}
         <strong className="text-amber-300">{currentRelation}</strong>.
       </p>

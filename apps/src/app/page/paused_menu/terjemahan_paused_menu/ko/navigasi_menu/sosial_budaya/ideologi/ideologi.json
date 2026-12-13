@@ -1,0 +1,148 @@
+{
+  "title": "국가 철학 및 이데올로기",
+  "tabCountry": "국가 이데올로기",
+  "tabWorld": "세계",
+  "searchPlaceholder": "이데올로기 또는 국가 검색...",
+  "sortDefault": "기본값",
+  "sortAvailableFirst": "사용 가능한 항목 먼저",
+  "sortAZ": "이름 A-Z순",
+  "sortZA": "이름 Z-A순",
+  "currentIdeologyBadge": "현재 채택 중",
+  "scheduledBadge": "변경 예정",
+  "scheduledFinishNotice": "{days}일 후 완료 ({date})",
+  "instantCostNotice": "즉시 변경 비용: {cost} NEO",
+  "colCountry": "국가",
+  "colIdeology": "공식 이데올로기",
+  "noData": "이데올로기 데이터가 없습니다.",
+  "ideologies": {
+    "demokrasi": "민주주의",
+    "monarki": "군주제",
+    "kapitalisme": "자본주의",
+    "sosialisme": "사회주의",
+    "komunisme": "공산주의",
+    "nasionalisme": "민족주의",
+    "konservatisme": "보수주의",
+    "liberalisme": "자유주의",
+    "otoritarianisme": "권위주의"
+  },
+  "bonuses": {
+    "demokrasi": "세수: +10%",
+    "monarki": "군사력: +15%",
+    "kapitalisme": "세수: +50%",
+    "sosialisme": "출산율 보너스: +10%",
+    "komunisme": "모든 분야 생산량: +10%",
+    "nasionalisme": "식량 생산량: +10%",
+    "konservatisme": "세수: +5%",
+    "liberalisme": "세수: +25%",
+    "otoritarianisme": "군사력: +25%"
+  },
+  "infoModal": {
+    "title": "이데올로기 정보",
+    "buttonTitle": "{ideology} 정보",
+    "sectionCharacteristics": "주요 특징",
+    "sectionPros": "장점 및 이점",
+    "sectionCons": "약점 및 위험",
+    "sectionBonuses": "주요 국가 효과 보너스",
+    "btnClose": "닫기",
+    "details": {
+      "demokrasi": {
+        "description": "국민의 손에 최고 권력을 두고 정기 선거를 통해 이를 행사하는 정부 체제.",
+        "characteristics": {
+          "first": "다당제와 시민의 자유",
+          "second": "강력한 공개적 책무성",
+          "third": "인권 보호"
+        }
+      },
+      "monarki": {
+        "description": "왕이나 여왕, 또는 권력을 세습받은 국가 원수가 이끄는 전통적인 정부 체제.",
+        "characteristics": {
+          "first": "혈통을 통한 지도자 계승",
+          "second": "장기적인 지도력 안정성",
+          "third": "강한 문화적 전통"
+        }
+      },
+      "kapitalisme": {
+        "description": "이윤을 창출하기 위해 민간 소유자가 무역과 산업을 통제하는 경제·정치 체제.",
+        "characteristics": {
+          "first": "자유 시장과 높은 경쟁",
+          "second": "자산의 민간 소유",
+          "third": "금전적 인센티브에 따른 혁신"
+        }
+      },
+      "sosialisme": {
+        "description": "공공의 이익을 위해 생산 및 분배 수단을 공동으로 관리하는 사회·경제 체제.",
+        "characteristics": {
+          "first": "광범위한 사회 보장",
+          "second": "경제적 평등",
+          "third": "저렴하거나 무료인 공공 서비스"
+        }
+      },
+      "komunisme": {
+        "description": "생산 수단의 공동 소유를 통해 계급 없는 사회를 만들고자 하는 이데올로기.",
+        "characteristics": {
+          "first": "완전히 국가가 계획하는 경제",
+          "second": "일당 정부",
+          "third": "물품의 공동 분배"
+        }
+      },
+      "nasionalisme": {
+        "description": "주권, 단합, 문화, 국가 이익을 우선시하는 이데올로기.",
+        "characteristics": {
+          "first": "경제 및 식량 자급자족",
+          "second": "국가 정체성에 대한 자부심",
+          "third": "외국의 영향으로부터의 보호"
+        }
+      },
+      "konservatisme": {
+        "description": "전통적 가치, 법, 질서, 확립된 제도를 보존하는 것을 우선시하는 사상.",
+        "characteristics": {
+          "first": "문화 및 종교적 가치의 안정",
+          "second": "강한 사회 질서",
+          "third": "점진적인 변화"
+        }
+      },
+      "liberalisme": {
+        "description": "개인의 자유, 시민권, 우호적 국제 관계, 자유 시장에 초점을 맞춘 이데올로기.",
+        "characteristics": {
+          "first": "개인 및 시장의 자유",
+          "second": "세계화에 대한 지지",
+          "third": "제한적인 경제 규제"
+        }
+      },
+      "otoritarianisme": {
+        "description": "효과적인 야당 감시 없이 권력을 통치자에게 집중하는 정치 체제.",
+        "characteristics": {
+          "first": "중앙집권적이고 단호한 지도력",
+          "second": "신속한 자원 동원",
+          "third": "엄격한 국가 규율"
+        }
+      }
+    }
+  },
+  "confirmModal": {
+    "titleInfo": "이데올로기 효과",
+    "titleConfirm": "이데올로기 변경 확인",
+    "activeEffects": "현재 적용 중인 이데올로기 효과",
+    "warningText": "국가의 이데올로기 노선을 변경하려면 7일간의 정치적 적응 기간이 필요하거나, 즉각적인 전환을 위해 즉시 비용을 지불해야 합니다.",
+    "btnGradual": "단계적으로 적용 (7일)",
+    "btnInstant": "즉시 적용 ({cost} NEO)",
+    "btnCancel": "취소"
+  },
+  "fundsModal": {
+    "title": "자금이 부족합니다!",
+    "desc": "즉시 변경을 위해 {cost} NEO가 필요합니다.",
+    "currentTreasury": "현재 국가 재정: {money} NEO",
+    "btnTakeLoan": "대출 받기",
+    "btnClose": "닫기"
+  },
+  "noSpecificBonus": "특정 보너스 없음",
+  "feedback": {
+    "pendingChange": "다른 이데올로기 변경이 아직 진행 중입니다. 새 변경을 예약하기 전에 완료될 때까지 기다려 주세요.",
+    "invalidDate": "이데올로기 변경 날짜가 올바르지 않습니다."
+  },
+  "changeMessages": {
+    "instant": "국가 이데올로기가 {ideology}(으)로 즉시 변경되었습니다. 변경 비용: {cost} NEO.",
+    "instantCanceled": "국가 이데올로기가 {ideology}(으)로 즉시 변경되었습니다. 이전에 예정된 변경은 취소되었습니다. 변경 비용: {cost} NEO.",
+    "scheduled": "{ideology}(으)로의 이데올로기 변경이 {days}일 후 예정되어 있습니다. {cost} NEO가 차감되었습니다."
+  }
+}

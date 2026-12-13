@@ -1,0 +1,66 @@
+{
+  "title": "국가 종교 및 신앙",
+  "tabCountry": "국가 종교",
+  "tabWorld": "세계",
+  "searchPlaceholder": "종교 또는 국가 검색...",
+  "sortDefault": "기본값",
+  "sortAvailableFirst": "사용 가능한 항목 먼저",
+  "sortAZ": "이름 A-Z순",
+  "sortZA": "이름 Z-A순",
+  "currentReligionBadge": "현재 신봉 중",
+  "scheduledBadge": "변경 예정",
+  "scheduledFinishNotice": "{days}일 후 완료 ({date})",
+  "instantCostNotice": "즉시 변경 비용: {cost} NEO",
+  "colCountry": "국가",
+  "colReligion": "다수 종교",
+  "noData": "종교 데이터가 없습니다.",
+  "religions": {
+    "islam": "이슬람교",
+    "katolik": "카톨릭",
+    "protestan": "개신교",
+    "kristen_ortodoks": "동방정교",
+    "hindu": "힌두교",
+    "buddha": "불교",
+    "yahudi": "유대교",
+    "shinto": "신토",
+    "ateisme": "무신론"
+  },
+  "bonuses": {
+    "islam": "식량 및 자원 수량: +10%",
+    "katolik": "국제연합 내 국가 표결권: +10",
+    "protestan": "판매 가격: +5%, 구매 가격: -5%",
+    "kristen_ortodoks": "개인소득세 수입: +5%",
+    "hindu": "인구 증가율: +8%",
+    "buddha": "환경세 수입: +10%",
+    "yahudi": "공장 및 광산 건설 시간: -10%",
+    "shinto": "전력 생산: +10%",
+    "ateisme": "과학 연구 속도: +15%"
+  },
+  "confirmModal": {
+    "titleInfo": "종교 효과",
+    "titleConfirm": "종교 변경 확인",
+    "activeEffects": "현재 적용 중인 종교 효과",
+    "warningText": "국가의 공식 종교를 변경하려면 7일간의 사회적 적응 기간이 필요하거나, 즉시 전환을 위해 즉시 비용을 지불해야 합니다.",
+    "btnGradual": "단계적으로 적용 (7일)",
+    "btnInstant": "즉시 적용 ({cost} NEO)",
+    "btnCancel": "취소"
+  },
+  "fundsModal": {
+    "title": "자금이 부족합니다!",
+    "desc": "즉시 변경을 위해 {cost} NEO가 필요합니다.",
+    "currentTreasury": "현재 국가 재정: {money} NEO",
+    "btnTakeLoan": "대출 받기",
+    "btnClose": "닫기"
+  },
+  "noSpecificBonus": "특정 보너스 없음",
+  "feedback": {
+    "pendingChange": "다른 종교 변경이 아직 진행 중입니다. 새 변경을 예약하기 전에 완료될 때까지 기다려 주세요.",
+    "invalidDate": "종교 변경 날짜가 올바르지 않습니다."
+  },
+  "changeMessages": {
+    "instant": "국가 종교가 {religion}(으)로 즉시 변경되었습니다. 변경 비용: {cost} NEO.",
+    "instantCanceled": "국가 종교가 {religion}(으)로 즉시 변경되었습니다. 이전에 예정된 변경은 취소되었습니다. 변경 비용: {cost} NEO.",
+    "scheduled": "{religion}(으)로의 종교 변경이 {days}일 후 예정되어 있습니다. {cost} NEO가 차감되었습니다."
+  },
+  "ariaLabel": "종교 및 신앙 섹션"
+}

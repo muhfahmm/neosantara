@@ -61,7 +61,7 @@
   "units": {
     "barak": "Pasukan Infanteri",
     "tank_tempur_utama": "Tank Tempur Utama",
-    "apc_ifv": "APC / IFV",
+    "apc_ifv": "Kendaraan Pengangkut Personel Lapis Baja dan Kendaraan Tempur Infanteri",
     "artileri_berat": "Artileri Berat",
     "sistem_peluncur_roket": "Sistem Peluncur Roket",
     "pertahanan_udara_mobile": "Pertahanan Udara Mobile",
@@ -79,7 +79,7 @@
     "pesawat_pengebom": "Pesawat Pengebom",
     "helikopter_serang": "Helikopter Serang",
     "pesawat_pengintai": "Pesawat Pengintai",
-    "drone_intai_uav": "Drone Intai UAV",
+    "drone_intai_uav": "Drone Pengintai",
     "drone_kamikaze": "Drone Kamikaze",
     "pesawat_angkut": "Pesawat Angkut"
   },

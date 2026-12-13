@@ -29,6 +29,7 @@ import ProduksiPanganSection from "./sections/ProduksiPanganSection";
 import HunianPermukimanSection from "./sections/HunianPermukimanSection";
 import DoktrinKeterbukaanSection from "./sections/DoktrinKeterbukaanSection";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 interface DevelopingAIBuildingProps {
   countryDetail?: Record<string, unknown> | null;
@@ -155,7 +156,7 @@ export default function DevelopingAIBuilding({
   initialBuildingKey,
   initialTab,
 }: DevelopingAIBuildingProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [liveCountryDetail, setLiveCountryDetail] = useState<Record<string, any> | null>(
     countryDetail ? (countryDetail as Record<string, any>) : null
   );
@@ -185,13 +186,14 @@ export default function DevelopingAIBuilding({
     liveCountryDetail?.name_id ||
     liveCountryDetail?.name_en ||
     t("detail_negara_ai.building.countryFallback");
+  const localizedCountryName = getLocalizedCountryName(countryName, language);
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-root-accent/20 bg-root-surface text-root-text shadow-2xl md:flex-row">
       <aside className="shrink-0 border-b border-root-accent/20 bg-root-canvas md:flex md:min-h-0 md:w-64 md:flex-col md:border-b-0 md:border-r xl:w-72">
         <div className="hidden items-center gap-1.5 border-b border-root-accent/15 px-4 py-3 text-xs font-bold text-root-accent md:flex">
           <Globe className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">{countryName}</span>
+          <span className="truncate">{localizedCountryName}</span>
         </div>
         <nav aria-label={t("detail_negara_ai.building.tabs.ariaLabel")} className="flex gap-1.5 overflow-x-auto p-2.5 no-scrollbar md:min-h-0 md:flex-1 md:flex-col md:gap-1 md:overflow-y-auto md:overflow-x-hidden md:p-3">
           {TABS.map((tab) => {

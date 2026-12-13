@@ -155,7 +155,7 @@ export default function DetailKonsumsiTerestimasiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-emerald-400">{t("navigation_electricity_grid.totalProduction")}</p>
                 </div>
                 <p className="text-sm sm:text-base lg:text-lg font-black font-mono tabular-nums game-stat-number text-emerald-400 mt-1 break-words">
-                  {totalProductionMW.toLocaleString(language, { maximumFractionDigits: 2 })} <span className="text-xs font-bold font-sans text-root-subtle">MW</span>
+                  {totalProductionMW.toLocaleString(language, { maximumFractionDigits: 2 })} <span className="text-xs font-bold font-sans text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-emerald-300/70 mt-1.5 font-medium">{t("navigation_electricity_grid.detail.activePlants")}</p>
@@ -169,7 +169,7 @@ export default function DetailKonsumsiTerestimasiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-rose-400">{t("navigation_electricity_grid.detail.estimatedConsumption")}</p>
                 </div>
                 <p className="text-sm sm:text-base lg:text-lg font-black font-mono tabular-nums game-stat-number text-rose-400 mt-1 break-words">
-                  {totalAllBreakdownConsumption.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} <span className="text-xs font-bold font-sans text-root-subtle">MW</span>
+                  {totalAllBreakdownConsumption.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} <span className="text-xs font-bold font-sans text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-rose-300/70 mt-1.5 font-medium">{t("navigation_electricity_grid.detail.nationalEnergyLoad")}</p>
@@ -183,7 +183,7 @@ export default function DetailKonsumsiTerestimasiModal({
                   <p className={`text-[9px] font-black uppercase tracking-wider ${nettoMW >= 0 ? 'text-cyan-400' : 'text-amber-400'}`}>{t("navigation_electricity_grid.detail.netElectricity")}</p>
                 </div>
                 <p className={`text-sm sm:text-base lg:text-lg font-black font-mono tabular-nums game-stat-number mt-1 break-words ${nettoMW >= 0 ? 'text-cyan-400' : 'text-rose-400'}`}>
-                  {nettoMW >= 0 ? '+' : ''}{nettoMW.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} <span className="text-xs font-bold font-sans text-root-subtle">MW</span>
+                  {nettoMW >= 0 ? '+' : ''}{nettoMW.toLocaleString(language, { minimumFractionDigits: 0, maximumFractionDigits: 2 })} <span className="text-xs font-bold font-sans text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className={`text-[9px] mt-1.5 font-medium ${nettoMW >= 0 ? 'text-cyan-300/70' : 'text-amber-300/70'}`}>
@@ -204,7 +204,7 @@ export default function DetailKonsumsiTerestimasiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("navigation_electricity_grid.detail.productionAndMining")}</p>
                 </div>
                 <p className="text-sm sm:text-base lg:text-lg font-black font-mono tabular-nums game-stat-number text-root-accent">
-                  {totalProduksiConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold font-sans text-root-subtle">MW</span>
+                  {totalProduksiConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold font-sans text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("navigation_electricity_grid.detail.industryCount", { count: produksiBreakdown.filter(p => p.count > 0).length })}</p>
@@ -218,7 +218,7 @@ export default function DetailKonsumsiTerestimasiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("navigation_electricity_grid.detail.publicPlaces")}</p>
                 </div>
                 <p className="text-sm sm:text-base lg:text-lg font-black font-mono tabular-nums game-stat-number text-root-accent">
-                  {totalTempatUmumConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold font-sans text-root-subtle">MW</span>
+                  {totalTempatUmumConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold font-sans text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("navigation_electricity_grid.detail.publicFacilitiesCount", { count: tempatUmumBreakdown.filter(t => t.count > 0).length })}</p>
@@ -232,7 +232,7 @@ export default function DetailKonsumsiTerestimasiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("navigation_electricity_grid.detail.defenseSecurity")}</p>
                 </div>
                 <p className="text-sm sm:text-base lg:text-lg font-black text-root-accent">
-                  {totalPertahananConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalPertahananConsumption.toLocaleString(language, { maximumFractionDigits: 1 })} <span className="text-xs font-bold text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("navigation_electricity_grid.detail.basesInfrastructureCount", { count: pertahananBreakdown.filter(p => p.count > 0).length })}</p>
@@ -246,7 +246,7 @@ export default function DetailKonsumsiTerestimasiModal({
                   <p className="text-[9px] font-black uppercase tracking-wider text-root-subtle">{t("navigation_electricity_grid.detail.housingSettlements")}</p>
                 </div>
                 <p className="text-base sm:text-lg font-black text-root-accent">
-                  {totalHunianConsumption.toLocaleString(language, { maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">MW</span>
+                  {totalHunianConsumption.toLocaleString(language, { maximumFractionDigits: 2 })} <span className="text-xs font-bold text-root-subtle">{t("navigation_electricity_grid.megawattUnit")}</span>
                 </p>
               </div>
               <p className="text-[9px] text-root-subtle mt-1.5 font-medium">{t("navigation_electricity_grid.detail.householdLoad")}</p>
@@ -345,13 +345,13 @@ export default function DetailKonsumsiTerestimasiModal({
                     <div>
                       <p className="text-[9px] text-root-subtle">{t("navigation_electricity_grid.detail.consumptionPerUnit")}</p>
                       <p className="text-xs font-bold text-root-text">
-                        {item.rate.toLocaleString(language, { maximumFractionDigits: 4 })} MW
+                        {item.rate.toLocaleString(language, { maximumFractionDigits: 4 })} {t("navigation_electricity_grid.megawattUnit")}
                       </p>
                     </div>
                     <div className="text-right">
                       <p className="text-[9px] text-rose-400 font-bold">{t("navigation_electricity_grid.detail.totalLoad")}</p>
                       <p className="text-sm font-black text-rose-400">
-                        {item.total.toLocaleString(language, { maximumFractionDigits: 2 })} MW
+                        {item.total.toLocaleString(language, { maximumFractionDigits: 2 })} {t("navigation_electricity_grid.megawattUnit")}
                       </p>
                     </div>
                   </div>

@@ -31,7 +31,9 @@ export default function ClosedTradeRejectionModal({
  const { t } = useLanguage();
  if (!isOpen) return null;
 
- const partner = getLocalizedCountryName(partnerCountry || 'Mitra');
+ const partner = partnerCountry
+ ? getLocalizedCountryName(partnerCountry)
+ : t('side_inbox.trade.defaultPartner');
  const defaultReasons = [1, 2, 3].map(index => t(`side_inbox.dynamicNotifications.tradeModal.reason${index}`));
  const displayReasons = reasons && reasons.length > 0
  ? reasons.map(reason => reason.startsWith('side_inbox.') ? t(reason) : reason)

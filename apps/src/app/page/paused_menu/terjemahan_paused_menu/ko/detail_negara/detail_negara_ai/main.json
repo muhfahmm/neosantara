@@ -1,0 +1,1335 @@
+{
+  "unavailable": "데이터를 사용할 수 없음",
+  "city": "도시",
+  "capital": "수도",
+  "annexedProvinceName": "지방 {name}",
+  "originalTerritory": "거주 지역: {country}",
+  "ideology": "이데올로기",
+  "religion": "종교",
+  "relation": "관계",
+  "tension": "긴장감",
+  "demonstrationChance": "데모 {value}%",
+  "rebellionChance": "반란 {value}%",
+  "referendumPending": "국민투표는 {date}까지 지속됩니다.",
+  "referendumFailed": "국민투표 결과를 처리하지 못했습니다.",
+  "tabs": {
+    "general": "일반 정보",
+    "geopolitics": "지정학",
+    "military": "군사작전",
+    "constructionProgress": "개발 진행"
+  },
+  "tensionLevels": {
+    "veryStable": "매우 안정적",
+    "stable": "안정적",
+    "neutral": "중립",
+    "hot": "높음",
+    "veryHot": "매우 높음"
+  },
+  "actions": {
+    "embassyBuilding": "공사중",
+    "destroyEmbassy": "대사관을 파괴하세요",
+    "buildEmbassy": "대사관을 건설하세요",
+    "ratifying": "비준 중",
+    "nonAggressionPact": "불가침 조약",
+    "endNonAggressionPact": "불가침 조약 파기",
+    "defenseAlliance": "국방동맹",
+    "endDefenseAlliance": "방위 동맹 종료",
+    "trade": "무역협정",
+    "endTrade": "무역 관계 깨기",
+    "researchContract": "연구계약",
+    "endResearchContract": "연구계약 해지",
+    "sendTroops": "병력 파견",
+    "callAlly": "동맹국 호출",
+    "imposeSanction": "제재를 가하다",
+    "removeSanction": "제재 해제",
+    "giveTroops": "병력 지원",
+    "giveGift": "선물을 주세요",
+    "improveRelation": "관계 개선",
+    "requestHelp": "도움을 요청하세요",
+    "transferTerritory": "영토 제공",
+    "attack": "국가를 공격하다",
+    "espionage": "간첩 활동",
+    "sabotage": "방해 행위",
+    "nuclearWar": "핵전쟁",
+    "coup": "쿠데타를 일으키다",
+    "requestAttack": "국가 공격 요청",
+    "insult": "모욕하기"
+  },
+  "tooltips": {
+    "diplomacyBlocked": "양국간 전쟁이나 유엔의 금수조치 중에는 외교적 행동이 차단됩니다.",
+    "tradeIdeologyRestricted": "공산주의나 사회주의 이념에 대해서는 무역협정을 체결할 수 없습니다.",
+    "attackInProgress": "{country}에 대한 공격은 아직 진행 중입니다."
+  },
+  "common": {
+    "cancel": "취소",
+    "confirm": "확인",
+    "close": "닫기"
+  },
+  "embassy": {
+    "otherContinent": "기타",
+    "buildTitle": "대사관 건설 확인",
+    "buildConfirm": "대사관 건설",
+    "insufficientBudget": "예산 부족",
+    "buildPromptPrefix": "{country}에 대사관을 건설하시겠습니까?",
+    "buildCostIn": "건설 비용",
+    "is": "이다",
+    "withBuildTime": "건설 기간:",
+    "days": "일",
+    "currentBudget": "현재 국고:",
+    "afterBuildBudget": "건설 후 국고:",
+    "destroyTitle": "대사관 파괴 확인",
+    "destroyConfirm": "대사관을 파괴하세요",
+    "destroyPrompt": "정말로 {country}에 있는 대사관을 파괴하시겠습니까? 이 작업은 취소할 수 없습니다.",
+    "destroyPromptPrefix": "정말로 {country}에 있는 대사관을 파괴하시겠습니까?",
+    "cannotUndo": "이 작업은 취소할 수 없습니다.",
+    "relationReqTitle": "대사관 건설 조건 미충족",
+    "understood": "알았어요",
+    "relationReqPrefix": "국가 {country}의 관계는",
+    "relationReqMid": "최소",
+    "relationReqSuffix": "이상이어야 대사관을 건설할 수 있습니다. 현재 관계:"
+  },
+  "pact": {
+    "destroyTitle": "불가침 조약 종료 확인",
+    "destroyPromptPrefix": "정말로 {country}와 불가침 조약을 종료하시겠습니까?",
+    "destroyPromptSuffix": "이 조치는 외교 관계에 영향을 미칠 수 있습니다.",
+    "destroyConfirm": "불가침 조약 종료",
+    "buildTitle": "불가침 조약 체결 확인",
+    "buildPromptPrefix": "{country}에 불가침 조약을 제안하시겠습니까?",
+    "buildDescription": "이 협정은 양국이 합의된 기간 내에 서로를 공격하지 않을 것임을 확인하고 수락하면 발효됩니다.",
+    "buildConfirm": "불가침 조약 체결"
+  },
+  "alliance": {
+    "buildTitle": "방위 동맹 체결 확인",
+    "buildPromptPrefix": "{country}와 방위 동맹을 체결하시겠습니까?",
+    "buildPromptSuffix": "합의한다면 두 나라는 공격을 받을 때 서로를 도울 것입니다.",
+    "buildConfirm": "동맹 신청",
+    "destroyTitle": "방위 동맹 종료 확인",
+    "destroyPromptPrefix": "정말로 {country}와의 방위 동맹을 종료하시겠습니까?",
+    "destroyPromptSuffix": "이는 향후 군사 지원에 영향을 미칠 수 있습니다.",
+    "destroyConfirm": "동맹 종료"
+  },
+  "trade": {
+    "buildTitle": "무역협정 확인",
+    "buildPromptPrefix": "{country}에 무역 협정을 제안하시겠습니까?",
+    "buildPromptSuffix": "이것이 받아들여지면 양국 간 무역로가 열릴 것입니다.",
+    "buildConfirm": "계약을 맺다",
+    "destroyTitle": "무역관계 종료 확인",
+    "destroyPromptPrefix": "정말로 {country}와의 무역 관계를 종료하시겠습니까?",
+    "destroyPromptSuffix": "파트너 메뉴를 통해 다시 연결할 수 있습니다.",
+    "destroyConfirm": "무역 관계 종료"
+  },
+  "research": {
+    "destroyTitle": "연구계약 해지 확인",
+    "destroyPromptPrefix": "정말로 {country}와의 연구 계약을 종료하시겠습니까?",
+    "destroyPromptSuffix": "계약을 종료하면 연구 협력이 종료됩니다.",
+    "destroyConfirm": "계약 종료",
+    "buildTitle": "연구계약 확인",
+    "buildPromptPrefix": "{country}와 연구 계약을 체결하시겠습니까?",
+    "buildBonusDescription": "이 협력을 통해 모든 국가 연구 기간이 파트너 국가당 {percent}만큼 단축됩니다.",
+    "buildConfirm": "계약 시작"
+  },
+  "sendTroops": {
+    "title": "병력 파견 확인",
+    "promptPrefix": "{country}에 병력을 파견하시겠습니까?",
+    "promptSuffix": "이 조치는 외교 관계에 영향을 미치고 군사적 대응을 촉발할 수 있습니다.",
+    "confirm": "병력 파견"
+  },
+  "callAlly": {
+    "title": "동맹 호출 확인",
+    "promptPrefix": "{country}와 싸우는 데 도움을 받기 위해 동맹국을 호출하시겠습니까?",
+    "promptSuffix": "동맹국은 군사 지원이나 기타 지원을 보낼 수 있습니다.",
+    "confirm": "동맹국 호출"
+  },
+  "sanction": {
+    "title": "제재 확인",
+    "promptPrefix": "{country}에 제재를 부과하시겠습니까?",
+    "promptMid": "제재를 가하면 해당 국가와의 외교 관계가 약화됩니다.",
+    "currentNetBalance": "현재순현금",
+    "impactPerSanction": "각 제재의 영향",
+    "afterSanctionNetBalance": "제재 후 순현금",
+    "confirm": "제재 적용"
+  },
+  "province": {
+    "actionOptions": {
+      "beri_kemerdekaan": {
+        "label": "독립성을 부여하다",
+        "description": "합병을 끝내고 이 지역을 독립국가로 되돌려라."
+      },
+      "tugaskan_misionaris": {
+        "label": "선교사 배정",
+        "description": "해당 지역의 주요 종교를 해당 국가의 종교와 동일하게 변경하십시오. 국제 종교 선교 연구는 성공 가능성을 높입니다."
+      },
+      "wajibkan_pajak": {
+        "label": "세금 납부 필수",
+        "description": "주 예산의 3%를 추가로 늘리고 해당 국가의 주정부 순 긍정적 현금을 3% 증가시켜 세금을 부과하십시오."
+      },
+      "kirim_bantuan": {
+        "label": "도움 보내기",
+        "description": "지방 생산 부문의 지원을 선택하십시오. 장력을 최대 25 포인트까지 완화하고 장력이 0인 경우에도 도움을 보낼 수 있습니다."
+      },
+      "tanamkan_ideologi": {
+        "label": "이데올로기 주입",
+        "description": "이 지역에 당신 나라의 이념을 심어주세요. 이념 확산에 관한 연구는 성공 가능성을 높입니다."
+      },
+      "jarah_provinsi": {
+        "label": "지방을 약탈하세요",
+        "description": "{province}에서 리소스 추출 작업을 수행합니다. 이러한 약탈은 그들의 자산을 강탈하고 지역적 긴장을 촉발할 것입니다."
+      },
+      "intimidasi": {
+        "label": "협박",
+        "description": "{province}에 대한 협박 작전을 수행하세요. 이 조치는 혼란을 촉발하고 지역적 긴장을 극적으로 증가시킬 것입니다."
+      }
+    },
+    "liberateLabel": "나라를 해방하라",
+    "liberateDescription": "유엔점령을 종식시키고 나라의 주권을 회복하십시오.",
+    "resultPrefix": "결과",
+    "succeeded": "효과가 있었어",
+    "failed": "실패",
+    "succeededLower": "성공했다",
+    "failedLower": "실패했다",
+    "actionResultFor": "조치 결과",
+    "actionResultSummary": "{country}에 대한 {action} 결과.",
+    "actionCompletionMessage": "{action} {status} 작업.",
+    "for": "에 대한",
+    "successChance": "성공 확률",
+    "validation": {
+      "missingReligion": "플레이어의 국가 종교는 아직 사용할 수 없습니다.",
+      "religionUpdateUnavailable": "지방 종교 데이터는 업데이트할 수 없습니다.",
+      "missingIdeology": "플레이어의 국가 이데올로기는 아직 사용할 수 없습니다.",
+      "ideologyUpdateUnavailable": "지방 이데올로기 데이터는 업데이트할 수 없습니다.",
+      "tensionUnavailable": "지역 긴장도 데이터를 사용할 수 없습니다."
+    },
+    "ideologyResultTitle": "이념 확산 결과",
+    "ideologyLabel": "이데올로기",
+    "missionaryLabel": "선교사",
+    "ideologyResultFor": "에 대한 이념 확산 결과",
+    "actionFailedProcess": "주정부 조치가 처리되지 않았습니다.",
+    "sameReligion": "이미 같은 종교입니다",
+    "sameIdeology": "이미 같은 이념입니다",
+    "taxEnforced": "부과되는 세금",
+    "sameReligionTitle": "해당 지역의 종교가 해당 국가의 종교와 동일합니다.",
+    "sameIdeologyTitle": "지방의 이념은 당신 나라의 이념과 같습니다.",
+    "taxEnforcedTitle": "이 주에서는 세금이 시행되었습니다.",
+    "confirmPrefix": "확인",
+    "targetLabel": "대상",
+    "aidTitle": "도움말 선택",
+    "chooseAidItem": "구호품목을 선택하세요",
+    "production": "생산",
+    "chooseAidSector": "이 주에서 사용할 수 있는 지원 부문을 선택하세요.",
+    "sendAid": "도움 보내기"
+  },
+  "geopolitics": {
+    "requestHelpTitle": "도움 요청 확인",
+    "requestHelpConfirm": "요청",
+    "requestHelpPromptPrefix": "{country}에 지원을 요청하시겠습니까?",
+    "requestHelpPromptSuffix": "원조는 군사적, 경제적, 인도주의적 지원의 형태를 취할 수 있습니다.",
+    "aidRequestInProgressTitle": "지원 요청이 진행 중입니다",
+    "aidRequestInProgressMessage": "{country}에 대한 지원 요청이 처리 중이거나 지원이 진행 중입니다. 이 국가에 추가 요청을 하기 전에 도움이 도착할 때까지 기다리십시오.",
+    "aidRelationTooLowTitle": "관계가 충분하지 않습니다",
+    "aidRelationTooLowMessage": "{country}와의 관계는 현재 {relation}/100입니다. 도움을 요청하려면 관계가 최소 41에 도달해야 합니다.",
+    "giveTerritoryTitle": "지역 제공 확인",
+    "recipient": "수신자",
+    "noAnnexedTerritories": "합병지역이 없습니다.",
+    "territoryTransferError": "지역을 할당할 수 없습니다. 해당 지역이 여전히 통제되고 있는지 확인하세요.",
+    "give": "줘",
+    "improveRelationTitle": "외교관계 개선",
+    "targetCountry": "대상 국가",
+    "giveAidPrefix": "도움을 제공하다",
+    "to": "에",
+    "every10kNeo": "매",
+    "level": "레벨",
+    "relationLower": "관계",
+    "yourNeoBudget": "귀하의 NEO 예산",
+    "inputAidNominal": "명목 지원 입력(NEO)",
+    "inputAidPlaceholder": "NEO 명목을 입력하세요(10.000의 배수).",
+    "quickPreset": "+{amount}",
+    "max": "최대",
+    "relationCalcTitle": "관계 개선 계산",
+    "current": "현재",
+    "afterGiving": "기부 후",
+    "insufficientNeoBudget": "NEO 예산이 부족합니다",
+    "available": "가능",
+    "minAidWarning": "최소 지원 조항은 1 관계 수준에 대한 10.000 NEO입니다.",
+    "maxRelationReached": "이 국가와의 관계 수준이 최대값(100)에 도달했습니다.",
+    "improve": "개선",
+    "giveGiftTitle": "필수품 선물 주기",
+    "recipientCountry": "수혜국",
+    "sendCommodityAidPrefix": "다음으로 물품 지원 보내기",
+    "every10kValue": "각각은 동등하다",
+    "commodityValue": "상품 가치",
+    "willIncrease": "올릴 것이다",
+    "relationLevel": "관계 수준",
+    "availableCommodityStock": "상품 재고 있음",
+    "unit": "단위",
+    "unitLower": "단위",
+    "selectCommodityProduct": "필수품 선택",
+    "commodityAmount": "상품 수(단위)",
+    "insufficientCommodityStock": "귀하의 상품 재고가 부족합니다",
+    "giveGift": "선물을 주세요",
+    "giveTroopsTitle": "군대에 지원 제공",
+    "ally": "동맹국",
+    "militaryPower": "군사력",
+    "you": "당신",
+    "transferAid": "병력 지원",
+    "army": "육군",
+    "navy": "해군",
+    "airForce": "공군",
+    "totalUnitsToSend": "총 파견 병력",
+    "processing": "처리 중...",
+    "resetAll": "모두 재설정",
+    "stock": "보유량",
+    "commodityGiftSummary": "{country}에 물품을 지원하면 물품 가치가 {threshold}에 도달할 때마다 관계가 1단계 개선됩니다.",
+    "estimatedDiplomaticValue": "추정 외교적 가치({quantity} x {unitValue})",
+    "giftBelowThreshold": "현재 물품 가치({value})가 관계를 1단계 개선하기 위한 최소 기준인 {threshold}에 미달합니다.",
+    "globalEffectAllCountries": "모든 국가에 적용되는 효과:",
+    "relationIncreasePerCountry": "국가별 관계 +{levels}단계",
+    "relationAmountRemainder": "NEO {amount}로 관계가 +{levels}단계 개선됩니다. 남은 NEO {remainder}는 계산에 포함되지 않습니다.",
+    "improveRelationSummary": "NEO {amount}를 {country}에 지원하면 관계가 1단계 개선됩니다.",
+    "transferSuccessToast": "{units} 병력 유닛을 {country}로 성공적으로 이전했습니다. 관계가 +{bonus} 증가합니다.",
+    "yourStock": "보유 재고",
+    "currentAllyForces": "현재 동맹국 병력",
+    "remainingAllySlots": "동맹국 수용 가능 병력: {infrastructure}",
+    "slotsRemaining": "{count}개 슬롯 남음",
+    "usedCapacity": "사용 중",
+    "decreaseUnits": "{count}개 감소",
+    "increaseUnits": "{count}개 추가",
+    "infrastructureFull": "{country}의 {infrastructure} 수용량이 가득 찼습니다. 동맹군을 추가하려면 기반 시설을 더 건설해야 합니다.",
+    "relationTiers": {
+      "sangat_buruk": "매우 나쁨",
+      "buruk": "나쁨",
+      "netral": "중립",
+      "baik": "좋음",
+      "sangat_baik": "매우 좋음"
+    }
+  },
+  "military": {
+    "attackInProgressTitle": "공격 진행 중",
+    "attackInProgressPrefix": "당신의 나라는 군사 작전을 수행하고 있습니다.",
+    "attackInProgressMid": "이 작전이 완료되기 전에는 동일한 국가에 두 번째 공격을 시작할 수 없습니다.",
+    "attackInProgressSub": "전쟁의 결과가 결정될 때까지 기다렸다가 진행 중인 작전을 종료하기 위한 조치를 선택하세요.",
+    "attackBlockedTitle": "공격을 수행할 수 없습니다.",
+    "selfAttackPrefix": "대상",
+    "selfAttackSuffix": "당신의 나라입니다. 국가는 스스로 공격을 시작할 수 없습니다.",
+    "pactAttackPrefix": "{country}와 불가침 조약이 유효하여 공격할 수 없습니다.",
+    "pactAttackMid": "양국 간 불가침 조약이 아직 유효하므로",
+    "pactAttackSuffix": "귀국은 해당 국가를 공격할 수 없습니다.",
+    "pactAttackNote": "공격을 시작하기 전에 먼저 국가 세부정보 메뉴를 통해 불가침 조약을 파기하세요.",
+    "coupTitle": "쿠데타 확인",
+    "coupPromptPrefix": "쿠데타 대상 국가:",
+    "coupPromptSuffix": "이는 정부 안정에 큰 위험을 초래하는 은밀한 작전이다.",
+    "coupConfirm": "쿠데타 실행",
+    "coupSuccessChance": "성공 확률",
+    "coupFactorBase": "기본 확률",
+    "coupFactorStability": "타겟 불안정성",
+    "coupFactorIntel": "정보 및 연구",
+    "coupFactorMilitary": "군사 및 국방",
+    "coupFactorIdeology": "이데올로기 및 외교적 요인",
+    "coupRiskWarning": "* 쿠데타가 실패하면 외교 관계가 급격히 악화되고(-30) 방첩 대상이 강화됩니다.",
+    "attackMandateActiveTitle": "공격 명령 진행 중",
+    "attackMandatePrefix": "군 사령부에 지시를 내렸습니다.",
+    "thisCountry": "이 나라",
+    "attackMandateSuffix": "군사 작전을 시작합니다. 현재 현장에서 활발한 활동이 진행되고 있습니다.",
+    "estimatedArrival": "예상 도착/작업 완료 시간",
+    "attackMandateNote": "국가는 현재 진행 중인 군사 작전이 완료되거나 철수될 때까지 새로운 공격 명령을 받아들일 수 없습니다.",
+    "insultTitle": "모욕 확인",
+    "insultPromptPrefix": "대중이나 지도자를 모욕하는 행위",
+    "insultPromptSuffix": "당혹스러운 외교적 행동은 국제 관계를 악화시킬 수 있습니다.",
+    "selectCountry": "국가 선택",
+    "paymentAmount": "지불 금액(NEO)",
+    "targetCity": "공격받는 도시",
+    "noCityData": "이 국가에 대한 도시 데이터가 없습니다.",
+    "paymentChanceNote": "지불 금액이 클수록 성공 확률이 높아집니다. 의미 있는 결과를 얻으려면 최소 20,000 NEO가 필요합니다.",
+    "suggest": "추천",
+    "requestAttackPromptPrefix": "요청",
+    "requestAttackPromptSuffix": "선택한 대상에게 공격을 시작합니다. 요청에 대해 지불할 금액을 설정하세요.",
+    "requestAttackTitle": "공격 요청",
+    "militaryDiplomacyTarget": "군사 외교 - 대상: {country}",
+    "requestAttackPrompt": "{country}가 선택한 대상에 대해 공격을 시작하도록 하세요. 요청에 대해 지불할 금액을 설정하세요.",
+    "addOneThousand": "1.000 추가",
+    "insufficientPersonnel": "현재 인력은 {available}명이며, 작전에는 {required}명이 필요합니다.",
+    "icbmFailureTitle": "대륙간 탄도 미사일 발사 실패",
+    "icbmLaunchTitle": "대륙간 탄도 미사일 공격 개시",
+    "icbmCommandCenter": "핵전략지휘센터",
+    "icbmFailureMessage": "공격을 시작할 수 없습니다. 공격자와 대상 국가 데이터가 유효하고 다른지 확인하세요.",
+    "icbmLaunchMessage": "핵탄두를 탑재한 대륙간 탄도 미사일이 {country}를 향해 성공적으로 발사되었습니다. 전 세계 210개국은 이 대량살상무기 사용에 외교 관계 점수 5점의 불이익을 부과합니다."
+  },
+  "building": {
+    "tabs": {
+      "satisfaction": "국민만족",
+      "doctrine": "교리와 개방성",
+      "electricity": "전기통계",
+      "tax": "세금",
+      "prices": "기본 물품 가격",
+      "economy": "경제 정책 및 시스템",
+      "subsidy": "보조금",
+      "construction": "개발",
+      "ariaLabel": "국가 세부정보 카테고리"
+    },
+    "countryFallback": "국가",
+    "subtabs": {
+      "militaryFacilities": "시설 및 군사",
+      "foodProduction": "식량 생산",
+      "housing": "주거용"
+    },
+    "hargaBarang": {
+      "title": "생필품 가격과 국민의 경제성",
+      "desc": "국내 시장의 기본적인 지역사회 요구에 대한 물가지수 모니터링",
+      "foodSubsidyActive": "활성 식품 보조금(+5 포인트)",
+      "average": "평균:",
+      "avgMarketPrice": "평균 시장 가격",
+      "basedOnCommodities": "{count} 기본 식품 기준",
+      "affordabilityStatus": "경제성 상태",
+      "consumerPurchasingPower": "소비자 커뮤니티의 구매력",
+      "priceSatisfactionIndex": "가격만족도지수",
+      "statusVeryAffordable": "매우 저렴한",
+      "statusModerate": "보통 / 보통",
+      "statusHighInflation": "높은 인플레이션",
+      "statusCheap": "저렴한",
+      "statusFair": "적정",
+      "statusExpensive": "높음",
+      "statusLabel": "상태:",
+      "commodities": {
+        "harga_beras": "쌀",
+        "harga_daging_sapi": "쇠고기",
+        "harga_ayam": "닭고기",
+        "harga_minyak_goreng": "식용유",
+        "harga_gula": "과립 설탕",
+        "harga_telur": "닭고기 달걀",
+        "harga_listrik": "전기요금",
+        "harga_air": "깨끗한 물 관세"
+      }
+    },
+    "subsidi": {
+      "title": "정부 보조금 정책",
+      "desc": "기본 상품, 에너지 및 지역 사회 지원에 대한 사회적 완충, 가격 개입",
+      "totalBudgetBurden": "총 국가 예산 부담:",
+      "activePrograms": "활성 프로그램",
+      "open": "열기",
+      "subsidiesActive": "{count} 활성 보조금 프로그램으로 구매력 보호",
+      "dailyBudgetCost": "일일 현금 비용",
+      "dailyBudgetExpense": "일일 국가 예산 현금 지출",
+      "publicSatisfactionBonus": "사람들의 만족도 보너스",
+      "positiveImpact": "대중의 승인에 긍정적인 영향",
+      "searchPlaceholder": "보조금 프로그램을 찾아보세요...",
+      "all": "모두",
+      "active": "활성",
+      "inactive": "끄기",
+      "costAllocation": "비용 할당:",
+      "perDay": "네오/일",
+      "points": "포인트"
+    },
+    "sistemEkonomi": {
+      "title": "경제 시스템 및 정책 스펙트럼",
+      "desc": "자유 시장과 구조적 정책에 대한 국가 개입의 균형",
+      "spectrumPosition": "스펙트럼 위치:",
+      "categoryCentralized": "중앙 집중식",
+      "categoryFreeMarket": "자유시장",
+      "categoryMixed": "혼합 경제",
+      "labelCommand": "계획 경제",
+      "labelMixed": "혼합 경제",
+      "labelFreeMarket": "자유 시장",
+      "economicGrowth": "경제성장",
+      "inflation": "인플레이션",
+      "workerSatisfaction": "노동만족도",
+      "investorSatisfaction": "투자자 만족도",
+      "structuralPoliciesTitle": "경제 구조 정책(7 정책)",
+      "nationalizationTitle": "전략 부문의 통제 수준 및 국유화",
+      "stateShare": "국가: {percent}%"
+    },
+    "pajak": {
+      "title": "재정세 정책 구조",
+      "desc": "5개 세목의 세수와 국가 예산 기여도를 확인합니다.",
+      "totalRevenue": "총세수:",
+      "perDaySuffix": "NEO/일",
+      "avgTaxRate": "평균 세율",
+      "fiscalBurden5Sectors": "5개 세목의 총 세 부담",
+      "estDailyCash": "일일 예상 세수",
+      "nationalBudgetIncome": "국가 예산 세수",
+      "taxSatisfactionIndex": "조세 만족도 지수",
+      "rateRangeLimit": "세율 범위: {min}%~{max}% (기본값 {base}%)",
+      "estimatedRevenue": "예상 수익:",
+      "taxes": {
+        "income_tax": "소득세",
+        "corporate_tax": "법인세",
+        "vat": "부가가치세",
+        "cigarette_tax": "담배 및 사치품 소비세",
+        "environment_tax": "탄소세·환경세"
+      }
+    },
+    "doktrin": {
+      "badge": "국가 교리 및 개방성",
+      "regimes": {
+        "autarki": {
+          "label": "완전히 고립된 국가(독재)",
+          "badge": "권위주의적 독재",
+          "desc": "국가는 언론, 종교, 시위, 인터넷, 무역을 엄격히 통제하면서 외부 세계와의 관계를 끊었습니다."
+        },
+        "proteksionis": {
+          "label": "보호주의 및 제한 국가",
+          "badge": "제한된 보호주의자",
+          "desc": "정부는 이민 흐름을 제한하고 대중 매체를 필터링했으며 시위와 조직에 대한 허가를 강화했습니다."
+        },
+        "moderat": {
+          "label": "온건하고 혼합된 국가",
+          "badge": "보통 혼합",
+          "desc": "국제 관계에서 시민의 자유, 공공 법률 질서, 경제적 개방성의 균형을 유지합니다."
+        },
+        "terbuka": {
+          "label": "개방적이고 민주적인 국가",
+          "badge": "열린민주주의",
+          "desc": "언론과 종교의 자유가 보장되고, 국경이 개방되고, 인터넷이 무료이며, 정부 투명성이 높습니다."
+        },
+        "globalis": {
+          "label": "글로벌리스트 & 완전 개방형 국가",
+          "badge": "완전 무료 글로벌리스트",
+          "desc": "언론의 자유, 국경의 자유, 절대적으로 개방된 인터넷, 완전한 글로벌 시장 통합을 완벽하게 보장합니다."
+        }
+      },
+      "indexTitle": "개방성 지수",
+      "categories": {
+        "all": "모든 표시기(9)",
+        "civil": "시민 자유 및 인권(4)",
+        "media": "미디어 및 정보(2)",
+        "global": "국경 및 지정학(3)"
+      },
+      "categoryTags": {
+        "civil": "시민권 및 인권",
+        "media": "미디어 및 디지털",
+        "global": "지정학 및 국경"
+      },
+      "regulationStatus": "규제현황",
+      "statusOpenFree": "개방형 및 무료",
+      "statusModerate": "보통 균형",
+      "statusRestricted": "제한된 규정",
+      "indicators": {
+        "speechScore": {
+          "name": "의견 및 표현의 자유",
+          "desc": "비판, 표현의 자유, 여론에 대한 법적 보호 수준",
+          "lowLabel": "가혹한 검열(권위주의)",
+          "highLabel": "완전한 자유(민주적)"
+        },
+        "religionScore": {
+          "name": "종교적 관용과 자유",
+          "desc": "예배의 자유 보장, 소수종교 및 신앙 신자의 평등한 권리 보장",
+          "lowLabel": "필수 단일 종교",
+          "highLabel": "다원주의와 개방적 세속주의"
+        },
+        "demoScore": {
+          "name": "시위 및 결사의 권리",
+          "desc": "평화적 시위 실시, 노동조합 및 지역사회 단체 결성 허가",
+          "lowLabel": "전면 금지",
+          "highLabel": "헌법의 보호를 받음"
+        },
+        "transparencyScore": {
+          "name": "투명성 및 공공 책임",
+          "desc": "국가 예산, 공공 정책 문서, 공무원 자산 감사의 공개",
+          "lowLabel": "절대 국가 비밀",
+          "highLabel": "정부 데이터 공개"
+        },
+        "mediaScore": {
+          "name": "언론 및 방송의 자유",
+          "desc": "일방적인 검열 없이 언론인, 텔레비전 방송국, 독립 인쇄 매체의 자유",
+          "lowLabel": "국가 독점 미디어",
+          "highLabel": "자유 독립 언론"
+        },
+        "internetScore": {
+          "name": "인터넷 및 디지털 개방성",
+          "desc": "디지털 플랫폼의 임의적 차단 및 자유로움 없이 인터넷 네트워크에 액세스",
+          "lowLabel": "폐쇄형 인트라넷(방화벽)",
+          "highLabel": "중립 및 개방형 인터넷"
+        },
+        "borderScore": {
+          "name": "이민 및 국경 정책",
+          "desc": "외국인, 외국인 관광객의 입국 용이성 및 방문비자 수령",
+          "lowLabel": "단단히 닫힌 국경",
+          "highLabel": "글로벌 비자 프리"
+        },
+        "tradeScore": {
+          "name": "대외 무역에 대한 개방",
+          "desc": "낮은 수입 관세, 쉬운 제품 수출, 글로벌 기업 투자 환경",
+          "lowLabel": "독재 보호주의",
+          "highLabel": "다자간 자유 시장"
+        },
+        "diplomacyScore": {
+          "name": "외교 및 국제협력",
+          "desc": "국제기구, 평화협정, 국제조약에 적극적으로 참여",
+          "lowLabel": "자기 고립주의자",
+          "highLabel": "적극적인 글로벌 통합"
+        }
+      }
+    },
+    "hunian": {
+      "badge": "주거 및 정착 인프라 부문",
+      "title": "국민주거주택",
+      "desc": "전국 인구의 주택 수요를 충족하기 위해 보조금 지원 주택, 수직형 아파트 건물 및 맨션 지역의 가용성을 모니터링합니다.",
+      "housingCapacity": "운반 능력",
+      "people": "명",
+      "unit": "단위",
+      "perUnit": "명/단위",
+      "surplus": "수용 인원 +{count}명",
+      "deficit": "{count}명 수용 부족",
+      "searchPlaceholder": "주택 유형 검색...",
+      "all": "모든 주거용",
+      "portion": "{percent}% 부분",
+      "buildingCount": "건물 수",
+      "capacityPerUnit": "용량/단위",
+      "totalCapacity": "총 용량",
+      "availabilityStatus": "가용성 상태",
+      "statusActive": "이용 가능",
+      "statusUnbuilt": "아직 구축되지 않음",
+      "items": {
+        "rumah_subsidi": {
+          "label": "보조금 주택",
+          "categoryLabel": "저렴한 주택",
+          "desc": "저소득층을 위한 보조금 지원 토지 주택",
+          "detailDesc": "정부는 모든 가족이 살기 좋은 주택을 가질 수 있도록 가격 인센티브와 이자 보조금을 제공합니다."
+        },
+        "apartemen": {
+          "label": "수직 아파트",
+          "categoryLabel": "수직 하우징",
+          "desc": "밀집된 도시 공간에 통합된 수직 주거 단지",
+          "detailDesc": "도시 토지 효율성을 극대화하고 대규모 인구를 수용하기 위해 다층 아파트 타워를 건설합니다."
+        },
+        "mansion": {
+          "label": "고급 맨션 및 주거용 건물",
+          "categoryLabel": "프리미엄 주거",
+          "desc": "중상위층 전용 주거지역",
+          "detailDesc": "집은 넓으며 개인 정원과 상위 경제 부문을 위한 전용 시설을 갖추고 있습니다."
+        }
+      }
+    },
+    "kelistrikan": {
+      "title": "국가 전력망 통계",
+      "desc": "국가부문 소비부하 대비 발전용량 균형",
+      "production": "생산:",
+      "load": "부하:",
+      "totalSupply": "총 발전 공급량",
+      "plantVarietyCount": "{count} 에너지 생성 변형에서",
+      "estimatedConsumption": "예상 소비량",
+      "viewDetails": "세부정보 보기",
+      "estimatedConsumptionDescription": "민간, 산업, 주거 및 군사 부문의 총 부하",
+      "satisfactionTitle": "국민만족도(전기부문)",
+      "satisfactionDesc": "공공 시설, 거주지 및 국가 산업 라인에 대한 전력 공급 가용성",
+      "activeUnits": "{count} 활성 유닛",
+      "operatingAtCapacity": "공장은 설치용량에 따라 가동됩니다.",
+      "totalNationalLoad": "국가 총 전력 부하",
+      "servedPopulation": "거주 인구: ~{population}백만 명",
+      "electricityBalance": "전력 균형",
+      "surplusCapacity": "안전한 전력 과잉",
+      "deficitRisk": "적자/정전 위험",
+      "surplusNote": "전력 보유량은 필요에 따라 충분합니다.",
+      "deficitNote": "수요가 발전기 공급능력을 초과함",
+      "electricitySatisfaction": "전력 만족도",
+      "publicAccessLevel": "전력 신뢰성 및 대중 접근성 수준",
+      "consumptionBreakdown": "국가부문 소비부담 세부사항",
+      "sectorHousing": "주거/정착 부문",
+      "sectorHousingDesc": "보조금을 받는 주택, 아파트, 맨션",
+      "sectorPublic": "공공 장소 및 공공 서비스",
+      "sectorPublicDesc": "학교, 병원, 사무실, 엔터테인먼트",
+      "sectorProduction": "공장 및 생산센터",
+      "sectorProductionDesc": "제조 공장, 광산, 가공",
+      "sectorMilitary": "인프라 및 군사 기지",
+      "sectorMilitaryDesc": "막사, 격납고, 해상 및 공군 기지",
+      "detailLoadAnalysis": "상세한 소비 비용 분석",
+      "activePowerPlants": "활성 발전소({count} 시설)",
+      "unitProductionLabel": "{prod} 메가와트/단위",
+      "unitsActiveCount": "{count} 활성 유닛",
+      "fuelShortageWarning": "연료 부족"
+    },
+    "spektrumKepuasan": {
+      "title": "사람들의 만족도 스펙트럼",
+      "desc": "주요 국가 부문 전반의 일반 대중 승인 및 만족도 지표",
+      "socialStatus": "사회적 지위:",
+      "statusVeryStable": "매우 안정적",
+      "statusStable": "꽤 안정적",
+      "statusCritical": "위기 / 혼란",
+      "publicApproval": "국민의 일반적인 동의",
+      "publicApprovalDesc": "국가 리더십 및 서비스 수행에 대한 대중의 감정을 종합합니다.",
+      "stable": "안정적",
+      "highestSector": "최고 부문",
+      "lowestSector": "개선이 필요함",
+      "mainSectors": "주요 부문",
+      "spectrumLegend": "만족도 스펙트럼:",
+      "severity": {
+        "critical": "심각",
+        "high": "높음",
+        "medium": "중간"
+      },
+      "alertReasons": {
+        "taxBurden": "개인과 기업 모두에게 세율 부담이 너무 큽니다(점수 {score}%).",
+        "foodPrice": "기본 물품 가격이 저렴하지 않습니다(점수 {score}%).",
+        "foodScore": "식량 생산 점수가 감소합니다({score}% 점수).",
+        "electricityScore": "발전 전력은 소비 부하를 커버하지 않습니다(점수 {score}%).",
+        "housingCapacity": "주거 용량이 전체 인구를 수용할 수 없습니다(점수 {score}%).",
+        "publicFacilities": "공공 시설은 인구의 요구를 충족하지 않습니다(점수 {score}%).",
+        "opennessIndex": "교리 및 개방성 지수가 낮습니다(점수 {score}%).",
+        "economicPolicy": "경제정책은 국민의 선호에 따라 불균형하다(점수 {score}%).",
+        "subsidyAllocation": "국민 보호를 위한 보조금 할당이 부적절합니다(점수 {score}%).",
+        "powerProductionVsDemand": "소비량 {consumption}메가와트({ratio}%, 안전 한계 {threshold}%) 대비 생산량 {production}메가와트.",
+        "fuelShortage": "연료 발전 적자: {materials}",
+        "foodResourceMismatch": "프로덕션이 리소스 플래그와 일치하지 않습니다: {items}",
+        "foodBelowSafetyThreshold": "안전 기준 미만의 식품 {threshold}%: {items}",
+        "constructionMaterialShortage": "{building} 건설에 필요한 재료 {materials}이 부족합니다.",
+        "subsidyBudgetDeficit": "국가 예산이 적자({budget}), 총 보조금 부담이 너무 높음({subsidyCost} M/일)",
+        "legacy": "이 경고의 세부정보는 이전 데이터에서 가져온 것이며 번역된 텍스트가 없습니다."
+      },
+      "grades": {
+        "veryPoor": "매우 나쁨",
+        "poor": "나쁨",
+        "neutral": "중립",
+        "good": "좋음",
+        "veryGood": "매우 좋음"
+      },
+      "sectors": {
+        "pajak": {
+          "name": "세금",
+          "desc": "지역사회 및 기업 행위자를 위한 재정 관세 부담의 감당 가능성"
+        },
+        "harga": {
+          "name": "주요 상품의 가격",
+          "desc": "일상생활에 꼭 필요한 8 기본 식품의 안정성과 경제성"
+        },
+        "pangan": {
+          "name": "식량 생산",
+          "desc": "농업, 축산, 어업 및 가공 수확물의 충분성"
+        },
+        "listrik": {
+          "name": "전력 생산",
+          "desc": "피크 소비 부하에 대한 발전 용량의 신뢰성"
+        },
+        "hunian": {
+          "name": "주거용 레지던스",
+          "desc": "모든 주민을 위한 보조금 지원 주택, 아파트 및 주택 이용 가능"
+        },
+        "layananPublik": {
+          "name": "공공 서비스 및 공공 장소",
+          "desc": "교육, 건강, 법률 시설 및 공공 레크리에이션 이용"
+        },
+        "keterbukaan": {
+          "name": "교리와 개방성",
+          "desc": "표현의 자유, 언론, 종교적 관용 및 정부 투명성"
+        },
+        "sistem_ekonomi": {
+          "name": "정책 및 경제 시스템",
+          "desc": "자유 시장 규제, 노동 보호, 투자의 균형"
+        },
+        "subsidi": {
+          "name": "할당 및 보조금 정책",
+          "desc": "사회 보호, 식량 지원, 에너지 관세 및 안전망 보장"
+        }
+      }
+    },
+    "produksiPangan": {
+      "badge": "통합국가식품부문",
+      "title": "식량생산능력",
+      "desc": "농산물, 축산센터, 포획 및 양식어업, 국가 식품가공산업의 성과를 모니터링합니다.",
+      "totalCapacity": "총 설치 용량",
+      "unitFacility": "단위/시설",
+      "facilitiesActive": "시설이 활발히 운영되고 있습니다",
+      "allSubsectors": "모든 하위 섹터({count})",
+      "searchPlaceholder": "식품 검색...",
+      "activeFacilitiesCount": "{count} 시설 활성",
+      "totalProductionUnits": "총 {count} 단위의 식품 생산 시설",
+      "statusActive": "활성",
+      "statusUnbuilt": "아직 구축되지 않음",
+      "unit": "단위",
+      "unitSuffixes": {
+        "livestock": "가축",
+        "field": "땅",
+        "farm": "정원",
+        "fleet": "함대",
+        "pond": "연못",
+        "factory": "공장"
+      },
+      "subcategories": {
+        "peternakan": {
+          "title": "농장",
+          "desc": "국립 반추 동물 및 가금류 사육 센터"
+        },
+        "agrikultur": {
+          "title": "농업",
+          "desc": "주요 작물과 기타 작물을 재배하는 농경지"
+        },
+        "perikanan": {
+          "title": "수산업",
+          "desc": "해양담수어 양식장 양식센터"
+        },
+        "olahan_pangan": {
+          "title": "식품 가공",
+          "desc": "공장에서는 식품 원료를 바로 소비할 수 있는 주요 재료로 가공합니다."
+        }
+      }
+    },
+    "pembangunanSipilMiliter": {
+      "tabCivil": "토목시설",
+      "categoryTitle": "부문 카테고리",
+      "tabMilitary": "군사 및 인프라",
+      "searchPlaceholder": "개발 아이템을 찾아보세요...",
+      "civilianCategories": "토목 카테고리",
+      "activeFleetUnits": "활성 함대 유닛({count} 유닛 유형)",
+      "militaryInfraBases": "군사 기반 시설 및 기지({count} 시설)",
+      "basesSuffix": "베이스",
+      "underConstruction": "공사중 · 완료됨 {date}",
+      "underConstructionDays": "· {days}일",
+      "inProduction": "공사중 · 완료됨 {date}",
+      "inProductionCount": "+{count} 공사 중",
+      "inConstructionCount": "+{count} 개발 중",
+      "infantryCapacity": "병력/수용력",
+      "infantryUnitLabel": "병력/수용력",
+      "unit": "단위",
+      "catalog": {
+        "civilCategories": {
+          "kelistrikan_infra": {
+            "title": "전력(발전)",
+            "description": "국가 발전 그리드 인프라"
+          },
+          "mineral_energi": {
+            "title": "광물 및 에너지",
+            "description": "에너지에 중요한 광물의 채굴, 시추 및 추출"
+          },
+          "manufaktur": {
+            "title": "제조",
+            "description": "철제련, 반도체, 기계 및 기초소재공장"
+          },
+          "peternakan": {
+            "title": "농장",
+            "description": "국립 반추 동물 및 가금류 사육 센터"
+          },
+          "agrikultur": {
+            "title": "농업",
+            "description": "식품 농장, 원예 및 농장 상품"
+          },
+          "perikanan": {
+            "title": "수산업",
+            "description": "해양 및 담수 자원 재배 및 포획 센터"
+          },
+          "olahan_pangan": {
+            "title": "식품 가공",
+            "description": "공장에서는 원료 식품 재료를 바로 먹을 수 있는 상품으로 가공합니다."
+          },
+          "infrastruktur": {
+            "title": "인프라",
+            "description": "대중교통망, 육상, 해상, 항공 물류(8 시설 유형)"
+          },
+          "pendidikan": {
+            "title": "교육",
+            "description": "계층형 교육 기관 및 혁신 연구 센터(10 시설 유형)"
+          },
+          "kesehatan": {
+            "title": "건강",
+            "description": "의료 서비스 센터 및 건강 진단 시설 (3 시설 유형)"
+          },
+          "penegakan_hukum": {
+            "title": "법 집행",
+            "description": "사법 시스템, 경찰 및 법적 보호(5 시설 유형)"
+          },
+          "olahraga_hiburan": {
+            "title": "스포츠 및 엔터테인먼트",
+            "description": "경기장, 휴양장, 문화예술시설 (10 시설유형)"
+          },
+          "komersial": {
+            "title": "상업용",
+            "description": "통합 소매 무역 및 숙박 센터(3 시설 유형)"
+          },
+          "perumahan": {
+            "title": "주택",
+            "description": "주거 지역, 수직 아파트 및 고급 주택"
+          }
+        },
+        "civilItems": {
+          "pembangkit_listrik_tenaga_nuklir": {
+            "label": "원자력 발전소",
+            "unitSuffix": "단위"
+          },
+          "pembangkit_listrik_tenaga_air": {
+            "label": "수력 발전소",
+            "unitSuffix": "단위"
+          },
+          "pembangkit_listrik_tenaga_surya": {
+            "label": "태양광 발전소",
+            "unitSuffix": "단위"
+          },
+          "pembangkit_listrik_tenaga_uap": {
+            "label": "화력 발전소",
+            "unitSuffix": "단위"
+          },
+          "pembangkit_listrik_tenaga_gas": {
+            "label": "가스 발전소",
+            "unitSuffix": "단위"
+          },
+          "pembangkit_listrik_tenaga_angin": {
+            "label": "풍력 발전소",
+            "unitSuffix": "단위"
+          },
+          "pembangkit_listrik_tenaga_panas_bumi": {
+            "label": "지열 발전소",
+            "unitSuffix": "단위"
+          },
+          "pembangkit_listrik_tenaga_hidrogen": {
+            "label": "수소 발전소",
+            "unitSuffix": "단위"
+          },
+          "pembangkit_listrik_tenaga_gelombang_laut": {
+            "label": "파력 발전소",
+            "unitSuffix": "단위"
+          },
+          "pembangkit_listrik_tenaga_fusi_nuklir": {
+            "label": "핵융합발전소",
+            "unitSuffix": "단위"
+          },
+          "emas": {
+            "label": "금광",
+            "unitSuffix": "단위"
+          },
+          "uranium": {
+            "label": "우라늄 광산",
+            "unitSuffix": "단위"
+          },
+          "batu_bara": {
+            "label": "석탄 광산",
+            "unitSuffix": "단위"
+          },
+          "minyak_bumi": {
+            "label": "석유 정제소",
+            "unitSuffix": "단위"
+          },
+          "gas_alam": {
+            "label": "천연가스 정제소",
+            "unitSuffix": "단위"
+          },
+          "garam": {
+            "label": "소금 광산",
+            "unitSuffix": "단위"
+          },
+          "litium": {
+            "label": "리튬 광산",
+            "unitSuffix": "단위"
+          },
+          "logam_tanah_jarang": {
+            "label": "희토류 금속",
+            "unitSuffix": "단위"
+          },
+          "bijih_besi": {
+            "label": "철광석 광산",
+            "unitSuffix": "단위"
+          },
+          "pabrik_semikonduktor": {
+            "label": "반도체공장",
+            "unitSuffix": "단위"
+          },
+          "pabrik_mesin": {
+            "label": "기계공장",
+            "unitSuffix": "단위"
+          },
+          "pabrik_besi": {
+            "label": "철강/제철 공장",
+            "unitSuffix": "단위"
+          },
+          "semen_beton": {
+            "label": "시멘트 및 콘크리트 공장",
+            "unitSuffix": "단위"
+          },
+          "kayu": {
+            "label": "목재 산업",
+            "unitSuffix": "단위"
+          },
+          "ayam_unggas": {
+            "label": "가금류 닭 사육",
+            "unitSuffix": "단위"
+          },
+          "sapi_perah": {
+            "label": "낙농업",
+            "unitSuffix": "단위"
+          },
+          "sapi_potong": {
+            "label": "육우 사육",
+            "unitSuffix": "단위"
+          },
+          "domba_kambing": {
+            "label": "양 및 염소 사육",
+            "unitSuffix": "단위"
+          },
+          "padi": {
+            "label": "논",
+            "unitSuffix": "단위"
+          },
+          "gandum": {
+            "label": "밀밭",
+            "unitSuffix": "단위"
+          },
+          "jagung": {
+            "label": "옥수수밭",
+            "unitSuffix": "단위"
+          },
+          "sayur": {
+            "label": "채소밭",
+            "unitSuffix": "단위"
+          },
+          "umbi": {
+            "label": "뿌리작물 농장",
+            "unitSuffix": "단위"
+          },
+          "kedelai": {
+            "label": "콩농장",
+            "unitSuffix": "단위"
+          },
+          "kelapa_sawit": {
+            "label": "팜유 농장",
+            "unitSuffix": "단위"
+          },
+          "kopi": {
+            "label": "커피 농장",
+            "unitSuffix": "단위"
+          },
+          "teh": {
+            "label": "차 농장",
+            "unitSuffix": "단위"
+          },
+          "kakao": {
+            "label": "코코아 농장",
+            "unitSuffix": "단위"
+          },
+          "tebu": {
+            "label": "사탕수수 농장",
+            "unitSuffix": "단위"
+          },
+          "karet": {
+            "label": "고무 농장",
+            "unitSuffix": "단위"
+          },
+          "ikan": {
+            "label": "해양 포획 어업",
+            "unitSuffix": "단위"
+          },
+          "udang": {
+            "label": "새우 연못",
+            "unitSuffix": "단위"
+          },
+          "mutiara": {
+            "label": "진주 재배",
+            "unitSuffix": "단위"
+          },
+          "beras": {
+            "label": "쌀가공공장",
+            "unitSuffix": "단위"
+          },
+          "gula": {
+            "label": "설탕 공장",
+            "unitSuffix": "단위"
+          },
+          "roti": {
+            "label": "베이커리 공장",
+            "unitSuffix": "단위"
+          },
+          "mie_instan": {
+            "label": "인스턴트 누들 공장",
+            "unitSuffix": "단위"
+          },
+          "minyak_goreng": {
+            "label": "식용유 공장",
+            "unitSuffix": "단위"
+          },
+          "susu": {
+            "label": "우유 가공 공장",
+            "unitSuffix": "단위"
+          },
+          "pengolahan_daging": {
+            "label": "육류 가공 공장",
+            "unitSuffix": "단위"
+          },
+          "air_mineral": {
+            "label": "미네랄 워터 공장",
+            "unitSuffix": "단위"
+          },
+          "jalur_sepeda": {
+            "label": "자전거 도로",
+            "unitSuffix": "시설"
+          },
+          "jalan_raya": {
+            "label": "국도",
+            "unitSuffix": "시설"
+          },
+          "terminal_bus": {
+            "label": "버스 터미널",
+            "unitSuffix": "시설"
+          },
+          "stasiun_kereta_api": {
+            "label": "기차역",
+            "unitSuffix": "시설"
+          },
+          "kereta_bawah_tanah": {
+            "label": "도시철도",
+            "unitSuffix": "시설"
+          },
+          "pelabuhan": {
+            "label": "국제항",
+            "unitSuffix": "시설"
+          },
+          "bandara": {
+            "label": "국제공항",
+            "unitSuffix": "시설"
+          },
+          "helipad": {
+            "label": "전술헬기장",
+            "unitSuffix": "시설"
+          },
+          "prasekolah": {
+            "label": "유치원 / 취학 전 교육",
+            "unitSuffix": "건물"
+          },
+          "dasar": {
+            "label": "초등학교",
+            "unitSuffix": "건물"
+          },
+          "menengah": {
+            "label": "중학교",
+            "unitSuffix": "건물"
+          },
+          "lanjutan": {
+            "label": "고등학교",
+            "unitSuffix": "건물"
+          },
+          "universitas": {
+            "label": "대학",
+            "unitSuffix": "캠퍼스"
+          },
+          "lembaga_pendidikan": {
+            "label": "직업 교육 연구소",
+            "unitSuffix": "건물"
+          },
+          "laboratorium": {
+            "label": "과학 연구실",
+            "unitSuffix": "시설"
+          },
+          "observatorium": {
+            "label": "천문대",
+            "unitSuffix": "시설"
+          },
+          "pusat_penelitian": {
+            "label": "국립연구센터",
+            "unitSuffix": "시설"
+          },
+          "pusat_pengembangan": {
+            "label": "연구개발센터",
+            "unitSuffix": "시설"
+          },
+          "rumah_sakit_besar": {
+            "label": "대형병원(중앙)",
+            "unitSuffix": "건물"
+          },
+          "rumah_sakit_kecil": {
+            "label": "지역병원/진료소",
+            "unitSuffix": "건물"
+          },
+          "pusat_diagnostik": {
+            "label": "의료진단센터",
+            "unitSuffix": "시설"
+          },
+          "pusat_bantuan_hukum": {
+            "label": "법률구조센터",
+            "unitSuffix": "사무실"
+          },
+          "pengadilan": {
+            "label": "법원",
+            "unitSuffix": "사무실"
+          },
+          "kejaksaan": {
+            "label": "검찰청 건물",
+            "unitSuffix": "사무실"
+          },
+          "pos_polisi": {
+            "label": "경찰서 및 본부",
+            "unitSuffix": "포스트"
+          },
+          "akademi_polisi": {
+            "label": "경찰학원",
+            "unitSuffix": "캠퍼스"
+          },
+          "kolam_renang": {
+            "label": "수영장",
+            "unitSuffix": "단지"
+          },
+          "sirkuit_balap": {
+            "label": "국제 레이싱 서킷",
+            "unitSuffix": "서킷"
+          },
+          "stadion": {
+            "label": "스포츠 경기장",
+            "unitSuffix": "경기장"
+          },
+          "stadion_internasional": {
+            "label": "국제경기장",
+            "unitSuffix": "경기장"
+          },
+          "gym": {
+            "label": "피트니스 센터/체육관",
+            "unitSuffix": "센터"
+          },
+          "golf": {
+            "label": "전용 골프장",
+            "unitSuffix": "골프장"
+          },
+          "esports": {
+            "label": "e스포츠 경기장",
+            "unitSuffix": "경기장"
+          },
+          "gokart": {
+            "label": "고카트 서킷",
+            "unitSuffix": "경기장"
+          },
+          "bioskop": {
+            "label": "현대 시네마 빌딩",
+            "unitSuffix": "건물"
+          },
+          "teater": {
+            "label": "극장 및 예술 건물",
+            "unitSuffix": "건물"
+          },
+          "mall": {
+            "label": "쇼핑센터(몰)",
+            "unitSuffix": "쇼핑몰"
+          },
+          "hotel": {
+            "label": "상업용 호텔 및 리조트",
+            "unitSuffix": "호텔"
+          },
+          "pusat_grosir_tekstil": {
+            "label": "섬유도매센터",
+            "unitSuffix": "센터"
+          },
+          "rumah_subsidi": {
+            "label": "보조금 주택",
+            "unitSuffix": "단위",
+            "defaultUnit": "수용 인원 5명/단위"
+          },
+          "apartemen": {
+            "label": "수직 아파트",
+            "unitSuffix": "건물",
+            "defaultUnit": "수용 인원 6,000명/동"
+          },
+          "mansion": {
+            "label": "럭셔리 맨션 지역",
+            "unitSuffix": "단위",
+            "defaultUnit": "수용 인원 10명/저택"
+          }
+        },
+        "militaryUnits": {
+          "barak": {
+            "label": "보병 부대",
+            "unitLabel": "병력/수용력"
+          },
+          "tank_tempur_utama": {
+            "label": "주력전차",
+            "unitLabel": "단위"
+          },
+          "apc_ifv": {
+            "label": "병력수송장갑차 및 보병전투차량",
+            "unitLabel": "단위"
+          },
+          "artileri_berat": {
+            "label": "중포병",
+            "unitLabel": "단위"
+          },
+          "sistem_peluncur_roket": {
+            "label": "로켓 발사기 시스템",
+            "unitLabel": "단위"
+          },
+          "pertahanan_udara_mobile": {
+            "label": "이동식 방공",
+            "unitLabel": "단위"
+          },
+          "kendaraan_taktis": {
+            "label": "전술 차량",
+            "unitLabel": "단위"
+          },
+          "kapal_induk": {
+            "label": "항공모함",
+            "unitLabel": "단위"
+          },
+          "kapal_induk_nuklir": {
+            "label": "핵항공모함",
+            "unitLabel": "단위"
+          },
+          "kapal_destroyer": {
+            "label": "구축함 함선",
+            "unitLabel": "단위"
+          },
+          "kapal_korvet": {
+            "label": "코르벳 함선",
+            "unitLabel": "단위"
+          },
+          "kapal_selam_nuklir": {
+            "label": "핵잠수함",
+            "unitLabel": "단위"
+          },
+          "kapal_selam_regular": {
+            "label": "일반잠수함",
+            "unitLabel": "단위"
+          },
+          "kapal_ranjau": {
+            "label": "기뢰함",
+            "unitLabel": "단위"
+          },
+          "kapal_logistik": {
+            "label": "물류 선박",
+            "unitLabel": "단위"
+          },
+          "jet_tempur_siluman": {
+            "label": "스텔스 전투기",
+            "unitLabel": "단위"
+          },
+          "jet_tempur_interceptor": {
+            "label": "인터셉터 전투기",
+            "unitLabel": "단위"
+          },
+          "pesawat_pengebom": {
+            "label": "폭격기 비행기",
+            "unitLabel": "단위"
+          },
+          "helikopter_serang": {
+            "label": "공격 헬리콥터",
+            "unitLabel": "단위"
+          },
+          "pesawat_pengintai": {
+            "label": "정찰기",
+            "unitLabel": "단위"
+          },
+          "drone_intai_uav": {
+            "label": "정찰용 무인기",
+            "unitLabel": "단위"
+          },
+          "drone_kamikaze": {
+            "label": "카미카제 드론",
+            "unitLabel": "단위"
+          },
+          "pesawat_angkut": {
+            "label": "수송 항공기",
+            "unitLabel": "단위"
+          }
+        },
+        "militaryInfrastructures": {
+          "barak": {
+            "label": "군 막사",
+            "supportedUnitsLabel": "보병 부대"
+          },
+          "gudang_senjata": {
+            "label": "무기고",
+            "supportedUnitsLabel": "무기 유닛"
+          },
+          "hangar_tank": {
+            "label": "탱크 격납고",
+            "supportedUnitsLabel": "장갑전투차량부대"
+          },
+          "pangkalan_udara": {
+            "label": "공군기지",
+            "supportedUnitsLabel": "함대 항공 유닛"
+          },
+          "pangkalan_laut": {
+            "label": "해양 기지",
+            "supportedUnitsLabel": "전함부대"
+          }
+        }
+      }
+    }
+  }
+}

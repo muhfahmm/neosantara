@@ -28,7 +28,7 @@ export default function TradeJualNotification({ notification, onAccept, onReject
  const message = t('side_inbox.trade.jualMessage', {
  partner,
  product: localizedProduct,
- quantity: notification.quantity?.toLocaleString('id-ID', { maximumFractionDigits: 2 }),
+ quantity: notification.quantity?.toLocaleString(language, { maximumFractionDigits: 2 }),
  price: formatNeo(notification.pricePerUnit, language),
  total: formatNeo(notification.totalPrice, language),
  }) ;

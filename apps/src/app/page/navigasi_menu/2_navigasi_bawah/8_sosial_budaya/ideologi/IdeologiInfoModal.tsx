@@ -9,15 +9,17 @@ import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/langu
 interface IdeologiInfoModalProps {
   isOpen: boolean;
   onClose: () => void;
+  ideologyKey: string;
   title: string;
   icon?: React.ReactNode;
-  bonusText?: string;
+  bonusText: string;
   description?: string;
 }
 
 export default function IdeologiInfoModal({
   isOpen,
   onClose,
+  ideologyKey,
   title,
   icon,
   bonusText,
@@ -31,10 +33,7 @@ export default function IdeologiInfoModal({
 
   if (!isOpen || !mounted) return null;
 
-  const ideoKey = title.toLowerCase().replace(/\s+/g, '_');
-  const localizedTitle = t(`nav_sosial_budaya_ideologi.ideologies.${ideoKey}` as any) || title;
-  const localizedBonus = t(`nav_sosial_budaya_ideologi.bonuses.${ideoKey}` as any) || bonusText;
-  const detailKey = `nav_sosial_budaya_ideologi.infoModal.details.${ideoKey}`;
+  const detailKey = `nav_sosial_budaya_ideologi.infoModal.details.${ideologyKey}`;
   const localizedDescription = t(`${detailKey}.description` as any);
   const localizedCharacteristics = ['first', 'second', 'third'].map((item) =>
     t(`${detailKey}.characteristics.${item}` as any)
@@ -56,7 +55,7 @@ export default function IdeologiInfoModal({
                 <Info aria-hidden="true" className="h-3 w-3" />
                 {t('nav_sosial_budaya_ideologi.infoModal.title')}
               </span>
-              <span className="block truncate">{localizedTitle}</span>
+              <span className="block truncate">{title}</span>
             </>
           }
           onClose={onClose}
@@ -81,7 +80,7 @@ export default function IdeologiInfoModal({
               {t('nav_sosial_budaya_ideologi.infoModal.sectionBonuses')}
             </span>
             <p className="text-lg sm:text-xl font-extrabold text-root-text">
-              {localizedBonus || 'Tidak ada bonus spesifik'}
+              {bonusText}
             </p>
           </div>
         </div>

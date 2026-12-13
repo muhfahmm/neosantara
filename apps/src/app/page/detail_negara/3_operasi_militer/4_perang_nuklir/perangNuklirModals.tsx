@@ -5,6 +5,7 @@ import { useState } from "react";
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import IcbmTidakTersediaModal from "./IcbmTidakTersediaModal";
 import { useIcbmMenuTranslation } from '@/app/page/paused_menu/terjemahan_paused_menu/useIcbmMenuTranslation';
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 interface PerangNuklirModalProps {
 	isOpen: boolean;
@@ -16,7 +17,7 @@ interface PerangNuklirModalProps {
 
 export default function PerangNuklirModal({ isOpen, countryName, onClose, onConfirm, availableIcbmCount }: PerangNuklirModalProps) {
 	const [isIcbmUnavailableOpen, setIsIcbmUnavailableOpen] = useState(false);
-	const { translate } = useIcbmMenuTranslation();
+	const { language, translate } = useIcbmMenuTranslation();
 	if (!isOpen) return null;
 	const confirmationLead = translate("war.confirmationLead");
 
@@ -38,7 +39,7 @@ export default function PerangNuklirModal({ isOpen, countryName, onClose, onConf
 				<div className="p-5 sm:p-6">
 					<p className="text-sm sm:text-base text-root-text leading-relaxed">
 						{confirmationLead}{confirmationLead ? " " : null}
-						<strong className="text-white">{countryName}</strong>
+						<strong className="text-white">{getLocalizedCountryName(countryName, language)}</strong>
 						{translate("war.confirmationTail")}
 					</p>
 				</div>

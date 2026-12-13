@@ -2,8 +2,7 @@ import React from 'react';
 import { ShieldCheck, Check, X, Handshake } from 'lucide-react';
 import { NonAggressionOfferNotification } from './nonAggressionLogic';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
-import { getInboxNotificationSender } from '../../notificationMessage';
-import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import { getInboxNotificationSender, getLocalizedInboxPartner } from '../../notificationMessage';
 
 interface NonAggressionNotificationCardProps {
  notification: NonAggressionOfferNotification;
@@ -19,7 +18,7 @@ export default function NonAggressionNotificationCard({
  const { t } = useLanguage();
  const isHandled = notification.isHandled;
  const status = notification.status;
- const partner = getLocalizedCountryName(notification.partnerCountry || 'Mitra');
+ const partner = getLocalizedInboxPartner(notification.partnerCountry, t);
 
  return (
  <div className={`border-l-4 ${isHandled ? (status === 'rejected' ? 'bg-rose-950/30 border-rose-500' : 'bg-emerald-950/30 border-emerald-500') : 'bg-blue-950/40 border-blue-400'} p-4 sm:p-5 rounded-r-2xl shadow-lg flex gap-4 items-start select-none relative overflow-hidden transition-all border border-blue-500/20`}>
@@ -42,7 +41,7 @@ export default function NonAggressionNotificationCard({
  </p>
 
  <p className="text-xs font-medium text-slate-200 leading-relaxed pt-0.5">
- {t('side_inbox.nonAggressionMessage', { partner, user: t('side_inbox.nonAggressionRecipient') })}
+ {t('side_inbox.nonAggressionMessage', { partner })}
  </p>
 
  <div className="pt-2 flex items-center justify-end gap-2.5">

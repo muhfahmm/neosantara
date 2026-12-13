@@ -7,6 +7,7 @@ import NotebookModalWrapper from '@/app/page/navigasi_menu/2_navigasi_bawah/Note
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import CountryPrompt from '../../1_informasi_umum/CountryPrompt';
 
 interface MintaBantuanKonfirmasiModalProps {
   isOpen: boolean;
@@ -47,11 +48,12 @@ export default function MintaBantuanKonfirmasiModal({
         />
 
         <p className="text-sm sm:text-base text-root-text leading-relaxed">
-          {t('detail_negara_ai.geopolitics.requestHelpPromptPrefix')}{' '}
-          <strong className="text-root-accent uppercase">
-            {getLocalizedCountryName(countryName, language)}
-          </strong>
-          ?{' '}{t('detail_negara_ai.geopolitics.requestHelpPromptSuffix')}
+          <CountryPrompt
+            template={t('detail_negara_ai.geopolitics.requestHelpPromptPrefix')}
+            countryName={getLocalizedCountryName(countryName, language)}
+            countryClassName="text-root-accent uppercase"
+          />{' '}
+          {t('detail_negara_ai.geopolitics.requestHelpPromptSuffix')}
         </p>
 
         <footer className="mt-6 pt-4 border-t border-root-accent/20 flex flex-col sm:flex-row gap-3 justify-end">

@@ -1,7 +1,7 @@
 "use client"
 import RootTable from "@/app/page/root_modals_design_menu/RootTable";
 import SharedModalCloseButton from '@/app/page/root_modals_design_menu/ModalCloseButton';
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect, useCallback } from "react";
 import { Search, Rocket, ShieldAlert, Globe } from "lucide-react";
 import NotebookModalWrapper from "../../../../NotebookModalWrapper";
 import { rootBorderRadius } from "@/app/page/root_modals_design_menu/rootBorderRadius";
@@ -10,6 +10,7 @@ import {
   NPC_COUNTRY_SIMULATION_UPDATED_EVENT,
 } from "@/app/logic/npc_country_simulation/npcCountrySimulation";
 import { useIcbmMenuTranslation } from "@/app/page/paused_menu/terjemahan_paused_menu/useIcbmMenuTranslation";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 export interface DatabaseIcbmRow {
   country_id: number;
@@ -50,6 +51,10 @@ export default function StatusNuklirIcbmDuniaModal({
   prefetchedAllCountries,
 }: StatusNuklirIcbmDuniaModalProps) {
   const { language, translate } = useIcbmMenuTranslation();
+  const localizedCountryName = useCallback(
+    (name: string, iso?: string) => getLocalizedCountryName(iso || name, language),
+    [language]
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [icbmList, setIcbmList] = useState<DatabaseIcbmRow[]>([]);
   const [isLoadingIcbm, setIsLoadingIcbm] = useState(false);
@@ -372,6 +377,7 @@ export default function StatusNuklirIcbmDuniaModal({
       const query = searchQuery.toLowerCase().trim();
       list = list.filter((item) =>
         item.country_name.toLowerCase().includes(query) ||
+        localizedCountryName(item.country_name, item.iso).toLowerCase().includes(query) ||
         item.country_slug.toLowerCase().includes(query) ||
         item.iso.toLowerCase().includes(query)
       );
@@ -384,9 +390,13 @@ export default function StatusNuklirIcbmDuniaModal({
       if (a.has_nuclear_program !== b.has_nuclear_program) {
         return a.has_nuclear_program ? -1 : 1;
       }
-      return a.country_name.localeCompare(b.country_name, 'id');
+      return localizedCountryName(a.country_name, a.iso).localeCompare(
+        localizedCountryName(b.country_name, b.iso),
+        language,
+        { sensitivity: "base" }
+      );
     });
-  }, [mergedIcbmOwners, searchQuery, countryDetail]);
+  }, [mergedIcbmOwners, searchQuery, countryDetail, language, localizedCountryName]);
 
   if (!isOpen) return null;
 
@@ -466,7 +476,7 @@ export default function StatusNuklirIcbmDuniaModal({
                             <span className="shrink-0 text-base leading-none" aria-label={row.iso ? `ISO ${row.iso}` : undefined} title={row.iso ? `ISO ${row.iso.toUpperCase()}` : undefined}>
                               {getIsoFlag(row.iso) || <Rocket className="h-3.5 w-3.5 text-rose-500" />}
                             </span>
-                            <span>{row.country_name}</span>
+                            <span>{localizedCountryName(row.country_name, row.iso)}</span>
                             {isUserCountry && <span className="text-[10px] text-root-accent ml-1 font-bold">{translate("war.you")}</span>}
                           </td>
                           <td className="px-3 py-2.5 text-center">

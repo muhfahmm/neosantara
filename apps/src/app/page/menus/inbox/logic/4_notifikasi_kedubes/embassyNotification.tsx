@@ -14,7 +14,18 @@ export interface EmbassyNotificationProps {
 
 export default function EmbassyNotification({ notification, onAccept, onReject, onRedirectClick }: EmbassyNotificationProps) {
  const { t } = useLanguage();
- const partner = getLocalizedCountryName(notification.partnerCountry || 'Mitra');
+ const rawPartner = notification.partnerCountry?.trim();
+ const hasPartner = Boolean(rawPartner && rawPartner.toLowerCase() !== 'mitra');
+ const partner = hasPartner
+ ? getLocalizedCountryName(rawPartner)
+ : t('side_inbox.fallbacks.partner');
+ const notificationWithPartnerFallback = hasPartner
+ ? notification
+ : {
+ ...notification,
+ senderParams: { ...notification.senderParams, partner },
+ messageParams: { ...notification.messageParams, partner },
+ };
 
  return (
  <div className="bg-root-surface border border-root-accent/30 p-4 sm:p-5 rounded-2xl shadow-sm flex gap-4 items-start select-none relative overflow-hidden transition-all">
@@ -33,11 +44,11 @@ export default function EmbassyNotification({ notification, onAccept, onReject, 
  </div>
 
  <p className="text-[10px] font-bold text-root-subtle uppercase tracking-wider">
- {t('side_inbox.senderPrefix', { sender: getInboxNotificationSender(notification, t), date: notification.timestamp })}
+ {t('side_inbox.senderPrefix', { sender: getInboxNotificationSender(notificationWithPartnerFallback, t), date: notification.timestamp })}
  </p>
 
  <p className="text-xs font-medium text-root-text leading-relaxed pt-0.5">
- {getInboxNotificationMessage(notification, t)}
+ {getInboxNotificationMessage(notificationWithPartnerFallback, t)}
  </p>
 
  <div className="pt-2 flex items-center justify-end">

@@ -2,6 +2,7 @@
 import React from "react";
 import RootConfirmModal from "@/app/page/root_modals_design_menu/RootConfirmModal";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 interface HinaModalProps {
 	isOpen: boolean;
@@ -11,7 +12,7 @@ interface HinaModalProps {
 }
 
 export default function HinaModal({ isOpen, countryName, onClose, onConfirm }: HinaModalProps) {
-	const { t } = useLanguage();
+	const { t, language } = useLanguage();
 	return (
 		<RootConfirmModal
 			isOpen={isOpen}
@@ -23,7 +24,7 @@ export default function HinaModal({ isOpen, countryName, onClose, onConfirm }: H
 			footerBorderClassName="border-amber-500/20"
 		>
 			<p className="text-sm sm:text-base text-root-text leading-relaxed mb-6">
-				{t("detail_negara_ai.military.insultPromptPrefix")} <strong className="text-white">{countryName}</strong>? {t("detail_negara_ai.military.insultPromptSuffix")}
+				{t("detail_negara_ai.military.insultPromptPrefix")} <strong className="text-white">{getLocalizedCountryName(countryName, language)}</strong>? {t("detail_negara_ai.military.insultPromptSuffix")}
 			</p>
 		</RootConfirmModal>
 	);

@@ -15,7 +15,9 @@ export default function SpionaseNotificationCard({ notification, onAccept, onRej
  const { t } = useLanguage();
  const isHandled = notification.isHandled;
  const isSuccess = notification.operationResult === 'success';
- const partner = getLocalizedCountryName(notification.partnerCountry || 'Target');
+ const partner = notification.partnerCountry
+ ? getLocalizedCountryName(notification.partnerCountry)
+ : t('side_inbox.fallbacks.target');
 
  return (
  <div className={`border-l-4 ${isSuccess ? 'bg-emerald-950/30 border-emerald-500' : 'bg-rose-950/40 border-rose-500'} p-4 sm:p-5 rounded-r-2xl shadow-lg flex gap-4 items-start select-none relative overflow-hidden transition-all border ${isSuccess ? 'border-emerald-500/20' : 'border-rose-500/20'}`}>

@@ -5,6 +5,7 @@ import { ShieldAlert, RotateCcw, Globe, Swords, Flag } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 interface ModalsAnnexedGameOverProps {
     isOpen: boolean;
@@ -20,8 +21,11 @@ export default function ModalsAnnexedGameOver({
     onRestart,
 }: ModalsAnnexedGameOverProps) {
     const router = useRouter();
-    const { t } = useLanguage();
-    const resolvedAttacker = attackerCountry || t('game.annexedModal.defaultAttacker');
+    const { t, language } = useLanguage();
+    const localizedCountryName = getLocalizedCountryName(countryName, language);
+    const resolvedAttacker = attackerCountry
+        ? getLocalizedCountryName(attackerCountry, language)
+        : t('game.annexedModal.defaultAttacker');
     const [visible, setVisible] = useState(false);
 
     useEffect(() => {
@@ -80,7 +84,7 @@ export default function ModalsAnnexedGameOver({
                                 </div>
                                 <div>
                                     <p className="text-[9px] font-black text-root-danger uppercase tracking-widest">{t('game.annexedModal.victimCountry')}</p>
-                                    <p className="text-sm font-black text-root-text">{countryName}</p>
+                                    <p className="text-sm font-black text-root-text">{localizedCountryName}</p>
                                 </div>
                             </div>
                             <div className="text-right">
@@ -95,7 +99,7 @@ export default function ModalsAnnexedGameOver({
                         {/* Narrative Description */}
                         <div className="bg-root-canvas/60 border border-root-border rounded-2xl p-4 shadow-inner">
                             <p className="text-[12px] font-medium text-root-body leading-relaxed text-center">
-                                {t('game.annexedModal.description', { country: countryName, attacker: resolvedAttacker })}
+                                {t('game.annexedModal.description', { country: localizedCountryName, attacker: resolvedAttacker })}
                             </p>
                         </div>
 

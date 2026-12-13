@@ -1,0 +1,328 @@
+{
+  "title": "대통령 업적",
+  "tabMisi": "임무",
+  "tabPencapaian": "업적",
+  "totalUnlocked": "해금됨",
+  "filterAll": "모두",
+  "filterLocked": "아직 열리지 않음",
+  "filterUnlocked": "해금됨",
+  "filterCategory": "카테고리",
+  "rewardClaimed": "획득",
+  "rewardLocked": "잠김",
+  "progress": "진행상황",
+  "claimedToast": "축하합니다! 성취 보상 \"{title}\"이(가) 성공적으로 청구되었습니다: {reward}!",
+  "categories": {
+    "all": "모든 카테고리",
+    "kepuasan": "만족과 웰빙",
+    "populasi": "인구",
+    "produksi": "생산과 소비",
+    "ekonomi": "경제",
+    "pembangunan": "개발",
+    "penelitian": "연구",
+    "kementerian": "부처 및 내각",
+    "geopolitik": "지정학 및 외교",
+    "sosial_budaya": "사회문화",
+    "pertahanan": "방어",
+    "tanggap_darurat": "비상 대응"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "번영하는 나라",
+      "description": "국민복지지수를 이전 목표보다 +10 늘려 피크 목표인 100/100에 도달합니다."
+    },
+    "kebahagiaan_merata": {
+      "title": "평등한 행복",
+      "description": "최대 만족도 100%에 도달할 때까지 목표에서 점차적으로 +10만큼 사람들 만족도 지수를 높입니다."
+    },
+    "rumah_untuk_semua": {
+      "title": "모두를 위한 집",
+      "description": "주택 부족 문제를 해결하거나 노숙자 수를 최소한으로 줄이십시오."
+    },
+    "layanan_untuk_semua": {
+      "title": "모두를 위한 봉사",
+      "description": "식량, 전기, 보호소, 공공장소 등 인구의 기본 요구 사항을 충족합니다."
+    },
+    "penduduk_sehat": {
+      "title": "건강한 인구",
+      "description": "공중 보건을 유지하고 전염병이나 질병으로 인한 사망률을 20% 미만으로 최소화합니다."
+    },
+    "pertumbuhan_terjaga": {
+      "title": "지속적인 성장",
+      "description": "적자(-)를 겪지 않고 연속 6개월 동안 흑자(+)를 유지하도록 인구 증가율을 유지합니다. 지침: 인구 감소가 발생하지 않도록 식량 공급, 주거 시설 및 보안 안정성이 항상 적절한지 확인하십시오."
+    },
+    "mandiri_energi": {
+      "title": "에너지 독립",
+      "description": "게임에서 몇 달 동안 적자 없이 국가 전력 수요를 충족합니다."
+    },
+    "lumbung_pangan": {
+      "title": "푸드반",
+      "description": "사람들의 식량 수요를 충족시키고 생산 과잉을 달성합니다."
+    },
+    "anggaran_sehat": {
+      "title": "건강한 예산",
+      "description": "{periodText} 기간 동안 안정적인 예산 흑자와 국고 수입을 확인하세요(평가 대상: {targetDate})."
+    },
+    "bebas_utang": {
+      "title": "부채가 없음",
+      "description": "모든 미결제 주 대출금을 상환하십시오."
+    },
+    "mitra_dagang_dunia": {
+      "title": "세계 무역 파트너",
+      "description": "판매, 구매 또는 모두 판매를 눌러 글로벌 무역 시장에서 거래를 하여 국고를 늘리고 글로벌 무역을 확대하세요."
+    },
+    "daya_beli_terjaga": {
+      "title": "구매력 유지",
+      "description": "점진적 목표인 65, 75 및 80를 초과하는 기본 상품 가격으로 국민 만족도 지수를 유지합니다. 다음 목표를 활성화하려면 현재 보상을 받으세요!"
+    },
+    "pembangun_bangsa": {
+      "title": "국가 건설자",
+      "description": "생산 시설, 공공 서비스, 주거지를 건설하세요."
+    },
+    "kota_terhubung": {
+      "title": "연결된 도시",
+      "description": "일종의 교통 인프라를 구축하세요."
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "완벽한 공공 서비스",
+      "description": "교육, 보건 및 기타 공공 서비스 시설을 건설하십시오."
+    },
+    "penjaga_negeri": {
+      "title": "국가의 수호자",
+      "description": "방어 인프라를 구축하고 함대 준비 태세를 강화하세요."
+    },
+    "mata_telinga_negara": {
+      "title": "국가의 눈과 귀",
+      "description": "정보작전을 성공적으로 완료합니다."
+    },
+    "wilayah_terkelola": {
+      "title": "관리 지역",
+      "description": "점령하거나 합병된 영토를 안정화합니다."
+    },
+    "kesiapan_strategis": {
+      "title": "전략적 준비",
+      "description": "첨단 국방 개발 또는 연구 목표를 완료합니다."
+    },
+    "tanggap_bencana": {
+      "title": "재난대응",
+      "description": "지침: 국가를 강타한 100 자연 재해 사건에 대한 구호품을 배포하고 완벽하게 처리합니다."
+    },
+    "bangun_kelistrikan": {
+      "title": "전기 개발",
+      "description": "지침: 국가 주권을 강화하기 위해 국가 건물 100 목표를 달성하기 위해 전기 시설을 건설하십시오."
+    },
+    "bangun_mineral_energi": {
+      "title": "광물 및 에너지 개발",
+      "description": "지침: 국가 주권을 강화하기 위해 국가 건물 100 목표를 달성하기 위해 광물 및 에너지 시설을 건설합니다."
+    },
+    "bangun_manufaktur": {
+      "title": "제조 개발",
+      "description": "지침: 국가 주권을 강화하기 위해 국가 건물 100 목표를 달성하기 위해 제조 시설을 건설하십시오."
+    },
+    "bangun_peternakan": {
+      "title": "가축 개발",
+      "description": "지침: 국가 주권을 강화하기 위해 100 국가 건물의 목표를 달성하기 위해 가축 시설을 건설하십시오."
+    },
+    "bangun_agrikultur": {
+      "title": "농업 발전",
+      "description": "지침: 국가 주권 강화를 위한 국가 건물 100 목표를 달성하기 위해 농업 시설을 건설하십시오."
+    },
+    "bangun_perikanan": {
+      "title": "수산개발",
+      "description": "지침: 국가 주권 강화를 위한 국가 건물 100 목표를 달성하기 위해 어업 시설을 건설하십시오."
+    },
+    "bangun_olahan_pangan": {
+      "title": "식품 가공 개발",
+      "description": "지침: 국가 주권 강화를 위한 국가 건설 목표 100를 달성하기 위해 식품 가공 시설을 건설하십시오."
+    },
+    "bangun_infrastruktur": {
+      "title": "인프라 개발",
+      "description": "지침: 국가 주권을 강화하기 위해 100 국가 건물 목표를 달성하기 위한 인프라 시설을 건설하십시오."
+    },
+    "bangun_pendidikan": {
+      "title": "교육 발전",
+      "description": "지침: 국가 주권 강화를 위한 국가 건설 목표 100를 달성하기 위한 교육 시설을 건설하십시오."
+    },
+    "bangun_kesehatan": {
+      "title": "건강 발달",
+      "description": "지침: 국가 주권을 강화하기 위해 국가 건물 100 목표를 달성하기 위해 의료 시설을 건설하십시오."
+    },
+    "bangun_penegakan_hukum": {
+      "title": "법 집행 개발",
+      "description": "지침: 국가 주권 강화를 위한 국가 건설 목표 100를 달성하기 위해 법 집행 시설을 건설하십시오."
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "스포츠 및 엔터테인먼트 개발",
+      "description": "지침: 국가 주권을 강화하기 위해 100 국가 건물의 목표를 달성하기 위해 스포츠 및 엔터테인먼트 시설을 건설하십시오."
+    },
+    "bangun_komersial": {
+      "title": "상업 개발",
+      "description": "지침: 국가의 주권을 강화하기 위해 국가 건물 100 목표를 달성하기 위해 상업 시설을 건설하십시오."
+    },
+    "bangun_rumah_subsidi": {
+      "title": "보조금 주택 건설",
+      "description": "지침: 국가 주권 강화를 위한 국가 건물 100 목표를 달성하기 위해 보조금 지원 주택 시설을 건설하십시오."
+    },
+    "bangun_apartemen": {
+      "title": "아파트 건설",
+      "description": "지침: 국가 주권을 강화하기 위해 국가 건물 100 목표를 달성하기 위해 아파트 시설을 건설하십시오."
+    },
+    "bangun_mansion": {
+      "title": "맨션 건설",
+      "description": "지침: 국가의 주권을 강화하기 위해 100 국가 건물의 목표에 도달하기 위해 맨션 시설을 건설하십시오."
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "군사 기반 시설 개발",
+      "description": "지침: 국가 주권을 강화하기 위해 100 국가 건물의 목표에 도달하기 위한 군사 기반 시설을 건설하십시오."
+    },
+    "riset_ekonomi_industri": {
+      "title": "경제 및 산업 연구",
+      "description": "지침: 국립 연구 및 연구 센터의 경제 및 산업 연구 부문에서 모든 12 연구 프로젝트를 완료하세요."
+    },
+    "riset_militer_pertahanan": {
+      "title": "군사 및 국방 연구",
+      "description": "지침: 국립 연구 및 연구 센터의 군사 및 국방 연구 부문에서 모든 18 연구 프로젝트를 완료하세요."
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "외교 및 정보 연구",
+      "description": "지침: 국립 연구 및 연구 센터의 외교 및 정보 연구 부문에서 모든 25 연구 프로젝트를 완료하세요."
+    },
+    "kementerian_sempurna": {
+      "title": "최대 사역",
+      "description": "지침: 사역 탭의 모든 15 사역을 레벨 20/20에 도달할 때까지 업그레이드하세요(모든 20 상자가 채워짐)."
+    },
+    "keamanan_sempurna": {
+      "title": "강력한 보안",
+      "description": "힌트: 보안 탭에서 전체 4 보안 부서를 레벨 20/20에 도달할 때까지 업그레이드하세요(전체 20 상자가 채워짐)."
+    },
+    "layanan_sempurna": {
+      "title": "우수한 서비스",
+      "description": "힌트: 서비스 탭에서 모든 2 서비스 기관이 레벨 20/20에 도달할 때까지 업그레이드하세요(모든 20 상자가 채워짐)."
+    },
+    "membangun_kedutaan_besar": {
+      "title": "대사관 건설",
+      "description": "지침: 전 세계 모든 {target} 파트너 국가에 공식 대사관을 설립하세요."
+    },
+    "pakta_non_agresi": {
+      "title": "불가침 조약",
+      "description": "지침: 전 세계 모든 {target} 파트너 국가와 불가침 조약에 동의하고 서명하세요."
+    },
+    "aliansi_pertahanan": {
+      "title": "국방동맹",
+      "description": "지침: 전 세계 모든 {target} 파트너 국가와 동맹 군사 방위 협정을 맺습니다."
+    },
+    "perjanjian_dagang": {
+      "title": "무역협정",
+      "description": "지침: 전 세계 모든 {target} 파트너 국가와 경제 파트너십을 구축하고 양자 무역 협정을 비준하세요."
+    },
+    "kontrak_penelitian": {
+      "title": "연구계약",
+      "description": "지침: 전 세계 모든 {target} 파트너 국가와 양자 간 연구 및 과학 협력 계약에 동의하세요."
+    },
+    "beri_tentara": {
+      "title": "군대에 줘",
+      "description": "지침: 군대의 구호 기부금을 전 세계 모든 {target} 파트너 국가에 배포합니다."
+    },
+    "beri_hadiah": {
+      "title": "선물을 주세요",
+      "description": "지침: 전 세계 모든 {target} 파트너 국가에 원조 자금과 외교 선물 보조금을 보내십시오."
+    },
+    "tingkatkan_hubungan": {
+      "title": "관계 개선",
+      "description": "지침: 전 세계 모든 {target} 파트너 국가와의 관계를 개선하기 위해 집중적인 양자 외교를 수행하십시오."
+    },
+    "minta_bantuan": {
+      "title": "도움을 요청하세요",
+      "description": "지침: 전 세계 모든 {target} 파트너 국가로부터 외교 지원 요청을 제출하고 받습니다."
+    },
+    "berikan_wilayah": {
+      "title": "영토 제공",
+      "description": "지침: 전 세계 {target} 파트너 국가와 지정학적 영토 이전 계약을 완료하세요."
+    },
+    "kesamaan_agama": {
+      "title": "세계종교연대",
+      "description": "당신의 나라와 같은 종교를 믿는 세계의 나라들과 화합을 이루세요."
+    },
+    "kesamaan_ideologi": {
+      "title": "세계 이념적 파트너십",
+      "description": "당신의 나라와 같은 이념을 고수하는 세계 여러 나라들과 교리적 통일을 이루십시오."
+    },
+    "tanggap_pandemi": {
+      "title": "팬데믹 관리",
+      "description": "지침: 100 글로벌 팬데믹 위기에 대응하고, 검역 조치를 제공하며, 국민 건강 상태를 회복하십시오."
+    },
+    "tanggap_epidemi": {
+      "title": "전염병 통제",
+      "description": "지침: 확산이 통제될 때까지 응급 의료 지원을 배포하고 100 지역 전염병 발병을 치료하십시오."
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "복지대상 : {target}/100",
+    "satisfactionTarget": "만족도 목표: {target}%",
+    "diseaseMortality": "질병 사망률: {rate}%",
+    "estimatedLivesAtRisk": "위협받는 생명: {count} 생명",
+    "currentSurplusMonths": "잉여분: {current} / 6개월",
+    "targetDuration": "목표 기간: 1년(최대 {date})",
+    "recordedSurplusMonths": "기록된 잉여: {current} / 12월",
+    "marketComplete": "글로벌 시장 거래 : 완료",
+    "marketPending": "아직 글로벌 거래가 없습니다.",
+    "priceTierTarget": "대상 단계 {stage}: {target}/100",
+    "priceSatisfactionIndex": "비용 만족도 지수: {value}/100",
+    "totalFacilities": "총 시설: {count}",
+    "researchComplete": "섹터 완료({current}/{target})",
+    "researchTarget": "목표: {target} 연구 완료",
+    "researchProgress": "연구 진행 상황: {current} / {target} 완료",
+    "allSlotsComplete": "모든 20 상자가 채워졌습니다({current}/{target}).",
+    "managementTarget": "대상: {count} {unit} 레벨 20/20",
+    "departmentsMaxed": "최대 20/20: {current} / {total} 부서",
+    "goalComplete": "완료됨({current}/{target})",
+    "transferComplete": "전송 완료({current}/{target})",
+    "targetCountries": "대상: {target} 국가",
+    "countryProgress": "진행률: {current} / {target} 상태",
+    "religion": "종교: {name}",
+    "sameReligion": "공동 종교인: {current} / {target} 국가",
+    "ideology": "이념: {name}",
+    "sameIdeology": "정체성: {current} / {target} 국가",
+    "disasterComplete": "재해 해결됨({current}/{target})",
+    "disasterTarget": "대상: {target} 재해",
+    "pandemicComplete": "팬데믹 해결됨({current}/{target})",
+    "pandemicTarget": "대상: {target} 전염병",
+    "epidemicComplete": "전염병 해결됨({current}/{target})",
+    "epidemicTarget": "대상: {target} 전염병",
+    "progress": "진행률: {current} / {target}",
+    "managementUnits": {
+      "ministries": "사역",
+      "security": "보안 부서",
+      "services": "서비스 기관"
+    }
+  },
+  "building_achievements": {
+    "title_template": "{name} 개발",
+    "desc_template": "지침: +{target} 새로운 국가 {name} 시설을 건설하십시오(새 건물 건설 진행 상황).",
+    "badge_template": "단계 대상 {stage}: +{target} 새 건물",
+    "progress_badge": "새 건물: {current} / {target}",
+    "finished_desc": "축하합니다! 전체 국가 {name} 건설 확장 단계(+{target} 새 건물)를 완료했습니다.",
+    "finished_badge": "공사 완료 (+5.000 건물)",
+    "names": {
+      "kelistrikan": "전기",
+      "mineral_energi": "광물 및 에너지",
+      "manufaktur": "제조",
+      "peternakan": "농장",
+      "agrikultur": "농업",
+      "perikanan": "수산업",
+      "olahan_pangan": "식품 가공",
+      "infrastruktur": "인프라",
+      "pendidikan": "교육",
+      "kesehatan": "건강",
+      "penegakan_hukum": "법 집행",
+      "olahraga_hiburan": "스포츠 및 엔터테인먼트",
+      "komersial": "상업용",
+      "rumah_subsidi": "보조금 주택",
+      "apartemen": "아파트",
+      "mansion": "맨션",
+      "infrastruktur_militer": "군사 인프라"
+    },
+    "total_facilities": "총 국가 시설: {total}"
+  },
+  "noAchievements": "필터에 맞는 업적이 없습니다.",
+  "oneYear": "1 연도"
+}

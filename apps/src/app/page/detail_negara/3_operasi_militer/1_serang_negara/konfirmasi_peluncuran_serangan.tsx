@@ -3,6 +3,7 @@
 import { ShieldAlert, Swords } from "lucide-react";
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 interface KonfirmasiPeluncuranSeranganProps {
 	playerName: string;
@@ -26,6 +27,7 @@ export default function KonfirmasiPeluncuranSerangan({
 	onConfirm,
 }: KonfirmasiPeluncuranSeranganProps) {
 	const { t, language } = useLanguage();
+	const localizedTargetName = getLocalizedCountryName(targetName, language);
 	const tr = (key: string, params?: Record<string, string | number>) =>
 		t(`navigation_defense_attack.${key}`, params);
 	const formatNumber = (value: number) =>
@@ -60,10 +62,10 @@ export default function KonfirmasiPeluncuranSerangan({
 						<div className="flex flex-col items-center gap-2 flex-1 min-w-0">
 							<img
 								src={`/images/flags/${targetIso}.png`}
-								alt={targetName}
+								alt={localizedTargetName}
 								className="w-16 h-10 rounded object-cover border border-black/30 shadow-md"
 							/>
-							<span className="text-sm font-black uppercase text-rose-400 text-center">{targetName}</span>
+							<span className="text-sm font-black uppercase text-rose-400 text-center">{localizedTargetName}</span>
 							<span className="text-xs text-rose-400 font-mono">{tr("launch.militaryScore")}: {formatNumber(targetPower)}</span>
 						</div>
 					</div>
@@ -71,7 +73,7 @@ export default function KonfirmasiPeluncuranSerangan({
 					<div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-5 flex items-start gap-4">
 						<ShieldAlert className="w-6 h-6 text-rose-400 shrink-0 mt-0.5" />
 						<p className="text-sm text-[#b8cbd0] font-medium leading-relaxed">
-							{tr("launch.warning", { target: targetName })}
+							{tr("launch.warning", { target: localizedTargetName })}
 						</p>
 					</div>
 

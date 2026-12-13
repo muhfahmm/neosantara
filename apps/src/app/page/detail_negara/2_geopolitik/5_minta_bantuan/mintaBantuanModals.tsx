@@ -3,6 +3,7 @@ import React from "react";
 import RootConfirmModal from "@/app/page/root_modals_design_menu/RootConfirmModal";
 import { HandHeart } from "lucide-react";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import CountryPrompt from "../../1_informasi_umum/CountryPrompt";
 
 interface MintaBantuanModalProps {
 	isOpen: boolean;
@@ -24,8 +25,11 @@ export default function MintaBantuanModal({ isOpen, countryName, onClose, onConf
 			footerBorderClassName="border-root-accent/20"
 		>
 			<p className="text-sm sm:text-base text-root-text mb-6 leading-relaxed">
-				{t("detail_negara_ai.geopolitics.requestHelpPromptPrefix")}{" "}
-				<strong className="text-root-accent uppercase">{countryName}</strong>?
+				<CountryPrompt
+					template={t("detail_negara_ai.geopolitics.requestHelpPromptPrefix")}
+					countryName={countryName}
+					countryClassName="text-root-accent uppercase"
+				/>
 				{" "}{t("detail_negara_ai.geopolitics.requestHelpPromptSuffix")}
 			</p>
 		</RootConfirmModal>

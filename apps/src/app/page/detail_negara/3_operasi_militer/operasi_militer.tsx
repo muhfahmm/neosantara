@@ -42,6 +42,7 @@ import {
 } from '../../navigasi_menu/2_navigasi_bawah/3_produksi_konsumsi/fuelLogic/travelFuelLogic';
 import { useTravelFuelQuote } from '../../navigasi_menu/2_navigasi_bawah/3_produksi_konsumsi/fuelLogic/useTravelFuelQuote';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 import { getRelationValue } from '../../../../../../json/4_database_hubungan_antar_negara/relationsRegistry';
 
 interface OperasiMiliterProps {
@@ -374,7 +375,7 @@ export default function OperasiMiliter({ countryName, selectedCity, selectedCity
               return;
             }
             setIsSerangOpen(true);
-          }} isDimmed={Boolean(activePlayerAttack)} title={activePlayerAttack ? t('detail_negara_ai.tooltips.attackInProgress', { country: activePlayerAttack.targetCountry }) : undefined} />
+          }} isDimmed={Boolean(activePlayerAttack)} title={activePlayerAttack ? t('detail_negara_ai.tooltips.attackInProgress', { country: getLocalizedCountryName(activePlayerAttack.targetCountry, language) }) : undefined} />
         </div>
         <div className="relative w-full min-w-0">
           {actionDates?.spionase && <div className={operationDateBadgeClass}>{formatActionDate(actionDates.spionase)}</div>}

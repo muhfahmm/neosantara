@@ -7,6 +7,7 @@ import TravelFuelCostPanel from "@/app/page/navigasi_menu/2_navigasi_bawah/3_pro
 import type { TravelFuelStatus } from "@/app/page/navigasi_menu/2_navigasi_bawah/3_produksi_konsumsi/fuelLogic/travelFuelLogic";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import CountryPrompt from "../CountryPrompt";
 interface PaktaNonAgresiModalProps {
 	isOpen: boolean;
 	countryName?: string | null;
@@ -29,7 +30,7 @@ export default function PaktaNonAgresiModal({ isOpen, countryName, onClose, onCo
 				{/* Area Konten */}
 				<div className="flex-1">
 					<p className="text-sm sm:text-base text-root-text mb-4 leading-relaxed">
-						{t("detail_negara_ai.pact.buildPromptPrefix")} <strong className="text-white text-lg">{countryName}</strong>?
+						<CountryPrompt template={t("detail_negara_ai.pact.buildPromptPrefix")} countryName={countryName} countryClassName="text-white text-lg" />
 					</p>
 					<p className="text-sm sm:text-base text-root-text mb-6 leading-relaxed">
 						{t("detail_negara_ai.pact.buildDescription")}

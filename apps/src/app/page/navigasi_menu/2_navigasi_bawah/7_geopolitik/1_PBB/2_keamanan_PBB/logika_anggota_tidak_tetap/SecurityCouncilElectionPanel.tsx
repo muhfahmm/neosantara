@@ -4,9 +4,11 @@ import { gameStateStorage } from '@/app/logic/gameStateStorage';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useGeopoliticsMenuTranslation } from "@/app/page/paused_menu/terjemahan_paused_menu/useGeopoliticsMenuTranslation";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 import { fetchAllCountryProfilesFromDb, type CountryProfile } from "@/../../json/semua_fitur_negara/0_profiles";
 import { getIsoForCountryName } from "../../pbbCountryIso";
 import {
+  COUNCIL_REGION_TRANSLATION_KEYS,
   addPlayerNomination,
   campaignForCandidate,
   ELECTION_MONTH,
@@ -74,7 +76,7 @@ export default function SecurityCouncilElectionPanel({
   setCountryDetail,
   onMembersChange,
 }: Props) {
-  const { pbb } = useGeopoliticsMenuTranslation();
+  const { language, pbb } = useGeopoliticsMenuTranslation();
 
   // Ref agar callback dari parent / fungsi terjemahan yang tidak stabil tidak memicu effect berulang.
   const pbbRef = useRef(pbb);
@@ -223,6 +225,11 @@ export default function SecurityCouncilElectionPanel({
   const visibleNominees = election.phase === "completed" ? election.nominees : eligibleNominees;
 
   const latestElection = election.history.at(-1);
+  const localizedWinners = latestElection
+    ? latestElection.winnerIsos?.length
+      ? latestElection.winnerIsos.map(iso => getLocalizedCountryName(iso, language))
+      : latestElection.winners.map(name => getLocalizedCountryName(name, language))
+    : [];
   const winnerIsoSet = useMemo(() => {
     if (election.phase !== "completed" || !latestElection) return null;
     const isos = new Set((latestElection.winnerIsos || []).map(iso => iso.trim().toLowerCase()));
@@ -401,6 +408,7 @@ export default function SecurityCouncilElectionPanel({
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-5">
                 {group.candidates.map(candidate => {
                   const isWinner = Boolean(winnerIsoSet?.has(candidate.iso.toLowerCase()));
+                  const countryName = getLocalizedCountryName(candidate.iso, language);
                   const tone = winnerIsoSet
                     ? isWinner
                       ? "border-emerald-400/70 bg-emerald-500/10"
@@ -412,17 +420,17 @@ export default function SecurityCouncilElectionPanel({
                       className={`grid min-w-0 grid-cols-[1.5rem_minmax(0,1fr)_auto] items-start gap-3 rounded-lg border px-3 py-2 ${tone}`}
                     >
                       <div className="pt-0.5" title={candidate.iso.toUpperCase()}>
-                        {renderCountryFlag(candidate.iso, candidate.name)}
+                        {renderCountryFlag(candidate.iso, countryName)}
                       </div>
                       <div className="min-w-0">
                         <p
-                          title={candidate.name}
+                          title={countryName}
                           className="break-words text-[10px] font-bold leading-tight text-root-text"
                         >
-                          {candidate.name}
+                          {countryName}
                         </p>
                         <p className="break-words text-[8px] text-root-muted">
-                          {candidate.region} · {pbb("election.score", { score: candidate.score.toFixed(1) })}
+                          {pbb(COUNCIL_REGION_TRANSLATION_KEYS[candidate.region])} · {pbb("election.score", { score: candidate.score.toFixed(1) })}
                         </p>
                       </div>
                       <div className="shrink-0 text-right">
@@ -448,7 +456,7 @@ export default function SecurityCouncilElectionPanel({
             {pbb("election.winners", { startYear: election.year + 1, endYear: election.year + 2 })}
           </p>
           <p className="mt-1 text-xs text-root-body">
-            {latestElection?.winners.join(", ") || pbb("election.savedResults")}
+            {localizedWinners.join(", ") || pbb("election.savedResults")}
           </p>
           {playerWon && (
             <p className="mt-2 text-[10px] text-emerald-200">{pbb("election.playerReward")}</p>

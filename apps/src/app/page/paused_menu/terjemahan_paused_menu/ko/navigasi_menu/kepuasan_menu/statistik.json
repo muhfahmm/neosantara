@@ -1,0 +1,76 @@
+{
+  "title": "국민 만족도",
+  "infoButton": "국민 만족도 통계 정보",
+  "civilSatisfaction": "국민 만족도:",
+  "statisticsTab": "통계",
+  "increaseTab": "만족도 높이기",
+  "sectors": {
+    "tax": "세금",
+    "goodsPrices": "생필품 가격",
+    "foodProduction": "식량 생산",
+    "electricityProduction": "전력 생산",
+    "housing": "주거 및 정착지",
+    "publicServices": "공공 서비스 및 시설",
+    "doctrine": "국가 개방성 정책",
+    "economicPolicy": "경제 정책 및 체제",
+    "subsidies": "보조금 배정 및 정책"
+  },
+  "info": {
+    "title": "국민 만족도 통계 정보",
+    "description": "만족도 점수는 세금, 물가, 식량, 공공 서비스 등의 부문별 지표와 전반적인 상황을 요약합니다. 통계 탭에서 점수를 확인하고, 관련 부문을 열어 영향을 미치는 정책을 살펴보세요."
+  },
+  "rankingModal": {
+    "title": "대통령 지지도",
+    "subtitle": "지지도 변동 요인 상세",
+    "currentScore": "현재 점수",
+    "calculatedDecay": "계산된 감소량",
+    "counterPerMonth": "월 {value} 카운터",
+    "normalEstimate": "일반 추정치: 만족도 {satisfaction}, 개방성 {openness}, 낮은 점수의 부문 {lowSectors}개 및 문화 보너스. 카운터, 진행 중인 위기, 공공 서비스 부족 압력은 포함되지 않습니다.",
+    "allDirectSources": "직접 감소 요인 전체",
+    "decayFactorsTitle": "감소 요인 및 구현 참고 사항",
+    "satisfactionMultiplierLabel": "만족도 배율:",
+    "satisfactionMultiplierText": "25: 0.10 · 40: 0.30 · 65: 0.60 · 80: 0.85 · 80 초과: 1.00",
+    "currentDirectionLabel": "현재 영향:",
+    "currentDirectionText": "낮은 만족도, 부문 점수, 개방성 및 문화 보너스는 배율을 낮춰 감소 속도를 늦춥니다. 부문별 페널티는 계속 적용됩니다.",
+    "crisisLabel": "30일 위기:",
+    "crisisText": "진행 중인 재난이나 질병 발생은 이미 거부된 사건을 포함해 배율을 1.00으로 고정합니다.",
+    "oldSaveLabel": "이전 저장 데이터:",
+    "oldSaveText": "이전 기준값이 배율로 읽혀 카운터 진행에 영향을 줄 수 있습니다.",
+    "distinguishableImpactsTitle": "구분해야 할 영향",
+    "distinguishableImpactsP1": "전력 페널티 13점이 알림에 표시되지만, 적용 함수는 아직 연결되지 않았습니다. 만족도나 부문 점수를 통한 간접 영향은 여전히 발생할 수 있습니다.",
+    "distinguishableImpactsP2": "외교 평판과 지지도는 별개입니다. 만족도가 낮아져도 지지도가 직접 감소하지는 않습니다.",
+    "rangeNote": "점수 범위: 0~100. 점수가 1이면 쿠데타가 발생할 수 있습니다. 보너스: 시위 요구 수용 +10, 재난·질병 대응 +5, 경찰 대응 +2.",
+    "penalties": [
+      {
+        "title": "시간 경과에 따른 자동 감소",
+        "amount": "정수 카운터 1당 1점 감소",
+        "detail": "카운터는 배율에 따라 매월 증가합니다. 여러 달이 한꺼번에 반영되면 점수가 여러 점 감소할 수 있습니다."
+      },
+      {
+        "title": "만족도 저조 부문",
+        "amount": "부문당 2점, 6개월마다 (최대 10점)",
+        "detail": "9개 부문의 기준은 25 미만입니다: 세금, 물가, 식량, 전력, 주거, 공공 서비스, 보건, 법률, 개방성. 공공 서비스(11), 보건(12), 법률(5)의 초기 점수는 이미 기준보다 낮습니다."
+      },
+      {
+        "title": "미해결 시위",
+        "amount": "시뮬레이션 날짜 기준 시위 1건당 1점",
+        "detail": "시위가 진행 중이거나 무시되었거나 상태가 지정되지 않은 동안 적용됩니다. 해결된 시위나 폭동에는 적용되지 않습니다."
+      },
+      {
+        "title": "경찰력을 동원한 시위 해산",
+        "amount": "2 / 5 / 5 / 10 / 20점; 5점 추가 가능",
+        "detail": "수단 순서: 물대포, 최루가스, 통행금지, 기동대, 군대. 폭동을 유발하는 해산 실패 시 5점이 추가됩니다."
+      },
+      {
+        "title": "재난 또는 질병 지원 거부",
+        "amount": "거부 1회당 4점",
+        "detail": "자연재해 또는 질병 알림의 지원을 거부하거나 무시하면 적용됩니다."
+      },
+      {
+        "title": "대응 없이 종료된 재난 또는 질병",
+        "amount": "사건 1건당 1점",
+        "detail": "대응이나 거부 기록 없이 사건이 종료될 때 한 번 적용됩니다."
+      }
+    ]
+  }
+}

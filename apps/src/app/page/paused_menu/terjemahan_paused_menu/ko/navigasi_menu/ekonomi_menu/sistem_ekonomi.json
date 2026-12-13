@@ -1,0 +1,180 @@
+{
+  "title": "경제정책과 제도",
+  "infoButton": "경제정책 및 제도정보",
+  "ariaLabel": "경제정책 및 제도 부문",
+  "monthUnit": "개월",
+  "yearUnit": "연령",
+  "tabs": {
+    "spectrum": "시스템 스펙트럼",
+    "policies": "정책 카드",
+    "ownership": "생산 소유권"
+  },
+  "satisfaction": "국민만족도(경제정책)",
+  "info": {
+    "title": "경제정책 및 제도정보",
+    "description": "경제 시스템 스펙트럼을 설정하고, 부문 정책을 선택하고, 생산 부문의 소유권 또는 국유화 수준을 조정합니다. "
+  },
+  "spectrum": {
+    "populationImpact": "인구 영향",
+    "policyScore": "정책 점수: {score}/100",
+    "category": "카테고리: {category}",
+    "centralizedScale": "0% 중앙 계획",
+    "freeMarketScale": "100% 무료 시장",
+    "netPopulationImpact": "순 인구 영향",
+    "gdpGrowthBonus": "국내총생산 성장 보너스",
+    "categories": {
+      "centralized": "중앙 집중식",
+      "mixed": "혼합",
+      "freeMarket": "자유시장"
+    },
+    "presets": {
+      "command": "절대 명령",
+      "socialism": "사회주의",
+      "mixed": "혼합",
+      "regulatedMarket": "규제 시장",
+      "laissezFaire": "자유방임"
+    },
+    "systems": {
+      "command": {
+        "title": "지휘경제",
+        "description": "정부는 가격, 생산 할당량, 자원 배분을 완전히 통제합니다. "
+      },
+      "marketSocialism": {
+        "title": "시장 사회주의",
+        "description": "국가는 엄격한 규제를 통해 핵심 부문을 통제하는 반면, 중소기업은 수익 제한 하에 운영될 수 있습니다."
+      },
+      "mixed": {
+        "title": "혼합 경제",
+        "description": "정부 규제와 민간 시장 자유 사이의 균형. "
+      },
+      "regulatedMarket": {
+        "title": "규제 시장",
+        "description": "민간 시장이 경제 성장을 주도합니다. "
+      },
+      "laissezFaire": {
+        "title": "자유방임주의 / 자유시장 자본주의",
+        "description": "완전한 규제 철폐와 무제한적인 시장 자유. "
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "필수품 가격 통제",
+      "optionA": {
+        "label": "가격 상한선 / 주 가격 제한",
+        "effect": "가격은 안정적으로 유지되지만 부족 위험이 증가합니다."
+      },
+      "optionB": {
+        "label": "무제한 시장 가격",
+        "effect": "상품은 여전히 ​​널리 이용 가능하지만 갑작스러운 인플레이션 급증 가능성이 더 높습니다."
+      }
+    },
+    "strategic_ownership": {
+      "name": "전략적 산업 소유권",
+      "optionA": {
+        "label": "국영 독점/국유화",
+        "effect": "국고수입은 늘지만 운영효율은 떨어진다."
+      },
+      "optionB": {
+        "label": "민영화 및 민간투자",
+        "effect": "혁신과 효율성은 빠르게 성장하지만 국가 로열티는 더 낮습니다."
+      }
+    },
+    "trade_policy": {
+      "name": "대외 무역 규정",
+      "optionA": {
+        "label": "엄격한 보호주의",
+        "effect": "국내 산업은 보호되지만 소비자 선택은 제한됩니다."
+      },
+      "optionB": {
+        "label": "자유 무역",
+        "effect": "수출과 수입은 빠르게 증가하지만 국내 산업은 더욱 치열한 경쟁에 직면해 있습니다."
+      }
+    },
+    "labor_regulation": {
+      "name": "노동 및 최저 임금 정책",
+      "optionA": {
+        "label": "높은 최저 임금 및 강력한 보호",
+        "effect": "근로자 복지는 향상되지만 외국인 투자 매력은 떨어진다."
+      },
+      "optionB": {
+        "label": "유연한 근무 및 공개 계약",
+        "effect": "고용은 증가하지만 사회적 불평등의 위험은 증가합니다."
+      }
+    },
+    "land_property_rights": {
+      "name": "토지 및 재산권",
+      "optionA": {
+        "label": "국가 소유권 및 공동 사용권",
+        "effect": "국가는 토지와 주택을 소유합니다. "
+      },
+      "optionB": {
+        "label": "절대적인 사유재산권",
+        "effect": "토지와 재산은 자유롭게 사고팔 수 있습니다."
+      }
+    },
+    "labor_unions_rights": {
+      "name": "노동조합 권리와 경영권",
+      "optionA": {
+        "label": "주 노동조합 및 노동자 평의회",
+        "effect": "노동조합은 국가 기관이 됩니다. "
+      },
+      "optionB": {
+        "label": "자유 노동 시장",
+        "effect": "민간경영이 주도한다. "
+      }
+    },
+    "monetary_banking": {
+      "name": "통화 및 은행 정책",
+      "optionA": {
+        "label": "단일 중앙은행 및 외환 통제",
+        "effect": "국가는 은행과 외환을 통제하고 자본유출을 제한한다."
+      },
+      "optionB": {
+        "label": "프라이빗 뱅킹 및 무료 자본 흐름",
+        "effect": "무제한의 자본 흐름을 갖춘 경쟁력 있는 프라이빗 뱅킹이 들어오고 나가고 있습니다."
+      }
+    }
+  },
+  "ownership": {
+    "level": "수준",
+    "stateShare": "상태 점유율: {percent}%",
+    "calculatingElectricity": "예상 전력 과잉 계산 중...",
+    "electricityEstimate": "예상되는 잉여 전력 판매 수익: {surplus}메가와트 × {price} NEO × {percent}% = {amount} NEO. ",
+    "errors": {
+      "noMetadata": "발전소 메타데이터를 사용할 수 없습니다. ",
+      "loadFailed": "발전소 메타데이터를 로드하지 못했습니다."
+    },
+    "sectors": {
+      "electricity": "전기",
+      "mineralsEnergy": "광물 및 에너지",
+      "manufacturing": "조작",
+      "livestock": "가축",
+      "agriculture": "농업",
+      "fisheries": "수산업",
+      "foodProcessing": "식품 가공"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "자유시장",
+        "description": "민간 부문이 산업을 관리합니다. "
+      },
+      "strictRegulation": {
+        "name": "엄격한 규제",
+        "description": "국가는 가격과 할당량을 규제하는 반면 민간 부문은 여전히 ​​지배적입니다."
+      },
+      "mixed": {
+        "name": "혼합 경제",
+        "description": "국가는 다수의 지분을 보유하고 민간 사업자를 감독합니다."
+      },
+      "stateDominance": {
+        "name": "국가 지배력",
+        "description": "국가는 거의 모든 생산 자산을 통제합니다."
+      },
+      "fullNationalization": {
+        "name": "완전 국유화",
+        "description": "모든 생산 자산은 국가에서 관리합니다."
+      }
+    }
+  }
+}

@@ -19,7 +19,6 @@ export default function ResolusiPBBNotificationCard({
  const { t } = useLanguage();
  const score = notification.relationScore;
  const isNoTarget = notification.resolutionType === 'war_ban'
- || notification.resolutionType === 'production_ban'
  || isGlobalCountryTarget(notification.targetCountry);
  const resolutionTitle = t(`side_inbox.geopolitics.resolutionTypes.${notification.resolutionType}`);
  const displayTarget = notification.resolutionType === 'production_ban'

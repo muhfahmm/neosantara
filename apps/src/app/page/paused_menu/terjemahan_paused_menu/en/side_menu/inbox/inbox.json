@@ -3,11 +3,11 @@
     "securityCouncilElection": {
       "sender": "Secretariat of the United Nations General Assembly",
       "nominationTitle": " UNSC NON-PERMANENT MEMBER NOMINATIONS OPEN",
-      "nominationMessage": "Nominations to elect 5 of the 10 non-permanent members of the UN Security Council for {year} are open. Nominations run from June 114 at UN Headquarters in New York.",
+      "nominationMessage": "Nominations are open to elect 5 of the 10 non-permanent members of the UN Security Council for {year}. Nominations run from June 1–14 at UN Headquarters in New York.",
       "campaignTitle": "UN SECURITY COUNCIL ELECTION CAMPAIGN BEGINS",
-      "campaignMessage": "Diplomatic campaigning for the {year} election runs from June 1524. Voting begins on June 25.",
+      "campaignMessage": "Diplomatic campaigning for the {year} election runs from June 15–24. Voting begins on June 25.",
       "votingTitle": " UN SECURITY COUNCIL ELECTION VOTING BEGINS",
-      "votingMessage": "The UN General Assembly begins voting to elect 5 non-permanent Security Council members for {year}. Voting runs from June 2530.",
+      "votingMessage": "The UN General Assembly begins voting to elect 5 non-permanent Security Council members for {year}. Voting runs from June 25–29.",
       "resultsTitle": " UN SECURITY COUNCIL ELECTION RESULTS",
       "resultsMessage": "Results of the {year} UN Security Council election: {winners}. The elected members will serve from January 1, {startYear} through December 31, {endYear}.",
       "noResults": "results unavailable"
@@ -113,10 +113,10 @@
     "disaster": "Disaster",
     "epidemic": "Epidemic"
   },
-  "nonAggressionOfferTitle": " Non-Aggression Pact Offer: {partner}",
+  "nonAggressionOfferTitle": "Non-Aggression Pact Offer: {partner}",
   "nonAggressionRecipient": "President",
   "nonAggressionSender": "Ministry of Foreign Affairs & Diplomacy of {partner}",
-  "nonAggressionMessage": "President of {user}, the government of {partner} officially proposes a bilateral Non-Aggression Pact. Both nations pledge to maintain peace, refrain from military aggression, and safeguard border stability. Do you agree to ratify this treaty?",
+  "nonAggressionMessage": "The government of {partner} has formally proposed a bilateral Non-Aggression Pact. Both nations pledge to preserve peace, refrain from military aggression, and maintain border stability. Do you agree to sign the pact?",
   "diplomacyPeaceBadge": "Diplomacy & Peace",
   "senderPrefix": "Sender: {sender} | Date: {date}",
   "economicChangeLabels": {
@@ -133,8 +133,8 @@
   "acceptPact": "Ratify Non-Aggression Pact",
   "pactRejected": "NON-AGGRESSION PACT WITH {partner} REJECTED",
   "pactAccepted": "NON-AGGRESSION PACT WITH {partner} RATIFIED",
-  "pbbSecurityCouncilTitle": " UN SECURITY COUNCIL: {proposer} {target}",
-  "pbbSecurityCouncilSender": "Supreme UN Security Council",
+  "pbbSecurityCouncilTitle": "UN SECURITY COUNCIL: {proposer} → {target}",
+  "pbbSecurityCouncilSender": "UN Security Council",
   "pbbSecurityCouncilEmergency": "UN SECURITY COUNCIL EMERGENCY! {proposer} has officially submitted draft resolution for Critical Operation \"{actionTitle}\" against {target} for {duration} due to critical relations (Score: {score}/100). Effect: {actionDesc}. Security Council vote will be held shortly!",
   "pbbActions": {
     "military": {
@@ -215,7 +215,7 @@
     "researchContract": "Research Contract Proposal: {partner}",
     "hubunganPanas": "Escalating Diplomatic Tensions: {partner}",
     "resolusiPBB": "UN Resolution: {title}",
-    "keamananPBB": "UN Security Council: {proposer} {target}",
+    "keamananPBB": "UN Security Council: {proposer} → {target}",
     "bencana": "Natural Disaster: {name} in {province}",
     "wabah": "Disease Epidemic: {name} in {province}",
     "listrik": "Energy Crisis: Electrical Deficit",
@@ -475,6 +475,7 @@
     "closedSub": "Closed Market Regulations",
     "closedAlertTitle": "Closed Economic System / Centrally Planned",
     "closedAlertDesc": "Partner nation ({partner}) rejected or cancelled the trade offer because your domestic market enforces absolute state control.",
+    "highCentralizationDesc": "The average centralization of your economic sectors exceeds the limit for international trade.",
     "indicatorsTitle": "Market Centralization Indicators",
     "scoreCentralization": "Centralization Score",
     "nationalization": "Nationalization",

@@ -1566,9 +1566,9 @@ export default function MissionModals({
   const handleClaim = (cardId: string, title: string) => {
     const result = claimMissionReward(cardId, countryDetail, setCountryDetail);
     if (!result.claimed) return;
-    let rewardText = `+${result.diamond} Gems`;
+    let rewardText = `+${result.diamond} ${t('side_shop.gemUnit')}`;
     if (result.xp) {
-      rewardText += ` & +${result.xp} XP`;
+      rewardText += ` & +${result.xp} ${t('side_misi.xpUnit')}`;
     }
     if (result.neo) {
       rewardText += ` & +${result.neo.toLocaleString('id-ID', { maximumFractionDigits: 2 })} NEO`;
@@ -1667,7 +1667,7 @@ export default function MissionModals({
                     </span>
                   )}
                   <span className="text-[10px] text-root-subtle font-semibold uppercase tracking-wider">
-                    {t('side_misi.expTotal')}: <span className="text-amber-400 font-black">Ex {totalExp}</span>
+                    {t('side_misi.expTotal')}: <span className="text-amber-400 font-black">{totalExp} {t('side_misi.xpUnit')}</span>
                   </span>
                 </div>
               }
@@ -1762,8 +1762,8 @@ export default function MissionModals({
                           <p className="mt-1 text-[10px] font-semibold text-root-body">
                             {badges.neo !== undefined && `${badges.neo.toLocaleString('id-ID')} NEO`}
                             {badges.sda && ` · ${badges.sda.amount.toLocaleString('id-ID')} ${t(`side_reward.items.${badges.sda.productKey}`) || formatProductionProductName(badges.sda.productKey)}`}
-                            {` · ${badges.diamond} {t('side_shop.gemUnit')}`}
-                            {` · +${badges.xp} XP`}
+                            {` · ${badges.diamond} ${t('side_shop.gemUnit')}`}
+                            {` · +${badges.xp} ${t('side_misi.xpUnit')}`}
                           </p>
                         </div>
                         <button
@@ -1862,7 +1862,7 @@ export default function MissionModals({
 
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-400/40 text-root-body font-black text-[10px]">
                           <Sparkles className="h-3 w-3 text-purple-300" />
-                          +{badges.xp} XP
+                          +{badges.xp} {t('side_misi.xpUnit')}
                         </span>
                       </div>
                     </div>

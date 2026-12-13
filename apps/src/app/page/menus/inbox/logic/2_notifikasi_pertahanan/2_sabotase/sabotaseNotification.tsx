@@ -26,9 +26,7 @@ export default function SabotaseNotificationCard({ notification, onAccept, onRej
  rantai_pasok: 'side_inbox.dynamicNotifications.sabotage.targetOptions.foodProduction',
  manufaktur: 'side_inbox.dynamicNotifications.sabotage.targetOptions.manufacturing',
  };
- const effectText = notification.effectTextKey
- ? getInboxNotificationEffectText(notification, t)
- : notification.effectText || '';
+ const effectText = getInboxNotificationEffectText(notification, t);
  const operationTargetId = normalizeSabotaseTargetId(notification.operationTarget);
  const operationTargetKey = notification.operationTargetKey
  ?? (operationTargetId ? targetKeys[operationTargetId] : undefined);

@@ -4,6 +4,7 @@ import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModa
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import NotebookModalWrapper from '@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 interface IdeologyResultModalProps {
   targetCountry: string;
@@ -20,7 +21,7 @@ export default function IdeologyResultModal({
   message,
   onClose
 }: IdeologyResultModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const ResultIcon = succeeded ? CheckCircle2 : XCircle;
   const resultColor = succeeded ? 'text-root-accent' : 'text-red-400';
 
@@ -51,7 +52,7 @@ export default function IdeologyResultModal({
             {t('detail_negara_ai.province.ideologyLabel')} {succeeded ? t('detail_negara_ai.province.succeeded') : t('detail_negara_ai.province.failed')}
           </h3>
           <p className="mb-4 text-sm text-[#B7D5CD]">
-            {t('detail_negara_ai.province.ideologyResultFor')} <strong>{targetCountry}</strong>.
+            {t('detail_negara_ai.province.ideologyResultFor')} <strong>{getLocalizedCountryName(targetCountry, language)}</strong>.
           </p>
           <div className="mb-5 rounded-xl border border-white/10 bg-black/20 p-4">
             <p className="text-xs font-bold uppercase tracking-wider text-[#B7D5CD]">{t('detail_negara_ai.province.successChance')}</p>

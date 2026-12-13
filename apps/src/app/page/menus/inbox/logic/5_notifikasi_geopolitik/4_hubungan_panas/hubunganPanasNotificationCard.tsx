@@ -2,8 +2,7 @@ import React from 'react';
 import { AlertOctagon, Check, ArrowRight } from 'lucide-react';
 import { HubunganPanasNotification } from './hubunganPanasLogic';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
-import { getInboxNotificationMessage, getInboxNotificationSender } from '../../notificationMessage';
-import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import { getInboxNotificationMessage, getInboxNotificationSender, getInboxNotificationTitle } from '../../notificationMessage';
 
 interface HubunganPanasNotificationCardProps {
  notification: HubunganPanasNotification;
@@ -17,8 +16,6 @@ export default function HubunganPanasNotificationCard({
  onRedirect
 }: HubunganPanasNotificationCardProps) {
  const { t } = useLanguage();
- const partner = getLocalizedCountryName(notification.partnerCountry || 'Mitra');
-
  return (
  <div className="border-l-4 bg-orange-950/40 border-orange-500 p-4 sm:p-5 rounded-r-2xl shadow-lg flex gap-4 items-start select-none relative overflow-hidden transition-all border border-orange-500/20">
  <div className="w-11 h-11 rounded-xl bg-orange-500/20 border border-orange-500/40 text-orange-400 flex items-center justify-center shrink-0 shadow-inner">
@@ -28,7 +25,7 @@ export default function HubunganPanasNotificationCard({
  <div className="flex-1 space-y-2">
  <div className="flex flex-wrap items-center justify-between gap-2">
  <h4 className="text-sm font-black text-white uppercase tracking-wide leading-tight">
- {t('side_inbox.geopolitics.hotRelationTitle', { partner }) }
+ {getInboxNotificationTitle(notification, t)}
  </h4>
  <span className="text-[10px] font-bold text-orange-300 bg-orange-900/60 px-2.5 py-0.5 rounded-full border border-orange-500/40 uppercase tracking-wider">
  {t('side_inbox.geopolitics.hotRelationBadge')}

@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "점령한 영토",
+    "infoTitle": "점령한 영토",
+    "infoDescription": "완전히 합병된 국가와 별도로 장악한 도시를 모두 표시합니다. 지도상의 지배 변화에 따라 데이터가 갱신됩니다.",
+    "emptyTitle": "점령한 영토 없음",
+    "emptyDescription": "{country}이(가) 장악한 영토와 도시는 여기에 표시됩니다.",
+    "countryFallback": "국가"
+  },
+  "summary": {
+    "description": "{country}의 지배 하에 있는 영토",
+    "annexedCountries": "합병된 국가: {count}",
+    "capturedCities": "점령한 도시: {count}"
+  },
+  "territory": {
+    "fullAnnexation": "완전 합병",
+    "capturedCityCount": "점령 도시 {count}개",
+    "showCities": "도시 보기 ({count})"
+  }
+}

@@ -1,0 +1,1671 @@
+{
+  "notificationMessages": {
+    "securityCouncilElection": {
+      "sender": "유엔 총회 사무국",
+      "nominationTitle": "유엔 안전보장이사회 비상임이사국 후보 등록 시작",
+      "nominationMessage": "{year}년 유엔 안전보장이사회 비상임이사국 10개국 후보 등록이 시작되었습니다. 이 가운데 5개국을 선출하며, 후보 등록은 뉴욕 유엔 본부에서 6월 1일부터 14일까지 진행됩니다.",
+      "campaignTitle": "유엔 안전보장이사회 선거 유세 시작",
+      "campaignMessage": "{year}년 선거 후보들의 외교 유세가 6월 15일부터 24일까지 진행됩니다. 투표는 6월 25일에 시작됩니다.",
+      "votingTitle": "유엔 안전보장이사회 비상임이사국 투표 시작",
+      "votingMessage": "유엔 총회가 {year}년 안전보장이사회 비상임이사국 5개국을 선출하기 위한 투표를 시작했습니다. 투표는 6월 25일부터 29일까지 진행됩니다.",
+      "resultsTitle": "유엔 안전보장이사회 비상임이사국 선거 결과",
+      "resultsMessage": "{year}년 유엔 안전보장이사회 선거 결과: {winners}. 선출된 회원국의 임기는 {startYear}년 1월 1일부터 {endYear}년 12월 31일까지입니다.",
+      "noResults": "아직 결과가 나오지 않았습니다"
+    },
+    "ratings": {
+      "satisfaction": "대통령에게 신고하세요! 국민 만족도 지수가 {value}/100로 떨어졌습니다. 여러 지방에서 불만이 퍼지기 시작했습니다. 계속해서 10 아래로 떨어지면 대규모 시위 물결이 불가피하고 국가의 안정이 위협받을 것입니다! 즉각 문화축제를 열거나 생필품 세율을 인하해 달라.",
+      "ranking": "대통령님, 국민의 신뢰도(귀하의 평가)가 {value}/100로 떨어졌습니다. 국회도 이런 부정적인 흐름을 눈치채기 시작했고 야당의 탄핵 소문이 들리기 시작했다. 순위가 계속해서 10 미만으로 떨어지면 퇴출될 위험이 있습니다! 즉각 국민의 염원을 실현하고, 물가를 안정시키며, 국민의 복지를 지켜주십시오.",
+      "welfare": "대통령은 국민복지지수가 {value}/100으로 하락했다고 보고했습니다. 교육, 의료 서비스, 공공 기반 시설 등 기본 시설이 부족해 삶의 질이 크게 저하되기 시작했습니다. 점수가 10 이하로 계속 떨어지면 심각한 인도주의적 위기가 닥칠 수 있습니다. 즉시 학교, 병원, 공공시설을 건설하거나 직접 현금 지원 프로그램을 시행하세요."
+    },
+    "rebellion": "대통령에게 신고하세요! {country}에서는 급진적인 시위와 무장 분리주의 운동의 물결이 일어났습니다. 반란군은 중앙정부에 정치적 지위 변화를 요구한다!",
+    "alliedAidRequest": "{target}이(가) 갑자기 군대 {attacker}의 공격을 받았습니다. 상호방위동맹조약에 따라 동맹국은 영토 주권을 방어하기 위해 군사 지원을 요청합니다.",
+    "diserang": {
+      "threat": "보고하라 사령관! 이웃나라 {enemy}가 국경지대 인근에서 기갑사단을 동원하고 있는 것이 포착됐다. 총격은 없었지만 공개적인 도발이었습니다.",
+      "borderAttack": "군사 경보! {enemy} 군대가 ​​우리의 주요 국경 초소를 공격하고 있습니다! 최전선에서는 총격과 포병이 격렬했습니다.",
+      "warDeclaration": "큰 갈등! {enemy} 정부는 우리나라에 대한 완전한 전쟁 선포를 공식적으로 선언합니다! 그들의 전투 함대는 빠르게 움직였습니다.",
+      "invasion": "대규모 군사 침공! {enemy} 연합군은 우리 지방 영토를 점령하고 합병하기 위해 지상 및 공중 침공 작전을 시작했습니다!",
+      "invasionWithoutTerritories": "대규모 군사 침공! {enemy} 연합군은 우리 국방을 관통하기 위해 지상 및 공중 침공 작전을 시작했습니다. 현재 우리는 점령할 수 있는 합병 영토가 없습니다."
+    },
+    "icbm": {
+      "incomingAlert": "최고 단계 긴급 경보! 국방 레이더가 {launcher}에서 {target} 방향으로 발사된 핵탄두 탑재 대륙간 탄도 미사일을 감지했습니다. 충돌까지 몇 분 남지 않은 것으로 추정됩니다!",
+      "programStarted": "대통령에게 신고하세요! 비밀 국가 핵 프로그램 개발 프로젝트({country})가 {startDate}에 공식적으로 시작되었습니다. 우라늄 농축 시설, 연구용 원자로 및 전략적 지원 시설이 건설되고 있습니다. {endDate}에 완료될 것으로 예상됩니다.",
+      "programCompleted": "국가 전략 뉴스! 국가 핵 시설 건설이 완료되었습니다! {country}는 이제 공식적인 핵보유국입니다. 대륙간 탄도 미사일 조립 및 핵전쟁 작전 기능이 활성화되었습니다!",
+      "testReport": "세계 정보 보고서: {tester}가 {target}을 향해 핵탄두 탑재 대륙간 탄도 미사일 시험 발사를 실시했습니다. 지진 센서와 감시 위성이 시험장에서 강력한 폭발 진동을 기록했습니다!"
+    },
+    "resolution": {
+      "cardTitle": "유엔 결의안: {resolutionType} — 제안국: {proposer}",
+      "worldWarBan": "유엔 외교 소식: {proposer}가 {duration} 동안 전 세계에 전쟁 금지 결의안을 공식 제안했습니다. 결의안이 통과되면 해당 기간 동안 지정된 국가를 공격할 수 없습니다. 유엔 총회 표결이 곧 진행됩니다.",
+      "worldProductionBan": "유엔 외교 소식: {proposer}가 {duration} 동안 전 세계의 {product} 생산 금지 결의안을 공식 제안했습니다. 결의안이 통과되면 해당 기간 동안 해당 품목의 생산이 중단됩니다. 유엔 총회 표결이 곧 진행됩니다.",
+      "targeted": {
+        "arms_embargo": "유엔 외교 소식: {proposer}가 양국 관계 악화(관계 점수: {score}/100)를 이유로 {target}에 대한 무기 금수 결의안을 {duration} 동안 적용하도록 공식 제안했습니다. 결의안이 통과되면 해당 기간 동안 무기 거래가 금지됩니다. 유엔 총회 표결이 곧 진행됩니다.",
+        "economic_embargo": "유엔 외교 소식: {proposer}가 양국 관계 악화(관계 점수: {score}/100)를 이유로 {target}에 대한 경제 제재 결의안을 {duration} 동안 적용하도록 공식 제안했습니다. 결의안이 통과되면 해당 기간 동안 공장과 광산 생산량 및 국가 수입이 60% 감소합니다. 유엔 총회 표결이 곧 진행됩니다.",
+        "military_invasion": "유엔 외교 소식: {proposer}가 양국 관계 악화(관계 점수: {score}/100)를 이유로 {target}에 대한 군사 개입 결의안을 {duration} 동안 적용하도록 공식 제안했습니다. 결의안이 통과되면 다른 국가의 비난 없이 해당 국가를 침공할 수 있습니다. 유엔 총회 표결이 곧 진행됩니다.",
+        "production_ban": "유엔 외교 소식: {proposer}가 양국 관계 악화(관계 점수: {score}/100)를 이유로 {target}의 {product} 생산 금지 결의안을 {duration} 동안 적용하도록 공식 제안했습니다. 결의안이 통과되면 해당 기간 동안 해당 품목의 생산이 중단됩니다. 유엔 총회 표결이 곧 진행됩니다."
+      }
+    }
+  },
+  "title": "받은 편지함 및 알림",
+  "menuButtonLabel": "받은 편지함 — 메시지 및 알림",
+  "empty": "메시지 없음",
+  "tabAll": "모두",
+  "tabUnread": "읽지 않음",
+  "tabImportant": "중요",
+  "markRead": "마크 리드",
+  "deleteAll": "모두 삭제",
+  "messageStatus": "{total} 메시지({unread} 읽지 않음)",
+  "clearAll": "모든 메시지 삭제",
+  "selectToView": "세부정보를 보려면 왼쪽에서 메시지를 선택하세요.",
+  "senderLabel": "보낸 사람",
+  "timeLabel": "시간",
+  "government": "정부",
+  "types": {
+    "kepuasan": "국민만족",
+    "peringkat": "등급 및 보안",
+    "kesejahteraan": "복지",
+    "spionase": "정보 및 간첩 작전",
+    "sabotase": "시설 파괴",
+    "diserang": "군사공격",
+    "pemberontakan": "분리주의 반란",
+    "icbm": "탄도미사일 발사",
+    "perdagangan": "양자 무역",
+    "geopolitik": "지정학 및 외교",
+    "bencana": "재해 및 긴급 상황",
+    "ekonomi": "경제 및 화폐",
+    "kebutuhan_pokok": "시민의 기본적 요구"
+  },
+  "offerMessages": {
+    "embassy": "{user} 대통령님, 인사드립니다. {partner} 정부가 외교 관계와 양국 간 협력을 강화하기 위해 귀국 수도에 대사관을 설치해 달라고 공식 요청했습니다. 이 요청을 수락하시겠습니까?",
+    "embassySender": "{partner} 외교부",
+    "defenseAlliance": "{user} 대통령님, {partner} 정부가 상호방위조약을 제안했습니다. 양국은 외국의 침략을 받을 경우 군사 지원을 제공하고 전략 정보를 공유하기로 약속합니다. 조약을 비준하시겠습니까?",
+    "defenseAllianceSender": "{partner} 안보·국방위원회",
+    "researchContract": "{user} 대통령님, {partner}의 국가연구컨소시엄이 공동 연구개발 계약을 제안했습니다. 양국은 전략 기술 분야의 지식을 공유하고 연구 속도를 25% 높이게 됩니다. 이 계약을 수락하시겠습니까?",
+    "researchContractSender": "{partner} 과학기술연구부",
+    "tradeRelation": "{user} 대통령, 정부 {partner}은 전략적 파트너십을 확대하고 양자 무역로를 개방할 계획입니다. 이 협정은 독점 수출입 상품 접근과 특별 관세 인센티브를 제공합니다. 비준하는 데 동의하십니까?",
+    "tradeRelationSender": "외교통상부 {partner}"
+  },
+  "ratingWarning": {
+    "title": "조기경보: 국민 만족도가 하락하고 있습니다!",
+    "sender": "내무부",
+    "launchFestival": "소셜 페스티벌 시작",
+    "increaseSatisfaction": "만족도 향상",
+    "rankingTitle": "조기 경고: 대중의 신뢰가 하락하고 있습니다!",
+    "rankingSender": "대통령비서실장",
+    "welfareTitle": "조기경보: 공공복지 위기!",
+    "welfareSender": "인간개발문화부 조정부",
+    "demonstratorsDispersed": "군중이 해산되었습니다",
+    "disperseDemonstration": "군중을 분산시키다"
+  },
+  "actions": {
+    "accept": "수락",
+    "reject": "거부",
+    "confirm": "확인",
+    "review": "검토",
+    "crackdown": "결정적인 행동",
+    "dismiss": "알림 닫기"
+  },
+  "toastTitle": "새 메시지 수신",
+  "openInbox": "받은편지함 열기({count})",
+  "defaultSender": "정부",
+  "fallbacks": {
+    "partner": "파트너",
+    "target": "대상",
+    "region": "지역",
+    "disaster": "재해",
+    "epidemic": "전염병"
+  },
+  "nonAggressionOfferTitle": "불가침 조약 제안: {partner}",
+  "nonAggressionRecipient": "대통령",
+  "nonAggressionSender": "{partner} 외교부",
+  "nonAggressionMessage": "{partner} 정부가 양국의 평화와 국경 안정을 지키기 위한 불가침 조약을 공식 제안했습니다. 이 조약에 서명하시겠습니까?",
+  "diplomacyPeaceBadge": "외교와 평화",
+  "senderPrefix": "보낸 사람: {sender} | 날짜: {date}",
+  "economicChangeLabels": {
+    "taxIncrease": "세금 인상",
+    "taxDecrease": "세금 인하",
+    "priceIncrease": "가격 상승",
+    "priceDecrease": "가격 하락",
+    "taxLabel": "세금 유형",
+    "commodityLabel": "상품",
+    "changeLabel": "변경"
+  },
+  "relation": "관계 점수",
+  "rejectPact": "조약을 거부하다",
+  "acceptPact": "불가침 조약 비준",
+  "pactRejected": "{partner}와의 불가침 조약 제안이 거부되었습니다",
+  "pactAccepted": "{partner}와의 불가침 조약이 공식 발효되었습니다",
+  "pbbSecurityCouncilTitle": "유엔 안전보장이사회: {proposer} → {target}",
+  "pbbSecurityCouncilSender": "유엔 안전보장이사회",
+  "pbbSecurityCouncilEmergency": "유엔 안전보장이사회 긴급 제안: {proposer}가 심각한 외교 갈등으로 인해 {target}에 대한 핵심 작전 \"{actionTitle}\"의 결의안 초안을 공식 제출했습니다. 결의안은 {duration} 동안 적용됩니다(관계 점수: {score}/100). 제안 효과: {actionDesc}. 곧 안전보장이사회 표결이 진행됩니다!",
+  "pbbActions": {
+    "military": {
+      "title": "군사 침공",
+      "desc": "모든 국가의 연합군이 지정된 국가를 공격합니다."
+    },
+    "economic": {
+      "title": "경제 봉쇄",
+      "desc": "선택한 기간 동안 공장과 광산의 생산량이 50% 감소합니다."
+    },
+    "naval": {
+      "title": "해군 봉쇄",
+      "desc": "선택한 기간 동안 공장과 광산의 생산량이 25% 감소합니다."
+    },
+    "full": {
+      "title": "완전한 봉쇄",
+      "desc": "선택한 기간 동안 해당 국가는 어떤 조약도 체결하거나 무역을 할 수 없습니다."
+    },
+    "treasure": {
+      "title": "물류 지원",
+      "desc": "선택된 국가에 자원 및 물류 지원을 제공합니다."
+    }
+  },
+  "items": {
+    "emas": "골드",
+    "uranium": "우라늄",
+    "batu_bara": "석탄",
+    "minyak_bumi": "석유",
+    "gas_alam": "천연가스",
+    "garam": "소금",
+    "litium": "리튬",
+    "logam_tanah_jarang": "희토류 금속",
+    "bijih_besi": "철광석",
+    "pabrik_semikonduktor": "반도체",
+    "pabrik_mesin": "산업기계",
+    "pabrik_besi": "철강 및 철",
+    "semen_beton": "콘크리트 시멘트",
+    "kayu": "가공목재",
+    "ayam_unggas": "가금류 닭고기",
+    "sapi_perah": "젖소",
+    "sapi_potong": "육우",
+    "domba_kambing": "양과 염소",
+    "padi": "쌀",
+    "gandum": "밀",
+    "jagung": "옥수수",
+    "sayur": "야채",
+    "umbi": "괴경",
+    "kedelai": "콩",
+    "kelapa_sawit": "팜유",
+    "kopi": "커피",
+    "teh": "차",
+    "kakao": "코코아",
+    "tebu": "사탕수수",
+    "karet": "고무",
+    "udang": "새우",
+    "mutiara": "진주",
+    "ikan": "바다 물고기",
+    "air_mineral": "미네랄 워터",
+    "gula": "과립 설탕",
+    "roti": "가공빵",
+    "pengolahan_daging": "가공육",
+    "mie_instan": "인스턴트 국수",
+    "minyak_goreng": "식용유",
+    "susu": "신선한 우유",
+    "beras": "쌀"
+  },
+  "listTitles": {
+    "tradeJual": "시장 수요: {partner} 구매 원함 {product}",
+    "tradeBeli": "거래 제안: {partner}에서 {product} 구매",
+    "tradeRelation": "양자 무역 관계 협정 제안: {partner}",
+    "spionase": "간첩 보고서: {partner}",
+    "sabotase": "인프라 파괴 행위: {partner}",
+    "diserang": "영토에 대한 군사 공격!",
+    "pemberontakan": "{country}의 무장 반란",
+    "icbm": "대륙간 탄도 미사일 발사 기념일!",
+    "embassy": "대사관: {partner}와의 관계",
+    "defenseAlliance": "방위 동맹 조약: {partner}",
+    "researchContract": "연구 계약 제안: {partner}",
+    "hubunganPanas": "외교적 긴장 고조: {partner}",
+    "resolusiPBB": "유엔 결의안: {title}",
+    "keamananPBB": "유엔 안전보장이사회: {proposer} → {target}",
+    "bencana": "자연재해: {province}의 {name}",
+    "wabah": "질병 발병: {province}의 {name}",
+    "listrik": "에너지 위기: 전력 부족",
+    "hunian": "주택 위기: 주택 부족",
+    "pangan": "국가 식량안보 위기",
+    "tempatUmum": "공공시설 및 공공장소의 부족",
+    "populasi": "인구통계학적 및 인구 위기",
+    "pajak": "국세율 변경",
+    "harga": "기본 상품 가격 조정",
+    "subsidi": "국고보조금 정책의 변화",
+    "sistemEkonomi": "경제 시스템 개혁",
+    "demo": "시민시위 및 시위",
+    "ideologi": "국가 이념의 변화",
+    "agama": "공식적인 종교 정책의 결정",
+    "doktrin": "국가 개방 원칙의 변경",
+    "penelitian": "기술 연구의 발전",
+    "kabinet": "캐비닛 구조 점검",
+    "keamanan": "국가안보현황 보고",
+    "bantuanSekutu": "연합군의 군사 지원",
+    "organisasi": "국제기구 회원",
+    "kepuasan": "국민 만족도",
+    "peringkat": "글로벌 영향력 순위",
+    "kesejahteraan": "지역사회복지지수"
+  },
+  "trade": {
+    "defaultPartner": "파트너",
+    "unit": "단위",
+    "jualTitle": "시장 수요: {partner}의 {product} 구매 제안",
+    "jualBadge": "해외 파트너",
+    "jualSender": "경제 대표단 {partner}",
+    "jualMessage": "대통령님, 보고드립니다! 교역 상대국 {partner}에서 {product} 부족이 발생해 우리나라로부터 수입하려 합니다. {quantity}단위의 {product} 구매 계약을 단가 {price} NEO로 제안했습니다(총 수출액: {total} NEO). 국고를 늘릴 좋은 기회입니다!",
+    "exportQty": "수출 수량",
+    "offerPrice": "제안 가격",
+    "totalRevenue": "총 수익",
+    "beliTitle": "거래 제안: {partner}에서 {product} 구매",
+    "beliBadge": "해외 파트너",
+    "beliSender": "무역부 {partner}",
+    "beliMessage": "안녕하세요 대통령님. 우리의 거래 파트너인 {partner}는 우리에게 특별 수출 제안을 제출했습니다. 그들은 {product}의 {quantity} 단위를 {price} NEO/단위(총계: {total} NEO)의 경쟁력 있는 가격으로 판매할 계획입니다. 이 제안은 우리 국가의 산업 요구에 매우 수익성이 높습니다. 이 구매 거래에 동의하시겠습니까?",
+    "buyQty": "수량",
+    "unitPrice": "단가",
+    "totalCost": "총 비용",
+    "reject": "거부",
+    "acceptSell": "승인 및 판매",
+    "acceptBuy": "동의 및 구매",
+    "tradeRelationTitle": "양자 무역관계 협정 제안",
+    "tradeRelationBadge": "무역관계",
+    "tradeRelationSuccess": "{partner}와의 무역 협정이 공식화되었습니다",
+    "signPact": "계약서에 서명하세요"
+  },
+  "defense": {
+    "sabotaseTitle": "인프라 파괴 행위: {partner}",
+    "sabotaseBadge": "방해 공작",
+    "sabotaseSuccess": "파괴 행위 성공",
+    "sabotaseFailed": "방해 행위 좌절",
+    "damageImpact": "피해 영향: {effect}",
+    "facility": "설치: {target}",
+    "evacuated": "사보타주 팀이 대피했습니다",
+    "completed": "파괴 작전 완료",
+    "spionaseTitle": "간첩 활동 보고서: {partner}",
+    "spionaseBadge": "정보 및 간첩 활동",
+    "spionaseSuccess": "임무 성공",
+    "spionaseFailed": "붙잡힌 요원",
+    "spionaseArchived": "정보 보고서가 보관되었습니다.",
+    "agentUpdated": "에이전트 상태가 업데이트되었습니다.",
+    "pemberontakanTitle": "{country}의 무장 반란",
+    "pemberontakanSender": "보안 기관 {country}",
+    "pemberontakanBadge": "지역 반란",
+    "pemberontakanEffect": "분리주의 위험(년/월/일): {risk} | 국가 불안정의 위험",
+    "independenceDeclarationRisk": "독립 선언의 위험",
+    "affectedRegion": "영향을 받는 국가/지역: {province}",
+    "risk": "위험: {risk}",
+    "recoveryCost": "복구 작업 비용: {cost} NEO",
+    "stabilized": "안정성이 성공적으로 복원되었습니다.",
+    "quellRebellion": "반란에 대한 단호한 조치",
+    "diserangTitle": "영토에 대한 군사 공격!",
+    "diserangBadge": "군사 침공",
+    "icbmTitle": "탄도 미사일 발사 경고!",
+    "icbmBadge": "핵 및 탄도 위협",
+    "attackSender": "국군 본부",
+    "attackTitles": {
+      "threat": "국경 위협: 적군 동원",
+      "borderAttack": "국경 공격: 적 대대가 사격을 개시합니다!",
+      "warDeclaration": "적국의 공식 선전포고!",
+      "invasion": "본격적인 침략: 영토 싸움!",
+      "invasionWithoutTerritories": "본격적인 침략: 국토방어!"
+    },
+    "attackEffects": {
+      "threat": "외교/긴급동원",
+      "borderAttack": "-5% 군사력, 사상자 50+ 생명",
+      "warDeclaration": "활성 전쟁, 경제 -15%, 협정 -10%",
+      "invasion": "유지되지 않으면 1 지역을 잃을 위험",
+      "invasionWithoutTerritories": "합병된 영토는 손실될 수 없습니다."
+    },
+    "icbmTitles": {
+      "incoming": "핵미사일 발사 감지!",
+      "programStarted": "비밀 프로젝트: 핵 프로그램 건설이 시작됩니다!",
+      "programCompleted": "능동원자력: 국가원자력계획이 공식적으로 가동됩니다!",
+      "testReport": "핵미사일 시험 보고서: {tester}"
+    },
+    "icbmSenders": {
+      "incoming": "국립항공우주방위사령부",
+      "program": "전략핵사령부 및 국방부",
+      "testReport": "글로벌 지진 탐지 및 전략 정보 기관"
+    },
+    "icbmEffects": {
+      "incoming": "요격에 실패하면 도시 전체가 파괴되고 수백만 명의 사상자가 발생합니다.",
+      "programStarted": "예상 완료 시간: {endDate}",
+      "programCompleted": "핵연료 농축 시설 가동 및 대륙간 탄도 미사일 조립 기능 개방",
+      "testReport": "미사일 재고 상태 {tester}: {count} 유닛 전투 준비 완료"
+    },
+    "targetLocation": "대상 지역",
+    "defaultTargetLocation": "캐피탈 시티",
+    "deployDefense": "방위군 배치",
+    "defenseDeployed": "군사 방어가 배치되었습니다",
+    "impact": "영향",
+    "mobilizationCost": "국방동원비용",
+    "estimatedImpact": "예상 영향: 전면적인 파괴",
+    "allyAid": {
+      "requestHelp": "동맹국에게 도움을 요청하세요",
+      "requested": "연합군이 이동 중입니다",
+      "noAllies": "적극적인 방어 동맹국이 없습니다",
+      "sender": "국군 본부",
+      "requestSentTitle": "동맹국 지원 요청",
+      "requestSentMessage": "{attacker}의 공격을 받고 있는 {target}에 대한 방어 지원 요청이 {count} 동맹국에 전달되었습니다. 그들의 군대는 수도를 향해 이동하고있었습니다.",
+      "arrivalTitle": "연합군 도착",
+      "arrivalMessage": "{ally}의 군대가 {attacker}에 대한 방어를 돕기 위해 {target}에 도착했습니다."
+    }
+  },
+  "disaster": {
+    "naturalTitle": "{province} 지역 자연재해: {name}",
+    "naturalBadge": "자연재해",
+    "victims": "영향을 받은 피해자",
+    "financialLoss": "재정적 손실",
+    "infrastructureDamage": "인프라 손상",
+    "aidCost": "지원 및 대피 비용",
+    "sendAid": "긴급 도움 보내기",
+    "emergencyAidSuccessTitle": "긴급 구호품 배포",
+    "emergencyAidSuccessMessage": "{cost} NEO에 달하는 지원금을 성공적으로 배포했습니다! {populationText} 대통령 순위가 +5점 상승했고 국민 만족도와 복지가 높아졌습니다.",
+    "populationSaved": "{count} 영혼은 안전합니다.",
+    "policeOperationSuccessTitle": "경찰작전 성공",
+    "policeOperationSuccessMessage": "경찰 작전은 {cost} NEO에서 성공적으로 자금을 조달했습니다. 대통령의 평가는 +2점 상승했고 보안, 만족도, 복지 수준도 높아졌습니다.",
+    "handled": "완전한 도움말 배포",
+    "wabahTitle": "{province} 지역 질병 발생: {name}",
+    "wabahBadge": "질병 발생",
+    "infected": "감염자 수",
+    "quarantineCost": "검역처리 수수료",
+    "quarantine": "지역 검역 실시",
+    "quarantineSuccess": "지역 격리가 공식적으로 시행됩니다"
+  },
+  "outbreak": {
+    "distribution": {
+      "pandemicNone": "안전한 해, 0 전염병({chancePercent}%)",
+      "pandemicOne": "올해 1 전염병({chancePercent}%)",
+      "epidemicNone": "안전한 해, 0 전염병({chancePercent}%)",
+      "epidemicOne": "올해 1 전염병 ({chancePercent}%)",
+      "epidemicTwo": "올해 2 전염병 ({chancePercent}%)"
+    },
+    "medicalAssistance": {
+      "alreadyHandled": "이 발병은 억제되었습니다.",
+      "populationRestored": "{count} 사람들이 {eventName}에서 구조되었습니다."
+    }
+  },
+  "geopolitics": {
+    "allianceTitle": "방어 동맹 제안: {partner}",
+    "allianceBadge": "군사동맹",
+    "allianceSigned": "{partner}와의 방어 동맹이 공식적으로 발효되었습니다",
+    "acceptAlliance": "방어 동맹을 결성하세요",
+    "researchContractTitle": "연구 계약 제안: {partner}",
+    "researchContractBadge": "과학과 혁신",
+    "researchContractSigned": "{partner}와의 연구 계약이 진행 중입니다.",
+    "acceptResearch": "연구 협력 시작",
+    "hotRelationTitle": "외교적 긴장 고조: {partner}",
+    "hotRelationSender": "외교부 및 외교정보부",
+    "hotRelationTitle20": "관계 악화: {partner} ({score}/100)",
+    "hotRelationMessage20": "외교 경보! {partner}와의 양자 관계는 심각한 수준으로 떨어졌습니다({score}/100). 지정학적 긴장은 경제 제재, 외교관 추방, 심지어 군사적 대결까지 촉발할 수 있습니다.",
+    "hotRelationTitle15": "긴장 고조: {partner}와의 관계가 {score}/100으로 하락",
+    "hotRelationMessage15": "{partner}와의 외교 관계가 안전 기준인 20 아래인 {score}/100으로 하락했습니다. 평화 사절단 파견이나 외교 지원을 고려해 보세요.",
+    "hotRelationTitle10": "분쟁 위협: {partner}와의 관계 매우 나쁨({score}/100)",
+    "hotRelationMessage10": "{partner}의 긴장감이 증가합니다(점수 {score}/100). 대사관은 대중들 사이에서 협력이 줄어들고 적대감이 커지고 있다고 보고했습니다.",
+    "hotRelationTitle5": "국경 위협: {partner}와의 관계 위험({score}/100)",
+    "hotRelationMessage5": "{partner}와의 외교 관계는 {score}/100로 급락했습니다. 국가의 야당과 군대는 국경에 무기를 배치하기 시작했습니다.",
+    "hotRelationTitle1": "전쟁 직전: {partner}와의 관계가 깨졌습니다({score}/100)",
+    "hotRelationMessage1": "국가비상사태! {partner}와의 외교 관계는 최저점({score}/100)에 도달했습니다. 외교적 접촉은 사실상 두절됐고 적군은 극도의 경계 태세를 갖추고 있다. 즉각 비상외교를 실시하라!",
+    "hotRelationBadge": "외교적 위기",
+    "embassyTitle": "대사관 설치 제안: {partner}",
+    "embassyBadge": "대사관",
+    "unResolutionTitle": "유엔 결의안: {title}",
+    "resolutionSender": "유엔 총회 사무국장",
+    "proposalLabel": "제안",
+    "targetLabel": "대상",
+    "globalTarget": "전세계(글로벌)",
+    "globalSector": "글로벌 상품 부문",
+    "resolutionTypes": {
+      "war_ban": "전쟁금지",
+      "arms_embargo": "무기 판매 금지",
+      "economic_embargo": "경제적 금수조치",
+      "military_invasion": "군사 개입 결의안",
+      "production_ban": "생산 금지"
+    },
+    "unResolutionBadge": "유엔 총회 결의안",
+    "openResolution": "유엔 결의안 세부 정보 보기",
+    "openEmbassy": "대사관 열기",
+    "openBilateralDiplomacy": "개방형 양자외교",
+    "openCountryDetails": "국가 세부정보로 이동"
+  },
+  "basicNeeds": {
+    "electricTitle": "에너지 위기: 국가 전력 부족",
+    "electricBadge": "에너지 요구 사항",
+    "housingTitle": "주택 위기: 시민의 주택 부족",
+    "housingBadge": "주거 관리",
+    "foodTitle": "국가 식량 안보 위기",
+    "foodBadge": "식량안보",
+    "publicTitle": "공공 시설 및 공공 장소의 부족",
+    "publicBadge": "공공시설",
+    "populationTitle": "인구통계학적 위기와 인구",
+    "populationBadge": "시민 인구통계",
+    "solveNow": "지금 극복하세요",
+    "resolved": "위기가 해결되었습니다",
+    "buildPowerPlant": "발전소 건설",
+    "buildHousing": "주거시설 건설",
+    "boostFood": "식량 생산 증가",
+    "buildPublicFacilities": "공공시설 건설",
+    "manageDemographics": "인구통계학적 정책 관리"
+  },
+  "tradeValidation": {
+    "closedSystem": {
+      "title": "폐쇄적인 경제 시스템",
+      "message": "귀하의 국가는 글로벌 무역을 수행하기에는 너무 중앙집권화된 \"{economyName}\" 경제 시스템을 따릅니다.",
+      "reasons": {
+        "1": "경제 시스템이 너무 중앙 집중화되어 있습니다(값 < 60).",
+        "2": "경제 부문에 대한 정부의 통제가 너무 강하다",
+        "3": "보호주의 정책으로 인해 국제 시장 접근이 차단됩니다."
+      },
+      "solutions": {
+        "1": "경제 시스템을 혼합형 또는 개방형 경제로 변경합니다.",
+        "2": "여러 전략적 부문을 민영화하여 중앙 집중화를 줄입니다.",
+        "3": "국제 시장 개방을 위한 자유 무역 정책 구현"
+      }
+    },
+    "highCentralization": {
+      "title": "경제 집중화가 너무 높음",
+      "message": "경제 시스템이 \"{economyName}\"임에도 불구하고 평균 부문 집중화는 글로벌 무역에 비해 여전히 너무 높습니다(> 85).",
+      "reasons": {
+        "1": "경제 부문의 집중화가 임계값을 초과합니다(85).",
+        "2": "정부가 직접 통제하는 분야가 너무 많습니다.",
+        "3": "경제정책은 여전히 중앙집권적 방향으로 지배적이다"
+      },
+      "solutions": {
+        "1": "제조, 무역, 은행 부문의 중앙집중화 감소",
+        "2": "부동산 소유권을 민간 투자에 개방",
+        "3": "통화 및 은행 정책의 자유화"
+      }
+    }
+  },
+  "tradeModals": {
+    "closedTitle": "거래 접근이 거부되었습니다",
+    "closedSub": "폐쇄시장 규제",
+    "closedAlertTitle": "폐쇄경제체제 / 중앙집권적 사회주의",
+    "closedAlertDesc": "파트너 국가({partner})는 귀하의 국내 시장이 절대적인 국가 통제를 행사하기 때문에 무역 제안을 거부하거나 취소합니다.",
+    "highCentralizationDesc": "경제 부문의 평균 중앙집중도가 국제 무역 허용 기준을 초과했습니다.",
+    "indicatorsTitle": "시장 집중화 지표",
+    "scoreCentralization": "중앙화 점수",
+    "nationalization": "국유화",
+    "ideologyFactor": "이데올로기 요인",
+    "religionFactor": "종교적 요인",
+    "blockingReasonsTitle": "차단을 일으키는 요인:",
+    "reasons": [
+      "극도의 경제 집중화(85 이상의 점수).",
+      "긴밀한 공산주의/사회주의 이데올로기는 국가 통제를 강화합니다.",
+      "국제 무역 블록과의 보호주의 마찰."
+    ],
+    "dismiss": "이해 및 종료",
+    "dismissInfo": "정보 닫기",
+    "stepResolutionTitle": "필수 완료 단계:",
+    "recommendations": [
+      "경제 정책 메뉴에서 경제 시스템을 변경하세요.",
+      "경제 집중화 점수를 85 미만으로 낮추세요.",
+      "더 개방적인 거래 이념과 규정을 고려하세요."
+    ]
+  },
+  "social": {
+    "religionOfficialPolicy": "공식적인 종교 정책의 결정",
+    "ideologyShift": "국가 이념의 변화",
+    "opennessDoctrine": "국가 개방 원칙의 변경",
+    "scheduled": "예정됨",
+    "inProcess": "진행 중",
+    "officialInForce": "공식적으로 유효",
+    "policyImpact": "정책 영향:",
+    "approval": "동의",
+    "religionLabel": "종교",
+    "ideologyLabel": "이데올로기"
+  },
+  "governance": {
+    "cabinetTitle": "캐비닛 구조 점검",
+    "ministry": "사역",
+    "level": "레벨",
+    "impact": "영향",
+    "researchTitle": "기술 연구의 발전",
+    "activeResearch": "활발한 연구",
+    "strategicSector": "전략분야"
+  },
+  "researchNotification": {
+    "sender": "인도네시아 국가연구혁신청",
+    "focusTitle": "연구 초점의 변화",
+    "focusMessage": "정부는 연구실과 국가예산에 {name}({scope})를 우선순위로 두도록 지시했습니다. {description}",
+    "startTitle": "연구가 막 시작되었습니다",
+    "upgradeTitle": "향상된 연구가 시작됩니다",
+    "startMessage": "정부는 \"{research}\" 연구를 시작했습니다. 예상 완료 시간: {duration}일.",
+    "upgradeMessage": "정부는 \"{research}\" 연구를 {level} 수준으로 늘리기 시작합니다. 예상 완료 시간: {duration}일.",
+    "activeBadge": "활발한 연구",
+    "strategicSector": "전략분야",
+    "newScope": "새로운 연구",
+    "upgradeScope": "{level} 레벨 증가",
+    "fallbackName": "국가전략연구",
+    "fallbackScope": "기술 혁신 및 개발",
+    "fallbackDescription": "정부는 국가 발전의 가속화를 지원하기 위해 새로운 전략적 연구 초점을 확립했습니다.",
+    "categories": {
+      "ekonomi": {
+        "name": "경제 및 산업 연구",
+        "scope": "생산, 제조, 광업 및 물류",
+        "description": "제조 기술 개발, 광산 공급망 효율성, 생산 자동화 및 주정부 외환 수입 증가."
+      },
+      "militer": {
+        "name": "군사 및 국방 연구",
+        "scope": "국방 장비, 사이버 전쟁 및 핵 방어",
+        "description": "육상, 해상 및 공중 전투 함대의 현대화; 사이버 방어; 탄도미사일 요격체계; 군사용 원자력도 마찬가지다."
+      },
+      "diplomasi": {
+        "name": "외교 및 정보 연구",
+        "scope": "지정학, 암호화 및 글로벌 인텔리전스",
+        "description": "유엔에서 국제 정보 네트워크, 높은 수준의 암호화 및 외교 교섭력을 강화합니다."
+      }
+    }
+  },
+  "security": {
+    "nationalSecurityReport": "국가안보현황 보고",
+    "affectedCitizens": "영향을 받은 주민",
+    "totalLoss": "총 손실",
+    "responseCost": "수수료 처리",
+    "securityOperationsComplete": "보안 및 통제 작업 완료",
+    "deploySecurity": "보안 운영 배포",
+    "alliedAid": "연합군 군사 지원",
+    "allyLabel": "동맹국",
+    "attackerLabel": "공격자",
+    "allianceStatus": "동맹 상태",
+    "activeStatus": "켜짐",
+    "deadlineLabel": "답변 제한",
+    "rejectionPenaltyLabel": "거부 제재",
+    "rejectionPenalty": "{value} 관계",
+    "aidApproved": "군사 지원이 승인되었습니다",
+    "requestRejected": "요청이 거부되었습니다",
+    "requestExpired": "요청이 만료되었습니다/만료되었습니다",
+    "requestPending": "요청 대기 중",
+    "aidAccepted": "공식 군사 지원 수락",
+    "offerExpired": "제안이 만료되었습니다",
+    "aidRejected": "도움이 거부되었습니다",
+    "infantry": "보병 부대",
+    "armored": "전투 차량",
+    "jets": "전투기",
+    "warships": "군함",
+    "orgMembership": "국제기구 회원",
+    "accepted": "수락됨",
+    "rejected": "거부됨",
+    "securityRisk": "보안 위험 및 질서 혼란",
+    "operationsComplete": "보안 작전 완료",
+    "ignore": "무시"
+  },
+  "electricityCrisis": {
+    "hideDetail": "세부정보 숨기기",
+    "viewDetail": "전체 세부정보 보기",
+    "crisisDetail": "위기 세부정보",
+    "deficit": "전력 부족",
+    "severity": "심각도 수준",
+    "duration": "예상 기간",
+    "remainingDays": "남은 일수",
+    "startDate": "시작",
+    "affectedAreas": "영향을 받는 지역",
+    "govImpactTitle": "정부에 미치는 영향",
+    "govImpactDesc": "이번 전력 위기는 대중의 신뢰 수준에 직접적인 영향을 미칩니다. 모든 적자 통지는 사람들의 만족도 등급을 감소시킵니다.",
+    "resolveButton": "영향 해결 및 구현",
+    "days": "일"
+  },
+  "demo": {
+    "policyMenuUnavailable": "이 수요에 대한 정책 메뉴는 아직 제공되지 않습니다.",
+    "currentlyInStreets": "현재 거리를 가득 메우고 있습니다.",
+    "economyUnavailableTitle": "이코노미 메뉴를 이용할 수 없습니다.",
+    "economyUnavailableMessage": "정책을 변경하려면 활성 게임 세션에서 이 대화 상자를 엽니다.",
+    "generated": {
+      "subsidyTitle": "대규모 시위: 보조금 철회 거부 {subsidyName}",
+      "subsidySender": "노동, 학생, 시민사회연합 연합",
+      "subsidyMessage": "정부가 {subsidyName} 보조금을 철회한 후 대규모 시위가 일어났습니다. {demonstratorCount}쯤 사람들은 거리를 가득 메우고 구호와 사회 보호의 회복을 요구했습니다.",
+      "priceSender": "소비자 연합, 무역업자 협회 및 주민 커뮤니티",
+      "priceextremeTitle": "폭동 및 긴급 시위: {itemName} 가격 급등",
+      "priceextremeMessage": "{demonstratorCount}쯤에 사람들은 {itemName} 가격이 Rp {oldPrice}에서 Rp {newPrice}로 {levelJump} 상승한 후 유통 센터를 봉쇄했습니다. 대중은 가격 정책의 폐지를 요구했다.",
+      "pricestandardTitle": "시민 시위: 가격 인상 항의 {itemName}",
+      "pricestandardMessage": "약 {demonstratorCount} 주민들은 {itemName}의 가격이 Rp {oldPrice}에서 Rp {newPrice}로 인상되는 것에 반대하여 시위를 벌였습니다. 소비자단체는 물가안정을 촉구하고 있다.",
+      "taxTitle": "국민 파업 및 시위: 하이킹 거부 {taxName}",
+      "taxSender": "전국 노동조합 및 산업협회 연맹",
+      "taxMessage": "{demonstratorCount}쯤에 노동자들은 {taxName} 비율이 {oldRate}%에서 {newRate}%로 {rateDifference} 포인트 증가한 후 파업을 벌였습니다. 시위자들은 정책 취소를 요구하고 있다."
+    },
+    "cause": "원인",
+    "actions": {
+      "ignored": "정부는 시위에 응답하지 않았다. 해당 조치는 무시된 것으로 표시되었으며 항의는 계속되었습니다.",
+      "fulfilled": {
+        "subsidi": "정부는 보조금 요구에 동의했다. 시위대는 해산되었고 대통령의 평가는 {bonus}포인트 상승했습니다.",
+        "harga": "정부는 가격 조정 요구에 동의했다. 시위대는 해산되었고 대통령의 평가는 {bonus}포인트 상승했습니다.",
+        "pajak": "정부는 세무조사 요구에 동의했다. 시위대는 해산되었고 대통령의 평가는 {bonus}포인트 상승했습니다."
+      },
+      "dialogStarted": "정부는 시위대 대표들과 대화 포럼을 열었습니다."
+    },
+    "options": {
+      "water_cannon": {
+        "title": "물대포 (물대포)",
+        "subtitle": "고압 물 스프레이",
+        "description": "치명적인 부상을 입히지 않고 군중을 해산시키기 위해 고압의 물을 분사합니다.",
+        "effectiveness": "낮음(용해 가능성 40%)",
+        "casualties": "0% 사망자",
+        "impact": "만족도 -5, 평점 -2. 이것이 실패하면 군중은 더욱 공격적이 되어 당국을 조롱했습니다."
+      },
+      "gas_air_mata": {
+        "title": "최루가스",
+        "subtitle": "군중 해산용 최루가스",
+        "description": "군중에게 최루가스를 발사해 눈과 호흡기를 자극합니다.",
+        "effectiveness": "중간(용해 가능성 70%)",
+        "casualties": "1%3% 부상 또는 호흡 곤란",
+        "impact": "만족도 -10, 평점 -5. 유엔으로부터 가벼운 비난을 받을 수도 있습니다."
+      },
+      "jam_malam": {
+        "title": "통금 및 봉쇄",
+        "subtitle": "민사 비상사태, 인터넷 중단 및 도로 폐쇄",
+        "description": "민사 비상사태를 선포하고, 수도의 도로 접근을 폐쇄하고, 인터넷 네트워크를 차단합니다.",
+        "effectiveness": "중간(2일 필요)",
+        "casualties": "0% 사망자",
+        "impact": "만족도 -8, 평점 -5. 비즈니스 활동이 중단되어 일일 현금 흐름이 일시적으로 느려집니다."
+      },
+      "brimob": {
+        "title": "브리몹 / 진압경찰",
+        "subtitle": "방패를 든 폭동 진압대",
+        "description": "방패와 진압봉을 갖춘 진압군을 배치하여 시위대를 체포하거나 격퇴하세요.",
+        "effectiveness": "높음(용해 가능성 85%)",
+        "casualties": "심각하거나 심각한 부상을 입은 피해자의 5%12%",
+        "impact": "만족도 -15, 평점 -10. 20에 의한 유엔 인권 비난과 외교 관계 악화를 촉발했습니다."
+      },
+      "militer": {
+        "title": "군대(완전 무장)",
+        "subtitle": "장갑차, 탱크 및 무장 인원",
+        "description": "장갑차, 탱크, 총기를 배치하여 군중을 강제로 해산시키세요.",
+        "effectiveness": "매우 높음(용해 가능성 95%)",
+        "casualties": "20%35% 사망자",
+        "impact": "만족도 -25, 평점 -20. 유엔은 금수 조치를 부과하기 위해 긴급 회의를 열 것이 거의 확실합니다."
+      }
+    },
+    "causes": {
+      "subsidi": "보조금",
+      "harga": "가격",
+      "pajak": "세금"
+    },
+    "statuses": {
+      "active": "진행 중",
+      "inDialogue": "대화 중",
+      "ignored": "무시됨",
+      "completed": "완료",
+      "riot": "폭동",
+      "ongoing": "진행 중"
+    },
+    "tooltips": {
+      "hardPower": "보안군을 이용해 군중을 강제 해산시키다",
+      "dialog": "공개 대화를 진행하고 시위대의 열망에 귀를 기울이세요.",
+      "fulfill": "대중의 분노를 진정시키기 위해 시위대의 경제적 요구를 충족시키십시오.",
+      "ignore": "정부 개입 없이 시위 허용"
+    },
+    "mass": "질량",
+    "people": "영혼",
+    "status": "상태",
+    "ongoing": "진행 중",
+    "hardPower": "결정적인 행동",
+    "dialog": "열린 대화",
+    "fulfill": "수요 충족",
+    "ignore": "작업 무시",
+    "disperseModalTitle": "국가보안법",
+    "disperseModalSub": "보안 운영 옵션",
+    "operationCost": "운영 비용",
+    "cancel": "취소",
+    "confirmDisperse": "응, 해체해!",
+    "understood": "이해함",
+    "securityUnit": "내부 보안 부서",
+    "treasuryBalance": "국고",
+    "operationOptions": "보안 운영 옵션",
+    "effectiveness": "효율성",
+    "successChance": "성공 확률",
+    "casualties": "사상자",
+    "consequences": "영향 및 결과",
+    "highUNReviewRisk": "유엔 국제인권회의의 가능성은 매우 높습니다.",
+    "sanctionsLikely": "유엔 금수조치 결의안이 나올 것이 거의 확실합니다!",
+    "executeOperation": "작업 실행",
+    "insufficientFunds": "현금 부족",
+    "crowdImpact": "시위대 집단에 미치는 영향",
+    "injuryImpact": "가스자극, 짓밟힘, 신체적 상해",
+    "populationImpact": "국가의 공식 인구 감소",
+    "dispersed": "군중은 성공적으로 해산되었다",
+    "stillAtSite": "아직도 현장에 머물고 있다",
+    "confirmTitle": "장치 작동 확인",
+    "confirmSubtitle": "대량 분산 조치",
+    "confirmWarning": "이 조치는 국가의 강압적인 힘을 사용하게 될 것입니다. 물리적 충돌, 사망/부상 가능성, 국민만족도 하락, 대통령 평점 하락 등은 피할 수 없습니다!",
+    "confirmQuestion": "이 해체 작업을 배포하시겠습니까?",
+    "reportTitleSuccess": "대량 용해 작업 보고서",
+    "reportTitleClash": "보고서 충돌/폭동",
+    "injured": "부상당한 피해자",
+    "killed": "사망/중요한 피해자",
+    "remainingProtesters": "남은 시위대는 남아있다",
+    "dialogForumTitle": "오픈대화포럼",
+    "warningLabel": "경고",
+    "backToGame": "게임으로 돌아가기",
+    "laborLeader": "노동조합 지도자",
+    "protesterRep": "대량 행동 대표",
+    "anger": "대규모 분노",
+    "trust": "공공의 신뢰",
+    "demandsTitle": "국민의 요구사항 목록",
+    "refreshChoices": "변화 대응 대안",
+    "disperseWithPolice": "보안군과 함께 해산",
+    "sessionStarted": "공개 대화 세션이 시작됩니다. 긴장을 완화하는 데 가장 적합한 반응을 선택하십시오.",
+    "negotiationFailed": "협상 서비스에 연결할 수 없습니다.",
+    "policyNegotiationFailed": "정책 협상 서비스에 연결할 수 없습니다.",
+    "policyChangesConfirmed": "정부는 요구 사항을 확인했습니다: {demand}. 변경: {changes}.",
+    "policyFollowUpCommitted": "정부는 {demand}의 요구에 대한 후속 조치를 취하기 위해 최선을 다하고 있습니다.",
+    "operation": {
+      "notFoundTitle": "데모를 찾을 수 없음",
+      "notFoundMessage": "분산될 수 있는 적극적인 시위가 없습니다.",
+      "budgetTitle": "예산 부족",
+      "insufficientBudget": "{operationName} 작업에 대한 주 재무 예산이 부족합니다({requiredBudget} NEO에서 사용 가능한 {currentBudget} NEO 필요).",
+      "clashTitle": "🔥 충돌/폭동 보고서",
+      "reportTitle": "🚨 대량 분산 작업 보고서",
+      "sender": "내부 보안 부서",
+      "clashMessage": "{operationName} 작업이 작업을 줄이는 데 실패했습니다. 상황은 폭동으로 발전했습니다. {injuredCount} 주민이 부상을 입었고 나머지 군중은 {remainingMassa}명이었습니다.",
+      "reportMessage": "{operationName} 작업이 완료되었습니다. 남은 질량은 {remainingMassa}명입니다. {injuredCount} 주민은 부상자로 기록되었습니다.",
+      "infrastructureTitle": "⚠️ 경고: 시위 혼란으로 인해 인프라가 손상되었습니다",
+      "infrastructureSender": "공공사업안보부",
+      "infrastructureMessage": "{operationName}로 군중을 해산시키려는 노력은 진압에 실패했고 무정부 상태를 촉발했습니다. 다양한 공공시설이 피해를 입었습니다. 즉각 국가안정을 회복하라!",
+      "unSanctionsTitle": "🚨 유엔 긴급회의 개최: 경제 금수 제재",
+      "unCondemnationTitle": "🌐 국제 비난: 인권 침해",
+      "unSender": "유엔 안전보장이사회 및 인권이사회",
+      "unSanctionsMessage": "유엔 안보리는 {country}에서 중무장한 군사력을 사용하여 최대 {casualties}명의 사상자를 낸 것을 규탄하기 위해 긴급 회의를 열었습니다. 제안된 경제 금지 제재 결의안은 즉시 투표 안건으로 상정됩니다!",
+      "unCondemnationMessage": "유엔 인권 이사회는 {country}에 {operationName} 배치를 비난했습니다({casualties} 사상자 기록). {affectedCountryCount} 인권 운동가 국가와의 양자 관계가 급격히 쇠퇴했습니다!",
+      "resultRiotTitle": "🔥 작전 실패 / 카오스!",
+      "resultWaterCannonFailure": "물대포가 시위대를 물리치는데 실패했습니다! 군중은 당국을 조롱했고 시위는 더욱 커졌다. 만족도 -{kepuasanPenalty}점, 대통령 평점 -{ratingPenalty}점.",
+      "resultOperationFailure": "당국은 압도당했습니다! {operationName} 배치로 인해 충돌이 발생했습니다({casualties} 사상자). 만족도 -{kepuasanPenalty}점, 대통령 평점 -{ratingPenalty}점!",
+      "resultSuccessTitle": "🚨 해체작업 완료",
+      "resultSuccessWithCasualties": "시위 군중은 {operationName}로 성공적으로 해산되었습니다. {casualties}에서는 사망자나 부상자가 기록되었습니다. 국민만족도 -{kepuasanPenalty}점, 대통령평가 -{ratingPenalty}점.",
+      "resultSuccessNoCasualties": "시위 군중은 {operationName}로 성공적으로 해산되었습니다. 사망자는 없었습니다. 국민만족도 -{kepuasanPenalty}점, 대통령평가 -{ratingPenalty}점."
+    },
+    "negotiationLines": {
+      "sentence": "{opener} {subject}.",
+      "userOpeners": {
+        "0": "확인하다",
+        "1": "전달하세요",
+        "2": "발표하다",
+        "3": "세트",
+        "4": "줘",
+        "5": "상태",
+        "6": "적용",
+        "7": "열기",
+        "8": "푸시",
+        "9": "확인하세요"
+      },
+      "userSubjects": {
+        "HARD_POWER": {
+          "0": "정부 예산 한도",
+          "1": "주장 전면 부인",
+          "2": "포럼이 닫히기 전 경고",
+          "3": "도로 봉쇄 금지",
+          "4": "공공 서비스를 방해하는 행위를 억제합니다.",
+          "5": "재정정책 레드라인"
+        },
+        "SOFT_POWER": {
+          "0": "식품 가격 작업대",
+          "1": "3일간의 협상 일정",
+          "2": "쌀유통 합동감사",
+          "3": "노사정 대표 포럼",
+          "4": "부가가치세 보고서 공개",
+          "5": "지역사회 지도자와의 중재"
+        },
+        "CONCESSION": {
+          "0": "취약계층 쌀 지원",
+          "1": "긴급 현금 지원",
+          "2": "기본 생필품에 대한 부가가치세 세율 평가",
+          "3": "시세안정기금",
+          "4": "중소기업 세금 감면",
+          "5": "이번 주 저렴한 음식 프로그램"
+        }
+      },
+      "npcOpeners": {
+        "0": "대중이 판단한다",
+        "1": "우리는 들었다",
+        "2": "직장인들이 느끼는",
+        "3": "주민들이 물었다.",
+        "4": "현장 담당자가 지켜보고 있습니다.",
+        "5": "피해 가족들은 기다려",
+        "6": "노동조합은 이를 강조했다.",
+        "7": "현장에 있는 사람들도 그걸 느낀다.",
+        "8": "우리는 확실히 해야 합니다",
+        "9": "사람들이 보고 싶어해"
+      },
+      "npcSubjects": {
+        "HARD_POWER": {
+          "0": "압력은 식량 가격을 낮추지 않을 것입니다",
+          "1": "위협은 삶의 짐에 대한 답이 아니다",
+          "2": "해결책 없는 법집행은 긴장을 고조시킬 것이다",
+          "3": "완전한 거절은 신뢰를 더 얇게 만든다",
+          "4": "정부는 어려운 조치를 취하기 전에 먼저 귀를 기울여야 합니다",
+          "5": "이 포럼이 괴롭힘을 위한 공간으로 변질되어서는 안 됩니다."
+        },
+        "SOFT_POWER": {
+          "0": "명확한 일정은 대중을 억제할 이유를 제공할 것입니다.",
+          "1": "대화에는 모니터링할 수 있는 목표가 수반되어야 합니다.",
+          "2": "투명성은 신뢰 회복의 시작입니다",
+          "3": "확실한 담당자가 있다면 함께 일할 준비가 되어있습니다",
+          "4": "긴급한 요구 사항이 여전히 해결되면 시간이 주어질 수 있습니다.",
+          "5": "이 단계는 현장에서 즉시 입증되어야 합니다."
+        },
+        "CONCESSION": {
+          "0": "이 구체적인 조치는 어려움을 겪고 있는 가족들에게 희망을 줍니다",
+          "1": "즉각적인 지원으로 현장 상황을 진정시킬 수 있습니다.",
+          "2": "이 약속은 주민들이 진정으로 받아들일 때까지 모니터링되어야 합니다.",
+          "3": "조치를 취한 정부의 용기에 감사드립니다.",
+          "4": "정책이 기본적인 요구 사항을 선호할 때 신뢰가 커지기 시작합니다.",
+          "5": "대중은 발표뿐만 아니라 실현을 판단할 것이다"
+        }
+      },
+      "successSubjects": {
+        "0": "이 계약이 수락되었습니다. 우리는 그 구현을 감독할 것입니다",
+        "1": "평화의 길이 열리고 대중은 질서 있게 해산될 것이다"
+      },
+      "riotResponse": "이 거부는 폭동을 촉발했습니다. 협상이 실패했습니다.",
+      "walkoutResponse": "우리의 인내심이 부족합니다. 대중 대표자들이 포럼을 떠났습니다.",
+      "events": {
+        "blockade": "군중은 정부 센터에 대한 접근을 차단했습니다.",
+        "clashes": "행동 장소 주변에서 산발적인 충돌이 발생하기 시작했습니다.",
+        "riot": "불안이 확산된다. 공공 시설이 피해를 입을 위험이 있습니다."
+      },
+      "policySubjects": {
+        "tax": "세금 정책",
+        "price": "기본 물품 가격",
+        "subsidy": "보조금 할당"
+      },
+      "noDetailedChanges": "아직 자세한 변경 사항은 언급되지 않았습니다",
+      "policyResponses": {
+        "riot": "우리는 정부가 {actionSummary}를 포함하여 \"{demand}\" 요구 사항을 확인했다고 들었습니다. 그러나 대중의 분노는 여전히 커지고 있었다. 이 발표는 폭동을 멈추기에 충분하지 않았습니다.",
+        "walkout": "{subject}({actionSummary})에 대해 \"{demand}\" 확인을 기록했지만 담당자의 인내심이 부족했습니다. 우리는 포럼을 떠나 현장에서의 구현 증명을 기다릴 것입니다.",
+        "success": "우리는 '{demand}' 요구에 대한 정부 확인을 받았습니다. 기록된 {subject} 변경 사항은 {actionSummary}입니다. 우리는 이 합의를 대중에게 전달하고 그 이행을 감독할 것입니다.",
+        "ongoing": "우리는 정부가 \"{demand}\" 요구를 확인했음을 주목합니다. {subject}의 경우 제출된 변경 사항은 {actionSummary}입니다. 이는 관련 단계입니다. 우리는 그 이행을 기다리고 인민대표에게 이를 모니터링하도록 요청할 것입니다."
+      }
+    }
+  },
+  "economicChange": {
+    "tax": {
+      "sender": "조세 및 공동 협회 사무국",
+      "increaseTitle": "대중 항의: 관세 인상 {taxName} ({oldRate}% {newRate}%)",
+      "increaseMessage": "노동조합과 기업가들은 {taxName} 관세가 {oldRate}%에서 {newRate}%로 인상된 것에 대해 실망감을 표시했습니다. 이 정책은 구매력에 부담을 주고 산업자본에 대한 부담을 가중시키는 것으로 풀이된다.",
+      "decreaseTitle": "대중 감사: 관세 인하 {taxName} ({oldRate}% {newRate}%)",
+      "decreaseMessage": "대중과 업계는 {taxName} 관세를 {oldRate}%에서 {newRate}%로 낮추는 정책을 환영합니다. 이번 조치는 국내 소비와 투자 경쟁력을 자극할 것으로 평가된다."
+    },
+    "price": {
+      "sender": "시장 거래자 및 소비자 협회",
+      "increaseTitle": "가격 인상: {itemName} 급등 (Rp {oldPrice} Rp {newPrice})",
+      "increaseMessage": "가계와 소규모 상인들은 가격이 Rp {oldPrice}에서 Rp {newPrice}로 인상된 {itemName}에 대해 불평했습니다. 이러한 증가는 저소득층의 구매력에 압력을 가하고 있습니다.",
+      "decreaseTitle": "합리적인 가격: {itemName} 감소 (Rp. {oldPrice} Rp. {newPrice})",
+      "decreaseMessage": "대중은 {itemName}의 가격이 인도네시아 루피아 {oldPrice}에서 인도네시아 루피아 {newPrice}로 인하된 것을 환영합니다. 식품 가격이 낮아지면 물가 상승을 억제하고 대중의 만족도를 높이는 데 도움이 됩니다."
+    },
+    "subsidy": {
+      "sender": "재무부 및 지역 사회 단체",
+      "grantedTitle": "보조금 할당: {subsidyName} 공식적으로 부여됨",
+      "grantedMessage": "{subsidyName} 보조금을 할당하기로 한 정부의 결정은 환영받습니다. 이러한 지원은 사람들의 구매력과 복지에 도움이 되는 것으로 간주됩니다.",
+      "withdrawnTitle": "불만의 혼란: {subsidyName} 취소",
+      "withdrawnMessage": "정부가 {subsidyName} 보조금을 철회한 후 불만과 항의가 나타났습니다. 예산 조정으로 국민 생활 부담이 가중될 것이 우려된다."
+    },
+    "system": {
+      "sender": "경제부 조정부 및 국민경제협의회",
+      "title": "경제 시스템 개혁: {systemName} ({sliderValue}%)",
+      "message": "정부는 정책 방향과 국가 경제 시스템을 {systemName}(스펙트럼 점수: {sliderValue}%)로 업데이트했습니다. 이러한 변화는 가격, 전략적 자산 소유권, 고용 및 대외 무역에 영향을 미칩니다.",
+      "label": "시스템",
+      "spectrum": "스펙트럼",
+      "applied": "정책 카드 적용됨"
+    }
+  },
+  "policyNotice": {
+    "policyImpact": "정책 영향",
+    "ministry": "사역",
+    "activeResearch": "활발한 연구",
+    "strategicSector": "전략분야"
+  },
+  "durationUnits": {
+    "monthOne": "{count}월",
+    "monthMany": "{count}월",
+    "yearOne": "{count}년",
+    "yearMany": "{count}년"
+  },
+  "resultModals": {
+    "provinceReferendumInactiveTitle": "국민 투표가 더 이상 실시되지 않습니다",
+    "provinceReferendumInactiveMessage": "{target}에 대한 국민 투표가 완료되었거나 더 이상 활성화되지 않습니다. 아무런 조치도 취하지 않았습니다.",
+    "provinceCrackdownTitle": "군중은 폭력으로 흩어졌다",
+    "provinceCrackdownMessage": "{baseMessage} 군대는 무력으로 군중을 해산했습니다. {casualties} 사망자가 기록되었고 긴장이 고조되었습니다. {increase}는 {tension}/100.{referendumNote}를 가리킵니다.",
+    "provinceCrackdownPendingReferendumNote": "이러한 단속은 진행 중인 국민투표에서 독립에 대한 지지를 강화했습니다.",
+    "provinceCrackdownStartedReferendumNote": "장력이 100에 도달합니다. 독립 국민 투표가 시작되어 {votingEndsAt}까지 지속됩니다.",
+    "diplomaticActionBlockedTitle": "외교적 행동이 차단됨",
+    "diplomaticActionBlockedMessage": "{country}을(를) 포함한 입찰은 양자 전쟁 또는 유엔 경제 금지 조치가 아직 활성 상태인 동안에는 처리할 수 없습니다.",
+    "embassyOfferIneligibleTitle": "대사관 제안은 더 이상 유효하지 않습니다",
+    "embassyOfferIneligibleMessage": "대사관 건설 제안을 수락하려면 {country}와의 관계가 최소한 {minimumRelation}여야 합니다.",
+    "embassyAlreadyAvailableTitle": "대사관 이용 가능",
+    "embassyAlreadyAvailableMessage": "{country} 대사관은 이미 활성화되었거나 건설 중이므로 보류 중인 입찰이 더 이상 필요하지 않습니다.",
+    "tradeEmbargoTitle": "유엔 금수조치로 인해 거래가 차단됨",
+    "tradeEmbargoMessage": "유엔 경제 금지 조치가 아직 유효한 동안에는 {country}과의 무역을 수행할 수 없습니다.",
+    "unknownPartner": "관련 국가",
+    "exportSuccessTitle": "수출 거래 성공",
+    "exportSuccessMessage": "{product}의 {quantity} 단위를 +{totalPrice} NEO 상당의 {country}로 성공적으로 내보냈습니다! 양국 관계는 +5포인트 개선되었습니다.",
+    "importSuccessTitle": "가져오기 거래 성공",
+    "importSuccessMessage": "-{totalPrice} 가치의 {country} 중 {quantity} 단위 {product}을 성공적으로 가져왔습니다! 양국 관계는 +5포인트 개선되었습니다.",
+    "rebellionSuppressedTitle": "반란을 성공적으로 진압했습니다!",
+    "rebellionSuppressedMessage": "보안군은 성공적으로 파견되어 반란을 진압했습니다. 예산이 {cost} NEO만큼 삭감되고 대통령 등급이 +2 포인트 올라갑니다!",
+    "covertInsufficientFundsTitle": "주정부 현금이 충분하지 않습니다",
+    "covertInsufficientFundsMessage": "\"{notificationTitle}\"을 처리하려면 {cost} NEO가 필요하며 현금은 {budget} NEO가 가능합니다. 작업은 처리되지 않습니다. 알림은 계속 응답을 기다리고 있습니다.",
+    "covertInsufficientFundsResultTitle": "부족한 국고",
+    "covertInsufficientFundsResultMessage": "필수 {cost} NEO, 사용 가능 {budget} NEO. 요원은 체포되지 않았으며 현금이 충분하면 통지를 처리할 수 있습니다.",
+    "covertSpyHandledTitle": "간첩요원 체포",
+    "covertSpyHandledMessage": "요원이 체포되었습니다. {cost} NEO의 운영 비용이 지불되었습니다. 간첩의 영향은 적용되지 않습니다.",
+    "covertSabotageHandledTitle": "파괴행위가 성공적으로 처리됨",
+    "covertSabotageHandledMessage": "피해가 성공적으로 처리되었습니다. {cost} NEO의 운영 비용이 지불되었습니다. 방해 행위의 영향은 적용되지 않습니다.",
+    "defenseAttackHandledTitle": "군사공격 대응",
+    "defenseOperationHandledTitle": "성공적인 방어작전",
+    "defenseHandledMessage": "국방정보부에서 \"{notificationTitle}\" 작전을 성공적으로 수행했습니다!",
+    "allyHelpRejectedTitle": "지원 요청이 거부됨",
+    "allyHelpRejectedMessage": "정부는 {country}의 군사 지원 요청을 거부했습니다. 국방동맹은 지속되었으나 양국관계는 {penalty}포인트 하락했다.",
+    "disasterAidRejectedTitle": "재해 구호가 거부됨",
+    "disasterAidRejectedMessage": "귀하는 \"{notificationTitle}\" 처리에 대한 지원 제공을 거부했습니다. 대통령의 평가는 부정적인 대중 반응으로 인해 4 포인트 하락했습니다.",
+    "diplomacyBlockedGenericTitle": "외교적 행동이 차단됨",
+    "diplomacyBlockedGenericMessage": "양자 전쟁이나 유엔 경제 금지 조치가 활성화된 동안에는 외교적 조치를 취할 수 없습니다.",
+    "covertInsufficientFundsSender": "재무부"
+  },
+  "dynamicNotifications": {
+    "economicCrisis": {
+      "title": "경제 위기: 국고가 마이너스로 전환",
+      "sender": "재무부",
+      "message": "{country}의 재정 위기: 국고 잔액이 마이너스가 되었습니다({cash} NEO). 정부가 재정을 정상화해야 합니다.",
+      "unknownCountry": "이 나라"
+    },
+    "diplomacyActions": {
+      "sender": "외교부 {country}",
+      "rejectedOfferSender": "정부 {country}",
+      "ratificationStartedTitle": "{agreement} 비준 시작",
+      "ratificationStartedMessage": "{country}를 통한 {agreement} 비준이 시작됩니다. 외교 여행은 {arrivalDate}에 도착할 것으로 예상됩니다.",
+      "agreements": {
+        "defenseAlliance": "국방동맹",
+        "tradeAgreement": "무역협정",
+        "researchContract": "연구계약"
+      },
+      "sanctionsRemovedTitle": "경제제재 해제",
+      "sanctionsRemovedMessage": "{country}에 대한 경제 제재가 해제되었습니다.",
+      "embassyDestroyedTitle": "대사관 파괴",
+      "embassyDestroyedMessage": "{country}의 대사관이 파괴되었습니다. 외교 관계는 {relationLoss} 포인트 하락했습니다(페널티 {relationPenalty} 포인트).",
+      "tradeAgreementEndedTitle": "무역협정 종료",
+      "tradeAgreementEndedMessage": "{country}와의 양자 무역 협정이 종료되었습니다.",
+      "nonAggressionRatificationStartedTitle": "불가침 조약 비준 개시",
+      "nonAggressionRatificationStartedMessage": "{country}와의 불가침 조약이 비준되고 있습니다. 외교 여행은 {arrivalDate}에 도착할 것으로 예상됩니다.",
+      "nonAggressionPactEndedTitle": "불가침 조약 종료",
+      "nonAggressionPactEndedMessage": "{country}와의 불가침 조약이 종료되었습니다.",
+      "defenseAllianceEndedTitle": "방어 동맹 종료",
+      "defenseAllianceEndedMessage": "{country}와의 방어 동맹이 종료되었습니다.",
+      "researchContractEndedTitle": "연구 계약 종료",
+      "researchContractEndedMessage": "{country}님의 공동연구 계약이 종료되었습니다.",
+      "allyCalledTitle": "동맹국 소집",
+      "allyCalledMessage": "{country}에 관한 연합군 지원 요청이 전송되었습니다.",
+      "sanctionsAppliedTitle": "경제적 제재 적용",
+      "sanctionsAppliedMessage": "{country}에 대한 경제적 제재가 시행되었습니다. 양국 관계는 {relationPenalty} 포인트 감소합니다.",
+      "tradeOfferRejectedTitle": "무역 협정 제안이 거부됨",
+      "tradeOfferRejectedMessage": "{country} 국가는 무역 협정 제안을 거부합니다. 제안이 이루어졌을 때 수락 확률은 {chance}%입니다.",
+      "nonAggressionOfferRejectedTitle": "불가침 조약 제안이 거부됨",
+      "nonAggressionOfferRejectedMessage": "{country} 국가는 불가침 조약 제안을 거부합니다. 제안이 이루어졌을 때 수락 확률은 {chance}%입니다."
+    },
+    "diplomacyCompletion": {
+      "sender": "외교부",
+      "pactTitle": "불가침 조약 공식 발효",
+      "pactMessage": "승인기간이 완료되었습니다. {country}와의 불가침 조약이 이제 공식적으로 발효되었습니다.",
+      "agreementTitle": "{agreement} 공식적으로 유효함",
+      "agreementMessage": "승인기간이 완료되었습니다. {agreement}와 {country}가 이제 공식적으로 적용됩니다.",
+      "agreements": {
+        "defenseAlliance": "국방동맹",
+        "tradeAgreement": "무역협정",
+        "researchContract": "연구계약"
+      }
+    },
+    "provinceActions": {
+      "sender": "정부 {country}",
+      "defaultCountryName": "플레이어 국가",
+      "referendumStartedTitle": "독립 국민 투표가 시작됩니다",
+      "referendumRejectedTitle": "국민 투표는 독립을 거부합니다",
+      "actionFailedTitle": "❌ {action} 실패함",
+      "actionSucceededTitle": "🏛️ {action} 완료됨",
+      "actionRecordedTitle": "🏛️ {action} 주목됨",
+      "actionNames": {
+        "beri_kemerdekaan": "독립투표",
+        "referendum_ditolak": "국민투표 결과",
+        "demonstrasi": "데모",
+        "pemberontakan": "반란",
+        "intimidasi": "협박",
+        "jarah_provinsi": "약탈",
+        "kirim_bantuan": "지원 전달",
+        "tanamkan_ideologi": "사상수양",
+        "tugaskan_misionaris": "선교사 임무",
+        "wajibkan_pajak": "세금 신청"
+      },
+      "genericSucceededMessage": "{target}에 대한 작업이 확인되고 기록되었습니다.",
+      "genericFailedMessage": "{target}에 대한 작업을 처리하지 못했습니다.",
+      "demonstrationMessage": "{target} 주민들이 시위를 벌였습니다. 긴장감은 {tension}이고 이 수준에서 시연할 가능성은 {chance}%입니다.",
+      "referendumStartedMessage": "장력 {target}이 100에 도달합니다. 독립 국민 투표가 시작되고 투표는 {votingEndsAt}까지 지속됩니다.",
+      "referendumCrackdownMessage": "장력 {target}이 100에 도달합니다. 독립 국민 투표가 시작되고 투표는 {votingEndsAt}까지 지속됩니다. 군대는 무력으로 군중을 해산시켰습니다. {casualties} 사망자가 기록되었고 긴장감이 {increase} 포인트 {tension}/100로 높아졌습니다.",
+      "referendumApprovedMessage": "국민 투표 완료: {voteShare}%의 시민 {target}이 독립에 투표했습니다.",
+      "referendumRejectedMessage": "국민투표 완료: {target} 중 {voteShare}%가 독립에 투표하여 제안이 승인되지 않았습니다. 이 지역은 여전히 ​​지역으로 남아 있으며 긴장감은 70로 떨어집니다.",
+      "referendumAfterCrackdownMessage": "군중이 해산되어 사상자가 발생하자 긴장감은 {target} 100에 달했습니다. 독립 국민투표는 {votingEndsAt}까지 시작됩니다.",
+      "rebellionMessage": "{target} 시민들이 반란을 일으켰습니다. 긴장감이 {increase} 포인트 증가하여 이제 {tension}에 도달했습니다.",
+      "intimidationIncreased": "{target}의 협박은 성공했습니다. 장력은 {increase} 포인트 증가합니다.",
+      "intimidationAtMaximum": "{target}에 대한 위협이 지적되지만 긴장감은 최대입니다.",
+      "lootingIncreased": "{target}의 약탈이 성공했습니다. 장력은 {increase} 포인트 증가합니다.",
+      "lootingAtMaximum": "{target} 약탈이 기록되지만 긴장감은 최고조에 달합니다.",
+      "aidSent": "{category} 지원이 {item} 형식으로 {target}에 성공적으로 전송되었습니다. 장력이 {reduction} 포인트 떨어집니다.",
+      "aidAtMinimum": "{category} 지원이 {item} 형식으로 {target}에 성공적으로 전송되었습니다. 장력은 최소값에 도달했기 때문에 0로 유지됩니다.",
+      "ideologyFailed": "{target}에 이념을 이식하는 것은 주민들이 거부했기 때문에 실패했습니다. 장력은 {increase} 포인트 증가합니다. 이 임무의 성공 확률은 {chance}%입니다.",
+      "ideologyFailedAtMaximum": "{target}에 이념을 이식하는 것은 주민들이 거부했기 때문에 실패했습니다. 긴장감은 최대치입니다. 이 임무의 성공 확률은 {chance}%입니다.",
+      "ideologySucceeded": "이데올로기의 이식은 성공적이었습니다. {target} 이데올로기는 이제 귀하 국가의 이데올로기인 {ideology}를 따릅니다.",
+      "missionaryFailed": "{target}의 선교임무는 주민들의 거부로 인해 실패했습니다. 장력은 {increase} 포인트 증가합니다. 이 임무의 성공률은 {chance}%입니다.",
+      "missionaryFailedAtMaximum": "{target}의 선교임무는 주민들의 거부로 인해 실패했습니다. 긴장감은 최대치입니다. 이 임무의 성공률은 {chance}%입니다.",
+      "missionarySucceeded": "선교임명은 성공적이었습니다. 이제 종교 {target}는 해당 국가의 종교인 {religion}을 따릅니다.",
+      "taxSucceeded": "세금은 {target}에서 성공적으로 시행되었습니다. 예산은 {taxRevenue}(3% 주 예산) 증가했고 순 주 현금은 {netBalanceIncrease}(3% 순 긍정적 주 현금) 증가했습니다."
+    },
+    "provinceIndependence": {
+      "pbbTitle": "유엔 점령 종료",
+      "referendumTitle": "독립 국민 투표 승인",
+      "restoredTitle": "지방의 독립이 회복되었습니다",
+      "pbbSender": "유엔 합동군",
+      "pbbMessage": "{target}은(는) 유엔 점령에서 해방되었으며 주권이 회복되었습니다.",
+      "referendumMessage": "{target} 중 {voteShare}%가 독립에 투표했고 국민투표가 승인되었습니다. 합병 상태가 해제되고, 영토 통계가 복원되었으며, 지도 색상이 업데이트되었습니다.",
+      "restoredMessage": "{target}이(가) 독립했습니다. 합병 상태가 해제되고, 영토 통계가 복원되었으며, 지도 색상이 업데이트되었습니다."
+    },
+    "provinceIndependenceFailure": {
+      "title": "독립회복은 실패했다",
+      "sender": "정부 {country}",
+      "message": "독립 {target} 아직 처리되지 않음: {error}",
+      "unknownError": "지역 데이터를 복원하는 동안 오류가 발생했습니다."
+    },
+    "invasionDecision": {
+      "approvedTitle": "침공 해결 승인, 공격 취소",
+      "rejectedTitle": "회원국은 유엔 결정을 존중합니다.",
+      "approvedMessage": "{proposer}의 {target} 침공 결의안이 승인되었지만 국가는 공격을 계속하지 않았습니다.",
+      "rejectedMessage": "{proposer}의 {target} 침입에 대한 해결이 거부되었습니다. 국가는 25%의 비의무 위반 기회가 실패한 후 공격 의도를 포기했습니다.",
+      "sender": "유엔 사무국"
+    },
+    "icbmAssembly": {
+      "title": "조립 완료: 대륙간 탄도 미사일 {count}기, 전투 준비 완료!",
+      "sender": "국가전략핵사령부",
+      "message": "국가 전략 뉴스! {country}의 대륙간 탄도 미사일 {count}기가 조립되어 군에 배치되었습니다. 현재 가동 가능한 재고: {total}기.",
+      "effect": "대륙간 탄도 미사일 {count}기가 전투 준비를 마치고 무기고에 추가되었습니다."
+    },
+    "espionageRecovery": {
+      "title": "간첩행위 종식의 영향",
+      "sender": "국가정보국",
+      "message": "첩보 효과가 해제되어 군사력과 체력이 정상 수치로 돌아옵니다. 병력과 방어 장비 수는 변경되지 않습니다."
+    },
+    "peacekeeperArrival": {
+      "title": "평화군이 도착하다",
+      "sender": "유엔 평화유지 본부"
+    },
+    "requestedInvasion": {
+      "defenseSender": "국방부",
+      "foreignAffairsSender": "외교부 — {attackerCountry}",
+      "alliedDefenseSender": "국방부 및 연합국({attackerCountry})",
+      "sameCountryTitle": "연합군 공격 취소",
+      "sameCountryMessage": "{attackerCountry}과 {targetCountry}는 동일한 국가이므로 공격이 취소됩니다.",
+      "noCityTitle": "📍 대상 도시가 선택되지 않았습니다.",
+      "noCityMessage": "{targetCountry}에 대한 {attackerCountry}의 공격 요청은 대상 도시가 선택되지 않았기 때문에 취소되었습니다.",
+      "invalidCityTitle": "📍 잘못된 대상 도시",
+      "invalidCityMessage": "{targetCountry}에 대한 {attackerCountry}의 공격은 {city}이 더 이상 대상 국가의 소유가 아니거나 지도 데이터에서 사용할 수 없기 때문에 취소되었습니다. 아직 유효한 대상 도시를 선택하세요.",
+      "targetCapturedTitle": "⚔️ 공격 요청 취소됨",
+      "targetCapturedMessage": "{targetCountry}에 대한 공격 요청은 {city} 시가 이미 다른 국가의 통제를 받고 있기 때문에 취소되었습니다.",
+      "attackerGoneTitle": "⚔️ 공격 요청 취소됨",
+      "attackerGoneMessage": "{attackerCountry}에는 더 이상 작전을 시작할 수 있는 영토가 없기 때문에 공격 요청이 취소되었습니다.",
+      "declinedTitle": "📩 공격 요청 거부",
+      "declinedMessage": "{attackerCountry}은(는) {targetCountry}에 대한 공격 요청을 거부했습니다. {amount} NEO 제안의 승인 확률은 {chance}%입니다.",
+      "warBanTitle": "🕊️ 유엔 결의안으로 공격 취소",
+      "warBanMessage": "{attackerCountry}의 {targetCountry}에 대한 공격 계획은 전 세계적인 전쟁 금지 조치가 아직 유효하기 때문에 차단되었습니다.",
+      "selfAttackTitle": "공격이 중단됨",
+      "selfAttackMessage": "{targetCountry}이(가) 귀하의 국가이므로 공격이 취소됩니다.",
+      "acceptedTitle": "⚔️ 연합군 공격 작전 개시",
+      "acceptedMessage": "공격 요청이 승인되었습니다! {attackerCountry} 군대는 {amount} NEO 제안을 받은 후 {targetCountry}를 향해 이동하고 있습니다. 승인 확률: {chance}%."
+    },
+    "militaryOperations": {
+      "retreatTitle": "🏳️ 병력 철수",
+      "retreatSender": "국군 본부({attacker})",
+      "retreatMessage": "{target}에 대한 공격적인 작전이 종료되었습니다. 군대는 영토를 합병하지 않고 본거지로 철수했다."
+    },
+    "coup": {
+      "sender": "비밀작전사령부",
+      "failedTitle": "쿠데타 작전 실패",
+      "failedMessages": {
+        "missingData": "국가 또는 이념 데이터가 불완전합니다. 쿠데타는 일어나지 않았다.",
+        "selfTarget": "자기 나라에 대한 쿠데타는 일어날 수 없습니다.",
+        "updateUnavailable": "국가 데이터 업데이트는 제공되지 않습니다. 쿠데타는 일어나지 않았다.",
+        "intercepted": "{target}의 쿠데타 작전은 지역 보안군과 방첩군에 의해 좌절되었습니다(가능성: {chance}%). 외교 관계가 급격히 악화되었습니다.",
+        "saveFailed": "대상 국가의 주를 시뮬레이션에 저장할 수 없습니다."
+      },
+      "successTitle": "쿠데타 작전 성공",
+      "successMessage": "{target}에서의 쿠데타 작전은 성공했습니다. 대상 국가는 꼭두각시가 되고 외교 관계는 {relationIncrease} 포인트 증가합니다."
+    },
+    "icbmImpact": {
+      "attackerTitle": "대륙간 탄도 미사일 핵 공격의 영향!",
+      "attackerSender": "핵전략지휘센터",
+      "attackerMessage": "대륙간 탄도 미사일 탄두가 {country}의 방어 시설을 파괴하고 군사력의 30%를 감소시켰습니다!",
+      "defenderTitle": "☢️ 대륙간 탄도 미사일 공격으로 인한 군사 피해!",
+      "defenderSender": "국군 본부",
+      "defenderMessage": "긴급 경보! 적의 대륙간 탄도 미사일 탄두({country})가 폭발해 우리 군사 기지가 파괴되었습니다. 국방력이 15% 감소했습니다!",
+      "retaliationTitle": "🚨 대륙간 탄도 미사일 반격 개시!",
+      "retaliationSender": "국방부 및 국가초기레이더",
+      "retaliationMessage": "핵 비상 경보! 공격을 받은 {attacker}는 침묵하지 않았습니다. 발사를 감지한 즉시 {target}의 수도를 향해 전략 대륙간 탄도 미사일을 발사했습니다!",
+      "conventionalRetaliationTitle": "⚔️ 반격: 침공 작전 개시!",
+      "conventionalRetaliationSender": "군사정보사령부",
+      "conventionalRetaliationMessage": "전시 비상사태! 우리의 대륙간 탄도 미사일 공격에 대응해 {attacker}는 모든 육·해·공군을 동원해 {target}에 대한 침공을 시작했습니다!"
+    },
+    "unapprovedInvasion": {
+      "organizationTitle": "🚫 국제기구 회원 자격 취소",
+      "sender": "유엔 사무국 및 글로벌 커뮤니티",
+      "organizationMessage": "{attacker}은(는) 유엔 침공 결의안의 명령 없이 {target}에 대한 군사 침공을 개시한 혐의로 국제기구에서 추방되었습니다.",
+      "councilTitle": "🏛️ 비상임 유엔 안전보장이사회 구성원의 자리가 제거되었습니다",
+      "councilSender": "유엔 안전보장이사회 의장직",
+      "councilMessage": "{attacker}의 유엔 안보리 비상임이사국 자격은 유엔 결의의 위임 없이 {target}에 대한 불법 군사 공격을 감행하여 취소되었습니다. 유엔 안전보장이사회의 특권 투표권과 영향력이 취소됩니다!",
+      "sanctionsTitle": "🔥 국제적 비난 및 지속적인 제재",
+      "sanctionsSender": "외교부 및 국제사회",
+      "sanctionsMessage": "{attacker}은(는) 유엔의 명령 없이 {target}에 대해 군사 공격을 가한 것에 대해 글로벌 커뮤니티로부터 제재와 비난을 받았습니다. {affectedCountries} 다른 국가의 외교 관계가 악화되었습니다.",
+      "sanctionNoticeTitle": "⚠️ 유엔 안보리 결의 없는 침략",
+      "sanctionNoticeSender": "유엔 사무국",
+      "sanctionNoticeMessage": "{attacker}는 해당 목표에 대해 여전히 유효한 승인된 유엔 침공 결의안의 명령 없이 {target}을(를) 공격했습니다. {sanction}이(가) {group}에 제출되었습니다. 제재는 결의안이 승인된 경우에만 적용됩니다.",
+      "sanctionTypes": {
+        "arms_embargo": "무기 판매 금지",
+        "economic_embargo": "경제적 금수조치",
+        "economic": "경제 봉쇄",
+        "naval": "해군 봉쇄",
+        "full": "완전한 봉쇄",
+        "military": "군사 침공"
+      },
+      "sanctionGroups": {
+        "generalAssembly": "유엔 총회",
+        "securityCouncil": "유엔 안전보장이사회"
+      }
+    },
+    "securityCouncilElection": {
+      "sender": "유엔 총회 사무국",
+      "dataTitle": "⚠️ 유엔 안전보장이사회 선거 데이터가 완전하지 않습니다.",
+      "dataMessage": "연간 선거 의제에는 모든 193 회원국에 대한 프로필이 필요합니다. 현재 사용 가능한 {profiledVoters} 일치 프로필; 아직 투표를 처리할 수 없습니다.",
+      "delayedTitle": "⚠️ 유엔 안전보장이사회 선거 일정 지연",
+      "delayedMessage": "유엔 안전보장이사회 선거 의제의 단계는 아직 처리되지 않았습니다.",
+      "loadFailedTitle": "⚠️ 유엔 안전보장이사회 선거 일정을 로드하지 못했습니다.",
+      "loadFailedMessage": "주 데이터를 로드하지 못해 6월 선거 안건을 처리할 수 없습니다."
+    },
+    "embassyCompletion": {
+      "title": "대사관 공사 완료",
+      "sender": "외교부",
+      "message": "{target}의 대사관이 완공되어 현재 운영 중입니다."
+    },
+    "militaryAidLate": {
+      "title": "군사 지원에 참여할 시간이 없었습니다",
+      "sender": "국방부",
+      "unknownAlly": "동맹국",
+      "message": "구호군은 {allyCountry}에서의 전투가 시작되기 전에 도착하지 않았습니다. 군대는 돌아와 전투에 참여하지 않았습니다."
+    },
+    "peacekeeperDeparture": {
+      "title": "평화군 출국",
+      "sender": "유엔 평화유지 본부",
+      "message": "평화유지군 호송대가 {target}의 수도를 향해 이동하고 있습니다. {arrivalDate}(여행 기간 {arrivalDays}일)에 도착할 것으로 예상됩니다."
+    },
+    "npcWar": {
+      "title": "워 인터내셔널",
+      "sender": "외교부 {attacker}",
+      "message": "{attacker}이(가) {target}에 대한 공격을 시작했습니다. 군대의 움직임이 지도에 표시되고 분쟁 상황이 보고됩니다."
+    },
+    "aiWar": {
+      "annexTitle": "{attacker}과 {target} 간의 전쟁",
+      "lootTitle": "국제 분쟁: 조사 대상 국가",
+      "sender": "전쟁 보고서 {attacker}",
+      "annexMessage": "{attacker}는 전쟁에서 승리하고 {target}의 전체 영토를 합병했습니다.",
+      "lootMessage": "{attacker}는 전쟁에서 승리하고 국고({cash} NEO)와 {target} 자원을 약탈했습니다. 국가 영토의 소유권은 변경되지 않았습니다.",
+      "annexModalTitle": "국가는 마취되었다",
+      "lootModalTitle": "국가에 대한 여론조사가 실시되었습니다",
+      "annexModalMessage": "{attacker}이(가) 전쟁에서 승리했습니다. 전체 {target} 지역은 이제 {attacker}의 일부입니다.",
+      "lootModalMessage": "{attacker}는 전쟁에서 승리하고 {target}의 자원을 약탈했습니다. 공격을 받은 국가의 영토 소유권에는 변화가 없습니다."
+    },
+    "embassyConstruction": {
+      "title": "대사관 공사 시작",
+      "sender": "{country} 외교부",
+      "message": "{target}에 대사관 건설이 시작되었으며 {date}에 완료될 예정입니다."
+    },
+    "aidDelivery": {
+      "title": "연합군 구호품 도착",
+      "sender": "외교부 {country}",
+      "message": "{country}의 구호 호송대가 도착합니다. {amount} {resource}이(가) 국가 목록에 추가되었습니다.",
+      "defaultCountryName": "동맹국"
+    },
+    "playerLoot": {
+      "title": "약탈 작전 성공",
+      "sender": "국군 본부({attacker})",
+      "message": "{target}의 약탈 작전이 성공적으로 시작되었습니다! {cash}에 달하는 국고와 NEO 및 천연 자원이 확보되었습니다.{lossNote}",
+      "lossNote": "함대의 전투 손실({percent}%): {losses}."
+    },
+    "conquest": {
+      "title": "도시는 성공적으로 정복되었다",
+      "pbbTitle": "점령되지 않은 영토",
+      "noCityTitle": "도시 합병 취소",
+      "sender": "국군 본부({attacker})",
+      "pbbSender": "유엔 합동군",
+      "noCitySender": "국군 본부",
+      "cityMessage": "{attacker} 군대는 {target}에서 {city} 도시를 정복하는 데 성공했습니다. {outcome}{lossNote} 정복한 영토는 지도에 밝은 녹색으로 표시됩니다.",
+      "pbbMessage": "유엔군 연합군은 {target}에서 {city} 시를 점령하는 데 성공했습니다. 해당 영토는 참가국이 아닌 유엔 관리하에 있습니다.{lossNote}",
+      "noCityMessage": "{target}의 대상 도시를 지도 데이터에서 찾을 수 없습니다. 지역이 변경되지 않았습니다.",
+      "fullCollapse": "수도나 기록된 도시 전체가 함락되었습니다. {target}는 이제 축소되어 완전히 추가되었습니다.",
+      "remainingCities": "{target}의 다른 마을은 원래 소유권을 유지합니다.",
+      "lossNote": "함대의 전투 손실({percent}%): {losses}."
+    },
+    "pbb": {
+      "sender": "유엔 사무국",
+      "securityCouncilSender": "유엔 최고 안전보장이사회",
+      "unauthorizedAttackCancelledTitle": "무제한 공격 계획이 취소됨",
+      "unauthorizedAttackCancelledMessage": "{target}에 대한 {attacker}의 공격은 시작되지 않았습니다. 강제 공격의 확률은 {chance}%입니다. 이 노력은 분쟁이 시작되기 전에 중단되었습니다.",
+      "unauthorizedAttacksCancelledTitle": "강제 파업 취소",
+      "unauthorizedAttacksCancelledMessage": "{count} 명령 없는 국제 분쟁 계획이 취소되었습니다. 해결되지 않은 공격의 확률은 {chance}%입니다. 필수 검사를 통과한 공격은 제재 없이 계속 진행될 수 있습니다.",
+      "warBanCancelledTitle": "유엔 전쟁 금지로 공격 중단",
+      "warBanCancelledMessage": "{count} 군사 공격 계획이 취소되었습니다. 적극적인 전쟁 금지; 계획 중 {chance}%만이 의무 조사를 통과하지 않으면 위반 가능성이 있습니다."
+    },
+    "espionage": {
+      "incomingSender": "국가정보국({partner})",
+      "incomingEffect": "치료하지 않으면 3060일 동안 -5%의 군사력 및 체력을 얻을 수 있습니다.",
+      "incomingTitles": {
+        "ringan": "가벼운 간첩: 국경 침투(제작: {partner})",
+        "sedang": "중간 간첩 활동: {partner}에 의한 군사 기지 침투",
+        "berat": "대규모 첩보 활동: 스파이 네트워크 {partner}"
+      },
+      "incomingMessages": {
+        "ringan": "보고하라 사령관! {partner}의 외국 정보 요원이 공식 허가 없이 국경 초소를 넘으려고 시도하는 것이 감지되었습니다. 경계 경비대는 그들의 초기 움직임을 막는 데 성공했습니다.",
+        "sedang": "보안 경고! 간첩 요원 {partner}이 동부 군사 시설에 잠입합니다. 무기 효율성에 관한 여러 가지 비밀 문서가 유출될 위험이 있습니다!",
+        "berat": "지능 비상! {partner}의 고위 스파이 네트워크가 국가 연구 전략 데이터와 우리 군 함대의 위치를 ​​유출했습니다!"
+      },
+      "activeTitle": "적극적인 간첩 행위의 영향",
+      "activeSender": "국가정보국",
+      "activeMessage": "첩보 효과는 {remainingDays} 게임일 동안 군사력과 체력을 ×0,95로 감소시킵니다. 병력과 방어 장비의 수는 변경되지 않았습니다.",
+      "extendedMessage": "새로운 첩보 효과는 활성 효과를 확장하거나 유지합니다. 군사력과 체력는 ×0,95(중첩되지 않음)로 유지되며 {remainingDays}일 남았습니다.",
+      "targets": {
+        "default": "국가정보정보",
+        "military": "군사 정보 및 국방",
+        "economy": "경제 및 예산 인텔리전스"
+      },
+      "offensiveSuccessTitle": "간첩 임무 성공: {country}",
+      "offensiveFailureTitle": "간첩 임무 실패: {country}",
+      "offensiveMilitaryMessage": "정보 작전 보고서: 요원이 {country}에서 군사 데이터({target})를 성공적으로 추출했습니다. 총 {totalUnits} 단위: 육상 {landUnits}, 항공 {airUnits}, 해상 {navalUnits}.",
+      "offensiveEconomyMessage": "정보 운영 보고서: 에이전트가 {country}에서 재정 데이터({target})를 성공적으로 획득했습니다. {budget} NEO 예산; 일일 예상 세입 {dailyTax} NEO.",
+      "offensiveGenericMessage": "정보 운영 보고서: 에이전트가 {country}에서 전략적 데이터({target})에 성공적으로 침투하여 추출했습니다. 상대의 비밀 문서는 암호화되어 본부로 전송되었습니다.",
+      "offensiveFailureMessage": "정보 긴급 보고서: {country}({target})에 대한 간첩 임무가 실패했습니다. 요원은 상대 방첩 네트워크에 의해 감지되어 강제로 대피합니다.",
+      "offensiveSuccessEffect": "{country}의 인텔리전스 데이터({target})가 성공적으로 보호되었습니다.",
+      "offensiveMilitaryEffect": "군사 데이터({target})가 성공적으로 확보되었습니다: 총 {totalUnits} 유닛.",
+      "offensiveEconomyEffect": "재정 데이터({target})가 성공적으로 확보되었습니다. 예산 {budget} NEO, 일일 세금 추정치 {dailyTax} NEO.",
+      "offensiveFailureEffect": "임무가 실패했습니다. 에이전트가 {target} 데이터를 얻을 수 없습니다.",
+      "offensiveSender": "국가정보국(특수작전)"
+    },
+    "sabotage": {
+      "incomingMessage": "{partner}와 연결된 {eventName}이(가) 감지되었습니다. 중요 시설을 보호하고 피해에 즉시 대응하세요.",
+      "incomingSender": "국방부",
+      "defaultTarget": "군사시설",
+      "targetOptions": {
+        "militaryFacility": "군사 시설 및 공장",
+        "energyInfrastructure": "전기 및 에너지 인프라",
+        "foodProduction": "식량 생산",
+        "manufacturing": "제조"
+      },
+      "eventNames": {
+        "infrastruktur": "국가 인프라 파괴",
+        "militer": "군사시설 폭발",
+        "siber": "국방 네트워크에 대한 사이버 공격",
+        "nuklir": "핵시설 사보타주"
+      },
+      "effects": {
+        "infrastruktur": "-5% 전기 건물 및 에너지 광물을 선택하지 않은 경우",
+        "militer": "-5% 치료하지 않고 방치하면 방어 장비가 영구적으로 유지됩니다.",
+        "siber": "-5% 치료하지 않고 방치하면 방어 장비가 영구적으로 유지됩니다.",
+        "nuklir": "-5% 치료하지 않고 방치하면 방어 장비가 영구적으로 유지됩니다."
+      },
+      "impactTitle": "방해행위 피해가 발생했습니다.",
+      "impactSender": "국방부",
+      "infrastructureResultMessage": "방해 행위는 건물의 전기 및 에너지 광물을 유형당 5%(최소 1) 감소시킵니다. 오작동: {losses}.",
+      "militaryResultMessage": "방해 행위는 방어 장비를 카테고리당 5% 영구적으로 감소시킵니다. 손실: {losses}. 인원/보병은 줄어들지 않습니다.",
+      "lossEntry": "{unit}: -{lost} (나머지 {remaining})",
+      "noInfrastructureLosses": "전기 건물이나 에너지 광물은 줄어들 수 없습니다.",
+      "noMilitaryLosses": "방어장비는 감소할 수 없습니다.",
+      "infrastructureItems": {
+        "litium": "리튬 광산",
+        "logam_tanah_jarang": "희토류 금속 채굴",
+        "bijih_besi": "철광석 광산"
+      },
+      "offensiveSuccessTitle": "방해 공작 임무 성공: {country}",
+      "offensiveFailureTitle": "방해 공작 임무 실패: {country}",
+      "offensiveSuccessMessage": "비밀 작전은 {country} 지역의 {target}을(를) 파괴하는 데 성공했습니다. 상대 설비의 손상이 확인되었습니다.",
+      "offensiveFailureMessage": "{country} 지역의 {target}에 대한 작전은 적의 방어 시스템에 의해 좌절되었습니다.",
+      "offensiveSuccessEffect": "{target} 시설이 성공적으로 손상되고 대상의 군사력이 감소합니다.",
+      "offensiveFailureEffect": "임무가 실패했습니다. {target} 설치는 그대로 유지됩니다.",
+      "offensiveSender": "특수부대 및 전투정보사령부"
+    },
+    "socialCultural": {
+      "religionValues": {
+        "Islam": "이슬람교",
+        "Katolik": "카톨릭",
+        "Protestan": "개신교",
+        "Hindu": "힌두교",
+        "Buddha": "부처님",
+        "Shinto": "신도",
+        "Yahudi": "유대인",
+        "Ateisme": "무신론"
+      },
+      "ideologyValues": {
+        "Demokrasi": "민주주의",
+        "Monarki": "군주제",
+        "Kapitalisme": "자본주의",
+        "Sosialisme": "사회주의",
+        "Komunisme": "공산주의",
+        "Nasionalisme": "민족주의",
+        "Konservatisme": "보수주의",
+        "Liberalisme": "자유주의",
+        "Otoritarianisme": "권위주의"
+      },
+      "religion": {
+        "title": "공식 국가 종교 변경: {from} {to}",
+        "scheduledTitle": "종교 변경 예정: {from} {to}",
+        "message": "정부는 국가의 공식 종교 상태를 {from}에서 {to}로 변경했습니다. 이 결정은 사회의 사회적 역동성을 촉발시켰습니다.",
+        "scheduledMessage": "{from}에서 {to}로의 종교 변경은 {completionDate}에 완료될 예정입니다. 변경사항은 해당 날짜 이후부터 적용됩니다.",
+        "sender": "종교민족문화부"
+      },
+      "ideology": {
+        "title": "국가 이념의 변화: {from} {to}",
+        "scheduledTitle": "이념 변경 예정: {from} {to}",
+        "message": "정부는 국가 이데올로기의 방향을 {from}에서 {to}로 변경했습니다. 이러한 변화는 국가의 사회 및 경제 정책에 영향을 미칩니다.",
+        "scheduledMessage": "{from}에서 {to}로의 이념적 변화는 {completionDate}에 완료될 예정입니다. 변경사항은 해당 날짜 이후부터 적용됩니다.",
+        "sender": "국가이념변화자문위원회"
+      },
+      "doctrine": {
+        "title": "새로운 교리 정책: {sliderLabel}",
+        "message": "정부는 {sliderLabel} 지표를 {fromValue}%에서 {toValue}%로 업데이트했습니다.",
+        "sender": "법무인권국가정책부",
+        "stats": {
+          "approval": "동의",
+          "stability": "안정성",
+          "diplomacy": "외교",
+          "economy": "경제",
+          "gdp": "국내총생산",
+          "population": "인구",
+          "satisfaction": "만족",
+          "humanRights": "인권",
+          "tourism": "관광",
+          "foreignInvestment": "외국인 투자",
+          "localIndustry": "지역산업"
+        },
+        "sliders": {
+          "speechScore": "언론과 언론의 자유",
+          "religionScore": "종교적 자유",
+          "demoScore": "시위 및 행동에 대한 권리",
+          "transparencyScore": "예산 및 공공 투명성",
+          "mediaScore": "미디어 및 방송",
+          "internetScore": "인터넷 및 디지털 액세스",
+          "borderScore": "국경 및 이민",
+          "tradeScore": "무역 및 시장",
+          "diplomacyScore": "외교 및 다자간"
+        }
+      }
+    },
+    "basicNeeds": {
+      "electricity": {
+        "title": "전기 위기 경고: 전력 부족 {step}%",
+        "sender": "인도네시아 국영전력공사 및 국가 전력망",
+        "message": "국가 전력망은 {deficit}메가와트(총 부하의 {step}%)가 부족합니다. 현재 생산량은 {production}메가와트이고 예상 소비량은 {consumption}메가와트입니다. 연속 정전을 막으려면 즉시 발전기를 추가로 가동하세요. 이번 위기로 국민 만족도가 {ratingPenalty}점 하락했습니다."
+      },
+      "housing": {
+        "title": "주택 적자 경고: 주민들의 주택 수요",
+        "criticalTitle": "심각한 주택 위기: 만족도 지수 {satisfaction}/100!",
+        "sender": "주택 및 주거 지역부",
+        "message": "주택 만족도 지수는 {satisfaction}/100입니다. 총 {shortage}명이 아직 적절한 주택을 갖고 있지 않습니다(총 {population}명 중 {percentage}%만이 서비스를 받고 있습니다). 이 위기를 극복하기 위해 보조금을 받는 주택, 아파트 또는 기타 보호소를 건설하십시오."
+      },
+      "food": {
+        "title": "식량 부족: {total} 카테고리의 {count} 주의가 필요함",
+        "sender": "농림축산식품부 및 식품청",
+        "message": "{total} 핵심 카테고리의 {count}에 대한 식량 수요 범위는 목표보다 낮습니다. 카테고리에는 주요 식품, 동물 및 식물성 단백질, 야채 및 기본 필수품이 포함됩니다. 후발 카테고리의 생산, 수입 또는 유통을 늘립니다."
+      },
+      "publicServices": {
+        "title": "공공 서비스 위기: 서비스 지수 {score}/100!",
+        "sender": "국가개발공공서비스부",
+        "message": "공공 서비스 만족도 지수는 {score}/100로, 최소 한도인 20/100보다 낮습니다. 인프라, 교육, 건강, 법 집행, 스포츠 및 상업 서비스는 {population} 삶의 요구를 충족하지 않습니다. 즉시 공공시설을 건설하세요."
+      },
+      "population": {
+        "title": "인구 부족 경고",
+        "sender": "내무부",
+        "message": "{country}의 인구는 하루에 {dailyLoss}명씩 감소했습니다. 상황이 계속되면 30일 안에 감소폭이 {monthlyLoss}명에 이를 것으로 예상됩니다. 음식, 보호소, 의료 정책을 검토합니다."
+      }
+    },
+    "populationCrisis": {
+      "title": "{status}",
+      "sender": "인구부",
+      "message": "{factor}이(가) {tier} 등급으로 저하되었습니다. 순증가: {netGrowth}명/일.",
+      "status": {
+        "nationalCrisis": "국가적 위기",
+        "foodCrisis": "식량 위기",
+        "demographicPressure": "인구학적 압력",
+        "needsAttention": "주의가 필요하다",
+        "stable": "안정적"
+      },
+      "factor": {
+        "pangan": "식량 위기",
+        "hunian": "주택 위기",
+        "overpopulasi": "인구 과잉",
+        "kesehatan": "건강 위기"
+      }
+    },
+    "cabinet": {
+      "sender": "내각 사무국 및 국무회의",
+      "upgradeTitle": "캐비닛 업그레이드: {department}(레벨 {oldLevel} 레벨 {newLevel})",
+      "upgradeMessage": "대통령과 내각은 추가 예산을 승인하고 {department}의 운영 능력을 {oldLevel} 레벨에서 {newLevel} 레벨로 늘렸습니다. 이 업그레이드는 {effect}를 강화합니다.",
+      "restructureTitle": "캐비닛 재구성: {department}(레벨 {oldLevel} 레벨 {newLevel})",
+      "restructureMessage": "정부는 {department} 사역 직위의 효율성을 {oldLevel} 레벨에서 {newLevel} 레벨로 조정했습니다."
+    },
+    "organization": {
+      "names": {
+        "interpol": "인터폴",
+        "who": "세계보건기구",
+        "unesco": "유엔 교육과학문화기구",
+        "wto": "세계무역기구",
+        "ilo": "국제노동기구",
+        "fao": "식량농업기구",
+        "imo": "국제해사기구",
+        "itu": "국제전기통신연합",
+        "wmo": "세계기상기구",
+        "asean": "동남아시아국가연합",
+        "eu": "유럽연합",
+        "arabLeague": "아랍연맹",
+        "africanUnion": "아프리카 연합",
+        "oic": "이슬람협력기구",
+        "brics": "브릭스(브라질, 러시아, 인도, 중국, 남아프리카공화국)",
+        "nato": "북대서양조약기구",
+        "opec": "석유수출국기구",
+        "g20": "20인 그룹"
+      },
+      "unCategory": "유엔기구",
+      "regionalCategory": "지역 조직",
+      "acceptedTitle": "{organization} 회원 가입이 승인되었습니다",
+      "rejectedTitle": "{organization} 멤버십이 거부되었습니다.",
+      "sender": "사무국 {organization}",
+      "acceptedMessage": "{country}의 {organization} 가입 신청서는 협상 후 30일 후에 접수되었습니다. 이제 멤버십 및 단체 혜택이 활성화되었습니다.",
+      "rejectedMessage": "{country}의 {organization} 가입 신청은 30일의 협상 후에 거부되었습니다. 주에서는 나중에 다시 신청할 수 있습니다."
+    },
+    "security": {
+      "category": "경찰사건",
+      "title": "경찰 사건: {eventName}",
+      "sender": "주 경찰({country})",
+      "message": "{eventName} 사건은 {country}에서 보고되었습니다. 경찰은 피해 주민을 확보하고 사건 경위를 조사하며 보안 복구 조치를 취하고 있다.",
+      "risk": "보건 및 법 집행 부문의 보안 위험: {percent}%",
+      "people": "사람들",
+      "events": {
+        "armedRobbery": "무장강도",
+        "financialRobbery": "금융 센터 강도",
+        "burglary": "침입 및 도난",
+        "organizedCrime": "조직범죄 네트워크",
+        "unrest": "폭동과 질서의 무질서",
+        "pickpocketing": "공공 장소에서의 소매치기",
+        "vehicleTheft": "차량 도난",
+        "digitalFraud": "디지털 사기",
+        "vandalism": "공공시설 파손행위",
+        "kidnapping": "납치",
+        "extortion": "비즈니스 행위자 강탈",
+        "humanTrafficking": "인신매매"
+      }
+    },
+    "tradeModal": {
+      "recommendation1": "경제 정책 메뉴에서 경제 시스템을 변경하세요.",
+      "recommendation2": "경제 집중화 점수를 85 미만으로 낮추세요.",
+      "recommendation3": "보다 개방적인 거래 이념과 규정을 고려하십시오.",
+      "reason1": "극도의 경제 집중화(85 이상의 점수).",
+      "reason2": "폐쇄적 이데올로기는 국가 통제를 증가시킵니다.",
+      "reason3": "국제 무역 블록과의 보호주의 마찰.",
+      "customReason": "{partner}와의 거래는 국가 외교 및 규제 요건을 충족하지 않습니다. 현재 경제 시스템: {economy}."
+    },
+    "alliedAid": {
+      "title": "군사 지원 요청: {target}",
+      "sender": "국방부 {target}",
+      "allyStrength": "연합국",
+      "attackerStrength": "공격력"
+    }
+  },
+  "dynamicEventTranslations": {
+    "disaster": {
+      "message": "{eventName} 사건은 {country}을 강타하여 {victims}의 생명에 영향을 미치고 {loss} NEO 손실을 초래했습니다. 즉시 구호품을 배포하고 대피하세요.",
+      "messageWithScale": "{eventName} 사건은 {country}을 강타하여 {victims}의 생명에 영향을 미치고 {loss} NEO 손실을 초래했습니다. {severityNote} 즉시 구호품을 배포하고 대피하세요.",
+      "sender": "국가재난관리청({country})",
+      "isolatedScale": "현장 분석을 통해 고립된 규모의 재난이 확인되었습니다.",
+      "catastrophicScale": "현장 분석 결과 치명적인 재난이 확인되었습니다.",
+      "categories": {
+        "geological": "지질재해",
+        "hydrometeorological": "수문기상재해",
+        "fire": "화재 재해",
+        "coastal": "해양 및 연안 재해",
+        "environmentalHealth": "환경 보건 위기"
+      },
+      "eventNames": {
+        "earthquakeLight": "가벼운 지진",
+        "earthquakeMajor": "대지진",
+        "volcanicEruption": "화산 폭발",
+        "tsunami": "쓰나미",
+        "landslide": "산사태",
+        "majorFlood": "대홍수",
+        "flashFlood": "돌발 홍수",
+        "drought": "긴 가뭄",
+        "tropicalStorm": "열대성 폭풍",
+        "cyclone": "열대 사이클론",
+        "tornado": "토네이도",
+        "hailstorm": "극심한 우박",
+        "forestFire": "산불",
+        "peatFire": "이탄지 화재",
+        "industrialFire": "산업 화재",
+        "settlementFire": "대규모 주거 화재",
+        "coastalErosion": "해변 마모",
+        "waterspout": "해양 토네이도",
+        "seaLevelRise": "해수 상승",
+        "foodPoisoning": "대량 식중독",
+        "waterContamination": "깨끗한 물 중독",
+        "airPollution": "극심한 대기 오염",
+        "hazardousWaste": "유해·독성 폐기물 위기",
+        "heatwave": "치명적인 폭염",
+        "snowstorm": "눈폭풍 및 극심한 동상",
+        "sinkhole": "갑작스러운 거대 싱크홀",
+        "refineryFire": "정유소 및 석유 창고 화재"
+      }
+    },
+    "outbreak": {
+      "title": "{outbreakType}: {eventName}",
+      "titleWithVariant": "{outbreakType}: {eventName} {variant}",
+      "message": "{country}에서 {eventName}이 감지되었습니다. {duration}일 동안 {infected}명이 감염되었고 {deaths}명의 사상자가 발생한 것으로 기록되었습니다. 공중 보건 조치를 즉시 시행하십시오.",
+      "messageWithVariant": "{country}에서 {eventName}이 감지되었습니다. {duration}일 동안 {infected}명이 감염되었고 {deaths}명의 사상자가 발생한 것으로 기록되었습니다. 건강 상태: {variant}. 공중 보건 조치를 즉시 시행하십시오.",
+      "sender": "보건부 및 누구({country})",
+      "epidemic": "질병 발생",
+      "pandemic": "글로벌 팬데믹",
+      "localizedCluster": "지역화된 클러스터",
+      "superSpreader": "슈퍼 확산 균주 돌연변이",
+      "categories": {
+        "infectious": "전염병 발생(전염병)",
+        "animalAndPlant": "동식물 질병(전염병)",
+        "mutations": "유전자 돌연변이 및 슈퍼버그",
+        "pandemic": "글로벌 팬데믹"
+      },
+      "eventNames": {
+        "dengue": "뎅기열 발병",
+        "malaria": "말라리아 발병",
+        "cholera": "콜레라 발병",
+        "typhoid": "발진티푸스 발생",
+        "tuberculosis": "결핵 발생",
+        "hepatitisA": "A형 간염 발병",
+        "measles": "홍역 발병",
+        "polio": "소아마비 발병",
+        "diphtheria": "디프테리아 발병",
+        "rabies": "광견병 발병",
+        "avianFlu": "H5N1 조류 독감",
+        "footAndMouth": "구제역",
+        "ricePlanthopper": "벼멸구 해충",
+        "ganoderma": "영지버섯",
+        "tungro": "퉁그로 바이러스",
+        "ratInfestation": "대규모 쥐 해충",
+        "bananaWilt": "바나나 세균성 시들음",
+        "africanSwineFever": "아프리카돼지열병",
+        "superbug": "저항성 슈퍼버그 발생",
+        "candidaAuris": "치명적인 곰팡이 발생(칸디다 오리스)",
+        "autoimmune": "대량 자가면역 질환",
+        "globalInfluenza": "글로벌 인플루엔자 유행성",
+        "coronavirusVariant": "돌연변이 코로나 바이러스 전염병",
+        "pathogenX": "신종 바이러스 대유행(병원체 X)",
+        "mpox": "엠폭스 유행",
+        "hivVariant": "새로운 인간면역결핍바이러스 변이 감염 확산",
+        "zombieVirus": "좀비 바이러스(바이오랩 발발)",
+        "engineeredSpanishFlu": "조작된 스페인 독감 돌연변이",
+        "mysteriousEncephalitis": "신비한 뇌염 발병",
+        "congoHemorrhagicFever": "크림-콩고 출혈열",
+        "marburgVariant": "새로운 유형의 마르부르크 바이러스 대유행",
+        "redTide": "해양 생물독소 변칙(적조)"
+      }
+    },
+    "electricity": {
+      "title": "전력 위기: {eventName} [{severity}]",
+      "message": "{country}의 {eventName} 사건으로 {deficit}메가와트의 전력 부족이 발생해 약 {duration}일 동안 {areaCount}개 지역에 영향을 미쳤습니다.",
+      "sender": "인도네시아 국영전력공사 - {country}",
+      "ratingImpact": "평점이 {impact}포인트 하락합니다.",
+      "severities": {
+        "ringan": "경량",
+        "sedang": "중간",
+        "berat": "헤비",
+        "kritis": "심각"
+      },
+      "eventNames": {
+        "mildShortage": "경미한 전력 부족",
+        "substationMaintenance": "주 변전소 유지 관리",
+        "gasShortage": "가스 발전소 연료 공급 위기",
+        "transmissionFault": "본선 전송 중단",
+        "hydropowerDrought": "극심한 가뭄으로 수력 발전 감소",
+        "turbineFailure": "화력 발전소 터빈 고장",
+        "nationalEnergyCrisis": "국가 에너지 위기",
+        "systemicBlackout": "대규모 전신 정전"
+      },
+      "areas": {
+        "mediumHousing": "중간 하우징",
+        "commercialArea": "상업지역",
+        "lightIndustry": "경공업",
+        "cityCenterDistrict": "다운타운 지구",
+        "industrialZone": "산업지역",
+        "primaryGasPlant": "주 가스 발전소",
+        "manufacturingIndustry": "제조업",
+        "tradeDistrict": "무역지역",
+        "metropolitanArea": "수도권",
+        "heavyIndustryZone": "중공업지대",
+        "dataCenter": "데이터 센터",
+        "primaryHydroSystem": "주요 수력 발전 시스템",
+        "energyIntensiveIndustry": "에너지집약적 산업",
+        "hospital": "병원",
+        "governmentCenter": "정부 센터",
+        "mainCoalPlant": "주 발전소",
+        "strategicIndustrialZone": "전략산업지역",
+        "internationalAirport": "국제공항",
+        "mainPort": "주요 항구",
+        "nationalGrid": "국가 전체 전력 시스템",
+        "vitalIndustry": "핵심산업",
+        "healthFacilities": "의료 시설",
+        "transportSystem": "교통 시스템",
+        "nationalCommunications": "국가 커뮤니케이션",
+        "nationwideGrid": "국토 전체",
+        "interconnectionGrid": "상호 연결 그리드",
+        "criticalInfrastructure": "중요 인프라",
+        "financialSector": "금융 부문",
+        "emergencyServices": "응급 서비스"
+      }
+    }
+  },
+  "tradeAccess": {
+    "reasons": {
+      "centralizationMonitored": "높은 중앙 집중화; 무역은 국제사회에 의해 감시됩니다.",
+      "centralizationLimitsImports": "중앙 집중화 제한이 높아 가져오기가 제한됩니다.",
+      "ideologyCentralizes": "지배적인 이데올로기는 중앙 집중화를 증가시킵니다.",
+      "religionRestrictsTrade": "종교 기반 정책은 세계 무역을 제한합니다.",
+      "extremeCentralization": "극도의 중앙화(85 이상의 점수)."
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { HandHeart } from 'lucide-react';
 import RootInfoModalHeader from '@/app/page/root_modals_design_menu/RootInfoModalHeader';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import NotebookModalWrapper from '@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper';
+import { getLocalizedCountryName } from '@/app/logic/countryNameLogic';
 
 interface ProvinceAidItem {
   key: string;
@@ -92,6 +93,7 @@ export default function ProvinceAidModal({
   onConfirm
 }: ProvinceAidModalProps) {
   const { t, language } = useLanguage();
+  const localizedTargetCountry = getLocalizedCountryName(targetCountry, language);
   const availableSectors = AID_SECTORS.map(sector => ({
     ...sector,
     availableItems: sector.items
@@ -128,7 +130,7 @@ export default function ProvinceAidModal({
           size="compact"
           actions={
             <div className="text-right">
-              <p className="text-sm text-[#B7D5CD]">{t('detail_negara_ai.province.targetLabel')}: {targetCountry}</p>
+              <p className="text-sm text-[#B7D5CD]">{t('detail_negara_ai.province.targetLabel')}: {localizedTargetCountry}</p>
               <p className="mt-1 text-xs font-bold text-orange-300">
                 {t('detail_negara_ai.tension')}: {provinceTension}
               </p>

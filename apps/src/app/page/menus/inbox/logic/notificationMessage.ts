@@ -90,6 +90,47 @@ const AI_WAR_ANNEX_NOTIFICATION_PREFIX = 'notif-ai-war-annex-';
 const AI_WAR_LOOT_NOTIFICATION_PREFIX = 'notif-ai-war-loot-';
 const COVERT_ESPIONAGE_RESULT_PREFIX = 'notif-covert-espionage-active-';
 const COVERT_SABOTAGE_RESULT_PREFIX = 'notif-covert-sabotage-result-';
+const EMBASSY_CONSTRUCTION_TITLE_KEY = 'side_inbox.dynamicNotifications.embassyConstruction.title';
+const EMBASSY_CONSTRUCTION_MESSAGE_KEY = 'side_inbox.dynamicNotifications.embassyConstruction.message';
+
+function isEmbassyConstructionNotification(
+ notification: { title?: string; titleKey?: string },
+ t: TranslationFunction
+): boolean {
+ if (notification.titleKey === EMBASSY_CONSTRUCTION_TITLE_KEY) return true;
+ const title = notification.title?.trim().toLowerCase();
+ return Boolean(
+ title &&
+ (title.includes('pembangunan kedutaan dimulai') ||
+ title === t(EMBASSY_CONSTRUCTION_TITLE_KEY).trim().toLowerCase())
+ );
+}
+
+function extractTemplateParamsFromMessage(
+ message: string,
+ template: string
+): InboxMessageParams | undefined {
+ const names: string[] = [];
+ const placeholderPattern = /\{(\w+)\}/g;
+ let cursor = 0;
+ let match: RegExpExecArray | null;
+ let pattern = '';
+
+ while ((match = placeholderPattern.exec(template)) !== null) {
+ const staticText = template.slice(cursor, match.index);
+ pattern += `${staticText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(.+?)`;
+ names.push(match[1]);
+ cursor = match.index + match[0].length;
+ }
+
+ if (names.length === 0) return undefined;
+ const finalText = template.slice(cursor);
+ pattern += finalText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+ const values = message.match(new RegExp(`^${pattern}$`));
+ if (!values) return undefined;
+
+ return Object.fromEntries(names.map((name, index) => [name, values[index + 1]]));
+}
 
 const LEGACY_LOOT_UNIT_KEYS: Record<string, string> = {
  'prajurit infanteri': 'barak',
@@ -551,7 +592,7 @@ function localizeInboxParams(
  params: InboxMessageParams,
  t?: TranslationFunction
 ): InboxMessageParams {
- const countryParam = /(country|partner|proposer|target|attacker|ally|enemy|sekutu|penyerang|mitra|pihak|user)/i;
+ const countryParam = /(country|partner|proposer|target|attacker|ally|enemy|tester|launcher|province|sekutu|penyerang|mitra|pihak|user)/i;
  return Object.fromEntries(
  Object.entries(params).map(([name, value]) => [
  name,
@@ -561,12 +602,14 @@ function localizeInboxParams(
  ? getLocalizedInboxDuration(value, t)
  : name.toLowerCase() === 'taxname'
  ? getLocalizedTaxName(value, t)
- : countryParam.test(name)
- ? isGlobalCountryTarget(value)
+ : name.toLowerCase() === 'winners'
+ ? value === getIdTemplate('side_inbox.notificationMessages.securityCouncilElection.noResults')
  ? t
- ? t('side_inbox.geopolitics.globalTarget')
- : getIdTemplate('side_inbox.geopolitics.globalTarget')
- : getLocalizedCountryName(value)
+ ? t('side_inbox.notificationMessages.securityCouncilElection.noResults')
+ : value
+ : value.split(/,\s*/).map(country => getLocalizedCountryName(country)).join(', ')
+ : countryParam.test(name)
+ ? localizeInboxCountryParam(name, value, t)
  : name === 'organization' && getOrganizationNameKey(value)
  ? t
  ? getLocalizedOrganizationName(value, t)
@@ -574,6 +617,34 @@ function localizeInboxParams(
  : value,
  ])
  );
+}
+
+function localizeInboxCountryParam(name: string, value: string, t?: TranslationFunction): string {
+ const normalizedValue = value.trim().toLowerCase();
+ const isPartnerPlaceholder = /partner|mitra/i.test(name) &&
+ (!normalizedValue || LEGACY_PARTNER_PLACEHOLDERS.has(normalizedValue));
+ if (isPartnerPlaceholder) {
+ return t
+ ? t('side_inbox.fallbacks.partner')
+ : getIdTemplate('side_inbox.fallbacks.partner');
+ }
+ if (isGlobalCountryTarget(value)) {
+ return t
+ ? t('side_inbox.geopolitics.globalTarget')
+ : getIdTemplate('side_inbox.geopolitics.globalTarget');
+ }
+ return getLocalizedCountryName(value);
+}
+
+// Old saves may contain the fallback label itself instead of an actual partner country.
+const LEGACY_PARTNER_PLACEHOLDERS = new Set(['mitra', 'partner', '파트너']);
+
+export function getLocalizedInboxPartner(
+ partnerCountry: string | undefined,
+ t: TranslationFunction
+): string {
+ const partner = localizeInboxCountryParam('partner', partnerCountry || '', t);
+ return partner;
 }
 
 const TAX_NAME_TRANSLATIONS: Record<string, { key: string; defaultLabel: string }> = {
@@ -634,8 +705,10 @@ export function getInboxNotificationTitle(
  isOffensive?: boolean;
  operationResult?: string;
  partnerCountry?: string;
- proposerCountry?: string;
  targetCountry?: string;
+ provinceName?: string;
+ enemyCountry?: string;
+ proposerCountry?: string;
  attackerCountry?: string;
  message?: string;
  id?: string;
@@ -663,8 +736,8 @@ export function getInboxNotificationTitle(
  if (notification.id?.startsWith(AI_WAR_LOOT_NOTIFICATION_PREFIX)) {
  return t('side_inbox.dynamicNotifications.aiWar.lootTitle');
  }
- if (notification.title.toLowerCase().includes('pembangunan kedutaan dimulai')) {
- return t('side_inbox.dynamicNotifications.embassyConstruction.title');
+ if (isEmbassyConstructionNotification(notification, t)) {
+ return t(EMBASSY_CONSTRUCTION_TITLE_KEY);
  }
  if (isPlayerAnnexNotification(notification)) {
  if (isLegacyAnnexationCancellation(notification)) {
@@ -685,9 +758,13 @@ export function getInboxNotificationTitle(
  return t('side_inbox.dynamicNotifications.playerLoot.title');
  }
  if (notification.tradeType === 'usulan_keamanan_pbb') {
+ const rawTarget = notification.targetCountry || '';
+ const target = isGlobalCountryTarget(rawTarget)
+ ? t('side_inbox.geopolitics.globalTarget')
+ : getLocalizedCountryName(rawTarget);
  return t('side_inbox.listTitles.keamananPBB', {
  proposer: getLocalizedCountryName(notification.proposerCountry || ''),
- target: getLocalizedCountryName(notification.targetCountry || ''),
+ target,
  });
  }
  if (notification.tradeType === 'bantuan_sekutu') {
@@ -698,24 +775,42 @@ export function getInboxNotificationTitle(
  const pbbKind = getLegacyPbbNotificationKind(notification);
  if (pbbKind) return t(getLegacyPbbTranslationKey(pbbKind, 'Title'));
  if (notification.tradeType === 'spionase') {
+ const country = notification.targetCountry || notification.partnerCountry;
+ const localizedCountry = country
+ ? getLocalizedCountryName(country)
+ : t('side_inbox.fallbacks.target');
  if (notification.isOffensive) {
  const key = notification.operationResult === 'success'
  ? 'side_inbox.dynamicNotifications.espionage.offensiveSuccessTitle'
  : 'side_inbox.dynamicNotifications.espionage.offensiveFailureTitle';
  return t(key, {
- country: getLocalizedCountryName(notification.targetCountry || notification.partnerCountry || ''),
+ country: localizedCountry,
  });
  }
- return t('side_inbox.defense.spionaseTitle', {
- partner: getLocalizedCountryName(notification.partnerCountry || ''),
- });
+ const partner = notification.partnerCountry
+ ? getLocalizedCountryName(notification.partnerCountry)
+ : t('side_inbox.fallbacks.target');
+ return t('side_inbox.defense.spionaseTitle', { partner });
  }
  if (notification.tradeType === 'sabotase') {
- const country = getLocalizedCountryName(notification.targetCountry || notification.partnerCountry || '');
+ const rawCountry = notification.targetCountry || notification.partnerCountry;
+ const country = rawCountry
+ ? getLocalizedCountryName(rawCountry)
+ : t('side_inbox.fallbacks.target');
  const key = notification.isOffensive
  ? `side_inbox.dynamicNotifications.sabotage.${notification.operationResult === 'success' ? 'offensiveSuccessTitle' : 'offensiveFailureTitle'}`
  : 'side_inbox.listTitles.sabotase';
  return t(key, notification.isOffensive ? { country } : { partner: country });
+ }
+ if (notification.tradeType === 'diserang') {
+ return t('side_inbox.defense.diserangTitle');
+ }
+ if (notification.tradeType === 'pemberontakan') {
+ const rawCountry = notification.provinceName || notification.targetCountry;
+ const country = rawCountry
+ ? getLocalizedCountryName(rawCountry)
+ : t('side_inbox.fallbacks.region');
+ return t('side_inbox.defense.pemberontakanTitle', { country });
  }
  return localizeCountryNamesInText(notification.title);
  }
@@ -753,6 +848,7 @@ export function getInboxNotificationSender(
  targetCountry?: string;
  id?: string;
  title?: string;
+ titleKey?: string;
  provinceName?: string;
  attackerCountry?: string;
  },
@@ -778,10 +874,14 @@ export function getInboxNotificationSender(
  attacker: getLocalizedCountryName(attackerCountry),
  });
  }
- if (notification.title?.toLowerCase().includes('pembangunan kedutaan dimulai')) {
- const country = notification.sender.match(/^Kementerian Luar Negeri\s+(.+)$/i)?.[1] || '';
+ if (isEmbassyConstructionNotification(notification, t)) {
+ const rawCountry = notification.senderParams?.country
+ || notification.sender.match(/^Kementerian Luar Negeri\s+(.+)$/i)?.[1];
+ const country = rawCountry
+ ? getLocalizedCountryName(rawCountry)
+ : t('side_inbox.fallbacks.partner');
  return t('side_inbox.dynamicNotifications.embassyConstruction.sender', {
- country: getLocalizedCountryName(country),
+ country,
  });
  }
  if (isPlayerAnnexNotification(notification)) {
@@ -821,6 +921,16 @@ export function getInboxNotificationSender(
  target: getLocalizedCountryName(notification.targetCountry || (notification as any).allyCountry || ''),
  });
  }
+ if (notification.tradeType === 'diserang') {
+ return t('side_inbox.defense.attackSender');
+ }
+ if (notification.tradeType === 'pemberontakan') {
+ const rawCountry = notification.provinceName;
+ const country = rawCountry
+ ? getLocalizedCountryName(rawCountry)
+ : t('side_inbox.fallbacks.region');
+ return t('side_inbox.defense.pemberontakanSender', { country });
+ }
  if (getLegacyPbbNotificationKind(notification)) {
  return t('side_inbox.dynamicNotifications.pbb.sender');
  }
@@ -828,9 +938,10 @@ export function getInboxNotificationSender(
  const key = notification.isOffensive
  ? 'side_inbox.dynamicNotifications.espionage.offensiveSender'
  : 'side_inbox.dynamicNotifications.espionage.incomingSender';
- return t(key, notification.isOffensive
- ? undefined
- : { partner: getLocalizedCountryName(notification.partnerCountry || '') });
+ const partner = notification.partnerCountry
+ ? getLocalizedCountryName(notification.partnerCountry)
+ : t('side_inbox.fallbacks.target');
+ return t(key, notification.isOffensive ? undefined : { partner });
  }
  if (notification.tradeType === 'sabotase') {
  return t(notification.isOffensive
@@ -841,11 +952,24 @@ export function getInboxNotificationSender(
  }
  if (
  notification.senderKey === 'side_inbox.defense.pemberontakanSender' &&
- !notification.senderParams
+ !notification.senderParams?.country
  ) {
+ const rawCountry = notification.provinceName;
+ const country = rawCountry
+ ? getLocalizedCountryName(rawCountry)
+ : t('side_inbox.fallbacks.region');
  return t(notification.senderKey, {
- country: getLocalizedCountryName(notification.provinceName || ''),
+ country,
  });
+ }
+ if (
+ notification.senderKey === 'side_inbox.dynamicNotifications.espionage.incomingSender' &&
+ !notification.senderParams?.partner
+ ) {
+ const partner = notification.partnerCountry
+ ? getLocalizedCountryName(notification.partnerCountry)
+ : t('side_inbox.fallbacks.target');
+ return t(notification.senderKey, { partner });
  }
  const params = localizeInboxParams({ ...notification.senderParams }, t);
  for (const [name, key] of Object.entries(notification.senderParamKeys ?? {})) {
@@ -861,6 +985,7 @@ export function getInboxNotificationEffectText(
  effectTextParams?: InboxMessageParams;
  effectTextParamKeys?: Record<string, string>;
  tradeType?: string;
+ attackLevel?: string;
  isOffensive?: boolean;
  operationResult?: string;
  operationTarget?: string;
@@ -916,6 +1041,22 @@ export function getInboxNotificationEffectText(
  : 'side_inbox.dynamicNotifications.sabotage.offensiveFailureEffect';
  return t(key, { target });
  }
+ if (notification.tradeType === 'diserang') {
+ const effectByLevel: Record<string, string> = {
+ ancaman: 'threat',
+ serangan_perbatasan: 'borderAttack',
+ deklarasi_perang: 'warDeclaration',
+ invasi: 'invasion',
+ };
+ const effect = effectByLevel[notification.attackLevel || ''] || 'threat';
+ return t(`side_inbox.defense.attackEffects.${effect}`);
+ }
+ if (notification.tradeType === 'pemberontakan') {
+ const risk = notification.effectText?.match(
+ /(\d+(?:[.,]\d+)?%\s*\/\s*\d+(?:[.,]\d+)?%\s*\/\s*\d+(?:[.,]\d+)?%)/
+ )?.[1] || '—';
+ return t('side_inbox.defense.pemberontakanEffect', { risk });
+ }
  return localizeCountryNamesInText(notification.effectText || '');
  }
  const params = localizeInboxParams({ ...notification.effectTextParams }, t);
@@ -937,6 +1078,9 @@ export function getInboxNotificationMessage(
  operationTarget?: string;
  targetCountry?: string;
  partnerCountry?: string;
+ enemyCountry?: string;
+ provinceName?: string;
+ attackLevel?: string;
  level?: string;
  sabotaseType?: string;
  militaryReport?: {
@@ -946,6 +1090,7 @@ export function getInboxNotificationMessage(
  economicReport?: { budget: number; estimatedDailyTaxRevenue: number };
  id?: string;
  title?: string;
+ titleKey?: string;
  attackerCountry?: string;
  deptId?: string;
  effectTranslation?: {
@@ -1028,16 +1173,22 @@ export function getInboxNotificationMessage(
  target: getLocalizedCountryName(notification.targetCountry || match?.[3] || ''),
  });
  }
- if (
- !notification.messageKey &&
- notification.title?.toLowerCase().includes('pembangunan kedutaan dimulai')
- ) {
+ if (!notification.messageKey && isEmbassyConstructionNotification(notification, t)) {
  const match = notification.message.match(
  /Kedutaan Besar di\s+(.+?)\s+dimulai dan dijadwalkan selesai pada\s+(.+?)\./i
  );
- return t('side_inbox.dynamicNotifications.embassyConstruction.message', {
- target: getLocalizedCountryName(match?.[1] || ''),
- date: match?.[2] || '',
+ const parsedParams = extractTemplateParamsFromMessage(
+ notification.message,
+ t(EMBASSY_CONSTRUCTION_MESSAGE_KEY)
+ ) || extractTemplateParamsFromMessage(
+ notification.message,
+ getIdTemplate(EMBASSY_CONSTRUCTION_MESSAGE_KEY)
+ );
+ const target = notification.messageParams?.target ?? parsedParams?.target ?? match?.[1] ?? notification.targetCountry ?? '';
+ const date = notification.messageParams?.date ?? parsedParams?.date ?? match?.[2] ?? '';
+ return t(EMBASSY_CONSTRUCTION_MESSAGE_KEY, {
+ target: getLocalizedCountryName(target),
+ date: String(date),
  });
  }
  if (notification.id?.startsWith(COVERT_ESPIONAGE_RESULT_PREFIX)) {
@@ -1078,10 +1229,16 @@ export function getInboxNotificationMessage(
  }
  if (notification.tradeType === 'spionase') {
  const prefix = 'side_inbox.dynamicNotifications.espionage';
- const country = notification.targetCountry || notification.partnerCountry || '';
+ const rawCountry = notification.targetCountry || notification.partnerCountry;
+ const country = rawCountry
+ ? getLocalizedCountryName(rawCountry)
+ : t('side_inbox.fallbacks.target');
+ const partner = notification.partnerCountry
+ ? getLocalizedCountryName(notification.partnerCountry)
+ : t('side_inbox.fallbacks.target');
  if (!notification.isOffensive) {
  return t(`${prefix}.incomingMessages.${notification.level || 'ringan'}`, {
- partner: getLocalizedCountryName(notification.partnerCountry || ''),
+ partner,
  });
  }
  const target = getEspionageTarget(notification.operationTarget, t);
@@ -1113,10 +1270,14 @@ export function getInboxNotificationMessage(
  if (!notification.isOffensive) {
  const eventName = notification.sabotaseType
  ? t(`${prefix}.eventNames.${notification.sabotaseType}`)
- : '';
+ : t(`${prefix}.eventNames.militer`);
+ const rawPartner = notification.partnerCountry;
+ const partner = rawPartner
+ ? getLocalizedCountryName(rawPartner)
+ : t('side_inbox.fallbacks.target');
  return t(`${prefix}.incomingMessage`, {
  eventName,
- partner: getLocalizedCountryName(notification.partnerCountry || ''),
+ partner,
  });
  }
  const key = notification.operationResult === 'success'
@@ -1126,6 +1287,25 @@ export function getInboxNotificationMessage(
  country: getLocalizedCountryName(notification.targetCountry || notification.partnerCountry || ''),
  target: getSabotageTarget(notification.operationTarget, t),
  });
+ }
+ if (notification.tradeType === 'diserang') {
+ const enemy = notification.enemyCountry
+ ? getLocalizedCountryName(notification.enemyCountry)
+ : t('side_inbox.fallbacks.target');
+ const messageByLevel: Record<string, string> = {
+ ancaman: 'threat',
+ serangan_perbatasan: 'borderAttack',
+ deklarasi_perang: 'warDeclaration',
+ invasi: 'invasion',
+ };
+ const message = messageByLevel[notification.attackLevel || ''] || 'threat';
+ return t(`side_inbox.notificationMessages.diserang.${message}`, { enemy });
+ }
+ if (notification.tradeType === 'pemberontakan') {
+ const country = notification.provinceName
+ ? getLocalizedCountryName(notification.provinceName)
+ : t('side_inbox.fallbacks.region');
+ return t('side_inbox.notificationMessages.rebellion', { country });
  }
  return localizeCountryNamesInText(notification.message);
  }

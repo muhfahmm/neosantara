@@ -35,9 +35,7 @@ export default function KeamananPBBNotificationCard({
  desc: '',
  };
 
- const localizedTitle = notification.titleKey
- ? getInboxNotificationTitle(notification, t)
- : t('side_inbox.pbbSecurityCouncilTitle', { proposer, target });
+ const localizedTitle = getInboxNotificationTitle(notification, t);
  const localizedMessage = actionInfo.desc
  ? (t('side_inbox.pbbSecurityCouncilEmergency', {
  proposer,
@@ -87,7 +85,7 @@ export default function KeamananPBBNotificationCard({
  onClick={onAccept || onRedirect}
  className="px-4 py-1.5 text-[10px] font-black uppercase tracking-wider bg-rose-500 hover:bg-rose-400 text-white rounded-xl transition-all cursor-pointer shadow-[0_0_15px_rgba(244,63,94,0.4)] flex items-center gap-1.5 hover:scale-[1.02] active:scale-[0.98]"
  >
- <span>{t('side_news.badges.invasi_gabungan_pbb')}</span>
+ <span>{t('side_inbox.geopolitics.openResolution')}</span>
  <ArrowRight className="w-3.5 h-3.5" />
  </button>
  )}

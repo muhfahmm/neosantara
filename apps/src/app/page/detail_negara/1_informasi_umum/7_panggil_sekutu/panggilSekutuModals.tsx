@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import CountryPrompt from "../CountryPrompt";
 interface PanggilSekutuModalProps {
 	isOpen: boolean;
 	countryName?: string | null;
@@ -26,7 +27,7 @@ export default function PanggilSekutuModal({ isOpen, countryName, onClose, onCon
 					<RootInfoModalHeader title={t("detail_negara_ai.callAlly.title")} onClose={onClose} size="compact" />
 					
 					<p className="text-sm sm:text-base text-root-text mb-6 leading-relaxed">
-						{t("detail_negara_ai.callAlly.promptPrefix")} <strong className="text-white">{countryName}</strong>? {t("detail_negara_ai.callAlly.promptSuffix")}
+						<CountryPrompt template={t("detail_negara_ai.callAlly.promptPrefix")} countryName={countryName} /> {t("detail_negara_ai.callAlly.promptSuffix")}
 					</p>
 				</div>
 

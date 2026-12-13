@@ -2,7 +2,7 @@
 import RootTable from "@/app/page/root_modals_design_menu/RootTable";
 import SharedModalCloseButton from '@/app/page/root_modals_design_menu/ModalCloseButton';
 import RootModalSidebarLayout from '@/app/page/root_modals_design_menu/RootModalSidebarLayout';
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect, useCallback } from "react";
 import { Radiation, Search, Rocket, ShieldAlert } from "lucide-react";
 import NotebookModalWrapper from "../../../../NotebookModalWrapper";
 import { rootBorderRadius } from "@/app/page/root_modals_design_menu/rootBorderRadius";
@@ -12,6 +12,7 @@ import {
   NPC_COUNTRY_SIMULATION_UPDATED_EVENT,
 } from "@/app/logic/npc_country_simulation/npcCountrySimulation";
 import { useIcbmMenuTranslation } from "@/app/page/paused_menu/terjemahan_paused_menu/useIcbmMenuTranslation";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 export interface DatabaseIcbmRow {
   country_id: number;
@@ -37,6 +38,7 @@ interface PerangNuklirDetailModalProps {
 
 type RankingRow = {
   countryName: string;
+  iso: string;
   totalPower: number;
   darat: number;
   laut: number;
@@ -50,6 +52,10 @@ const formatNumber = (value: unknown, language: string) => {
 
 export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail, currentDate, prefetchedAllCountries, onAction, initialTab = 'ranking' }: PerangNuklirDetailModalProps) {
   const { language, translate } = useIcbmMenuTranslation();
+  const localizedCountryName = useCallback(
+    (name: string, iso?: string) => getLocalizedCountryName(iso || name, language),
+    [language]
+  );
   const [activeTab, setActiveTab] = useState<'ranking' | 'icbm_owners'>(initialTab);
   const [searchQuery, setSearchQuery] = useState("");
   const [icbmList, setIcbmList] = useState<DatabaseIcbmRow[]>([]);
@@ -114,6 +120,7 @@ export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail
 
         return {
           countryName,
+          iso: String(country?.iso || country?.iso_code || ""),
           totalPower: summary.totals.totalPower,
           darat: groupTotals?.darat?.power ?? 0,
           laut: groupTotals?.laut?.power ?? 0,
@@ -128,7 +135,8 @@ export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail
     if (searchQuery.trim()) {
       const query = searchQuery.toLowerCase().trim();
       sortableItems = sortableItems.filter((item) =>
-        item.countryName.toLowerCase().includes(query)
+        item.countryName.toLowerCase().includes(query) ||
+        localizedCountryName(item.countryName, item.iso).toLowerCase().includes(query)
       );
     }
 
@@ -136,10 +144,14 @@ export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail
       if (a.totalPower !== b.totalPower) {
         return b.totalPower - a.totalPower;
       }
-      return a.countryName.localeCompare(b.countryName, language, { sensitivity: "base" });
+      return localizedCountryName(a.countryName, a.iso).localeCompare(
+        localizedCountryName(b.countryName, b.iso),
+        language,
+        { sensitivity: "base" }
+      );
     });
     return sortableItems;
-  }, [rawRankings, searchQuery, language]);
+  }, [rawRankings, searchQuery, language, localizedCountryName]);
 
   // 🔥 Helper parser tanggal lokal untuk menghitung ICBM yang sudah selesai dirakit
   const parseDateLocal = (dateValue: string | Date | null | undefined) => {
@@ -450,6 +462,7 @@ export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail
       const query = searchQuery.toLowerCase().trim();
       list = list.filter((item) =>
         item.country_name.toLowerCase().includes(query) ||
+        localizedCountryName(item.country_name, item.iso).toLowerCase().includes(query) ||
         item.country_slug.toLowerCase().includes(query) ||
         item.iso.toLowerCase().includes(query)
       );
@@ -463,9 +476,13 @@ export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail
       if (a.has_nuclear_program !== b.has_nuclear_program) {
         return a.has_nuclear_program ? -1 : 1;
       }
-      return a.country_name.localeCompare(b.country_name, 'id');
+      return localizedCountryName(a.country_name, a.iso).localeCompare(
+        localizedCountryName(b.country_name, b.iso),
+        language,
+        { sensitivity: "base" }
+      );
     });
-  }, [mergedIcbmOwners, searchQuery, countryDetail]);
+  }, [mergedIcbmOwners, searchQuery, countryDetail, language, localizedCountryName]);
 
   if (!isOpen) return null;
 
@@ -565,7 +582,7 @@ export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail
                           >
                             <td className="px-3 py-2 text-root-subtle">#{index + 1}</td>
                             <td className="px-3 py-2 font-black text-root-text">
-                              {row.countryName} {isUserCountry && <span className="text-[10px] text-root-accent ml-1">{translate("war.you")}</span>}
+                              {localizedCountryName(row.countryName, row.iso)} {isUserCountry && <span className="text-[10px] text-root-accent ml-1">{translate("war.you")}</span>}
                             </td>
                             <td className="px-3 py-2 text-right text-root-subtle">{formatNumber(row.darat, language)}</td>
                             <td className="px-3 py-2 text-right text-root-subtle">{formatNumber(row.laut, language)}</td>
@@ -637,7 +654,7 @@ export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail
                             <td className="px-3 py-2.5 text-root-subtle">#{idx + 1}</td>
                             <td className="px-3 py-2.5 font-black text-root-text flex items-center gap-2">
                               <Rocket className="w-3.5 h-3.5 text-rose-500 shrink-0" />
-                              <span>{row.country_name}</span>
+                              <span>{localizedCountryName(row.country_name, row.iso)}</span>
                               {isUserCountry && <span className="text-[10px] text-root-accent ml-1 font-bold">{translate("war.you")}</span>}
                             </td>
                             <td className="px-3 py-2.5 text-center uppercase tracking-widest text-root-subtle font-mono">

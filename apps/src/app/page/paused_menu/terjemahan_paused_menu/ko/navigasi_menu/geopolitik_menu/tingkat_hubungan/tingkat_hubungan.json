@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "외교관계 수준",
+    "infoTitle": "관계 수준",
+    "infoDescription": "다른 국가와의 외교 관계를 보고, 관계별로 국가를 찾아보고, 가능한 외교 조치를 사용하여 관계를 개선하세요. "
+  },
+  "toolbar": {
+    "legend": "관계 범례",
+    "improveAllAria": "모든 국가와의 관계 개선",
+    "improveAllTitle": "모든 국가와의 관계 개선",
+    "searchAria": "국가 또는 대륙 검색",
+    "searchPlaceholder": "국가/대륙 검색..."
+  },
+  "table": {
+    "number": "번호",
+    "country": "국가 이름",
+    "continent": "대륙",
+    "embassies": "대사관",
+    "relation": "관계 수준",
+    "sortNumber": "숫자로 정렬",
+    "sortCountry": "국가 이름으로 정렬",
+    "sortContinent": "대륙별로 정렬",
+    "sortEmbassies": "대사관 상태순으로 정렬",
+    "sortRelation": "관계 수준별로 정렬",
+    "emptySearch": "검색어 '{query}'와 일치하는 데이터가 없습니다.",
+    "embassyPresent": "대사관 설립",
+    "embassyAbsent": "없음"
+  },
+  "legend": {
+    "title": "외교관계 지표",
+    "countryCount": "({count} 국가)"
+  },
+  "statuses": {
+    "veryPoor": "매우 나쁨",
+    "poor": "나쁨",
+    "neutral": "중립적",
+    "good": "좋음",
+    "veryGood": "매우 좋음"
+  },
+  "continents": {
+    "asia": "아시아",
+    "africa": "아프리카",
+    "europe": "유럽",
+    "northAmerica": "북아메리카",
+    "southAmerica": "남아메리카",
+    "oceania": "오세아니아",
+    "other": "기타"
+  },
+  "diplomacy": {
+    "choosePath": "외교적 접근 방식을 선택하세요",
+    "moneyPath": "재무적 접근 방식(NEO)",
+    "commodityGiftPath": "상품 선물 접근 방식",
+    "allCountries": "모든 국가"
+  },
+  "humanitarianAid": {
+    "title": "인도주의적 지원 프로그램",
+    "inDevelopmentLine1": "개발",
+    "inDevelopmentLine2": "개발",
+    "description": "국제 인도적 지원 시스템이 개발 중입니다. ",
+    "comingSoon": "출시 예정"
+  }
+}

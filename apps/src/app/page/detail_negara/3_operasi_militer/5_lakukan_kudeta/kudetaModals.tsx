@@ -6,6 +6,7 @@ import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/Note
 import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModalHeader";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
 import { calculateCoupSuccessChance } from "./logic/coupChanceCalculator";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 interface KudetaModalProps {
 	isOpen: boolean;
@@ -28,7 +29,7 @@ export default function KudetaModal({
 	onClose,
 	onConfirm,
 }: KudetaModalProps) {
-	const { t } = useLanguage();
+	const { t, language } = useLanguage();
 
 	const chanceBreakdown = useMemo(() => {
 		if (!isOpen) return null;
@@ -61,7 +62,7 @@ export default function KudetaModal({
 				<div className="flex-1 space-y-4 my-2">
 					<p className="text-sm sm:text-base text-root-text leading-relaxed">
 						{t("detail_negara_ai.military.coupPromptPrefix")}{" "}
-						<strong className="text-white">{countryName}</strong>?{" "}
+						<strong className="text-white">{getLocalizedCountryName(countryName, language)}</strong>?{" "}
 						{t("detail_negara_ai.military.coupPromptSuffix")}
 					</p>
 

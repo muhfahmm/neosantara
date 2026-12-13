@@ -10,6 +10,8 @@
   "statsTitle": "Grid Statistics",
   "totalProduction": "Total Electricity Production",
   "estimatedConsumption": "Estimated Consumption",
+  "viewDetails": "View details",
+  "megawattUnit": "MW",
   "detail": {
     "title": "Estimated Electricity Consumption Breakdown",
     "activePlants": "Active power plants",

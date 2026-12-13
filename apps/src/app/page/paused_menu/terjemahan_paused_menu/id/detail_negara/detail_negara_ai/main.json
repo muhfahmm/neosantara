@@ -70,7 +70,7 @@
     "buildTitle": "Konfirmasi Bangun Kedutaan",
     "buildConfirm": "Bangun Kedutaan",
     "insufficientBudget": "Kas Tidak Mencukupi",
-    "buildPromptPrefix": "Apakah Anda ingin membangun kedutaan di",
+    "buildPromptPrefix": "Apakah Anda ingin membangun kedutaan di {country}?",
     "buildCostIn": "Biaya pembangunan di",
     "is": "adalah",
     "withBuildTime": "dengan waktu pembangunan",
@@ -80,69 +80,69 @@
     "destroyTitle": "Konfirmasi Hancurkan Kedutaan",
     "destroyConfirm": "Hancurkan Kedutaan",
     "destroyPrompt": "Apakah Anda yakin ingin menghancurkan kedutaan di {country}? Tindakan ini tidak dapat dibatalkan.",
-    "destroyPromptPrefix": "Apakah Anda yakin ingin menghancurkan kedutaan di",
+    "destroyPromptPrefix": "Apakah Anda yakin ingin menghancurkan kedutaan di {country}?",
     "cannotUndo": "Tindakan ini tidak dapat dibatalkan.",
     "relationReqTitle": "Kedutaan Belum Dapat Dibangun",
     "understood": "Mengerti",
-    "relationReqPrefix": "Hubungan dengan",
+    "relationReqPrefix": "Hubungan dengan {country}",
     "relationReqMid": "harus mencapai minimal",
     "relationReqSuffix": "untuk membangun kedutaan. Hubungan saat ini"
   },
   "pact": {
     "destroyTitle": "Konfirmasi Putus Pakta Non-Agresi",
-    "destroyPromptPrefix": "Apakah Anda yakin ingin memutus pakta non-agresi dengan",
+    "destroyPromptPrefix": "Apakah Anda yakin ingin memutus pakta non-agresi dengan {country}?",
     "destroyPromptSuffix": "Tindakan ini dapat memengaruhi hubungan diplomatik.",
     "destroyConfirm": "Putus Pakta",
     "buildTitle": "Konfirmasi Pakta Non-Agresi",
-    "buildPromptPrefix": "Apakah Anda ingin mengajukan Pakta Non-Agresi kepada",
+    "buildPromptPrefix": "Apakah Anda ingin mengajukan Pakta Non-Agresi kepada {country}?",
     "buildDescription": "Pakta ini akan berlaku jika diterima dan menegaskan bahwa kedua negara tidak akan saling menyerang dalam jangka waktu yang disepakati.",
     "buildConfirm": "Jalin Pakta"
   },
   "alliance": {
     "buildTitle": "Konfirmasi Aliansi Pertahanan",
-    "buildPromptPrefix": "Apakah Anda ingin mengajukan Aliansi Pertahanan dengan",
+    "buildPromptPrefix": "Apakah Anda ingin mengajukan Aliansi Pertahanan dengan {country}?",
     "buildPromptSuffix": "Jika disetujui, kedua negara akan saling membantu saat diserang.",
     "buildConfirm": "Ajukan Aliansi",
     "destroyTitle": "Konfirmasi Putus Aliansi Pertahanan",
-    "destroyPromptPrefix": "Apakah Anda yakin ingin memutus aliansi pertahanan dengan",
+    "destroyPromptPrefix": "Apakah Anda yakin ingin memutus aliansi pertahanan dengan {country}?",
     "destroyPromptSuffix": "Ini dapat berdampak pada dukungan militer di masa depan.",
     "destroyConfirm": "Putus Aliansi"
   },
   "trade": {
     "buildTitle": "Konfirmasi Perjanjian Dagang",
-    "buildPromptPrefix": "Apakah Anda ingin mengajukan perjanjian dagang kepada",
+    "buildPromptPrefix": "Apakah Anda ingin mengajukan perjanjian dagang kepada {country}?",
     "buildPromptSuffix": "Ini akan membuka jalur perdagangan antara kedua negara jika diterima.",
     "buildConfirm": "Jalin Perjanjian",
     "destroyTitle": "Konfirmasi Putus Hubungan Dagang",
-    "destroyPromptPrefix": "Apakah Anda yakin ingin memutus hubungan dagang dengan",
+    "destroyPromptPrefix": "Apakah Anda yakin ingin memutus hubungan dagang dengan {country}?",
     "destroyPromptSuffix": "Anda dapat menjalin kembali melalui menu Mitra.",
     "destroyConfirm": "Putus Hubungan"
   },
   "research": {
     "destroyTitle": "Konfirmasi Hentikan Kontrak Penelitian",
-    "destroyPromptPrefix": "Apakah Anda yakin ingin menghentikan kontrak penelitian dengan",
+    "destroyPromptPrefix": "Apakah Anda yakin ingin menghentikan kontrak penelitian dengan {country}?",
     "destroyPromptSuffix": "Menghentikan kontrak akan mengakhiri kolaborasi penelitian.",
     "destroyConfirm": "Hentikan Kontrak",
     "buildTitle": "Konfirmasi Kontrak Penelitian",
-    "buildPromptPrefix": "Mulai kontrak penelitian dengan",
+    "buildPromptPrefix": "Mulai kontrak penelitian dengan {country}?",
     "buildBonusDescription": "Kolaborasi ini mengurangi durasi semua penelitian nasional sebesar {percent} per negara mitra.",
     "buildConfirm": "Mulai Kontrak"
   },
   "sendTroops": {
     "title": "Konfirmasi Kirim Pasukan",
-    "promptPrefix": "Kirim pasukan ke",
+    "promptPrefix": "Kirim pasukan ke {country}?",
     "promptSuffix": "Tindakan ini bisa memengaruhi hubungan diplomatik dan memicu respons militer.",
     "confirm": "Kirim Pasukan"
   },
   "callAlly": {
     "title": "Konfirmasi Panggil Sekutu",
-    "promptPrefix": "Apakah Anda ingin memanggil sekutu untuk membantu melawan",
+    "promptPrefix": "Apakah Anda ingin memanggil sekutu untuk membantu melawan {country}?",
     "promptSuffix": "Sekutu mungkin mengirim dukungan militer atau bantuan lain.",
     "confirm": "Panggil Sekutu"
   },
   "sanction": {
     "title": "Konfirmasi Berikan Sanksi",
-    "promptPrefix": "Terapkan sanksi terhadap",
+    "promptPrefix": "Terapkan sanksi terhadap {country}?",
     "promptMid": "Pemberian sanksi akan menurunkan hubungan diplomatik dengan negara tersebut",
     "currentNetBalance": "Netto kas saat ini",
     "impactPerSanction": "Dampak tiap sanksi",
@@ -221,7 +221,7 @@
   "geopolitics": {
     "requestHelpTitle": "Konfirmasi Minta Bantuan",
     "requestHelpConfirm": "Minta",
-    "requestHelpPromptPrefix": "Apakah Anda ingin meminta bantuan kepada",
+    "requestHelpPromptPrefix": "Apakah Anda ingin meminta bantuan kepada {country}?",
     "requestHelpPromptSuffix": "Bantuan dapat berupa dukungan militer, ekonomi, atau kemanusiaan.",
     "aidRequestInProgressTitle": "Permintaan Bantuan Sedang Berjalan",
     "aidRequestInProgressMessage": "Permintaan bantuan kepada {country} sedang diproses atau bantuannya sedang dalam perjalanan. Tunggu hingga bantuan tiba sebelum meminta lagi dari negara ini.",
@@ -310,7 +310,7 @@
     "attackBlockedTitle": "Serangan Tidak Dapat Dilakukan",
     "selfAttackPrefix": "Target",
     "selfAttackSuffix": "adalah negara Anda sendiri. Negara tidak dapat melancarkan serangan terhadap dirinya sendiri.",
-    "pactAttackPrefix": "Anda tidak dapat menyerang",
+    "pactAttackPrefix": "Anda tidak dapat menyerang {country} karena Pakta Non-Agresi masih berlaku.",
     "pactAttackMid": "karena negara tersebut masih terikat",
     "pactAttackSuffix": "dengan negara Anda.",
     "pactAttackNote": "Putus pakta non-agresi terlebih dahulu melalui menu Detail Negara sebelum melancarkan serangan.",
@@ -1223,7 +1223,7 @@
             "unitLabel": "unit"
           },
           "apc_ifv": {
-            "label": "APC / IFV",
+            "label": "Kendaraan Pengangkut Personel Lapis Baja dan Kendaraan Tempur Infanteri",
             "unitLabel": "unit"
           },
           "artileri_berat": {
@@ -1295,7 +1295,7 @@
             "unitLabel": "unit"
           },
           "drone_intai_uav": {
-            "label": "Drone Intai UAV",
+            "label": "Drone Pengintai",
             "unitLabel": "unit"
           },
           "drone_kamikaze": {
