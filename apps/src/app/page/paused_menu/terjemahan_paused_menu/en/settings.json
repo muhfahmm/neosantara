@@ -1,0 +1,34 @@
+{
+  "title": "Settings",
+  "backToPausedMenu": "Back to Pause Menu",
+  "audio": {
+    "musicVolume": "Music Volume ({value}%)",
+    "sfxVolume": "Sound Effects ({value}%)"
+  },
+  "display": {
+    "resolution": "Screen Resolution"
+  },
+  "theme": {
+    "title": "Display Theme",
+    "dark": "Dark",
+    "light": "Light",
+    "storageError": "Theme preferences could not be read or saved on this device."
+  },
+  "map": {
+    "title": "Map Borders & Cities",
+    "subtitle": "MAP DISPLAY",
+    "bordersOnly": "Country Borders Only",
+    "all": "All Details",
+    "showProvinceBorders": "Province Borders",
+    "showMajorCities": "Major Cities",
+    "showCapitals": "Capitals"
+  },
+  "language": {
+    "title": "Language Settings",
+    "subtitle": "LANGUAGE SELECTOR",
+    "selectDesc": "Choose the language for the interface and game text.",
+    "current": "Current Language",
+    "saved": "Language preference saved"
+  },
+  "themeStorageError": "Theme preferences could not be read or saved on this device."
+}

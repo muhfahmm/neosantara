@@ -1,0 +1,328 @@
+{
+  "title": "Presidential Achievements",
+  "tabMisi": "Missions",
+  "tabPencapaian": "Achievements",
+  "totalUnlocked": "Unlocked",
+  "filterAll": "All",
+  "filterLocked": "Locked",
+  "filterUnlocked": "Unlocked",
+  "filterCategory": "Category",
+  "rewardClaimed": "Earned",
+  "rewardLocked": "Locked",
+  "progress": "Progress",
+  "claimedToast": "Congratulations! You claimed the \"{title}\" achievement reward: {reward}!",
+  "categories": {
+    "all": "All Categories",
+    "kepuasan": "Satisfaction & Welfare",
+    "populasi": "Population",
+    "produksi": "Production & Consumption",
+    "ekonomi": "Economy",
+    "pembangunan": "Construction",
+    "penelitian": "Research",
+    "kementerian": "Ministries & Cabinet",
+    "geopolitik": "Geopolitics & Diplomacy",
+    "sosial_budaya": "Society & Culture",
+    "pertahanan": "Defense",
+    "tanggap_darurat": "Emergency Response"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "Prosperous Nation",
+      "description": "Raise the national Welfare Index by +10 over the previous target until it reaches the maximum target of 100/100."
+    },
+    "kebahagiaan_merata": {
+      "title": "Happiness for All",
+      "description": "Raise public satisfaction by +10 at each milestone until it reaches the maximum of 100%."
+    },
+    "rumah_untuk_semua": {
+      "title": "Housing for All",
+      "description": "Resolve the housing deficit or reduce homelessness to its minimum."
+    },
+    "layanan_untuk_semua": {
+      "title": "Services for All",
+      "description": "Meet the population's basic needs, including food, electricity, housing, and public facilities."
+    },
+    "penduduk_sehat": {
+      "title": "Healthy Population",
+      "description": "Protect public health and reduce deaths from outbreaks or disease to below 20%."
+    },
+    "pertumbuhan_terjaga": {
+      "title": "Sustained Growth",
+      "description": "Keep population growth positive for 6 consecutive months without a deficit. Tip: Maintain adequate food, housing, and security to prevent population decline."
+    },
+    "mandiri_energi": {
+      "title": "Energy Independence",
+      "description": "Meet national electricity demand without a deficit for several in-game months."
+    },
+    "lumbung_pangan": {
+      "title": "Food Surplus",
+      "description": "Meet the population's food needs and achieve a production surplus."
+    },
+    "anggaran_sehat": {
+      "title": "Sound Budget",
+      "description": "Maintain a budget surplus and stable national treasury income for {periodText} (evaluation target: {targetDate})."
+    },
+    "bebas_utang": {
+      "title": "Debt-Free",
+      "description": "Pay off all outstanding national loans."
+    },
+    "mitra_dagang_dunia": {
+      "title": "Global Trade Partner",
+      "description": "Trade on the Global Trade Market using Sell, Buy, or Sell All to grow the national treasury and expand global trade."
+    },
+    "daya_beli_terjaga": {
+      "title": "Protected Purchasing Power",
+      "description": "Keep public satisfaction with essential goods prices above the milestone targets of 65, 75, and 80. Claim the current reward to unlock the next target!"
+    },
+    "pembangun_bangsa": {
+      "title": "Nation Builder",
+      "description": "Build production facilities, public services, and housing."
+    },
+    "kota_terhubung": {
+      "title": "Connected Cities",
+      "description": "Build several types of transportation infrastructure."
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "Complete Public Services",
+      "description": "Build education, healthcare, and other public service facilities."
+    },
+    "penjaga_negeri": {
+      "title": "Guardian of the Nation",
+      "description": "Build defense infrastructure and improve fleet readiness."
+    },
+    "mata_telinga_negara": {
+      "title": "Eyes and Ears of the State",
+      "description": "Successfully complete an intelligence operation."
+    },
+    "wilayah_terkelola": {
+      "title": "Managed Territories",
+      "description": "Stabilize captured or annexed territories."
+    },
+    "kesiapan_strategis": {
+      "title": "Strategic Readiness",
+      "description": "Complete an advanced defense construction or research target."
+    },
+    "tanggap_bencana": {
+      "title": "Disaster Response",
+      "description": "Tip: Deliver aid and resolve 100 natural disasters affecting the country."
+    },
+    "bangun_kelistrikan": {
+      "title": "Power Grid Development",
+      "description": "Tip: Build Electricity facilities until the national total reaches 100 to strengthen the country's energy independence."
+    },
+    "bangun_mineral_energi": {
+      "title": "Minerals & Energy Development",
+      "description": "Tip: Build Minerals & Energy facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_manufaktur": {
+      "title": "Manufacturing Development",
+      "description": "Tip: Build Manufacturing facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_peternakan": {
+      "title": "Livestock Development",
+      "description": "Tip: Build Livestock facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_agrikultur": {
+      "title": "Agriculture Development",
+      "description": "Tip: Build Agriculture facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_perikanan": {
+      "title": "Fisheries Development",
+      "description": "Tip: Build Fisheries facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_olahan_pangan": {
+      "title": "Food Processing Development",
+      "description": "Tip: Build Food Processing facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_infrastruktur": {
+      "title": "Infrastructure Development",
+      "description": "Tip: Build Infrastructure facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_pendidikan": {
+      "title": "Education Development",
+      "description": "Tip: Build Education facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_kesehatan": {
+      "title": "Healthcare Development",
+      "description": "Tip: Build Healthcare facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_penegakan_hukum": {
+      "title": "Law Enforcement Development",
+      "description": "Tip: Build Law Enforcement facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "Sports & Entertainment Development",
+      "description": "Tip: Build Sports & Entertainment facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_komersial": {
+      "title": "Commercial Development",
+      "description": "Tip: Build Commercial facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_rumah_subsidi": {
+      "title": "Subsidized Housing Development",
+      "description": "Tip: Build Subsidized Housing facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_apartemen": {
+      "title": "Apartment Development",
+      "description": "Tip: Build Apartment facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_mansion": {
+      "title": "Mansion Development",
+      "description": "Tip: Build Mansion facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "Military Infrastructure Development",
+      "description": "Tip: Build Military Infrastructure facilities until the national total reaches 100 to strengthen the country's sovereignty."
+    },
+    "riset_ekonomi_industri": {
+      "title": "Economy & Industry Research",
+      "description": "Tip: Complete all 12 research projects in the Economy & Industry Research sector at the National Research Center."
+    },
+    "riset_militer_pertahanan": {
+      "title": "Military & Defense Research",
+      "description": "Tip: Complete all 18 research projects in the Military & Defense Research sector at the National Research Center."
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "Diplomacy & Intelligence Research",
+      "description": "Tip: Complete all 25 research projects in the Diplomacy & Intelligence Research sector at the National Research Center."
+    },
+    "kementerian_sempurna": {
+      "title": "Fully Upgraded Ministries",
+      "description": "Tip: Upgrade all 15 ministries on the Ministries tab to Level 20/20 (all 20 slots filled)."
+    },
+    "keamanan_sempurna": {
+      "title": "Strong Security",
+      "description": "Tip: Upgrade all 4 security departments on the Security tab to Level 20/20 (all 20 slots filled)."
+    },
+    "layanan_sempurna": {
+      "title": "Excellent Services",
+      "description": "Tip: Upgrade both service institutions on the Services tab to Level 20/20 (all 20 slots filled)."
+    },
+    "membangun_kedutaan_besar": {
+      "title": "Establish Embassies",
+      "description": "Tip: Establish official embassies in all {target} partner countries around the world."
+    },
+    "pakta_non_agresi": {
+      "title": "Non-Aggression Pact",
+      "description": "Tip: Agree to and sign a non-aggression pact with all {target} partner countries around the world."
+    },
+    "aliansi_pertahanan": {
+      "title": "Defense Alliance",
+      "description": "Tip: Form a joint military defense alliance with all {target} partner countries around the world."
+    },
+    "perjanjian_dagang": {
+      "title": "Trade Agreement",
+      "description": "Tip: Build economic partnerships and ratify bilateral trade agreements with all {target} partner countries around the world."
+    },
+    "kontrak_penelitian": {
+      "title": "Research Contract",
+      "description": "Tip: Agree to bilateral research and science cooperation contracts with all {target} partner countries around the world."
+    },
+    "beri_tentara": {
+      "title": "Send Troops",
+      "description": "Tip: Send military troop contributions to all {target} partner countries around the world."
+    },
+    "beri_hadiah": {
+      "title": "Give Gifts",
+      "description": "Tip: Send financial aid and diplomatic gifts to all {target} partner countries around the world."
+    },
+    "tingkatkan_hubungan": {
+      "title": "Improve Relations",
+      "description": "Tip: Engage in intensive bilateral diplomacy to improve relations with all {target} partner countries around the world."
+    },
+    "minta_bantuan": {
+      "title": "Request Assistance",
+      "description": "Tip: Request and receive diplomatic assistance from all {target} partner countries around the world."
+    },
+    "berikan_wilayah": {
+      "title": "Transfer Territory",
+      "description": "Tip: Complete a geopolitical territory transfer agreement with {target} partner countries around the world."
+    },
+    "kesamaan_agama": {
+      "title": "Global Religious Solidarity",
+      "description": "Build harmony with countries around the world that share your country's religion."
+    },
+    "kesamaan_ideologi": {
+      "title": "Global Ideological Partnership",
+      "description": "Build unity with countries around the world that share your country's ideology."
+    },
+    "tanggap_pandemi": {
+      "title": "Pandemic Response",
+      "description": "Tip: Respond, impose quarantine measures, and restore national health through 100 global pandemic crises."
+    },
+    "tanggap_epidemi": {
+      "title": "Epidemic Control",
+      "description": "Tip: Deliver emergency medical aid and contain 100 local epidemics."
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "Welfare target: {target}/100",
+    "satisfactionTarget": "Satisfaction target: {target}%",
+    "diseaseMortality": "Disease mortality: {rate}%",
+    "estimatedLivesAtRisk": "Estimated lives at risk: {count}",
+    "currentSurplusMonths": "Current surplus: {current} / 6 months",
+    "targetDuration": "Target duration: 1 year (until {date})",
+    "recordedSurplusMonths": "Recorded surplus: {current} / 12 months",
+    "marketComplete": "Global market transactions: complete",
+    "marketPending": "No global transactions yet",
+    "priceTierTarget": "Tier {stage} target: {target}/100",
+    "priceSatisfactionIndex": "Essential goods price satisfaction index: {value}/100",
+    "totalFacilities": "Total facilities: {count}",
+    "researchComplete": "Sector complete ({current}/{target})",
+    "researchTarget": "Target: complete {target} research projects",
+    "researchProgress": "Research progress: {current} / {target} completed",
+    "allSlotsComplete": "All 20 slots filled ({current}/{target})",
+    "managementTarget": "Target: {count} {unit} at level 20/20",
+    "departmentsMaxed": "Max level 20/20: {current} / {total} departments",
+    "goalComplete": "Complete ({current}/{target})",
+    "transferComplete": "Transfer complete ({current}/{target})",
+    "targetCountries": "Target: {target} countries",
+    "countryProgress": "Progress: {current} / {target} countries",
+    "religion": "Religion: {name}",
+    "sameReligion": "Same religion: {current} / {target} countries",
+    "ideology": "Ideology: {name}",
+    "sameIdeology": "Same ideology: {current} / {target} countries",
+    "disasterComplete": "Disasters resolved ({current}/{target})",
+    "disasterTarget": "Target: {target} disasters",
+    "pandemicComplete": "Pandemics resolved ({current}/{target})",
+    "pandemicTarget": "Target: {target} pandemics",
+    "epidemicComplete": "Epidemics resolved ({current}/{target})",
+    "epidemicTarget": "Target: {target} epidemics",
+    "progress": "Progress: {current} / {target}",
+    "managementUnits": {
+      "ministries": "ministries",
+      "security": "security departments",
+      "services": "service institutions"
+    }
+  },
+  "building_achievements": {
+    "title_template": "{name} Construction",
+    "desc_template": "Tip: Build +{target} new national {name} facilities (progress counts newly constructed buildings).",
+    "badge_template": "Tier {stage} Target: +{target} New Buildings",
+    "progress_badge": "New Buildings: {current} / {target}",
+    "finished_desc": "Congratulations! You completed every stage of national {name} expansion (+{target} new buildings).",
+    "finished_badge": "Construction Complete (+5,000 Buildings)",
+    "names": {
+      "kelistrikan": "Electricity",
+      "mineral_energi": "Minerals & Energy",
+      "manufaktur": "Manufacturing",
+      "peternakan": "Livestock",
+      "agrikultur": "Agriculture",
+      "perikanan": "Fisheries",
+      "olahan_pangan": "Food Processing",
+      "infrastruktur": "Infrastructure",
+      "pendidikan": "Education",
+      "kesehatan": "Healthcare",
+      "penegakan_hukum": "Law Enforcement",
+      "olahraga_hiburan": "Sports & Entertainment",
+      "komersial": "Commercial",
+      "rumah_subsidi": "Subsidized Housing",
+      "apartemen": "Apartments",
+      "mansion": "Mansions",
+      "infrastruktur_militer": "Military Infrastructure"
+    },
+    "total_facilities": "Total National Facilities: {total}"
+  },
+  "noAchievements": "No achievements match the selected filters.",
+  "oneYear": "1 Year"
+}

@@ -1,0 +1,94 @@
+{
+  "title": "National Openness Doctrine",
+  "subtitle": "Settings for civil liberties, media and information control, and geopolitical borders.",
+  "ariaLabel": "Doctrine and openness section",
+  "scoreLabel": "National Openness Score",
+  "tabCivil": "Civil Liberties & Human Rights",
+  "tabMedia": "Media & Information",
+  "tabGlobal": "Borders & Geopolitics",
+  "thresholdLowLabel": "Effects of Restrictive Policies (<30%)",
+  "thresholdHighLabel": "Effects of Open Policies (>70%)",
+  "regimes": {
+    "autarki": {
+      "label": "Fully Isolated State (Autarky)",
+      "badge": "Extreme Isolationist",
+      "desc": "The country completely cuts itself off from the outside world, imposing strict press and internet censorship, banning demonstrations, and enforcing economic autarky."
+    },
+    "proteksionis": {
+      "label": "Protectionist & Authoritarian State",
+      "badge": "Restricted",
+      "desc": "The government restricts citizens' movement and immigration, tightly filters public media, and limits protest rights to preserve its hold on power."
+    },
+    "moderat": {
+      "label": "Moderate & Mixed State",
+      "badge": "Moderate",
+      "desc": "The country balances civil liberties, public order regulations, and economic openness to foreign trade."
+    },
+    "demokratis": {
+      "label": "Open & Democratic State",
+      "badge": "Democratic",
+      "desc": "Freedom of expression and the press are protected, borders are relatively open, internet access is unrestricted, and public budgets are highly transparent."
+    },
+    "globalis": {
+      "label": "Globalist & Free-Market State",
+      "badge": "Free-Market Hegemon",
+      "desc": "Human rights are fully enforced, journalism and demonstrations are completely free, visa-free travel is universal, and markets operate without barriers."
+    }
+  },
+  "indicators": {
+    "speechScore": {
+      "title": "Freedom of Speech & Expression",
+      "desc": "How freely citizens can express opinions, criticize the government, and discuss political ideas without threat of criminal punishment.",
+      "lowNotice": "Strict censorship is imposed on all criticism of the ruling regime; political dissidents face legal threats.",
+      "highNotice": "Citizens can express themselves without censorship, with full protection for diverse public opinion."
+    },
+    "religionScore": {
+      "title": "Freedom of Religion & Belief",
+      "desc": "Constitutional guarantees for every citizen to follow, practice, or change their beliefs without state discrimination.",
+      "lowNotice": "Religion is tightly controlled by state agencies; unofficial faiths are monitored or banned.",
+      "highNotice": "Religious freedom and the rights of minorities to worship are fully protected throughout the country."
+    },
+    "demoScore": {
+      "title": "Right to Demonstrate & Protest",
+      "desc": "How easily citizens can gather peacefully and demonstrate to voice public concerns.",
+      "lowNotice": "Protests are strictly prohibited and forcibly dispersed by security forces; organizers face severe penalties.",
+      "highNotice": "Peaceful demonstrations are legally protected without requiring complex police permits."
+    },
+    "transparencyScore": {
+      "title": "Government Transparency & Accountability",
+      "desc": "Openness of state budgets and public procurement, and access to data on corruption investigations.",
+      "lowNotice": "Budgets and public transactions are kept strictly confidential as state secrets.",
+      "highNotice": "All financial audits and public spending are openly published for citizens."
+    },
+    "mediaScore": {
+      "title": "Press & Media Freedom",
+      "desc": "The independence of print and television media and journalists to conduct investigative reporting without censorship or official interference.",
+      "lowNotice": "All television stations and news agencies operate under the mandate and censorship of the information ministry.",
+      "highNotice": "Investigative journalism operates freely and scrutinizes public policy without interference."
+    },
+    "internetScore": {
+      "title": "Open Internet & Digital Information Access",
+      "desc": "How openly the internet and telecommunications network connect to international news, social media, and the global web.",
+      "lowNotice": "The country enforces a national firewall and closed intranet; access to the global web is tightly filtered.",
+      "highNotice": "Internet access is unrestricted by firewalls, with digital network speeds meeting global standards."
+    },
+    "borderScore": {
+      "title": "Open Borders & Visa Policy",
+      "desc": "National immigration policy for international tourists, expatriates, foreign workers, and refugees.",
+      "lowNotice": "Borders are tightly sealed and guarded by the military; foreign visas are nearly impossible to obtain.",
+      "highNotice": "Visa-free entry is offered to dozens of friendly countries to attract tourists and investors."
+    },
+    "tradeScore": {
+      "title": "Tariff Policy & International Trade",
+      "desc": "How open regulations are for imports and exports, customs duties, industry-protection tariffs, and trade quotas.",
+      "lowNotice": "Extreme tariff protectionism and strict quotas are imposed to force import substitution.",
+      "highNotice": "Trade barriers are removed and free-trade zones are opened as widely as possible."
+    },
+    "diplomacyScore": {
+      "title": "Global Cooperation & Diplomatic Engagement",
+      "desc": "The country's diplomatic commitment to international organizations, multilateral agreements, defense pacts, and UN peacekeeping missions.",
+      "lowNotice": "A rigid, non-aligned isolationist doctrine rejects commitments to international agreements and conventions.",
+      "highNotice": "The country plays an active leading role in multilateral initiatives and global peacekeeping missions."
+    }
+  }
+}

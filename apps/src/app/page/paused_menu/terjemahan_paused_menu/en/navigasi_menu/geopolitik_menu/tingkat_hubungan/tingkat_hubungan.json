@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "Diplomatic Relations Level",
+    "infoTitle": "Relations Level",
+    "infoDescription": "View diplomatic relations with other countries, browse countries by relationship, and use available diplomatic actions to improve relations. Relations can affect bilateral cooperation and how other countries respond."
+  },
+  "toolbar": {
+    "legend": "Relations Legend",
+    "improveAllAria": "Improve relations with all countries",
+    "improveAllTitle": "Improve Relations with All Countries",
+    "searchAria": "Search countries or continents",
+    "searchPlaceholder": "Search countries / continents..."
+  },
+  "table": {
+    "number": "No.",
+    "country": "Country Name",
+    "continent": "Continent",
+    "embassies": "Embassy",
+    "relation": "Relations Level",
+    "sortNumber": "Sort by number",
+    "sortCountry": "Sort by country name",
+    "sortContinent": "Sort by continent",
+    "sortEmbassies": "Sort by embassy status",
+    "sortRelation": "Sort by relations level",
+    "emptySearch": "No data matches the search \"{query}\".",
+    "embassyPresent": "Embassy Established",
+    "embassyAbsent": "None"
+  },
+  "legend": {
+    "title": "Diplomatic Relations Indicators",
+    "countryCount": "({count} countries)"
+  },
+  "statuses": {
+    "veryPoor": "Very Poor",
+    "poor": "Poor",
+    "neutral": "Neutral",
+    "good": "Good",
+    "veryGood": "Very Good"
+  },
+  "continents": {
+    "asia": "Asia",
+    "africa": "Africa",
+    "europe": "Europe",
+    "northAmerica": "North America",
+    "southAmerica": "South America",
+    "oceania": "Oceania",
+    "other": "Other"
+  },
+  "diplomacy": {
+    "choosePath": "Choose a Diplomatic Approach",
+    "moneyPath": "Financial Approach (NEO)",
+    "commodityGiftPath": "Commodity Gift Approach",
+    "allCountries": "All Countries"
+  },
+  "humanitarianAid": {
+    "title": "Humanitarian Aid Program",
+    "inDevelopmentLine1": "In",
+    "inDevelopmentLine2": "Development",
+    "description": "The international humanitarian aid system is under development. Check back to strengthen your humanitarian reputation and influence.",
+    "comingSoon": "Coming Soon"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Public Satisfaction",
+  "infoButton": "Public satisfaction improvement information",
+  "civilSatisfaction": "Civilian Satisfaction:",
+  "statisticsTab": "Statistics",
+  "increaseTab": "Increase Satisfaction",
+  "events": {
+    "concert": "Concert",
+    "festival": "Festival",
+    "carnival": "Carnival",
+    "davisCup": "Davis Cup",
+    "rugbyWorldCup": "Rugby World Cup",
+    "olympics": "Olympics",
+    "fifaWorldCup": "FIFA World Cup",
+    "f1Race": "F1 Race"
+  },
+  "finished": "Ends: {date}",
+  "satisfactionBonus": "+{value}% Satisfaction",
+  "sportsBonus": "+Sports Ministry Bonus ({value}%)",
+  "duration": "Duration: {days} days",
+  "ongoing": "In Progress",
+  "chooseEvent": "Choose an Event",
+  "feedback": {
+    "success": "The President launched the {title} program! Budget reduced by -{cost} NEO. The event will run for {duration} days, end, and improve satisfaction on {endDate}."
+  },
+  "info": {
+    "title": "Public Satisfaction Improvement Information",
+    "statisticsTitle": "Statistics Tab",
+    "statisticsDescription": "Shows a complete dashboard of current public satisfaction. It includes historical charts, factors affecting satisfaction (economy, security, public services), and projections for the coming days.",
+    "statisticsUse": "Best for: in-depth analysis before making strategic decisions.",
+    "increaseTitle": "Increase Satisfaction Tab",
+    "increaseDescription": "Lists public events and programs the President can launch to improve satisfaction. Each event has its own cost, duration, and satisfaction boost.",
+    "eventCompletion": "Events run for their full duration; the satisfaction boost applies when an event ends.",
+    "singleEvent": "Only one event can be active at a time.",
+    "diplomacyBonus": "The Event Diplomacy research bonus can significantly increase event effects.",
+    "tip": "Tip: Check the Statistics tab first, then choose the best-fit event from the Increase Satisfaction tab.",
+    "understood": "Got it"
+  },
+  "insufficientFunds": {
+    "title": "Insufficient Funds",
+    "closeLabel": "Close insufficient funds modal",
+    "failed": "{action} failed!",
+    "description": "The national treasury does not have enough funds for this action.",
+    "required": "Funds required:",
+    "available": "Funds available:",
+    "shortage": "Shortfall:",
+    "takeLoan": "Take Out a Loan",
+    "sponsor": "Sponsor {title}"
+  }
+}

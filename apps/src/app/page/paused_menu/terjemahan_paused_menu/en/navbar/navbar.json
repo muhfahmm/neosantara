@@ -1,0 +1,101 @@
+{
+  "menu": "Menu",
+  "profile": "Profile",
+  "statusBar": {
+    "gems": "GEMS",
+    "kesejahteraan": "WELFARE",
+    "peringkat": "RANK",
+    "kepuasan": "SATISFACTION",
+    "kasNegara": "NATIONAL TREASURY",
+    "populasi": "POPULATION",
+    "fpsMonitor": "FPS MONITOR"
+  },
+  "fpsDetails": {
+    "title": "Map Performance Details",
+    "copyLog": "Copy Log",
+    "renderTime": "Render Time",
+    "longTasks": "Long JavaScript Tasks",
+    "cityLabels": "City Labels",
+    "filledPolygons": "Filled Polygons",
+    "zoomScale": "Zoom Scale",
+    "canvas": "Canvas (Width × Height @ DPR)",
+    "cameraEvents": "Camera Events",
+    "perSecond": "per second"
+  },
+  "tooltips": {
+    "gems": "Click to open the Gems Shop",
+    "gemsTitle": "Player Gems Balance",
+    "gemsDesc": "Click to buy Gems in the Gem Shop.",
+    "kesejahteraan": "Click to view welfare details",
+    "peringkat": "Click to view rank details",
+    "kepuasan": "Click to view satisfaction details",
+    "kasNegara": "Click to open the National Treasury Shop (NEO)",
+    "kasNegaraTitle": "National Treasury Budget",
+    "kasNegaraDesc": "Click to add funds to the national treasury in the NEO Shop.",
+    "populasi": "Click to view population details",
+    "populationTitle": "Demographic Details",
+    "births": "Births",
+    "deaths": "Deaths",
+    "netGrowth": "Net Growth",
+    "fps": "Open FPS monitor details"
+  },
+  "actions": {
+    "quickSave": "Quick Save",
+    "restart": "Restart",
+    "openMenu": "Open Pause Menu",
+    "zoom": "Zoom"
+  },
+  "navigation": {
+    "gameMenu": "Game Menu",
+    "mainMenu": "Main menu navigation",
+    "subMenu": "Submenu navigation",
+    "mainMap": "Main Simulation",
+    "globalMap": "World Map",
+    "top": {
+      "groupLabel": "Map view navigation",
+      "map": "Tactical Map",
+      "diplomacy": "Diplomatic Relations",
+      "focusHome": "Focus & Zoom to Your Country"
+    },
+    "main": {
+      "kepuasan": "Satisfaction",
+      "populasi": "Population",
+      "produksiKonsumsi": "Production & Consumption",
+      "ekonomi": "Economy",
+      "pembangunan": "Construction",
+      "pertahanan": "Defense",
+      "geopolitik": "Geopolitics",
+      "sosialBudaya": "Society & Culture",
+      "kementerian": "Ministries"
+    },
+    "sub": {
+      "kepuasanStatistics": "Satisfaction Statistics",
+      "increaseSatisfaction": "Increase Satisfaction",
+      "populationSummary": "Population Summary",
+      "trade": "Trade",
+      "tax": "Taxes",
+      "loans": "Loans",
+      "income": "Income",
+      "purchasingPower": "Purchasing Power",
+      "economicSystem": "Economic System",
+      "production": "Production",
+      "publicFacilities": "Public Facilities",
+      "housing": "Housing & Settlements",
+      "nationalGrid": "National Power Grid",
+      "foodIndustry": "Food Industry",
+      "attackCountry": "Attack a Country",
+      "intelligence": "Intelligence",
+      "capturedTerritory": "Captured Territory",
+      "fleet": "Fleet",
+      "icbm": "ICBM",
+      "un": "UN",
+      "embassy": "Embassy",
+      "internationalOrganizations": "International Organizations",
+      "relationLevel": "Relationship Level",
+      "religion": "Religion & Beliefs",
+      "nationalIdeology": "National Ideology",
+      "opennessDoctrine": "Doctrine & Openness",
+      "ministry": "Ministries"
+    }
+  }
+}

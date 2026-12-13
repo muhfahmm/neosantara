@@ -1,0 +1,40 @@
+{
+  "title": "Taxes",
+  "infoButton": "Tax policy information",
+  "confirm": "Confirm",
+  "taxes": {
+    "policyTitle": "Fiscal Tax Policy",
+    "vat": "Value-Added Tax (VAT)",
+    "corporate": "Corporate Tax",
+    "personalIncome": "Personal Income Tax",
+    "excise": "Excise Tax",
+    "environmental": "Environmental Tax"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Eastern Orthodox Bonus: personal tax revenue +{percent}%",
+    "buddhaEnvironmental": "Buddhist Bonus: environmental tax revenue +{percent}%",
+    "ministry": "Ministry of Finance Bonus: all tax revenue +{percent}% (+{amount} NEO)",
+    "democracy": "Democracy Bonus: all tax revenue +{percent}%",
+    "capitalism": "Capitalism Bonus: all tax revenue +{percent}%",
+    "liberalism": "Liberalism Bonus: all tax revenue +{percent}%",
+    "conservatism": "Conservatism Bonus: all tax revenue +{percent}%",
+    "fiscalHarmony": "Global Fiscal Harmony Bonus: all tax revenue +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "Total Tax Revenue",
+    "bonus": "+ bonus ({percent}%) =",
+    "populationImpact": "Tax impact on population: {percent}% / month"
+  },
+  "info": {
+    "title": "Tax Policy Information",
+    "description": "Adjust national tax rates to fund military spending and public infrastructure. Be careful: high taxes can spark public protests!",
+    "satisfaction": "Public Satisfaction Index (Taxes)"
+  },
+  "confirmation": {
+    "title": "Confirm Tax Demands",
+    "changesApply": "Tax rate changes will be applied as selected. Continue?",
+    "noChanges": "No tax rates have been changed. Confirm to return to the dialogue forum.",
+    "back": "Back",
+    "yes": "Yes, Confirm"
+  }
+}

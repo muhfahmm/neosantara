@@ -1,0 +1,18 @@
+{
+  "subtitle": "Your Country Details",
+  "badge": "YOUR COUNTRY",
+  "capital": "Capital",
+  "population": "Population",
+  "treasury": "National Treasury",
+  "ideology": "Ideology",
+  "religion": "Major Religion",
+  "dailyGdp": "Daily GDP",
+  "faithVictory": "Religious Victory",
+  "ideologyVictory": "Ideological Victory",
+  "militaryPower": "Total Military Power",
+  "land": "Land",
+  "sea": "Sea",
+  "air": "Air",
+  "footer": "This is the country you lead",
+  "loadError": "Failed to load country data: {error}"
+}

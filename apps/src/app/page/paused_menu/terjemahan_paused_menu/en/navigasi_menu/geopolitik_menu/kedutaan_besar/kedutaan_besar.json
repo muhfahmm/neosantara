@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "Foreign Embassy Office"
+  },
+  "info": {
+    "title": "Embassies",
+    "description": "Manage diplomatic missions and view embassies or partners listed for your country. Embassies support communication between countries; actions against an embassy may affect relations and cooperation."
+  },
+  "empty": {
+    "title": "No foreign embassies registered yet.",
+    "description": "Establish an embassy through a country's details page to begin building diplomatic relations."
+  },
+  "status": {
+    "active": "Active"
+  },
+  "types": {
+    "embassy": "Embassy",
+    "trade": "Trade"
+  },
+  "labels": {
+    "continent": "Continent"
+  },
+  "actions": {
+    "viewDetails": "View Details",
+    "destroyEmbassy": "Destroy Embassy",
+    "close": "Close"
+  },
+  "confirm": {
+    "title": "Confirm Embassy Destruction",
+    "message": "Are you sure you want to destroy the embassy in {country}? This action cannot be undone and will sever diplomatic relations."
+  },
+  "success": {
+    "title": "Success",
+    "message": "The embassy in {country} has been destroyed."
+  }
+}

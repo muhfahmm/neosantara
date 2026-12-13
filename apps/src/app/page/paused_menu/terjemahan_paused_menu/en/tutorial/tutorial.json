@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "advisorAlt": "National Advisor",
+    "message": "Welcome, {playerName}. Today is your first day as head of state.",
+    "skip": "END",
+    "continue": "CONTINUE"
+  },
+  "overlay": {
+    "stepCount": "Step {current} of {total}",
+    "skip": "Skip",
+    "previous": "Back",
+    "next": "Next",
+    "finish": "Finish"
+  },
+  "steps": {
+    "tampilanUtama": {
+      "title": "Main View",
+      "body": "The map shows the country's territory; the simulation date shows the in-game time. The budget shows treasury and net balance, population shows the number of people, and satisfaction reflects public opinion."
+    },
+    "aturWaktu": {
+      "title": "Control Time",
+      "body": "Use the play/pause button and speed control to manage the simulation; national conditions change as time passes. Try starting and pausing, or continue after reading."
+    },
+    "kondisiEkonomi": {
+      "title": "Economic Conditions",
+      "body": "Open the Economy menu to review national income and spending. Compare them to see whether your budget balance is positive or negative."
+    },
+    "pembangunanSederhana": {
+      "title": "Basic Construction",
+      "body": "Open the Construction menu and choose a facility or production project. Check the cost and material requirements before building one unit. This step is optional; no purchase is required."
+    },
+    "simpanPermainan": {
+      "title": "Save Your Game",
+      "body": "Save through the Game Menu or the Save button to choose a save slot. You can continue your progress later; after this, you're ready to lead your country."
+    }
+  }
+}

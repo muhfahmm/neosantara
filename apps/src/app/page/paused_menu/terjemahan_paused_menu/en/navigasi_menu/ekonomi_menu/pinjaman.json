@@ -1,0 +1,109 @@
+{
+  "title": "Loans & Debt",
+  "infoButton": "Loan and debt information",
+  "dayUnit": "days",
+  "monthUnit": "months",
+  "tabs": { "bilateral": "Other Countries", "multilateral": "International Institutions", "history": "History" },
+  "search": { "placeholder": "Search borrower country...", "ariaLabel": "Search borrower country" },
+  "summary": {
+    "debtRatio": "Debt-to-GDP Ratio",
+    "safeLimit": "Safe Limit:",
+    "totalDebt": "Total Debt Burden"
+  },
+  "institutions": { "imf": "International Monetary Fund (IMF)", "worldBank": "World Bank" },
+  "bilateral": {
+    "noResults": "No countries match your search.",
+    "maximum": "Limit",
+    "gracePeriod": "Grace Period",
+    "borrow": "Borrow"
+  },
+  "institution": {
+    "restrictedBanner": "IMF and World Bank loans are blocked: Communist ideology with an average nationalization rate above 50%.",
+    "blocked": "Application blocked",
+    "available": "Available to borrow now",
+    "cooldownRemaining": "Available again on {date}",
+    "interest": "{percent}% interest",
+    "amount": "Loan Amount",
+    "decreaseAmount": "Reduce by 1 million",
+    "setMaximumAmount": "Set to 15 million",
+    "repaymentTerm": "Repayment Term",
+    "submit": "Apply for Credit",
+    "errors": {
+      "restricted": "IMF and World Bank loans are unavailable to Communist countries with an average nationalization rate above 50%.",
+      "cooldown": "You can apply for another loan after {date}.",
+      "invalidAmount": "Enter a valid loan amount.",
+      "maximum": "The maximum loan from {institution} is {amount} NEO.",
+      "termRange": "Choose a term between 180 and 1825 days."
+    }
+  },
+  "terms": {
+    "title": "Choose a Term",
+    "selected": "Selected",
+    "shortDefault": "6 mo.",
+    "options": {
+      "sixMonths": "6 Months",
+      "nineMonths": "9 Months",
+      "oneYear": "1 Year",
+      "twoYears": "2 Years",
+      "threeYears": "3 Years",
+      "fourYears": "4 Years",
+      "fiveYears": "5 Years"
+    }
+  },
+  "history": {
+    "active": "Active Debt ({count})",
+    "paid": "Paid Off ({count})",
+    "emptyActive": "No active debt.",
+    "emptyPaid": "No loans have been paid off yet.",
+    "paymentAria": "Confirm loan payment to {source}",
+    "headers": {
+      "source": "Country",
+      "principal": "Loan Principal",
+      "interest": "Initial Interest",
+      "paid": "Paid",
+      "penalty": "Penalty",
+      "currentTotal": "Current Total",
+      "dueDate": "Due Date"
+    }
+  },
+  "confirmation": {
+    "title": "Confirm Loan",
+    "source": "Loan Source",
+    "amount": "Loan Amount",
+    "interest": "Interest",
+    "term": "Grace Period",
+    "totalPayment": "Total Payment",
+    "summary": "Loan Summary",
+    "cashBalance": "National Treasury Balance",
+    "outstanding": "Total Outstanding",
+    "ready": "Loan ready for confirmation",
+    "approvalNote": "The loan will be added to the national treasury as soon as it is approved.",
+    "cancel": "Cancel",
+    "confirm": "Confirm Loan"
+  },
+  "payment": {
+    "title": "Confirm Payment",
+    "amountDue": "You are about to pay {amount}",
+    "sourceLabel": "for a loan from",
+    "insufficientAlert": "The national treasury does not have enough funds for this payment.",
+    "insufficient": "Not enough funds to pay off this loan in full",
+    "payNow": "Pay Now"
+  },
+  "penalties": {
+    "generalTitle": "Late Payment Penalty Explanation",
+    "detailTitle": "Late Payment Penalty Details",
+    "loanData": "Loan Data",
+    "accumulated": "Accrued Penalty",
+    "missed": "Overdue",
+    "general": {
+      "paragraphOne": "When a loan is due and cannot be paid in full, the system pays as much as possible from the national treasury.",
+      "paragraphTwo": "If a balance remains, the loan is marked as overdue and a penalty is added each month.",
+      "paragraphThree": "This applies to both bilateral and multilateral loans."
+    }
+  },
+  "info": {
+    "title": "Loans & Debt Information",
+    "paragraphOne": "Loans from other countries or international institutions add to the national treasury as well as the country's total debt. Each loan has interest and a due date, so review the terms before accepting.",
+    "paragraphTwo": "The debt-to-GDP ratio compares total debt with the size of the country's economy. The base safe limit is 60% and may change with active bonuses. Monitor your loan history and pay before the due date to avoid penalties."
+  }
+}

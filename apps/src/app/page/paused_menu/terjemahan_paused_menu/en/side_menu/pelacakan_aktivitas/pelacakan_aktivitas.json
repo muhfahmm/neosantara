@@ -1,0 +1,15 @@
+{
+    "source":  "Origin",
+    "ongoingCount":  "{count} activities in progress",
+    "subtitle":  "DIPLOMATIC \u0026 DEFENSE ACTIVITY",
+    "activeSince":  "Active since",
+    "eta":  "Estimated Arrival",
+    "target":  "Destination",
+    "intercept":  "Intercept / Cancel",
+    "title":  "Activity Tracking",
+    "empty":  "No activities are currently in progress.",
+    "actions": {
+        "open": "Open activity tracking",
+        "close": "Close activity tracking"
+    }
+}

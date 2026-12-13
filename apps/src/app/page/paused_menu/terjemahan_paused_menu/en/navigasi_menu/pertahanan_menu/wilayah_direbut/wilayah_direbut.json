@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "Controlled Territories",
+    "infoTitle": "Controlled Territories",
+    "infoDescription": "This list includes fully annexed countries and cities still controlled separately. Data reflects changes in control on the map.",
+    "emptyTitle": "No territories controlled yet",
+    "emptyDescription": "Territories or cities controlled by {country} will appear here.",
+    "countryFallback": "Country"
+  },
+  "summary": {
+    "description": "Territories under {country}'s control",
+    "annexedCountries": "Countries annexed: {count}",
+    "capturedCities": "Cities captured: {count}"
+  },
+  "territory": {
+    "fullAnnexation": "Full annexation",
+    "capturedCityCount": "{count} cities captured",
+    "showCities": "View cities ({count})"
+  }
+}

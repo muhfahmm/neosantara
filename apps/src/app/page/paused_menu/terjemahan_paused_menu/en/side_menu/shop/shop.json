@@ -1,0 +1,240 @@
+{
+  "title": "Game Shop",
+  "coins": "NEO Items (Coins)",
+  "gems": "GEMS Items",
+  "premium": "Add-ons",
+  "buy": "Buy",
+  "insufficientFunds": "Insufficient Balance",
+  "discounts": "Limited-Time Deals",
+  "inDevelopment": "In Development",
+  "neoBalance": "National Treasury",
+  "gemBalance": "Premium Currency",
+  "gemUnit": "Gems",
+  "badges": {
+    "popular": "Popular",
+    "bestValue": "Best Value"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "Tactical Funds",
+    "coin_pkg_2": "Project Subsidy",
+    "coin_pkg_3": "Development Budget",
+    "coin_pkg_4": "National Reserve",
+    "coin_pkg_5": "Government Bonds",
+    "coin_pkg_6": "Emergency Central Bank"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "Gem Pouch",
+    "gem_pkg_2": "Gem Stack",
+    "gem_pkg_3": "Gem Box",
+    "gem_pkg_4": "Gem Treasure Chest",
+    "gem_pkg_5": "Gem Vault",
+    "gem_pkg_6": "National Vault"
+  },
+  "premiumItems": {
+    "title": "Premium Items",
+    "description": "Access exclusive bundles & special features"
+  },
+  "discountItems": {
+    "title": "Discounted Items",
+    "description": "Limited-time offers & special prices"
+  },
+  "adItems": {
+    "title": "Rewarded Ads",
+    "description": "Watch ads to earn bonus NEO or free Gems"
+  },
+  "ui": {
+    "accountWallet": "Account Wallet",
+    "stateTreasury": "National Treasury",
+    "buyNow": "Buy Now",
+    "oneTimePayment": "One-Time Payment",
+    "alreadyOwned": "Already Owned",
+    "activeBadge": "ACTIVE",
+    "pbbSectionTitle": "UN & Diplomacy Privileges",
+    "eventRemovalSectionTitle": "Random Event Removal",
+    "otherSectionTitle": "Other Features",
+    "packagesCount": "{count} Packages",
+    "flashSaleActive": "Daily Flash Sale Active",
+    "autoDiscountSchedule": "Automatic Discount Schedule (WIB)"
+  },
+  "promos": {
+    "matchingDate": "Double-Date Deal {day}.{month}",
+    "megaSale": "Double-Date Mega Sale {day}.{month}",
+    "payday": "Monthly Payday Deal",
+    "nextMatchingDate": "Double Date {month}.{month} ({percent}% off)",
+    "discount": "{percent}% OFF",
+    "activeLine": "{label} is live!",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "Next Deal: {label}",
+    "extra": "EXTRA {badge}",
+    "flashSale": "FLASH SALE"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "Failed to copy to clipboard.",
+      "checkoutFailed": "Failed to create payment transaction.",
+      "loginRequired": "Sign in with Google before making a top-up."
+    },
+    "playStoreMessage": "In-app purchases on Google Play use Google Play Billing.",
+    "backToShop": "Back to Shop",
+    "confirmTopUp": "CONFIRM TOP-UP",
+    "successTitle": "Payment Successful!",
+    "expiredTitle": "Payment Expired",
+    "failedTitle": "Payment Failed / Cancelled",
+    "successMessage": "{amount} {unit} has been added to your account wallet.",
+    "failedMessage": "The transaction was not completed. You can create a new payment order anytime.",
+    "createNewOrder": "Create New Order",
+    "back": "Back",
+    "timeRemaining": "{countdown} remaining",
+    "scanQris": "Scan QRIS Code",
+    "qrisAlt": "QRIS Payment Code",
+    "qrPreviewUnavailable": "QR preview has not loaded. Click Open QR below.",
+    "copied": "Copied",
+    "copyQr": "Copy QR",
+    "openOrSaveQr": "Open / Save QR",
+    "virtualAccount": "Virtual Account {bank}",
+    "copy": "Copy",
+    "transferInstructions": "Transfer exactly {amount} via {bank} Mobile Banking or ATM.",
+    "ewalletQrAlt": "Digital wallet QR code",
+    "openPaymentApp": "Open {app}",
+    "totalUnits": "Total {amount} {unit}",
+    "totalPayment": "Total Payment",
+    "orderId": "Order ID",
+    "copyOrderId": "Copy Order ID",
+    "paymentInstructionsTitle": "How to Pay:",
+    "paymentInstructionSteps": {
+      "amount": "Complete the payment for the exact amount shown above.",
+      "confirmation": "Your balance will be added automatically once Midtrans confirms the payment.",
+      "checkStatus": "Click {action} once you have paid."
+    },
+    "checkPaymentStatus": "Check Payment Status",
+    "checkingStatus": "Checking Status...",
+    "statusAutoRefresh": "Status refreshes automatically every {seconds} seconds",
+    "chooseAnotherPackage": "Choose Another Package",
+    "step": "Step {current} / {total}",
+    "bonusAmount": "+{amount} Bonus",
+    "total": "Total",
+    "choosePaymentMethod": "Choose a Payment Method",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "All E-Wallets & Mobile Banking"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "Pay with the GoPay app"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "Pay with ShopeePay"
+      },
+      "bankTransfer": {
+        "label": "Virtual Account",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "Choose a Virtual Account Bank",
+    "processingPayment": "Processing Payment...",
+    "payNow": "Pay Now • {amount}",
+    "secureProcessing": "Securely processed via Midtrans Core API"
+  },
+  "walletClaim": {
+    "invalidAmount": "Enter a valid NEO amount.",
+    "exceedsBalance": "Amount exceeds your Account Wallet NEO balance.",
+    "success": "{amount} NEO has been transferred to the National Treasury. Remember to save your game session.",
+    "failed": "Failed to withdraw NEO.",
+    "cancel": "Cancel",
+    "open": "Withdraw to National Treasury",
+    "warning": "Warning: Withdrawn NEO will be added to this session's National Treasury and will be lost if you start a New Game without saving.",
+    "amountPlaceholder": "NEO Amount",
+    "all": "All",
+    "processing": "Withdrawing...",
+    "confirm": "Confirm Withdrawal"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "Permanent UN Security Council Seat",
+      "subtitle": "Veto Power & Permanent Seat",
+      "description": "Instantly make your country a permanent member of the UN Security Council, with veto power over strategic resolutions.",
+      "badge": "EXCLUSIVE"
+    },
+    "un_vote_boost_50": {
+      "title": "+50% Additional UN Votes",
+      "subtitle": "General Assembly Influence",
+      "description": "Permanently increases your country's total voting weight in the UN General Assembly by +50%.",
+      "badge": "POPULAR"
+    },
+    "disable_event_disaster": {
+      "title": "Remove Natural Disaster Events",
+      "subtitle": "Complete Geographic Protection",
+      "description": "Removes all random natural disaster events (earthquakes, floods, storms, and volcanic eruptions) from your country.",
+      "badge": "—"
+    },
+    "disable_event_pandemic": {
+      "title": "Remove Pandemic & Epidemic Events",
+      "subtitle": "National Health Immunity",
+      "description": "Completely disables local epidemic and global pandemic events affecting your population.",
+      "badge": "—"
+    },
+    "disable_event_rebellion": {
+      "title": "Remove Rebellion Events",
+      "subtitle": "Absolute Domestic Stability",
+      "description": "Removes the risk of separatism and armed rebellion throughout your country.",
+      "badge": "—"
+    },
+    "unlock_speed_3x": {
+      "title": "Unlock 3x Speed",
+      "subtitle": "Maximum Simulation Acceleration",
+      "description": "Unlocks 3x simulation speed in the calendar controls to advance construction and diplomacy much faster.",
+      "badge": "RECOMMENDED"
+    },
+    "fast_construction_50": {
+      "title": "Accelerated Construction",
+      "subtitle": "Buildings, Production & Military 2x Faster",
+      "description": "Doubles the speed of all public building, production facility, infrastructure, and military unit construction (-50% duration).",
+      "badge": "FAVORITE"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "LIMITED-TIME SPECIAL OFFER",
+      "confirmTitle": "CONFIRM SPECIAL OFFER",
+      "gemsBadge": "Special Gems Offer",
+      "neoBadge": "Special NEO Coin Offer",
+      "description": "This exclusive offer appears occasionally when you resume a game session.",
+      "later": "Maybe Later",
+      "accept": "Claim Offer"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "Special Offer: 10,000 Gems", "subtitle": "Exclusive Quick Bundle for Loaded Games", "saveBadge": "33% OFF"},
+    "offer_gem_15k": {"title": "Special Offer: 15,000 Gems", "subtitle": "Exclusive Strategic Bundle for Loaded Games", "saveBadge": "35% OFF"},
+    "offer_gem_20k": {"title": "Special Offer: 20,000 Gems", "subtitle": "Exclusive Premium Bundle for Loaded Games", "saveBadge": "37% OFF"},
+    "offer_neo_50m": {"title": "Special Offer: 50M NEO", "subtitle": "Emergency National Treasury Funds", "saveBadge": "38% OFF"},
+    "offer_neo_75m": {"title": "Special Offer: 75M NEO", "subtitle": "Major Economic & Infrastructure Expansion", "saveBadge": "39% OFF"},
+    "offer_neo_100m": {"title": "Special Offer: 100M NEO", "subtitle": "Superpower-Level National Reserves", "saveBadge": "42% OFF"}
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "Flash Sale: 250,000 NEO",
+      "subtitle": "National Treasury Saver Bundle",
+      "saveBadge": "46% OFF"
+    },
+    "discount_neo_mega": {
+      "title": "Flash Sale: 1,500,000 NEO",
+      "subtitle": "Rapid Economic Expansion Bundle",
+      "saveBadge": "50% OFF"
+    },
+    "discount_gem_starter": {
+      "title": "Flash Sale: 500 Gems",
+      "subtitle": "Popular Discounted Gems Bundle",
+      "saveBadge": "48% OFF"
+    },
+    "discount_gem_mega": {
+      "title": "Flash Sale: 3,000 Gems",
+      "subtitle": "Half-Price Premium Gems Bundle",
+      "saveBadge": "50% OFF"
+    },
+    "bannerDefault": "Daily Flash Sale Active — Limited-Time Special Discounts",
+    "scheduleLine": "Automatic Discount Schedule (WIB): Double Dates 1.1–10.10 (20%) • Mega Sale 11.11 & 12.12 (30%) • Payday Deal, Days 25–28 (10%)"
+  }
+}

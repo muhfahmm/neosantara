@@ -1,0 +1,66 @@
+{
+  "title": "National Religion & Beliefs",
+  "tabCountry": "National Religion",
+  "tabWorld": "World",
+  "searchPlaceholder": "Search religions or countries...",
+  "sortDefault": "Default",
+  "sortAvailableFirst": "Available First",
+  "sortAZ": "Name A–Z",
+  "sortZA": "Name Z–A",
+  "currentReligionBadge": "Currently Practiced",
+  "scheduledBadge": "Change Scheduled",
+  "scheduledFinishNotice": "Completes in {days} days ({date})",
+  "instantCostNotice": "Instant Cost: {cost} NEO",
+  "colCountry": "Country",
+  "colReligion": "Majority Religion",
+  "noData": "No religion data available.",
+  "religions": {
+    "islam": "Islam",
+    "katolik": "Catholicism",
+    "protestan": "Protestantism",
+    "kristen_ortodoks": "Eastern Orthodoxy",
+    "hindu": "Hinduism",
+    "buddha": "Buddhism",
+    "yahudi": "Judaism",
+    "shinto": "Shinto",
+    "ateisme": "Atheism"
+  },
+  "bonuses": {
+    "islam": "Food and resource quantity: +10%",
+    "katolik": "National voting power in the UN: +10",
+    "protestan": "Sale prices: +5%, purchase prices: -5%",
+    "kristen_ortodoks": "Personal income tax revenue: +5%",
+    "hindu": "Population growth rate: +8%",
+    "buddha": "Environmental tax revenue: +10%",
+    "yahudi": "Factory and mine construction time: -10%",
+    "shinto": "Electricity production: +10%",
+    "ateisme": "Science research speed: +15%"
+  },
+  "confirmModal": {
+    "titleInfo": "Religious Effects",
+    "titleConfirm": "Confirm Religion Change",
+    "activeEffects": "Currently active religious effects",
+    "warningText": "Changing the country's official religion requires a 7-day social transition, or an instant fee for an immediate change.",
+    "btnGradual": "Apply Gradually (7 Days)",
+    "btnInstant": "Apply Instantly ({cost} NEO)",
+    "btnCancel": "Cancel"
+  },
+  "fundsModal": {
+    "title": "Insufficient Funds!",
+    "desc": "You need {cost} NEO to make this change instantly.",
+    "currentTreasury": "Your current national treasury: {money} NEO",
+    "btnTakeLoan": "Take a Loan",
+    "btnClose": "Close"
+  },
+  "noSpecificBonus": "No specific bonus",
+  "feedback": {
+    "pendingChange": "Another religion change is still in progress. Wait for it to finish before scheduling a new change.",
+    "invalidDate": "The religion change date is invalid."
+  },
+  "changeMessages": {
+    "instant": "The national religion has been changed to {religion}. Change cost: {cost} NEO.",
+    "instantCanceled": "The national religion has been changed to {religion}. The previous scheduled change was canceled. Change cost: {cost} NEO.",
+    "scheduled": "The religion change to {religion} is scheduled in {days} days. {cost} NEO has been deducted."
+  },
+  "ariaLabel": "Religion and beliefs section"
+}

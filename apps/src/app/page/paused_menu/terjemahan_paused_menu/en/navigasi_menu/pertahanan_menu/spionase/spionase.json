@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "Espionage",
+    "targetFallback": "Target",
+    "infoTitle": "Intelligence",
+    "infoDescription": "Use Espionage to gather intelligence on other countries. Each operation requires funding and may have diplomatic consequences; choose a target based on the risks and expected outcome.",
+    "searchPlaceholder": "Search target countries...",
+    "searchAriaLabel": "Search target countries",
+    "spionageTab": "Espionage",
+    "sabotageTab": "Sabotage"
+  },
+  "table": {
+    "number": "No.",
+    "country": "Country",
+    "land": "Land",
+    "sea": "Sea",
+    "air": "Air",
+    "totalPower": "Total Strength",
+    "actions": "Actions",
+    "actionTitle": "Launch espionage mission",
+    "actionAria": "Launch espionage mission in {country}"
+  },
+  "confirmation": {
+    "title": "Confirm Espionage in {target}",
+    "operationTarget": "Espionage Operation Objective",
+    "personnelTitle": "Intelligence Personnel",
+    "personnelCount": "Spies: {count}",
+    "recruit": "Recruit",
+    "sendPersonnel": "Personnel to deploy:",
+    "maximum": "Maximum ({count})",
+    "decrease": "Reduce espionage personnel",
+    "increase": "Increase espionage personnel",
+    "countAria": "Espionage personnel count",
+    "cancel": "Cancel",
+    "launch": "Launch Mission",
+    "depleted": "No Spies Remaining",
+    "insufficientPersonnel": "{available} spies are available, but this operation requires {required} personnel.",
+    "targets": {
+      "militer": {
+        "label": "Military & Defense Intelligence",
+        "description": "Infiltrate military headquarters to uncover fleet size, combat technology, and troop readiness."
+      },
+      "ekonomi": {
+        "label": "Economic & Budget Intelligence",
+        "description": "Uncover the national budget balance, tax rates, and estimated daily tax revenue."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Travel Cost",
+    "calculating": "Calculating...",
+    "barrels": "barrels of oil",
+    "stock": "Stock",
+    "remaining": "Remaining",
+    "fallback": "Database rates are unavailable; cost is temporarily estimated.",
+    "insufficient": "Insufficient petroleum reserves",
+    "warning": "Warning: remaining oil is below the power plant's daily requirement ({amount} barrels)."
+  },
+  "recruit": {
+    "title": "Recruit Spies",
+    "personnelNow": "Current Spies:",
+    "person": "personnel",
+    "costPerPerson": "Cost Per Person:",
+    "count": "Number to Recruit:",
+    "maximum": "Maximum ({count})",
+    "totalCost": "Total Recruitment Cost:",
+    "availableBalance": "Available Treasury / Balance:",
+    "confirm": "Recruit ({count})",
+    "insufficientFunds": "Insufficient NEO"
+  },
+  "result": {
+    "title": "Espionage Operation Results",
+    "success": "Espionage Mission Successful",
+    "failure": "Espionage Mission Failed",
+    "successMessage": "The espionage operation{operationTarget} was successfully carried out in {target}. Our intelligence agents gathered the target's secret information.",
+    "failureMessage": "The espionage operation{operationTarget} failed in {target}. Local security forces detected our intelligence agents.",
+    "successChance": "Chance of success when the operation is launched:",
+    "close": "Close"
+  },
+  "report": {
+    "fiscalTitle": "{country} Fiscal Report",
+    "budget": "National Budget",
+    "dailyTax": "Estimated Tax Revenue",
+    "daily": "day",
+    "militaryTitle": "{country} Military Strength Report",
+    "land": "Land",
+    "air": "Air",
+    "sea": "Sea",
+    "unitsAndPower": "{units} units · strength {power}",
+    "total": "Total: {units} units · strength {power} · HP {health}",
+    "noUnits": "No units detected.",
+    "unit": "unit",
+    "power": "strength",
+    "health": "HP",
+    "taxLabels": {
+      "income_tax": "Personal Income Tax",
+      "corporate_tax": "Corporate Tax",
+      "vat": "Value-Added Tax (VAT)",
+      "cigarette_tax": "Excise Tax",
+      "environment_tax": "Environmental Tax"
+    }
+  }
+}

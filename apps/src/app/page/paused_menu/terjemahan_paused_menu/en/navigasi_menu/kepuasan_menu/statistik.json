@@ -1,0 +1,76 @@
+{
+  "title": "Public Satisfaction",
+  "infoButton": "Public satisfaction statistics information",
+  "civilSatisfaction": "Civilian Satisfaction:",
+  "statisticsTab": "Statistics",
+  "increaseTab": "Increase Satisfaction",
+  "sectors": {
+    "tax": "Taxes",
+    "goodsPrices": "Essential Goods Prices",
+    "foodProduction": "Food Production",
+    "electricityProduction": "Electricity Production",
+    "housing": "Housing & Settlements",
+    "publicServices": "Public Services & Facilities",
+    "doctrine": "Doctrine & Openness",
+    "economicPolicy": "Economic Policy & System",
+    "subsidies": "Subsidy Allocation & Policy"
+  },
+  "info": {
+    "title": "Public Satisfaction Statistics Information",
+    "description": "The satisfaction score summarizes overall conditions and sector indicators such as taxes, prices, food, and public services. Use the Statistics tab to review scores, then open a relevant sector to see the policies affecting it."
+  },
+  "rankingModal": {
+    "title": "Presidential Approval",
+    "subtitle": "Breakdown of factors changing your approval score",
+    "currentScore": "Current score",
+    "calculatedDecay": "Calculated decay",
+    "counterPerMonth": "{value} counter/month",
+    "normalEstimate": "Normal estimate: satisfaction {satisfaction}, openness {openness}, {lowSectors} low-scoring sectors, and the Culture bonus. Excludes counters, active crises, and public service deficit pressure.",
+    "allDirectSources": "All direct sources of decline",
+    "decayFactorsTitle": "Decay factors and implementation notes",
+    "satisfactionMultiplierLabel": "Satisfaction multiplier:",
+    "satisfactionMultiplierText": "25: 0.10 · 40: 0.30 · 65: 0.60 · 80: 0.85 · >80: 1.00.",
+    "currentDirectionLabel": "Current effects:",
+    "currentDirectionText": "Low satisfaction, sector scores, and openness, along with the Culture bonus, reduce the multiplier and slow decay. Sector penalties still apply.",
+    "crisisLabel": "30-day crisis:",
+    "crisisText": "An active disaster or outbreak forces the multiplier to 1.00, including events that were rejected.",
+    "oldSaveLabel": "Older saves:",
+    "oldSaveText": "An older threshold may be read as a multiplier and change counter progress.",
+    "distinguishableImpactsTitle": "Impacts to distinguish",
+    "distinguishableImpactsP1": "A 13-point electricity penalty appears in the notification, but its application helper is not connected yet. Indirect effects through satisfaction or sector scores may still occur.",
+    "distinguishableImpactsP2": "Diplomatic reputation is separate from approval. Lower satisfaction does not directly reduce approval.",
+    "rangeNote": "Score range: 0–100; a score of 1 may trigger a coup. Bonuses: meet protest demands +10, handle a disaster or outbreak +5, police response +2.",
+    "penalties": [
+      {
+        "title": "Automatic decay over time",
+        "amount": "Each whole counter = 1 point lost",
+        "detail": "The counter increases each month according to the multiplier. Several months at once can reduce the score by multiple points."
+      },
+      {
+        "title": "Low satisfaction sectors",
+        "amount": "2 per sector every 6 months (maximum 10)",
+        "detail": "Threshold <25 across 9 sectors: taxes, prices, food, electricity, housing, public services, health, law, and openness. Starting scores for public services (11), health (12), and law (5) are already below the threshold."
+      },
+      {
+        "title": "Unresolved demonstrations",
+        "amount": "1 per demonstration per simulation day",
+        "detail": "Counts while a protest is active, ignored, or has no status; does not apply to resolved protests or riots."
+      },
+      {
+        "title": "Dispersing demonstrations with force",
+        "amount": "2 / 5 / 5 / 10 / 20; may increase by 5",
+        "detail": "Methods, in order: water cannon, tear gas, curfew, mobile brigade, military. A failure that triggers a riot adds 5."
+      },
+      {
+        "title": "Rejecting disaster or outbreak aid",
+        "amount": "4 per rejection",
+        "detail": "Applied when aid in a disaster or outbreak notification is rejected or ignored."
+      },
+      {
+        "title": "Disaster or outbreak expires without a response",
+        "amount": "1 per event",
+        "detail": "Applied once when an event ends without a response or recorded rejection."
+      }
+    ]
+  }
+}

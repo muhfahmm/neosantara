@@ -1,0 +1,156 @@
+{
+  "title": "Essential Goods Price Controls",
+  "monthUnit": "months",
+  "tabs": {
+    "essentials": "Essential Goods Prices",
+    "subsidyPolicy": "Subsidy Policy"
+  },
+  "subsidy": {
+    "title": "Subsidy Allocation & Policy",
+    "infoButton": "Subsidy allocation and policy information",
+    "confirm": "Confirm",
+    "categories": {
+      "all": "All Sectors"
+    },
+    "summary": {
+      "totalBudget": "Total Subsidy Budget",
+      "activeSectors": "Active Sectors / Total",
+      "sectorCount": "{active} of {total} sectors",
+      "approvalSupport": "Public Satisfaction Support",
+      "approvalValue": "+{percent}% approval rating",
+      "populationImpact": "Net Population Impact",
+      "saved": "Subsidy allocation updated successfully!"
+    },
+    "sidebarLabel": "Subsidy policy categories",
+    "viewDetails": "View Policy Details",
+    "viewItemDetails": "View {item} subsidy details",
+    "enableItem": "Enable {item} subsidy",
+    "disableItem": "Disable {item} subsidy",
+    "changes": {
+      "reinstated": "{name}: subsidy restored/enabled",
+      "revoked": "{name}: subsidy revoked"
+    },
+    "info": {
+      "title": "Subsidy Allocation & Policy Information",
+      "description": "Choose subsidy programs for different sectors and review their monthly costs before changing allocations. Subsidies use the national budget and may affect public satisfaction and population growth.",
+      "satisfaction": "Public Satisfaction Index (Subsidies)"
+    },
+    "confirmation": {
+      "title": "Confirm Subsidy Policy",
+      "description": "Subsidy allocation changes will be applied. Continue?",
+      "back": "Back",
+      "confirm": "Yes, Confirm"
+    }
+  },
+  "infoButton": "Essential goods price control information",
+  "confirm": "Confirm",
+  "loading": "Loading national price data...",
+  "noData": "No price data is available for this country yet.",
+  "currentValue": "Current Value",
+  "populationImpact": "Population Impact",
+  "subsidyActive": "Essential goods subsidy: active",
+  "errors": {
+    "loadFailed": "Failed to load price data from the database."
+  },
+  "commodities": {
+    "rice": "Rice",
+    "beef": "Beef",
+    "chicken": "Chicken",
+    "cookingOil": "Cooking Oil",
+    "sugar": "Sugar",
+    "eggs": "Eggs",
+    "electricity": "Electricity",
+    "water": "Water"
+  },
+  "info": {
+    "title": "Essential Goods Price Control Information",
+    "description": "Set national prices for essential goods. Prices affect public satisfaction and population growth.",
+    "satisfaction": "Public Satisfaction Index (Essential Goods Prices)",
+    "populationImpact": "Essential goods price impact on population: {percent}% / month"
+  },
+  "confirmation": {
+    "title": "Confirm Price Policy",
+    "changesApply": "Essential goods price changes will be applied. Continue?",
+    "noChanges": "No prices have been changed. Confirm to return to the dialogue forum.",
+    "back": "Back",
+    "yes": "Yes, Confirm"
+  },
+  "subsidyDetail": {
+    "title": "Subsidy Policy Details",
+    "sectorBadge": "{category} SECTOR",
+    "policyDescription": "Policy Description",
+    "budgetCost": "Budget Cost",
+    "approvalBonus": "Satisfaction Bonus",
+    "approvalUnit": "Approval",
+    "inflationReduction": "Inflation Reduction",
+    "inflationUnit": "Inflation",
+    "revocationRisk": "Revocation Risk",
+    "currentAllocationStatus": "Current Allocation Status",
+    "statusActive": "Subsidy Active",
+    "statusInactive": "Inactive",
+    "revokeSubsidy": "Revoke Subsidy",
+    "activateSubsidy": "Activate Subsidy",
+    "revocationRiskLevels": {
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "critical": "Critical"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Keeps fuel affordable for public fleet vehicles, logistics distribution, and the public."
+      },
+      "sub_listrik": {
+        "description": "Special electricity rate assistance for low-income households and public service facilities."
+      },
+      "sub_lpg": {
+        "description": "Ensures subsidized gas cylinders are available for low-income families and microbusinesses."
+      },
+      "sub_pdam": {
+        "description": "Subsidized drinking water rates for dense residential areas and regions at risk of water shortages."
+      },
+      "sub_pupuk": {
+        "description": "Subsidized fertilizer and seeds to reduce farming costs and maintain the national food supply."
+      },
+      "sub_sembako": {
+        "description": "Market intervention for wheat, rice, cooking oil, and sugar supplies during inflation spikes."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Free monthly staple food packages for families receiving social assistance."
+      },
+      "sub_pendidikan": {
+        "description": "Waives public school fees and provides full scholarships to high-achieving students in need."
+      },
+      "sub_bpjs": {
+        "description": "Pays public health insurance contributions for people in need and informal-sector workers."
+      },
+      "sub_vaksin": {
+        "description": "Free basic childhood immunization and public health vaccination programs at regional clinics and hospitals."
+      },
+      "sub_transport_publik": {
+        "description": "Discounts public commuter rail and city bus fares to reduce emissions and household expenses."
+      },
+      "sub_perumahan": {
+        "description": "Low-interest assistance and incentives for subsidized housing for low-income families."
+      },
+      "sub_ev": {
+        "description": "Price discounts and tax incentives for adopting environmentally friendly vehicles."
+      },
+      "sub_kur": {
+        "description": "Low-interest loans for small businesses, independent vendors, and local entrepreneurs."
+      },
+      "sub_pajak_umkm": {
+        "description": "Waives income tax obligations for newly established microbusinesses."
+      },
+      "sub_blt": {
+        "description": "Direct cash transfers to the lowest-income households to maintain purchasing power."
+      },
+      "sub_pensiun": {
+        "description": "Pension assistance and monthly social security for older adults and veterans."
+      },
+      "sub_bencana": {
+        "description": "Emergency funds to restore public infrastructure and social safety nets during crises or disasters."
+      }
+    }
+  }
+}

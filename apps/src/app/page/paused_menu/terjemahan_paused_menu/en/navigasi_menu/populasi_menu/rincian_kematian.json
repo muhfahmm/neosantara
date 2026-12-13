@@ -1,0 +1,23 @@
+{
+  "title": "Mortality Details",
+  "dailyDeaths": "Daily Deaths",
+  "perHour": "/hr",
+  "factors": "Influencing Factors",
+  "lifeExpectancy": "Life Expectancy",
+  "years": "years",
+  "lifeExpectancyDescription": "Higher life expectancy means a lower death rate.",
+  "security": "Security Level",
+  "securityDescription": "A safe environment reduces deaths from accidents and crime.",
+  "homeless": "Homelessness",
+  "homelessCount": "{count} people ({ratio}%)",
+  "homelessDescription": "Every 1% increase in homelessness raises deaths by 5%.",
+  "healthFacilities": "Healthcare Facilities",
+  "open": "Open",
+  "points": "POINTS",
+  "ratio": "(ratio {value})",
+  "healthDescription": "Access to hospitals reduces deaths from treatable diseases.",
+  "foodSecurity": "Food Security",
+  "foodDescription": "Adequate food availability reduces the risk of malnutrition.",
+  "lawEnforcement": "Law Enforcement",
+  "lawDescription": "Satisfaction with law and police services from the Welfare Index."
+}
