@@ -99,7 +99,7 @@ export function consumeCountryIcbm(countryName: string, iso?: string): void {
       icbm_status: nextCount > 0,
     });
   } catch (err) {
-    console.warn("[ICBM] Gagal mengupdate stok ICBM NPC:", err);
+    console.warn("[ICBM] failed update stok ICBM NPC:", err);
   }
 }
 /**
@@ -195,7 +195,7 @@ export function applyIcbmMilitaryDamageToNpc(countryName: string, iso?: string):
       armada: updatedArmada,
     });
   } catch (err) {
-    console.warn("[ICBM War] Gagal memotong kekuatan militer negara target:", err);
+    console.warn("[ICBM War] failed memotong kekuatan military target country:", err);
   }
 
   return { reducedCount, losses };
@@ -295,7 +295,7 @@ export function launchIcbmWarStrike(params: IcbmStrikeParams): IcbmStrikeResult 
     try {
       expelCountryFromSecurityCouncil(attackerCountry);
     } catch (err) {
-      console.warn("[ICBM War] Gagal memeriksa status DK PBB:", err);
+      console.warn("[ICBM War] Failed to check status DK UN:", err);
     }
   }
 

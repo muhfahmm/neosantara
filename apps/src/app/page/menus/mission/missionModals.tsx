@@ -508,7 +508,7 @@ export function recordBuildingProgress(buildingKey: string, quantity = 1): void 
       );
     }
   } catch (err) {
-    console.warn('Gagal mencatat progres misi bangunan:', err);
+    console.warn('Failed to record progres misi bangunan:', err);
   }
 }
 
@@ -628,7 +628,7 @@ export function refreshMissionPoolForNewYear(date: Date): boolean {
     window.dispatchEvent(new CustomEvent('mission_building_progress_updated', { detail: {} }));
     return true;
   } catch (error) {
-    console.warn('Gagal memperbarui misi tahunan:', error);
+    console.warn('failed memperbarui misi tahunan:', error);
     return false;
   }
 }
@@ -708,7 +708,7 @@ export function reconcileClaimableMissionsForActivePool(): string[] {
 
     return validList;
   } catch (error) {
-    console.warn('Gagal memvalidasi antrean klaim misi:', error);
+    console.warn('Failed to validate antrean klaim misi:', error);
     return getClaimableMissionsList();
   }
 }

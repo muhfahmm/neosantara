@@ -24,7 +24,9 @@ export function cekAlertHarga(ctx: BrainContext): AlertCandidate[] {
   const variabel = harga && typeof harga === "object"
     ? Object.keys(harga).filter((k) => k.startsWith("harga_"))
     : ["harga"];
-  const c = cekSkorTurun(ctx, "harga", variabel, "Harga barang pokok tidak terjangkau");
+  const c = cekSkorTurun(ctx, "harga", variabel, "Harga barang pokok tidak terjangkau", {
+    key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.foodPrice",
+  });
   return c ? [c] : [];
 }
 

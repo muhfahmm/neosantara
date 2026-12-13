@@ -76,24 +76,24 @@ export async function applySabotaseBuildingDamageToTarget(
     try {
       const response = await fetch(`/api/country-data?path=${encodeURIComponent(matchedPath)}`);
       if (!response.ok) {
-        console.error(`[SabotaseBangunan] Gagal memuat detail target (${response.status}).`);
+        console.error(`[SabotageBuildings] Failed to load target details (${response.status}).`);
         return [];
       }
 
       const result: unknown = await response.json();
       if (!result || typeof result !== 'object' || Array.isArray(result)) {
-        console.error('[SabotaseBangunan] Data target memiliki format tidak valid.');
+        console.error('[SabotageBuildings] Target data has an invalid format.');
         return [];
       }
       targetDetail = applyNpcCountrySimulationState(result as Record<string, unknown>);
     } catch (error) {
-      console.error('[SabotaseBangunan] Gagal memuat detail negara target.', error);
+      console.error('[SabotageBuildings] Failed to load target country details.', error);
       return [];
     }
   }
 
   if (!targetDetail) {
-    console.error('[SabotaseBangunan] Detail negara target tidak ditemukan.', {
+    console.error('[SabotageBuildings] Target country details were not found.', {
       targetCountryName,
     });
     return [];
@@ -105,7 +105,7 @@ export async function applySabotaseBuildingDamageToTarget(
     targetDetail.country_slug || slugFromPath || targetDetail.iso || '',
   ).trim().toLowerCase();
   if (!targetSlug) {
-    console.error('[SabotaseBangunan] Slug negara target tidak ditemukan.', {
+    console.error('[SabotageBuildings] Target country slug was not found.', {
       targetCountryName,
     });
     return [];
@@ -113,12 +113,12 @@ export async function applySabotaseBuildingDamageToTarget(
 
   const { updates, losses } = calculateSabotaseBuildingDamage(targetDetail, buildingKeys);
   if (losses.length === 0) {
-    console.warn('[SabotaseBangunan] Target tidak memiliki bangunan pada kategori sabotase.');
+    console.warn('[SabotageBuildings] The target has no buildings in the sabotage category.');
     return [];
   }
 
   if (!updateNpcCountrySimulationState(targetSlug, updates)) {
-    console.error('[SabotaseBangunan] Kerusakan tidak diterapkan ke simulasi NPC.', {
+    console.error('[SabotageBuildings] Damage was not applied to the NPC simulation.', {
       targetCountryName,
       targetSlug,
     });
@@ -129,7 +129,7 @@ export async function applySabotaseBuildingDamageToTarget(
   if (!persistedTarget || losses.some(
     loss => Number(persistedTarget[loss.unitKey]) !== loss.remainingQuantity,
   )) {
-    console.error('[SabotaseBangunan] Kerusakan bangunan tidak tersimpan pada state NPC.', {
+    console.error('[SabotageBuildings] Building damage was not saved in the NPC state.', {
       targetCountryName,
       targetSlug,
     });

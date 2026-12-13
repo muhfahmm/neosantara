@@ -95,7 +95,7 @@ export default function TabelPopulasiNegara({
         setMetadata(meta && typeof meta === "object" ? meta : {});
       } catch (cause) {
         if (cause instanceof DOMException && cause.name === "AbortError") return;
-        console.error("Gagal memuat data awal populasi negara:", cause);
+        console.error("Failed to load data awal population country:", cause);
         setError(
           cause instanceof Error
             ? cause.message

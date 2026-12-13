@@ -23,7 +23,7 @@ export default function DetailSubsidiItemModal({
   item,
   toggleSubsidy,
 }: DetailSubsidiItemModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   if (!isOpen || !item) return null;
 
   const { name: localizedName, category: localizedCategory, description: localizedDescription, risk: localizedRisk } =
@@ -78,7 +78,7 @@ export default function DetailSubsidiItemModal({
                 <span>{t("navigation_economy_purchasing_power.subsidyDetail.budgetCost")}</span>
               </div>
               <span className="text-[length:var(--modal-font-value)] font-black text-root-accent">
-                {formatCurrencyCompact(item.budgetCost)}
+                {formatCurrencyCompact(item.budgetCost, language)}
               </span>
             </div>
 

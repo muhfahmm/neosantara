@@ -16,6 +16,7 @@ import RootInfoModalHeader from "@/app/page/root_modals_design_menu/RootInfoModa
 import { rootBorderRadius } from "@/app/page/root_modals_design_menu/rootBorderRadius";
 import { useGeopoliticsMenuTranslation } from "@/app/page/paused_menu/terjemahan_paused_menu/useGeopoliticsMenuTranslation";
 import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
+import { ALL_COUNTRIES_TARGET } from "@/app/page/detail_negara/2_geopolitik/allCountriesTarget";
 
 interface ModalProps {
   isOpen: boolean;
@@ -424,24 +425,24 @@ export default function TingkatHubunganModal({ isOpen, onClose, selectedCountry,
       {/* MODAL TINGKATKAN HUBUNGAN (JALUR UANG) */}
       <TingkatkanHubunganModal
         isOpen={isTingkatkanUangOpen}
-        countryName="Semua Negara"
+        countryName={ALL_COUNTRIES_TARGET}
         playerCountryDetail={countryDetail}
         setPlayerCountryDetail={setCountryDetail}
         onClose={() => setIsTingkatkanUangOpen(false)}
         onConfirm={(amount, gained) => {
-          console.log(`Tingkatkan Hubungan Semua Negara -> ${amount} NEO (+${gained} tingkat)`);
+          console.log(`Increase relations with all countries -> ${amount} NEO (+${gained} levels)`);
         }}
       />
 
       {/* MODAL BERI HADIAH (JALUR HADIAH) */}
       <BeriHadiahModal
         isOpen={isBeriHadiahBarangOpen}
-        countryName="Semua Negara"
+        countryName={ALL_COUNTRIES_TARGET}
         playerCountryDetail={countryDetail}
         setCountryDetail={setCountryDetail}
         onClose={() => setIsBeriHadiahBarangOpen(false)}
         onConfirm={() => {
-          console.log(`Beri Hadiah Komoditas ke Semua Negara berhasil`);
+          console.log(`Gifted commodities to Semua country successfully`);
         }}
       />
     </>

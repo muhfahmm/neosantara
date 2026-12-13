@@ -10,7 +10,10 @@ export interface RequestedInvasionOutcomeInput {
 export interface RequestedInvasionOutcome {
   attackerWins: boolean;
   winChance: number;
-  message: string;
+  message: {
+    key: string;
+    params: Record<string, number>;
+  };
 }
 
 export type RequestedAttackStatus = 'pending' | 'in_progress' | 'completed' | 'failed' | 'cancelled';
@@ -189,6 +192,9 @@ export function resolveRequestedInvasionOutcome({
   return {
     attackerWins: normalizedRoll < winChance,
     winChance,
-    message: `Peluang kemenangan operasi berbayar: ${Math.round(winChance * 100)}%.`,
+    message: {
+      key: 'navigation_defense_attack.battleEngine.messages.requestedInvasionChance',
+      params: { chance: Math.round(winChance * 100) },
+    },
   };
 }

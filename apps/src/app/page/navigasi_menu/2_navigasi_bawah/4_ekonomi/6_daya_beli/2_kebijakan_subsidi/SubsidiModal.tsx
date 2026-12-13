@@ -65,8 +65,8 @@ const resolveSubsidyItemsForCountry = (countryDetail: any): SubsidyItem[] => {
 };
 
 export default function SubsidiModal({ isOpen, onClose, countryDetail, setCountryDetail, forumDialogMode = false, onConfirmChanges, tabBar }: ModalProps) {
-  const { t } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<string>("Semua");
+  const { t, language } = useLanguage();
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   const [subsidyItems, setSubsidyItems] = useState<SubsidyItem[]>(() => resolveSubsidyItemsForCountry(countryDetail));
   const [isSavedSuccess, setIsSavedSuccess] = useState<boolean>(false);
@@ -243,7 +243,7 @@ export default function SubsidiModal({ isOpen, onClose, countryDetail, setCountr
   };
 
   const categoryLabels: Record<string, string> = {
-    Semua: t("navigation_economy_purchasing_power.subsidy.categories.all"),
+    all: t("navigation_economy_purchasing_power.subsidy.categories.all"),
     Energi: t("navigation_economy_income.subsidies.categories.energy"),
     Pangan: t("navigation_economy_income.subsidies.categories.food"),
     "Pendidikan & Kesehatan": t("navigation_economy_income.subsidies.categories.educationHealth"),
@@ -299,7 +299,7 @@ export default function SubsidiModal({ isOpen, onClose, countryDetail, setCountr
           {!forumDialogMode && <div className="subsidy-summary-cards px-4 lg:px-6 py-2 lg:py-3 bg-root-canvas/80 border-b border-root-accent/15 grid grid-cols-2 md:grid-cols-4 gap-2 lg:gap-2.5 shrink-0">
             <div className={`subsidy-summary-card border border-root-accent/20 bg-root-surface p-2 lg:p-2.5 ${rootBorderRadius.card}`}>
               <p className="text-[9px] lg:text-[10px] font-black text-root-subtle uppercase tracking-wider">{t("navigation_economy_purchasing_power.subsidy.summary.totalBudget")}</p>
-              <p className="text-xs lg:text-sm font-black text-root-accent mt-0.5">{formatCurrencyCompact(summary.totalCost)}</p>
+              <p className="text-xs lg:text-sm font-black text-root-accent mt-0.5">{formatCurrencyCompact(summary.totalCost, language)}</p>
             </div>
 
             <div className={`subsidy-summary-card border border-root-accent/20 bg-root-surface p-2 lg:p-2.5 ${rootBorderRadius.card}`}>
@@ -339,7 +339,7 @@ export default function SubsidiModal({ isOpen, onClose, countryDetail, setCountr
               label: cat.label,
             }))}
           >
-              {selectedCategory === "Semua" && (
+              {selectedCategory === "all" && (
                 <SemuaSektorTab items={subsidyItems} toggleSubsidy={toggleSubsidy} onOpenDetail={(item) => setSelectedDetailItem(item)} />
               )}
 

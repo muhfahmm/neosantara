@@ -66,15 +66,15 @@ export async function handleGameRestart(options: RestartOptions): Promise<void> 
             gameStateStorage.setItem('neosantara_player_xp', '0');
             window.dispatchEvent(new CustomEvent('player_diamonds_updated', { detail: { diamonds: 0 } }));
         } catch (error) {
-            console.error('Gagal membersihkan atau menginisialisasi storage progres game:', error);
+            console.error('Failed to clear or initialize game progress storage:', error);
         }
 
         try {
             pendingSaveCleanup = clearPendingGameSave().catch(error => {
-                console.error('Gagal membersihkan save sementara:', error);
+                console.error('Failed to clear save sementara:', error);
             });
             activeSessionCleanup = clearActiveGameSessionSnapshot().catch(error => {
-                console.error('Gagal membersihkan snapshot sesi aktif:', error);
+                console.error('Failed to clear snapshot sesi aktif:', error);
             });
             sessionStorage.removeItem('programNuklirActive');
             sessionStorage.removeItem('program_nuklir_modal_open');
@@ -86,7 +86,7 @@ export async function handleGameRestart(options: RestartOptions): Promise<void> 
             sessionStorage.removeItem('neosantara_covert_personnel');
             window.dispatchEvent(new CustomEvent('neosantara_covert_personnel_updated', { detail: { mataMata: 0, penyabot: 0 } }));
         } catch (error) {
-            console.error('Gagal membersihkan session storage game:', error);
+            console.error('Failed to clear session storage game:', error);
         }
 
         window.dispatchEvent(new CustomEvent('daily_reward_reset'));
@@ -128,7 +128,7 @@ export async function handleGameRestart(options: RestartOptions): Promise<void> 
             window.dispatchEvent(new CustomEvent('mission_active_updated', { detail: { cardId: null } }));
             window.dispatchEvent(new CustomEvent('mission_claimable_updated', { detail: { claimableList: [] } }));
         } catch (error) {
-            console.error('Gagal menyinkronkan event reset game:', error);
+            console.error('Failed to sync the game reset event:', error);
         }
     }
 

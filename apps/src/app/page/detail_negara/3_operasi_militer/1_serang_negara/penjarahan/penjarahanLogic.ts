@@ -51,7 +51,7 @@ function resolveTargetSlug(country: Record<string, unknown>, fallbackName?: stri
 export function lootUserProductionInventory(
   countryDetail: Record<string, unknown>,
   currentDateStr: string,
-): { updatedDetail: Record<string, unknown>; lootedSummaryText: string } {
+): { updatedDetail: Record<string, unknown> } {
   const nextDetail = JSON.parse(JSON.stringify(countryDetail)) as Record<string, unknown>;
   const productionKeys = [
     'emas', 'uranium', 'batu_bara', 'minyak_bumi', 'gas_alam', 'garam', 'litium', 'logam_tanah_jarang', 'bijih_besi',
@@ -78,10 +78,7 @@ export function lootUserProductionInventory(
     }
   });
 
-  return {
-    updatedDetail: nextDetail,
-    lootedSummaryText: 'Seluruh stok hasil produksi (Mineral & Energi, Manufaktur, Peternakan, Agrikultur, Perikanan, dan Olahan Pangan) telah habis dirampas oleh musuh.',
-  };
+  return { updatedDetail: nextDetail };
 }
 
 export interface ResolvePlayerLootOperationInput {
@@ -90,6 +87,7 @@ export interface ResolvePlayerLootOperationInput {
   targetCountry: string;
   targetIso: string;
   dateStr: string;
+  language: string;
   attackerDetail: unknown;
   targetCountryDetail?: unknown;
   committedArmySnapshot?: unknown;
@@ -182,8 +180,6 @@ export function resolvePlayerLootOperation(
       deploymentConfig,
     )
     : null;
-  const userLossText = attackerLossResult?.lossSummaryText ?? '';
-
   const newsItems = [
     generateInvasionNews(
       input.attackerCountry,
@@ -206,14 +202,13 @@ export function resolvePlayerLootOperation(
     ? Math.round(reportedLossRatio * 100)
     : 25;
   const lootLosses = attackerLossResult?.losses ?? [];
-  const lossNote = userLossText && userLossText !== 'Tidak ada kerugian unit'
-    ? ` Kerugian tempur armada Anda (${lossPercent}%): ${userLossText}.`
-    : '';
   const updatedArmyDetail = attackerLossResult?.updatedDetail &&
     typeof attackerLossResult.updatedDetail === 'object' &&
     !Array.isArray(attackerLossResult.updatedDetail)
     ? attackerLossResult.updatedDetail as Record<string, unknown>
     : attackerDetail;
+
+  const messageKey = 'side_inbox.dynamicNotifications.playerLoot.message';
 
   return {
     ...(updatedArmyDetail ? {
@@ -236,8 +231,12 @@ export function resolvePlayerLootOperation(
       ),
       senderKey: 'side_inbox.dynamicNotifications.playerLoot.sender',
       senderParams: { attacker: input.attackerCountry },
-      message: `Operasi penjarahan atas ${input.targetCountry} berhasil dilancarkan! Kas negara sebesar ${transferredCash.toLocaleString('id-ID')} NEO dan sumber daya alam telah diamankan.${lossNote}`,
-      messageKey: 'side_inbox.dynamicNotifications.playerLoot.message',
+      message: getDefaultInboxText(messageKey, {
+        target: input.targetCountry,
+        cash: transferredCash.toLocaleString(input.language),
+        lossNote: '',
+      }),
+      messageKey,
       messageParams: { target: input.targetCountry, cash: transferredCash },
       attackerCountry: input.attackerCountry,
       targetCountry: input.targetCountry,

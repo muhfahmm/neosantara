@@ -130,7 +130,7 @@ async function warmupDevServer(port, nextProcess) {
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   if (Date.now() >= timeoutAt) {
-    console.error("[dev-warmup] Next.js belum siap; warmup dilewati.");
+    console.error("[dev-warmup] Next.js not ready yet; warmup skipped.");
     return;
   }
 
@@ -142,7 +142,7 @@ async function warmupDevServer(port, nextProcess) {
     "/api/country-data?path=asia/54_afganistan.ts",
     "/api/country-data?all=true",
   ];
-  console.log("[dev-warmup] Memanaskan rute utama dan API setelah Next.js siap...");
+  console.log("[dev-warmup] Warming rute utama dan API after Next.js siap...");
   for (const requestPath of routes) {
     const result = await warmupRequest(port, requestPath);
     console.log(`[dev-warmup] ${result.status} ${result.durationMs}ms ${result.path}`);
@@ -175,7 +175,7 @@ function needsRustApiBuild() {
 }
 
 function buildRustApiBinary() {
-  console.log("Membangun Neosantara Rust API (api-server)...");
+  console.log("Building Neosantara Rust API (api-server)...");
   const result = spawnSync("cargo", ["build", "--manifest-path", "api-server/Cargo.toml"], {
     cwd: appDir,
     stdio: "inherit",
@@ -298,17 +298,17 @@ async function main() {
     writeFileSync(tsconfigPath, JSON.stringify({ extends: "./tsconfig.json" }, null, 2));
   }
 
-  console.log(`Next.js (komputer ini): http://localhost:${frontendPort}`);
+  console.log(`Next.js (this computer): http://localhost:${frontendPort}`);
   if (lanAddresses.length > 0) {
-    console.log("URL untuk perangkat lain di jaringan yang sama:");
+    console.log("URLs for other devices on the same network:");
     lanAddresses.forEach(({ interfaceName, address }) => {
       console.log(`  ${interfaceName}: http://${address}:${frontendPort}`);
     });
     if (!productionMode) {
-      console.log("Buka salah satu URL LAN di HP/perangkat lain; perubahan kode akan tersinkron lewat Fast Refresh.");
+      console.log("Open one of the LAN URLs on a phone or another device; code changes will sync through Fast Refresh.");
     }
   } else {
-    console.log("Tidak ada alamat IPv4 LAN yang terdeteksi; perangkat lain belum bisa terhubung.");
+    console.log("No LAN IPv4 address detected; other devices cannot connect yet.");
   }
   const apiServerUrl = readConfiguredApiServerUrl();
   const localApiTarget = getLocalApiTarget(apiServerUrl);
@@ -317,7 +317,7 @@ async function main() {
   if (localApiTarget) {
     const existingHealth = await probeHttpStatus(localApiTarget.healthUrl, 1000);
     if (existingHealth === 200) {
-      console.log(`Rust API (sudah berjalan): ${localApiTarget.apiServerUrl}`);
+      console.log(`Rust API (already running): ${localApiTarget.apiServerUrl}`);
     } else {
       if (!(await isPortAvailable(localApiTarget.port))) {
         throw new Error(
@@ -381,7 +381,7 @@ async function main() {
 
   for (const child of children) {
     child.on("error", (error) => {
-      console.error("Gagal menjalankan server development:", error.message);
+      console.error("Failed to run server development:", error.message);
       process.exitCode = 1;
       stopAll();
     });

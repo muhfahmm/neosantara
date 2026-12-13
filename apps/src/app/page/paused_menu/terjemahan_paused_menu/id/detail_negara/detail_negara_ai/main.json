@@ -188,6 +188,8 @@
     "succeededLower": "berhasil",
     "failedLower": "gagal",
     "actionResultFor": "Hasil aksi",
+    "actionResultSummary": "Hasil {action} untuk {country}.",
+    "actionCompletionMessage": "Aksi {action} {status}.",
     "for": "untuk",
     "successChance": "Peluang keberhasilan",
     "validation": {
@@ -240,6 +242,7 @@
     "yourNeoBudget": "Anggaran NEO Anda",
     "inputAidNominal": "Input Nominal Bantuan (NEO)",
     "inputAidPlaceholder": "Masukkan nominal NEO (Kelipatan 10.000)",
+    "quickPreset": "+{amount}",
     "max": "Maksimal",
     "relationCalcTitle": "Kalkulasi Peningkatan Hubungan",
     "current": "Saat Ini",
@@ -362,6 +365,7 @@
       "construction": "Pembangunan",
       "ariaLabel": "Kategori detail negara"
     },
+    "countryFallback": "Negara",
     "subtabs": {
       "militaryFacilities": "Fasilitas & Militer",
       "foodProduction": "Produksi Pangan",
@@ -457,22 +461,27 @@
       "regimes": {
         "autarki": {
           "label": "Negara Terisolasi Total (Autarki)",
+          "badge": "Otoriter Autarki",
           "desc": "Negara memutus hubungan dengan dunia luar, mengontrol ketat pers, agama, demonstrasi, internet, dan perdagangan."
         },
         "proteksionis": {
           "label": "Negara Proteksionis & Terbatas",
+          "badge": "Proteksionis Terbatas",
           "desc": "Pemerintah membatasi arus imigrasi dan menyaring media publik serta memperketat izin demonstrasi dan organisasi."
         },
         "moderat": {
           "label": "Negara Moderat & Campuran",
+          "badge": "Moderat Campuran",
           "desc": "Menyeimbangkan antara kebebasan sipil, ketertiban hukum publik, dan keterbukaan ekonomi hubungan internasional."
         },
         "terbuka": {
           "label": "Negara Terbuka & Demokratis",
+          "badge": "Demokratis Terbuka",
           "desc": "Kebebasan pers & beragama terjamin, perbatasan terbuka, internet bebas, dan transparansi pemerintahan tinggi."
         },
         "globalis": {
           "label": "Negara Globalis & Terbuka Penuh",
+          "badge": "Globalis Bebas Penuh",
           "desc": "Jaminan penuh kebebasan pers, perbatasan bebas, internet terbuka mutlak, dan integrasi pasar global menyeluruh."
         }
       },
@@ -641,6 +650,29 @@
       "lowestSector": "Perlu Ditingkatkan",
       "mainSectors": "Sektor Utama",
       "spectrumLegend": "Spektrum Kepuasan:",
+      "severity": {
+        "critical": "Kritis",
+        "high": "Tinggi",
+        "medium": "Sedang"
+      },
+      "alertReasons": {
+        "taxBurden": "Beban tarif pajak terlalu berat bagi rakyat dan usaha (skor {score}%).",
+        "foodPrice": "Harga barang pokok tidak terjangkau (skor {score}%).",
+        "foodScore": "Skor produksi pangan turun (skor {score}%).",
+        "electricityScore": "Daya pembangkit tidak menutup beban konsumsi (skor {score}%).",
+        "housingCapacity": "Kapasitas hunian tidak menampung seluruh penduduk (skor {score}%).",
+        "publicFacilities": "Fasilitas publik belum memenuhi kebutuhan penduduk (skor {score}%).",
+        "opennessIndex": "Indeks doktrin dan keterbukaan rendah (skor {score}%).",
+        "economicPolicy": "Kebijakan ekonomi tidak seimbang menurut preferensi rakyat (skor {score}%).",
+        "subsidyAllocation": "Alokasi subsidi kurang memadai untuk perlindungan rakyat (skor {score}%).",
+        "powerProductionVsDemand": "Produksi {production} MW dibanding konsumsi {consumption} MW ({ratio}%, batas aman {threshold}%).",
+        "fuelShortage": "Bahan bakar pembangkit defisit: {materials}",
+        "foodResourceMismatch": "Produksi tidak sesuai flag sumber daya: {items}",
+        "foodBelowSafetyThreshold": "Pangan di bawah batas aman {threshold}%: {items}",
+        "constructionMaterialShortage": "Kekurangan material {materials} untuk pembangunan {building}.",
+        "subsidyBudgetDeficit": "Anggaran negara defisit ({budget}), beban total subsidi terlalu tinggi ({subsidyCost} M/hari)",
+        "legacy": "Rincian alert ini berasal dari data lama dan belum memiliki teks terjemahan."
+      },
       "grades": {
         "veryPoor": "Sangat Buruk",
         "poor": "Buruk",

@@ -375,7 +375,7 @@ export default function TempatUmumModal({
     setLoadingMetadata(true);
     fetchBuildingMetadata().then((data) => {
       setMetadata(data || {});
-    }).catch((err) => console.error('Gagal load metadata tempat umum', err))
+    }).catch((err) => console.error('failed load metadata tempat umum', err))
       .finally(() => setLoadingMetadata(false));
   }, [isOpen]);
 

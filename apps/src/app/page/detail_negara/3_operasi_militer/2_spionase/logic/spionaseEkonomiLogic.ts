@@ -4,7 +4,6 @@ import { countryPaths } from '@/app/page/map_system/mapDataAssets';
 
 export interface SpionaseEconomicTaxIntel {
   id: string;
-  label: string;
   rate: number;
 }
 
@@ -18,35 +17,30 @@ export interface SpionaseEconomicIntelReport {
 const TAX_FIELDS = [
   {
     id: 'income_tax',
-    label: 'Pajak Penghasilan Pribadi',
     nestedKey: 'penghasilan',
     flatKey: 'income_tax',
     legacyKey: 'tarif_penghasilan',
   },
   {
     id: 'corporate_tax',
-    label: 'Pajak Korporasi',
     nestedKey: 'korporasi',
     flatKey: 'corporate',
     legacyKey: 'tarif_korporasi',
   },
   {
     id: 'vat',
-    label: 'Pajak Pertambahan Nilai (PPN)',
     nestedKey: 'ppn',
     flatKey: 'ppn',
     legacyKey: 'tarif_ppn',
   },
   {
     id: 'cigarette_tax',
-    label: 'Cukai',
     nestedKey: 'bea_cukai',
     flatKey: 'cigarette_tax',
     legacyKey: 'tarif_bea_cukai',
   },
   {
     id: 'environment_tax',
-    label: 'Pajak Lingkungan',
     nestedKey: 'lingkungan',
     flatKey: 'environment_tax',
     legacyKey: 'tarif_lingkungan',
@@ -76,7 +70,7 @@ export async function collectSpionaseEconomicIntel(
   )?.[1];
 
   if (!countryPath) {
-    console.error('[SpionaseEkonomi] Jalur data negara target tidak ditemukan.', {
+    console.error('[EspionageEconomy] Target country data path was not found.', {
       targetCountryName,
     });
     return null;
@@ -85,7 +79,7 @@ export async function collectSpionaseEconomicIntel(
   try {
     const response = await fetch(`/api/country-data?path=${encodeURIComponent(countryPath)}`);
     if (!response.ok) {
-      console.error(`[SpionaseEkonomi] Gagal memuat data target (${response.status}).`, {
+      console.error(`[EspionageEconomy] Failed to load target data (${response.status}).`, {
         targetCountryName,
       });
       return null;
@@ -93,7 +87,7 @@ export async function collectSpionaseEconomicIntel(
 
     const countryData = asRecord(await response.json());
     if (!countryData) {
-      console.error('[SpionaseEkonomi] Data target memiliki format tidak valid.', {
+      console.error('[EspionageEconomy] Target data has an invalid format.', {
         targetCountryName,
       });
       return null;
@@ -111,7 +105,6 @@ export async function collectSpionaseEconomicIntel(
       );
       return {
         id: field.id,
-        label: field.label,
         rate: Number.isFinite(rate) ? rate : 0,
       };
     });
@@ -124,7 +117,7 @@ export async function collectSpionaseEconomicIntel(
       taxRates,
     };
   } catch (error) {
-    console.error('[SpionaseEkonomi] Gagal mengumpulkan laporan ekonomi target.', error);
+    console.error('[EspionageEconomy] Failed to collect the target economic report.', error);
     return null;
   }
 }

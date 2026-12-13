@@ -26,16 +26,12 @@ export default function StatusMintaSerangModal({
 		if (!dateString) return "-";
 		const [year, month, day] = dateString.split("-").map(Number);
 		const date = new Date(year, month - 1, day);
-		if (Number.isNaN(date.getTime())) return dateString;
-		const parts = new Intl.DateTimeFormat(language, {
+		if (Number.isNaN(date.getTime())) return "-";
+		return new Intl.DateTimeFormat(language, {
 			day: "numeric",
 			month: "long",
 			year: "numeric",
-		}).formatToParts(date);
-		const dayPart = parts.find((part) => part.type === "day")?.value || "";
-		const monthPart = parts.find((part) => part.type === "month")?.value || "";
-		const yearPart = parts.find((part) => part.type === "year")?.value || "";
-		return `${dayPart} ${monthPart} ${yearPart}`;
+		}).format(date);
 	};
 
 	const modalContent = (

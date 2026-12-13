@@ -439,7 +439,7 @@ export default function ProduksiModal({
       if (isNaN(now.getTime())) throw new Error('Invalid date');
     } catch {
       now = new Date();
-      console.warn('⚠️ safeDateString tidak valid di useEffect produksi, menggunakan sekarang');
+      console.warn('⚠️ safeDateString invalid in useEffect produksi, using now');
     }
 
     const ongoing = countryDetail.ongoingConstructions || [];

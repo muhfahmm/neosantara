@@ -31,7 +31,7 @@ if (!token) {
 
 const body = bank ? { packageId, paymentType, bank } : { packageId, paymentType };
 
-console.log(`Mengirim POST ${baseUrl}/api/shop/checkout ...`);
+console.log(`Sending POST ${baseUrl}/api/shop/checkout ...`);
 const res = await fetch(`${baseUrl}/api/shop/checkout`, {
   method: 'POST',
   headers: {
@@ -49,10 +49,10 @@ if (res.ok && data.orderId) {
   console.log('\nLangkah uji Sandbox Simulator:');
   if (data.payment?.qrImageUrl) {
     console.log('1. Buka https://simulator.sandbox.midtrans.com/qris/index');
-    console.log('2. Masukkan URL QR:', data.payment.qrImageUrl);
+    console.log('2. Enter URL QR:', data.payment.qrImageUrl);
   } else if (data.payment?.vaNumber) {
-    console.log('1. Buka https://simulator.sandbox.midtrans.com/bca/va/index (sesuaikan bank)');
-    console.log('2. Masukkan Nomor VA:', data.payment.vaNumber);
+    console.log('1. Buka https://simulator.sandbox.midtrans.com/bca/va/index (select bank)');
+    console.log('2. Enter Nomor VA:', data.payment.vaNumber);
   }
-  console.log(`3. Cek status: GET ${baseUrl}/api/shop/order/${data.orderId}`);
+  console.log(`3. Check status: GET ${baseUrl}/api/shop/order/${data.orderId}`);
 }

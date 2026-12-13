@@ -25,7 +25,7 @@ export async function fetchSistemEkonomiFromDb(slug?: string): Promise<SistemEko
     if (Array.isArray(data)) return data[0] || null;
     return data || null;
   } catch (err) {
-    console.error('Failed to fetch sistem ekonomi from database API:', err);
+    console.error('Failed to fetch sistem economic from database API:', err);
     return null;
   }
 }
@@ -37,7 +37,7 @@ export async function fetchAllSistemEkonomiFromDb(): Promise<SistemEkonomi[]> {
     const data = await res.json();
     return Array.isArray(data) ? data : [];
   } catch (err) {
-    console.error('Failed to fetch all sistem ekonomi from database API:', err);
+    console.error('Failed to fetch all sistem economic from database API:', err);
     return [];
   }
 }

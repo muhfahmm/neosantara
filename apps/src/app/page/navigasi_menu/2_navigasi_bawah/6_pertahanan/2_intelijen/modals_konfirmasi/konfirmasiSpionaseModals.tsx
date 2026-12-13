@@ -259,7 +259,7 @@ export default function KonfirmasiSpionaseModals({
             onClick={() => {
               setIsRecruitModalOpen(false);
               onRecruitModalVisibilityChange(false);
-              onConfirm(selectedTargetOption.label, selectedPersonnelCount);
+              onConfirm(selectedTargetOption.id, selectedPersonnelCount);
             }}
             disabled={!canLaunch}
             className="px-6 py-2 rounded-xl bg-root-accent text-root-canvas shadow-lg shadow-root-accent/20 font-black text-xs uppercase tracking-wider hover:bg-root-accent/80 active:scale-95 transition-all cursor-pointer flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-40"

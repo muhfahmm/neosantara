@@ -272,8 +272,8 @@ export const calculateSubsidySummary = (items: SubsidyItem[]): TotalSubsidySumma
   };
 };
 
-export const formatCurrencyCompact = (amount: number): string => {
-  return `${amount.toLocaleString('id-ID')} NEO`;
+export const formatCurrencyCompact = (amount: number, locale: string): string => {
+  return `${amount.toLocaleString(locale)} NEO`;
 };
 
 export async function fetchKebijakanSubsidiFromDb(): Promise<SubsidyItem[]> {

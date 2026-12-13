@@ -313,7 +313,7 @@ function ModalsManager({
         };
       });
     } catch (error) {
-      console.error('Gagal memeriksa defisit populasi untuk notifikasi inbox:', error);
+      console.error('Failed to check the population deficit for the inbox notification:', error);
     }
   }, [currentDate, countryDetail?.jumlah_penduduk, countryDetail?.population_deficit_notification_month, metadata, selectedCountry?.country, setCountryDetail, notifications, onRemoveNotification]);
 

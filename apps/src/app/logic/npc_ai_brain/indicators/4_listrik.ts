@@ -64,7 +64,9 @@ function analisis(ctx: BrainContext): AnalisisListrik {
 
 export function cekAlertListrik(ctx: BrainContext): AlertCandidate[] {
   const out: AlertCandidate[] = [];
-  const skor = cekSkorTurun(ctx, "listrik", SEMUA_PEMBANGKIT, "Daya pembangkit tidak menutup beban konsumsi");
+  const skor = cekSkorTurun(ctx, "listrik", SEMUA_PEMBANGKIT, "Daya pembangkit tidak menutup beban konsumsi", {
+    key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.electricityScore",
+  });
   if (skor) out.push(skor);
 
   const a = analisis(ctx);
@@ -73,14 +75,28 @@ export function cekAlertListrik(ctx: BrainContext): AlertCandidate[] {
     out.push(
       buatKandidat(ctx, "listrik", "KEKURANGAN", tingkat,
         `Produksi ${Math.round(a.produksi)} MW vs konsumsi ${Math.round(a.konsumsi)} MW (${Math.round(a.rasio * 100)}%, batas aman ${Math.round(BATAS_AMAN * 100)}%)`,
-        SEMUA_PEMBANGKIT),
+        SEMUA_PEMBANGKIT,
+        {
+          key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.powerProductionVsDemand",
+          params: {
+            production: Math.round(a.produksi),
+            consumption: Math.round(a.konsumsi),
+            ratio: Math.round(a.rasio * 100),
+            threshold: Math.round(BATAS_AMAN * 100),
+          },
+        }),
     );
   }
   const bahan = Object.keys(a.defisitBahanBakar);
   if (bahan.length > 0) {
     out.push(
       buatKandidat(ctx, "listrik", "KEKURANGAN", "TINGGI",
-        `Bahan bakar pembangkit defisit: ${bahan.join(", ")}`, bahan),
+        `Bahan bakar pembangkit defisit: ${bahan.join(", ")}`, bahan,
+        {
+          key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.fuelShortage",
+          listParam: "materials",
+          items: bahan.map((id) => ({ id })),
+        }),
     );
   }
   return out;

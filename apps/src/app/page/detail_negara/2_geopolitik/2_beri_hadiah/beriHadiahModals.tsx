@@ -23,6 +23,7 @@ import { COUNTRIES_DATA } from "@/app/page/map_system/map-data";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
 import { getCountryIdentity, getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import { ALL_COUNTRIES_TARGET } from '../allCountriesTarget';
 
 const CATEGORY_MAP: Record<string, string[]> = {
   criticalMinerals: ["uranium", "batu_bara", "minyak_bumi", "gas_alam", "garam", "litium", "logam_tanah_jarang", "bijih_besi"],
@@ -83,7 +84,7 @@ export default function BeriHadiahModal({
   }, [isOpen]);
 
   const targetCountryName = countryName || t("detail_negara_ai.geopolitics.targetCountry");
-  const isAllCountries = countryName === "Semua Negara";
+  const isAllCountries = countryName === ALL_COUNTRIES_TARGET;
   const targetCountryDisplayName = isAllCountries
     ? t("navigation_geopolitics_relations.diplomacy.allCountries")
     : countryName
@@ -143,7 +144,7 @@ export default function BeriHadiahModal({
     if (!isValid) return;
 
     // 1. Perbarui nilai hubungan diplomatik global
-    if (targetCountryName === "Semua Negara") {
+    if (targetCountryName === ALL_COUNTRIES_TARGET) {
       const allOtherCountries = (COUNTRIES_DATA || [])
         .map((c) => c.country)
         .filter((name): name is string => Boolean(name && name.toLowerCase().trim() !== playerCountryName.toLowerCase().trim()));

@@ -208,8 +208,8 @@ function validateAndroidDeviceHost(tauriArgs) {
 
   tauriArgs.splice(hostOptionIndex, option.startsWith("--host=") || !host ? 1 : 2);
   console.warn(
-    `[Android] Host "${host ?? "(kosong)"}" bukan alamat komputer yang aktif; ` +
-    "menghapus override agar Tauri memilih alamat LAN yang benar.",
+    `[Android] Host "${host ?? "(empty)}" not aoldt komputer that aktif; ` +
+    "remove override agar Tauri memilih aoldt LAN that benar.,
   );
 }
 

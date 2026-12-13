@@ -5,7 +5,7 @@ import SharedModalCloseButton from '@/app/page/root_modals_design_menu/ModalClos
 import { createPortal } from "react-dom";
 import { CheckCircle2, Bomb, XCircle } from "lucide-react";
 import type { SabotaseOperationResult } from "./logic/sabotaseLogic";
-import { SABOTASE_TARGET_OPTIONS } from "./sabotaseTargetOptions";
+import { normalizeSabotaseTargetId } from "./sabotaseTargetOptions";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
 
 interface ResultSabotaseModalsProps {
@@ -24,16 +24,14 @@ export default function ResultSabotaseModals({
 
   const ResultIcon = result.succeeded ? CheckCircle2 : XCircle;
   const resultColor = result.succeeded ? "text-root-accent" : "text-rose-400";
-  const operationTargetId = SABOTASE_TARGET_OPTIONS.find(
-    option => option.label === result.operationTarget,
-  )?.id;
-  const normalizedTarget = result.operationTarget?.toLowerCase() || '';
+  const operationTargetId = normalizeSabotaseTargetId(result.operationTarget);
+  const normalizedTarget = result.operationTarget?.toLocaleLowerCase(language) || '';
   const isInfrastructureTarget = operationTargetId === 'infrastruktur_energi' ||
-    /listrik|energi|infrastruktur/.test(normalizedTarget);
+    (!operationTargetId && /listrik|energi|infrastruktur/.test(normalizedTarget));
   const isFoodProductionTarget = operationTargetId === 'rantai_pasok' ||
-    /pangan|sembako|rantai_pasok/.test(normalizedTarget);
+    (!operationTargetId && /pangan|sembako|rantai_pasok/.test(normalizedTarget));
   const isManufacturingTarget = operationTargetId === 'manufaktur' ||
-    /manufaktur/.test(normalizedTarget);
+    (!operationTargetId && /manufaktur/.test(normalizedTarget));
   const lossCategory = isFoodProductionTarget
     ? 'Food'
     : isManufacturingTarget
@@ -41,10 +39,8 @@ export default function ResultSabotaseModals({
       : isInfrastructureTarget
         ? 'Energy'
         : 'Military';
-  const operationTarget = result.operationTarget
-    ? ` (${operationTargetId
-      ? tr(`confirmation.targets.${operationTargetId}.label`)
-      : result.operationTarget})`
+  const operationTarget = operationTargetId
+    ? ` (${tr(`confirmation.targets.${operationTargetId}.label`)})`
     : '';
   const lossLabels: Record<string, string> = {
     'lossTitleMilitary': tr('result.lossTitleMilitary'),
@@ -72,7 +68,10 @@ export default function ResultSabotaseModals({
       const mineralLabel = t(mineralKey);
       if (mineralLabel !== mineralKey) return mineralLabel;
     }
-    return unitKey.replace(/_/g, ' ');
+    const buildingKey = `detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.${unitKey}.label`;
+    const buildingLabel = t(buildingKey);
+    if (buildingLabel !== buildingKey) return buildingLabel;
+    return t("detail_negara_ai.unavailable");
   };
 
   const modalContent = (

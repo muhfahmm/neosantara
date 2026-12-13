@@ -62,7 +62,7 @@ function readStoredElection(): unknown | null {
     const raw = gameStateStorage.getItem(SECURITY_COUNCIL_ELECTION_STATE_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch (readError) {
-    console.error("Gagal membaca state pemilu Dewan Keamanan:", readError);
+    console.error("Failed to read the Security Council election state:", readError);
     return null;
   }
 }
@@ -135,7 +135,7 @@ export default function SecurityCouncilElectionPanel({
       })
       .catch(fetchError => {
         if (!active) return;
-        console.error("Gagal memuat profil negara untuk pemilu Dewan Keamanan:", fetchError);
+        console.error("Failed to load country profiles for the Security Council election:", fetchError);
         setError(pbbRef.current("election.loadError"));
         setProfilesLoaded(true);
       });
@@ -150,7 +150,7 @@ export default function SecurityCouncilElectionPanel({
       const next = normalizeElectionState(stored, clock);
       setElection(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
     } catch (syncError) {
-      console.error("Gagal menyinkronkan roster Dewan Keamanan:", syncError);
+      console.error("Failed to sync the Security Council roster:", syncError);
       setError(pbbRef.current("election.vetoSyncError"));
     }
   }, [clock]);
@@ -193,7 +193,7 @@ export default function SecurityCouncilElectionPanel({
         return { ...previous, pbbSecurityCouncilElection: election };
       });
     } catch (storageError) {
-      console.error("Gagal menyimpan hasil pemilu Dewan Keamanan:", storageError);
+      console.error("Failed to save the Security Council election results:", storageError);
       setError(pbbRef.current("election.saveError"));
     }
   }, [election, serializedElection]);

@@ -28,7 +28,7 @@ export default function BuildEmbassyModal({
   onConfirm,
 }: BuildEmbassyModalProps) {
   const { t, language } = useLanguage();
-  const normalizedContinent = String(continent || "").trim().toLowerCase();
+  const normalizedContinent = String(continent || "").trim().toLocaleLowerCase(language);
   const continentLabel = normalizedContinent === "" || ["lainnya", "other", "otros", "other area", "sonstiges", "他", "기타", "أخرى"].includes(normalizedContinent)
     ? t("detail_negara_ai.embassy.otherContinent")
     : continent;

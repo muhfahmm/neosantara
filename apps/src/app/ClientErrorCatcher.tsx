@@ -22,7 +22,7 @@ export default function ClientErrorCatcher() {
         });
       } catch (e) {
         if (process.env.NODE_ENV !== 'production') {
-          console.warn('[ClientErrorCatcher] Gagal mengirim log error client:', e);
+          console.warn('[ClientErrorCatcher] Failed to send log error client:', e);
         }
       }
     };

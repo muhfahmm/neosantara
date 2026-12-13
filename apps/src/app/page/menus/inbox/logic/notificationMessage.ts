@@ -1,5 +1,7 @@
 import idInbox from '@/app/page/paused_menu/terjemahan_paused_menu/id/side_menu/inbox/inbox.json';
 import { getLocalizedCountryName, isGlobalCountryTarget, localizeCountryNamesInText } from '@/app/logic/countryNameLogic';
+import { normalizeSpionaseTargetId } from '@/app/page/detail_negara/3_operasi_militer/2_spionase/spionaseTargetOptions';
+import { normalizeSabotaseTargetId } from '@/app/page/detail_negara/3_operasi_militer/3_sabotase/sabotaseTargetOptions';
 
 export type InboxMessageParams = Record<string, string | number>;
 type TranslationFunction = (key: string, params?: InboxMessageParams) => string;
@@ -1168,21 +1170,21 @@ export function getInboxNotificationMessage(
 
 function getEspionageTarget(operationTarget: string | undefined, t: TranslationFunction): string {
  const prefix = 'side_inbox.dynamicNotifications.espionage.targets';
- if (operationTarget === 'Intelijen Militer & Pertahanan') return t(`${prefix}.military`);
- if (operationTarget === 'Intelijen Ekonomi & Anggaran') return t(`${prefix}.economy`);
+ const targetId = normalizeSpionaseTargetId(operationTarget);
+ if (targetId === 'militer') return t(`${prefix}.military`);
+ if (targetId === 'ekonomi') return t(`${prefix}.economy`);
  return operationTarget || t(`${prefix}.default`);
 }
 
 function getSabotageTarget(operationTarget: string | undefined, t: TranslationFunction): string {
  const prefix = 'side_inbox.dynamicNotifications.sabotage';
- if (!operationTarget || operationTarget === 'Fasilitas & Pabrik Militer' || operationTarget === 'Fasilitas Militer') {
- return t(`${prefix}.defaultTarget`);
- }
- const targets: Record<string, string> = {
- 'Infrastruktur Listrik & Energi': 'energyInfrastructure',
- 'Sabotase Produksi Pangan': 'foodProduction',
- 'Sabotase Manufaktur': 'manufacturing',
+ const targetId = normalizeSabotaseTargetId(operationTarget);
+ const targets = {
+ pabrik_militer: 'defaultTarget',
+ infrastruktur_energi: 'targetOptions.energyInfrastructure',
+ rantai_pasok: 'targetOptions.foodProduction',
+ manufaktur: 'targetOptions.manufacturing',
  };
- const targetKey = targets[operationTarget];
- return targetKey ? t(`${prefix}.targetOptions.${targetKey}`) : operationTarget;
+ const targetKey = targetId ? targets[targetId] : undefined;
+ return targetKey ? t(`${prefix}.${targetKey}`) : t(`${prefix}.defaultTarget`);
 }

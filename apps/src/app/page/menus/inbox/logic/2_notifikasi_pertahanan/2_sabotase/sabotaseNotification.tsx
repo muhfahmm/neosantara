@@ -3,6 +3,10 @@ import { Bomb, Check, X, ShieldAlert } from 'lucide-react';
 import type { SabotaseNotification } from '@/app/page/detail_negara/3_operasi_militer/3_sabotase/logic/sabotaseLogic';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import { getInboxNotificationEffectText, getInboxNotificationMessage, getInboxNotificationSender, getInboxNotificationTitle } from '../../notificationMessage';
+import {
+ normalizeSabotaseTargetId,
+ type SabotaseTargetId,
+} from '@/app/page/detail_negara/3_operasi_militer/3_sabotase/sabotaseTargetOptions';
 
 interface SabotaseNotificationProps {
  notification: SabotaseNotification;
@@ -16,21 +20,21 @@ export default function SabotaseNotificationCard({ notification, onAccept, onRej
  const isOffensive = notification.isOffensive;
  const isSuccess = notification.operationResult === 'success';
  const defaultTarget = t('side_inbox.dynamicNotifications.sabotage.defaultTarget');
+ const targetKeys: Record<SabotaseTargetId, string> = {
+ pabrik_militer: 'side_inbox.dynamicNotifications.sabotage.defaultTarget',
+ infrastruktur_energi: 'side_inbox.dynamicNotifications.sabotage.targetOptions.energyInfrastructure',
+ rantai_pasok: 'side_inbox.dynamicNotifications.sabotage.targetOptions.foodProduction',
+ manufaktur: 'side_inbox.dynamicNotifications.sabotage.targetOptions.manufacturing',
+ };
  const effectText = notification.effectTextKey
  ? getInboxNotificationEffectText(notification, t)
  : notification.effectText || '';
- const operationTargetKey = notification.operationTargetKey ?? ({
- 'Fasilitas & Pabrik Militer': 'side_inbox.dynamicNotifications.sabotage.targetOptions.militaryFacility',
- 'Fasilitas Militer': 'side_inbox.dynamicNotifications.sabotage.targetOptions.militaryFacility',
- 'Infrastruktur Listrik & Energi': 'side_inbox.dynamicNotifications.sabotage.targetOptions.energyInfrastructure',
- 'Sabotase Produksi Pangan': 'side_inbox.dynamicNotifications.sabotage.targetOptions.foodProduction',
- 'Sabotase Manufaktur': 'side_inbox.dynamicNotifications.sabotage.targetOptions.manufacturing',
- } as Record<string, string>)[notification.operationTarget || ''];
+ const operationTargetId = normalizeSabotaseTargetId(notification.operationTarget);
+ const operationTargetKey = notification.operationTargetKey
+ ?? (operationTargetId ? targetKeys[operationTargetId] : undefined);
  const operationTarget = operationTargetKey
  ? t(operationTargetKey)
- : !notification.operationTarget
- ? defaultTarget
- : notification.operationTarget;
+ : defaultTarget;
 
  if (isOffensive) {
  return (

@@ -184,7 +184,7 @@ export default function DevelopingAIBuilding({
     liveCountryDetail?.nama_negara ||
     liveCountryDetail?.name_id ||
     liveCountryDetail?.name_en ||
-    "Negara";
+    t("detail_negara_ai.building.countryFallback");
 
   return (
     <div className="flex h-full w-full flex-col overflow-hidden rounded-2xl border border-root-accent/20 bg-root-surface text-root-text shadow-2xl md:flex-row">

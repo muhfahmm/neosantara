@@ -2,7 +2,7 @@
  * alertFactory.ts
  * Pembuat kandidat alert (dipakai file pengecek tiap indikator).
  */
-import type { AlertCandidate, IndikatorId, JenisAlert, TingkatAlert } from "../types/alertTypes";
+import type { AlertCandidate, AlertReasonEntry, IndikatorId, JenisAlert, TingkatAlert } from "../types/alertTypes";
 import { tingkatDariSkor } from "../types/alertTypes";
 import type { BrainContext } from "./brainContext";
 
@@ -12,6 +12,7 @@ export function cekSkorTurun(
   indikator: IndikatorId,
   variabelYangBisaDiubah: string[],
   penyebab: string,
+  reason: AlertReasonEntry,
 ): AlertCandidate | null {
   const skor = ctx.scores[indikator];
   const tingkat = tingkatDariSkor(skor, ctx.prevScores[indikator]);
@@ -22,6 +23,7 @@ export function cekSkorTurun(
     tingkat,
     skorSekarang: skor,
     penyebab: `${penyebab} (skor ${skor}%)`,
+    reasonEntries: [{ ...reason, params: { ...reason.params, score: skor } }],
     variabelYangBisaDiubah,
   };
 }
@@ -33,6 +35,7 @@ export function buatKandidat(
   tingkat: TingkatAlert,
   penyebab: string,
   variabelYangBisaDiubah: string[],
+  reason: AlertReasonEntry,
 ): AlertCandidate {
   return {
     indikator,
@@ -40,6 +43,7 @@ export function buatKandidat(
     tingkat,
     skorSekarang: ctx.scores[indikator],
     penyebab,
+    reasonEntries: [reason],
     variabelYangBisaDiubah,
   };
 }

@@ -108,7 +108,7 @@ function parseStoredArmsOffers(value: unknown): unknown[] | null {
     const parsed: unknown = JSON.parse(value);
     return Array.isArray(parsed) ? parsed : null;
   } catch (error) {
-    console.error("Gagal membaca daftar tawaran alutsista saat menyelesaikan transaksi:", error);
+    console.error("Failed to read military equipment offers while completing the transaction:", error);
     return null;
   }
 }
@@ -514,7 +514,7 @@ export default function PerdaganganModal({
           );
       });
     } catch (error) {
-      console.error("Gagal membaca tawaran alutsista:", error);
+      console.error("Failed to read tawaran military equipment:", error);
       return [];
     }
   }, [countryDetail?.ai_arms_trade_offers, currentDate, countryName, npcRevision, pbbRevision]);

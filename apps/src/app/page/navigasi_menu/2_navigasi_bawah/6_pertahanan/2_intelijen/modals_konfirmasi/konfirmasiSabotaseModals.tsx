@@ -259,7 +259,7 @@ export default function KonfirmasiSabotaseModals({
             onClick={() => {
               setIsRecruitModalOpen(false);
               onRecruitModalVisibilityChange(false);
-              onConfirm(selectedTargetOption.label, selectedPersonnelCount);
+              onConfirm(selectedTargetOption.id, selectedPersonnelCount);
             }}
             disabled={!canLaunch}
             className="px-6 py-2 rounded-xl bg-rose-600 text-white shadow-lg shadow-rose-900/30 font-black text-xs uppercase tracking-wider hover:bg-rose-500 active:scale-95 transition-all cursor-pointer flex items-center gap-2 disabled:cursor-not-allowed disabled:opacity-40"

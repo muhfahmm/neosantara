@@ -22,7 +22,7 @@ export async function waitForServerReady(port, maxAttempts = 60) {
 }
 
 export async function warmupDevServer(port) {
-  console.log(`[Warmup] Menghangatkan Next.js dev server pada port ${port}...`);
+  console.log(`[Warmup] Warming Next.js dev server on port ${port}...`);
   const t0 = performance.now();
   const routes = [
     `http://127.0.0.1:${port}/`,
@@ -45,7 +45,7 @@ export async function warmupDevServer(port) {
     })
   );
   const elapsed = Math.round(performance.now() - t0);
-  console.log(`[Warmup] Selesai dalam ${elapsed} ms. Halaman telah terkompilasi!`);
+  console.log(`[Warmup] Completed in ${elapsed} ms. The page has compiled.`);
 }
 
 if (process.argv[1] && process.argv[1].endsWith("warmup.mjs")) {
@@ -53,7 +53,7 @@ if (process.argv[1] && process.argv[1].endsWith("warmup.mjs")) {
   waitForServerReady(port)
     .then((ok) => {
       if (ok) return warmupDevServer(port);
-      console.warn(`[Warmup] Dev server tidak merespons dalam batas waktu.`);
+      console.warn(`[Warmup] Dev server did not respond before the timeout.`);
     })
     .catch(console.error);
 }

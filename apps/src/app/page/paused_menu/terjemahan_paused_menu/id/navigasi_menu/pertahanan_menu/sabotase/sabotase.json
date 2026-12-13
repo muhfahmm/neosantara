@@ -38,6 +38,7 @@
     "targets": {
       "pabrik_militer": {
         "label": "Fasilitas & Pabrik Militer",
+        "legacyLabel": "Fasilitas Militer",
         "description": "Meledakkan gudang amunisi, pabrik tank, hanggar pesawat, atau dermaga kapal perang musuh."
       },
       "infrastruktur_energi": {

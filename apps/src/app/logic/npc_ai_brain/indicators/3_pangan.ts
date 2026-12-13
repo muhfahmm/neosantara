@@ -90,7 +90,9 @@ function analisis(ctx: BrainContext): AnalisisPangan {
 
 export function cekAlertPangan(ctx: BrainContext): AlertCandidate[] {
   const out: AlertCandidate[] = [];
-  const skor = cekSkorTurun(ctx, "pangan", KEY_PANGAN, "Skor produksi pangan turun");
+  const skor = cekSkorTurun(ctx, "pangan", KEY_PANGAN, "Skor produksi pangan turun", {
+    key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.foodScore",
+  });
   if (skor) out.push(skor);
 
   const a = analisis(ctx);
@@ -98,7 +100,12 @@ export function cekAlertPangan(ctx: BrainContext): AlertCandidate[] {
     out.push(
       buatKandidat(ctx, "pangan", "KETIDAKCOCOKAN", "SEDANG",
         `Produksi tidak sesuai flag sumber daya: ${a.tidakSesuaiFlag.join(", ")}`,
-        a.tidakSesuaiFlag),
+        a.tidakSesuaiFlag,
+        {
+          key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.foodResourceMismatch",
+          listParam: "items",
+          items: a.tidakSesuaiFlag.map((id) => ({ id })),
+        }),
     );
   }
   if (a.kekurangan.length > 0) {
@@ -112,7 +119,16 @@ export function cekAlertPangan(ctx: BrainContext): AlertCandidate[] {
       out.push(
         buatKandidat(ctx, "pangan", "KEKURANGAN", tingkat,
           `Pangan di bawah batas aman ${Math.round(BATAS_AMAN * 100)}%: ${daftar}`,
-          a.kekurangan.map((k) => k.key)),
+          a.kekurangan.map((k) => k.key),
+          {
+            key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.foodBelowSafetyThreshold",
+            params: { threshold: Math.round(BATAS_AMAN * 100) },
+            listParam: "items",
+            items: a.kekurangan.slice(0, 3).map((item) => ({
+              id: item.key,
+              percent: Math.round(item.rasio * 100),
+            })),
+          }),
       );
     }
   }

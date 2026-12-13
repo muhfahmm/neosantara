@@ -84,7 +84,7 @@ export default function Geopolitik({ countryName, relationValue, playerCountryDe
   );
 
   const handleAction = (action: string) => {
-    console.log(`Aksi geopolitik: ${action} untuk ${countryName}`);
+    console.log(`Geopolitical action: ${action} for ${countryName}`);
   };
 
   const closeAidRequestModal = () => {
@@ -174,15 +174,11 @@ export default function Geopolitik({ countryName, relationValue, playerCountryDe
       return null;
     }
 
-    const parts = new Intl.DateTimeFormat(language, {
+    return new Intl.DateTimeFormat(language, {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
-    }).formatToParts(date);
-    const dayLabel = parts.find(part => part.type === 'day')?.value || '';
-    const monthLabel = parts.find(part => part.type === 'month')?.value || '';
-    const yearLabel = parts.find(part => part.type === 'year')?.value || '';
-    return `${dayLabel} ${monthLabel}, ${yearLabel}`;
+    }).format(date);
   };
   const aidArrivalBadge = formatAidArrivalDate(activeAidDelivery?.endDate);
   const hasDefenseAlliance = (Array.isArray(playerCountryDetail?.defenseAlliances)
@@ -213,7 +209,7 @@ export default function Geopolitik({ countryName, relationValue, playerCountryDe
 
   const transferAnnexedTerritory = (territoryName: string) => {
     if (!playerCountryName) {
-      console.error(`Gagal memberikan wilayah ${territoryName}: data negara pemain tidak ditemukan.`);
+      console.error(`failed grant territory ${territoryName}: data player country not found.`);
       return false;
     }
 
@@ -227,7 +223,7 @@ export default function Geopolitik({ countryName, relationValue, playerCountryDe
     );
     const recipientColor = (recipient?.country ? getCountryColor(recipient.country) : '') || recipient?.color || '#2e7d32';
     if (!recipient?.iso || !recipientColor || !territory?.iso) {
-      console.error(`Gagal memberikan wilayah ${territoryName}: data ISO atau warna negara tidak ditemukan.`);
+      console.error(`failed grant territory ${territoryName}: data ISO atau warna country not found.`);
       return false;
     }
 
@@ -262,7 +258,7 @@ export default function Geopolitik({ countryName, relationValue, playerCountryDe
     );
 
     if (!currentlyOwnedInAnnexed && !currentlyOwnedInCities) {
-      console.error(`Gagal memberikan wilayah ${territoryName}: wilayah tidak lagi dikuasai ${playerCountryName}.`);
+      console.error(`failed grant territory ${territoryName}: territory not lagi controlled ${playerCountryName}.`);
       return false;
     }
 
@@ -365,7 +361,7 @@ export default function Geopolitik({ countryName, relationValue, playerCountryDe
       const resourceKeys = Object.keys(sda || {}).filter(resource => typeof sda?.[resource] === 'boolean');
       const availableResources = resourceKeys.filter(resource => sda?.[resource] === true);
       if (availableResources.length === 0) {
-        console.warn(`Bantuan dari ${countryName} tidak dapat dikirim karena SDA tidak tersedia.`);
+        console.warn(`aid from ${countryName} cannot dikirim because natural resources unavailable.`);
         return;
       }
 
@@ -437,7 +433,7 @@ export default function Geopolitik({ countryName, relationValue, playerCountryDe
         });
       });
     } catch (error) {
-      console.error('Gagal menyiapkan bantuan sekutu.', error);
+      console.error('Failed to prepare allied aid.', error);
     } finally {
       if (!deliveryScheduled) {
         const nextPendingKeys = new Set(pendingAidRequestCountryKeysRef.current);
@@ -555,7 +551,7 @@ export default function Geopolitik({ countryName, relationValue, playerCountryDe
               };
             });
           }
-          console.log(`Tingkatkan Hubungan -> ${countryName} sebesar ${amount} NEO (+${gained} tingkat)`);
+          console.log(`Increase relations -> ${countryName} by ${amount} NEO (+${gained} levels)`);
         }}
       />
       <MintaBantuanKonfirmasiModal

@@ -27,15 +27,15 @@ const DATABASE_COMMODITIES = [
   { key: "harga_air", defaultPrice: 25000, unit: "m³" },
 ];
 
-const formatNumber = (val: unknown): string => {
-  const num = Number(val ?? 0);
-  return Number.isFinite(num) ? num.toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "0";
-};
-
 export default function HargaBarangPokokSection({
   countryDetail,
 }: HargaBarangPokokSectionProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const formatCurrency = (val: number) => new Intl.NumberFormat(language, {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 2,
+  }).format(val);
   const [dbPrices, setDbPrices] = React.useState<Record<string, number> | null>(null);
 
   // Fetch data harga dari /api/price-data jika harga belum ada di countryDetail
@@ -59,7 +59,7 @@ export default function HargaBarangPokokSection({
         setDbPrices(data.prices);
       })
       .catch((err) => {
-        console.error("Gagal mengambil data harga barang negara:", err);
+        console.error("Failed to fetch country commodity prices:", err);
       });
 
     return () => {
@@ -159,7 +159,7 @@ export default function HargaBarangPokokSection({
               {t("detail_negara_ai.building.hargaBarang.average")}
             </span>
             <span className="text-[11px] font-black text-root-accent">
-              Rp {formatNumber(averagePrice)}
+              {formatCurrency(averagePrice)}
             </span>
           </div>
         </div>
@@ -175,7 +175,7 @@ export default function HargaBarangPokokSection({
             <ShoppingBasket className="w-4 h-4 text-root-accent" />
           </div>
           <p className="text-2xl font-black text-root-text">
-            Rp {formatNumber(averagePrice)}
+            {formatCurrency(averagePrice)}
           </p>
           <p className="text-[10px] text-[#8AB0A8] mt-1 font-medium">
             {t("detail_negara_ai.building.hargaBarang.basedOnCommodities", { count: items.length })}
@@ -245,7 +245,7 @@ export default function HargaBarangPokokSection({
                     isCheap ? "text-emerald-400" : isExpensive ? "text-rose-400" : "text-root-text"
                   }`}
                 >
-                  Rp {formatNumber(item.price)}
+                  {formatCurrency(item.price)}
                 </p>
                 <div className="flex items-center justify-between mt-1.5 pt-1.5 border-t border-root-accent/10 text-[9px] font-semibold text-root-subtle">
                   <span>{t("detail_negara_ai.building.hargaBarang.statusLabel")}</span>

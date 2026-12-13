@@ -21,7 +21,7 @@ export function getCurrentGameDateString(): string {
         }
       }
     } catch (error) {
-      console.error("Gagal membaca tanggal dari save yang sedang dimuat:", error);
+      console.error("Failed to read the date from the save currently being loaded:", error);
     }
   }
 

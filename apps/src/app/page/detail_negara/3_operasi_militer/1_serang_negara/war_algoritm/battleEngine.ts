@@ -15,6 +15,11 @@ export interface BattleInput {
   seed?: number;
 }
 
+export interface BattleText {
+  key: string;
+  params?: Record<string, string | number>;
+}
+
 export interface BattleResult {
   winner: 'attacker' | 'target' | 'draw';
   isVictory: boolean;
@@ -25,8 +30,8 @@ export interface BattleResult {
   targetFinalPower: number;
   attackerPct: number;
   targetPct: number;
-  log: string[];
-  message: string;
+  log: BattleText[];
+  message: BattleText;
 }
 
 export interface BattleDamageResolution {
@@ -81,7 +86,7 @@ export function estimateBattleWinProbability(
   simulations = 1000,
 ): BattleWinProbability {
   if (!Number.isSafeInteger(simulations) || simulations < 1 || simulations > 10000) {
-    throw new RangeError('simulations harus berupa bilangan bulat antara 1 dan 10000.');
+    throw new RangeError('simulations must be an integer between 1 and 10000.');
   }
 
   const attackerPower = Math.round(input.attackerPower);
@@ -155,13 +160,13 @@ export function estimateBattleWinProbability(
 function validateBattleInput(input: BattleInput): void {
   const { attackerPower, targetPower } = input;
   if (!Number.isFinite(attackerPower) || attackerPower < 0) {
-    throw new RangeError('attackerPower harus berupa angka terbatas yang tidak negatif.');
+    throw new RangeError('attackerPower must be a finite non-negative number.');
   }
   if (!Number.isFinite(targetPower) || targetPower < 0) {
-    throw new RangeError('targetPower harus berupa angka terbatas yang tidak negatif.');
+    throw new RangeError('targetPower must be a finite non-negative number.');
   }
   if (!Number.isFinite(attackerPower + targetPower)) {
-    throw new RangeError('Total kekuatan pasukan harus berupa angka terbatas.');
+    throw new RangeError('Total force power must be a finite number.');
   }
 
   for (const [name, value] of [
@@ -169,27 +174,27 @@ function validateBattleInput(input: BattleInput): void {
     ['targetTech', input.targetTech ?? 1],
   ] as const) {
     if (!Number.isFinite(value) || value < 0) {
-      throw new RangeError(`${name} harus berupa angka terbatas yang tidak negatif.`);
+      throw new RangeError(`${name} must be a finite non-negative number.`);
     }
   }
 
   const terrain = input.terrain ?? 'normal';
   if (!['normal', 'mountain', 'pegunungan', 'fortress', 'benteng'].includes(terrain)) {
-    throw new RangeError('terrain bukan jenis medan yang didukung.');
+    throw new RangeError('terrain is not a supported terrain type.');
   }
 
   const damageRate = input.damageRate ?? 0.15;
   if (!Number.isFinite(damageRate) || damageRate < 0 || damageRate > 1) {
-    throw new RangeError('damageRate harus berada di antara 0 dan 1.');
+    throw new RangeError('damageRate must be between 0 and 1.');
   }
 
   const maxRounds = input.maxRounds ?? 1000;
   if (!Number.isSafeInteger(maxRounds) || maxRounds < 1 || maxRounds > 10000) {
-    throw new RangeError('maxRounds harus berupa bilangan bulat antara 1 dan 10000.');
+    throw new RangeError('maxRounds must be an integer between 1 and 10000.');
   }
 
   if (input.seed !== undefined && !Number.isSafeInteger(input.seed)) {
-    throw new RangeError('seed harus berupa bilangan bulat yang aman.');
+    throw new RangeError('seed must be a safe integer.');
   }
 }
 
@@ -238,8 +243,8 @@ function simulateBattle(input: BattleInput, includeLogs: boolean): BattleResult 
       targetFinalPower: 0,
       attackerPct: 50.0,
       targetPct: 50.0,
-      log: ['Kekuatan kedua belah pihak 0. Pertempuran dibatalkan.'],
-      message: 'Seri (Tidak ada kekuatan)',
+      log: [{ key: 'navigation_defense_attack.battleEngine.logs.noPower' }],
+      message: { key: 'navigation_defense_attack.battleEngine.messages.drawNoPower' },
     };
   }
 
@@ -258,8 +263,8 @@ function simulateBattle(input: BattleInput, includeLogs: boolean): BattleResult 
       targetFinalPower: 0,
       attackerPct: 100.0,
       targetPct: 0.0,
-      log: ['Pendudukan wilayah instan (Kekuatan Target 0).'],
-      message: 'Kemenangan Mutlak Instan',
+      log: [{ key: 'navigation_defense_attack.battleEngine.logs.instantOccupation' }],
+      message: { key: 'navigation_defense_attack.battleEngine.messages.instantVictory' },
     };
   } else if (attackerPower <= 0 && targetPower > 0) {
     return {
@@ -272,8 +277,8 @@ function simulateBattle(input: BattleInput, includeLogs: boolean): BattleResult 
       targetFinalPower: Math.round(targetPower),
       attackerPct: 0.0,
       targetPct: 100.0,
-      log: ['Pasukan Penyerang 0 unit. Pertahanan Target tidak tersentuh.'],
-      message: 'Kekalahan Instan',
+      log: [{ key: 'navigation_defense_attack.battleEngine.logs.attackerNoUnits' }],
+      message: { key: 'navigation_defense_attack.battleEngine.messages.instantDefeat' },
     };
   }
 
@@ -288,7 +293,7 @@ function simulateBattle(input: BattleInput, includeLogs: boolean): BattleResult 
   let curAtk = attackerPower;
   let curTgt = targetPower;
 
-  const logs: string[] = [];
+  const logs: BattleText[] = [];
   let round = 1;
 
   let atkMorale = 1.0;
@@ -318,7 +323,14 @@ function simulateBattle(input: BattleInput, includeLogs: boolean): BattleResult 
     }
 
     if (includeLogs && round <= 15) {
-      logs.push(`Ronde ${round}: Penyerang ${Math.round(curAtk).toLocaleString('id-ID', { maximumFractionDigits: 2 })} | Target ${Math.round(curTgt).toLocaleString('id-ID', { maximumFractionDigits: 2 })}`);
+      logs.push({
+        key: 'navigation_defense_attack.battleEngine.logs.round',
+        params: {
+          round,
+          attackerPower: Math.round(curAtk),
+          targetPower: Math.round(curTgt),
+        },
+      });
     }
 
     round++;
@@ -326,30 +338,34 @@ function simulateBattle(input: BattleInput, includeLogs: boolean): BattleResult 
 
   let winner: 'attacker' | 'target' | 'draw' = 'draw';
   let isVictory = false;
-  let message = 'Seri (Mutual Destruction)';
+  let message: BattleText = {
+    key: 'navigation_defense_attack.battleEngine.messages.mutualDestruction',
+  };
 
   if (curAtk <= 0 && curTgt <= 0) {
     winner = 'draw';
     isVictory = false;
-    message = 'Seri (Mutual Destruction)';
+    message = { key: 'navigation_defense_attack.battleEngine.messages.mutualDestruction' };
   } else if (curAtk <= 0) {
     winner = 'target';
     isVictory = false;
-    message = 'TARGET MENANG';
+    message = { key: 'navigation_defense_attack.battleEngine.messages.targetVictory' };
   } else if (curTgt <= 0) {
     winner = 'attacker';
     isVictory = true;
-    message = 'PENYERANG MENANG';
+    message = { key: 'navigation_defense_attack.battleEngine.messages.attackerVictory' };
   } else if (curAtk > curTgt) {
     winner = 'attacker';
     isVictory = true;
-    message = 'PENYERANG MENANG (SISA KEKUATAN LEBIH BESAR)';
+    message = { key: 'navigation_defense_attack.battleEngine.messages.attackerRemainingPower' };
   } else {
     winner = 'target';
     isVictory = false;
-    message = curAtk === curTgt
-      ? 'TARGET MENANG (KEKUATAN SAMA, PERTAHANAN BERTAHAN)'
-      : 'TARGET MENANG (SISA KEKUATAN LEBIH BESAR)';
+    message = {
+      key: curAtk === curTgt
+        ? 'navigation_defense_attack.battleEngine.messages.targetDefenseHeld'
+        : 'navigation_defense_attack.battleEngine.messages.targetRemainingPower',
+    };
   }
 
   return {
@@ -514,11 +530,10 @@ export function applyWarLossesToUserArmada(
   deploymentConfigOverride?: Record<string, number>,
 ): {
   updatedDetail: any;
-  lossSummaryText: string;
   losses: Array<{ unitKey: string; quantity: number }>;
 } {
   if (!countryDetail || typeof window === "undefined") {
-    return { updatedDetail: countryDetail, lossSummaryText: "", losses: [] };
+    return { updatedDetail: countryDetail, losses: [] };
   }
 
   let savedConfig = deploymentConfigOverride ?? {};
@@ -528,13 +543,12 @@ export function applyWarLossesToUserArmada(
       if (raw) savedConfig = JSON.parse(raw);
     } catch (e) {
       if (process.env.NODE_ENV !== 'production') {
-        console.warn("[battleEngine] Gagal mem-parse deployed_units_config dari gameStateStorage:", e);
+        console.warn("[battleEngine] Failed to parse deployed_units_config from gameStateStorage:", e);
       }
     }
   }
 
   const nextDetail = JSON.parse(JSON.stringify(countryDetail));
-  const lostSummaryItems: string[] = [];
   const losses: Array<{ unitKey: string; quantity: number }> = [];
 
   ALL_UNIT_KEYS.forEach((key) => {
@@ -576,7 +590,6 @@ export function applyWarLossesToUserArmada(
             nextDetail.armada.darat.barak = nextDetail.barak;
           }
         }
-        lostSummaryItems.push(`${lostInfantry.toLocaleString('id-ID', { maximumFractionDigits: 2 })} Prajurit Infanteri`);
         losses.push({ unitKey: "pasukan_infanteri", quantity: lostInfantry });
       }
     } else if (key !== 'pasukan_infanteri' && currentQty > 0) {
@@ -594,8 +607,6 @@ export function applyWarLossesToUserArmada(
           if (nextDetail.armada.laut && key in nextDetail.armada.laut) nextDetail.armada.laut[key] = remainingQty;
           if (nextDetail.armada.udara && key in nextDetail.armada.udara) nextDetail.armada.udara[key] = remainingQty;
         }
-        const unitName = key.replace(/_/g, ' ').toUpperCase();
-        lostSummaryItems.push(`${lostQty.toLocaleString('id-ID', { maximumFractionDigits: 2 })} ${unitName}`);
         losses.push({ unitKey: key, quantity: lostQty });
       }
     }
@@ -603,7 +614,6 @@ export function applyWarLossesToUserArmada(
 
   return {
     updatedDetail: nextDetail,
-    lossSummaryText: lostSummaryItems.length > 0 ? lostSummaryItems.join(', ') : 'Tidak ada kerugian unit',
     losses,
   };
 }

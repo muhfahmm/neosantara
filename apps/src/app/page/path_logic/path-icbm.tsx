@@ -90,7 +90,7 @@ export default function IcbmPath({
   useEffect(() => {
     if (!sender || !target || !travelEstimate) {
       if (sender && target && !travelEstimate) {
-        console.error('[IcbmPath] Koordinat negara tidak ditemukan', { senderCountry, targetCountry });
+        console.error('[IcbmPath] Koordinat country not found', { senderCountry, targetCountry });
       }
       return;
     }

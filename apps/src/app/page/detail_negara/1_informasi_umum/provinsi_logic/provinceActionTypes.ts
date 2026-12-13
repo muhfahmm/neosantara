@@ -20,6 +20,7 @@ export interface ProvinceActionResult {
 export interface ProvinceActionContext {
   targetCountry: string;
   occupyingCountry: string;
+  language: string;
   playerCountry?: string;
   playerReligion?: string;
   updateTargetReligion?: (religion: string) => void | Promise<void>;

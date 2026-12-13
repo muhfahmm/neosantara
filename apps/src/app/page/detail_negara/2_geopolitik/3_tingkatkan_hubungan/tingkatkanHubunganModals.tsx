@@ -9,6 +9,7 @@ import { COUNTRIES_DATA } from "@/app/page/map_system/map-data";
 import NotebookModalWrapper from "@/app/page/navigasi_menu/2_navigasi_bawah/NotebookModalWrapper";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
 import { getCountryIdentity, getLocalizedCountryName } from '@/app/logic/countryNameLogic';
+import { ALL_COUNTRIES_TARGET } from '../allCountriesTarget';
 
 interface TingkatkanHubunganModalProps {
 	isOpen: boolean;
@@ -41,7 +42,7 @@ export default function TingkatkanHubunganModal({
 	if (!isOpen) return null;
 
 	const targetCountryName = countryName || t("detail_negara_ai.geopolitics.targetCountry");
-	const isAllCountries = countryName === "Semua Negara";
+	const isAllCountries = countryName === ALL_COUNTRIES_TARGET;
 	const targetCountryDisplayName = isAllCountries
 		? t("navigation_geopolitics_relations.diplomacy.allCountries")
 		: countryName
@@ -74,7 +75,7 @@ export default function TingkatkanHubunganModal({
 	const handleConfirm = () => {
 		if (!isValid) return;
 
-		if (targetCountryName === "Semua Negara") {
+		if (targetCountryName === ALL_COUNTRIES_TARGET) {
 			const allOtherCountries = (COUNTRIES_DATA || [])
 				.map((c) => c.country)
 				.filter((name): name is string => Boolean(name && name.toLowerCase().trim() !== playerCountryName.toLowerCase().trim()));
@@ -180,27 +181,18 @@ export default function TingkatkanHubunganModal({
 
 						{/* Quick Preset Buttons */}
 						<div className="grid grid-cols-4 gap-2 mt-2">
-							<button
-								type="button"
-								onClick={() => handleAddAmount(10000)}
-								className="py-1.5 px-2 bg-root-canvas hover:bg-root-accent/10 border border-root-accent/30 rounded-lg text-[11px] font-bold text-root-accent transition-all cursor-pointer flex items-center justify-center gap-1"
-							>
-								<Plus className="h-3 w-3" /> 10rb
-							</button>
-							<button
-								type="button"
-								onClick={() => handleAddAmount(50000)}
-								className="py-1.5 px-2 bg-root-canvas hover:bg-root-accent/10 border border-root-accent/30 rounded-lg text-[11px] font-bold text-root-accent transition-all cursor-pointer flex items-center justify-center gap-1"
-							>
-								<Plus className="h-3 w-3" /> 50rb
-							</button>
-							<button
-								type="button"
-								onClick={() => handleAddAmount(100000)}
-								className="py-1.5 px-2 bg-root-canvas hover:bg-root-accent/10 border border-root-accent/30 rounded-lg text-[11px] font-bold text-root-accent transition-all cursor-pointer flex items-center justify-center gap-1"
-							>
-								<Plus className="h-3 w-3" /> 100rb
-							</button>
+							{[10000, 50000, 100000].map((amount) => (
+								<button
+									key={amount}
+									type="button"
+									onClick={() => handleAddAmount(amount)}
+									className="py-1.5 px-2 bg-root-canvas hover:bg-root-accent/10 border border-root-accent/30 rounded-lg text-[11px] font-bold text-root-accent transition-all cursor-pointer flex items-center justify-center gap-1"
+								>
+									<Plus className="h-3 w-3" /> {t("detail_negara_ai.geopolitics.quickPreset", {
+										amount: new Intl.NumberFormat(language, { notation: "compact", maximumFractionDigits: 0 }).format(amount),
+									})}
+								</button>
+							))}
 							<button
 								type="button"
 								onClick={handleSetMax}

@@ -135,12 +135,13 @@ export function getWarUnitComposition(
     }));
 }
 
-export function formatUnitQuantity(quantity: number): string {
-  if (quantity >= 1_000_000) return `${(quantity / 1_000_000).toFixed(1)}m`;
-  if (quantity >= 1_000) return `${(quantity / 1_000).toFixed(1)}k`;
-  return String(Math.round(quantity));
+export function formatUnitQuantity(quantity: number, locale: string): string {
+  return new Intl.NumberFormat(locale, {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(quantity);
 }
 
-export function formatUnitMarkerQuantity(quantity: number): string {
-  return Math.round(quantity).toLocaleString('id-ID');
+export function formatUnitMarkerQuantity(quantity: number, locale: string): string {
+  return Math.round(quantity).toLocaleString(locale);
 }

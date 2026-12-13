@@ -112,7 +112,7 @@ export default function DoktrinKeterbukaanSection({
         label: t("detail_negara_ai.building.doktrin.regimes.autarki.label"),
         desc: t("detail_negara_ai.building.doktrin.regimes.autarki.desc"),
         color: "text-rose-400 bg-rose-500/10 border-rose-500/30",
-        badge: "Otoriter Autarki",
+        badge: t("detail_negara_ai.building.doktrin.regimes.autarki.badge"),
       };
     }
     if (overallScore <= 40) {
@@ -120,7 +120,7 @@ export default function DoktrinKeterbukaanSection({
         label: t("detail_negara_ai.building.doktrin.regimes.proteksionis.label"),
         desc: t("detail_negara_ai.building.doktrin.regimes.proteksionis.desc"),
         color: "text-amber-400 bg-amber-500/10 border-amber-500/30",
-        badge: "Proteksionis Terbatas",
+        badge: t("detail_negara_ai.building.doktrin.regimes.proteksionis.badge"),
       };
     }
     if (overallScore <= 60) {
@@ -128,7 +128,7 @@ export default function DoktrinKeterbukaanSection({
         label: t("detail_negara_ai.building.doktrin.regimes.moderat.label"),
         desc: t("detail_negara_ai.building.doktrin.regimes.moderat.desc"),
         color: "text-emerald-400 bg-emerald-500/10 border-emerald-500/30",
-        badge: "Moderat Campuran",
+        badge: t("detail_negara_ai.building.doktrin.regimes.moderat.badge"),
       };
     }
     if (overallScore <= 80) {
@@ -136,14 +136,14 @@ export default function DoktrinKeterbukaanSection({
         label: t("detail_negara_ai.building.doktrin.regimes.terbuka.label"),
         desc: t("detail_negara_ai.building.doktrin.regimes.terbuka.desc"),
         color: "text-cyan-400 bg-cyan-500/10 border-cyan-500/30",
-        badge: "Demokratis Terbuka",
+        badge: t("detail_negara_ai.building.doktrin.regimes.terbuka.badge"),
       };
     }
     return {
       label: t("detail_negara_ai.building.doktrin.regimes.globalis.label"),
       desc: t("detail_negara_ai.building.doktrin.regimes.globalis.desc"),
       color: "text-root-accent bg-root-accent/10 border-root-accent/30",
-      badge: "Globalis Bebas Penuh",
+      badge: t("detail_negara_ai.building.doktrin.regimes.globalis.badge"),
     };
   }, [overallScore, t]);
 

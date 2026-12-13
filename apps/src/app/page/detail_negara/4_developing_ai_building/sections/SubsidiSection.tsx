@@ -25,13 +25,14 @@ interface SubsidiSectionProps {
   countryDetail: Record<string, any> | null;
 }
 
-const formatNumber = (val: unknown): string => {
+const formatNumber = (val: unknown, locale: string): string => {
   const num = Number(val ?? 0);
-  return Number.isFinite(num) ? num.toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "0";
+  return Number.isFinite(num) ? num.toLocaleString(locale, { maximumFractionDigits: 2 }) : "0";
 };
 
 export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const formatLocalizedNumber = (val: unknown) => formatNumber(val, language);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [dbSubsidyStates, setDbSubsidyStates] = useState<Record<string, boolean> | null>(null);
@@ -56,7 +57,7 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
         setDbSubsidyStates(data.subsidy_states);
       })
       .catch((err) => {
-        console.error("Gagal mengambil data subsidi negara:", err);
+        console.error("Failed to fetch country subsidy data:", err);
       });
 
     return () => {
@@ -95,7 +96,7 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
   const localizedItems = useMemo(() => subsidyItems.map((item) => ({
     item,
     localized: getSubsidyLocalizedValues(item, t),
-  })), [subsidyItems, t]);
+  })), [subsidyItems, t, language]);
 
   const categories = useMemo(() => {
     const setCats = new Set(subsidyItems.map((i) => i.category));
@@ -106,11 +107,11 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
     return localizedItems.filter(({ item, localized }) => {
       const matchCat = selectedCategory === "all" || item.category === selectedCategory;
       const matchQuery =
-        localized.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        localized.description.toLowerCase().includes(searchQuery.toLowerCase());
+        localized.name.toLocaleLowerCase(language).includes(searchQuery.toLocaleLowerCase(language)) ||
+        localized.description.toLocaleLowerCase(language).includes(searchQuery.toLocaleLowerCase(language));
       return matchCat && matchQuery;
     });
-  }, [localizedItems, selectedCategory, searchQuery]);
+  }, [localizedItems, selectedCategory, searchQuery, language]);
 
   return (
     <div className="space-y-4">
@@ -138,7 +139,7 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
               {t("detail_negara_ai.building.subsidi.totalBudgetBurden")}
             </span>
             <span className="text-[11px] font-black text-rose-400">
-              {formatCurrencyCompact(summary.totalCost)}
+              {formatCurrencyCompact(summary.totalCost, language)}
             </span>
           </div>
         </div>
@@ -174,7 +175,7 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
             <TrendingDown className="w-4 h-4 text-rose-400" />
           </div>
           <p className="text-2xl font-black text-rose-400">
-            {formatNumber(summary.totalCost)}{" "}
+            {formatLocalizedNumber(summary.totalCost)}{" "}
             <span className="text-sm font-bold text-rose-300">NEO</span>
           </p>
           <p className="text-[10px] text-[#8AB0A8] mt-1 font-medium">
@@ -214,7 +215,9 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
                   : "bg-root-surface text-root-subtle hover:text-root-accent border border-root-accent/20"
               }`}
             >
-              {cat === "all" ? t("detail_negara_ai.building.subsidi.all") : cat}
+              {cat === "all"
+                ? t("detail_negara_ai.building.subsidi.all")
+                : localizedItems.find(({ item }) => item.category === cat)?.localized.category ?? t("detail_negara_ai.unavailable")}
             </button>
           ))}
         </div>
@@ -284,7 +287,7 @@ export default function SubsidiSection({ countryDetail }: SubsidiSectionProps) {
                     item.isSubsidized ? "text-rose-400" : "text-root-subtle"
                   }`}
                 >
-                  {formatNumber(item.budgetCost)} {t("detail_negara_ai.building.subsidi.perDay")}
+                  {formatLocalizedNumber(item.budgetCost)} {t("detail_negara_ai.building.subsidi.perDay")}
                 </span>
               </div>
             </div>

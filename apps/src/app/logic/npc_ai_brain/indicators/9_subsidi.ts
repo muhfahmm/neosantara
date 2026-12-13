@@ -34,6 +34,7 @@ export function cekAlertSubsidi(ctx: BrainContext): AlertCandidate[] {
     "subsidi",
     ["subsidy_states"],
     "Alokasi subsidi kurang memadai untuk perlindungan rakyat",
+    { key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.subsidyAllocation" },
   );
   if (c) out.push(c);
 
@@ -53,8 +54,12 @@ export function cekAlertSubsidi(ctx: BrainContext): AlertCandidate[] {
         "subsidi",
         "KETIDAKCOCOKAN",
         "TINGGI",
-        `Anggaran negara defisit (${anggaran.toLocaleString("id-ID")}), beban total subsidi terlalu tinggi (${summary.totalCost} M/hari)`,
+        `Anggaran negara defisit (${anggaran}), beban total subsidi terlalu tinggi (${summary.totalCost} M/hari)`,
         ["subsidy_states", "anggaran"],
+        {
+          key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.subsidyBudgetDeficit",
+          params: { budget: anggaran, subsidyCost: summary.totalCost },
+        },
       ),
     );
   }

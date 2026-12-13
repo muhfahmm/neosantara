@@ -43,7 +43,7 @@ export async function collectSpionaseMilitaryIntel(
   )?.[1];
 
   if (!countryPath) {
-    console.error('[SpionaseMiliter] Jalur data negara target tidak ditemukan.', {
+    console.error('[EspionageMilitary] Target country data path was not found.', {
       targetCountryName,
     });
     return null;
@@ -52,7 +52,7 @@ export async function collectSpionaseMilitaryIntel(
   try {
     const response = await fetch(`/api/country-data?path=${encodeURIComponent(countryPath)}`);
     if (!response.ok) {
-      console.error(`[SpionaseMiliter] Gagal memuat data target (${response.status}).`, {
+      console.error(`[EspionageMilitary] Failed to load target data (${response.status}).`, {
         targetCountryName,
       });
       return null;
@@ -60,7 +60,7 @@ export async function collectSpionaseMilitaryIntel(
 
     const countryData: unknown = await response.json();
     if (!countryData || typeof countryData !== 'object' || Array.isArray(countryData)) {
-      console.error('[SpionaseMiliter] Data target memiliki format tidak valid.', {
+      console.error('[EspionageMilitary] Target data has an invalid format.', {
         targetCountryName,
       });
       return null;
@@ -102,7 +102,7 @@ export async function collectSpionaseMilitaryIntel(
       groups,
     };
   } catch (error) {
-    console.error('[SpionaseMiliter] Gagal mengumpulkan laporan militer target.', error);
+    console.error('[EspionageMilitary] Failed to collect the target military report.', error);
     return null;
   }
 }

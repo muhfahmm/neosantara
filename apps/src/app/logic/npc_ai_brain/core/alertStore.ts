@@ -5,6 +5,7 @@
  */
 import type {
   AlertCandidate,
+  AlertReasonEntry,
   IndikatorId,
   JenisAlert,
   NpcAiBrainState,
@@ -35,10 +36,17 @@ function gabungKandidat(list: AlertCandidate[]): AlertCandidate {
   );
   const utama = urut[0];
   const tingkatTerberat = [...list].sort((a, b) => URUTAN_TINGKAT[a.tingkat] - URUTAN_TINGKAT[b.tingkat])[0].tingkat;
+  const reasonEntries = new Map<string, AlertReasonEntry>();
+  for (const candidate of list) {
+    for (const reason of candidate.reasonEntries ?? []) {
+      reasonEntries.set(JSON.stringify(reason), reason);
+    }
+  }
   return {
     ...utama,
     tingkat: tingkatTerberat,
     penyebab: Array.from(new Set(list.map((c) => c.penyebab))).join(" | "),
+    reasonEntries: Array.from(reasonEntries.values()),
     variabelYangBisaDiubah: Array.from(new Set(list.flatMap((c) => c.variabelYangBisaDiubah))),
   };
 }
@@ -76,6 +84,7 @@ export function sinkronkanAlert(state: NpcAiBrainState, input: SinkronAlertInput
       existing.skorSekarang = scores[indikator];
       existing.skorSebelumnya = skorSebelumnya;
       existing.penyebab = merged.penyebab;
+      existing.reasonEntries = merged.reasonEntries;
       existing.variabelYangBisaDiubah = merged.variabelYangBisaDiubah;
     } else {
       state.alertSeq += 1;
@@ -88,6 +97,7 @@ export function sinkronkanAlert(state: NpcAiBrainState, input: SinkronAlertInput
         skorSekarang: scores[indikator],
         skorSebelumnya,
         penyebab: merged.penyebab,
+        reasonEntries: merged.reasonEntries,
         variabelYangBisaDiubah: merged.variabelYangBisaDiubah,
         tanggalDibuat: date,
         status: "aktif",

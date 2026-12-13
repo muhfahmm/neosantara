@@ -40,7 +40,7 @@ export function saveMapDisplaySettings(settings: MapDisplaySettings): void {
         // Kirim custom event agar modul canvas map langsung bereaksi instan tanpa reload
         window.dispatchEvent(new CustomEvent('neosantara_map_settings_changed', { detail: settings }));
     } catch (err) {
-        console.error('Gagal menyimpan pengaturan peta:', err);
+        console.error('Failed to save pengaturan peta:', err);
     }
 }
 

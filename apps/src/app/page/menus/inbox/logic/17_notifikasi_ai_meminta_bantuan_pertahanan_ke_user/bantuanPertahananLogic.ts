@@ -191,7 +191,7 @@ export function createAllyHelpRequest(
  const eligibility = isEligibleForAllyRequest(context);
 
  if (process.env.NODE_ENV !== 'production') {
- console.debug(`[BantuanPertahanan] Evaluasi Kelayakan: ${eligibility.eligible ? 'Lolos' : 'Gagal'} - Alasan: ${eligibility.reason}`, {
+ console.debug(`[BantuanPertahanan] Evaluasi Kelayakan: ${eligibility.eligible ? 'Lolos' : 'failed'} - reason: ${eligibility.reason}`, {
  sekutu: context.targetCountry,
  penyerang: context.attackerCountry,
  });
@@ -208,7 +208,7 @@ export function createAllyHelpRequest(
 
  if (roll > threshold) {
  if (process.env.NODE_ENV !== 'production') {
- console.debug(`[BantuanPertahanan] Roll peluang gagal: ${roll.toFixed(3)} > ${threshold}`);
+ console.debug(`[BantuanPertahanan] Roll peluang failed: ${roll.toFixed(3)} > ${threshold}`);
  }
  return null;
  }
@@ -260,7 +260,7 @@ export function createAllyHelpRequest(
  };
 
  if (process.env.NODE_ENV !== 'production') {
- console.debug(`[BantuanPertahanan] Notifikasi Bantuan Dibuat: ${notification.id}`);
+ console.debug(`[BantuanPertahanan] Notifikasi aid Dibuat: ${notification.id}`);
  }
 
  return notification;
@@ -286,7 +286,7 @@ export function expireAllyHelpRequest(
 
  if (shouldExpire) {
  if (process.env.NODE_ENV !== 'production') {
- console.debug(`[BantuanPertahanan] Notifikasi ${request.id} Kedaluwarsa. Alasan: deadline=${isPastDeadline}, warEnded=${context.isWarEnded}, allianceLost=${!context.hasActiveAlliance}`);
+ console.debug(`[BantuanPertahanan] Notifikasi ${request.id} expired. reason: deadline=${isPastDeadline}, warEnded=${context.isWarEnded}, allianceLost=${!context.hasActiveAlliance}`);
  }
  return {
  ...request,

@@ -215,7 +215,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
 
   const handleAction = (action: string) => {
     // Fallback handler if needed; most actions open dedicated modals now.
-    console.log(`Aksi dipilih: ${action} untuk negara ${countryName}`);
+    console.log(`Selected action: ${action} for country ${countryName}`);
   };
 
   const getCurrentDateString = () => {
@@ -401,7 +401,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
     : undefined;
   const isSanctionActive = Number(targetSanctionEntry?.[1]) > 0;
   const playerBudget = Number(playerCountryDetail?.anggaran) || currentNetBalance;
-  const continentLabel = String(playerCountryDetail?.continent || playerCountryDetail?.region || playerCountryDetail?.benua || 'Lainnya');
+  const continentLabel = String(playerCountryDetail?.continent || playerCountryDetail?.region || playerCountryDetail?.benua || t('detail_negara_ai.embassy.otherContinent'));
   const playerEmbassies = Array.isArray(playerCountryDetail?.embassies) ? playerCountryDetail.embassies : [];
   const removedEmbassies = Array.isArray(playerCountryDetail?.removedEmbassies) ? playerCountryDetail.removedEmbassies : [];
   const removedTradePartners = Array.isArray(playerCountryDetail?.removedTradePartners) ? playerCountryDetail.removedTradePartners : [];
@@ -438,7 +438,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
   );
   const normalizedPlayerIdeology = String(
     playerIdeology || playerCountryDetail?.ideology || playerCountryDetail?.ideologi || ''
-  ).trim().toLocaleLowerCase('id-ID');
+  ).trim().toLocaleLowerCase(language);
   const isTradeIdeologyRestricted = normalizedPlayerIdeology === 'komunisme' ||
     normalizedPlayerIdeology === 'sosialisme';
   const nonAggressionPactAcceptanceChance = getNonAggressionPactAcceptanceChancePercent(
@@ -583,15 +583,14 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
     try {
       const [y, m, d] = dateString.split('-').map(Number);
       const date = new Date(y, m - 1, d);
-      if (isNaN(date.getTime())) return dateString;
-      const options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' };
-      const parts = new Intl.DateTimeFormat(language, options).formatToParts(date);
-      const day = parts.find((p) => p.type === 'day')?.value || '';
-      const month = parts.find((p) => p.type === 'month')?.value || '';
-      const year = parts.find((p) => p.type === 'year')?.value || '';
-      return `${day} ${month}, ${year}`;
+      if (isNaN(date.getTime())) return t('detail_negara_ai.unavailable');
+      return new Intl.DateTimeFormat(language, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }).format(date);
     } catch {
-      return dateString;
+      return t('detail_negara_ai.unavailable');
     }
   };
 
@@ -740,7 +739,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                   });
                 });
               }
-              console.log(`Sanksi ekonomi terhadap ${countryName} dicabut. ${previousCount} sanksi dihapus; netto kas kembali tanpa pengurangan sanksi.`);
+              console.log(`Economic sanctions against ${countryName} dicabut. ${previousCount} sanctions were removed; the net treasury was restored without another sanction deduction.`);
               return;
             }
             openActionModal(setIsBerikanSanksiModalOpen);
@@ -850,7 +849,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
           window.dispatchEvent(new CustomEvent('neosantara_cancel_non_aggression_pact_path', {
             detail: { targetCountry: countryName }
           }));
-          console.log(`Kedutaan di ${countryName} dihancurkan.`);
+          console.log(`Kedutaan in ${countryName} dihancurkan.`);
         }}
       />
 
@@ -921,7 +920,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
           if (adjustNetBalance) {
             adjustNetBalance(-embassyCost);
           }
-          console.log(`Konstruksi Kedutaan di ${countryName} dimulai. Estimasi selesai: ${endDateStr}`);
+          console.log(`Embassy construction in ${countryName} started. estimated completed: ${endDateStr}`);
         }}
       />
 
@@ -965,7 +964,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
               });
             });
           }
-          console.log(`Perjanjian dagang dengan ${countryName} diputus.`);
+          console.log(`Trade agreement with ${countryName} diputus.`);
         }}
       />
 
@@ -1013,7 +1012,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
 
           setTradeActive(false);
           if (startDiplomacyRatification('trade-agreement')) {
-            console.log(`Ratifikasi perjanjian dagang dengan ${countryName} dimulai.`);
+            console.log(`Ratification of the trade agreement with ${countryName} dimulai.`);
           }
         }}
       />
@@ -1076,7 +1075,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
             });
           });
           startDiplomacyPath('non-aggression-pact', pathId);
-          console.log(`Ratifikasi Pakta Non-Agresi dengan ${countryName} dimulai. Estimasi tiba: ${arrival.date} (${arrival.days} hari).`);
+          console.log(`Ratification of the Non-Aggression Pact with ${countryName} started. estimated arrived: ${arrival.date} (${arrival.days} days).`);
         }}
       />
 
@@ -1111,7 +1110,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
               });
             });
           }
-          console.log(`Pakta Non-Agresi dengan ${countryName} diputus.`);
+          console.log(`Non-Aggression Pact with ${countryName} diputus.`);
         }}
       />
 
@@ -1124,7 +1123,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
           if (blockDiplomaticAction()) return;
           setAliansiActive(false);
           if (startDiplomacyRatification('defense-alliance')) {
-            console.log(`Ratifikasi aliansi pertahanan dengan ${countryName} dimulai.`);
+            console.log(`Ratification of the defense alliance with ${countryName} dimulai.`);
           }
         }}
       />
@@ -1147,7 +1146,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
               messageParams: { country: countryName },
             }));
           }
-          console.log(`Aliansi Pertahanan dengan ${countryName} diputus.`);
+          console.log(`Defense Alliance with ${countryName} diputus.`);
         }}
       />
 
@@ -1160,7 +1159,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
           if (blockDiplomaticAction()) return;
           setKontrakActive(false);
           if (startDiplomacyRatification('research-contract')) {
-            console.log(`Ratifikasi kontrak penelitian dengan ${countryName} dimulai.`);
+            console.log(`Ratification of the research contract with ${countryName} dimulai.`);
           }
         }}
       />
@@ -1183,7 +1182,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
               messageParams: { country: countryName },
             }));
           }
-          console.log(`Kontrak Penelitian dengan ${countryName} diputus.`);
+          console.log(`Kontrak Penelitian with ${countryName} diputus.`);
         }}
       />
 
@@ -1198,7 +1197,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
           const arrival = getDiplomacyTravelArrival('serang-negara');
           if (!arrival) return false;
           if (!setPlayerCountryDetail || !playerCountryDetail || !getTravelFuelStatus(playerCountryDetail, fuelCost).ok) {
-            console.error('Pengiriman pasukan perdamaian dibatalkan karena bahan bakar tidak mencukupi atau data negara tidak tersedia.');
+            console.error('Deployment peacekeeping troops cancelled because fuel insufficient atau country data unavailable.');
             return false;
           }
           const fuelTripId = `peacekeeper-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
@@ -1210,7 +1209,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
             amount: fuelCost,
           });
           if (fuelUpdatedDetail === playerCountryDetail) {
-            console.error('Pengiriman pasukan perdamaian dibatalkan karena konsumsi bahan bakar gagal.');
+            console.error('Deployment peacekeeping troops cancelled because fuel consumption failed.');
             return false;
           }
           const playerName = String(
@@ -1229,7 +1228,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
             deploymentConfig
           );
           if (losses.length === 0) {
-            console.error('Pengiriman pasukan perdamaian dibatalkan karena tidak ada unit yang dapat dikerahkan.');
+            console.error('Deployment peacekeeping troops cancelled because No unit that can deployed.');
             return false;
           }
           const deployedUnitQuantities = Object.fromEntries(
@@ -1296,7 +1295,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
               })
             );
           }
-          console.log(`Perintah kirim pasukan penjaga perdamaian ke ${countryName} dikonfirmasi.`, deploymentConfig);
+          console.log(`Order to send peacekeeping troops to ${countryName} confirmed.`, deploymentConfig);
           return true;
         }}
       />
@@ -1374,7 +1373,7 @@ export default function InformasiUmum({ countryName, playerCountryDetail, setPla
                   });
                 });
               }
-              console.log(`Sanksi terhadap ${countryName} diterapkan: hubungan -${relationPenalty}, netto kas -${sanctionPercent}% (sanksi ke-${sanctionCount}).`);
+              console.log(`Sanctions against ${countryName} applied: relations -${relationPenalty}, net treasury -${sanctionPercent}% (sanctions to-${sanctionCount}).`);
             }}
           />
         );

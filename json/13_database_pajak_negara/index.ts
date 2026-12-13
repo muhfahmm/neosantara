@@ -20,7 +20,7 @@ export async function fetchPajakNegaraFromDb(slug?: string): Promise<PajakNegara
     if (Array.isArray(data)) return data[0] || null;
     return data;
   } catch (err) {
-    console.error('Failed to fetch pajak negara from database API:', err);
+    console.error('Failed to fetch country tax from database API:', err);
     return null;
   }
 }
@@ -32,7 +32,7 @@ export async function fetchAllPajakNegaraFromDb(): Promise<PajakNegara[]> {
     const data = await res.json();
     return Array.isArray(data) ? data : [];
   } catch (err) {
-    console.error('Failed to fetch all pajak negara from database API:', err);
+    console.error('Failed to fetch all country tax from database API:', err);
     return [];
   }
 }

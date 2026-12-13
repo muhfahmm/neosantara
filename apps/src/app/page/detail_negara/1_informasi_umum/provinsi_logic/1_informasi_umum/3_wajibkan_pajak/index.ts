@@ -3,6 +3,7 @@ import type { ProvinceAction, ProvinceActionContext, ProvinceActionResult } from
 
 function enforceProvinceTax({
   targetCountry,
+  language,
   provinceBudget,
   provinceNetBalance,
   playerCountryDetail,
@@ -51,8 +52,8 @@ function enforceProvinceTax({
     messageKey: 'side_inbox.dynamicNotifications.provinceActions.taxSucceeded',
     messageParams: {
       target: targetCountry,
-      taxRevenue: taxRevenue.toLocaleString(),
-      netBalanceIncrease: netBalanceIncrease.toLocaleString(),
+      taxRevenue: taxRevenue.toLocaleString(language),
+      netBalanceIncrease: netBalanceIncrease.toLocaleString(language),
     },
   };
 }

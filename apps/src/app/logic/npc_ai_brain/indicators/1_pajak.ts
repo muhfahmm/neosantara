@@ -42,7 +42,9 @@ function tulisTarif(country: Record<string, any>, flatKey: string, nilai: number
 }
 
 export function cekAlertPajak(ctx: BrainContext): AlertCandidate[] {
-  const c = cekSkorTurun(ctx, "pajak", Object.keys(TARIF_PAJAK), "Beban tarif pajak terlalu berat bagi rakyat & usaha");
+  const c = cekSkorTurun(ctx, "pajak", Object.keys(TARIF_PAJAK), "Beban tarif pajak terlalu berat bagi rakyat & usaha", {
+    key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.taxBurden",
+  });
   return c ? [c] : [];
 }
 

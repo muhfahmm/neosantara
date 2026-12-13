@@ -38,35 +38,35 @@ interface PerbandinganPasukanProps {
 
 type ArmadaGroup = 'darat' | 'laut' | 'udara';
 
-const armadaCatalog: Record<ArmadaGroup, Array<{ key: string; label: string }>> = {
+const armadaCatalog: Record<ArmadaGroup, string[]> = {
   darat: [
-    { key: 'barak', label: 'Pasukan Infanteri' },
-    { key: 'tank_tempur_utama', label: 'Tank Tempur Utama' },
-    { key: 'apc_ifv', label: 'APC / IFV' },
-    { key: 'artileri_berat', label: 'Artileri Berat' },
-    { key: 'sistem_peluncur_roket', label: 'Sistem Peluncur Roket' },
-    { key: 'pertahanan_udara_mobile', label: 'Pertahanan Udara Mobile' },
-    { key: 'kendaraan_taktis', label: 'Kendaraan Taktis' },
+    'barak',
+    'tank_tempur_utama',
+    'apc_ifv',
+    'artileri_berat',
+    'sistem_peluncur_roket',
+    'pertahanan_udara_mobile',
+    'kendaraan_taktis',
   ],
   laut: [
-    { key: 'kapal_induk', label: 'Kapal Induk' },
-    { key: 'kapal_induk_nuklir', label: 'Kapal Induk Nuklir' },
-    { key: 'kapal_destroyer', label: 'Kapal Destroyer' },
-    { key: 'kapal_korvet', label: 'Kapal Korvet' },
-    { key: 'kapal_selam_nuklir', label: 'Kapal Selam Nuklir' },
-    { key: 'kapal_selam_regular', label: 'Kapal Selam Reguler' },
-    { key: 'kapal_ranjau', label: 'Kapal Ranjau' },
-    { key: 'kapal_logistik', label: 'Kapal Logistik' },
+    'kapal_induk',
+    'kapal_induk_nuklir',
+    'kapal_destroyer',
+    'kapal_korvet',
+    'kapal_selam_nuklir',
+    'kapal_selam_regular',
+    'kapal_ranjau',
+    'kapal_logistik',
   ],
   udara: [
-    { key: 'jet_tempur_siluman', label: 'Jet Tempur Siluman' },
-    { key: 'jet_tempur_interceptor', label: 'Jet Tempur Interceptor' },
-    { key: 'pesawat_pengebom', label: 'Pesawat Pengebom' },
-    { key: 'helikopter_serang', label: 'Helikopter Serang' },
-    { key: 'pesawat_pengintai', label: 'Pesawat Pengintai' },
-    { key: 'drone_intai_uav', label: 'Drone Intai UAV' },
-    { key: 'drone_kamikaze', label: 'Drone Kamikaze' },
-    { key: 'pesawat_angkut', label: 'Pesawat Angkut' },
+    'jet_tempur_siluman',
+    'jet_tempur_interceptor',
+    'pesawat_pengebom',
+    'helikopter_serang',
+    'pesawat_pengintai',
+    'drone_intai_uav',
+    'drone_kamikaze',
+    'pesawat_angkut',
   ],
 };
 
@@ -122,10 +122,9 @@ const resolveQuantity = (source: unknown, group: ArmadaGroup, key: string) => {
 };
 
 const getGroupBreakdown = (source: unknown, group: ArmadaGroup) => {
-  return armadaCatalog[group].map((item) => ({
-    key: item.key,
-    label: item.label,
-    quantity: resolveQuantity(source, group, item.key),
+  return armadaCatalog[group].map((key) => ({
+    key,
+    quantity: resolveQuantity(source, group, key),
   }));
 };
 
@@ -289,7 +288,7 @@ export default function PerbandinganPasukan({
         ? parsed as Record<string, unknown>
         : {};
     } catch (error) {
-      console.error('Gagal membaca konfigurasi pengerahan unit.', error);
+      console.error('Failed to read unit deployment configuration.', error);
       return {};
     }
   })();

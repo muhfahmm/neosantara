@@ -264,7 +264,7 @@ export default function SistemEkonomiModal({ isOpen, onClose, countryDetail, set
         setElectricityMetadataError(null);
       })
       .catch((error) => {
-        console.error("Gagal memuat metadata listrik untuk nasionalisasi:", error);
+        console.error("Failed to load metadata listrik for nasionalisasi:", error);
         if (!cancelled) {
           setIsElectricityMetadataLoading(false);
           setElectricityMetadataError("loadFailed");
@@ -344,7 +344,7 @@ export default function SistemEkonomiModal({ isOpen, onClose, countryDetail, set
           countryName,
           nextLevels,
           countryDetail?.nationalization_diplomacy_month_counter,
-        ).catch((error) => console.error("Gagal menyinkronkan nasionalisasi:", error));
+        ).catch((error) => console.error("Failed to sync nasionalisasi:", error));
       }
       return nextLevels;
     });

@@ -813,7 +813,7 @@ export function useNpcCountrySimulation(
         }
       })
       .catch(error => {
-        console.error("Simulasi NPC tidak dapat memuat data negara:", error);
+        console.error("NPC simulation could not load country data:", error);
       });
     };
     const idleWindow = window as Window & {
@@ -878,7 +878,7 @@ export function useNpcCountrySimulation(
         return;
       }
       void flushNpcCountrySimulation().catch(error => {
-        console.error("Gagal menjalankan simulasi NPC:", error);
+        console.error("Failed to run the NPC simulation:", error);
       });
     };
 
@@ -904,7 +904,7 @@ export async function flushNpcCountrySimulation(): Promise<void> {
   if (job) {
     jobPromise = simulationQueue
       .catch(error => {
-        console.error("Simulasi NPC sebelumnya gagal:", error);
+        console.error("The previous NPC simulation failed:", error);
       })
       .then(() => persistNpcSimulation(
         job.playerCountrySlug,

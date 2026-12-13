@@ -367,7 +367,7 @@ export default function BeriTentaraModal({
         onClose();
       }, 1200);
     } catch (e) {
-      console.error('Error saat mentransfer pasukan:', e);
+      console.error('Error while mentransfer troops:', e);
       setIsSubmitting(false);
     }
   };

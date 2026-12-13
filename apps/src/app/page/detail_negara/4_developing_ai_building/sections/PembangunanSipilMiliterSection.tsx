@@ -296,17 +296,17 @@ const MILITARY_INFRASTRUCTURES: MilitaryInfraItem[] = [
   { key: "pangkalan_laut",},
 ];
 
-const formatNumber = (val: unknown): string => {
+const formatNumber = (val: unknown, locale: string): string => {
   const num = Number(val ?? 0);
-  return Number.isFinite(num) ? num.toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "0";
+  return Number.isFinite(num) ? num.toLocaleString(locale, { maximumFractionDigits: 2 }) : "0";
 };
 
-const formatCompletionDate = (value: unknown): string => {
+const formatCompletionDate = (value: unknown, locale: string): string => {
   if (typeof value !== "string" || !value) return "";
   const date = new Date(`${value.slice(0, 10)}T00:00:00`);
   return Number.isNaN(date.getTime())
     ? ""
-    : date.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+    : date.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 };
 
 const DISPLAYED_BUILDING_KEYS = Array.from(new Set([
@@ -362,7 +362,9 @@ function PembangunanSipilMiliterSectionView({
   initialBuildingKey,
   categoryOnly,
 }: PembangunanSipilMiliterSectionProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const formatLocalizedNumber = (val: unknown) => formatNumber(val, language);
+  const formatLocalizedDate = (val: unknown) => formatCompletionDate(val, language);
   const catalogKey = "detail_negara_ai.building.pembangunanSipilMiliter.catalog";
   const getCivilItemLabel = (key: string) => t(`${catalogKey}.civilItems.${key}.label`);
   const getMilitaryUnitLabel = (key: string) => t(`${catalogKey}.militaryUnits.${key}.label`);
@@ -624,7 +626,7 @@ function PembangunanSipilMiliterSectionView({
                             isActive ? "bg-root-canvas text-root-accent" : "bg-root-canvas text-root-subtle"
                           }`}
                         >
-                          {formatNumber(totalCount)}
+                          {formatLocalizedNumber(totalCount)}
                         </span>
                       </div>
                     )}
@@ -670,7 +672,7 @@ function PembangunanSipilMiliterSectionView({
                     >
                       {pendingCount > 0 && completionDate && (
                         <div className="absolute -top-3 left-2 z-10 bg-root-canvas text-amber-300 text-[9px] font-bold px-2 py-0.5 border border-amber-400/40 rounded whitespace-nowrap">
-                          {t("detail_negara_ai.building.pembangunanSipilMiliter.underConstruction", { date: formatCompletionDate(completionDate) })}
+                          {t("detail_negara_ai.building.pembangunanSipilMiliter.underConstruction", { date: formatLocalizedDate(completionDate) })}
                           {remainingDays > 0 ? t("detail_negara_ai.building.pembangunanSipilMiliter.underConstructionDays", { days: remainingDays }) : ""}
                         </div>
                       )}
@@ -684,7 +686,7 @@ function PembangunanSipilMiliterSectionView({
                               isZero ? "text-root-subtle" : "text-root-text"
                             }`}
                           >
-                            {formatNumber(count)}
+                            {formatLocalizedNumber(count)}
                           </span>
                           <span className="text-[9px] font-bold text-root-subtle uppercase">
                             {unitSuffix === unitSuffixKey ? t(`${catalogKey}.unit`) : unitSuffix}
@@ -692,7 +694,7 @@ function PembangunanSipilMiliterSectionView({
                         </div>
                         {pendingCount > 0 && (
                           <p className="text-[9px] font-bold text-amber-300 mt-1">
-                            {t("detail_negara_ai.building.pembangunanSipilMiliter.inConstructionCount", { count: formatNumber(pendingCount) })}
+                            {t("detail_negara_ai.building.pembangunanSipilMiliter.inConstructionCount", { count: formatLocalizedNumber(pendingCount) })}
                           </p>
                         )}
                         {defaultUnit !== defaultUnitKey && (
@@ -727,12 +729,12 @@ function PembangunanSipilMiliterSectionView({
                   let isHighlighted = false;
 
                   if (unit.isInfantry) {
-                    displayText = `${formatNumber(infantryData.count)} / ${formatNumber(infantryData.capacity)}`;
+                    displayText = `${formatLocalizedNumber(infantryData.count)} / ${formatLocalizedNumber(infantryData.capacity)}`;
                     subText = t("detail_negara_ai.building.pembangunanSipilMiliter.infantryCapacity");
                     isHighlighted = true;
                   } else {
                     const count = getMilitaryUnitValue(unit.key, unit.group);
-                    displayText = formatNumber(count);
+                    displayText = formatLocalizedNumber(count);
                   }
 
                   const GroupIcon =
@@ -759,7 +761,7 @@ function PembangunanSipilMiliterSectionView({
                     >
                       {pendingCount > 0 && completionDate && (
                         <div className="absolute -top-3 left-2 z-10 bg-root-canvas text-amber-300 text-[9px] font-bold px-2 py-0.5 border border-amber-400/40 rounded whitespace-nowrap">
-                          {t("detail_negara_ai.building.pembangunanSipilMiliter.inProduction", { date: formatCompletionDate(completionDate) })}
+                          {t("detail_negara_ai.building.pembangunanSipilMiliter.inProduction", { date: formatLocalizedDate(completionDate) })}
                           {remainingDays > 0 ? t("detail_negara_ai.building.pembangunanSipilMiliter.underConstructionDays", { days: remainingDays }) : ""}
                         </div>
                       )}
@@ -785,7 +787,7 @@ function PembangunanSipilMiliterSectionView({
                         </p>
                         {pendingCount > 0 && (
                           <p className="text-[9px] font-bold text-amber-300 mt-1">
-                            {t("detail_negara_ai.building.pembangunanSipilMiliter.inProductionCount", { count: formatNumber(pendingCount) })}
+                            {t("detail_negara_ai.building.pembangunanSipilMiliter.inProductionCount", { count: formatLocalizedNumber(pendingCount) })}
                           </p>
                         )}
                       </div>
@@ -827,7 +829,7 @@ function PembangunanSipilMiliterSectionView({
                     >
                       {pendingCount > 0 && completionDate && (
                         <div className="absolute -top-3 left-2 z-10 bg-root-canvas text-amber-300 text-[9px] font-bold px-2 py-0.5 border border-amber-400/40 rounded whitespace-nowrap">
-                          {t("detail_negara_ai.building.pembangunanSipilMiliter.underConstruction", { date: formatCompletionDate(completionDate) })}
+                          {t("detail_negara_ai.building.pembangunanSipilMiliter.underConstruction", { date: formatLocalizedDate(completionDate) })}
                           {remainingDays > 0 ? t("detail_negara_ai.building.pembangunanSipilMiliter.underConstructionDays", { days: remainingDays }) : ""}
                         </div>
                       )}
@@ -847,7 +849,7 @@ function PembangunanSipilMiliterSectionView({
                               isZero ? "text-root-subtle" : "text-root-accent"
                             }`}
                           >
-                            {formatNumber(count)}
+                            {formatLocalizedNumber(count)}
                           </span>
                           <span className="text-[9px] font-bold text-root-subtle uppercase">
                             {t("detail_negara_ai.building.pembangunanSipilMiliter.basesSuffix")}
@@ -855,7 +857,7 @@ function PembangunanSipilMiliterSectionView({
                         </div>
                         {pendingCount > 0 && (
                           <p className="text-[9px] font-bold text-amber-300 mt-1">
-                            {t("detail_negara_ai.building.pembangunanSipilMiliter.inConstructionCount", { count: formatNumber(pendingCount) })}
+                            {t("detail_negara_ai.building.pembangunanSipilMiliter.inConstructionCount", { count: formatLocalizedNumber(pendingCount) })}
                           </p>
                         )}
                         <p className="text-[8px] font-semibold text-root-subtle mt-0.5 leading-tight truncate">

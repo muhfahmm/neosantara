@@ -11,13 +11,13 @@ const targetAppDir = existsSync(path.join(standaloneDir, "apps", "server.js"))
   ? path.join(standaloneDir, "apps")
   : path.join(standaloneDir, "neosantara", "apps");
 
-console.log("Menggunakan target standalone apps:", targetAppDir);
+console.log("Using target standalone apps:", targetAppDir);
 
 // 1. Salin apps/public
 const publicSrc = path.join(appsDir, "public");
 const publicDst = path.join(targetAppDir, "public");
 if (existsSync(publicSrc)) {
-  console.log(`Menyalin ${publicSrc} -> ${publicDst}`);
+  console.log(`Copying ${publicSrc} -> ${publicDst}`);
   cpSync(publicSrc, publicDst, { recursive: true });
 }
 
@@ -25,7 +25,7 @@ if (existsSync(publicSrc)) {
 const staticSrc = path.join(appsDir, ".next", "static");
 const staticDst = path.join(targetAppDir, ".next", "static");
 if (existsSync(staticSrc)) {
-  console.log(`Menyalin ${staticSrc} -> ${staticDst}`);
+  console.log(`Copying ${staticSrc} -> ${staticDst}`);
   cpSync(staticSrc, staticDst, { recursive: true });
 }
 
@@ -35,7 +35,7 @@ const dataSrc = existsSync(path.join(appsDir, "data"))
   : path.join(rootDir, "data");
 const dataDst = path.join(standaloneDir, "data");
 if (existsSync(dataSrc)) {
-  console.log(`Menyalin ${dataSrc} -> ${dataDst}`);
+  console.log(`Copying ${dataSrc} -> ${dataDst}`);
   cpSync(dataSrc, dataDst, {
     recursive: true,
     filter: (src) => {
@@ -78,4 +78,4 @@ if (existsSync(faviconSrc)) {
   cpSync(faviconSrc, iconDst);
 }
 
-console.log("Persiapan standalone Next.js selesai.");
+console.log("Preparation standalone Next.js completed.");

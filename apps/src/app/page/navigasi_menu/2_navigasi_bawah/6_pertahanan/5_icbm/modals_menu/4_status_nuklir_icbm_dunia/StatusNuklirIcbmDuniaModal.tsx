@@ -77,7 +77,7 @@ export default function StatusNuklirIcbmDuniaModal({
         }
       })
       .catch((err) => {
-        console.error('Gagal mengambil data ICBM:', err);
+        console.error('Failed to fetch data ICBM:', err);
       })
       .finally(() => {
         setIsLoadingIcbm(false);

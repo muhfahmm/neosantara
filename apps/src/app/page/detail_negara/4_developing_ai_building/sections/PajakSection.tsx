@@ -54,13 +54,14 @@ const applyIdeologyTaxBonus = (revenue: number, ideology: unknown) =>
     ideology
   );
 
-const formatNumber = (val: unknown): string => {
+const formatNumber = (val: unknown, locale: string): string => {
   const num = Number(val ?? 0);
-  return Number.isFinite(num) ? num.toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "0";
+  return Number.isFinite(num) ? num.toLocaleString(locale, { maximumFractionDigits: 2 }) : "0";
 };
 
 export default function PajakSection({ countryDetail }: PajakSectionProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const formatLocalizedNumber = (val: unknown) => formatNumber(val, language);
   const [dbTaxRates, setDbTaxRates] = React.useState<Record<string, number> | null>(null);
 
   // Jika countryDetail belum memiliki data pajak (atau bernilai 0), fetch dari /api/pajak-negara
@@ -100,7 +101,7 @@ export default function PajakSection({ countryDetail }: PajakSectionProps) {
         });
       })
       .catch((err) => {
-        console.error("Gagal mengambil data pajak negara:", err);
+        console.error("Failed to fetch country tax data:", err);
       });
 
     return () => {
@@ -228,7 +229,7 @@ export default function PajakSection({ countryDetail }: PajakSectionProps) {
             <TrendingUp className="w-3.5 h-3.5 text-root-accent" />
             <span className="text-[10px] font-bold text-root-subtle uppercase">{t("detail_negara_ai.building.pajak.totalRevenue")}</span>
             <span className="text-[11px] font-black text-root-accent">
-              +{formatNumber(totalEstimatedRevenue)} {t("detail_negara_ai.building.pajak.perDaySuffix")}
+              +{formatLocalizedNumber(totalEstimatedRevenue)} {t("detail_negara_ai.building.pajak.perDaySuffix")}
             </span>
           </div>
         </div>
@@ -255,7 +256,7 @@ export default function PajakSection({ countryDetail }: PajakSectionProps) {
             <DollarSign className="w-4 h-4 text-emerald-400" />
           </div>
           <p className="text-2xl font-black text-emerald-400">
-            +{formatNumber(totalEstimatedRevenue)}{" "}
+            +{formatLocalizedNumber(totalEstimatedRevenue)}{" "}
             <span className="text-sm font-bold text-emerald-300">NEO</span>
           </p>
           <p className="text-[10px] text-[#8AB0A8] mt-1 font-medium">{t("detail_negara_ai.building.pajak.nationalBudgetIncome")}</p>
@@ -315,7 +316,7 @@ export default function PajakSection({ countryDetail }: PajakSectionProps) {
                   {t("detail_negara_ai.building.pajak.estimatedRevenue")}
                 </span>
                 <span className="text-xs font-black text-emerald-400">
-                  +{formatNumber(tax.estimatedRevenue)} NEO
+                  +{formatLocalizedNumber(tax.estimatedRevenue)} NEO
                 </span>
               </div>
             </div>

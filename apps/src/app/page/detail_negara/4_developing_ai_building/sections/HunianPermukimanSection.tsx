@@ -63,16 +63,17 @@ const HOUSING_CONFIGS: HousingItemConfig[] = [
   },
 ];
 
-const formatNumber = (val: unknown): string => {
+const formatNumber = (val: unknown, locale: string): string => {
   const num = Number(val ?? 0);
-  return Number.isFinite(num) ? num.toLocaleString("id-ID", { maximumFractionDigits: 0 }) : "0";
+  return Number.isFinite(num) ? num.toLocaleString(locale, { maximumFractionDigits: 0 }) : "0";
 };
 
 export default function HunianPermukimanSection({
   countryDetail,
   metadata = {},
 }: HunianPermukimanSectionProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const formatLocalizedNumber = (val: unknown) => formatNumber(val, language);
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -168,7 +169,7 @@ export default function HunianPermukimanSection({
                   {housingStats.coveragePercent}%
                 </span>
                 <span className="text-xs font-bold text-gray-300">
-                  ({formatNumber(housingStats.totalCap)} / {formatNumber(population)} {t("detail_negara_ai.building.hunian.people")})
+                  ({formatLocalizedNumber(housingStats.totalCap)} / {formatLocalizedNumber(population)} {t("detail_negara_ai.building.hunian.people")})
                 </span>
               </div>
               <span
@@ -179,12 +180,12 @@ export default function HunianPermukimanSection({
                 {!housingStats.isDeficit ? (
                   <>
                     <CheckCircle2 className="w-3 h-3" />
-                    {t("detail_negara_ai.building.hunian.surplus", { count: formatNumber(housingStats.deficitOrSurplus) })}
+                    {t("detail_negara_ai.building.hunian.surplus", { count: formatLocalizedNumber(housingStats.deficitOrSurplus) })}
                   </>
                 ) : (
                   <>
                     <AlertTriangle className="w-3 h-3" />
-                    {t("detail_negara_ai.building.hunian.deficit", { count: formatNumber(Math.abs(housingStats.deficitOrSurplus)) })}
+                    {t("detail_negara_ai.building.hunian.deficit", { count: formatLocalizedNumber(Math.abs(housingStats.deficitOrSurplus)) })}
                   </>
                 )}
               </span>
@@ -223,13 +224,13 @@ export default function HunianPermukimanSection({
                   <div>
                     <h4 className="text-xs font-bold text-white leading-tight">{it.label}</h4>
                     <span className="text-[10px] text-gray-400 font-medium">
-                      {formatNumber(it.count)} {t("detail_negara_ai.building.hunian.unit")}
+                      {formatLocalizedNumber(it.count)} {t("detail_negara_ai.building.hunian.unit")}
                     </span>
                   </div>
                 </div>
                 <div className="text-right">
                   <span className="text-xs font-black text-root-accent block">
-                    {formatNumber(it.subtotalCapacity)}
+                    {formatLocalizedNumber(it.subtotalCapacity)}
                   </span>
                   <span className="text-[9px] text-gray-400 font-semibold uppercase tracking-wider">
                     {t("detail_negara_ai.building.hunian.people")}
@@ -322,7 +323,7 @@ export default function HunianPermukimanSection({
                       {t("detail_negara_ai.building.hunian.buildingCount")}
                     </span>
                     <span className="font-black text-white text-sm">
-                      {formatNumber(item.count)} {t("detail_negara_ai.building.hunian.unit")}
+                      {formatLocalizedNumber(item.count)} {t("detail_negara_ai.building.hunian.unit")}
                     </span>
                   </div>
 
@@ -331,7 +332,7 @@ export default function HunianPermukimanSection({
                       {t("detail_negara_ai.building.hunian.capacityPerUnit")}
                     </span>
                     <span className="font-bold text-root-accent">
-                      {formatNumber(item.effectiveCap)} {t("detail_negara_ai.building.hunian.perUnit")}
+                      {formatLocalizedNumber(item.effectiveCap)} {t("detail_negara_ai.building.hunian.perUnit")}
                       {housingBonusPercent > 0 && (
                         <span className="text-[10px] text-emerald-400 ml-1">
                           (+{housingBonusPercent}%)
@@ -345,7 +346,7 @@ export default function HunianPermukimanSection({
                       {t("detail_negara_ai.building.hunian.totalCapacity")}
                     </span>
                     <span className="font-black text-emerald-400 text-sm">
-                      {formatNumber(item.subtotalCapacity)} {t("detail_negara_ai.building.hunian.people")}
+                      {formatLocalizedNumber(item.subtotalCapacity)} {t("detail_negara_ai.building.hunian.people")}
                     </span>
                   </div>
                 </div>

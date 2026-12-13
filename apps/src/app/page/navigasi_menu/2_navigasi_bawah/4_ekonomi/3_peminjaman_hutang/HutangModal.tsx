@@ -283,7 +283,7 @@ export default function HutangModal({ isOpen, onClose, countryDetail, setCountry
           }
         }
       } catch (err) {
-        console.warn("Gagal memuat sumber pinjaman dari gameStateStorage:", err);
+        console.warn("Failed to load sumber pinjaman from gameStateStorage:", err);
       }
 
       const generatedSources = generateLoanSources();

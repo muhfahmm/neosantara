@@ -60,7 +60,7 @@ export function purgeMigratedLocalStorage(): void {
         });
         migratedKeys.clear();
     } catch (e) {
-        console.warn('Gagal membersihkan cache localStorage lawas:', e);
+        console.warn('Failed to clear the legacy localStorage cache:', e);
     }
 }
 

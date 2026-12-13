@@ -16,19 +16,32 @@ interface DetailKonsumsiTerestimasiModalProps {
   onNavigateToMenu?: (category: string, itemKey: string) => void;
 }
 
-const SECTOR_TRANSLATION_KEYS: Record<string, string> = {
-  "Produksi & Manufaktur": "productionManufacturing",
-  "Infrastruktur": "infrastructure",
-  "Pendidikan": "education",
-  "Kesehatan": "health",
-  "Hukum & Keamanan": "lawSecurity",
-  "Olahraga & Hiburan": "sportsEntertainment",
-  "Komersial": "commercial",
-  "Hiburan": "entertainment",
-  "Militer & Pertahanan": "militaryDefense",
-  "Kepolisian": "police",
-  "Hunian & Permukiman": "housing",
+const BUILDING_KEY_ALIASES: Record<string, string> = {
+  legal_aid: "pusat_bantuan_hukum",
+  stadium_int: "stadion_internasional",
+  gym_center: "gym",
+  lapangan_golf: "golf",
+  esports_arena: "esports",
+  gokart_circuit: "gokart",
+  pusat_belanja: "mall",
+  gedung_teater: "teater",
+  akademi_kepolisian: "akademi_polisi",
 };
+
+const GAME_FACILITY_KEYS = new Set([
+  "rumah_subsidi", "apartemen", "mansion", "jalan_raya", "terminal_bus",
+  "pelabuhan", "bandara", "prasekolah", "dasar", "menengah", "universitas",
+  "laboratorium", "observatorium", "pusat_bantuan_hukum",
+  "pengadilan", "kejaksaan", "pos_polisi", "armada_mobil_polisi", "akademi_polisi",
+  "kolam_renang", "hotel", "barak", "gudang_senjata", "hangar_tank",
+  "pangkalan_udara", "pangkalan_laut", "markas_komando", "pos_perbatasan",
+  "sistem_radar", "kantor_polisi", "akademi_kepolisian",
+]);
+
+const ELECTRICITY_BUILDING_KEYS = new Set([
+  "emas", "uranium", "batu_bara", "minyak_bumi", "gas_alam", "garam",
+  "kejaksaan_court", "markas_besar_polri", "pusat_forensik", "network_cctv",
+]);
 
 export default function DetailKonsumsiTerestimasiModal({
   isOpen,
@@ -70,15 +83,29 @@ export default function DetailKonsumsiTerestimasiModal({
   }, [produksiBreakdown, tempatUmumBreakdown, hunianBreakdown, pertahananBreakdown]);
 
   const localizedItems = useMemo(() => allItems.map((item) => {
-    const buildingKey = `navigation_electricity_grid.detail.buildings.${item.key}`;
-    const translatedLabel = t(buildingKey);
-    const sectorKey = SECTOR_TRANSLATION_KEYS[item.sector];
-    const sectorPath = sectorKey ? `navigation_electricity_grid.detail.sectors.${sectorKey}` : "";
-    const translatedSector = sectorPath ? t(sectorPath) : item.sector;
+    const key = BUILDING_KEY_ALIASES[item.key] ?? item.key;
+    const buildingPath = ELECTRICITY_BUILDING_KEYS.has(key)
+      ? `navigation_electricity_grid.detail.buildings.${key}`
+      : item.category === "hunian"
+        ? `navigation_construction_housing.buildings.${key}`
+        : item.category === "pertahanan"
+          ? `game.consumptionDetailModal.facilities.${key}`
+          : item.category === "produksi"
+            ? `detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.${key}.label`
+            : GAME_FACILITY_KEYS.has(key)
+              ? `game.consumptionDetailModal.facilities.${key}`
+              : `navigation_construction_public_places.facilities.${key}`;
+    const translatedLabel = t(buildingPath);
+    const sectorPath = `navigation_electricity_grid.detail.sectors.${item.sector}`;
+    const translatedSector = t(sectorPath);
     return {
       ...item,
-      label: translatedLabel === buildingKey ? item.label : translatedLabel,
-      sector: translatedSector === sectorPath ? item.sector : translatedSector,
+      label: !translatedLabel || translatedLabel === buildingPath
+        ? t("navigation_electricity_grid.unavailable")
+        : translatedLabel,
+      sector: !translatedSector || translatedSector === sectorPath
+        ? t("navigation_electricity_grid.unavailable")
+        : translatedSector,
     };
   }), [allItems, t]);
 

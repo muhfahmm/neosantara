@@ -138,16 +138,12 @@ export default function OperasiMiliter({ countryName, selectedCity, selectedCity
     if (!dateString) return '';
     const [year, month, day] = dateString.split('-').map(Number);
     const date = new Date(year, month - 1, day);
-    if (Number.isNaN(date.getTime())) return dateString;
-    const parts = new Intl.DateTimeFormat(language, {
+    if (Number.isNaN(date.getTime())) return t('detail_negara_ai.unavailable');
+    return new Intl.DateTimeFormat(language, {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
-    }).formatToParts(date);
-    const dayPart = parts.find(part => part.type === 'day')?.value || '';
-    const monthPart = parts.find(part => part.type === 'month')?.value || '';
-    const yearPart = parts.find(part => part.type === 'year')?.value || '';
-    return `${dayPart} ${monthPart}, ${yearPart}`;
+    }).format(date);
   };
   const datedActionClass = 'border border-amber-400/50 bg-amber-400/5 text-amber-300';
   const operationDateBadgeClass = 'absolute -top-6 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-sm border border-amber-400/30 bg-root-canvas px-2 py-1 text-[10px] font-bold tracking-wider text-amber-300 shadow-md';
@@ -345,7 +341,7 @@ export default function OperasiMiliter({ countryName, selectedCity, selectedCity
   }, [isAnyMiliterModalActive, onActionModalStateChange]);
 
   const handleAction = (action: string) => {
-    console.log(`Aksi militer: ${action} untuk ${countryName}`);
+    console.log(`Military action: ${action} for ${countryName}`);
   };
 
   if (isOccupiedProvince) {
@@ -498,7 +494,7 @@ export default function OperasiMiliter({ countryName, selectedCity, selectedCity
         onConfirm={() => {
           const targetCountrySlug = String(targetCountryDetail?.country_slug || '');
           if (!playerCountryName || !targetCountrySlug || !onMilitaryActionLaunched) {
-            console.error('Kudeta tidak dapat dijadwalkan karena data rute atau kalender operasi tidak tersedia.');
+            console.error('Coup cannot be scheduled because route or operation calendar data is unavailable.');
             return false;
           }
           if (onMilitaryActionLaunched('kudeta') === false) return false;

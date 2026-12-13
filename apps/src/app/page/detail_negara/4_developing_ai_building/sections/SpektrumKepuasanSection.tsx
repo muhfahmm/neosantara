@@ -36,11 +36,11 @@ interface SpektrumKepuasanSectionProps {
 // 41 - 65:  Netral
 // 66 - 80:  Baik
 // 81 - 100: Sangat Baik
-export function getSatisfactionGrade(score: number, t?: (key: any) => string) {
+export function getSatisfactionGrade(score: number, t: (key: string) => string) {
   const clamped = Math.min(100, Math.max(0, Math.round(score)));
   if (clamped <= 25) {
     return {
-      label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.veryPoor") : "Sangat Buruk",
+      label: t("detail_negara_ai.building.spektrumKepuasan.grades.veryPoor"),
       textColor: "text-root-danger",
       barColor: "bg-root-danger",
       glowColor: "shadow-[0_0_8px_rgba(255,77,106,0.5)]",
@@ -49,7 +49,7 @@ export function getSatisfactionGrade(score: number, t?: (key: any) => string) {
   }
   if (clamped <= 40) {
     return {
-      label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.poor") : "Buruk",
+      label: t("detail_negara_ai.building.spektrumKepuasan.grades.poor"),
       textColor: "text-root-danger/90",
       barColor: "bg-root-danger/80",
       glowColor: "shadow-[0_0_8px_rgba(255,77,106,0.35)]",
@@ -58,7 +58,7 @@ export function getSatisfactionGrade(score: number, t?: (key: any) => string) {
   }
   if (clamped <= 65) {
     return {
-      label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.neutral") : "Netral",
+      label: t("detail_negara_ai.building.spektrumKepuasan.grades.neutral"),
       textColor: "text-root-warning",
       barColor: "bg-root-warning",
       glowColor: "shadow-[0_0_8px_rgba(255,184,0,0.5)]",
@@ -67,7 +67,7 @@ export function getSatisfactionGrade(score: number, t?: (key: any) => string) {
   }
   if (clamped <= 80) {
     return {
-      label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.good") : "Baik",
+      label: t("detail_negara_ai.building.spektrumKepuasan.grades.good"),
       textColor: "text-root-success",
       barColor: "bg-root-success",
       glowColor: "shadow-[0_0_8px_rgba(34,197,94,0.5)]",
@@ -75,7 +75,7 @@ export function getSatisfactionGrade(score: number, t?: (key: any) => string) {
     };
   }
   return {
-    label: t ? t("detail_negara_ai.building.spektrumKepuasan.grades.veryGood") : "Sangat Baik",
+    label: t("detail_negara_ai.building.spektrumKepuasan.grades.veryGood"),
     textColor: "text-root-accent",
     barColor: "bg-root-accent",
     glowColor: "shadow-[0_0_8px_rgba(0,255,170,0.5)]",
@@ -88,7 +88,37 @@ export default function SpektrumKepuasanSection({
   metadata = {},
   onNavigateTab,
 }: SpektrumKepuasanSectionProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const alertLevelKeys = {
+    KRITIS: "detail_negara_ai.building.spektrumKepuasan.severity.critical",
+    TINGGI: "detail_negara_ai.building.spektrumKepuasan.severity.high",
+    SEDANG: "detail_negara_ai.building.spektrumKepuasan.severity.medium",
+  } as const;
+  const translateCivilItem = (id: string) => {
+    const key = `detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.${id}.label`;
+    const translated = t(key);
+    return translated === key ? t("detail_negara_ai.unavailable") : translated;
+  };
+  const formatAlertReason = (alert: NpcAlert) => {
+    if (!alert.reasonEntries?.length) {
+      return t("detail_negara_ai.building.spektrumKepuasan.alertReasons.legacy");
+    }
+
+    return alert.reasonEntries.map((reason) => {
+      const params: Record<string, string | number> = { ...reason.params };
+      if (reason.items && reason.listParam) {
+        params[reason.listParam] = reason.items.map(({ id, percent }) =>
+          `${translateCivilItem(id)}${percent === undefined ? "" : ` (${new Intl.NumberFormat(language).format(percent)}%)`}`
+        ).join(", ");
+      }
+      if (reason.buildingId) params.building = translateCivilItem(reason.buildingId);
+      if (reason.key === "detail_negara_ai.building.spektrumKepuasan.alertReasons.subsidyBudgetDeficit") {
+        params.budget = new Intl.NumberFormat(language).format(Number(params.budget ?? 0));
+        params.subsidyCost = new Intl.NumberFormat(language).format(Number(params.subsidyCost ?? 0));
+      }
+      return t(reason.key, params);
+    }).join(" · ");
+  };
 
   // Hitung skor kepuasan secara komprehensif
   const indicatorScores = useMemo(
@@ -174,7 +204,7 @@ export default function SpektrumKepuasanSection({
       tabTarget: "subsidi",
       desc: t("detail_negara_ai.building.spektrumKepuasan.sectors.subsidi.desc"),
     },
-  ], [indicatorScores, t]);
+  ], [indicatorScores, t, language]);
 
   // Map alert AI aktif per indikator
   const alertMap = useMemo(() => {
@@ -351,6 +381,7 @@ export default function SpektrumKepuasanSection({
             const grade = getSatisfactionGrade(sector.score, t);
 
             const activeAlert = alertMap[sector.id];
+            const alertReason = activeAlert ? formatAlertReason(activeAlert) : "";
 
             return (
               <div
@@ -415,10 +446,10 @@ export default function SpektrumKepuasanSection({
                               ? "bg-rose-500/20 border-rose-500 text-rose-300"
                               : "bg-amber-500/20 border-amber-500 text-amber-300"
                           }`}
-                          title={activeAlert.penyebab}
+                          title={alertReason}
                         >
                           <AlertTriangle className="w-2.5 h-2.5" />
-                          <span>{activeAlert.tingkat}</span>
+                          <span>{t(alertLevelKeys[activeAlert.tingkat])}</span>
                         </span>
                       )}
                     </div>
@@ -441,7 +472,7 @@ export default function SpektrumKepuasanSection({
                   </div>
 
                   <p className="text-[9px] text-root-subtle font-medium leading-tight truncate">
-                    {activeAlert ? activeAlert.penyebab : sector.desc}
+                    {activeAlert ? alertReason : sector.desc}
                   </p>
                 </div>
               </div>

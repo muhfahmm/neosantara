@@ -387,6 +387,12 @@ export function prosesPembangunanSipil(ctx: BrainContext): CivilianConstructionD
             "TINGGI",
             `Kekurangan material ${syarat.bahanKurang.join(", ")} untuk pembangunan ${item.key}.`,
             syarat.bahanKurang,
+            {
+              key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.constructionMaterialShortage",
+              listParam: "materials",
+              items: syarat.bahanKurang.map((id) => ({ id })),
+              buildingId: item.key,
+            },
           ) as any,
         );
       }

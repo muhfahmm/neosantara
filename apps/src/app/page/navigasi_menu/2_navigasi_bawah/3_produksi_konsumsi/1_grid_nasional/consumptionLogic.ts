@@ -91,7 +91,7 @@ export function calculateActualElectricityProduction(
   };
 }
 
-export function formatElectricityMW(value: number, locale = "id-ID"): string {
+export function formatElectricityMW(value: number, locale: string): string {
   return value.toLocaleString(locale, { maximumFractionDigits: 2 });
 }
 
@@ -150,9 +150,9 @@ export function getCountryConsumptionBreakdown(
 
   // 1. Sektor Hunian
   const hunianKeys = [
-    { key: "rumah_subsidi", label: "Perumahan Subsidi Rakyat", defaultRate: 0.0009 },
-    { key: "apartemen", label: "Apartemen Modern & High-Rise", defaultRate: 0.0022 },
-    { key: "mansion", label: "Kompleks Mansion Mewah", defaultRate: 0.0055 },
+    { key: "rumah_subsidi", defaultRate: 0.0009 },
+    { key: "apartemen", defaultRate: 0.0022 },
+    { key: "mansion", defaultRate: 0.0055 },
   ];
 
   const hunianBreakdown = hunianKeys.map((item) => {
@@ -162,8 +162,7 @@ export function getCountryConsumptionBreakdown(
     const total = count * rate;
     return {
       key: item.key,
-      label: item.label,
-      sector: "Hunian & Permukiman",
+      sector: "housing",
       count,
       rate,
       total,
@@ -174,53 +173,53 @@ export function getCountryConsumptionBreakdown(
   // 2. Sektor Tempat Umum — key disesuaikan dengan dataKey di metadata JSON dan kolom DB
   const tempatUmumKeys = [
     // Infrastruktur metadata
-    { key: "jalur_sepeda", label: "Jalur Sepeda", sector: "Infrastruktur" },
-    { key: "jalan_raya", label: "Jalan Raya & Tol", sector: "Infrastruktur" },
-    { key: "terminal_bus", label: "Terminal Bus", sector: "Infrastruktur" },
-    { key: "stasiun_kereta_api", label: "Stasiun Kereta Api", sector: "Infrastruktur" },
-    { key: "kereta_bawah_tanah", label: "Kereta Bawah Tanah", sector: "Infrastruktur" },
-    { key: "pelabuhan", label: "Pelabuhan Laut", sector: "Infrastruktur" },
-    { key: "bandara", label: "Bandara Udara", sector: "Infrastruktur" },
-    { key: "helipad", label: "Helipad", sector: "Infrastruktur" },
+    { key: "jalur_sepeda", sector: "infrastructure" },
+    { key: "jalan_raya", sector: "infrastructure" },
+    { key: "terminal_bus", sector: "infrastructure" },
+    { key: "stasiun_kereta_api", sector: "infrastructure" },
+    { key: "kereta_bawah_tanah", sector: "infrastructure" },
+    { key: "pelabuhan", sector: "infrastructure" },
+    { key: "bandara", sector: "infrastructure" },
+    { key: "helipad", sector: "infrastructure" },
     // Pendidikan metadata
-    { key: "prasekolah", label: "PAUD & TK", sector: "Pendidikan" },
-    { key: "dasar", label: "Sekolah Dasar (SD)", sector: "Pendidikan" },
-    { key: "menengah", label: "Sekolah Menengah (SMP)", sector: "Pendidikan" },
-    { key: "lanjutan", label: "Sekolah Lanjutan (SMA/SMK)", sector: "Pendidikan" },
-    { key: "universitas", label: "Perguruan Tinggi / Universitas", sector: "Pendidikan" },
-    { key: "lembaga_pendidikan", label: "Lembaga Pendidikan & Vokasi", sector: "Pendidikan" },
-    { key: "laboratorium", label: "Laboratorium Riset", sector: "Pendidikan" },
-    { key: "observatorium", label: "Observatorium Antariksa", sector: "Pendidikan" },
-    { key: "pusat_penelitian", label: "Pusat Penelitian", sector: "Pendidikan" },
-    { key: "pusat_pengembangan", label: "Pusat Pengembangan & Inovasi", sector: "Pendidikan" },
+    { key: "prasekolah", sector: "education" },
+    { key: "dasar", sector: "education" },
+    { key: "menengah", sector: "education" },
+    { key: "lanjutan", sector: "education" },
+    { key: "universitas", sector: "education" },
+    { key: "lembaga_pendidikan", sector: "education" },
+    { key: "laboratorium", sector: "education" },
+    { key: "observatorium", sector: "education" },
+    { key: "pusat_penelitian", sector: "education" },
+    { key: "pusat_pengembangan", sector: "education" },
     // Kesehatan metadata
-    { key: "rumah_sakit_besar", label: "Rumah Sakit Umum Pusat", sector: "Kesehatan" },
-    { key: "rumah_sakit_kecil", label: "Rumah Sakit Daerah", sector: "Kesehatan" },
-    { key: "pusat_diagnostik", label: "Laboratorium Medik & Diagnostik", sector: "Kesehatan" },
+    { key: "rumah_sakit_besar", sector: "health" },
+    { key: "rumah_sakit_kecil", sector: "health" },
+    { key: "pusat_diagnostik", sector: "health" },
     // Hukum metadata
-    { key: "kejaksaan_court", label: "Kejaksaan & Peradilan", sector: "Hukum & Keamanan" },
-    { key: "legal_aid", label: "Bantuan Hukum", sector: "Hukum & Keamanan" },
-    { key: "pusat_bantuan_hukum", label: "Pusat Bantuan Hukum", sector: "Hukum & Keamanan" },
-    { key: "pengadilan", label: "Gedung Pengadilan", sector: "Hukum & Keamanan" },
-    { key: "kejaksaan", label: "Kantor Kejaksaan", sector: "Hukum & Keamanan" },
-    { key: "pos_polisi", label: "Pos Polisi", sector: "Hukum & Keamanan" },
-    { key: "armada_mobil_polisi", label: "Armada Mobil Polisi", sector: "Hukum & Keamanan" },
-    { key: "akademi_polisi", label: "Akademi Polisi", sector: "Hukum & Keamanan" },
+    { key: "kejaksaan_court", sector: "lawSecurity" },
+    { key: "legal_aid", sector: "lawSecurity" },
+    { key: "pusat_bantuan_hukum", sector: "lawSecurity" },
+    { key: "pengadilan", sector: "lawSecurity" },
+    { key: "kejaksaan", sector: "lawSecurity" },
+    { key: "pos_polisi", sector: "lawSecurity" },
+    { key: "armada_mobil_polisi", sector: "lawSecurity" },
+    { key: "akademi_polisi", sector: "lawSecurity" },
     // Olahraga metadata
-    { key: "kolam_renang", label: "Fasilitas Akuatik", sector: "Olahraga & Hiburan" },
-    { key: "sirkuit_balap", label: "Sirkuit Balap", sector: "Olahraga & Hiburan" },
-    { key: "stadium_int", label: "Stadion Internasional", sector: "Olahraga & Hiburan" },
-    { key: "gym_center", label: "Pusat Kebugaran", sector: "Olahraga & Hiburan" },
-    { key: "lapangan_golf", label: "Lapangan Golf", sector: "Olahraga & Hiburan" },
-    { key: "esports_arena", label: "Arena E-Sports", sector: "Olahraga & Hiburan" },
-    { key: "gokart_circuit", label: "Sirkuit Gokart", sector: "Olahraga & Hiburan" },
+    { key: "kolam_renang", sector: "sportsEntertainment" },
+    { key: "sirkuit_balap", sector: "sportsEntertainment" },
+    { key: "stadium_int", sector: "sportsEntertainment" },
+    { key: "gym_center", sector: "sportsEntertainment" },
+    { key: "lapangan_golf", sector: "sportsEntertainment" },
+    { key: "esports_arena", sector: "sportsEntertainment" },
+    { key: "gokart_circuit", sector: "sportsEntertainment" },
     // Komersial metadata
-    { key: "pusat_belanja", label: "Pusat Perbelanjaan / Mall", sector: "Komersial" },
-    { key: "hotel", label: "Hotel & Resort", sector: "Komersial" },
-    { key: "pusat_grosir_tekstil", label: "Pusat Grosir", sector: "Komersial" },
+    { key: "pusat_belanja", sector: "commercial" },
+    { key: "hotel", sector: "commercial" },
+    { key: "pusat_grosir_tekstil", sector: "commercial" },
     // Hiburan metadata
-    { key: "bioskop", label: "Bioskop", sector: "Hiburan" },
-    { key: "gedung_teater", label: "Gedung Teater", sector: "Hiburan" },
+    { key: "bioskop", sector: "entertainment" },
+    { key: "gedung_teater", sector: "entertainment" },
   ];
 
   const tempatUmumBreakdown = tempatUmumKeys.map((item) => {
@@ -230,7 +229,6 @@ export function getCountryConsumptionBreakdown(
     const total = count * rate;
     return {
       key: item.key,
-      label: item.label,
       sector: item.sector,
       count,
       rate,
@@ -241,21 +239,21 @@ export function getCountryConsumptionBreakdown(
 
   // 3. Sektor Pertahanan & Keamanan
   const pertahananKeys = [
-    { key: "barak", label: "Barak Militer", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "gudang_senjata", label: "Gudang Senjata & Amunisi", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "hangar_tank", label: "Hangar Tank & Kendaraan Tempur", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "pangkalan_udara", label: "Pangkalan Angkatan Udara", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "pangkalan_laut", label: "Pangkalan Angkatan Laut", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "markas_komando", label: "Markas Besar Komando Militer", defaultRate: 0.5, sector: "Militer & Pertahanan" },
-    { key: "pos_perbatasan", label: "Pos Pengamanan Perbatasan", defaultRate: 0.2, sector: "Militer & Pertahanan" },
-    { key: "sistem_radar", label: "Stasiun Radar Pertahanan Udara", defaultRate: 0.8, sector: "Militer & Pertahanan" },
+    { key: "barak", defaultRate: 0.5, sector: "militaryDefense" },
+    { key: "gudang_senjata", defaultRate: 0.5, sector: "militaryDefense" },
+    { key: "hangar_tank", defaultRate: 0.5, sector: "militaryDefense" },
+    { key: "pangkalan_udara", defaultRate: 0.5, sector: "militaryDefense" },
+    { key: "pangkalan_laut", defaultRate: 0.5, sector: "militaryDefense" },
+    { key: "markas_komando", defaultRate: 0.5, sector: "militaryDefense" },
+    { key: "pos_perbatasan", defaultRate: 0.2, sector: "militaryDefense" },
+    { key: "sistem_radar", defaultRate: 0.8, sector: "militaryDefense" },
     // Kepolisian
-    { key: "kantor_polisi", label: "Kantor Polisi", defaultRate: 0.5, sector: "Kepolisian" },
-    { key: "pos_polisi", label: "Pos Polisi", defaultRate: 0.1, sector: "Kepolisian" },
-    { key: "markas_besar_polri", label: "Markas Besar Polri", defaultRate: 1, sector: "Kepolisian" },
-    { key: "akademi_kepolisian", label: "Akademi Kepolisian", defaultRate: 0.8, sector: "Kepolisian" },
-    { key: "pusat_forensik", label: "Pusat Forensik", defaultRate: 0.5, sector: "Kepolisian" },
-    { key: "network_cctv", label: "Network CCTV", defaultRate: 0.1, sector: "Kepolisian" },
+    { key: "kantor_polisi", defaultRate: 0.5, sector: "police" },
+    { key: "pos_polisi", defaultRate: 0.1, sector: "police" },
+    { key: "markas_besar_polri", defaultRate: 1, sector: "police" },
+    { key: "akademi_kepolisian", defaultRate: 0.8, sector: "police" },
+    { key: "pusat_forensik", defaultRate: 0.5, sector: "police" },
+    { key: "network_cctv", defaultRate: 0.1, sector: "police" },
   ];
 
   const pertahananBreakdown = pertahananKeys.map((item) => {
@@ -271,7 +269,6 @@ export function getCountryConsumptionBreakdown(
     const total = count * rate;
     return {
       key: item.key,
-      label: item.label,
       sector: item.sector,
       count,
       rate,
@@ -294,7 +291,7 @@ export function getCountryConsumptionBreakdown(
     ...ELECTRICITY_PLANT_KEYS,
   ]);
 
-  const produksiBreakdown: Array<{ key: string; label: string; sector: string; count: number; rate: number; total: number }> = [];
+  const produksiBreakdown: Array<{ key: string; sector: string; count: number; rate: number; total: number }> = [];
   if (metadata) {
     Object.keys(metadata).forEach((mKey) => {
       const bMeta = metadata[mKey];
@@ -305,14 +302,12 @@ export function getCountryConsumptionBreakdown(
       if (allExcludedKeys.has(dataKey)) return;
 
       const count = Number(countryData?.[dataKey]) || Number(countryData?.[mKey]) || 0;
-      const label = bMeta?.nama_bangunan || bMeta?.label || dataKey.replace(/_/g, " ").toUpperCase();
       const total = count * rate;
 
       if (!produksiBreakdown.some((l) => l.key === dataKey)) {
         produksiBreakdown.push({
           key: dataKey,
-          label,
-          sector: "Produksi & Manufaktur",
+          sector: "productionManufacturing",
           count,
           rate,
           total,

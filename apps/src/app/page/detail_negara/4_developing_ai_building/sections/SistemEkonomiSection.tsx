@@ -75,7 +75,7 @@ export default function SistemEkonomiSection({
         setDbData(data);
       })
       .catch((err) => {
-        console.error("Gagal mengambil data sistem ekonomi negara:", err);
+        console.error("Failed to fetch country economic system data:", err);
       });
 
     return () => {

@@ -167,7 +167,7 @@ export async function stagePendingGameSave<T extends SaveSummary>(save: T): Prom
                     window.sessionStorage.setItem(SESSION_KEY, previousPendingSave);
                 }
             } catch (restoreMetadataError) {
-                console.error('Gagal memulihkan penanda save sebelumnya:', restoreMetadataError);
+                console.error('Failed to restore the previous save marker:', restoreMetadataError);
             }
         }
         await new Promise<void>((resolve, reject) => {
@@ -177,7 +177,7 @@ export async function stagePendingGameSave<T extends SaveSummary>(save: T): Prom
             transaction.onerror = () => reject(transaction.error ?? new Error('Gagal membersihkan save sementara.'));
             transaction.onabort = () => reject(transaction.error ?? new Error('Pembersihan save sementara dibatalkan.'));
         }).catch(cleanupError => {
-            console.error('Gagal membersihkan save sementara setelah proses staging gagal:', cleanupError);
+            console.error('Failed to clear the temporary save after staging failed:', cleanupError);
         });
         throw error;
     } finally {
@@ -318,7 +318,7 @@ export async function clearActiveGameSessionSnapshot(): Promise<void> {
         const syncKey = getScopedActiveSessionSyncKey();
         window.sessionStorage.removeItem(syncKey);
     } catch (error) {
-        console.error('Gagal menghapus snapshot sinkronisasi sesi aktif:', error);
+        console.error('Failed to remove the active session sync snapshot:', error);
     }
 
     try {
@@ -335,6 +335,6 @@ export async function clearActiveGameSessionSnapshot(): Promise<void> {
             database.close();
         }
     } catch (error) {
-        console.error('Gagal menghapus snapshot sesi aktif dari IndexedDB:', error);
+        console.error('Failed to remove the active session snapshot from IndexedDB:', error);
     }
 }

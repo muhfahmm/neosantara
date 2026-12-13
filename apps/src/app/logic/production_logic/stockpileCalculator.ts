@@ -59,7 +59,7 @@ export function calculateStockpile(
  */
 function findMetadata(key: string, metadata: any): any {
   if (!metadata) {
-    console.warn(`[findMetadata] Metadata kosong untuk key: ${key}`);
+    console.warn(`[findMetadata] metadata is empty for key: ${key}`);
     return undefined;
   }
   
@@ -81,7 +81,7 @@ function findMetadata(key: string, metadata: any): any {
     if (entry.key && entry.key.includes(key)) return entry;
   }
   
-  console.warn(`[findMetadata] Metadata tidak ditemukan untuk key: ${key}`);
+  console.warn(`[findMetadata] Metadata not found for key: ${key}`);
   return undefined;
 }
 

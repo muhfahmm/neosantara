@@ -190,7 +190,7 @@ export default function SerangModals({
         }
       } catch (err) {
         if (process.env.NODE_ENV !== 'production') {
-          console.warn('[KonfirmasiSerang] Gagal fetch data militer target:', err);
+          console.warn('[KonfirmasiSerang] failed fetch data military target:', err);
         }
       }
     };
@@ -210,7 +210,7 @@ export default function SerangModals({
       setDeploymentPct(initialDeployment);
       gameStateStorage.setItem("deployed_units_config", JSON.stringify(initialDeployment));
     } catch (error) {
-      console.error("Gagal menginisialisasi konfigurasi pengerahan unit.", error);
+      console.error("Failed to initialize unit deployment configuration.", error);
     }
   }, [isOpen]);
 
@@ -266,7 +266,7 @@ export default function SerangModals({
         gameStateStorage.setItem("deployed_units_config", JSON.stringify(next));
       } catch (e) {
         if (process.env.NODE_ENV !== 'production') {
-          console.warn('[KonfirmasiSerang] Gagal menyimpan deployed_units_config:', e);
+          console.warn('[KonfirmasiSerang] Failed to save deployed_units_config:', e);
         }
       }
     }
@@ -303,7 +303,7 @@ export default function SerangModals({
         gameStateStorage.setItem("deployed_units_config", JSON.stringify(next));
       } catch (e) {
         if (process.env.NODE_ENV !== 'production') {
-          console.warn('[KonfirmasiSerang] Gagal menyimpan deployed_units_config:', e);
+          console.warn('[KonfirmasiSerang] Failed to save deployed_units_config:', e);
         }
       }
     }
@@ -320,7 +320,7 @@ export default function SerangModals({
         gameStateStorage.setItem("deployed_units_config", JSON.stringify(next));
       } catch (e) {
         if (process.env.NODE_ENV !== 'production') {
-          console.warn('[KonfirmasiSerang] Gagal menyimpan deployed_units_config:', e);
+          console.warn('[KonfirmasiSerang] Failed to save deployed_units_config:', e);
         }
       }
     }

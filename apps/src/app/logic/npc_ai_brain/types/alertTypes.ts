@@ -30,6 +30,32 @@ export type JenisAlert = "SKOR_TURUN" | "KEKURANGAN" | "KETIDAKCOCOKAN";
 export type TingkatAlert = "KRITIS" | "TINGGI" | "SEDANG";
 export type StatusAlert = "aktif" | "ditangani" | "selesai";
 
+export type AlertReasonKey =
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.taxBurden"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.foodPrice"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.foodScore"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.electricityScore"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.housingCapacity"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.publicFacilities"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.opennessIndex"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.economicPolicy"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.subsidyAllocation"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.powerProductionVsDemand"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.fuelShortage"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.foodResourceMismatch"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.foodBelowSafetyThreshold"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.constructionMaterialShortage"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.subsidyBudgetDeficit"
+  | "detail_negara_ai.building.spektrumKepuasan.alertReasons.legacy";
+
+export interface AlertReasonEntry {
+  key: AlertReasonKey;
+  params?: Record<string, string | number>;
+  listParam?: "items" | "materials";
+  items?: Array<{ id: string; percent?: number }>;
+  buildingId?: string;
+}
+
 /** Satu objek per masalah (format persis sesuai spesifikasi). */
 export interface NpcAlert {
   id: string;
@@ -40,6 +66,7 @@ export interface NpcAlert {
   skorSekarang: number;
   skorSebelumnya: number;
   penyebab: string;
+  reasonEntries?: AlertReasonEntry[];
   variabelYangBisaDiubah: string[];
   tanggalDibuat: string;
   status: StatusAlert;
@@ -52,6 +79,7 @@ export interface AlertCandidate {
   tingkat: TingkatAlert;
   skorSekarang: number;
   penyebab: string;
+  reasonEntries?: AlertReasonEntry[];
   variabelYangBisaDiubah: string[];
 }
 

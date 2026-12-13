@@ -594,7 +594,7 @@ export default function PlayMenuPage() {
             await stagePendingGameSave(await response.json());
             window.location.href = `/page/map_system?country=${encodeURIComponent(save.country_name)}`;
         } catch (error) {
-            console.error('Gagal menyiapkan save untuk dimuat:', error);
+            console.error('Failed to prepare save for dimuat:', error);
             alert(t('menu_utama.auth.load_save_failed'));
         }
     };

@@ -244,7 +244,7 @@ export function Navbar({
                         }
                     }
                 } catch (error) {
-                    console.warn('Gagal membaca skala zoom peta dari WASM:', error);
+                    console.warn('Failed to read skala zoom peta from WASM:', error);
                 }
             }
         };

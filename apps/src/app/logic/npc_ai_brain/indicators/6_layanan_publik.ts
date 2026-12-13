@@ -49,6 +49,7 @@ export function cekAlertLayananPublik(ctx: BrainContext): AlertCandidate[] {
     "layananPublik",
     KATEGORI.flatMap((k) => k.sektor.keys),
     "Fasilitas publik belum memenuhi kebutuhan penduduk",
+    { key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.publicFacilities" },
   );
   return c ? [c] : [];
 }

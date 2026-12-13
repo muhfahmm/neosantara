@@ -8,6 +8,7 @@ import KonfirmasiPeluncuranSerangan from "./konfirmasi_peluncuran_serangan";
 import KonfirmasiSerangModals from "@/app/page/navigasi_menu/2_navigasi_bawah/6_pertahanan/1_serang_negara/modals_menu/KonfirmasiSerangModals";
 import { areSameWarCountry, getWarCountryIdentity } from './warCountryIdentity';
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
+import { getLocalizedCountryName } from "@/app/logic/countryNameLogic";
 
 import { getArmadaPowerSummary } from "@/app/page/navigasi_menu/2_navigasi_bawah/6_pertahanan/4_armada/logic/armadaLogic";
 import { applyWarLossesToUserArmada } from './war_algoritm/battleEngine';
@@ -52,7 +53,7 @@ export default function SerangNegaraModal({
 	onPlayerAttackBlocked,
 	updatePlayerCountryDetail,
 }: SerangNegaraModalProps) {
-	const { t } = useLanguage();
+	const { t, language } = useLanguage();
 	const [isLaunchConfirmationOpen, setIsLaunchConfirmationOpen] = useState(false);
 	const [blockedAttackReason, setBlockedAttackReason] = useState<'pact' | 'self' | null>(null);
 	const attackFuelTripIdRef = useRef<string | null>(null);
@@ -122,7 +123,8 @@ export default function SerangNegaraModal({
 		(c) => c.country.toLowerCase().trim() === countryName.toLowerCase().trim()
 	);
 
-	const playerName = playerCountryDetail?.country || 'Afganistan';
+	const playerName = playerCountryDetail?.country || 'Afghanistan';
+	const localizedPlayerName = getLocalizedCountryName(playerName, language);
 	const playerIso = playerCountryDetail?.iso || getWarCountryIdentity(playerName);
 	const targetIso = targetData?.iso || getWarCountryIdentity(countryName);
 	const isSelfTarget = areSameWarCountry(playerName, countryName, playerIso, targetIso);
@@ -196,12 +198,12 @@ export default function SerangNegaraModal({
 					);
 				}
 			} catch (error) {
-				console.error("Gagal membaca konfigurasi pengerahan sebelum serangan.", error);
+				console.error("Failed to read the deployment configuration before the attack.", error);
 				return;
 			}
 		}
 		if (!committedDeploymentConfig) {
-			console.error("Serangan dibatalkan karena tidak ada pasukan yang dikerahkan.");
+			console.error("attack cancelled because No troops that deployed.");
 			return;
 		}
 		committedDeploymentConfig = Object.fromEntries(
@@ -210,7 +212,7 @@ export default function SerangNegaraModal({
 				.map(([key, percentage]) => [key, Math.min(100, Math.max(0, percentage))]),
 		);
 		if (Object.values(committedDeploymentConfig).every(value => value <= 0)) {
-			console.error("Serangan dibatalkan karena tidak ada pasukan yang dikerahkan.");
+			console.error("attack cancelled because No troops that deployed.");
 			return;
 		}
 
@@ -223,11 +225,11 @@ export default function SerangNegaraModal({
 			committedDeploymentConfig,
 		);
 		if (losses.length === 0) {
-			console.error("Serangan dibatalkan karena stok pasukan yang dipilih sudah habis.");
+			console.error("attack cancelled because troop stock that selected already depleted.");
 			return;
 		}
 		if (!updatePlayerCountryDetail) {
-			console.error("Serangan dibatalkan karena stok minyak tidak dapat disimpan.");
+			console.error("attack cancelled because oil stock cannot saved.");
 			return;
 		}
 		const fuelUpdatedDetail = consumeTravelFuel(updatedDetail, fuelCost, {
@@ -290,7 +292,7 @@ export default function SerangNegaraModal({
 	if (isLaunchConfirmationOpen) {
 		return (
 			<KonfirmasiPeluncuranSerangan
-				playerName={playerName}
+				playerName={localizedPlayerName}
 				playerIso={String(playerIso).toLowerCase()}
 				playerPower={playerPower}
 				targetName={countryName}

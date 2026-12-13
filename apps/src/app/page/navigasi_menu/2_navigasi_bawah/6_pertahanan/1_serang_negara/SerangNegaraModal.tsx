@@ -363,12 +363,12 @@ export default function SerangNegaraModal({
           );
         }
       } catch (error) {
-        console.error("Gagal membaca konfigurasi pengerahan sebelum serangan.", error);
+        console.error("Failed to read the deployment configuration before the attack.", error);
         return;
       }
     }
     if (!committedDeploymentConfig) {
-      console.error("Serangan dibatalkan karena tidak ada pasukan yang dikerahkan.");
+      console.error("attack cancelled because No troops that deployed.");
       return;
     }
     committedDeploymentConfig = Object.fromEntries(
@@ -377,7 +377,7 @@ export default function SerangNegaraModal({
         .map(([key, percentage]) => [key, Math.min(100, Math.max(0, percentage))]),
     );
     if (Object.values(committedDeploymentConfig).every(value => value <= 0)) {
-      console.error("Serangan dibatalkan karena tidak ada pasukan yang dikerahkan.");
+      console.error("attack cancelled because No troops that deployed.");
       return;
     }
 
@@ -390,7 +390,7 @@ export default function SerangNegaraModal({
       committedDeploymentConfig,
     );
     if (losses.length === 0) {
-      console.error("Serangan dibatalkan karena stok pasukan yang dipilih sudah habis.");
+      console.error("attack cancelled because troop stock that selected already depleted.");
       return;
     }
     let fuelUpdatedDetail = updatedDetail;

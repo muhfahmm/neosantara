@@ -12,6 +12,7 @@ import { applyProvinceTensionChange } from './ketegangan_provinsi';
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 
 interface MissionaryResult {
+  actionId: string;
   targetCountry: string;
   actionLabel: string;
   succeeded: boolean;
@@ -109,6 +110,7 @@ export default function ProvinsiActionGrid({
       const result = await selectedAction.onConfirm?.({
         targetCountry,
         occupyingCountry,
+        language,
         playerCountry: String(playerCountryDetail?.country || playerCountryDetail?.nama_negara || playerCountryDetail?.country_name || ''),
         playerReligion,
         updateTargetReligion,
@@ -145,16 +147,21 @@ export default function ProvinsiActionGrid({
         successChance = result.successChance;
       }
     } catch (error) {
+      console.error('[ProvinceAction] Action failed.', error);
       actionSucceeded = false;
-      actionMessage = error instanceof Error ? error.message : t('detail_negara_ai.province.actionFailedProcess');
+      actionMessage = t('detail_negara_ai.province.actionFailedProcess');
     }
     if (selectedAction.id === 'tugaskan_misionaris' || selectedAction.id === 'tanamkan_ideologi') {
       setMissionaryResult({
+        actionId: selectedAction.id,
         targetCountry,
         actionLabel: selectedAction.id === 'tanamkan_ideologi' ? t('detail_negara_ai.province.ideologyLabel') : t('detail_negara_ai.province.missionaryLabel'),
         succeeded: actionSucceeded,
         successChance: successChance ?? 75,
-        message: actionMessage || `${t(`detail_negara_ai.province.actionOptions.${selectedAction.id}.label`)} ${actionSucceeded ? t('detail_negara_ai.province.succeededLower') : t('detail_negara_ai.province.failedLower')}.`
+        message: actionMessage || t('detail_negara_ai.province.actionCompletionMessage', {
+          action: t(`detail_negara_ai.province.actionOptions.${selectedAction.id}.label`),
+          status: actionSucceeded ? t('detail_negara_ai.province.succeededLower') : t('detail_negara_ai.province.failedLower'),
+        })
       });
     }
     const detail: ProvinceActionEventDetail = {
@@ -272,7 +279,7 @@ export default function ProvinsiActionGrid({
         </NotebookModalWrapper>
       )}
 
-      {missionaryResult && (missionaryResult.actionLabel === 'Ideologi'
+      {missionaryResult && (missionaryResult.actionId === 'tanamkan_ideologi'
         ? (
           <IdeologyResultModal
             targetCountry={missionaryResult.targetCountry}

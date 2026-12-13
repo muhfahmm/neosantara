@@ -29,7 +29,9 @@ function kapasitasPerUnit(ctx: BrainContext, key: string): number {
 }
 
 export function cekAlertHunian(ctx: BrainContext): AlertCandidate[] {
-  const c = cekSkorTurun(ctx, "hunian", SEKTOR_PERUMAHAN.keys, "Kapasitas hunian tidak menampung seluruh penduduk");
+  const c = cekSkorTurun(ctx, "hunian", SEKTOR_PERUMAHAN.keys, "Kapasitas hunian tidak menampung seluruh penduduk", {
+    key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.housingCapacity",
+  });
   return c ? [c] : [];
 }
 

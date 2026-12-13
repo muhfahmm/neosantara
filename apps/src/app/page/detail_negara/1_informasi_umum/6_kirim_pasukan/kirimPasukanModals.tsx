@@ -61,7 +61,7 @@ export default function KirimPasukanModal({
 
 	const handleTroopSelectionConfirm = (deploymentConfig: Record<string, number>) => {
 		if (!travelFuelStatus.ok || fuelQuote.cost === null) {
-			console.error("Pengiriman pasukan perdamaian dibatalkan karena bahan bakar tidak mencukupi.");
+			console.error("Deployment peacekeeping troops cancelled because fuel insufficient.");
 			return;
 		}
 		if (!onConfirm(deploymentConfig, fuelQuote.cost)) return;

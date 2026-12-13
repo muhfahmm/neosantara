@@ -130,7 +130,7 @@ export function clearStoredAiNews(): void {
   try {
     sessionStorage.removeItem(AI_NEWS_STORAGE_KEY);
   } catch (err) {
-    console.warn("[AI News] Gagal menghapus daftar berita tersimpan:", err);
+    console.warn("[AI News] Failed to remove the saved news list:", err);
   }
 }
 

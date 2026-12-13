@@ -127,7 +127,7 @@ export function runNpcCountryBrain(
         allCandidates.push(...candidates);
       }
     } catch (err) {
-      console.warn(`[AI Brain] Error saat cek alert ${indikator.id} untuk ${negaraNama}:`, err);
+      console.warn(`[AI Brain] Error while Check alert ${indikator.id} for ${negaraNama}:`, err);
     }
   }
 
@@ -216,7 +216,7 @@ export function runNpcCountryBrain(
         result: hasil,
       });
     } catch (err) {
-      console.error(`[AI Brain] Error eksekusi otak ${alert.indikator} untuk ${negaraNama}:`, err);
+      console.error(`[AI Brain] Execution error otak ${alert.indikator} for ${negaraNama}:`, err);
     }
   }
 
@@ -232,7 +232,7 @@ export function runNpcCountryBrain(
       }
     }
   } catch (err) {
-    console.error(`[AI Brain] Error eksekusi event inbox untuk ${negaraNama}:`, err);
+    console.error(`[AI Brain] Execution error event inbox for ${negaraNama}:`, err);
   }
 
   // 6. BAGIAN 3: Eksekusi Pembangunan Sipil (14 Sektor, 4 Syarat, Queue Waktu Pembangunan)
@@ -240,7 +240,7 @@ export function runNpcCountryBrain(
   try {
     civilianDecision = prosesPembangunanSipil(ctx);
   } catch (err) {
-    console.error(`[AI Brain] Error eksekusi pembangunan sipil untuk ${negaraNama}:`, err);
+    console.error(`[AI Brain] Execution error pembangunan sipil for ${negaraNama}:`, err);
   }
 
   // 7. BAGIAN 4: Eksekusi Pembangunan & Rekrutmen Militer Cerdas
@@ -248,7 +248,7 @@ export function runNpcCountryBrain(
   try {
     militaryDecision = jalankanKeputusanMiliter(ctx);
   } catch (err) {
-    console.error(`[AI Brain] Error eksekusi militer untuk ${negaraNama}:`, err);
+    console.error(`[AI Brain] Execution error military for ${negaraNama}:`, err);
   }
 
   // 8. BAGIAN 5: Eksekusi Program Nuklir & Rudal ICBM Cerdas
@@ -256,7 +256,7 @@ export function runNpcCountryBrain(
   try {
     nuclearDecision = jalankanKeputusanNuklirAI(ctx);
   } catch (err) {
-    console.error(`[AI Brain] Error eksekusi nuklir untuk ${negaraNama}:`, err);
+    console.error(`[AI Brain] Execution error nuklir for ${negaraNama}:`, err);
   }
 
   // Re-read the final country snapshot so AI scores match what the dashboard renders.

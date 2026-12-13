@@ -132,7 +132,7 @@ export function resetSecurityCouncilElectionSession(): void {
     gameStateStorage.removeItem(SECURITY_COUNCIL_ELECTION_STATE_KEY);
     window.dispatchEvent(new CustomEvent("pbb_security_council_roster_updated"));
   } catch (error) {
-    console.error("Gagal mereset state pemilu Dewan Keamanan:", error);
+    console.error("failed reset state election Security Council:", error);
   }
 }
 
@@ -692,7 +692,7 @@ export function getStoredCouncilMembers(): SecurityCouncilMember[] {
     if (!raw) return fallbackMembers();
     return normalizeElectionState(JSON.parse(raw), gameDate).members;
   } catch (error) {
-    console.error("Gagal membaca roster Dewan Keamanan PBB:", error);
+    console.error("Failed to read roster UN Security Council:", error);
     return fallbackMembers();
   }
 }
@@ -735,7 +735,7 @@ export function markLimitedVetoUsed(countryIso: string, resolutionId: string): S
     saveElectionState(updated);
     return updated;
   } catch (error) {
-    console.error("Gagal menyimpan penggunaan hak veto anggota tidak tetap:", error);
+    console.error("Failed to save the non-permanent member veto usage:", error);
     return null;
   }
 }
@@ -804,7 +804,7 @@ export function expelCountryFromSecurityCouncil(countryNameOrIso: string): Secur
     });
     return removed;
   } catch (error) {
-    console.error("Gagal mencopot anggota tidak tetap Dewan Keamanan:", error);
+    console.error("Failed to remove the non-permanent Security Council member:", error);
     return null;
   }
 }
@@ -1132,7 +1132,7 @@ export function readStoredElectionState(): SecurityCouncilElectionState | null {
       ? normalizeElectionState(parsed, getCurrentGameDate())
       : null;
   } catch (error) {
-    console.error("Gagal membaca state pemilu Dewan Keamanan:", error);
+    console.error("Failed to read the Security Council election state:", error);
     return null;
   }
 }
@@ -1146,7 +1146,7 @@ export function persistElectionState(state: SecurityCouncilElectionState): void 
     gameStateStorage.setItem(SECURITY_COUNCIL_ELECTION_STATE_KEY, serialized);
     window.dispatchEvent(new CustomEvent("pbb_security_council_election_updated"));
   } catch (error) {
-    console.error("Gagal menyimpan state pemilu Dewan Keamanan:", error);
+    console.error("Failed to save the Security Council election state:", error);
   }
 }
 

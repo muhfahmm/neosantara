@@ -70,6 +70,45 @@ const normalizeAlliancePartner = (value: unknown) => String(value || '')
   .replace(/[^a-z0-9]/g, '');
 const EMPTY_COUNTRY_RELATION_LIST: never[] = [];
 const COUNTRY_SUMMARY_FONT_SIZE = 'text-[8px] lg:text-[9px] xl:text-[11px]';
+const IDEOLOGY_TRANSLATION_KEYS: Record<string, string> = {
+  demokrasi: 'nav_sosial_budaya_ideologi.ideologies.demokrasi',
+  monarki: 'nav_sosial_budaya_ideologi.ideologies.monarki',
+  kapitalisme: 'nav_sosial_budaya_ideologi.ideologies.kapitalisme',
+  sosialisme: 'nav_sosial_budaya_ideologi.ideologies.sosialisme',
+  komunisme: 'nav_sosial_budaya_ideologi.ideologies.komunisme',
+  nasionalisme: 'nav_sosial_budaya_ideologi.ideologies.nasionalisme',
+  konservatisme: 'nav_sosial_budaya_ideologi.ideologies.konservatisme',
+  liberalisme: 'nav_sosial_budaya_ideologi.ideologies.liberalisme',
+  otoritarianisme: 'nav_sosial_budaya_ideologi.ideologies.otoritarianisme',
+};
+const RELIGION_TRANSLATION_KEYS: Record<string, string> = {
+  islam: 'nav_sosial_budaya_agama.religions.islam',
+  katolik: 'nav_sosial_budaya_agama.religions.katolik',
+  protestan: 'nav_sosial_budaya_agama.religions.protestan',
+  kristen_ortodoks: 'nav_sosial_budaya_agama.religions.kristen_ortodoks',
+  hindu: 'nav_sosial_budaya_agama.religions.hindu',
+  buddha: 'nav_sosial_budaya_agama.religions.buddha',
+  yahudi: 'nav_sosial_budaya_agama.religions.yahudi',
+  shinto: 'nav_sosial_budaya_agama.religions.shinto',
+  ateisme: 'nav_sosial_budaya_agama.religions.ateisme',
+};
+
+function getLocalizedCultureName(
+  value: unknown,
+  translationKeys: Record<string, string>,
+  language: string,
+  t: (key: string) => string,
+): string {
+  if (typeof value !== 'string' || !value.trim()) return t('detail_negara_ai.unavailable');
+  const id = value.trim()
+    .toLocaleLowerCase(language)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '');
+  const key = translationKeys[id];
+  return key ? t(key) : t('detail_negara_ai.unavailable');
+}
 
 interface AnnexationInfo {
   attackerCountry?: string;
@@ -142,7 +181,7 @@ export function CountryDetailModal({
   initialDevelopingBuildingKey,
   initialDevelopingTab,
 }: CountryDetailModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   // State untuk menu tab
   const [activeTab, setActiveTab] = useState<"informasi" | "geopolitik" | "militer" | "developing_ai_building">("informasi");
   const [annexationRevision, setAnnexationRevision] = useState(0);
@@ -784,6 +823,16 @@ export function CountryDetailModal({
     const savedTension = Number(provinceEntry?.[1]);
     return Number.isFinite(savedTension) ? Math.min(100, Math.max(0, savedTension)) : 25;
   })();
+  const formatReferendumDate = (dateString?: string) => {
+    if (!dateString) return t('detail_negara_ai.unavailable');
+    const [year, month, day] = dateString.slice(0, 10).split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+    if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day) ||
+      date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+      return t('detail_negara_ai.unavailable');
+    }
+    return new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(date);
+  };
   const provinceReferendum = (() => {
     const referendums = countryDetail?.provinceReferendums;
     if (!referendums || typeof referendums !== 'object') return null;
@@ -956,7 +1005,7 @@ export function CountryDetailModal({
                 )}
                 {isPlayerOccupiedProvince && provinceReferendum?.status === 'pending' && (
                   <span className={`${COUNTRY_SUMMARY_FONT_SIZE} font-bold normal-case text-amber-300`}>
-                    {t('detail_negara_ai.referendumPending', { date: provinceReferendum.votingEndsAt || '' })}
+                    {t('detail_negara_ai.referendumPending', { date: formatReferendumDate(provinceReferendum.votingEndsAt) })}
                   </span>
                 )}
                 {isPlayerOccupiedProvince && provinceReferendum?.status === 'failed' && (
@@ -989,7 +1038,7 @@ export function CountryDetailModal({
                 <span className={`${COUNTRY_SUMMARY_FONT_SIZE} font-black text-root-accent/60 uppercase tracking-wider`}>{t('detail_negara_ai.ideology')}</span>
                 <span className={`${COUNTRY_SUMMARY_FONT_SIZE} font-bold text-root-accent uppercase`}>
                   {headerDetailData?.ideology
-                    ? headerDetailData.ideology
+                    ? getLocalizedCultureName(headerDetailData.ideology, IDEOLOGY_TRANSLATION_KEYS, language, t)
                     : isLoadingDetail
                       ? <span className="inline-block w-20 h-3 bg-root-accent/20 animate-pulse rounded" />
                       : '-'
@@ -1007,7 +1056,7 @@ export function CountryDetailModal({
                 <span className={`${COUNTRY_SUMMARY_FONT_SIZE} font-black text-root-accent/60 uppercase tracking-wider`}>{t('detail_negara_ai.religion')}</span>
                 <span className={`${COUNTRY_SUMMARY_FONT_SIZE} font-bold text-root-accent uppercase`}>
                   {headerDetailData?.religion
-                    ? headerDetailData.religion
+                    ? getLocalizedCultureName(headerDetailData.religion, RELIGION_TRANSLATION_KEYS, language, t)
                     : isLoadingDetail
                       ? <span className="inline-block w-16 h-3 bg-root-accent/20 animate-pulse rounded" />
                       : '-'

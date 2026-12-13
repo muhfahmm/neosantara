@@ -57,7 +57,11 @@
       "batu_bara": "Tambang Batu Bara",
       "minyak_bumi": "Sumur Minyak Bumi",
       "gas_alam": "Sumur Gas Alam",
-      "garam": "Tambang Garam"
+      "garam": "Tambang Garam",
+      "kejaksaan_court": "Kejaksaan & Peradilan",
+      "markas_besar_polri": "Markas Besar Polri",
+      "pusat_forensik": "Pusat Forensik",
+      "network_cctv": "Jaringan CCTV"
     }
   },
   "powerBalance": "Neraca Daya",

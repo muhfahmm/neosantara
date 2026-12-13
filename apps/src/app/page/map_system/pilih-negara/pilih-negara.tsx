@@ -197,7 +197,7 @@ export default function PilihNegaraPage() {
         sessionStorage.removeItem('perang_nuklir_detail_open');
       } catch (e) {
         if (process.env.NODE_ENV !== 'production') {
-          console.warn('[pilih-negara] Gagal membersihkan storage simulasi nuklir:', e);
+          console.warn('[pilih-country] Failed to clear storage simulasi nuklir:', e);
         }
       }
     }
@@ -650,7 +650,7 @@ export default function PilihNegaraPage() {
                     window.sessionStorage.removeItem('icbm_detail_open');
                     window.sessionStorage.removeItem('perang_nuklir_detail_open');
                     void clearPendingGameSave().catch(error => {
-                      console.error('Gagal membersihkan save sementara:', error);
+                      console.error('Failed to clear save sementara:', error);
                     });
                     gameStateStorage.setItem('player_diamonds', '500');
                     gameStateStorage.setItem('presiden_simulator_new_game', '1');
@@ -935,7 +935,7 @@ export default function PilihNegaraPage() {
                 window.sessionStorage.removeItem('icbm_detail_open');
                 window.sessionStorage.removeItem('perang_nuklir_detail_open');
                 void clearPendingGameSave().catch(error => {
-                  console.error('Gagal membersihkan save sementara:', error);
+                  console.error('Failed to clear save sementara:', error);
                 });
                 gameStateStorage.setItem('player_diamonds', '500');
                 gameStateStorage.setItem('presiden_simulator_new_game', '1');

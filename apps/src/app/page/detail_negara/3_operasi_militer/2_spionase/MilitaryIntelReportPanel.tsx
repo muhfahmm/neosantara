@@ -59,11 +59,11 @@ export default function MilitaryIntelReportPanel({
                       key={unit.unitKey}
                       className="flex items-center justify-between gap-3 text-[10px] text-root-text"
                     >
-                      <span className="truncate">
-                        {t(`navigation_defense_attack.units.${unit.unitKey}`) === `navigation_defense_attack.units.${unit.unitKey}`
-                          ? unit.unitKey.replace(/_/g, ' ')
-                          : t(`navigation_defense_attack.units.${unit.unitKey}`)}
-                      </span>
+                      <span className="truncate">{(() => {
+                        const key = `navigation_defense_attack.units.${unit.unitKey}`;
+                        const translated = t(key);
+                        return translated === key ? t("game.warResultModal.unknownUnit") : translated;
+                      })()}</span>
                       <span className="shrink-0 font-mono">
                         {tr('unitsAndPower', {
                           units: formatNumber(unit.quantity),

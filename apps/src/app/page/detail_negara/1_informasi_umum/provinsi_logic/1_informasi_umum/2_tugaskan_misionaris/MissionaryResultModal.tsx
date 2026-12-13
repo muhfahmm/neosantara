@@ -53,7 +53,7 @@ export default function MissionaryResultModal({
             {actionLabel} {succeeded ? t('detail_negara_ai.province.succeeded') : t('detail_negara_ai.province.failed')}
           </h3>
           <p className="mb-4 text-sm text-[#B7D5CD]">
-            {t('detail_negara_ai.province.actionResultFor')} {actionLabel.toLowerCase()} {t('detail_negara_ai.province.for')} <strong>{targetCountry}</strong>.
+            {t('detail_negara_ai.province.actionResultSummary', { action: actionLabel, country: targetCountry })}
           </p>
           <div className="mb-5 rounded-xl border border-white/10 bg-black/20 p-4">
             <p className="text-xs font-bold uppercase tracking-wider text-[#B7D5CD]">{t('detail_negara_ai.province.successChance')}</p>

@@ -223,6 +223,8 @@ import { generatePlayerSpionaseResultNotification, generateSpionaseNotification 
 import { collectSpionaseMilitaryIntel } from '../detail_negara/3_operasi_militer/2_spionase/logic/spionaseMiliterLogic';
 import { collectSpionaseEconomicIntel } from '../detail_negara/3_operasi_militer/2_spionase/logic/spionaseEkonomiLogic';
 import { generatePlayerSabotaseResultNotification, generateSabotaseNotification } from '../detail_negara/3_operasi_militer/3_sabotase/logic/sabotaseLogic';
+import { normalizeSpionaseTargetId } from '../detail_negara/3_operasi_militer/2_spionase/spionaseTargetOptions';
+import { normalizeSabotaseTargetId } from '../detail_negara/3_operasi_militer/3_sabotase/sabotaseTargetOptions';
 import { applySabotaseMiliterToTarget } from '../detail_negara/3_operasi_militer/3_sabotase/logic/sabotaseMiliterLogic';
 import { applySabotaseInfrastrukturToTarget, calculateSabotaseInfrastructureDamage } from '../detail_negara/3_operasi_militer/3_sabotase/logic/sabotaseInfrastrukturLogic';
 import { applySabotaseProduksiPanganToTarget } from '../detail_negara/3_operasi_militer/3_sabotase/logic/sabotaseProduksiPanganLogic';
@@ -1402,6 +1404,27 @@ function TimeControllerPortal({
     return isMounted ? createPortal(children, document.body) : children;
 }
 
+function formatWarLossSummary(
+    losses: ReadonlyArray<{ unitKey: string; quantity: number }>,
+    translate: (key: string, params?: Record<string, string | number>) => string,
+    locale: string,
+): string {
+    if (losses.length === 0) return translate('game.warResultModal.noLosses');
+
+    return losses.map(({ unitKey, quantity }) => {
+        const normalizedUnitKey = unitKey === 'pasukan_infanteri' ? 'barak' : unitKey;
+        const translationKey = `navigation_defense_attack.units.${normalizedUnitKey}`;
+        const translatedUnit = translate(translationKey);
+        const unitName = translatedUnit === translationKey
+            ? translate('game.warResultModal.unknownUnit')
+            : translatedUnit;
+        return translate('navigation_defense_attack.warResult.lossEntry', {
+            quantity: quantity.toLocaleString(locale, { maximumFractionDigits: 2 }),
+            unit: unitName,
+        });
+    }).join(', ');
+}
+
 export default function MapPage() {
     const { t, language } = useLanguage();
     const router = useRouter();
@@ -1773,7 +1796,7 @@ export default function MapPage() {
             countryDetail.sector_nationalization,
             countryDetail.nationalization_diplomacy_month_counter
         ).catch((error) => {
-            console.error('Gagal memperbarui dampak hubungan nasionalisasi:', error);
+            console.error('failed memperbarui effect relations nasionalisasi:', error);
         });
     }, [
         selectedCountry?.country,
@@ -2167,7 +2190,7 @@ export default function MapPage() {
                 wasmModuleRef.current.set_selected_country_on_map(iso, true);
                 isMapFocusedRef.current = true;
             } catch (err) {
-                console.error("Gagal melakukan zoom/pan ke negara player:", err);
+                console.error("Failed to zoom or pan to the player country:", err);
             }
         } else if (iso) {
             // Fallback jika wasmModuleRef belum terikat langsung
@@ -2177,7 +2200,7 @@ export default function MapPage() {
                     mod.set_selected_country_on_map(iso, true);
                     isMapFocusedRef.current = true;
                 } catch (err) {
-                    console.error("Gagal melakukan zoom/pan ke negara player via global wasm:", err);
+                    console.error("Failed to zoom or pan to the player country via global WASM:", err);
                 }
             }
         }
@@ -3242,7 +3265,7 @@ export default function MapPage() {
                 const armySource = hasCommittedTroops && detail.committedArmySnapshot
                     ? detail.committedArmySnapshot
                     : countryDetail;
-                if (!armySource) return '';
+                if (!armySource) return;
 
                 const reportedRatio = Number(detail.attackerLossRatio);
                 const lossRatio = hasCommittedTroops && Number.isFinite(reportedRatio)
@@ -3254,7 +3277,7 @@ export default function MapPage() {
                     !Array.isArray(detail.deployedUnitsConfig)
                     ? detail.deployedUnitsConfig as Record<string, number>
                     : undefined;
-                const { updatedDetail: detailAfterBattle, lossSummaryText, losses } = applyWarLossesToUserArmada(
+                const { updatedDetail: detailAfterBattle, losses } = applyWarLossesToUserArmada(
                     armySource,
                     lossRatio,
                     hasCommittedTroops ? false : randomizeLosses,
@@ -3264,7 +3287,6 @@ export default function MapPage() {
                     attackerLosses = losses;
                 }
                 setCountryDetail(detailAfterBattle);
-                return lossSummaryText;
             };
 
             if (actionType === 'aneksasi') {
@@ -3312,8 +3334,7 @@ export default function MapPage() {
                 }
 
                 // 1. Potong armada penyerang pemain sebesar 25% (kemenangan perang)
-                let userLossText = '';
-                userLossText = applyAttackerArmyLosses(0.25, true);
+                applyAttackerArmyLosses(0.25, true);
 
                 // Pastikan jika attackerLosses masih kosong (misal belum terisi dari snapshot/slider), selalu sediakan kerugian armada
                 if (attackerLosses.length === 0) {
@@ -3435,7 +3456,7 @@ export default function MapPage() {
                                     };
                                 }
                             } catch (e) {
-                                console.error(`Gagal mengambil data ${cName} untuk aneksasi:`, e);
+                                console.error(`Failed to fetch data ${cName} for aneksasi:`, e);
                             }
                         })
                     );
@@ -3560,8 +3581,11 @@ export default function MapPage() {
                 const lossPercent = detail.troopsCommitted === true && Number.isFinite(Number(detail.attackerLossRatio))
                     ? Math.round(Number(detail.attackerLossRatio) * 100)
                     : 25;
-                const lossNote = (userLossText && userLossText !== 'Tidak ada kerugian unit')
-                    ? t('side_inbox.dynamicNotifications.conquest.lossNote', { percent: lossPercent, losses: userLossText })
+                const lossNote = attackerLosses.length > 0
+                    ? t('side_inbox.dynamicNotifications.conquest.lossNote', {
+                        percent: lossPercent,
+                        losses: formatWarLossSummary(attackerLosses, t, language),
+                    })
                     : '';
                 const titleKey = isPbbCoalition
                     ? 'side_inbox.dynamicNotifications.conquest.pbbTitle'
@@ -3654,6 +3678,7 @@ export default function MapPage() {
                     troopsCommitted: detail.troopsCommitted,
                     attackerLossRatio: detail.attackerLossRatio,
                     deployedUnitsConfig: detail.deployedUnitsConfig,
+                    language,
                 });
                 if (lootResult.updatedAttackerDetail !== undefined) {
                     setCountryDetail(lootResult.updatedAttackerDetail);
@@ -3708,7 +3733,7 @@ export default function MapPage() {
                     ? Math.min(1, Math.max(0, Number(detail.attackerLossRatio)))
                     : fallbackLossRate;
                 const lossPctStr = `${Math.round(lossRate * 100)}%`;
-                const lossSummaryText = applyAttackerArmyLosses(fallbackLossRate, isVictoryRetreat);
+                applyAttackerArmyLosses(fallbackLossRate, isVictoryRetreat);
 
                 if (attackerLosses.length === 0) {
                     const fallbackArmySource = detail.committedArmySnapshot || countryDetail;
@@ -3720,7 +3745,8 @@ export default function MapPage() {
                     }
                 }
 
-                if (lossSummaryText && lossSummaryText !== 'Tidak ada kerugian unit') {
+                if (attackerLosses.length > 0) {
+                    const lossSummaryText = formatWarLossSummary(attackerLosses, t, language);
                     setNotifications(prev => [{
                         id: `notif-war-losses-${Date.now()}`,
                         title: t('game.warOutcomes.armyLossTitle', { lossRate: lossPctStr }),
@@ -4035,7 +4061,7 @@ export default function MapPage() {
                     if (setCountryDetail) {
                         setCountryDetail((prev: any) => {
                             if (!prev) return prev;
-                            const { updatedDetail, lossSummaryText, losses } = applyWarLossesToUserArmada(prev, 0.15);
+                            const { updatedDetail, losses } = applyWarLossesToUserArmada(prev, 0.15);
                             userLosses = losses;
                             return updatedDetail;
                         });
@@ -5952,24 +5978,43 @@ export default function MapPage() {
             let losses: Awaited<ReturnType<typeof applySabotaseMiliterToTarget>> = [];
             let militaryReport: Awaited<ReturnType<typeof collectSpionaseMilitaryIntel>> = null;
             let economicReport: Awaited<ReturnType<typeof collectSpionaseEconomicIntel>> = null;
-            const operationTarget = typeof detail.operationTarget === 'string'
+            const rawOperationTarget = typeof detail.operationTarget === 'string'
                 ? detail.operationTarget
                 : undefined;
-            const isMilitaryTarget = !operationTarget ||
-                operationTarget.toLowerCase().includes('militer') ||
-                operationTarget.toLowerCase().includes('pabrik');
-            const normalizedOperationTarget = operationTarget?.toLowerCase() || '';
-            const isInfrastructureTarget = normalizedOperationTarget.includes('listrik') ||
-                normalizedOperationTarget.includes('energi') ||
-                normalizedOperationTarget.includes('infrastruktur');
-            const isFoodProductionTarget = normalizedOperationTarget.includes('pangan') ||
-                normalizedOperationTarget.includes('sembako') ||
-                normalizedOperationTarget.includes('rantai_pasok');
-            const isManufacturingTarget = normalizedOperationTarget.includes('manufaktur');
-            const isMilitaryIntelTarget = normalizedOperationTarget.includes('militer') ||
-                normalizedOperationTarget.includes('pertahanan');
-            const isEconomicIntelTarget = normalizedOperationTarget.includes('ekonomi') ||
-                normalizedOperationTarget.includes('anggaran');
+            const operationTarget = detail.kind === 'spionase'
+                ? normalizeSpionaseTargetId(rawOperationTarget)
+                : normalizeSabotaseTargetId(rawOperationTarget);
+            const normalizedOperationTarget = (operationTarget ?? rawOperationTarget ?? '').toLowerCase();
+            const isMilitaryTarget = !rawOperationTarget ||
+                operationTarget === 'pabrik_militer' ||
+                (!operationTarget && (
+                    normalizedOperationTarget.includes('militer') ||
+                    normalizedOperationTarget.includes('pabrik')
+                ));
+            const isInfrastructureTarget = operationTarget === 'infrastruktur_energi' ||
+                (!operationTarget && (
+                    normalizedOperationTarget.includes('listrik') ||
+                    normalizedOperationTarget.includes('energi') ||
+                    normalizedOperationTarget.includes('infrastruktur')
+                ));
+            const isFoodProductionTarget = operationTarget === 'rantai_pasok' ||
+                (!operationTarget && (
+                    normalizedOperationTarget.includes('pangan') ||
+                    normalizedOperationTarget.includes('sembako') ||
+                    normalizedOperationTarget.includes('rantai_pasok')
+                ));
+            const isManufacturingTarget = operationTarget === 'manufaktur' ||
+                (!operationTarget && normalizedOperationTarget.includes('manufaktur'));
+            const isMilitaryIntelTarget = operationTarget === 'militer' ||
+                (!operationTarget && (
+                    normalizedOperationTarget.includes('militer') ||
+                    normalizedOperationTarget.includes('pertahanan')
+                ));
+            const isEconomicIntelTarget = operationTarget === 'ekonomi' ||
+                (!operationTarget && (
+                    normalizedOperationTarget.includes('ekonomi') ||
+                    normalizedOperationTarget.includes('anggaran')
+                ));
 
             if (
                 detail.kind === 'sabotase' &&
@@ -5986,7 +6031,7 @@ export default function MapPage() {
                                 : await applySabotaseMiliterToTarget(detail.targetCountry);
                     operationSucceeded = losses.length > 0;
                 } catch (error) {
-                    console.error('[Sabotase] Gagal menerapkan efek operasi saat tiba.', error);
+                    console.error('[Sabotase] Failed to apply the operation effect on arrival.', error);
                     operationSucceeded = false;
                 }
             }
@@ -5996,7 +6041,7 @@ export default function MapPage() {
                     militaryReport = await collectSpionaseMilitaryIntel(detail.targetCountry);
                     operationSucceeded = militaryReport !== null;
                 } catch (error) {
-                    console.error('[SpionaseMiliter] Gagal mengumpulkan laporan saat operasi tiba.', error);
+                    console.error('[SpionaseMiliter] Failed to collect the report when the operation arrived.', error);
                     operationSucceeded = false;
                 }
             }
@@ -6006,7 +6051,7 @@ export default function MapPage() {
                     economicReport = await collectSpionaseEconomicIntel(detail.targetCountry);
                     operationSucceeded = economicReport !== null;
                 } catch (error) {
-                    console.error('[SpionaseEkonomi] Gagal mengumpulkan laporan saat operasi tiba.', error);
+                    console.error('[SpionaseEkonomi] Failed to collect the report when the operation arrived.', error);
                     operationSucceeded = false;
                 }
             }
@@ -8199,7 +8244,8 @@ export default function MapPage() {
                         deficitMW,
                         deficitPct,
                         deficitStep,
-                        currentDateStr
+                        currentDateStr,
+                        language
                     ));
                     currentListrikStep = deficitStep;
                 }
@@ -8738,7 +8784,7 @@ export default function MapPage() {
                         throw new Error(`HTTP ${response.status}`);
                     }
                 }).catch(error => {
-                    console.error('Gagal mengirim log timing pergantian tanggal ke terminal server:', error);
+                    console.error('Failed to send the date-change timing log to the server terminal:', error);
                 });
             });
         });
@@ -8962,7 +9008,7 @@ export default function MapPage() {
                         sessionStorage.removeItem('icbm_detail_open');
                         sessionStorage.removeItem('perang_nuklir_detail_open');
                         void clearPendingGameSave().catch(error => {
-                            console.error('Gagal membersihkan save sementara:', error);
+                            console.error('Failed to clear save sementara:', error);
                         });
                     } catch (e) { }
                     clearActiveNpcCountrySimulationState();
@@ -9039,7 +9085,7 @@ export default function MapPage() {
         try {
             gameStateStorage.setItem(religionCacheKey(countrySlug), religion);
         } catch (error) {
-            console.error('Gagal menyimpan cache agama negara:', error);
+            console.error('Failed to save cache agama country:', error);
         }
     };
 
@@ -9360,7 +9406,7 @@ export default function MapPage() {
                         )?.[1];
 
                         if (!relPath) {
-                            console.error(`Jalur profil ${chosen.country} tidak ditemukan; agama dari database tidak dapat dimuat.`);
+                            console.error(`Jalur profil ${chosen.country} not found; agama from database cannot dimuat.`);
                         } else {
                             try {
                                 const response = await fetch(`/api/country-data?path=${encodeURIComponent(relPath)}`);
@@ -9382,7 +9428,7 @@ export default function MapPage() {
                                     cacheDatabaseReligion(databaseSlug, databaseReligion);
                                 }
                             } catch (error) {
-                                console.error(`Gagal memuat agama ${chosen.country} dari database:`, error);
+                                console.error(`Failed to load agama ${chosen.country} from database:`, error);
                             }
                         }
 
@@ -9391,7 +9437,7 @@ export default function MapPage() {
                         try {
                             cachedReligion = gameStateStorage.getItem(religionCacheKey(cacheSlug)) || '';
                         } catch (error) {
-                            console.error('Gagal membaca cache agama negara:', error);
+                            console.error('Failed to read cache agama country:', error);
                         }
 
                         const restoredDetail: any = {
@@ -9654,7 +9700,7 @@ export default function MapPage() {
                             await clearActiveGameSessionSnapshot();
                         }
                     } catch (error) {
-                        console.error('Gagal memulihkan data save:', error);
+                        console.error('Failed to restore data save:', error);
                     }
                 })();
                 return;
@@ -9739,7 +9785,7 @@ export default function MapPage() {
                 );
                 electionStateSource = initialElectionState;
             } catch (storageError) {
-                console.error("Gagal menginisialisasi jadwal pemilihan Dewan Keamanan:", storageError);
+                console.error("Failed to initialize the Security Council election schedule:", storageError);
             }
         }
 
@@ -9758,7 +9804,7 @@ export default function MapPage() {
                         );
                     }
                 } catch (storageError) {
-                    console.error("Gagal menyinkronkan state default Dewan Keamanan:", storageError);
+                    console.error("Failed to sync the default Security Council state:", storageError);
                 }
                 setCountryDetail((previous: Record<string, unknown> | null) => previous
                     ? { ...previous, pbbSecurityCouncilElection: electionState }
@@ -9802,7 +9848,7 @@ export default function MapPage() {
                             if (electionCountries.length !== 193 || profiledVoters !== 193) {
                                 const warningId = `pbb-security-election-data-${electionYear}`;
                                 console.error(
-                                    `Pemilihan DK PBB ${electionYear} tidak dapat dijadwalkan: ${profiledVoters}/193 profil anggota tersedia.`
+                                    `Pemilihan DK PBB ${electionYear} could not be scheduled: ${profiledVoters}/193 member profiles are available.`
                                 );
                                 setNotifications(previous => previous.some(notification => notification.id === warningId)
                                     ? previous
@@ -9856,7 +9902,7 @@ export default function MapPage() {
                                     JSON.stringify(result.state)
                                 );
                             } catch (storageError) {
-                                console.error("Gagal menyimpan jadwal pemilihan Dewan Keamanan:", storageError);
+                                console.error("Failed to save the Security Council election schedule:", storageError);
                                 return;
                             }
                             setCountryDetail((previous: Record<string, unknown> | null) => previous
@@ -9872,7 +9918,7 @@ export default function MapPage() {
                             window.dispatchEvent(new CustomEvent("pbb_security_council_election_roster_updated"));
                         })
                         .catch(error => {
-                            console.error("Gagal memproses jadwal pemilihan Dewan Keamanan PBB:", error);
+                            console.error("Failed to process the UN Security Council election schedule:", error);
                             const warningId = `pbb-security-election-load-${electionYear}`;
                             setNotifications(previous => previous.some(notification => notification.id === warningId)
                                 ? previous
@@ -14588,7 +14634,7 @@ export default function MapPage() {
                                     const aidDeploymentConfig =
                                         activeWarAnimation.militaryAidDeploymentConfig ||
                                         activeWarAnimation.deployedUnitsConfig;
-                                    const { updatedDetail: updatedAidDetail, lossSummaryText, losses } =
+                                    const { updatedDetail: updatedAidDetail, losses } =
                                         applyWarLossesToUserArmada(
                                             aidArmySnapshot,
                                             aidLossRatio,
@@ -14596,6 +14642,7 @@ export default function MapPage() {
                                             aidDeploymentConfig,
                                         );
                                     setCountryDetail(updatedAidDetail);
+                                    const lossSummaryText = formatWarLossSummary(losses, t, language);
                                     setResultModal({
                                         isOpen: true,
                                         title: result === 'win'
@@ -14635,7 +14682,8 @@ export default function MapPage() {
                                     const defenderLossRatio = typeof targetLossRatio === 'number' && Number.isFinite(targetLossRatio)
                                         ? Math.min(1, Math.max(0, targetLossRatio))
                                         : 0.75;
-                                    const { updatedDetail: detailAfterLoss, lossSummaryText, losses } = applyWarLossesToUserArmada(countryDetail, defenderLossRatio);
+                                    const { updatedDetail: detailAfterLoss, losses } = applyWarLossesToUserArmada(countryDetail, defenderLossRatio);
+                                    const lossSummaryText = formatWarLossSummary(losses, t, language);
                                     const targetCity = resolveWarTargetCity(
                                         activeWarAnimation.target,
                                         activeWarAnimation.targetCityId,
@@ -14724,8 +14772,9 @@ export default function MapPage() {
                                     const defenderLossRatio = typeof targetLossRatio === 'number' && Number.isFinite(targetLossRatio)
                                         ? Math.min(1, Math.max(0, targetLossRatio))
                                         : 0.25;
-                                    const { updatedDetail: detailAfterWin, lossSummaryText, losses } = applyWarLossesToUserArmada(countryDetail, defenderLossRatio, true);
+                                    const { updatedDetail: detailAfterWin, losses } = applyWarLossesToUserArmada(countryDetail, defenderLossRatio, true);
                                     setCountryDetail(detailAfterWin);
+                                    const lossSummaryText = formatWarLossSummary(losses, t, language);
 
                                     setNotifications((prev: any[]) => [
                                         {

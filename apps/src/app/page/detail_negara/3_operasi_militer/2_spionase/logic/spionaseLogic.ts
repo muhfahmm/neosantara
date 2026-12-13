@@ -3,6 +3,7 @@ import type { NotificationMessage } from '@/app/page/menus/inbox/logic/1_notifik
 import type { SpionaseEconomicIntelReport } from './spionaseEkonomiLogic';
 import type { SpionaseMilitaryIntelReport } from './spionaseMiliterLogic';
 import { createInboxNotificationText, getDefaultInboxText } from '@/app/page/menus/inbox/logic/notificationMessage';
+import { normalizeSpionaseTargetId } from '../spionaseTargetOptions';
 
 export interface SpionaseOperationResult {
   operation: 'spionase';
@@ -104,16 +105,13 @@ export function generatePlayerSpionaseResultNotification(
 ): SpionaseNotification {
   const textPrefix = 'side_inbox.dynamicNotifications.espionage';
   const defaultTargetKey = `${textPrefix}.targets.default`;
-  const targetKey = operationTarget === 'Intelijen Militer & Pertahanan'
+  const operationTargetId = normalizeSpionaseTargetId(operationTarget);
+  const targetKey = operationTargetId === 'militer'
     ? `${textPrefix}.targets.military`
-    : operationTarget === 'Intelijen Ekonomi & Anggaran'
+    : operationTargetId === 'ekonomi'
       ? `${textPrefix}.targets.economy`
-      : operationTarget
-        ? undefined
-        : defaultTargetKey;
-  const targetLabel = targetKey
-    ? getDefaultInboxText(targetKey)
-    : operationTarget ?? getDefaultInboxText(defaultTargetKey);
+      : defaultTargetKey;
+  const targetLabel = getDefaultInboxText(targetKey);
   const titleKey = `${textPrefix}.${succeeded ? 'offensiveSuccessTitle' : 'offensiveFailureTitle'}`;
   const messageKey = !succeeded
     ? `${textPrefix}.offensiveFailureMessage`
@@ -146,7 +144,7 @@ export function generatePlayerSpionaseResultNotification(
     budget: messageParams.budget,
     dailyTax: messageParams.dailyTax,
   };
-  const messageParamKeys: Record<string, string> = targetKey ? { target: targetKey } : {};
+  const messageParamKeys: Record<string, string> = { target: targetKey };
   const senderKey = `${textPrefix}.offensiveSender`;
 
   return {
@@ -169,7 +167,7 @@ export function generatePlayerSpionaseResultNotification(
     isHandled: true,
     isOffensive: true,
     operationResult: succeeded ? 'success' : 'failed',
-    operationTarget: targetLabel,
+    operationTarget: operationTargetId,
     ...(militaryReport ? { militaryReport } : {}),
     ...(economicReport ? { economicReport } : {}),
     effectText: getDefaultInboxText(effectTextKey, effectTextParams),

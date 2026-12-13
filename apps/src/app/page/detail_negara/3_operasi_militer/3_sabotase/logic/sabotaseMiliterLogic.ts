@@ -72,16 +72,16 @@ export async function applySabotaseMiliterToTarget(
         if (res.ok) {
           targetDetail = applyNpcCountrySimulationState(await res.json());
         } else {
-          console.error(`[SabotaseMiliter] Gagal memuat detail negara target (${res.status}).`);
+          console.error(`[SabotageMilitary] Failed to load target country details (${res.status}).`);
         }
       } catch (error) {
-        console.error('[SabotaseMiliter] Gagal memuat detail negara target.', error);
+        console.error('[SabotageMilitary] Failed to load target country details.', error);
       }
     }
   }
 
   if (!targetDetail) {
-    console.error('[SabotaseMiliter] Detail negara target tidak ditemukan.', {
+    console.error('[SabotageMilitary] Target country details were not found.', {
       targetCountryName,
     });
     return [];
@@ -95,7 +95,7 @@ export async function applySabotaseMiliterToTarget(
 
   const { equipment: updatedEquipment, losses } = applySabotageLosses(equipment);
   if (losses.length === 0) {
-    console.warn('[SabotaseMiliter] Tidak ada alutsista yang dapat disabotase.', {
+    console.warn('[SabotageMilitary] No military equipment is available for sabotage.', {
       targetCountryName,
     });
     return [];
@@ -146,7 +146,7 @@ export async function applySabotaseMiliterToTarget(
   const previousStrength = getArmadaPowerSummary(targetDetail).totals.totalPower;
   const reducedStrength = getArmadaPowerSummary(updatedTargetDetail).totals.totalPower;
   if (!(reducedStrength < previousStrength)) {
-    console.error('[SabotaseMiliter] Kerugian alutsista tidak mengurangi kekuatan militer target.', {
+    console.error('[SabotageMilitary] Military equipment losses did not reduce the target military strength.', {
       targetCountryName,
       previousStrength,
       reducedStrength,
@@ -155,7 +155,7 @@ export async function applySabotaseMiliterToTarget(
   }
 
   if (!updateNpcCountrySimulationState(targetSlug, { ...armyUpdates, armada })) {
-    console.error('[SabotaseMiliter] Kerugian tidak diterapkan: state simulasi negara target tidak ditemukan.', {
+    console.error('[SabotageMilitary] Losses were not applied: the target country simulation state was not found.', {
       targetCountryName,
       targetSlug,
     });
@@ -164,7 +164,7 @@ export async function applySabotaseMiliterToTarget(
 
   const persistedTarget = getNpcCountrySimulationSnapshot()?.countries[targetSlug];
   if (!persistedTarget) {
-    console.error('[SabotaseMiliter] State hasil sabotase tidak ditemukan setelah diperbarui.', {
+    console.error('[SabotageMilitary] The sabotage result state was not found after the update.', {
       targetCountryName,
       targetSlug,
     });
@@ -176,7 +176,7 @@ export async function applySabotaseMiliterToTarget(
     country_slug: targetSlug,
   }).totals.totalPower;
   if (!(persistedStrength < previousStrength)) {
-    console.error('[SabotaseMiliter] Kekuatan target tidak turun pada state simulasi setelah sabotase.', {
+    console.error('[SabotageMilitary] Target strength did not decrease in the simulation state after sabotage.', {
       targetCountryName,
       previousStrength,
       persistedStrength,

@@ -76,11 +76,11 @@ async function main() {
       stdio: "inherit",
     });
     devServerProcess.on("error", (error) => {
-      console.error("Gagal menjalankan server development:", error.message);
+      console.error("Failed to run server development:", error.message);
     });
     await waitForServer(devServerProcess, startUrl);
 
-    console.log(`Membuka Electron dengan server ${startUrl}.`);
+    console.log(`Opening Electron with server ${startUrl}.`);
     const electronEnv = { ...process.env, ELECTRON_START_URL: startUrl };
     delete electronEnv.ELECTRON_RUN_AS_NODE;
     electronProcess = spawn(process.execPath, [electronCli, "."], {

@@ -171,6 +171,7 @@
     "defenderScore": "Skor Bertahan ({country})",
     "lossTitle": "Rincian Kehilangan Unit",
     "lossDescription": "Estimasi kehilangan dibagi proporsional berdasarkan penurunan kekuatan tempur.",
+    "lossEntry": "{quantity} {unit}",
     "noLosses": "Tidak ada kehilangan unit yang tercatat.",
     "remaining": "Sisa {remaining} / {deployed}",
     "defenseSuccessAlert": "Operasi pertahanan nasional sukses besar! {attacker} dipaksa mundur.",
@@ -184,6 +185,31 @@
     "occupationDescription": "Tempatkan wilayah di bawah administrasi PBB",
     "diplomacyWarning": "Hubungan diplomatik dengan {country} memburuk. Reputasi internasional Anda menurun.",
     "withdraw": "Tarik Pasukan"
+  },
+  "battleEngine": {
+    "messages": {
+      "drawNoPower": "Seri (Tidak ada kekuatan)",
+      "instantVictory": "Kemenangan Mutlak Instan",
+      "instantDefeat": "Kekalahan Instan",
+      "mutualDestruction": "Seri (Kehancuran Bersama)",
+      "targetVictory": "TARGET MENANG",
+      "attackerVictory": "PENYERANG MENANG",
+      "attackerRemainingPower": "PENYERANG MENANG (SISA KEKUATAN LEBIH BESAR)",
+      "targetDefenseHeld": "TARGET MENANG (KEKUATAN SAMA, PERTAHANAN BERTAHAN)",
+      "targetRemainingPower": "TARGET MENANG (SISA KEKUATAN LEBIH BESAR)",
+      "outcomeFromDeployment": "Pertempuran ditentukan oleh pasukan yang dikerahkan.",
+      "attackerLowerLossVictory": "PENYERANG MENANG (KERUGIAN KEKUATAN LEBIH RENDAH)",
+      "targetLowerLossVictory": "TARGET MENANG (KERUGIAN KEKUATAN LEBIH RENDAH)",
+      "requestedInvasionChance": "Peluang kemenangan operasi berbayar: {chance}%."
+    },
+    "logs": {
+      "noPower": "Kekuatan kedua belah pihak 0. Pertempuran dibatalkan.",
+      "instantOccupation": "Pendudukan wilayah instan (Kekuatan Target 0).",
+      "attackerNoUnits": "Pasukan Penyerang 0 unit. Pertahanan Target tidak tersentuh.",
+      "round": "Ronde {round}: Penyerang {attackerPower} | Target {targetPower}",
+      "requestedOperationChance": "Hasil operasi berbayar ditentukan oleh peluang berdasarkan perbandingan kekuatan pasukan.",
+      "sideWithoutDeployment": "Salah satu pihak tidak mengerahkan pasukan."
+    }
   },
   "fallback": {
     "country": "Negara",

@@ -71,6 +71,7 @@ export function cekAlertSistemEkonomi(ctx: BrainContext): AlertCandidate[] {
     "sistemEconomi" as never === undefined ? "sistemEkonomi" : "sistemEkonomi",
     [...KEBIJAKAN_KEYS, "sistem_ekonomi_val"],
     "Kebijakan ekonomi tidak seimbang menurut preferensi rakyat",
+    { key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.economicPolicy" },
   );
   return c ? [c] : [];
 }

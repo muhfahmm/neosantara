@@ -57,14 +57,14 @@ export default function KelistrikanSection({
 
       return {
         key,
-        label: bMeta?.label || key.replace(/_/g, " ").toUpperCase(),
+        label: t(`navigation_electricity_grid.plantDescriptions.${key}`),
         count,
         unitProduction: unitProd * plantProduction.bonusMultiplier,
         totalProduction: plantProduction.actual,
         fuelShortage: plantProduction.fuelShortage,
       };
     });
-  }, [countryDetail, metadata, production]);
+  }, [countryDetail, metadata, production, t]);
 
   const activeSources = useMemo(
     () => powerSources.filter((s) => s.count > 0 || s.unitProduction > 0),

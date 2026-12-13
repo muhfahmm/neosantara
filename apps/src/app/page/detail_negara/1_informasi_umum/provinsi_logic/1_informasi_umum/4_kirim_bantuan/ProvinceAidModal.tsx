@@ -91,7 +91,7 @@ export default function ProvinceAidModal({
   onClose,
   onConfirm
 }: ProvinceAidModalProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const availableSectors = AID_SECTORS.map(sector => ({
     ...sector,
     availableItems: sector.items
@@ -173,7 +173,7 @@ export default function ProvinceAidModal({
               >
                 <span className="text-sm font-bold">{t(item.label)}</span>
                 <span className="text-xs text-[#B7D5CD]">
-                  {t('detail_negara_ai.province.production')}: {Number(provinceData?.[item.key] ?? 0).toLocaleString()}
+                  {t('detail_negara_ai.province.production')}: {Number(provinceData?.[item.key] ?? 0).toLocaleString(language)}
                 </span>
               </button>
             ))}

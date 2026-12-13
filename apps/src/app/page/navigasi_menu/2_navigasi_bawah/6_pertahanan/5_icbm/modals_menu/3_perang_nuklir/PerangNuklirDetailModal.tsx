@@ -84,7 +84,7 @@ export default function PerangNuklirDetailModal({ isOpen, onClose, countryDetail
         }
       })
       .catch((err) => {
-        console.error('Gagal mengambil data ICBM:', err);
+        console.error('Failed to fetch data ICBM:', err);
       })
       .finally(() => {
         setIsLoadingIcbm(false);

@@ -18,11 +18,12 @@ export function generateListrikDefisitNotification(
  deficitMW: number,
  deficitPct: number,
  deficitStep: number,
- dateStr: string
+ dateStr: string,
+ language: string,
 ): ListrikDefisitNotification {
- const formattedDeficitMW = formatElectricityMW(deficitMW);
- const formattedProd = formatElectricityMW(totalProduction);
- const formattedCons = formatElectricityMW(totalConsumption);
+ const formattedDeficitMW = formatElectricityMW(deficitMW, language);
+ const formattedProd = formatElectricityMW(totalProduction, language);
+ const formattedCons = formatElectricityMW(totalConsumption, language);
 
  // Setiap notifikasi kelistrikan kurang menurunkan rating sebesar 1 poin
  const ratingPenalty = 1; // Setiap notifikasi turun 1 poin

@@ -80,7 +80,7 @@ export function migrateLegacyKeysToUser(uid: string): void {
 
         window.localStorage.setItem(migrationFlagKey, '1');
     } catch (e) {
-        console.warn('Gagal memigrasikan key legacy ke user namespace:', e);
+        console.warn('failed memigrasikan key legacy to user namespace:', e);
     }
 }
 
@@ -118,7 +118,7 @@ export function purgeUserRuntimeState(): void {
         window.sessionStorage.removeItem('icbm_detail_open');
         window.sessionStorage.removeItem('perang_nuklir_detail_open');
     } catch (e) {
-        console.warn('Error saat membersihkan user runtime state:', e);
+        console.warn('Error while clear user runtime state:', e);
     }
 }
 

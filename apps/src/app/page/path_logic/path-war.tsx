@@ -29,6 +29,7 @@ import {
   getMinimumLossRatioForCasualty,
   resolveBattleDamage,
   simulateBattleTs,
+  type BattleText,
 } from '../detail_negara/3_operasi_militer/1_serang_negara/war_algoritm/battleEngine';
 import {
   estimateTravelTime,
@@ -630,8 +631,8 @@ export interface WarResultOutput {
   attackerLossRatio: number;
   targetLossRatio: number;
   totalRounds?: number;
-  message?: string;
-  log?: string[];
+  message?: BattleText;
+  log?: BattleText[];
   winner?: 'attacker' | 'target' | 'draw';
 }
 
@@ -755,12 +756,12 @@ export function computeWarResult(input: WarResultInput): WarResultOutput {
       attackerLossRatio: 0,
       targetLossRatio: 0,
       totalRounds: 0,
-      message: requestedInvasionOutcome
-        ? requestedInvasionOutcome.message
-        : 'Pertempuran ditentukan oleh pasukan yang dikerahkan.',
+      message: requestedInvasionOutcome?.message ?? {
+        key: 'navigation_defense_attack.battleEngine.messages.outcomeFromDeployment',
+      },
       log: requestedInvasionOutcome
-        ? ['Hasil operasi berbayar ditentukan oleh peluang berdasarkan perbandingan kekuatan pasukan.']
-        : ['Salah satu pihak tidak mengerahkan pasukan.'],
+        ? [{ key: 'navigation_defense_attack.battleEngine.logs.requestedOperationChance' }]
+        : [{ key: 'navigation_defense_attack.battleEngine.logs.sideWithoutDeployment' }],
       winner,
     };
   }
@@ -817,9 +818,9 @@ export function computeWarResult(input: WarResultInput): WarResultOutput {
     totalRounds: battle.totalRounds,
     message: requestedInvasionOutcome?.message ?? (
       winner === 'attacker'
-        ? 'PENYERANG MENANG (KERUGIAN KEKUATAN LEBIH RENDAH)'
+        ? { key: 'navigation_defense_attack.battleEngine.messages.attackerLowerLossVictory' }
         : winner === 'target'
-          ? 'TARGET MENANG (KERUGIAN KEKUATAN LEBIH RENDAH)'
+          ? { key: 'navigation_defense_attack.battleEngine.messages.targetLowerLossVictory' }
           : battle.message
     ),
     log: battle.log,
@@ -1111,7 +1112,7 @@ export default function WarMap({
         ? parsed as Record<string, unknown>
         : {};
     } catch (error) {
-      console.error('Gagal membaca konfigurasi pengerahan unit untuk laporan kerugian.', error);
+      console.error('Failed to read the unit deployment configuration for the loss report.', error);
       return {};
     }
   }, [committedDeploymentConfig]);

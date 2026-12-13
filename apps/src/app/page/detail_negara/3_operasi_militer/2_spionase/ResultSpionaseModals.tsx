@@ -7,7 +7,7 @@ import { CheckCircle2, Eye, XCircle } from "lucide-react";
 import type { SpionaseOperationResult } from "./logic/spionaseLogic";
 import EconomicIntelReportPanel from "./EconomicIntelReportPanel";
 import MilitaryIntelReportPanel from "./MilitaryIntelReportPanel";
-import { SPIONASE_TARGET_OPTIONS } from "./spionaseTargetOptions";
+import { normalizeSpionaseTargetId } from "./spionaseTargetOptions";
 import { useLanguage } from "@/app/page/paused_menu/terjemahan_paused_menu/languageLogic";
 
 interface ResultSpionaseModalsProps {
@@ -26,14 +26,10 @@ export default function ResultSpionaseModals({
 
   const ResultIcon = result.succeeded ? CheckCircle2 : XCircle;
   const resultColor = result.succeeded ? "text-root-accent" : "text-rose-400";
-  const operationTargetId = SPIONASE_TARGET_OPTIONS.find(
-    option => option.label === result.operationTarget,
-  )?.id;
-  const operationTarget = result.operationTarget
-    ? ` (${operationTargetId
-      ? tr(`confirmation.targets.${operationTargetId}.label`)
-      : result.operationTarget})`
-    : "";
+  const operationTargetId = normalizeSpionaseTargetId(result.operationTarget);
+  const operationTarget = operationTargetId
+    ? ` (${tr(`confirmation.targets.${operationTargetId}.label`)})`
+    : '';
 
   const modalContent = (
     <div

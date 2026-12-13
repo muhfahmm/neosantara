@@ -2,6 +2,7 @@ import { getMilitaryResearchLevelBonus } from '@/app/page/bonus_logic/militaryRe
 import type { SabotageUnitLoss } from '@/app/page/detail_negara/3_operasi_militer/covertEffectsLogic';
 import type { NotificationMessage } from '@/app/page/menus/inbox/logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic';
 import { getDefaultInboxText } from '@/app/page/menus/inbox/logic/notificationMessage';
+import { normalizeSabotaseTargetId } from '../sabotaseTargetOptions';
 
 export interface SabotaseOperationResult {
   operation: 'sabotase';
@@ -101,21 +102,17 @@ export function generatePlayerSabotaseResultNotification(
 ): SabotaseNotification {
   const textPrefix = 'side_inbox.dynamicNotifications.sabotage';
   const defaultTargetKey = `${textPrefix}.defaultTarget`;
-  const targetIsDefault = !operationTarget || operationTarget === 'Fasilitas & Pabrik Militer' || operationTarget === 'Fasilitas Militer';
-  const targetOptionKeys: Record<string, string> = {
-    'Fasilitas & Pabrik Militer': `${textPrefix}.targetOptions.militaryFacility`,
-    'Infrastruktur Listrik & Energi': `${textPrefix}.targetOptions.energyInfrastructure`,
-    'Sabotase Produksi Pangan': `${textPrefix}.targetOptions.foodProduction`,
-    'Sabotase Manufaktur': `${textPrefix}.targetOptions.manufacturing`,
+  const operationTargetId = normalizeSabotaseTargetId(operationTarget);
+  const targetOptionKeys = {
+    pabrik_militer: defaultTargetKey,
+    infrastruktur_energi: `${textPrefix}.targetOptions.energyInfrastructure`,
+    rantai_pasok: `${textPrefix}.targetOptions.foodProduction`,
+    manufaktur: `${textPrefix}.targetOptions.manufacturing`,
   };
-  const operationTargetKey = targetIsDefault
-    ? defaultTargetKey
-    : operationTarget
-      ? targetOptionKeys[operationTarget]
-      : undefined;
-  const targetLabel = operationTargetKey
-    ? getDefaultInboxText(operationTargetKey)
-    : operationTarget ?? getDefaultInboxText(defaultTargetKey);
+  const operationTargetKey = operationTargetId
+    ? targetOptionKeys[operationTargetId]
+    : defaultTargetKey;
+  const targetLabel = getDefaultInboxText(operationTargetKey);
   const titleKey = `${textPrefix}.${succeeded ? 'offensiveSuccessTitle' : 'offensiveFailureTitle'}`;
   const messageKey = `${textPrefix}.${succeeded ? 'offensiveSuccessMessage' : 'offensiveFailureMessage'}`;
   const effectTextKey = `${textPrefix}.${succeeded ? 'offensiveSuccessEffect' : 'offensiveFailureEffect'}`;
@@ -133,7 +130,7 @@ export function generatePlayerSabotaseResultNotification(
     message: getDefaultInboxText(messageKey, messageParams),
     messageKey,
     messageParams,
-    messageParamKeys: operationTargetKey ? { target: operationTargetKey } : {},
+    messageParamKeys: { target: operationTargetKey },
     effectText: getDefaultInboxText(effectTextKey, effectTextParams),
     effectTextKey,
     timestamp: dateStr,
@@ -148,10 +145,10 @@ export function generatePlayerSabotaseResultNotification(
     isHandled: true,
     isOffensive: true,
     operationResult: succeeded ? 'success' : 'failed',
-    operationTarget: targetLabel,
+    operationTarget: operationTargetId,
     operationTargetKey,
     effectTextParams,
-    effectTextParamKeys: operationTargetKey ? { target: operationTargetKey } : {},
+    effectTextParamKeys: { target: operationTargetKey },
     // Keep the unit-loss data available for other notification consumers.
     lossesDetail: lossesText,
   };

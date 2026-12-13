@@ -196,7 +196,10 @@ test('a tied round-limit result favors the defending target', () => {
 
   assert.equal(result.winner, 'target');
   assert.equal(result.isVictory, false);
-  assert.match(result.message, /PERTAHANAN BERTAHAN/);
+  assert.equal(
+    result.message.key,
+    'navigation_defense_attack.battleEngine.messages.targetDefenseHeld',
+  );
 });
 
 test('surviving forces do not regenerate after round 50', () => {

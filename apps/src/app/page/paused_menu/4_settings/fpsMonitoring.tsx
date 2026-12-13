@@ -106,7 +106,7 @@ export function FpsMonitoring({
                     }
                 }
             } catch (error) {
-                console.warn('Gagal membaca statistik performa WASM:', error);
+                console.warn('Failed to read statistik performa WASM:', error);
             }
 
             const longTaskMs = longTaskObserver ? pendingLongTaskMs : null;
@@ -195,7 +195,7 @@ export function FpsMonitoring({
                             type="button"
                             onClick={() => {
                                 void navigator.clipboard.writeText(history.join('\n')).catch(error => {
-                                    console.error('Gagal menyalin log monitor FPS:', error);
+                                    console.error('Failed to copy log monitor FPS:', error);
                                 });
                             }}
                             className="flex cursor-pointer items-center gap-1 rounded bg-root-accent/15 px-1.5 py-1 text-[9px] text-root-accent hover:bg-root-accent/25"

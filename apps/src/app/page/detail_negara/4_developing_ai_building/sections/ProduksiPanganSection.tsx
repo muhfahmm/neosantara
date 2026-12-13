@@ -115,8 +115,8 @@ export default function ProduksiPanganSection({
   const getFoodItemLabel = useCallback((key: string) => {
     const translationKey = `detail_negara_ai.building.pembangunanSipilMiliter.catalog.civilItems.${key}.label`;
     const translatedLabel = t(translationKey);
-    return translatedLabel !== translationKey ? translatedLabel : key;
-  }, [t]);
+    return translatedLabel !== translationKey ? translatedLabel : t("detail_negara_ai.unavailable");
+  }, [t, language]);
 
   // Resolusi nilai bangunan pangan
   const getBuildingCount = (key: string): number => {
@@ -148,11 +148,11 @@ export default function ProduksiPanganSection({
   const displayedItems = useMemo(() => {
     let items = selectedSubCat === "all" ? ALL_FOOD_ITEMS : activeSubCategoryObj?.items || [];
     if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      items = items.filter((item) => getFoodItemLabel(item.key).toLowerCase().includes(q));
+      const q = searchQuery.toLocaleLowerCase(language);
+      items = items.filter((item) => getFoodItemLabel(item.key).toLocaleLowerCase(language).includes(q));
     }
     return items;
-  }, [selectedSubCat, activeSubCategoryObj, searchQuery, getFoodItemLabel]);
+  }, [selectedSubCat, activeSubCategoryObj, searchQuery, getFoodItemLabel, language]);
 
   return (
     <div className="space-y-6">

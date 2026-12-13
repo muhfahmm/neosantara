@@ -33,7 +33,9 @@ const LANGKAH: Record<string, number> = { KRITIS: 8, TINGGI: 5, SEDANG: 2 };
 const JUMLAH_VARIABEL: Record<string, number> = { KRITIS: 3, TINGGI: 2, SEDANG: 1 };
 
 export function cekAlertKeterbukaan(ctx: BrainContext): AlertCandidate[] {
-  const c = cekSkorTurun(ctx, "keterbukaan", Object.keys(DOKTRIN_DEFAULT), "Indeks doktrin & keterbukaan rendah");
+  const c = cekSkorTurun(ctx, "keterbukaan", Object.keys(DOKTRIN_DEFAULT), "Indeks doktrin & keterbukaan rendah", {
+    key: "detail_negara_ai.building.spektrumKepuasan.alertReasons.opennessIndex",
+  });
   return c ? [c] : [];
 }
 
