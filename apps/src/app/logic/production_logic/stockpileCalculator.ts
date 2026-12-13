@@ -91,8 +91,8 @@ function findMetadata(key: string, metadata: any): any {
  * @param unit - Unit satuan (misal: "KG", "TON", "BARREL")
  * @returns String terformat (misal: "240.000 KG")
  */
-export function formatStockDisplay(stok: number, unit: string = ""): string {
-  const formatted = stok.toLocaleString('id-ID');
+export function formatStockDisplay(stok: number, unit: string = "", locale: string = "id"): string {
+  const formatted = stok.toLocaleString(locale);
   return unit ? `${formatted} ${unit}` : formatted;
 }
 

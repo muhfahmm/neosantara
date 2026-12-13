@@ -525,6 +525,17 @@ export function getKesejahteraanColor(score: number): string {
 }
 
 /**
+ * Get translation key untuk status indeks kesejahteraan
+ */
+export function getKesejahteraanStatusKey(score: number): string {
+  if (score >= 81) return 'common.tiers.veryGood';
+  if (score >= 61) return 'common.tiers.good';
+  if (score >= 41) return 'common.tiers.medium';
+  if (score >= 21) return 'common.tiers.poor';
+  return 'common.tiers.veryPoor';
+}
+
+/**
  * Get status text untuk indeks kesejahteraan
  */
 export function getKesejahteraanStatus(score: number): string {

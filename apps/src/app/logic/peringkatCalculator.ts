@@ -370,6 +370,15 @@ export function formatPresidentRating(rating: number): string {
 
 // ─── Utility: Get rating status text ─────────────────────────────────────
 
+export function getPresidentRatingStatusKey(rating: number): string {
+  if (rating >= 80) return 'common.presidentRating.veryPopular';
+  if (rating >= 60) return 'common.presidentRating.popular';
+  if (rating >= 40) return 'common.presidentRating.neutral';
+  if (rating >= 20) return 'common.presidentRating.unpopular';
+  if (rating > 0) return 'common.presidentRating.veryUnpopular';
+  return 'common.presidentRating.exiled';
+}
+
 export function getPresidentRatingStatus(rating: number): string {
   if (rating >= 80) return 'Sangat Populer';
   if (rating >= 60) return 'Populer';

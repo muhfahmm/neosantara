@@ -15,7 +15,11 @@ export interface AiNewsItem {
     | "update_geopolitik";
   category: "diplomasi" | "ekonomi_keuangan" | "pencapaian_militer" | "operasi_militer";
   headline: string;
+  headlineKey?: string;
+  headlineParams?: Record<string, string | number>;
   content: string;
+  contentKey?: string;
+  contentParams?: Record<string, string | number>;
   timestamp: string;
   dateStr: string;
   countryName?: string;
@@ -159,7 +163,18 @@ export function buatBeritaPembangunanSipil(
     type: "pembangunan_sipil",
     category: "ekonomi_keuangan",
     headline: `Pembangunan Fasilitas Baru di ${negaraNama}`,
-    content: `Pemerintah ${negaraNama} memulai pembangunan ${formatName} di sektor ${formatSektor}, dari ${countFrom.toLocaleString("id-ID")} menjadi ${(countFrom + jumlah).toLocaleString("id-ID")} unit. Pembangunan diperkirakan selesai pada ${completionDate}.`,
+    headlineKey: "side_news.aiConstruction.headline",
+    headlineParams: { country: negaraNama },
+    content: `Pemerintah ${negaraNama} memulai pembangunan ${formatName} di sektor ${formatSektor}, dari ${countFrom.toLocaleString()} menjadi ${(countFrom + jumlah).toLocaleString()} unit. Pembangunan diperkirakan selesai pada ${completionDate}.`,
+    contentKey: "side_news.aiConstruction.civilian",
+    contentParams: {
+      country: negaraNama,
+      name: formatName,
+      sector: formatSektor,
+      from: countFrom,
+      to: countFrom + jumlah,
+      date: completionDate,
+    },
     timestamp: dateStr,
     dateStr,
     countryName: negaraNama,
@@ -193,7 +208,15 @@ export function buatBeritaEkspansiMiliter(
     type: "ekspansi_militer",
     category: "pencapaian_militer",
     headline: `Penguatan Pertahanan Nasional ${negaraNama}`,
-    content: `Kementerian Pertahanan ${negaraNama} memulai pembangunan ${formatName}, dari ${countFrom.toLocaleString("id-ID")} menjadi ${(countFrom + jumlah).toLocaleString("id-ID")} unit. Pembangunan diperkirakan selesai pada ${completionDate}.`,
+    content: `Kementerian Pertahanan ${negaraNama} memulai pembangunan ${formatName}, dari ${countFrom.toLocaleString()} menjadi ${(countFrom + jumlah).toLocaleString()} unit. Pembangunan diperkirakan selesai pada ${completionDate}.`,
+    contentKey: "side_news.aiConstruction.defense",
+    contentParams: {
+      country: negaraNama,
+      name: formatName,
+      from: countFrom,
+      to: countFrom + jumlah,
+      date: completionDate,
+    },
     timestamp: dateStr,
     dateStr,
     countryName: negaraNama,
@@ -229,7 +252,16 @@ export function buatBeritaRekrutmenMiliter(
     type: "pengadaan_armada",
     category: "pencapaian_militer",
     headline: `Peningkatan Kekuatan Armada ${formatMatra} ${negaraNama}`,
-    content: `Angkatan Bersenjata ${negaraNama} memulai pembuatan ${formatUnit} matra ${formatMatra}, dari ${countFrom.toLocaleString("id-ID")} menjadi ${(countFrom + jumlah).toLocaleString("id-ID")} unit. Pembuatan diperkirakan selesai pada ${completionDate}.`,
+    content: `Angkatan Bersenjata ${negaraNama} memulai pembuatan ${formatUnit} matra ${formatMatra}, dari ${countFrom.toLocaleString()} menjadi ${(countFrom + jumlah).toLocaleString()} unit. Pembuatan diperkirakan selesai pada ${completionDate}.`,
+    contentKey: "side_news.aiConstruction.militaryUnit",
+    contentParams: {
+      country: negaraNama,
+      unit: formatUnit,
+      branch: formatMatra,
+      from: countFrom,
+      to: countFrom + jumlah,
+      date: completionDate,
+    },
     timestamp: dateStr,
     dateStr,
     countryName: negaraNama,
@@ -259,7 +291,17 @@ export function buatBeritaPembangunanIndikatorAI(
     type: "pembangunan_sipil",
     category: "ekonomi_keuangan",
     headline: `Pembangunan Fasilitas Baru di ${negaraNama}`,
-    content: `Pemerintah ${negaraNama} memulai pembangunan ${formatName}, dari ${countFrom.toLocaleString("id-ID")} menjadi ${(countFrom + jumlah).toLocaleString("id-ID")} unit. Pembangunan diperkirakan selesai pada ${completionDate}.`,
+    headlineKey: "side_news.aiConstruction.headline",
+    headlineParams: { country: negaraNama },
+    content: `Pemerintah ${negaraNama} memulai pembangunan ${formatName}, dari ${countFrom.toLocaleString()} menjadi ${(countFrom + jumlah).toLocaleString()} unit. Pembangunan diperkirakan selesai pada ${completionDate}.`,
+    contentKey: "side_news.aiConstruction.general",
+    contentParams: {
+      country: negaraNama,
+      name: formatName,
+      from: countFrom,
+      to: countFrom + jumlah,
+      date: completionDate,
+    },
     timestamp: dateStr,
     dateStr,
     countryName: negaraNama,

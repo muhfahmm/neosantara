@@ -130,5 +130,23 @@
     "subtitle": "Evaluasi kebutuhan dan kondisi sektor",
     "itemCount": "{count} item",
     "openItem": "Buka {item}"
+  },
+  "tiers": {
+    "veryGood": "Sangat Baik",
+    "good": "Baik",
+    "medium": "Sedang",
+    "poor": "Buruk",
+    "veryPoor": "Sangat Buruk"
+  },
+  "presidentRating": {
+    "veryPopular": "Sangat Populer",
+    "popular": "Populer",
+    "neutral": "Netral",
+    "unpopular": "Tidak Populer",
+    "veryUnpopular": "Sangat Tidak Populer",
+    "exiled": "Destitusi (Pengasingan)"
+  },
+  "units": {
+    "perDay": "/hari"
   }
 }

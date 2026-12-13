@@ -122,5 +122,12 @@
     "icbmTest": "Otoritas militer {actor} berhasil menguji sistem rudal strategis berkemampuan nuklir di {targetLocation}. Lintasan balistik sukses terkonfirmasi, memicu kewaspadaan tinggi di kawasan regional.",
     "toastTitle": "Berita Geopolitik Baru!",
     "openMenu": "Buka Menu"
+  },
+  "aiConstruction": {
+    "headline": "Pembangunan Fasilitas Baru di {country}",
+    "civilian": "Pemerintah {country} memulai pembangunan {name} di sektor {sector}, dari {from} menjadi {to} unit. Pembangunan diperkirakan selesai pada {date}.",
+    "defense": "Kementerian Pertahanan {country} memulai pembangunan {name}, dari {from} menjadi {to} unit. Pembangunan diperkirakan selesai pada {date}.",
+    "militaryUnit": "Angkatan Bersenjata {country} memulai pembuatan {unit} matra {branch}, dari {from} menjadi {to} unit. Pembuatan diperkirakan selesai pada {date}.",
+    "general": "Pemerintah {country} memulai pembangunan {name}, dari {from} menjadi {to} unit. Pembangunan diperkirakan selesai pada {date}."
   }
 }

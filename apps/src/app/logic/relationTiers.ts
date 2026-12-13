@@ -5,6 +5,7 @@ export interface RelationTier {
   min: number;
   max: number;
   label: string;
+  labelKey: string;
   hex: string;
   textColor: string;
   badgeClassName: string;
@@ -16,6 +17,7 @@ export const RELATION_TIERS: readonly RelationTier[] = [
     min: 0,
     max: 25,
     label: 'Sangat Buruk',
+    labelKey: 'navigation_geopolitics_relations.statuses.veryPoor',
     hex: '#f87171', // red-400
     textColor: 'text-red-400',
     badgeClassName: 'bg-red-500/15 text-red-400 border-red-500/30',
@@ -25,6 +27,7 @@ export const RELATION_TIERS: readonly RelationTier[] = [
     min: 26,
     max: 40,
     label: 'Buruk',
+    labelKey: 'navigation_geopolitics_relations.statuses.poor',
     hex: '#fb7185', // rose-400
     textColor: 'text-rose-400',
     badgeClassName: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
@@ -34,6 +37,7 @@ export const RELATION_TIERS: readonly RelationTier[] = [
     min: 41,
     max: 65,
     label: 'Netral',
+    labelKey: 'navigation_geopolitics_relations.statuses.neutral',
     hex: '#facc15', // yellow-400
     textColor: 'text-yellow-400',
     badgeClassName: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30',
@@ -43,6 +47,7 @@ export const RELATION_TIERS: readonly RelationTier[] = [
     min: 66,
     max: 80,
     label: 'Baik',
+    labelKey: 'navigation_geopolitics_relations.statuses.good',
     hex: '#4ade80', // green-400
     textColor: 'text-green-400',
     badgeClassName: 'bg-green-500/15 text-green-400 border-green-500/30',
@@ -52,6 +57,7 @@ export const RELATION_TIERS: readonly RelationTier[] = [
     min: 81,
     max: 100,
     label: 'Sangat Baik',
+    labelKey: 'navigation_geopolitics_relations.statuses.veryGood',
     hex: '#00FFAA', // mint/neon green
     textColor: 'text-[#00FFAA]',
     badgeClassName: 'bg-[#00FFAA]/15 text-[#00FFAA] border-[#00FFAA]/30',
@@ -76,10 +82,11 @@ export function getRelationTextColor(value: number): string {
   return getRelationTier(value).textColor;
 }
 
-export function getRelationBadge(value: number): { alias: string; className: string; hex: string } {
+export function getRelationBadge(value: number): { alias: string; labelKey: string; className: string; hex: string } {
   const tier = getRelationTier(value);
   return {
     alias: tier.label,
+    labelKey: tier.labelKey,
     className: tier.badgeClassName,
     hex: tier.hex,
   };

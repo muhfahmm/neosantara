@@ -345,7 +345,7 @@ export function jalankanKeputusanNuklirAI(ctx: BrainContext): NuclearDecision {
     if (currentKas < biayaProgram + cadanganKasMinimum) {
       return {
         tipe: "tahan",
-        alasan: `Kas negara AI (${currentKas.toLocaleString("id-ID")} NEO) belum cukup untuk biaya Program Nuklir (${biayaProgram.toLocaleString("id-ID")} NEO + cadangan).`,
+        alasan: `Kas negara AI (${currentKas.toLocaleString()} NEO) belum cukup untuk biaya Program Nuklir (${biayaProgram.toLocaleString()} NEO + cadangan).`,
       };
     }
 
@@ -400,7 +400,7 @@ export function jalankanKeputusanNuklirAI(ctx: BrainContext): NuclearDecision {
     return {
       tipe: "program_nuklir",
       biaya: biayaProgram,
-      alasan: `Negara AI ${ctx.negaraNama} memulai riset Program Nuklir Strategis (biaya: ${biayaProgram.toLocaleString("id-ID")} NEO).`,
+      alasan: `Negara AI ${ctx.negaraNama} memulai riset Program Nuklir Strategis (biaya: ${biayaProgram.toLocaleString()} NEO).`,
     };
   }
 
@@ -419,7 +419,7 @@ export function jalankanKeputusanNuklirAI(ctx: BrainContext): NuclearDecision {
     setCooldown(ctx, "ai_nuclear_evaluation", 7);
     return {
       tipe: "tahan",
-      alasan: `Kas negara AI ${ctx.negaraNama} (${currentKas.toLocaleString("id-ID")} NEO) belum mencukupi untuk biaya perakitan ICBM (${biayaIcbmPerUnit.toLocaleString("id-ID")} NEO + cadangan kas).`,
+      alasan: `Kas negara AI ${ctx.negaraNama} (${currentKas.toLocaleString()} NEO) belum mencukupi untuk biaya perakitan ICBM (${biayaIcbmPerUnit.toLocaleString()} NEO + cadangan kas).`,
     };
   }
 

@@ -73,6 +73,7 @@ export interface PopulationStatus {
   tier: number;
   label: string;
   labelEn: string;
+  labelKey?: string;
   color: string;
   priority: 'low' | 'medium' | 'high' | 'critical';
 }
@@ -83,6 +84,7 @@ interface PopulationMultiplier {
   tier: number;
   label: string;
   labelEn: string;
+  labelKey?: string;
   color: string;
 }
 
@@ -282,12 +284,12 @@ export const getOverpopMultiplier = (population: number): PopulationMultiplier =
 };
 
 export const getKesehatanMultiplier = (health: number): PopulationMultiplier => {
-  if (health > 80) return { kelahiran: 1.05, kematian: 0.9, tier: 0, label: 'Sehat', labelEn: 'Healthy', color: 'emerald' };
-  if (health >= 60) return { kelahiran: 1, kematian: 1, tier: 1, label: 'Baik', labelEn: 'Good', color: 'green' };
-  if (health >= 40) return { kelahiran: 0.9, kematian: 1.1, tier: 2, label: 'Sedang', labelEn: 'Fair', color: 'yellow' };
-  if (health >= 20) return { kelahiran: 0.75, kematian: 1.3, tier: 3, label: 'Buruk', labelEn: 'Poor', color: 'orange' };
-  if (health >= 10) return { kelahiran: 0.5, kematian: 1.6, tier: 4, label: 'Krisis', labelEn: 'Critical', color: 'red' };
-  return { kelahiran: 0.2, kematian: 2, tier: 5, label: 'Wabah', labelEn: 'Emergency', color: 'rose' };
+  if (health > 80) return { kelahiran: 1.05, kematian: 0.9, tier: 0, label: 'Sehat', labelEn: 'Healthy', labelKey: 'common.tiers.veryGood', color: 'emerald' };
+  if (health >= 60) return { kelahiran: 1, kematian: 1, tier: 1, label: 'Baik', labelEn: 'Good', labelKey: 'common.tiers.good', color: 'green' };
+  if (health >= 40) return { kelahiran: 0.9, kematian: 1.1, tier: 2, label: 'Sedang', labelEn: 'Fair', labelKey: 'common.tiers.medium', color: 'yellow' };
+  if (health >= 20) return { kelahiran: 0.75, kematian: 1.3, tier: 3, label: 'Buruk', labelEn: 'Poor', labelKey: 'common.tiers.poor', color: 'orange' };
+  if (health >= 10) return { kelahiran: 0.5, kematian: 1.6, tier: 4, label: 'Krisis', labelEn: 'Critical', labelKey: 'common.tiers.veryPoor', color: 'red' };
+  return { kelahiran: 0.2, kematian: 2, tier: 5, label: 'Wabah', labelEn: 'Emergency', labelKey: 'common.tiers.veryPoor', color: 'rose' };
 };
 
 export const getPopulationGrowthMultiplier = (
@@ -876,9 +878,9 @@ export const updateDailyPopulation = (
   };
 };
 
-export const formatPopulationWithNetChange = (populasi: number, netChange: number): string => {
+export const formatPopulationWithNetChange = (populasi: number, netChange: number, locale = 'id', perDayLabel = '/hari'): string => {
   const sign = netChange >= 0 ? '+' : '';
-  return `${populasi.toLocaleString('id-ID')} (${sign}${netChange.toLocaleString('id-ID')}/hari)`;
+  return `${populasi.toLocaleString(locale)} (${sign}${netChange.toLocaleString(locale)}${perDayLabel})`;
 };
 
 export const getNetPopulationChangeColor = (netChange: number): string => {
