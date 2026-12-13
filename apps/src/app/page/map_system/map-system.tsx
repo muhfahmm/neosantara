@@ -9206,7 +9206,7 @@ export default function MapPage() {
                 // Ongoing constructions array
                 kesejahteraan_bonus: mergedData.kesejahteraan_bonus ?? 0,
                 kesejahteraan_decay: mergedData.kesejahteraan_decay ?? 0,
-                // The country's national arsenal is not granted to the player at game start or restart.
+                // Player nuclear progress starts empty; national defaults remain NPC-only.
                 ...getPlayerNuclearState(mergedData, true),
             };
             setCountryDetail(loadedCountryDetail);
