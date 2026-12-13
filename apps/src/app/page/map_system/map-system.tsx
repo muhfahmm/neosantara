@@ -189,6 +189,8 @@ const BottomLeftShopIcon = dynamic(() => import('../menus/shop/shopModals'), { s
 const LoadGameOfferModal = dynamic(() => import('../menus/shop/LoadGameOfferModal'), { ssr: false });
 import { rollLoadGameOffer, type LoadGameOfferItem } from '../menus/shop/LoadGameOfferModal';
 import { NotificationMessage, getKepuasanWarningMessage } from '../menus/inbox/logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic';
+import { getInboxNotificationRedirectMenu } from '../menus/inbox/inboxNotificationNavigation';
+import { getPlayerNuclearState } from '../navigasi_menu/2_navigasi_bawah/6_pertahanan/5_icbm/playerNuclearState';
 import {
     createInboxNotificationText,
     getDefaultInboxText,
@@ -9202,14 +9204,10 @@ export default function MapPage() {
                 minyak_goreng: mergedData.minyak_goreng ?? 0,
                 susu: mergedData.susu ?? 0,
                 // Ongoing constructions array
-                ongoingConstructions: mergedData.ongoingConstructions || [],
                 kesejahteraan_bonus: mergedData.kesejahteraan_bonus ?? 0,
                 kesejahteraan_decay: mergedData.kesejahteraan_decay ?? 0,
-                programNuklirActive: mergedData.programNuklirActive ?? isNegaraNuklirBawaan(mergedData.country_slug || countryName.toLowerCase().replace(/\s+/g, '_'), countryName),
-                icbm_jumlah: Number(mergedData.icbm_jumlah ?? getNegaraNuklirBaseIcbm(mergedData.country_slug || countryName.toLowerCase().replace(/\s+/g, '_'), countryName)),
-                icbm_status: Boolean(mergedData.icbm_status ?? (Number(mergedData.icbm_jumlah ?? getNegaraNuklirBaseIcbm(mergedData.country_slug || countryName.toLowerCase().replace(/\s+/g, '_'), countryName)) > 0)),
-                icbmBuildTask: mergedData.icbmBuildTask || null,
-                icbm_consumed: Number(mergedData.icbm_consumed || 0),
+                // The country's national arsenal is not granted to the player at game start or restart.
+                ...getPlayerNuclearState(mergedData, true),
             };
             setCountryDetail(loadedCountryDetail);
         } catch (e) {
@@ -9233,6 +9231,7 @@ export default function MapPage() {
                     : '';
                 if (
                     cancelled ||
+                    restartInProgressRef.current ||
                     !snapshot ||
                     !countryName ||
                     sessionStorage.getItem('presiden_simulator_load_save') ||
@@ -11124,6 +11123,9 @@ export default function MapPage() {
         setIsRestartConfirmOpen(false);
         setIsPresidentMenuOpen(false);
         try {
+            // Let an in-flight autosave finish before deleting the active-session snapshot.
+            await activeSessionSnapshotSavePromiseRef.current;
+            activeSessionSnapshotDirtyRef.current = false;
             await restartGame({
                 selectedCountry,
                 timeManager: timeManagerRef.current,
@@ -11320,6 +11322,7 @@ export default function MapPage() {
     
     const activeSessionSnapshotDirtyRef = useRef(false);
     const activeSessionSnapshotSavingRef = useRef(false);
+    const activeSessionSnapshotSavePromiseRef = useRef<Promise<void> | null>(null);
     const lastPersistedGameStateRevisionRef = useRef(gameStateStorage.revision);
     const captureActiveSessionSnapshotRef = useRef<(() => unknown) | null>(null);
 
@@ -11482,20 +11485,29 @@ export default function MapPage() {
             activeSessionSnapshotSavingRef.current = true;
             activeSessionSnapshotDirtyRef.current = false;
             const snapshotGameStateRevision = gameStateStorage.revision;
-            try {
-                const snapshot = captureActiveSessionSnapshotRef.current?.();
-                if (!snapshot) return;
-                const saved = await saveActiveGameSessionSnapshot(snapshot, { updateSyncStorage: false });
-                if (saved) {
-                    lastPersistedGameStateRevisionRef.current = snapshotGameStateRevision;
-                } else {
+            const savePromise = (async () => {
+                try {
+                    const snapshot = captureActiveSessionSnapshotRef.current?.();
+                    if (!snapshot) return;
+                    const saved = await saveActiveGameSessionSnapshot(snapshot, { updateSyncStorage: false });
+                    if (saved) {
+                        lastPersistedGameStateRevisionRef.current = snapshotGameStateRevision;
+                    } else {
+                        activeSessionSnapshotDirtyRef.current = true;
+                    }
+                } catch (error) {
                     activeSessionSnapshotDirtyRef.current = true;
+                    console.warn('Periodic active-session autosave failed:', error);
                 }
-            } catch (error) {
-                activeSessionSnapshotDirtyRef.current = true;
-                console.warn('Periodic active-session autosave failed:', error);
+            })();
+            activeSessionSnapshotSavePromiseRef.current = savePromise;
+            try {
+                await savePromise;
             } finally {
                 activeSessionSnapshotSavingRef.current = false;
+                if (activeSessionSnapshotSavePromiseRef.current === savePromise) {
+                    activeSessionSnapshotSavePromiseRef.current = null;
+                }
             }
         };
 
@@ -13792,16 +13804,12 @@ export default function MapPage() {
                         return;
                     }
 
-                    //  Redirect langsung ke menu yang relevan dengan tab yang tepat
-                    if (notif.type === 'kepuasan' || notif.type === 'peringkat') {
-                        // → Kepuasan Rakyat, tab "Naikkan Peringkat"
-                        setActiveMenu("Action:NaikkanKepuasan");
-                    } else if (notif.type === 'kesejahteraan') {
-                        // → Indeks Kesejahteraan, tab "Naikkan Kesejahteraan"
-                        setKesejahteraanInitialTab("naikkan"); //  Set tab ke Naikkan dulu
+                    const redirectMenu = getInboxNotificationRedirectMenu(tNotif);
+                    if (redirectMenu === 'Dashboard:Populasi:Overview') {
+                        setKesejahteraanInitialTab("naikkan");
                         setKesejahteraanDeepLink(true);
-                        setActiveMenu("Dashboard:Populasi:Overview");
                     }
+                    if (redirectMenu) setActiveMenu(redirectMenu);
                     setInboxModalOpen(false);
                 }}
             />
