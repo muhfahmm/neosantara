@@ -1,0 +1,23 @@
+{
+  "title": "تفاصيل وفيات السكان",
+  "dailyDeaths": "الوفيات يومan",
+  "perHour": "/ساعة",
+  "factors": "العوامل الذي Memengaruhi",
+  "lifeExpectancy": "متوسط العمر المتوقع",
+  "years": "عام",
+  "lifeExpectancyDescription": "Semakin مرتفع متوسط العمر المتوقع, semakin منخفض angka إلىmatian.",
+  "security": "مستوى الأمن",
+  "securityDescription": "Lingkungan آمن mengurangi fatalitas إلىcelakaan & إلىjahatan.",
+  "homeless": "المشردون",
+  "homelessCount": "{count} شخص ({ratio}%)",
+  "homelessDescription": "Setiap 1% tunawisma يرتفعkan إلىmatian sebesar 5%.",
+  "healthFacilities": "المرافق الصحية",
+  "open": "فتح",
+  "points": "نقاط",
+  "ratio": "(النسبة {value})",
+  "healthDescription": "إلىمتاحan RS ينخفضkan إلىmatian penyakit الذي يمكن diobati.",
+  "foodSecurity": "الأمن الغذائي",
+  "foodDescription": "إلىمتاحan الغذاء الذي كافٍ mengurangi مخاطر malnutrisi.",
+  "lawEnforcement": "إنفاذ القانون",
+  "lawDescription": "الرضا القانون & الشرطة من Indeks الرفاه."
+}

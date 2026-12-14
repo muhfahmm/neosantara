@@ -1,0 +1,119 @@
+{
+  "title": "القروض والديون",
+  "infoButton": "معلومات القرض و الديون",
+  "dayUnit": "يوم",
+  "monthUnit": "شهر",
+  "tabs": {
+    "bilateral": "الدولة Lain",
+    "multilateral": "مؤسسات دولية",
+    "history": "السجل"
+  },
+  "search": {
+    "placeholder": "ابحث الاسم الدولة peminjam...",
+    "ariaLabel": "ابحث الاسم الدولة peminjam"
+  },
+  "summary": {
+    "debtRatio": "Rasio الديون terhيوجدp PDB",
+    "safeLimit": "Batas آمن:",
+    "totalDebt": "الإجمالي عبء الديون"
+  },
+  "institutions": {
+    "imf": "التمويل Moneter Interالوطني (IMF)",
+    "worldBank": "البنك الدولي"
+  },
+  "bilateral": {
+    "noResults": "غير يوجد الدولة الذي cocok مع pencarian.",
+    "maximum": "الحد الأقصى",
+    "gracePeriod": "فترة السماح",
+    "borrow": "اقتراض"
+  },
+  "institution": {
+    "restrictedBanner": "القرض IMF و Bank Dunia diblokir: ideologi Komunis مع rata-rata الوطنيisasi القطاع di atas 50%.",
+    "blocked": "تم حظر الطلب",
+    "available": "يمكن pinjam sekarang",
+    "cooldownRemaining": "متاح رجوع pيوجد {date}",
+    "interest": "فائدة {percent}%",
+    "amount": "الكمية القرض",
+    "decreaseAmount": "تقليل بمقدار مليون",
+    "setMaximumAmount": "ضبط الحد على 15 مليون",
+    "repaymentTerm": "مدة السداد",
+    "submit": "تقديم طلب القرض",
+    "errors": {
+      "restricted": "القرض IMF و Bank Dunia غير متاح bagi الدولة Komunis مع rata-rata الوطنيisasi di atas 50%.",
+      "cooldown": "أنت يمكن mengajukan القرض رجوع setelah {date}.",
+      "invalidAmount": "Masukkan الكمية القرض الذي valid.",
+      "maximum": "الحد الأقصى للقرض من جهة {institution} هو {amount} NEO.",
+      "termRange": "اختر tenor antara 180 و 1825 يوم."
+    }
+  },
+  "terms": {
+    "title": "اختر Tenor",
+    "selected": "محدد",
+    "shortDefault": "6 أشهر",
+    "options": {
+      "sixMonths": "6 شهر",
+      "nineMonths": "9 شهر",
+      "oneYear": "1 عام",
+      "twoYears": "2 عام",
+      "threeYears": "3 عام",
+      "fourYears": "4 عام",
+      "fiveYears": "5 عام"
+    }
+  },
+  "history": {
+    "active": "الديون نشط ({count})",
+    "paid": "تم Lunas ({count})",
+    "emptyActive": "غير يوجد الديون نشط.",
+    "emptyPaid": "لا يزال يوجد القرض الذي dilunasi.",
+    "paymentAria": "تأكيد pembayaran القرض {source}",
+    "headers": {
+      "source": "الدولة",
+      "principal": "الأساسية القرض",
+      "interest": "فائدة مبدئية",
+      "paid": "تم Dibayar",
+      "penalty": "الغرامة",
+      "currentTotal": "الإجمالي عند هذا",
+      "dueDate": "تاريخ الاستحقاق"
+    }
+  },
+  "confirmation": {
+    "title": "تأكيد القرض",
+    "source": "Sumber القرض",
+    "amount": "الكمية القرض",
+    "interest": "الفائدة",
+    "term": "مدة السداد",
+    "totalPayment": "الإجمالي Pembayaran",
+    "summary": "ملخص القرض",
+    "cashBalance": "رصيد الخزينة",
+    "outstanding": "الإجمالي Terالديون",
+    "ready": "القرض siap diتأكيد",
+    "approvalNote": "القرض akan langsung diإضافةkan إلى الخزينة الدولة عند disetujui.",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد القرض"
+  },
+  "payment": {
+    "title": "تأكيد Pembayaran",
+    "amountDue": "أنت akan membayar {amount}",
+    "sourceLabel": "من أجل القرض من",
+    "insufficientAlert": "خزينة الدولة غير كافٍ من أجل melakukan pembayaran هذا.",
+    "insufficient": "Uang غير كافٍ من أجل membayar penuh القرض هذا",
+    "payNow": "ادفع الآن"
+  },
+  "penalties": {
+    "generalTitle": "شرح غرامة التأخر في السداد",
+    "detailTitle": "تفاصيل Denda Telat Bayar",
+    "loanData": "البيانات القرض",
+    "accumulated": "الغرامة المتراكمة",
+    "missed": "دفعات متأخرة",
+    "general": {
+      "paragraphOne": "Jika القرض jatuh tempo و غير يمكن dibayar penuh, sistem akan membayar sebanyak mungkin من الخزينة الدولة.",
+      "paragraphTwo": "Jika masih يوجد sisa, القرض ditأنتi sebagai terlewat و denda diإضافةkan setiap شهر.",
+      "paragraphThree": "Perhذلكngan هذا سارية من أجل القرض bilateral و multilateral."
+    }
+  },
+  "info": {
+    "title": "معلومات القرض & الديون",
+    "paragraphOne": "القرض من الدولة lain أو lembaga dunia menambah الخزينة sekaligus إجمالي الديون الدولة. Setiap القرض لديه bunga و tanggal jatuh tempo, jadi periksa إلىtentuannya seلا يزال menyetujui.",
+    "paragraphTwo": "Rasio الديون terhيوجدp PDB membandingkan إجمالي الديون مع ukuran الاقتصاد الدولة. Batas آمن dasarnya 60% و يمكن berubah karena bonus الذي نشط. Pantau riwayat القرض و lakukan pembayaran seلا يزال jatuh tempo من أجل menghinمن denda."
+  }
+}

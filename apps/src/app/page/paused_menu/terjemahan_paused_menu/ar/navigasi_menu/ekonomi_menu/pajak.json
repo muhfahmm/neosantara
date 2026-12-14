@@ -1,0 +1,40 @@
+{
+  "title": "الضرائب",
+  "infoButton": "معلومات سياسة الضرائب",
+  "confirm": "تأكيد",
+  "taxes": {
+    "policyTitle": "السياسة الضريبية",
+    "vat": "ضريبة القيمة المضافة (PPN)",
+    "corporate": "ضريبة الشركات",
+    "personalIncome": "ضريبة الدخل الشخصي",
+    "excise": "الضريبة الانتقائية",
+    "environmental": "الضريبة البيئية"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Bonus Kristen Ortodoks: penerimaan الضريبة pribadi +{percent}%",
+    "buddhaEnvironmental": "Bonus Buddha: penerimaan الضريبة lingkungan +{percent}%",
+    "ministry": "Bonus وزارة إلىuangan: seluruh penerimaan الضريبة +{percent}% (+{amount} NEO)",
+    "democracy": "Bonus Demokrasi: seluruh penerimaan الضريبة +{percent}%",
+    "capitalism": "Bonus Kapitalisme: seluruh penerimaan الضريبة +{percent}%",
+    "liberalism": "Bonus Liberalisme: seluruh penerimaan الضريبة +{percent}%",
+    "conservatism": "Bonus Konservatisme: seluruh penerimaan الضريبة +{percent}%",
+    "fiscalHarmony": "Bonus Harmonisasi Fiskal Global: seluruh penerimaan الضريبة +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "إجمالي إيرادات الضرائب",
+    "bonus": "+ مكافأة ({percent}%) =",
+    "populationImpact": "أثر الضرائب على السكان: {percent}% / شهر"
+  },
+  "info": {
+    "title": "معلومات سياسة الضرائب",
+    "description": "Sesuaikan tarif الضريبة الوطني من أجل memالتكلفةi belanja militer و infrastruktur publik. Hati-hati, الضريبة مرتفع يمكن memicu protes المواطنين!",
+    "satisfaction": "Indeks الرضا المواطنين (الضريبة)"
+  },
+  "confirmation": {
+    "title": "تأكيد تعديلات الضرائب",
+    "changesApply": "سيُطبق التغيير في معدلات الضرائب وفق اختياراتك. هل تريد المتابعة؟",
+    "noChanges": "لا يزال يوجد perubahan tarif. تأكيد من أجل رجوع إلى forum dialog.",
+    "back": "رجوع",
+    "yes": "نعم, تأكيد"
+  }
+}

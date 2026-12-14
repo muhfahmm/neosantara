@@ -1,0 +1,40 @@
+{
+  "menu": {
+    "title": "مستوى العلاقات الدبلوماسية",
+    "infoTitle": "مستوى العلاقات",
+    "infoDescription": "اطلع على مستوى العلاقات الدبلوماسية مع الدول الأخرى، وتصّفح الدول حسب العلاقات، واستخدم إجراءات الدبلوماسية المتاحة لتحسينها. تؤثر العلاقات على التعاون الثنائي وردود الدول الأخرى."
+  },
+  "toolbar": {
+    "legend": "مفتاح العلاقات",
+    "improveAllAria": "تحسين العلاقات مع جميع الدول",
+    "improveAllTitle": "تحسين العلاقات مع جميع الدول",
+    "searchAria": "البحث عن دولة أو قارة",
+    "searchPlaceholder": "البحث عن دولة / قارة..."
+  },
+  "table": {
+    "number": "الرقم",
+    "country": "اسم الدولة",
+    "continent": "القارة",
+    "embassies": "السفارات",
+    "relation": "مستوى العلاقات",
+    "sortNumber": "الترتيب حسب الرقم",
+    "sortCountry": "الترتيب حسب اسم الدولة",
+    "sortContinent": "الترتيب حسب القارة",
+    "sortEmbassies": "الترتيب حسب حالة السفارة",
+    "sortRelation": "الترتيب حسب مستوى العلاقات",
+    "emptySearch": "لا توجد بيانات تطابق البحث «{query}».",
+    "embassyPresent": "يوجد سفارة",
+    "embassyAbsent": "لا يوجد سفارة"
+  },
+  "legend": {"title": "مؤشرات العلاقات الدبلوماسية", "countryCount": "({count} دولة)"},
+  "statuses": {"veryPoor": "ضعيفة جدًا", "poor": "ضعيفة", "neutral": "متوسطة", "good": "جيدة", "veryGood": "جيدة جدًا"},
+  "continents": {"asia": "آسيا", "africa": "أفريقيا", "europe": "أوروبا", "northAmerica": "أمريكا الشمالية", "southAmerica": "أمريكا الجنوبية", "oceania": "أوقيانوسيا", "other": "أخرى"},
+  "diplomacy": {"choosePath": "اختر وسيلة الدبلوماسية", "moneyPath": "الدبلوماسية المالية (NEO)", "commodityGiftPath": "الدبلوماسية بالسلع", "allCountries": "جميع الدول"},
+  "humanitarianAid": {
+    "title": "برنامج المساعدات الإنسانية",
+    "inDevelopmentLine1": "قيد",
+    "inDevelopmentLine2": "التطوير",
+    "description": "نظام إيصال المساعدات الإنسانية الدولية قيد التطوير حاليًا. تابع التطورات لتعزيز سمعتك ونفوذك الإنساني.",
+    "comingSoon": "قريبًا"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "initiatives": {
+    "cashTransfer": "المساعدة Tunai Langsung",
+    "foodSubsidy": "الدعم الغذاء الأساسية",
+    "studentAid": "المساعدة التعليم Siswa",
+    "healthCoverage": "Jaminan الصحة Universal",
+    "housingUpgrade": "Perجيدan Perumahan المواطنين",
+    "nationalMarket": "Pasar Murah الوطني"
+  },
+  "success": "هذاsiatif \"{title}\" نجح diluncurkan! Target selesai: {date}.",
+  "running": "تستمر",
+  "welfareBoost": "Boost الرفاه: +{value}%",
+  "cost": "التكلفة:",
+  "duration": "المدة:",
+  "days": "{value} يوم",
+  "active": "نشط",
+  "launch": "إطلاق",
+  "sponsor": "التمويلi {title}"
+}

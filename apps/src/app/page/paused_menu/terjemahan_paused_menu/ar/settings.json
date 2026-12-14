@@ -1,0 +1,34 @@
+{
+  "title": "الإعدادات",
+  "backToPausedMenu": "العودة إلى قائمة الإيقاف المؤقت",
+  "audio": {
+    "musicVolume": "مستوى صوت الموسيقى ({value}%)",
+    "sfxVolume": "مؤثرات الصوت ({value}%)"
+  },
+  "display": {
+    "resolution": "دقة الشاشة"
+  },
+  "theme": {
+    "title": "مظهر الواجهة",
+    "dark": "داكن",
+    "light": "فاتح",
+    "storageError": "تعذّر قراءة تفضيل المظهر أو حفظه على هذا الجهاز."
+  },
+  "map": {
+    "title": "حدود ومدن الخريطة",
+    "subtitle": "MAP DISPLAY",
+    "bordersOnly": "حدود الدول فقط",
+    "all": "جميع التفاصيل",
+    "showProvinceBorders": "حدود المحافظات",
+    "showMajorCities": "مدن رئيسية",
+    "showCapitals": "العواصم"
+  },
+  "language": {
+    "title": "إعدادات اللغة",
+    "subtitle": "LANGUAGE SELECTOR",
+    "selectDesc": "اختر لغة واجهة اللعبة ونصوصها.",
+    "current": "اللغة النشطة",
+    "saved": "تم حفظ اختيار اللغة"
+  },
+  "themeStorageError": "تعذّر قراءة تفضيل المظهر أو حفظه على هذا الجهاز."
+}

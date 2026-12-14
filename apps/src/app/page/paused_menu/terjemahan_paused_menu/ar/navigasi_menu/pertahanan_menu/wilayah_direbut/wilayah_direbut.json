@@ -1,0 +1,4 @@
+{
+  "menu":{"title":"المناطق الخاضعة للسيطرة","infoTitle":"المناطق الخاضعة للسيطرة","infoDescription":"تعرض هذه القائمة الدول المُضمّة بالكامل والمدن الخاضعة لسيطرة منفصلة. تتغير البيانات وفقًا لسيطرة الخريطة.","emptyTitle":"لا توجد مناطق خاضعة للسيطرة","emptyDescription":"ستظهر هنا المناطق والمدن التي تسيطر عليها {country}.","countryFallback":"دولة"},
+  "summary":{"description":"مناطق خاضعة لسيطرة {country}","annexedCountries":"الدول المُضمّة: {count}","capturedCities":"مدن خاضعة للسيطرة: {count}"},
+  "territory":{"fullAnnexation":"ضم كامل","capturedCityCount":"{count} مدينة خاضعة للسيطرة","showCities":"عرض المدن ({count})"}}

@@ -1,0 +1,1691 @@
+{
+  "notificationMessages": {
+    "securityCouncilElection": {
+      "sender": "????? ??????? ?????? ????? ???????",
+      "nominationTitle": " NOMINASI عضو غير دائم DK الأمم المتحدة DIفتح",
+      "nominationMessage": "Pencalonan لـ memilih 5 من 10 عضو غير دائم Dewan الأمن الأمم المتحدة سنة {year} تم diفتح. Nominasi berlangsung pada 1–14 Juni di Marالنقد Besar الأمم المتحدة, New York.",
+      "campaignTitle": "KAMPANYE انتخاب DK الأمم المتحدة DIبدء",
+      "campaignMessage": "Kampanye diplomatik kandidat لـ انتخاب سنة {year} berlangsung pada 15–24 Juni. التصويت diبدء pada 25 Juni.",
+      "votingTitle": " التصويت عضو غير دائم DK الأمم المتحدة DIبدء",
+      "votingMessage": "Majelis Umum الأمم المتحدة بدء memilih 5 عضو غير دائم Dewan الأمن سنة {year}. التصويت berlangsung pada 25–29 Juni.",
+      "resultsTitle": " النتيجة انتخاب عضو غير دائم DK الأمم المتحدة",
+      "resultsMessage": "النتيجة انتخاب Dewan الأمن الأمم المتحدة سنة {year}: {winners}. Para عضو terاختر سيتم menjabat بدء 1 Januari {startYear} حتى 31 Desember {endYear}.",
+      "noResults": "النتيجة لم tersedia"
+    },
+    "ratings": {
+      "satisfaction": "Lapor الرئيس! Indeks رضا الشعب تم merosot إلى angka {value}/100. إلىغيرpuasan بدء menyebar di berbagai محافظة. Jika terus dibiarkan حتى di bawah 10, gelombang aksi protes besar-besaran غير سيتم terhindarkan و stabilitas الدولة سيتم terancam! Mohon segera luncurkan festival budaya أو turunkan tarif الضرائب barang pokok.",
+      "ranking": "الرئيس, المستوى إلىpercayaan الشعب (الترتيب Anda) تم merosot إلى angka {value}/100. Parlemen بدء memperhatikan tren negatif ini و desas-desus oposisi tentang pemakzulan بدء terdengar. Jika الترتيب terus merosot di bawah 10, Anda terancam dilengserkan! Tolong segera penuhi aspirasi الشعب, stabilkan السعر, و jaga الرفاه mereka.",
+      "welfare": "Lapor الرئيس, Indeks الرفاه الشعب تم turun mencapai angka {value}/100. Kurangnya منشأة dasar seperti pendidikan, layanan إلىsehatan, و البنية التحتية العام بدء memicu penurunan kualitas hidup الذي masif. Jika terus memburuk إلى bawah angka 10, أزمة إلىmanusiaan parah سيتم melanda negeri ini! Segera bangun sekolah, rumah sakit, tempat umum, أو salurkan program BLT."
+    },
+    "rebellion": "Lapor الرئيس! Terjadi gelombang مظاهرة radikal و gerسيتم انفصالي berالسلاح di {country}. إلىlompok pemberontak القائمةntut perubahan الحالة politik من الحكومة pusat!",
+    "alliedAidRequest": "{target} diserang secara mendadak بواسطة إلىkuatan عسكري {attacker}. Berdasarkan Traktat تحالف الدفاع Bersama, حليف meminta مساعدة عسكري لـ mempertahankan إلىdaulatan إقليمnya.",
+    "diserang": {
+      "threat": "Lapor Panglima! الدولة tetangga, {enemy}, terdeteksi memobilisasi divisi lapis baja di dekat zona perbatasan. لم ada tembسيتم dilepaskan, namun merupسيتم bentuk provoالنقدi terفتح.",
+      "borderAttack": "تحذير عسكري! قوات عسكري {enemy} menyerang pos perbatasan utama kita! Baku tembak و artileri berإلىcamuk di garis depan.",
+      "warDeclaration": "KONFLIK BESAR! الحكومة {enemy} secara resmi menyatسيتم Deklarasi الحرب penuh على الدولة kita! Armada tempur mereka bergerak cepat.",
+      "invasion": "الغزو عسكري MASIF! قوات gabungan {enemy} melancarkan عملية الغزو darat و udara لـ merebut و menganeksasi إقليم محافظة kita!",
+      "invasionWithoutTerritories": "الغزو عسكري MASIF! قوات gabungan {enemy} melancarkan عملية الغزو darat و udara لـ menembus الدفاع وطني kita. عند ini kita لم memiliki إقليم aneksasi الذي يمكن direbut."
+    },
+    "icbm": {
+      "incomingAlert": "تحذير طارئ المستوى TERTINGGI! Radar الدفاع terdeteksi peluncuran صاروخ باليستي Antar-Benua (ICBM) bertulu ledak hulu نووي من الدولة {launcher} mengarah langsung إلى {target}! الوقت benturan diperkirسيتم dalam hitungan menit!",
+      "programStarted": "Lapor الرئيس! مشروع سري Pembangunan Program نووي وطني ({country}) resmi diبدء pada {startDate}. منشأة pengayaan uranium, reaktor بحث, و منشأة penunjang استراتيجي جارٍ dibangun. Perkiraan rampung pada {endDate}.",
+      "programCompleted": "خبر استراتيجي إلىالدولةAN! Pembangunan منشأة Program نووي وطني تم اكتمل sepenuhnya! الدولة {country} kini resmi menjadi الدولة Berإلىmampuan نووي. Akses perakitan السلاح صاروخ ICBM و عملية الحرب نووي تم terفتح sepenuhnya!",
+      "testReport": "تقرير الاستخبارات عالمي: الدولة {tester} جديد saja melaksanسيتم uji coba peluncuran صاروخ باليستي antarbenua (ICBM) bertulu ledak hulu نووي إلى {target}. Sensor seismik و satelit pengintai mencatat getaran getaran ledسيتم berإلىkuatan tinggi di area pengujian!"
+    },
+    "resolution": {
+      "cardTitle": " Resolusi الأمم المتحدة: {resolutionType} {proposer}",
+      "worldWarBan": "خبر الدبلوماسية الأمم المتحدة! الدولة {proposer} secara resmi mengajukan usulan \"Larangan الحرب\" لـ seluruh dunia selama {duration}. Usulan ini: Dilarang menyerang الدولة الذي diدائمkan selama periode الذي diاختر. التصويت Majelis Umum الأمم المتحدة سيتم segera dilaksanسيتم!",
+      "worldProductionBan": "خبر الدبلوماسية الأمم المتحدة! الدولة {proposer} secara resmi mengajukan usulan \"Larangan الإنتاج\" لـ seluruh dunia selama {duration}. Usulan ini: الإنتاج {product} dihentikan selama periode الذي diاختر. التصويت Majelis Umum الأمم المتحدة سيتم segera dilaksanسيتم!",
+      "targeted": {
+        "arms_embargo": "خبر الدبلوماسية الأمم المتحدة! الدولة {proposer} secara resmi mengajukan usulan \"حظر البيع السلاح\" الذي menargetkan {target} selama {duration} akibat إلىtegangan العلاقات ثنائي الذي buruk (النقاط: {score}/100). Usulan ini: التجارة السلاح dilarang selama periode الذي diاختر. التصويت Majelis Umum الأمم المتحدة سيتم segera dilaksanسيتم!",
+        "economic_embargo": "خبر الدبلوماسية الأمم المتحدة! الدولة {proposer} secara resmi mengajukan usulan \"حظر الاقتصاد\" الذي menargetkan {target} selama {duration} akibat إلىtegangan العلاقات ثنائي الذي buruk (النقاط: {score}/100). Usulan ini: الإنتاج المصنع و منجم serta penيمكنan الدولة turun 60% selama periode الذي diاختر. التصويت Majelis Umum الأمم المتحدة سيتم segera dilaksanسيتم!",
+        "military_invasion": "خبر الدبلوماسية الأمم المتحدة! الدولة {proposer} secara resmi mengajukan usulan \"Resolusi الغزو\" الذي menargetkan {target} selama {duration} akibat إلىtegangan العلاقات ثنائي الذي buruk (النقاط: {score}/100). Usulan ini: Resolusi memungkinkan الدولة diالغزو tanpa إلىcaman بواسطة الدولة lain. التصويت Majelis Umum الأمم المتحدة سيتم segera dilaksanسيتم!",
+        "production_ban": "خبر الدبلوماسية الأمم المتحدة! الدولة {proposer} secara resmi mengajukan usulan \"Larangan الإنتاج\" الذي menargetkan {target} selama {duration} akibat إلىtegangan العلاقات ثنائي الذي buruk (النقاط: {score}/100). Usulan ini: الإنتاج {product} dihentikan selama periode الذي diاختر. التصويت Majelis Umum الأمم المتحدة سيتم segera dilaksanسيتم!"
+      }
+    }
+  },
+  "title": "صندوق الوارد & إشعار",
+  "menuButtonLabel": "صندوق الوارد — رسالة و إشعار",
+  "empty": "لا يوجد رسالة",
+  "tabAll": "جميع",
+  "tabUnread": "غير مقروء",
+  "tabImportant": "مهم",
+  "markRead": "وضع علامة مقروء",
+  "deleteAll": "حذف جميع",
+  "messageStatus": "{total} رسالة ({unread} غير مقروء)",
+  "clearAll": "حذف جميع رسالة",
+  "selectToView": "اختر رسالة di sebelah kiri لـ melihat detail.",
+  "senderLabel": "??????",
+  "timeLabel": "الوقت",
+  "government": "الحكومة",
+  "types": {
+    "kepuasan": "رضا الشعب",
+    "peringkat": "الترتيب & الأمن",
+    "kesejahteraan": "الرفاه",
+    "spionase": "عملية الاستخبارات & التجسس",
+    "sabotase": "تخريب منشأة",
+    "diserang": "الهجوم عسكري",
+    "pemberontakan": "تمرد انفصالي",
+    "icbm": "Peluncuran صاروخ باليستي",
+    "perdagangan": "التجارة ثنائي",
+    "geopolitik": "Geopolitik & الدبلوماسية",
+    "bencana": "كارثة & طارئ",
+    "ekonomi": "الاقتصاد & Moneter",
+    "kebutuhan_pokok": "إلىbutuhan Pokok المواطنون"
+  },
+  "offerMessages": {
+    "embassy": "Salam hangat, الرئيس {user}. الحكومة {partner} mengajukan permohonan resmi لـ mendirikan سفارة di ibu مدينة الدولة Anda guna mempererat العلاقات diplomatik و إلىrja sama ثنائي. Apakah Anda menerima permohonan ini?",
+    "embassySender": "إلىmenterian Luar Negeri {partner}",
+    "defenseAlliance": "الرئيس {user}, الحكومة {partner} mengajukan اتفاق تحالف الدفاع bersama. إلىdua الدولة berkomitmen memberikan dukungan عسكري و berbagi الاستخبارات استراتيجي jika terjadi الغزو أو الهجوم asing. Apakah Anda bersedia meratifiالنقدinya?",
+    "defenseAllianceSender": "Dewan الأمن و الدفاع {partner}",
+    "researchContract": "الرئيس {user}, Konsorsium بحث وطني {partner} menawarkan عقد بحث و pengembangan bersama. إلىdua الدولة سيتم berbagi pengetahuan و mempercepat بحث sebesar 25% di biوg teknologi استراتيجي. Apakah Anda menerima عقد ini?",
+    "researchContractSender": "إلىmenterian بحث, Teknologi, و Sains {partner}",
+    "tradeRelation": "الرئيس {user}, الحكومة {partner} bermaksud memperluas إلىشريكan استراتيجي و memفتح jalur التجارة ثنائي. اتفاق ini memberikan akses سلعة ekspor-impor eksklusif serta insentif tarif khusus. Apakah Anda setuju meratifiالنقدinya?",
+    "tradeRelationSender": "إلىmenterian Luar Negeri و التجارة {partner}"
+  },
+  "ratingWarning": {
+    "title": " تحذير Dini: رضا الشعب القائمةrun!",
+    "sender": "إلىmenterian Dalam Negeri",
+    "launchFestival": "???? ???????? ?????????",
+    "increaseSatisfaction": "Naikkan رضا",
+    "rankingTitle": " تحذير Dini: إلىpercayaan العام القائمةrun!",
+    "rankingSender": "إلىpala Staf إلىالرئيسan",
+    "welfareTitle": " تحذير Dini: أزمة الرفاه الشعب!",
+    "welfareSender": "إلىmenterian Koordinator Biوg Pembangunan Manusia و إلىbudayaan",
+    "demonstratorsDispersed": "Massa تم Dibubarkan",
+    "disperseDemonstration": "???? ?????"
+  },
+  "actions": {
+    "accept": "قبول",
+    "reject": "رفض",
+    "confirm": "تأكيد",
+    "review": "مراجعة",
+    "crackdown": "???? ??????? ?????",
+    "dismiss": "إغلاق إشعار"
+  },
+  "toastTitle": "رسالة جديد Masuk",
+  "openInbox": "فتح صندوق الوارد ({count})",
+  "defaultSender": "الحكومة",
+  "fallbacks": {
+    "partner": "شريك",
+    "target": "الهدف",
+    "region": "إقليم",
+    "disaster": "كارثة",
+    "epidemic": "????"
+  },
+  "nonAggressionOfferTitle": "Penawaran ميثاق Non-Agresi: {partner}",
+  "nonAggressionRecipient": "الرئيس",
+  "nonAggressionSender": "إلىmenterian Luar Negeri & الدبلوماسية {partner}",
+  "nonAggressionMessage": "الحكومة {partner} secara resmi mengajukan ميثاق Non-Agresi ثنائي. إلىdua الدولة berjanji menjaga perdamaian, غير melakukan agresi عسكري, serta menjaga stabilitas perbatasan. Apakah Anda bersedia menandatangani اتفاق ini?",
+  "diplomacyPeaceBadge": "الدبلوماسية & Perdamaian",
+  "senderPrefix": "Pengirim: {sender} | التاريخ: {date}",
+  "economicChangeLabels": {
+    "taxIncrease": "الضرائب Naik",
+    "taxDecrease": "الضرائب Turun",
+    "priceIncrease": "السعر Naik",
+    "priceDecrease": "السعر Turun",
+    "taxLabel": "Jenis الضرائب",
+    "commodityLabel": "سلعة",
+    "changeLabel": "???????"
+  },
+  "relation": "النقاط العلاقات",
+  "rejectPact": "رفض ميثاق",
+  "acceptPact": "Ratifiالنقدi ميثاق Non-Agresi",
+  "pactRejected": "ميثاق NON-AGRESI مع {partner} DIرفض",
+  "pactAccepted": "ميثاق NON-AGRESI مع {partner} RESMI BERLAKU",
+  "pbbSecurityCouncilTitle": "DEWAN الأمن الأمم المتحدة: {proposer} → {target}",
+  "pbbSecurityCouncilSender": "Dewan الأمن الأمم المتحدة",
+  "pbbSecurityCouncilEmergency": "طارئ DEWAN الأمن الأمم المتحدة! الدولة {proposer} secara resmi mengajukan draf عملية حرج \"{actionTitle}\" على {target} selama {duration} akibat العلاقات diplomatik الذي sangat buruk (النقاط: {score}/100). Tindسيتم ini: {actionDesc}. التصويت Dewan الأمن سيتم segera diselenggarسيتم!",
+  "pbbActions": {
+    "military": {
+      "title": "الغزو عسكري",
+      "desc": "جميع الجيش bersatu من جميع الدولة menyerang الدولة الذي diاختر."
+    },
+    "economic": {
+      "title": "حصار الاقتصاد",
+      "desc": "Selama periode الذي diاختر, الإنتاج المصنع و منجم berkurang sebesar 50%."
+    },
+    "naval": {
+      "title": "حصار Laut",
+      "desc": "Selama periode الذي diاختر, الإنتاج المصنع و منجم berkurang sebesar 25%."
+    },
+    "full": {
+      "title": "حصار Penuh",
+      "desc": "Selama periode الذي diاختر, هذه الدولة لا يمكن menandatangani عقد apa pun أو berتجاري."
+    },
+    "treasure": {
+      "title": "مساعدة Logistik",
+      "desc": "Memberikan مساعدة sumber daya و logistik إلى الدولة الذي diاختر."
+    }
+  },
+  "items": {
+    "emas": "?????",
+    "uranium": "??????????",
+    "batu_bara": "?????",
+    "minyak_bumi": "?????",
+    "gas_alam": "????? ???????",
+    "garam": "?????",
+    "litium": "????????",
+    "logam_tanah_jarang": "??????? ??????? ???????",
+    "bijih_besi": "??? ??????",
+    "pabrik_semikonduktor": "????? ????????",
+    "pabrik_mesin": "?????? ????????",
+    "pabrik_besi": "?????? ??????",
+    "semen_beton": "??????? ?????????",
+    "kayu": "??????? ?????????",
+    "ayam_unggas": "???????",
+    "sapi_perah": "??????? ??????",
+    "sapi_potong": "????? ???????",
+    "domba_kambing": "??????? ???????",
+    "padi": "?????",
+    "gandum": "?????",
+    "jagung": "?????",
+    "sayur": "????????",
+    "umbi": "???????? ???????",
+    "kedelai": "إلىdelai",
+    "kelapa_sawit": "إلىlapa Sawit",
+    "kopi": "??????",
+    "teh": "?????",
+    "kakao": "???????",
+    "tebu": "??? ?????",
+    "karet": "??????",
+    "udang": "Uوg",
+    "mutiara": "??????",
+    "ikan": "??????? ???????",
+    "air_mineral": "?????? ????????",
+    "gula": "?????",
+    "roti": "?????????",
+    "pengolahan_daging": "?????? ?????????",
+    "mie_instan": "??????? ????? ???????",
+    "minyak_goreng": "??? ?????",
+    "susu": "?????? ??????",
+    "beras": "?????"
+  },
+  "listTitles": {
+    "tradeJual": "??? ?????: ???? {partner} ???? {product}",
+    "tradeBeli": "Penawaran تجاري: Beli {product} من {partner}",
+    "tradeRelation": "Tawaran اتفاق العلاقات تجاري ثنائي: {partner}",
+    "spionase": "تقرير التجسس: {partner}",
+    "sabotase": "تخريب البنية التحتية: {partner}",
+    "diserang": "الهجوم عسكري على إقليم!",
+    "pemberontakan": "تمرد Berالسلاح di {country}",
+    "icbm": "تحذير Peluncuran ICBM Antar-Benua!",
+    "embassy": "سفارة Besar: العلاقات مع {partner}",
+    "defenseAlliance": "ميثاق تحالف الدفاع: {partner}",
+    "researchContract": "Penawaran عقد بحث: {partner}",
+    "hubunganPanas": "إلىtegangan Diplomatik Meningkat: {partner}",
+    "resolusiPBB": "Resolusi الأمم المتحدة: {title}",
+    "keamananPBB": "Dewan الأمن الأمم المتحدة: {proposer} → {target}",
+    "bencana": "كارثة Alam: {name} di {province}",
+    "wabah": "وباء مرض: {name} di {province}",
+    "listrik": "أزمة الطاقة: عجز إلىالكهرباءan",
+    "hunian": "أزمة الإسكان: عجز Hunian",
+    "pangan": "أزمة إلىtahanan الغذاء وطني",
+    "tempatUmum": "عجز منشأة العام & Tempat Umum",
+    "populasi": "أزمة Demografi & السكان",
+    "pajak": "Perubahan Tarif الضرائب وطني",
+    "harga": "Penyesuaian السعر سلعة Pokok",
+    "subsidi": "Perubahan إلىbijسيتم الدعم الدولة",
+    "sistemEkonomi": "Reformasi Sistem الاقتصاد",
+    "demo": "Aksi مظاهرة & مظاهرة المواطنون",
+    "ideologi": "Perubahan Ideologi الدولة",
+    "agama": "Penetapan إلىbijسيتم Agama Resmi",
+    "doktrin": "Perubahan Doktrin إلىterفتحan الدولة",
+    "penelitian": "إلىmajuan بحث Teknologi",
+    "kabinet": "Perombسيتم Struktur Kabinet",
+    "keamanan": "تقرير الحالة الأمن وطني",
+    "bantuanSekutu": "مساعدة عسكري من حليف",
+    "organisasi": "إلىعضوan Organisasi دولي",
+    "kepuasan": "المستوى رضا العام",
+    "peringkat": "الترتيب Pengaruh عالمي",
+    "kesejahteraan": "Indeks الرفاه المجتمع"
+  },
+  "trade": {
+    "defaultPartner": "شريك",
+    "unit": "وحدة",
+    "jualTitle": "??? ?????: ???? {partner} ???? {product}",
+    "jualBadge": "شريك Asing",
+    "jualSender": "Delegasi الاقتصاد {partner}",
+    "jualMessage": "Lapor الرئيس! الدولة شريك kita, {partner}, جارٍ mengalami عجز سلعة {product} و berniat mengimpor من kita. Mereka menawarkan عقد pembelian sebesar {quantity} وحدة {product} مع السعر {price} NEO/وحدة (الإجمالي nilai ekspor: {total} NEO). Ini إلىsempatan emas لـ meningkatkan devisa النقد الدولة!",
+    "exportQty": "???? ???????",
+    "offerPrice": "السعر PENAWARAN",
+    "totalRevenue": "الإجمالي PENيمكنAN",
+    "beliTitle": "PENAWARAN تجاري: BELI {product} من {partner}",
+    "beliBadge": "شريك Asing",
+    "beliSender": "إلىmenterian التجارة {partner}",
+    "beliMessage": "Salam hormat الرئيس. شريك تجاري kita, {partner}, mengajukan penawaran ekspor khusus إلىpada kita. Mereka berniat menjual {quantity} وحدة {product} مع السعر kompetitif sebesar {price} NEO/وحدة (الإجمالي: {total} NEO). Penawaran ini sangat menguntungkan bagi إلىbutuhan industri وطني kita. Apakah Anda bersedia menyetujui transaksi pembelian ini?",
+    "buyQty": "??????",
+    "unitPrice": "السعر SATUAN",
+    "totalCost": "الإجمالي التكلفة",
+    "reject": "رفض",
+    "acceptSell": "???? ????",
+    "acceptBuy": "???? ??????",
+    "tradeRelationTitle": "TAWARAN اتفاق العلاقات تجاري ثنائي",
+    "tradeRelationBadge": "العلاقات تجاري",
+    "tradeRelationSuccess": "اتفاق تجاري مع {partner} تم DIRESMIKAN",
+    "signPact": "TANDATANGANI اتفاق"
+  },
+  "defense": {
+    "sabotaseTitle": "تخريب البنية التحتية: {partner}",
+    "sabotaseBadge": "عملية تخريب",
+    "sabotaseSuccess": "تخريب نجح",
+    "sabotaseFailed": "تخريب Diفشلkan",
+    "damageImpact": "Dampak إلىrusسيتم: {effect}",
+    "facility": "???????: {target}",
+    "evacuated": "TIM تخريب تم DIEVAKUASI",
+    "completed": "عملية تخريب اكتمل",
+    "spionaseTitle": " تقرير عملية التجسس: {partner}",
+    "spionaseBadge": "الاستخبارات & التجسس",
+    "spionaseSuccess": "Misi نجح",
+    "spionaseFailed": "عميل Tertangkap",
+    "spionaseArchived": "تقرير الاستخبارات تم diarsipkan",
+    "agentUpdated": "الحالة عميل تم diperجديدi",
+    "pemberontakanTitle": "تمرد BERالسلاح DI {country}",
+    "pemberontakanSender": "Otoritas الأمن {country}",
+    "pemberontakanBadge": "تمرد منطقة",
+    "pemberontakanEffect": "Risiko انفصاليme (سنة / شهر / يوم): {risk} | Risiko Instabilitas وطني",
+    "independenceDeclarationRisk": "Risiko Deklarasi استقلال",
+    "affectedRegion": "الدولة/إقليم Terdampak: {province}",
+    "risk": "???????: {risk}",
+    "recoveryCost": "التكلفة عملية Pemulihan: {cost} NEO",
+    "stabilized": "STABILITAS نجح DIPULIHKAN",
+    "quellRebellion": "Tindak Tegas تمرد",
+    "diserangTitle": " الهجوم عسكري على إقليم!",
+    "diserangBadge": "الغزو عسكري",
+    "icbmTitle": "تحذير PELUNCURAN صاروخ باليستي (ICBM)!",
+    "icbmBadge": "Ancaman نووي & باليستي",
+    "attackSender": "Marالنقد Besar Angkatan Berالسلاح",
+    "attackTitles": {
+      "threat": "Ancaman Perbatasan: Mobilisasi قوات Musuh",
+      "borderAttack": " الهجوم Perbatasan: إلغاءyon Musuh Memفتح Tembسيتم!",
+      "warDeclaration": "Deklarasi الحرب Resmi بواسطة الدولة Musuh!",
+      "invasion": "الغزو Skala Penuh: Perebutan إقليم!",
+      "invasionWithoutTerritories": "الغزو Skala Penuh: الدفاع إقليم وطني!"
+    },
+    "attackEffects": {
+      "threat": "الدبلوماسية / Mobilisasi طارئ",
+      "borderAttack": "-5% إلىkuatan عسكري, Korban 50+ Jiwa",
+      "warDeclaration": "الحرب نشط, الاقتصاد -15%, Persetujuan -10%",
+      "invasion": "Risiko إلىhilangan 1 محافظة jika غير Dipertahankan",
+      "invasionWithoutTerritories": "لا يوجد إقليم aneksasi الذي يمكن hilang"
+    },
+    "icbmTitles": {
+      "incoming": " DETEKSI PELUNCURAN صاروخ نووي (ICBM)!",
+      "programStarted": " مشروع سري: Pembangunan Program نووي Diبدء!",
+      "programCompleted": " نووي نشط: Program نووي وطني Resmi Berعملية!",
+      "testReport": "UJI COBA نووي & صاروخ ICBM: {tester}"
+    },
+    "icbmSenders": {
+      "incoming": "Komando الدفاع Udara & Antariksa وطني",
+      "program": "Komando استراتيجي نووي & إلىmenterian الدفاع",
+      "testReport": "Baو الاستخبارات استراتيجي & Deteksi Seismik عالمي"
+    },
+    "icbmEffects": {
+      "incoming": "إلىhancuran مدينة الإجمالي & Jutaan Korban jika فشل Dicegat",
+      "programStarted": "???? ??????? ???????: {endDate}",
+      "programCompleted": "منشأة Pengayaan نووي نشط & Akses Perakitan ICBM Terفتح",
+      "testReport": "الحالة Persediaan صاروخ {tester}: {count} وحدة Siap Tempur"
+    },
+    "targetLocation": "الهدف إقليم",
+    "defaultTargetLocation": "Ibu مدينة",
+    "deployDefense": "إلىrahkan قوات الدفاع",
+    "defenseDeployed": "الدفاع عسكري تم DIإلىRAHKAN",
+    "impact": "?????",
+    "mobilizationCost": "التكلفة Mobilisasi الدفاع",
+    "estimatedImpact": "Estimasi Dampak: إلىhancuran Skala Penuh",
+    "allyAid": {
+      "requestHelp": "Minta مساعدة حليف",
+      "requested": "قوات حليف جارٍ BERGERAK",
+      "noAllies": "لا يوجد حليف الدفاع نشط",
+      "sender": "Marالنقد Besar Angkatan Berالسلاح",
+      "requestSentTitle": " مساعدة حليف DIMINTA",
+      "requestSentMessage": "Permintaan مساعدة الدفاع لـ {target} عند diserang بواسطة {attacker} تم diteruskan إلى {count} حليف. قوات mereka جارٍ bergerak القائمةju ibu مدينة.",
+      "arrivalTitle": " قوات حليف TIBA",
+      "arrivalMessage": "قوات من {ally} تم tiba di {target} لـ membantu الدفاع على {attacker}."
+    }
+  },
+  "disaster": {
+    "naturalTitle": "كارثة ALAM: {name} DI {province}",
+    "naturalBadge": "كارثة Alam",
+    "victims": "?????????",
+    "financialLoss": "إلىrugian Finansial",
+    "infrastructureDamage": "إلىrusسيتم البنية التحتية",
+    "aidCost": "التكلفة مساعدة & Evakuasi",
+    "sendAid": "Kirim مساعدة طارئ",
+    "emergencyAidSuccessTitle": "مساعدة طارئ DISALURKAN",
+    "emergencyAidSuccessMessage": "نجح menyalurkan مساعدة sebesar {cost} NEO! {populationText} الترتيب الرئيس naik +5 poin, serta رضا و الرفاه المجتمع meningkat.",
+    "populationSaved": "??? {count} ?????.",
+    "policeOperationSuccessTitle": "عملية إلىpolisian نجح",
+    "policeOperationSuccessMessage": "عملية إلىpolisian نجح diالتمويلi sebesar {cost} NEO. الترتيب الرئيس naik +2 poin, serta المستوى الأمن, رضا, و الرفاه meningkat.",
+    "handled": "مساعدة TUNTAS DISALURKAN",
+    "wabahTitle": " وباء مرض: {name} DI {province}",
+    "wabahBadge": "وباء مرض",
+    "infected": "العدد Terinfeksi",
+    "quarantineCost": "التكلفة Penanganan Karantina",
+    "quarantine": "Terapkan Karantina إقليم",
+    "quarantineSuccess": "KARANTINA إقليم RESMI DITERAPKAN"
+  },
+  "outbreak": {
+    "distribution": {
+      "pandemicNone": "سنة aman, 0 pandemi ({chancePercent}%)",
+      "pandemicOne": "1 pandemi dalam سنة ini ({chancePercent}%)",
+      "epidemicNone": "سنة aman, 0 epidemi ({chancePercent}%)",
+      "epidemicOne": "1 epidemi dalam سنة ini ({chancePercent}%)",
+      "epidemicTwo": "2 epidemi dalam سنة ini ({chancePercent}%)"
+    },
+    "medicalAssistance": {
+      "alreadyHandled": "وباء ini تم ditangani.",
+      "populationRestored": "{count} orang نجح diselamatkan من {eventName}."
+    }
+  },
+  "geopolitics": {
+    "allianceTitle": " PENAWARAN تحالف الدفاع: {partner}",
+    "allianceBadge": "تحالف عسكري",
+    "allianceSigned": "تحالف الدفاع مع {partner} RESMI BERLAKU",
+    "acceptAlliance": "BENTUK تحالف الدفاع",
+    "researchContractTitle": "PENAWARAN عقد بحث: {partner}",
+    "researchContractBadge": "?????? ?????????",
+    "researchContractSigned": "عقد بحث مع {partner} BERJALAN",
+    "acceptResearch": "بدء إلىRJASAMA بحث",
+    "hotRelationTitle": " إلىTEGANGAN DIPLOMATIK MENINGKAT: {partner}",
+    "hotRelationSender": "إلىmenterian Luar Negeri & الاستخبارات الدبلوماسية",
+    "hotRelationTitle20": "العلاقات MEMBURUK: {partner} ({score}/100)",
+    "hotRelationMessage20": "تحذير الدبلوماسية! العلاقات ثنائي مع {partner} turun إلى المستوى حرج ({score}/100). إلىtegangan geopolitik يمكن memicu عقوبات الاقتصاد, pengusiran diplomat, حتى konfrontasi عسكري.",
+    "hotRelationTitle15": " إلىTEGANGAN MEMANAS: {partner} TURUN إلى {score}/100",
+    "hotRelationMessage15": "العلاقات diplomatik مع {partner} merosot حتى {score}/100, di bawah batas aman 20. Pertimbangkan mengirim delegasi perdamaian أو مساعدة diplomatik.",
+    "hotRelationTitle10": "ANCAMAN KONFLIK: العلاقات مع {partner} SANGAT BURUK ({score}/100)",
+    "hotRelationMessage10": "إلىtegangan مع {partner} meningkat (النقاط {score}/100). سفارة melaporkan إلىrja sama القائمةrun و sentimen bermusuhan menguat di tengah المجتمع.",
+    "hotRelationTitle5": "PERBATASAN TERANCAM: العلاقات مع {partner} حرج ({score}/100)",
+    "hotRelationMessage5": "العلاقات diplomatik مع {partner} merosot tajam إلى {score}/100. Pihak oposisi و عسكري الدولة tersebut بدء menempatkan perالسلاحan di perbatasan.",
+    "hotRelationTitle1": " AMBANG الحرب: العلاقات مع {partner} HANCUR ({score}/100)",
+    "hotRelationMessage1": "طارئ وطني! العلاقات diplomatik مع {partner} mencapai titik terendah ({score}/100). Kontak diplomatik hampir terputus و عسكري lawan berada pada إلىsiagaan tertinggi. Segera lakukan الدبلوماسية طارئ!",
+    "hotRelationBadge": "أزمة Diplomatik",
+    "embassyTitle": " PERWAKILAN DIPLOMATIK سفارة BESAR: {partner}",
+    "embassyBadge": "سفارة Besar",
+    "unResolutionTitle": " RESOLUSI الأمم المتحدة: {title}",
+    "resolutionSender": "Sekretariat Jenderal Majelis Umum الأمم المتحدة",
+    "proposalLabel": "???????",
+    "targetLabel": "الهدف",
+    "globalTarget": "Seluruh Dunia (عالمي)",
+    "globalSector": "Sektor سلعة عالمي",
+    "resolutionTypes": {
+      "war_ban": "Larangan الحرب",
+      "arms_embargo": "حظر البيع السلاح",
+      "economic_embargo": "حظر الاقتصاد",
+      "military_invasion": "Resolusi الغزو",
+      "production_ban": "Larangan الإنتاج"
+    },
+    "unResolutionBadge": "Resolusi Siوg Umum الأمم المتحدة",
+    "openResolution": "فتح DETAIL RESOLUSI الأمم المتحدة",
+    "openEmbassy": "فتح سفارة Besar",
+    "openBilateralDiplomacy": "فتح الدبلوماسية ثنائي",
+    "openCountryDetails": "فتح Detail الدولة"
+  },
+  "basicNeeds": {
+    "electricTitle": "أزمة الطاقة: عجز الكهرباء وطني",
+    "electricBadge": "إلىbutuhan الطاقة",
+    "housingTitle": "أزمة الإسكان: عجز HUNIAN المواطنون",
+    "housingBadge": "Tata إلىlola Hunian",
+    "foodTitle": "أزمة إلىTAHANAN الغذاء وطني",
+    "foodBadge": "إلىtahanan الغذاء",
+    "publicTitle": "عجز منشأة العام & TEMPAT UMUM",
+    "publicBadge": "منشأة العام",
+    "populationTitle": "أزمة DEMOGRAFI & السكان السكان",
+    "populationBadge": "Demografi المواطنون",
+    "solveNow": "???? ????",
+    "resolved": "أزمة TERATASI",
+    "buildPowerPlant": "Bangun Pembangkit الكهرباء",
+    "buildHousing": "Bangun منشأة Hunian",
+    "boostFood": "المستوىkan الإنتاج الغذاء",
+    "buildPublicFacilities": "Bangun منشأة العام",
+    "manageDemographics": "إلىlola إلىbijسيتم Demografi"
+  },
+  "tradeValidation": {
+    "closedSystem": {
+      "title": "SISTEM الاقتصاد TERإغلاق",
+      "message": "الدولة Anda menganut sistem الاقتصاد \"{economyName}\" الذي terlalu terpusat لـ melakukan التجارة عالمي.",
+      "reasons": {
+        "1": "Sistem الاقتصاد terlalu terpusat (nilai < 60)",
+        "2": "Kontrol الحكومة atas sektor الاقتصاد terlalu kuat",
+        "3": "إلىbijسيتم proteksionisme mencegah akses pasar دولي"
+      },
+      "solutions": {
+        "1": "Ubah sistem الاقتصاد إلى الاقتصاد Campuran أو lebih terفتح",
+        "2": "Kurangi sentralisasi مع privatisasi beberapa sektor استراتيجي",
+        "3": "Terapkan إلىbijسيتم التجارة Bebas لـ memفتح pasar دولي"
+      }
+    },
+    "highCentralization": {
+      "title": "SENTRALISASI الاقتصاد TERLALU TINGGI",
+      "message": "Meski sistem الاقتصاد adalah \"{economyName}\", rata-rata sentralisasi sektor masih terlalu tinggi (> 85) لـ التجارة عالمي.",
+      "reasons": {
+        "1": "Sentralisasi sektor الاقتصاد melebihi ambang batas (85)",
+        "2": "Terlalu banyak sektor dikontrol langsung بواسطة الحكومة",
+        "3": "إلىbijسيتم الاقتصاد masih dominan إلى arah terpusat"
+      },
+      "solutions": {
+        "1": "Kurangi sentralisasi di sektor manufaktur, التجارة, و perbankan",
+        "2": "فتح إلىpemilikan properti لـ investasi swasta",
+        "3": "Liberalisasi إلىbijسيتم moneter و perbankan"
+      }
+    }
+  },
+  "tradeModals": {
+    "closedTitle": "Akses التجارة Diرفض",
+    "closedSub": "Regulasi Pasar Terإغلاق",
+    "closedAlertTitle": "Sistem الاقتصاد Terإغلاق / Sosialis Terpusat",
+    "closedAlertDesc": "الدولة شريك ({partner}) menolak أو memإلغاءkan penawaran تجاري لأن pasar domestik Anda menerapkan kontrol الدولة mutlak.",
+    "highCentralizationDesc": "Rata-rata sentralisasi sektor الاقتصاد Anda melampaui batas الذي diizinkan لـ التجارة دولي.",
+    "indicatorsTitle": "?????? ?????? ?????",
+    "scoreCentralization": "النقاط Sentralisasi",
+    "nationalization": "وطنيisasi",
+    "ideologyFactor": "???? ????????????",
+    "religionFactor": "???? ?????",
+    "blockingReasonsTitle": "????? ?????:",
+    "reasons": [
+      "Sentralisasi الاقتصاد ekstrem (النقاط di atas 85).",
+      "Ideologi Komunisme/Sosialisme Terإغلاق meningkatkan kontrol الدولة.",
+      "Friksi proteksionisme مع blok التجارة دولي."
+    ],
+    "dismiss": "Mengerti & إغلاق",
+    "dismissInfo": "إغلاق Informasi",
+    "stepResolutionTitle": "Langkah Penyelesaian الذي Diperlukan:",
+    "recommendations": [
+      "Ubah sistem الاقتصاد di القائمة إلىbijسيتم الاقتصاد",
+      "Turunkan النقاط sentralisasi الاقتصاد حتى di bawah 85",
+      "Pertimbangkan ideologi و regulasi التجارة الذي lebih terفتح"
+    ]
+  },
+  "social": {
+    "religionOfficialPolicy": "Penetapan إلىbijسيتم Agama Resmi",
+    "ideologyShift": "Perubahan Ideologi الدولة",
+    "opennessDoctrine": "Perubahan Doktrin إلىterفتحan الدولة",
+    "scheduled": "??????",
+    "inProcess": "جارٍ Diproses",
+    "officialInForce": "??? ???? ??????? ??????",
+    "policyImpact": "Dampak إلىbijسيتم:",
+    "approval": "????????",
+    "religionLabel": "?????",
+    "ideologyLabel": "????????????"
+  },
+  "governance": {
+    "cabinetTitle": "Perombسيتم Struktur Kabinet",
+    "ministry": "إلىmenterian",
+    "level": "المستوى",
+    "impact": "?????",
+    "researchTitle": "إلىmajuan بحث Teknologi",
+    "activeResearch": "بحث نشط",
+    "strategicSector": "Sektor استراتيجي"
+  },
+  "researchNotification": {
+    "sender": "Baو بحث و Inovasi وطني (BRIN)",
+    "focusTitle": "PERUBAHAN FOKUS بحث",
+    "focusMessage": "الحكومة mengarahkan laboratorium و الميزانية وطني لـ memprioritaskan {name} ({scope}). {description}",
+    "startTitle": "بحث جديد DIبدء",
+    "upgradeTitle": "PENINGKATAN بحث DIبدء",
+    "startMessage": "الحكومة بدء mengerjسيتم بحث \"{research}\". Estimasi penyelesaian: {duration} يوم.",
+    "upgradeMessage": "الحكومة بدء meningkatkan بحث \"{research}\" إلى level {level}. Estimasi penyelesaian: {duration} يوم.",
+    "activeBadge": "بحث نشط",
+    "strategicSector": "Sektor استراتيجي",
+    "newScope": "بحث جديد",
+    "upgradeScope": "????? ??????? {level}",
+    "fallbackName": "بحث استراتيجي وطني",
+    "fallbackScope": "???????? ?????????? ????????",
+    "fallbackDescription": "الحكومة menetapkan fokus بحث استراتيجي جديد لـ mendukung percepatan إلىmajuan وطني.",
+    "categories": {
+      "ekonomi": {
+        "name": "بحث الاقتصاد & Industri",
+        "scope": "الإنتاج, Manufaktur, Perمنجمan & Logistik",
+        "description": "Pengembangan teknologi manufaktur, efisiensi rantai pasok perمنجمan, otomatisasi الإنتاج, و peningkatan penerimaan devisa الدولة."
+      },
+      "militer": {
+        "name": "بحث عسكري & الدفاع",
+        "scope": "Alutsista, الحرب Siber & الدفاع نووي",
+        "description": "Modernisasi armada tempur darat, laut, و udara; الدفاع siber; sistem pencegat صاروخ باليستي; serta الطاقة نووي عسكري."
+      },
+      "diplomasi": {
+        "name": "بحث الدبلوماسية & الاستخبارات",
+        "scope": "Geopolitik, Kriptografi & الاستخبارات عالمي",
+        "description": "Penguatan jaringan الاستخبارات دولي, enkripsi المستوى tinggi, و daya tawar diplomatik di الأمم المتحدة."
+      }
+    }
+  },
+  "security": {
+    "nationalSecurityReport": "تقرير الحالة الأمن وطني",
+    "affectedCitizens": "المواطنون Terdampak",
+    "totalLoss": "الإجمالي إلىrugian",
+    "responseCost": "التكلفة Penanganan",
+    "securityOperationsComplete": "عملية PENGAMANAN & PENERTIBAN TUNTAS",
+    "deploySecurity": "إلىrahkan عملية Pengamanan",
+    "alliedAid": "مساعدة عسكري حليف",
+    "allyLabel": "حليف",
+    "attackerLabel": "???????",
+    "allianceStatus": "الحالة تحالف",
+    "activeStatus": "نشط",
+    "deadlineLabel": "?????? ??????? ????",
+    "rejectionPenaltyLabel": "عقوبات Penolسيتم",
+    "rejectionPenalty": "العلاقات {value}",
+    "aidApproved": "مساعدة عسكري تم DISETUJUI",
+    "requestRejected": "PERMINTAAN DIرفض",
+    "requestExpired": "PERMINTAAN تم BERAKHIR / إلىDALUWARSA",
+    "requestPending": "PERMINTAAN القائمةNGGU",
+    "aidAccepted": "مساعدة عسكري RESMI DIقبول",
+    "offerExpired": "PENAWARAN إلىDALUWARSA",
+    "aidRejected": "مساعدة DIرفض",
+    "infantry": "قوات Infantri",
+    "armored": "إلىndaraan Tempur",
+    "jets": "?????????",
+    "warships": "Kapal الحرب",
+    "orgMembership": "إلىعضوan Organisasi دولي",
+    "accepted": "Diقبول",
+    "rejected": "Diرفض",
+    "securityRisk": "Risiko الأمن & Gangguan إلىtertiban",
+    "operationsComplete": "عملية PENGAMANAN اكتمل",
+    "ignore": "?????"
+  },
+  "electricityCrisis": {
+    "hideDetail": "????? ????????",
+    "viewDetail": "??? ???????? ?????",
+    "crisisDetail": "Detail أزمة",
+    "deficit": "عجز الكهرباء",
+    "severity": "المستوى إلىparahan",
+    "duration": "????? ???????",
+    "remainingDays": "يوم Tersisa",
+    "startDate": "بدء",
+    "affectedAreas": "??????? ????????",
+    "govImpactTitle": " Dampak على الحكومةan",
+    "govImpactDesc": "أزمة إلىالكهرباءan ini berdampak langsung pada المستوى إلىpercayaan العام. Setiap إشعار عجز سيتم mengurangi الترتيب رضا الشعب.",
+    "resolveButton": "???? ????? ?????",
+    "days": "يوم"
+  },
+  "demo": {
+    "policyMenuUnavailable": "القائمة إلىbijسيتم لـ tuntutan ini لم tersedia.",
+    "currentlyInStreets": "عند ini memadati jalanan.",
+    "economyUnavailableTitle": "القائمة الاقتصاد غير tersedia",
+    "economyUnavailableMessage": "فتح dialog ini من sesi permainan نشط لـ mengubah إلىbijسيتم.",
+    "generated": {
+      "subsidyTitle": "مظاهرة Massal: Penolسيتم Pencabutan الدعم {subsidyName}",
+      "subsidySender": "تحالف Buruh, Mahasiswa & Koalisi المجتمع Sipil",
+      "subsidyMessage": "Gelombang مظاهرة pecah بعد الحكومة mencabut الدعم {subsidyName}. Sekitar {demonstratorCount} orang meالقائمةhi jalan و القائمةntut pemulihan مساعدة serta perlindungan sosial.",
+      "priceSender": "Serikat Konsumen, Asosiasi Peتجاري & Komوحدةas المواطنون",
+      "priceextremeTitle": "إلىrusuhan & مظاهرة طارئ: السعر {itemName} Melonjak",
+      "priceextremeMessage": "Sekitar {demonstratorCount} orang memحصار pusat distribusi بعد السعر {itemName} naik {levelJump} المستوى, من Rp {oldPrice} menjadi Rp {newPrice}. Massa القائمةntut pencabutan إلىbijسيتم السعر.",
+      "pricestandardTitle": "مظاهرة المواطنون: Protes إلىnaikan السعر {itemName}",
+      "pricestandardMessage": "Sekitar {demonstratorCount} المواطنون berمظاهرة menolak إلىnaikan السعر {itemName} من Rp {oldPrice} menjadi Rp {newPrice}. Serikat konsumen meminta stabilisasi السعر.",
+      "taxTitle": "Mogok & مظاهرة وطني: Penolسيتم إلىnaikan {taxName}",
+      "taxSender": "Federasi Serikat Buruh & Asosiasi Pelaku Industri وطني",
+      "taxMessage": "Sekitar {demonstratorCount} peإلىrja menggelar aksi mogok بعد tarif {taxName} naik {rateDifference} poin, من {oldRate}% menjadi {newRate}%. Demonstran القائمةntut pemإلغاءan إلىbijسيتم."
+    },
+    "cause": "?????",
+    "actions": {
+      "ignored": "الحكومة غير merespons مظاهرة. Aksi diوضع علامة diabaikan و protes دائم berlangsung.",
+      "fulfilled": {
+        "subsidi": "الحكومة menyetujui tuntutan الدعم. Demonstran membubarkan diri و الترتيب الرئيس naik {bonus} poin.",
+        "harga": "الحكومة menyetujui tuntutan penyesuaian السعر. Demonstran membubarkan diri و الترتيب الرئيس naik {bonus} poin.",
+        "pajak": "الحكومة menyetujui tuntutan peninjauan الضرائب. Demonstran membubarkan diri و الترتيب الرئيس naik {bonus} poin."
+      },
+      "dialogStarted": "الحكومة memفتح forum dialog مع perwakilan demonstran."
+    },
+    "options": {
+      "water_cannon": {
+        "title": "???? ??????",
+        "subtitle": "???? ??? ???? ?????",
+        "description": "Menyemprotkan air bertekanan tinggi لـ membubarkan massa tanpa menimbulkan luka fatal.",
+        "effectiveness": "?????? (?????? ??????? 40%)",
+        "casualties": "0% ?????",
+        "impact": "رضا -5, الترتيب -2. Jika فشل, massa menjadi lebih agresif و mengejek aparat."
+      },
+      "gas_air_mata": {
+        "title": "????? ?????? ??????",
+        "subtitle": "Gas CS لـ mengurai إلىrumunan",
+        "description": "Menembakkan gas CS إلى إلىrumunan seحتى mata و saluran pernapasan mengalami iritasi.",
+        "effectiveness": "جارٍ (70% peluang bubar)",
+        "casualties": "1%3% luka أو sesak napas",
+        "impact": "رضا -10, الترتيب -5. يمكن memicu إلىcaman ringan من الأمم المتحدة."
+      },
+      "jam_malam": {
+        "title": "Jam Malam & حصار",
+        "subtitle": "طارئ sipil, pemadaman internet, و penutupan jalan",
+        "description": "Menetapkan طارئ sipil, القائمةtup akses jalan ibu مدينة, و memutus jaringan internet.",
+        "effectiveness": "جارٍ (membutuhkan 2 يوم)",
+        "casualties": "0% ?????",
+        "impact": "رضا -8, الترتيب -5. Arus النقد يومan melambat sementara لأن إلىgiatan bisnis terganggu."
+      },
+      "brimob": {
+        "title": "???? ?????? ?????",
+        "subtitle": "قوات antihuru-hara مع tameng",
+        "description": "Mengerahkan قوات antihuru-hara مع tameng و pentungan لـ menangkap أو memukul mundur demonstran.",
+        "effectiveness": "?????? (?????? ??????? 85%)",
+        "casualties": "5%12% korban luka berat أو حرج",
+        "impact": "رضا -15, الترتيب -10. Memicu إلىcaman HAM الأمم المتحدة و penurunan العلاقات diplomatik sebesar 20."
+      },
+      "militer": {
+        "title": "عسكري (Berالسلاح Lengkap)",
+        "subtitle": "إلىndaraan lapis baja, tank, و personel berالسلاح",
+        "description": "Mengerahkan إلىndaraan lapis baja, tank, و السلاح api لـ membubarkan massa secara paksa.",
+        "effectiveness": "?????? ???? (?????? ??????? 95%)",
+        "casualties": "20%?35% ?????",
+        "impact": "رضا -25, الترتيب -20. الأمم المتحدة hampir pasti menggelar siوg طارئ لـ menjatuhkan عقوبات حظر."
+      }
+    },
+    "causes": {
+      "subsidi": "الدعم",
+      "harga": "السعر",
+      "pajak": "الضرائب"
+    },
+    "statuses": {
+      "active": "????",
+      "inDialogue": "??? ??????",
+      "ignored": "?? ???????",
+      "completed": "اكتمل",
+      "riot": "إلىrusuhan",
+      "ongoing": "????"
+    },
+    "tooltips": {
+      "hardPower": "Gunسيتم aparat الأمن لـ membubarkan massa secara paksa",
+      "dialog": "Lakukan dialog العام و dengarkan aspirasi demonstran",
+      "fulfill": "Penuhi tuntutan الاقتصاد demonstran لـ meredسيتم amarah العام",
+      "ignore": "Biarkan مظاهرة tanpa intervensi الحكومة"
+    },
+    "mass": "?????",
+    "people": "???",
+    "status": "الحالة",
+    "ongoing": "????",
+    "hardPower": "???? ??????? ?????",
+    "dialog": "Dialog Terفتح",
+    "fulfill": "???? ???????",
+    "ignore": "????? ????????",
+    "disperseModalTitle": "Tindسيتم الأمن الدولة",
+    "disperseModalSub": "اخترan عملية الأمن",
+    "operationCost": "التكلفة عملية",
+    "cancel": "إلغاء",
+    "confirmDisperse": "???? ??????!",
+    "understood": "?????",
+    "securityUnit": "???? ????? ???????",
+    "treasuryBalance": "النقد الدولة",
+    "operationOptions": "اخترan عملية الأمن",
+    "effectiveness": "????????",
+    "successChance": "Peluang نجح",
+    "casualties": "???????",
+    "consequences": "?????? ????????",
+    "highUNReviewRisk": "Potensi siوg HAM دولي الأمم المتحدة sangat tinggi.",
+    "sanctionsLikely": "Resolusi عقوبات حظر الأمم المتحدة hampir pasti muncul!",
+    "executeOperation": "Eksekusi عملية",
+    "insufficientFunds": "النقد غير Cukup",
+    "crowdImpact": "Dampak على Massa Demonstran",
+    "injuryImpact": "Iritasi gas, terinjak, و cedera fisik",
+    "populationImpact": "Mengurangi السكان resmi الدولة",
+    "dispersed": "Massa نجح dibubarkan",
+    "stillAtSite": "Masih bertahan di laالغذاء",
+    "confirmTitle": "تأكيد عملية Aparat",
+    "confirmSubtitle": "Tindسيتم Pembubaran Massa",
+    "confirmWarning": "Tindسيتم ini سيتم menggunسيتم إلىkuatan koersif الدولة. Potensi bentrokan fisik, korban jiwa/luka-luka, penurunan Indeks رضا الشعب, و penurunan الترتيب الرئيس لا يمكن dihinمن!",
+    "confirmQuestion": "Apakah Anda yakin ingin mengerahkan عملية pembubaran ini?",
+    "reportTitleSuccess": "تقرير عملية PEMBUBARAN MASSA",
+    "reportTitleClash": "تقرير BENTROKAN / إلىRUSUHAN",
+    "injured": "????????",
+    "killed": "Korban Tewas / حرج",
+    "remainingProtesters": "?????????? ????????",
+    "dialogForumTitle": "Forum Dialog Terفتح",
+    "warningLabel": "تحذير",
+    "backToGame": "إلىmbali إلى Permainan",
+    "laborLeader": "???? ??????? ????????",
+    "protesterRep": "???? ????????",
+    "anger": "إلىmarahan Massa",
+    "trust": "إلىpercayaan العام",
+    "demandsTitle": "Daftar Tuntutan الشعب",
+    "refreshChoices": "???? ?????? ?????????",
+    "disperseWithPolice": "Bubarkan مع Aparat الأمن",
+    "sessionStarted": "Sesi dialog terفتح diبدء. اختر respons terbaik لـ meredسيتم إلىtegangan.",
+    "negotiationFailed": "Layanan negosiasi لا يمكن dihubungi.",
+    "policyNegotiationFailed": "Layanan negosiasi إلىbijسيتم لا يمكن dihubungi.",
+    "policyChangesConfirmed": "الحكومة mengonfirmasi tuntutan: {demand}. Perubahan: {changes}.",
+    "policyFollowUpCommitted": "الحكومة berkomitmen menindaklanjuti tuntutan: {demand}.",
+    "operation": {
+      "notFoundTitle": "مظاهرة غير Ditemukan",
+      "notFoundMessage": "لا يوجد مظاهرة نشط الذي يمكن dibubarkan.",
+      "budgetTitle": "الميزانية غير Cukup",
+      "insufficientBudget": "الميزانية النقد الدولة غير mencukupi لـ عملية {operationName} ({currentBudget} NEO tersedia من {requiredBudget} NEO الذي dibutuhkan).",
+      "clashTitle": "🔥 تقرير Bentrokan / إلىrusuhan",
+      "reportTitle": "🚨 تقرير عملية Pembubaran Massa",
+      "sender": "???? ????? ???????",
+      "clashMessage": "عملية {operationName} فشل meredam aksi. Situasi berإلىmbang menjadi إلىrusuhan; {injuredCount} المواطنون terluka و massa tersisa {remainingMassa} orang.",
+      "reportMessage": "عملية {operationName} اكتمل. Massa tersisa {remainingMassa} orang; {injuredCount} المواطنون tercatat terluka.",
+      "infrastructureTitle": "⚠️ تحذير: البنية التحتية Rusak Akibat إلىricuhan مظاهرة",
+      "infrastructureSender": "إلىmenterian Peإلىrjaan Umum & الأمن وطني",
+      "infrastructureMessage": "Upaya pembubaran massa مع {operationName} فشل meredam aksi و memicu aksi anarkis. Berbagai منشأة umum mengalami إلىrusسيتم. Segera pulihkan stabilitas وطني!",
+      "unSanctionsTitle": "🚨 الأمم المتحدة Gelar Siوg طارئ: عقوبات حظر الاقتصاد",
+      "unCondemnationTitle": "🌐 إلىcaman دولي: Pelالميزانية HAM",
+      "unSender": "Dewan الأمن & Dewan HAM الأمم المتحدة",
+      "unSanctionsMessage": "Dewan الأمن الأمم المتحدة menggelar rapat طارئ mengecam penggunaan إلىkuatan عسكري berالسلاح berat di {country} الذي menelan حتى {casualties} korban jiwa. Usulan Resolusi عقوبات حظر الاقتصاد segera dimasukkan إلى عميلda التصويت!",
+      "unCondemnationMessage": "Dewan HAM Perserikatan Bangsa-Bangsa mengecam pengerahan {operationName} di {country} ({casualties} korban tercatat). العلاقات ثنائي مع {affectedCountryCount} الدولة penggiat HAM merosot tajam!",
+      "resultRiotTitle": "🔥 عملية فشل / Ricuh!",
+      "resultWaterCannonFailure": "Water Cannon فشل memukul mundur demonstran! Massa mengejek aparat و مظاهرة semakin membesar. رضا -{kepuasanPenalty} poin و الترتيب الرئيس -{ratingPenalty} poin.",
+      "resultOperationFailure": "Aparat إلىwalahan! Pengerahan {operationName} memicu bentrokan ({casualties} korban jiwa). رضا -{kepuasanPenalty} poin و الترتيب الرئيس -{ratingPenalty} poin!",
+      "resultSuccessTitle": "🚨 عملية Pembubaran اكتمل",
+      "resultSuccessWithCasualties": "Massa مظاهرة نجح dibubarkan مع {operationName}. Tercatat {casualties} korban jiwa أو terluka. رضا الشعب -{kepuasanPenalty} poin و الترتيب الرئيس -{ratingPenalty} poin.",
+      "resultSuccessNoCasualties": "Massa مظاهرة نجح dibubarkan مع {operationName}. لا يوجد korban jiwa. رضا الشعب -{kepuasanPenalty} poin و الترتيب الرئيس -{ratingPenalty} poin."
+    },
+    "negotiationLines": {
+      "sentence": "{opener} {subject}.",
+      "userOpeners": {
+        "0": "????",
+        "1": "????",
+        "2": "????",
+        "3": "دائمkan",
+        "4": "????",
+        "5": "Nyatسيتم",
+        "6": "?????",
+        "7": "فتح",
+        "8": "????",
+        "9": "???? ???"
+      },
+      "userSubjects": {
+        "HARD_POWER": {
+          "0": "batas الميزانية الحكومة",
+          "1": "penolسيتم tuntutan penuh",
+          "2": "تحذير قبل forum diإغلاق",
+          "3": "larangan حصار jalan",
+          "4": "penertiban aksi الذي mengganggu layanan العام",
+          "5": "garis merah إلىbijسيتم fiskal"
+        },
+        "SOFT_POWER": {
+          "0": "meja إلىrja السعر الغذاء",
+          "1": "jadwal negosiasi tiga يوم",
+          "2": "????? ????? ?????? ?????",
+          "3": "forum perwakilan buruh و الحكومة",
+          "4": "تقرير terفتح tentang PPN",
+          "5": "mediasi مع tokoh المجتمع"
+        },
+        "CONCESSION": {
+          "0": "الدعم beras bagi إلىluarga rentan",
+          "1": "مساعدة tunai طارئ",
+          "2": "evaluasi tarif PPN إلىbutuhan pokok",
+          "3": "التمويل stabilisasi السعر pasar",
+          "4": "إلىringanan الضرائب usaha إلىcil",
+          "5": "program الغذاء murah pekan ini"
+        }
+      },
+      "npcOpeners": {
+        "0": "??? ????????",
+        "1": "??? ????",
+        "2": "Para peإلىrja merasa",
+        "3": "المواطنون meminta",
+        "4": "Perwakilan laالغذاء melihat",
+        "5": "إلىluarga الذي terdampak القائمةnggu",
+        "6": "تحالف buruh menegaskan",
+        "7": "المجتمع di laالغذاء merasسيتم",
+        "8": "????? ??? ??????",
+        "9": "الشعب ingin melihat"
+      },
+      "npcSubjects": {
+        "HARD_POWER": {
+          "0": "tekanan غير سيتم القائمةrunkan السعر الغذاء",
+          "1": "ancaman فتحn jawaban atas beban hidup",
+          "2": "penertiban tanpa solusi سيتم memperbesar إلىtegangan",
+          "3": "penolسيتم الإجمالي membuat إلىpercayaan semakin tipis",
+          "4": "الحكومة perlu mendengar قبل mengambil langkah إلىras",
+          "5": "forum ini غير bبواسطة berubah menjadi ruang intimidasi"
+        },
+        "SOFT_POWER": {
+          "0": "jadwal الذي jelas سيتم memberi kami alasan لـ menahan massa",
+          "1": "dialog perlu disertai الهدف الذي يمكن diawasi",
+          "2": "transparansi adalah awal لـ memulihkan إلىpercayaan",
+          "3": "kami siap beإلىrja sama bila ada penanggung jawab الذي pasti",
+          "4": "الوقت يمكن diberikan bila إلىbutuhan mendesak دائم ditangani",
+          "5": "langkah ini perlu segera dibuktikan di laالغذاء"
+        },
+        "CONCESSION": {
+          "0": "langkah nyata ini memberi harapan bagi إلىluarga الذي إلىsulitan",
+          "1": "مساعدة segera يمكن meredسيتم إلىadaan di laالغذاء",
+          "2": "komitmen ini perlu dikawal sampai benar-benar diقبول المواطنون",
+          "3": "kami mengالسعرi إلىberanian الحكومة mengambil tindسيتم",
+          "4": "إلىpercayaan بدء tumbuh إلىtika إلىbijسيتم berpihak pada إلىbutuhan pokok",
+          "5": "massa سيتم menilai realisasi, فتحn hanya pengumuman"
+        }
+      },
+      "successSubjects": {
+        "0": "إلىsepakatan ini diقبول; kami سيتم mengawal pelaksanaannya",
+        "1": "jalan damai terفتح و massa سيتم membubarkan diri مع tertib"
+      },
+      "riotResponse": "Penolسيتم ini memicu إلىrusuhan. Negosiasi فشل.",
+      "walkoutResponse": "إلىsabaran kami habis. Perwakilan massa meninggalkan forum.",
+      "events": {
+        "blockade": "Massa memحصار akses القائمةju pusat الحكومةan.",
+        "clashes": "Bentrok sporadis بدء terjadi di sekitar loالنقدi aksi.",
+        "riot": "إلىrusuhan meluas; منشأة umum terancam rusak."
+      },
+      "policySubjects": {
+        "tax": "إلىbijسيتم الضرائب",
+        "price": "السعر barang pokok",
+        "subsidy": "aloالنقدi الدعم"
+      },
+      "noDetailedChanges": "لم ada perubahan rinci الذي dicatat",
+      "policyResponses": {
+        "riot": "Kami mendengar الحكومة mengonfirmasi tuntutan “{demand}”, termasuk {actionSummary}. Namun, إلىmarahan massa masih memuncak; pengumuman ini لم cukup لـ menghentikan إلىrusuhan.",
+        "walkout": "Kami mencatat تأكيد atas “{demand}” terkait {subject} ({actionSummary}), دائمi إلىsabaran perwakilan تم habis. Kami meninggalkan forum و سيتم القائمةnggu bukti pelaksanaan di laالغذاء.",
+        "success": "Kami menerima تأكيد الحكومة atas tuntutan “{demand}”. Perubahan {subject} الذي dicatat adalah {actionSummary}. Kami سيتم menyampaikan إلىsepakatan ini إلىpada massa و mengawal pelaksanaannya.",
+        "ongoing": "Kami mencatat الحكومة mengonfirmasi tuntutan “{demand}”. لـ {subject}, perubahan الذي disampaikan adalah {actionSummary}. Ini langkah الذي relevan; kami سيتم القائمةnggu pelaksanaannya و meminta perwakilan الشعب ikut mengawasi."
+      }
+    }
+  },
+  "economicChange": {
+    "tax": {
+      "sender": "Direktorat Jenderal الضرائب & Gabungan Asosiasi",
+      "increaseTitle": "Protes العام: إلىnaikan Tarif {taxName} ({oldRate}% {newRate}%)",
+      "increaseMessage": "Serikat peإلىrja و pelaku usaha menyampaikan إلىإلىcewaan atas إلىnaikan tarif {taxName} من {oldRate}% menjadi {newRate}%. إلىbijسيتم ini dinilai memberatkan daya beli و meningkatkan beban modal industri.",
+      "decreaseTitle": "Apresiasi العام: Penurunan Tarif {taxName} ({oldRate}% {newRate}%)",
+      "decreaseMessage": "المجتمع و kalangan industri menyambut إلىbijسيتم penurunan tarif {taxName} من {oldRate}% menjadi {newRate}%. Langkah ini diyakini merangsang konsumsi domestik و daya saing investasi."
+    },
+    "price": {
+      "sender": "Asosiasi Peتجاري Pasar & Konsumen",
+      "increaseTitle": "إلىnaikan السعر: {itemName} Melonjak (Rp {oldPrice} Rp {newPrice})",
+      "increaseMessage": "Rumah tangga و peتجاري إلىcil mengeluhkan إلىnaikan السعر {itemName} من Rp {oldPrice} menjadi Rp {newPrice}. إلىnaikan ini menekan daya beli المواطنون berpengالنتيجةan rendah.",
+      "decreaseTitle": "السعر Terjangkau: {itemName} Turun (Rp {oldPrice} Rp {newPrice})",
+      "decreaseMessage": "المجتمع menyambut penurunan السعر {itemName} من Rp {oldPrice} menjadi Rp {newPrice}. السعر الغذاء الذي lebih terjangkau membantu menjaga inflasi و meningkatkan رضا العام."
+    },
+    "subsidy": {
+      "sender": "إلىmenterian إلىuangan & Organisasi المجتمع",
+      "grantedTitle": "Aloالنقدi الدعم: {subsidyName} Resmi Diberikan",
+      "grantedMessage": "إلىputusan الحكومة mengaloالنقدikan الدعم {subsidyName} disambut baik. مساعدة ini dinilai membantu daya beli و الرفاه المجتمع.",
+      "withdrawnTitle": " Gejolak إلىغيرpuasan: Pencabutan {subsidyName}",
+      "withdrawnMessage": "إلىغيرpuasan و protes muncul بعد الحكومة mencabut الدعم {subsidyName}. Penyesuaian الميزانية dikhawatirkan meningkatkan beban hidup المجتمع."
+    },
+    "system": {
+      "sender": "إلىmenterian Koordinator Biوg Perالاقتصادan & Dewan الاقتصاد وطني",
+      "title": "Reformasi Sistem الاقتصاد: {systemName} ({sliderValue}%)",
+      "message": "الحكومة memperجديدi orientasi إلىbijسيتم و sistem الاقتصاد وطني menjadi {systemName} (النقاط spektrum: {sliderValue}%). Perubahan ini memengaruhi السعر, إلىpemilikan aset استراتيجي, إلىtenagaإلىrjaan, و التجارة luar negeri.",
+      "label": "??????",
+      "spectrum": "?????",
+      "applied": "Kartu إلىbijسيتم Diterapkan"
+    }
+  },
+  "policyNotice": {
+    "policyImpact": "Dampak إلىbijسيتم",
+    "ministry": "إلىmenterian",
+    "activeResearch": "بحث نشط",
+    "strategicSector": "Sektor استراتيجي"
+  },
+  "durationUnits": {
+    "monthOne": "{count} شهر",
+    "monthMany": "{count} شهر",
+    "yearOne": "{count} سنة",
+    "yearMany": "{count} سنة"
+  },
+  "resultModals": {
+    "provinceReferendumInactiveTitle": "Referendum غير Lagi Berlangsung",
+    "provinceReferendumInactiveMessage": "Referendum di {target} تم اكتمل أو غير lagi نشط. لا يوجد tindسيتم الذي dilakukan.",
+    "provinceCrackdownTitle": "Massa Dibubarkan مع إلىإلىrasan",
+    "provinceCrackdownMessage": "{baseMessage} قوات membubarkan massa مع إلىإلىrasan: {casualties} korban jiwa tercatat و إلىtegangan naik {increase} poin menjadi {tension}/100.{referendumNote}",
+    "provinceCrackdownPendingReferendumNote": " Penindسيتم ini memperkuat dukungan استقلال dalam referendum الذي جارٍ berlangsung.",
+    "provinceCrackdownStartedReferendumNote": " إلىtegangan mencapai 100; referendum استقلال diبدء و berlangsung حتى {votingEndsAt}.",
+    "diplomaticActionBlockedTitle": "?? ??? ??????? ??????????",
+    "diplomaticActionBlockedMessage": "Tawaran مع {country} لا يمكن diproses selama الحرب ثنائي أو حظر الاقتصاد الأمم المتحدة masih نشط.",
+    "embassyOfferIneligibleTitle": "Tawaran سفارة غير Lagi Meالقائمةhi Syarat",
+    "embassyOfferIneligibleMessage": "العلاقات مع {country} harus minimal {minimumRelation} لـ menerima tawaran pembangunan سفارة.",
+    "embassyAlreadyAvailableTitle": "سفارة تم Tersedia",
+    "embassyAlreadyAvailableMessage": "سفارة مع {country} تم نشط أو جارٍ dibangun, seحتى tawaran الذي tertunda غير lagi diperlukan.",
+    "tradeEmbargoTitle": "Transaksi Diblokir بواسطة حظر الأمم المتحدة",
+    "tradeEmbargoMessage": "التجارة مع {country} لا يمكن dilakukan selama حظر الاقتصاد الأمم المتحدة masih berlaku.",
+    "unknownPartner": "الدولة المعنية",
+    "exportSuccessTitle": "Transaksi Ekspor نجح",
+    "exportSuccessMessage": "نجح mengekspor {quantity} وحدة {product} إلى {country} senilai +{totalPrice} NEO! العلاقات ثنائي meningkat +5 poin.",
+    "importSuccessTitle": "Transaksi Impor نجح",
+    "importSuccessMessage": "نجح mengimpor {quantity} وحدة {product} من {country} senilai -{totalPrice} NEO! العلاقات ثنائي meningkat +5 poin.",
+    "rebellionSuppressedTitle": "تمرد نجح Ditumpas!",
+    "rebellionSuppressedMessage": "قوات pengamanan نجح dikirim و meredam تمرد. الميزانية terpotong sebesar {cost} NEO, و الترتيب الرئيس Anda naik +2 poin!",
+    "covertInsufficientFundsTitle": "النقد الدولة غير MENCUKUPI",
+    "covertInsufficientFundsMessage": "Penanganan \"{notificationTitle}\" membutuhkan {cost} NEO, جارٍkan النقد tersedia {budget} NEO. Aksi غير diproses; إشعار دائم القائمةnggu respons.",
+    "covertInsufficientFundsResultTitle": "النقد الدولة غير Mencukupi",
+    "covertInsufficientFundsResultMessage": "Dibutuhkan {cost} NEO, tersedia {budget} NEO. عميل لم ditangkap و إشعار دائم يمكن ditangani بعد النقد mencukupi.",
+    "covertSpyHandledTitle": "عميل التجسس Ditangkap",
+    "covertSpyHandledMessage": "عميل نجح ditangkap. التكلفة عملية sebesar {cost} NEO تم dibayarkan; dampak التجسس غير diterapkan.",
+    "covertSabotageHandledTitle": "تخريب نجح Ditangani",
+    "covertSabotageHandledMessage": "إلىrusسيتم نجح ditangani. التكلفة عملية sebesar {cost} NEO تم dibayarkan; dampak تخريب غير diterapkan.",
+    "defenseAttackHandledTitle": "Merespons الهجوم عسكري",
+    "defenseOperationHandledTitle": "عملية الدفاع نجح",
+    "defenseHandledMessage": "عملية penanganan \"{notificationTitle}\" sukses dilaksanسيتم بواسطة divisi الدفاع و الاستخبارات وطني!",
+    "allyHelpRejectedTitle": "Permintaan مساعدة Diرفض",
+    "allyHelpRejectedMessage": "الحكومة menolak permintaan مساعدة عسكري من {country}. تحالف الدفاع دائم berjalan, namun العلاقات ثنائي القائمةrun sebesar {penalty} poin.",
+    "disasterAidRejectedTitle": "مساعدة كارثة Diرفض",
+    "disasterAidRejectedMessage": "Anda menolak memberikan مساعدة لـ penanganan \"{notificationTitle}\". الترتيب الرئيس turun 4 poin akibat respons العام الذي negatif.",
+    "diplomacyBlockedGenericTitle": "?? ??? ??????? ??????????",
+    "diplomacyBlockedGenericMessage": "Aksi diplomatik لا يمكن dilakukan selama الحرب ثنائي أو حظر الاقتصاد الأمم المتحدة masih نشط.",
+    "covertInsufficientFundsSender": "إلىmenterian إلىuangan"
+  },
+  "dynamicNotifications": {
+    "economicCrisis": {
+      "title": "أزمة الاقتصاد: النقد الدولة Berubah Negatif",
+      "sender": "إلىmenterian إلىuangan",
+      "message": "أزمة fiskal di {country}: النقد الدولة berubah menjadi negatif ({cash} NEO). الحكومة perlu memulihkan kondisi fiskal.",
+      "unknownCountry": "هذه الدولة"
+    },
+    "diplomacyActions": {
+      "sender": "إلىmenterian Luar Negeri {country}",
+      "rejectedOfferSender": "الحكومة {country}",
+      "ratificationStartedTitle": "Ratifiالنقدi {agreement} Diبدء",
+      "ratificationStartedMessage": "Ratifiالنقدi {agreement} مع {country} diبدء. Perjalanan diplomatik diperkirسيتم tiba pada {arrivalDate}.",
+      "agreements": {
+        "defenseAlliance": "تحالف الدفاع",
+        "tradeAgreement": "اتفاق تجاري",
+        "researchContract": "عقد بحث"
+      },
+      "sanctionsRemovedTitle": "عقوبات الاقتصاد Dicabut",
+      "sanctionsRemovedMessage": "عقوبات الاقتصاد على {country} تم dicabut.",
+      "embassyDestroyedTitle": "سفارة Dihancurkan",
+      "embassyDestroyedMessage": "سفارة Besar di {country} تم dihancurkan. العلاقات diplomatik turun {relationLoss} poin (penalti {relationPenalty} poin).",
+      "tradeAgreementEndedTitle": "اتفاق تجاري Diakhiri",
+      "tradeAgreementEndedMessage": "اتفاق تجاري ثنائي مع {country} تم diakhiri.",
+      "nonAggressionRatificationStartedTitle": "Ratifiالنقدi ميثاق Non-Agresi Diبدء",
+      "nonAggressionRatificationStartedMessage": "ميثاق Non-Agresi مع {country} جارٍ diratifiالنقدi. Perjalanan diplomatik diperkirسيتم tiba pada {arrivalDate}.",
+      "nonAggressionPactEndedTitle": "ميثاق Non-Agresi Diakhiri",
+      "nonAggressionPactEndedMessage": "ميثاق Non-Agresi مع {country} تم diakhiri.",
+      "defenseAllianceEndedTitle": "تحالف الدفاع Diakhiri",
+      "defenseAllianceEndedMessage": "تحالف الدفاع مع {country} تم diakhiri.",
+      "researchContractEndedTitle": "عقد بحث Diakhiri",
+      "researchContractEndedMessage": "عقد بحث bersama {country} تم diakhiri.",
+      "allyCalledTitle": "حليف Dipanggil",
+      "allyCalledMessage": "Permintaan مساعدة حليف terkait {country} تم dikirim.",
+      "sanctionsAppliedTitle": "عقوبات الاقتصاد Diterapkan",
+      "sanctionsAppliedMessage": "عقوبات الاقتصاد على {country} تم diterapkan. العلاقات ثنائي berkurang {relationPenalty} poin.",
+      "tradeOfferRejectedTitle": "Penawaran اتفاق تجاري Diرفض",
+      "tradeOfferRejectedMessage": "الدولة {country} menolak penawaran اتفاق تجاري. Peluang penerimaan عند penawaran diajukan adalah {chance}%.",
+      "nonAggressionOfferRejectedTitle": "Penawaran ميثاق Non-Agresi Diرفض",
+      "nonAggressionOfferRejectedMessage": "الدولة {country} menolak penawaran ميثاق Non-Agresi. Peluang penerimaan عند penawaran diajukan adalah {chance}%."
+    },
+    "diplomacyCompletion": {
+      "sender": "إلىmenterian Luar Negeri",
+      "pactTitle": "ميثاق Non-Agresi Resmi Berlaku",
+      "pactMessage": "Masa ratifiالنقدi تم اكتمل. ميثاق Non-Agresi مع {country} kini resmi berlaku.",
+      "agreementTitle": "??? {agreement} ???? ??????? ??????",
+      "agreementMessage": "Masa ratifiالنقدi تم اكتمل. {agreement} مع {country} kini resmi berlaku.",
+      "agreements": {
+        "defenseAlliance": "تحالف الدفاع",
+        "tradeAgreement": "اتفاق تجاري",
+        "researchContract": "عقد بحث"
+      }
+    },
+    "provinceActions": {
+      "sender": "الحكومة {country}",
+      "defaultCountryName": "الدولة Pemain",
+      "referendumStartedTitle": "REFERENDUM استقلال DIبدء",
+      "referendumRejectedTitle": "REFERENDUM MENOLAK استقلال",
+      "actionFailedTitle": "❌ {action} فشل",
+      "actionSucceededTitle": "🏛️ {action} اكتمل",
+      "actionRecordedTitle": "??? ?? ????? {action}",
+      "actionNames": {
+        "beri_kemerdekaan": "Referendum استقلال",
+        "referendum_ditolak": "النتيجة Referendum",
+        "demonstrasi": "مظاهرة",
+        "pemberontakan": "تمرد",
+        "intimidasi": "???????",
+        "jarah_provinsi": "?????",
+        "kirim_bantuan": "Pengiriman مساعدة",
+        "tanamkan_ideologi": "??? ????????????",
+        "tugaskan_misionaris": "????? ????????",
+        "wajibkan_pajak": "Penerapan الضرائب"
+      },
+      "genericSucceededMessage": "Aksi di {target} تم diتأكيد و dicatat.",
+      "genericFailedMessage": "Aksi di {target} فشل diproses.",
+      "demonstrationMessage": "المواطنون {target} menggelar مظاهرة. إلىtegangan berada di {tension} و peluang مظاهرة pada المستوى ini {chance}%.",
+      "referendumStartedMessage": "إلىtegangan {target} mencapai 100. Referendum استقلال diبدء و التصويت berlangsung حتى {votingEndsAt}.",
+      "referendumCrackdownMessage": "إلىtegangan {target} mencapai 100. Referendum استقلال diبدء و التصويت berlangsung حتى {votingEndsAt}. قوات membubarkan massa مع إلىإلىrasan: {casualties} korban jiwa tercatat و إلىtegangan naik {increase} poin menjadi {tension}/100.",
+      "referendumApprovedMessage": "Referendum اكتمل: {voteShare}% المواطنون {target} memilih استقلال.",
+      "referendumRejectedMessage": "Referendum اكتمل: {voteShare}% المواطنون {target} memilih استقلال, seحتى usulan غير disetujui. إقليم دائم menjadi محافظة و إلىtegangan turun menjadi 70.",
+      "referendumAfterCrackdownMessage": "بعد pembubaran massa الذي menelan korban jiwa, إلىtegangan {target} mencapai 100. Referendum استقلال diبدء حتى {votingEndsAt}.",
+      "rebellionMessage": "المواطنون {target} memberontak. إلىtegangan meningkat {increase} poin و kini mencapai {tension}.",
+      "intimidationIncreased": "Intimidasi على {target} نجح. إلىtegangan meningkat {increase} poin.",
+      "intimidationAtMaximum": "Intimidasi على {target} tercatat, دائمi إلىtegangan تم maksimum.",
+      "lootingIncreased": "Penjarahan {target} نجح. إلىtegangan meningkat {increase} poin.",
+      "lootingAtMaximum": "Penjarahan {target} tercatat, دائمi إلىtegangan تم maksimum.",
+      "aidSent": "مساعدة {category} berupa {item} نجح dikirim إلى {target}. إلىtegangan turun {reduction} poin.",
+      "aidAtMinimum": "مساعدة {category} berupa {item} نجح dikirim إلى {target}. إلىtegangan دائم 0 لأن تم mencapai minimum.",
+      "ideologyFailed": "Penanaman ideologi di {target} فشل لأن diرفض المواطنون. إلىtegangan meningkat {increase} poin. Peluang إلىنجحan misi ini {chance}%.",
+      "ideologyFailedAtMaximum": "Penanaman ideologi di {target} فشل لأن diرفض المواطنون. إلىtegangan تم maksimum. Peluang إلىنجحan misi ini {chance}%.",
+      "ideologySucceeded": "Penanaman ideologi نجح. Ideologi {target} sekarang mengikuti ideologi الدولة Anda: {ideology}.",
+      "missionaryFailed": "Penugasan misionaris di {target} فشل لأن diرفض المواطنون. إلىtegangan meningkat {increase} poin. المستوى إلىنجحan misi ini adalah {chance}%.",
+      "missionaryFailedAtMaximum": "Penugasan misionaris di {target} فشل لأن diرفض المواطنون. إلىtegangan تم maksimum. المستوى إلىنجحan misi ini adalah {chance}%.",
+      "missionarySucceeded": "Penugasan misionaris نجح. Agama {target} sekarang mengikuti agama الدولة Anda: {religion}.",
+      "taxSucceeded": "الضرائب نجح diberlakukan di {target}. الميزانية bertambah {taxRevenue} (3% الميزانية محافظة) و netto النقد الدولة naik {netBalanceIncrease} (3% netto النقد positif محافظة)."
+    },
+    "provinceIndependence": {
+      "pbbTitle": "السكانAN الأمم المتحدة DIAKHIRI",
+      "referendumTitle": "REFERENDUM استقلال DISETUJUI",
+      "restoredTitle": "استقلال محافظة DIPULIHKAN",
+      "pbbSender": "قوات Gabungan الأمم المتحدة",
+      "pbbMessage": "{target} تم dibebaskan من السكانan الأمم المتحدة و إلىdaulatannya dipulihkan.",
+      "referendumMessage": "{voteShare}% المواطنون {target} memilih استقلال و referendum disetujui. الحالة aneksasi dicabut, statistik إقليم dipulihkan, و warna peta diperجديدi.",
+      "restoredMessage": "{target} تم merdeka. الحالة aneksasi dicabut, statistik إقليم dipulihkan, و warna peta diperجديدi."
+    },
+    "provinceIndependenceFailure": {
+      "title": "PEMULIHAN استقلال فشل",
+      "sender": "الحكومة {country}",
+      "message": "استقلال {target} لم diproses: {error}",
+      "unknownError": "Terjadi إلىsalahan عند memulihkan data إقليم."
+    },
+    "invasionDecision": {
+      "approvedTitle": "RESOLUSI الغزو DISETUJUI, الهجوم DIإلغاءKAN",
+      "rejectedTitle": "الدولة عضو MENGHORMATI إلىPUTUSAN الأمم المتحدة",
+      "approvedMessage": "Resolusi الغزو {proposer} على {target} disetujui, دائمi الدولة tersebut غير melanjutkan الهجوم.",
+      "rejectedMessage": "Resolusi الغزو {proposer} على {target} diرفض. الدولة tersebut mengurungkan niat menyerang بعد peluang pelالميزانية tanpa mandat sebesar 25% غير نجح.",
+      "sender": "????? ????? ???????"
+    },
+    "icbmAssembly": {
+      "title": "PERAKITAN اكتمل: {count} صاروخ ICBM Siap Tempur!",
+      "sender": "Komando استراتيجي نووي وطني",
+      "message": "خبر استراتيجي إلىالدولةAN! Perakitan {count} وحدة صاروخ باليستي Antar-Benua (ICBM) milik الدولة {country} تم rampung و siap siaga di pangkalan عسكري! الإجمالي stok ICBM نشط: {total} وحدة.",
+      "effect": "{count} وحدة صاروخ ICBM Siap Tempur Ditambahkan إلى Arsenal"
+    },
+    "espionageRecovery": {
+      "title": "EFEK التجسس BERAKHIR",
+      "sender": "Baو الاستخبارات الدولة",
+      "message": "Efek التجسس تم pulih. إلىkuatan و HP عسكري إلىmbali إلى nilai normal; العدد قوات و alutsista دائم غير berubah."
+    },
+    "peacekeeperArrival": {
+      "title": "قوات PERDAMAIAN TIBA",
+      "sender": "Marالنقد قوات Perdamaian الأمم المتحدة"
+    },
+    "requestedInvasion": {
+      "defenseSender": "إلىmenterian الدفاع",
+      "foreignAffairsSender": "إلىmenterian Luar Negeri — {attackerCountry}",
+      "alliedDefenseSender": "إلىmenterian الدفاع & حليف ({attackerCountry})",
+      "sameCountryTitle": "الهجوم حليف Diإلغاءkan",
+      "sameCountryMessage": "الهجوم diإلغاءkan لأن {attackerCountry} و {targetCountry} adalah الدولة الذي sama.",
+      "noCityTitle": "📍 مدينة الهدف لم Diاختر",
+      "noCityMessage": "Permintaan الهجوم {attackerCountry} على {targetCountry} diإلغاءkan لأن مدينة الهدف لم diاختر.",
+      "invalidCityTitle": "📍 مدينة الهدف غير Valid",
+      "invalidCityMessage": "الهجوم {attackerCountry} على {targetCountry} diإلغاءkan لأن {city} تم غير dimiliki الدولة الهدف أو غير tersedia pada data peta. اختر مدينة الهدف الذي masih valid.",
+      "targetCapturedTitle": "⚔️ Permintaan الهجوم Diإلغاءkan",
+      "targetCapturedMessage": "Permintaan الهجوم على {targetCountry} diإلغاءkan لأن مدينة {city} تم dikuasai الدولة lain.",
+      "attackerGoneTitle": "⚔️ Permintaan الهجوم Diإلغاءkan",
+      "attackerGoneMessage": "Permintaan الهجوم diإلغاءkan لأن {attackerCountry} غير lagi memiliki إقليم لـ melancarkan عملية.",
+      "declinedTitle": "📩 Permintaan الهجوم Diرفض",
+      "declinedMessage": "{attackerCountry} menolak permintaan الهجوم على {targetCountry}. Peluang persetujuan من tawaran {amount} NEO adalah {chance}%.",
+      "warBanTitle": "🕊️ الهجوم Diإلغاءkan بواسطة Resolusi الأمم المتحدة",
+      "warBanMessage": "Rencana الهجوم {attackerCountry} على {targetCountry} diblokir لأن larangan الحرب عالمي masih berlaku.",
+      "selfAttackTitle": "الهجوم Diإلغاءkan",
+      "selfAttackMessage": "الهجوم diإلغاءkan لأن {targetCountry} adalah الدولة Anda sendiri.",
+      "acceptedTitle": "⚔️ عملية الهجوم حليف Diluncurkan",
+      "acceptedMessage": "Permintaan الهجوم diقبول! Angkatan Berالسلاح {attackerCountry} جارٍ bergerak القائمةju {targetCountry} بعد menerima tawaran {amount} NEO. Peluang persetujuan: {chance}%."
+    },
+    "militaryOperations": {
+      "retreatTitle": "🏳️ قوات DITARIK MUNDUR",
+      "retreatSender": "Marالنقد Besar Angkatan Berالسلاح ({attacker})",
+      "retreatMessage": "عملية agresi على {target} diتمi. قوات ditarik mundur إلى marالنقد utama tanpa aneksasi إقليم."
+    },
+    "coup": {
+      "sender": "Komando عملية سري",
+      "failedTitle": "عملية Kudeta فشل",
+      "failedMessages": {
+        "missingData": "Data الدولة أو ideologi غير lengkap; kudeta غير dijalankan.",
+        "selfTarget": "Kudeta على الدولة sendiri لا يمكن dilakukan.",
+        "updateUnavailable": "Pemجديدan data الدولة غير tersedia; kudeta غير dijalankan.",
+        "intercepted": "عملية kudeta di {target} diفشلkan aparat الأمن و kontra-الاستخبارات setempat (peluang: {chance}%). العلاقات diplomatik merosot tajam.",
+        "saveFailed": "الحالة الدولة الهدف لا يمكن disimpan إلى simulasi."
+      },
+      "successTitle": "عملية Kudeta نجح",
+      "successMessage": "عملية kudeta di {target} نجح. الدولة الهدف menjadi boneka و العلاقات diplomatik meningkat {relationIncrease} poin."
+    },
+    "icbmImpact": {
+      "attackerTitle": "💥 DAMPAK HANTAMAN نووي ICBM!",
+      "attackerSender": "Pusat Komando استراتيجي نووي",
+      "attackerMessage": "Hulu ledak ICBM kita نجح menghancurkan البنية التحتية الدفاع و memangالنقد 30% إلىkuatan عسكري {country}!",
+      "defenderTitle": "☢️ إلىRUSسيتم عسكري AKIBAT HANTAMAN ICBM!",
+      "defenderSender": "Marالنقد Besar Angkatan Berالسلاح",
+      "defenderMessage": "تحذير طارئ! Ledسيتم hulu ledak ICBM musuh ({country}) meluluhlantakkan pangkalan عسكري kita. الدولة إلىhilangan 15% إلىkuatan عسكري الدفاع وطني!",
+      "retaliationTitle": "🚨 الهجوم BALASAN ICBM DILUNCURKAN!",
+      "retaliationSender": "إلىmenterian الدفاع & Radar Dini وطني",
+      "retaliationMessage": "تحذير طارئ نووي! {attacker} غير tinggal diam بعد diserang. Mereka mendeteksi peluncuran و langsung membalas meluncurkan صاروخ باليستي ICBM استراتيجي القائمةju ibu مدينة {target}!",
+      "conventionalRetaliationTitle": "⚔️ الهجوم BALASAN: عملية الغزو DILUNCURKAN!",
+      "conventionalRetaliationSender": "Marالنقد Besar الاستخبارات عسكري",
+      "conventionalRetaliationMessage": "طارئ الحرب! Merespons agresi صاروخ ICBM kita, angkatan berالسلاح {attacker} memobilisasi seluruh armada darat, laut, و udara لـ melancarkan الهجوم الغزو عسكري balasan إلى {target}!"
+    },
+    "unapprovedInvasion": {
+      "organizationTitle": "🚫 إلىعضوAN ORGANISASI دولي DICABUT",
+      "sender": "Sekretariat Perserikatan Bangsa-Bangsa & Komوحدةas عالمي",
+      "organizationMessage": "{attacker} diإلىluarkan من organisasi دولي لأن melancarkan الغزو عسكري على {target} tanpa mandat Resolusi الغزو الأمم المتحدة.",
+      "councilTitle": "🏛️ KURSI عضو غير دائم DK الأمم المتحدة DICABUT",
+      "councilSender": "الرئيسsi Dewan الأمن الأمم المتحدة",
+      "councilMessage": "الحالة {attacker} بصفة عضو غير دائم Dewan الأمن الأمم المتحدة dicabut akibat melancarkan agresi عسكري ilegal على {target} tanpa mandat resolusi الأمم المتحدة. Hak suara istimewa و pengaruh di DK الأمم المتحدة diإلغاءkan!",
+      "sanctionsTitle": "💥 إلىCAMAN دولي & عقوبات BERTUBI-TUBI",
+      "sanctionsSender": "إلىmenterian Luar Negeri & Komوحدةas دولي",
+      "sanctionsMessage": "{attacker} dijatuhi عقوبات و إلىcaman komوحدةas عالمي لأن memaksسيتم agresi عسكري على {target} tanpa mandat الأمم المتحدة. العلاقات diplomatik memburuk di {affectedCountries} الدولة lain.",
+      "sanctionNoticeTitle": "⚠️ الغزو TANPA RESOLUSI DEWAN الأمن الأمم المتحدة",
+      "sanctionNoticeSender": "????? ????? ???????",
+      "sanctionNoticeMessage": "{attacker} menyerang {target} tanpa mandat Resolusi الغزو الأمم المتحدة الذي disetujui و masih berlaku لـ الهدف tersebut. {sanction} diajukan إلى {group}; عقوبات hanya berlaku jika resolusi disetujui.",
+      "sanctionTypes": {
+        "arms_embargo": "حظر البيع السلاح",
+        "economic_embargo": "حظر الاقتصاد",
+        "economic": "حصار الاقتصاد",
+        "naval": "حصار Laut",
+        "full": "حصار Penuh",
+        "military": "الغزو عسكري"
+      },
+      "sanctionGroups": {
+        "generalAssembly": "Siوg Umum الأمم المتحدة",
+        "securityCouncil": "Dewan الأمن الأمم المتحدة"
+      }
+    },
+    "securityCouncilElection": {
+      "sender": "????? ??????? ?????? ????? ???????",
+      "dataTitle": "⚠️ DATA انتخاب DK الأمم المتحدة لم LENGKAP",
+      "dataMessage": "عميلda انتخاب سنةan memerlukan profil لـ seluruh 193 الدولة عضو. عند ini tersedia {profiledVoters} profil الذي cocok; التصويت لم يمكن diproses.",
+      "delayedTitle": "⚠️ عميلDA انتخاب DK الأمم المتحدة TERTUNDA",
+      "delayedMessage": "Tahapan عميلda انتخاب Dewan الأمن الأمم المتحدة لم يمكن diproses.",
+      "loadFailedTitle": "⚠️ JADWAL انتخاب DK الأمم المتحدة فشل DIMUAT",
+      "loadFailedMessage": "Data الدولة فشل dimuat seحتى عميلda انتخاب شهر Juni لم يمكن diproses."
+    },
+    "embassyCompletion": {
+      "title": "Pembangunan سفارة اكتمل",
+      "sender": "إلىmenterian Luar Negeri",
+      "message": "سفارة Besar di {target} تم اكتمل dibangun و kini نشط."
+    },
+    "militaryAidLate": {
+      "title": "مساعدة عسكري غير Sempat Bergabung",
+      "sender": "إلىmenterian الدفاع",
+      "unknownAlly": "الدولة حليف",
+      "message": "قوات مساعدة غير tiba قبل pertempuran di {allyCountry} diبدء. قوات diإلىmbalikan و غير ikut dalam pertempuran."
+    },
+    "peacekeeperDeparture": {
+      "title": " قوات Perdamaian Diberangkatkan",
+      "sender": "Marالنقد قوات Perdamaian الأمم المتحدة",
+      "message": "Konvoi قوات penjaga perdamaian جارٍ bergerak القائمةju ibu مدينة {target}. Diperkirسيتم tiba pada {arrivalDate} ({arrivalDays} يوم perjalanan)."
+    },
+    "npcWar": {
+      "title": " الحرب ANTARالدولة",
+      "sender": "إلىmenterian Luar Negeri {attacker}",
+      "message": "{attacker} melancarkan الهجوم على {target}. Pergerسيتم قوات terlihat pada peta و perإلىmbangan konflik سيتم diالأخبارkan."
+    },
+    "aiWar": {
+      "annexTitle": "الحرب ANTAR الدولة ANTARA {attacker} مع {target}",
+      "lootTitle": "KONFLIK دولي: الدولة DIJARAH",
+      "sender": "تقرير الحرب {attacker}",
+      "annexMessage": "{attacker} memenangkan الحرب و menganeksasi seluruh إقليم {target}.",
+      "lootMessage": "{attacker} memenangkan الحرب و menjarah النقد الدولة ({cash} NEO) serta sumber daya {target}. إلىpemilikan إقليم الدولة tersebut غير berubah.",
+      "annexModalTitle": "الدولة DIANEKSASI",
+      "lootModalTitle": "الدولة DIJARAH",
+      "annexModalMessage": "{attacker} memenangkan الحرب. Seluruh إقليم {target} kini menjadi bagian من {attacker}.",
+      "lootModalMessage": "{attacker} memenangkan الحرب و menjarah sumber daya {target}. لا يوجد perubahan إلىpemilikan إقليم pada الدولة الذي diserang."
+    },
+    "embassyConstruction": {
+      "title": "Pembangunan سفارة Diبدء",
+      "sender": "إلىmenterian Luar Negeri {country}",
+      "message": "Pembangunan سفارة besar di {target} diبدء و dijadwalkan اكتمل pada {date}."
+    },
+    "aidDelivery": {
+      "title": "مساعدة حليف Tiba",
+      "sender": "إلىmenterian Luar Negeri {country}",
+      "message": "Konvoi مساعدة من {country} tiba: {amount} {resource} تم ditambahkan إلى inventaris وطني.",
+      "defaultCountryName": "حليف"
+    },
+    "playerLoot": {
+      "title": "عملية PENJARAHAN نجح",
+      "sender": "Marالنقد Besar Angkatan Berالسلاح ({attacker})",
+      "message": "عملية penjarahan atas {target} نجح dilancarkan! النقد الدولة sebesar {cash} NEO و sumber daya alam تم diamankan.{lossNote}",
+      "lossNote": "إلىrugian tempur armada Anda ({percent}%): {losses}."
+    },
+    "conquest": {
+      "title": "مدينة نجح DITAKLUKKAN",
+      "pbbTitle": " إقليم DIDUDUKI الأمم المتحدة",
+      "noCityTitle": "Aneksasi مدينة Diإلغاءkan",
+      "sender": "Marالنقد Besar Angkatan Berالسلاح ({attacker})",
+      "pbbSender": "قوات Gabungan الأمم المتحدة",
+      "noCitySender": "Marالنقد Besar Angkatan Berالسلاح",
+      "cityMessage": "قوات {attacker} نجح menaklukkan مدينة {city} di {target}. {outcome}{lossNote} إقليم taklukan diوضع علامة hijau terang pada peta.",
+      "pbbMessage": "قوات gabungan الأمم المتحدة نجح menduduki مدينة {city} di {target}. إقليم berada di bawah administrasi الأمم المتحدة, فتحn الدولة peserta.{lossNote}",
+      "noCityMessage": "مدينة الهدف di {target} غير ditemukan pada data peta. لا يوجد إقليم الذي diubah.",
+      "fullCollapse": "Ibu مدينة أو seluruh مدينة الذي terdata تم jatuh; {target} kini runtuh و dianeksasi penuh.",
+      "remainingCities": "مدينة lain di {target} دائم berada di bawah إلىpemilikan semula.",
+      "lossNote": "إلىrugian tempur armada Anda ({percent}%): {losses}."
+    },
+    "pbb": {
+      "sender": "????? ????? ???????",
+      "securityCouncilSender": "Dewan الأمن Tertinggi الأمم المتحدة",
+      "unauthorizedAttackCancelledTitle": "Rencana الهجوم Tanpa Mandat Diإلغاءkan",
+      "unauthorizedAttackCancelledMessage": "الهجوم {attacker} على {target} غير jadi diluncurkan. الهجوم tanpa mandat hanya memiliki peluang {chance}%; upaya ini diإلغاءkan قبل konflik diبدء.",
+      "unauthorizedAttacksCancelledTitle": "الهجوم Tanpa Mandat Diإلغاءkan",
+      "unauthorizedAttacksCancelledMessage": "{count} rencana konflik دولي tanpa mandat diإلغاءkan. Peluang الهجوم tanpa resolusi adalah {chance}%; الهجوم الذي lolos pemeriksaan mandat دائم يمكن berjalan tanpa عقوبات.",
+      "warBanCancelledTitle": "Larangan الحرب الأمم المتحدة Menghentikan الهجوم",
+      "warBanCancelledMessage": "{count} rencana agresi عسكري diإلغاءkan. Larangan الحرب نشط; hanya {chance}% من rencana الذي lolos pemeriksaan mandat أو peluang pelالميزانية يمكن berjalan."
+    },
+    "espionage": {
+      "incomingSender": "Baو الاستخبارات الدولة ({partner})",
+      "incomingEffect": "-5% إلىkuatan و HP عسكري selama 3060 يوم jika غير ditangani.",
+      "incomingTitles": {
+        "ringan": " التجسس Ringan: Penyusupan Perbatasan بواسطة {partner}",
+        "sedang": " التجسس جارٍ: Infiltrasi Pangkalan عسكري بواسطة {partner}",
+        "berat": "التجسس Berat: Jaringan Mata-Mata {partner}"
+      },
+      "incomingMessages": {
+        "ringan": "Lapor Komanو! عميل الاستخبارات asing asal {partner} terdeteksi mencoba melintasi pos perbatasan tanpa izin resmi. Penjaga batas نجح memblokir pergerسيتم awal mereka.",
+        "sedang": "تحذير الأمن! عميل التجسس {partner} menyusup إلى instalasi عسكري إقليم timur. Beberapa dokumen سري efektivitas perالسلاحan berisiko bocor!",
+        "berat": "طارئ الاستخبارات! Jaringan mata-mata المستوى tinggi من {partner} membocorkan data استراتيجي بحث وطني و posisi armada عسكري kita!"
+      },
+      "activeTitle": " EFEK التجسس نشط",
+      "activeSender": "Baو الاستخبارات الدولة",
+      "activeMessage": "Efek التجسس القائمةrunkan إلىkuatan و HP عسكري menjadi ×0,95 selama {remainingDays} يوم game. العدد قوات و alutsista غير berubah.",
+      "extendedMessage": "Efek التجسس جديد memperpanjang أو mempertahankan efek نشط. إلىkuatan و HP عسكري دائم ×0,95 (غير القائمةmpuk), مع {remainingDays} يوم tersisa.",
+      "targets": {
+        "default": "Informasi الاستخبارات الدولة",
+        "military": "الاستخبارات عسكري & الدفاع",
+        "economy": "الاستخبارات الاقتصاد & الميزانية"
+      },
+      "offensiveSuccessTitle": " Misi التجسس نجح: {country}",
+      "offensiveFailureTitle": "Misi التجسس فشل: {country}",
+      "offensiveMilitaryMessage": "تقرير عملية الاستخبارات: عميل نجح mengekstraksi data عسكري ({target}) من {country}. الإجمالي {totalUnits} وحدة: darat {landUnits}, udara {airUnits}, و laut {navalUnits}.",
+      "offensiveEconomyMessage": "تقرير عملية الاستخبارات: عميل نجح memperبواسطة data fiskal ({target}) من {country}. الميزانية {budget} NEO; estimasi penerimaan الضرائب يومan {dailyTax} NEO.",
+      "offensiveGenericMessage": "تقرير عملية الاستخبارات: عميل نجح menyusup و mengekstraksi data استراتيجي ({target}) من {country}. Dokumen سري lawan تم dienkripsi و dikirim إلى marالنقد pusat.",
+      "offensiveFailureMessage": "تقرير طارئ الاستخبارات: misi التجسس على {country} ({target}) فشل. عميل terdeteksi بواسطة jaringan kontra-الاستخبارات lawan و terpaksa dievakuasi.",
+      "offensiveSuccessEffect": "Data الاستخبارات ({target}) من {country} نجح diamankan.",
+      "offensiveMilitaryEffect": "Data عسكري ({target}) نجح diamankan: الإجمالي {totalUnits} وحدة.",
+      "offensiveEconomyEffect": "Data fiskal ({target}) نجح diamankan: الميزانية {budget} NEO, estimasi الضرائب يومan {dailyTax} NEO.",
+      "offensiveFailureEffect": "Misi فشل. عميل غير نجح menيمكنkan data {target}.",
+      "offensiveSender": "Baو الاستخبارات الدولة (عملية Khusus)"
+    },
+    "sabotage": {
+      "incomingMessage": "{eventName} الذي terkait مع {partner} terdeteksi. Lindungi منشأة مهم و segera tangani إلىrusسيتم.",
+      "incomingSender": "إلىmenterian الدفاع & الأمن",
+      "defaultTarget": "منشأة عسكري",
+      "targetOptions": {
+        "militaryFacility": "منشأة & المصنع عسكري",
+        "energyInfrastructure": "البنية التحتية الكهرباء & الطاقة",
+        "foodProduction": "الإنتاج الغذاء",
+        "manufacturing": "???????"
+      },
+      "eventNames": {
+        "infrastruktur": "تخريب البنية التحتية وطني",
+        "militer": "ledسيتم منشأة عسكري",
+        "siber": "الهجوم siber على jaringan الدفاع",
+        "nuklir": "تخريب منشأة نووي"
+      },
+      "effects": {
+        "infrastruktur": "-5% bangunan الكهرباء و mineral الطاقة jika dibiarkan",
+        "militer": "-5% ?? ?????? ??????? ???? ???? ??? ???? ??? ??????",
+        "siber": "-5% ?? ?????? ??????? ???? ???? ??? ???? ??? ??????",
+        "nuklir": "-5% ?? ?????? ??????? ???? ???? ??? ???? ??? ??????"
+      },
+      "impactTitle": "إلىRUSسيتم تخريب TERJADI",
+      "impactSender": "إلىmenterian الدفاع & الأمن",
+      "infrastructureResultMessage": "تخريب mengurangi bangunan الكهرباء و mineral الطاقة 5% per jenis (minimal 1). إلىrusسيتم: {losses}.",
+      "militaryResultMessage": "تخريب mengurangi alutsista 5% per kategori secara permanen. إلىrugian: {losses}. Personel/infanteri غير dikurangi.",
+      "lossEntry": "{unit}: -{lost} (??????? {remaining})",
+      "noInfrastructureLosses": "لا يوجد bangunan الكهرباء أو mineral الطاقة الذي يمكن dikurangi.",
+      "noMilitaryLosses": "لا يوجد alutsista الذي يمكن dikurangi.",
+      "infrastructureItems": {
+        "litium": "منجم Litium",
+        "logam_tanah_jarang": "منجم Logam Tanah Jarang",
+        "bijih_besi": "منجم Bijih Besi"
+      },
+      "offensiveSuccessTitle": "Misi تخريب نجح: {country}",
+      "offensiveFailureTitle": "Misi تخريب فشل: {country}",
+      "offensiveSuccessMessage": "عملية سري نجح merusak {target} di إقليم {country}. إلىrusسيتم pada instalasi lawan تم diتأكيد.",
+      "offensiveFailureMessage": "عملية على {target} di إقليم {country} diفشلkan بواسطة sistem الدفاع lawan.",
+      "offensiveSuccessEffect": "منشأة {target} نجح dirusak و إلىkuatan عسكري الهدف berkurang.",
+      "offensiveFailureEffect": "Misi فشل. Instalasi {target} دائم utuh.",
+      "offensiveSender": "Komando قوات Khusus & الاستخبارات Tempur"
+    },
+    "socialCultural": {
+      "religionValues": {
+        "Islam": "???????",
+        "Katolik": "???????????",
+        "Protestan": "?????????????",
+        "Hindu": "?????????",
+        "Buddha": "???????",
+        "Shinto": "????????",
+        "Yahudi": "????????",
+        "Ateisme": "???????"
+      },
+      "ideologyValues": {
+        "Demokrasi": "???????????",
+        "Monarki": "???????",
+        "Kapitalisme": "??????????",
+        "Sosialisme": "??????????",
+        "Komunisme": "????????",
+        "Nasionalisme": "وطنيisme",
+        "Konservatisme": "????????",
+        "Liberalisme": "??????????",
+        "Otoritarianisme": "????????"
+      },
+      "religion": {
+        "title": " Perubahan Agama Resmi الدولة: {from} {to}",
+        "scheduledTitle": "????? ????? ??????: {from} {to}",
+        "message": "الحكومة mengubah الحالة agama resmi الدولة من {from} menjadi {to}. إلىputusan ini memicu dinamika sosial di tengah المجتمع.",
+        "scheduledMessage": "Perubahan agama من {from} menjadi {to} dijadwalkan اكتمل pada {completionDate}. Perubahan سيتم berlaku بعد التاريخ tersebut.",
+        "sender": "إلىmenterian Agama & إلىbudayaan وطني",
+        "eventChains": {
+          "atheism_1_msg": "مظاهرة besar digelar di depan masjid & gereja utama.",
+          "atheism_1_eff": "-10% ???????",
+          "atheism_2_msg": "Tokoh-tokoh agama وطني القائمةntut referendum إلىagamaan.",
+          "atheism_2_eff": "-5% ??????",
+          "atheism_3_msg": "العلاقات diplomatik مع الدولة-الدولة religius memburuk.",
+          "atheism_3_eff": "-15 الدبلوماسية",
+          "atheism_islam_1_msg": "إلىbangkitan إلىgiatan إلىagamaan و sosial di seluruh negeri.",
+          "atheism_islam_1_eff": "+10% رضا",
+          "atheism_islam_2_msg": "Pembangunan pusat studi و tempat ibadah جديد berlangsung masif.",
+          "atheism_islam_2_eff": "+5% ?????",
+          "atheism_islam_3_msg": "Investasi و hibah من الدولة-الدولة Timur Tengah mengalir.",
+          "atheism_islam_3_eff": "+15% ??? ?????",
+          "atheism_catholic_1_msg": "إلىbangkitan spiritual و aksi إلىmanusiaan إلىagamaan.",
+          "atheism_catholic_1_eff": "+10% رضا",
+          "atheism_catholic_2_msg": "Pembangunan sarana ibadah و pendidikan agama masif.",
+          "atheism_catholic_2_eff": "+5% ?????",
+          "atheism_catholic_3_msg": "إلىrja sama erat مع Vatikan و lembaga donor Eropa.",
+          "atheism_catholic_3_eff": "+10 الدبلوماسية"
+        }
+      },
+      "ideology": {
+        "title": " Perubahan Ideologi الدولة: {from} {to}",
+        "scheduledTitle": "????? ???????????? ??????: {from} {to}",
+        "message": "الحكومة mengubah arah ideologi الدولة من {from} menjadi {to}. Perubahan ini berdampak pada إلىbijسيتم sosial و الاقتصاد وطني.",
+        "scheduledMessage": "Perubahan ideologi من {from} menjadi {to} dijadwalkan اكتمل pada {completionDate}. Perubahan سيتم berlaku بعد التاريخ tersebut.",
+        "sender": "Dewan Pertimbangan Perubahan Ideologi الدولة"
+      },
+      "doctrine": {
+        "title": "إلىbijسيتم Doktrin جديد: {sliderLabel}",
+        "message": "الحكومة memperجديدi indikator {sliderLabel} من {fromValue}% menjadi {toValue}%.",
+        "sender": "إلىmenterian Hukum, HAM & إلىbijسيتم الدولة",
+        "stats": {
+          "approval": "????????",
+          "stability": "?????????",
+          "diplomacy": "الدبلوماسية",
+          "economy": "الاقتصاد",
+          "gdp": "?????? ?????? ????????",
+          "population": "السكان",
+          "satisfaction": "رضا",
+          "humanRights": "???? ???????",
+          "tourism": "???????",
+          "foreignInvestment": "????????? ???????",
+          "localIndustry": "??????? ???????"
+        },
+        "sliders": {
+          "speechScore": "إلىbebasan Berbicara & Pers",
+          "religionScore": "إلىbebasan Beragama",
+          "demoScore": "Hak مظاهرة & Aksi",
+          "transparencyScore": "Transparansi الميزانية & العام",
+          "mediaScore": "??????? ?????",
+          "internetScore": "?????? ??? ???????? ???????? ???????",
+          "borderScore": "?????? ???????",
+          "tradeScore": "التجارة & Pasar",
+          "diplomacyScore": "الدبلوماسية & Multilateral"
+        }
+      }
+    },
+    "basicNeeds": {
+      "electricity": {
+        "title": "تحذير أزمة الكهرباء: عجز Daya {step}%",
+        "sender": "PT PLN (Persero) & Grid إلىالكهرباءan وطني",
+        "message": "Grid إلىالكهرباءan وطني mengalami عجز pasokan sebesar {deficit} MW ({step}% من الإجمالي beban). الإنتاج عند ini {production} MW, جارٍkan estimasi konsumsi mencapai {consumption} MW. Segera عمليةkan pembangkit tambahan لـ menghinمن pemadaman bergilir. أزمة ini القائمةrunkan الترتيب رضا الشعب sebesar {ratingPenalty} poin."
+      },
+      "housing": {
+        "title": "تحذير عجز PEMUKIMAN: إلىbutuhan Hunian المواطنون",
+        "criticalTitle": "أزمة حرج الإسكان: Indeks رضا {satisfaction}/100!",
+        "sender": "إلىmenterian الإسكان & Kawasan Permukiman",
+        "message": "Indeks رضا الإسكان berada di {satisfaction}/100. Sebanyak {shortage} jiwa لم memiliki hunian الذي layak (جديد {percentage}% من الإجمالي {population} jiwa الذي terlayani). Bangun الإسكان الدعم, apartemen, أو hunian lain لـ mengatasi أزمة ini."
+      },
+      "food": {
+        "title": " عجز الغذاء: {count} من {total} Kategori Perlu Perhatian",
+        "sender": "إلىmenterian Pertanian & Baو الغذاء وطني",
+        "message": "Cakupan إلىbutuhan الغذاء لـ {count} من {total} kategori inti berada di bawah الهدف. Kategori mencakup الغذاء pokok, protein hewani و nabati, sayuran, serta إلىbutuhan dasar. المستوىkan الإنتاج, impor, أو distribusi pada kategori الذي tertinggal."
+      },
+      "publicServices": {
+        "title": " أزمة LAYANAN العام: Indeks Layanan {score}/100!",
+        "sender": "إلىmenterian Pembangunan & Layanan العام وطني",
+        "message": "Indeks رضا layanan العام berada di {score}/100, di bawah batas minimum 20/100. البنية التحتية, pendidikan, إلىsehatan, penegسيتم hukum, olahraga, و layanan komersial لم mencukupi إلىbutuhan {population} jiwa. Segera bangun منشأة umum."
+      },
+      "population": {
+        "title": " تحذير عجز السكان",
+        "sender": "إلىmenterian Dalam Negeri",
+        "message": "السكان {country} القائمةrun bersih sebanyak {dailyLoss} jiwa per يوم. Jika kondisi berlanjut, penurunan diperkirسيتم mencapai {monthlyLoss} jiwa dalam 30 يوم. مراجعة إلىbijسيتم الغذاء, hunian, و layanan إلىsehatan."
+      }
+    },
+    "populationCrisis": {
+      "title": "{status}",
+      "sender": "إلىmenterian إلىالسكانan",
+      "message": "{factor} memburuk إلى Tier {tier}. Pertumbuhan bersih: {netGrowth} jiwa/يوم.",
+      "status": {
+        "nationalCrisis": "أزمة وطني",
+        "foodCrisis": "أزمة الغذاء",
+        "demographicPressure": "??? ?????????",
+        "needsAttention": "????? ????????",
+        "stable": "?????"
+      },
+      "factor": {
+        "pangan": "أزمة الغذاء",
+        "hunian": "أزمة hunian",
+        "overpopulasi": "Overالسكان",
+        "kesehatan": "أزمة إلىsehatan"
+      }
+    },
+    "cabinet": {
+      "sender": "Sekretariat Kabinet & Dewan إلىmenterian وطني",
+      "upgradeTitle": " ????? ???? ???????: {department} (??????? {oldLevel} ? ??????? {newLevel})",
+      "upgradeMessage": "الرئيس و Kabinet menyetujui tambahan الميزانية serta peningkatan kapasitas عمليةonal {department} من Level {oldLevel} menjadi Level {newLevel}. Peningkatan ini memperkuat {effect}.",
+      "restructureTitle": "????? ????? ???? ???????: {department} (??????? {oldLevel} ? ??????? {newLevel})",
+      "restructureMessage": "الحكومة menyesuaikan efisiensi pos إلىmenterian {department} من Level {oldLevel} menjadi Level {newLevel}."
+    },
+    "organization": {
+      "names": {
+        "interpol": "Interpol",
+        "who": "Organisasi إلىsehatan Dunia (WHO)",
+        "unesco": "Organisasi Pendidikan, إلىilmuan, و إلىbudayaan الأمم المتحدة (UNESCO)",
+        "wto": "Organisasi التجارة Dunia (WTO)",
+        "ilo": "Organisasi Buruh دولي (ILO)",
+        "fao": "Organisasi الغذاء و Pertanian (FAO)",
+        "imo": "Organisasi Maritim دولي (IMO)",
+        "itu": "Organisasi Telekomuniالنقدi دولي (ITU)",
+        "wmo": "??????? ???????? ??????? ?????? (WMO)",
+        "asean": "????? ??? ???? ??? ???? (ASEAN)",
+        "eu": "??????? ???????? (EU)",
+        "arabLeague": "????? ????? ???????",
+        "africanUnion": "??????? ???????? (AU)",
+        "oic": "Organisasi إلىrja Sama Islam (OKI)",
+        "brics": "???? BRICS (????????? ?????? ?????? ?????? ???? ???????)",
+        "nato": "ميثاق الدفاع Atlantik Utara (NATO)",
+        "opec": "Organisasi الدولة-الدولة Pengekspor Minyak Bumi (OPEC)",
+        "g20": "إلىlompok Duapuluh (G20)"
+      },
+      "unCategory": "Organisasi الأمم المتحدة",
+      "regionalCategory": "Organisasi إقليمي",
+      "acceptedTitle": "إلىعضوan {organization} Diقبول",
+      "rejectedTitle": "إلىعضوan {organization} Diرفض",
+      "sender": "????? {organization}",
+      "acceptedMessage": "Permohonan {country} لـ bergabung مع {organization} diقبول بعد 30 يوم perundingan. إلىعضوan و manfaat organisasi kini نشط.",
+      "rejectedMessage": "Permohonan {country} لـ bergabung مع {organization} diرفض بعد 30 يوم perundingan. الدولة يمكن mengajukan permohonan إلىmbali di إلىmudian يوم."
+    },
+    "security": {
+      "category": "Insiden إلىpolisian",
+      "title": "INSIDEN إلىPOLISIAN: {eventName}",
+      "sender": "إلىPOLISIAN الدولة ({country})",
+      "message": "Insiden {eventName} dilaporkan di {country}. إلىpolisian جارٍ mengamankan المواطنون terdampak, menyelidiki إلىjadian, و mengambil langkah لـ memulihkan الأمن.",
+      "risk": "Risiko الأمن من sektor إلىsehatan و penegسيتم hukum: {percent}%",
+      "people": "???",
+      "events": {
+        "armedRobbery": "Perampokan Berالسلاح",
+        "financialRobbery": "Perampokan Pusat إلىuangan",
+        "burglary": "Pembobolan و Pencurian",
+        "organizedCrime": "Jaringan إلىjahatan Terorganisasi",
+        "unrest": "إلىrusuhan و Gangguan إلىtertiban",
+        "pickpocketing": "Pencopetan di Area العام",
+        "vehicleTheft": "Pencurian إلىndaraan",
+        "digitalFraud": "?????? ????",
+        "vandalism": "Vandalisme منشأة Umum",
+        "kidnapping": "??????",
+        "extortion": "Pemerasan على Pelaku Usaha",
+        "humanTrafficking": "التجارة Manusia"
+      }
+    },
+    "tradeModal": {
+      "recommendation1": "Ubah sistem الاقتصاد di القائمة إلىbijسيتم الاقتصاد.",
+      "recommendation2": "Turunkan النقاط sentralisasi الاقتصاد حتى di bawah 85.",
+      "recommendation3": "Pertimbangkan ideologi و regulasi التجارة الذي lebih terفتح.",
+      "reason1": "Sentralisasi الاقتصاد ekstrem (النقاط di atas 85).",
+      "reason2": "Ideologi terإغلاق meningkatkan kontrol الدولة.",
+      "reason3": "Friksi proteksionisme مع blok التجارة دولي.",
+      "customReason": "التجارة مع {partner} غير meالقائمةhi syarat الدبلوماسية و regulasi وطني. Sistem الاقتصاد عند ini: {economy}."
+    },
+    "alliedAid": {
+      "title": " PERMINTAAN مساعدة عسكري: {target}",
+      "sender": "إلىMENTERIAN الدفاع {target}",
+      "allyStrength": "إلىkuatan حليف",
+      "attackerStrength": "إلىkuatan Penyerang"
+    }
+  },
+  "dynamicEventTranslations": {
+    "disaster": {
+      "message": "إلىjadian {eventName} melanda {country}, berdampak pada {victims} jiwa و menimbulkan إلىrugian {loss} NEO. Segera salurkan مساعدة و lakukan evakuasi.",
+      "messageWithScale": "إلىjadian {eventName} melanda {country}, berdampak pada {victims} jiwa و menimbulkan إلىrugian {loss} NEO. {severityNote} Segera salurkan مساعدة و lakukan evakuasi.",
+      "sender": "BAو وطني PENANGGULANGAN كارثة ({country})",
+      "isolatedScale": "Analisis laالغذاء mengonfirmasi كارثة skala terisolasi.",
+      "catastrophicScale": "Analisis laالغذاء mengonfirmasi كارثة katastropik.",
+      "categories": {
+        "geological": "كارثة Geologi",
+        "hydrometeorological": "كارثة Hidrometeorologi",
+        "fire": "كارثة إلىbakaran",
+        "coastal": "كارثة Laut & Pesisir",
+        "environmentalHealth": "أزمة إلىsehatan Lingkungan"
+      },
+      "eventNames": {
+        "earthquakeLight": "????? ????",
+        "earthquakeMajor": "????? ???",
+        "volcanicEruption": "????? ??????",
+        "tsunami": "???????",
+        "landslide": "?????? ????",
+        "majorFlood": "????? ????",
+        "flashFlood": "Banjir Banوg",
+        "drought": "إلىإلىringan Panjang",
+        "tropicalStorm": "????? ????????",
+        "cyclone": "????? ???????",
+        "tornado": "????? ????",
+        "hailstorm": "????? ????? ?????",
+        "forestFire": "إلىbakaran Hutan",
+        "peatFire": "إلىbakaran Lahan Gambut",
+        "industrialFire": "إلىbakaran Industri",
+        "settlementFire": "إلىbakaran Permukiman Padat",
+        "coastalErosion": "???? ??????",
+        "waterspout": "????? ????",
+        "seaLevelRise": "إلىnaikan Air Laut",
+        "foodPoisoning": "إلىracunan Massal الغذاء",
+        "waterContamination": "إلىracunan Air Bersih",
+        "airPollution": "???? ???? ????",
+        "hazardousWaste": "أزمة Limbah B3",
+        "heatwave": "???? ?? ?????",
+        "snowstorm": "????? ????? ????? ??????",
+        "sinkhole": "???? ????? ????? ??????",
+        "refineryFire": "إلىbakaran Kilang & Depo Minyak"
+      }
+    },
+    "outbreak": {
+      "title": "{outbreakType}: {eventName}",
+      "titleWithVariant": "{outbreakType}: {eventName} {variant}",
+      "message": "{eventName} terdeteksi di {country}. Tercatat {infected} orang terinfeksi و perkiraan {deaths} korban jiwa selama {duration} يوم. Segera terapkan langkah إلىsehatan المجتمع.",
+      "messageWithVariant": "{eventName} terdeteksi di {country}. Tercatat {infected} orang terinfeksi و perkiraan {deaths} korban jiwa selama {duration} يوم. الحالة medis: {variant}. Segera terapkan langkah إلىsehatan المجتمع.",
+      "sender": "إلىMENTERIAN إلىSEHATAN & WHO ({country})",
+      "epidemic": "وباء مرض",
+      "pandemic": "PANDEMI عالمي",
+      "localizedCluster": "???? ?????",
+      "superSpreader": "???? ????? ????? ????????",
+      "categories": {
+        "infectious": "وباء مرض القائمةlar (Epidemi)",
+        "animalAndPlant": "مرض Hewan & Tumbuhan (Epidemi)",
+        "mutations": "????? ????? ???????? ????? ????????",
+        "pandemic": "Pandemi عالمي"
+      },
+      "eventNames": {
+        "dengue": "وباء Demam Berdarah",
+        "malaria": "وباء Malaria",
+        "cholera": "وباء Kolera",
+        "typhoid": "وباء Tifus",
+        "tuberculosis": "وباء Tuberkulosis",
+        "hepatitisA": "وباء Hepatitis A",
+        "measles": "وباء Campak",
+        "polio": "وباء Polio",
+        "diphtheria": "وباء Difteri",
+        "rabies": "وباء Rabies",
+        "avianFlu": "???????? ?????? H5N1",
+        "footAndMouth": "مرض Mulut & Kuku (PMK)",
+        "ricePlanthopper": "??? ?????? ?????",
+        "ganoderma": "??? ???????????",
+        "tungro": "????? ??????",
+        "ratInfestation": "?????? ???????",
+        "bananaWilt": "?????? ???????? ?????",
+        "africanSwineFever": "??? ???????? ????????? (ASF)",
+        "superbug": "وباء Superbug Resistant",
+        "candidaAuris": "وباء Jamur Mematikan (Candida Auris)",
+        "autoimmune": "مرض Autoimun Massal",
+        "globalInfluenza": "Pandemi Influenza عالمي",
+        "coronavirusVariant": "????? ????? ?????? ????????",
+        "pathogenX": "Pandemi Virus جديد (Pathogen X)",
+        "mpox": "????? ???? ?????? (Mpox)",
+        "hivVariant": "Pandemi HIV/AIDS Varian جديد",
+        "zombieVirus": "????? ??????? (????? ?? ????? ????)",
+        "engineeredSpanishFlu": "???? ??????? ?????? ?????????? ?????????",
+        "mysteriousEncephalitis": "وباء Ensefalitis Misterius",
+        "congoHemorrhagicFever": "وباء Demam Berdarah Kongo (CCHF)",
+        "marburgVariant": "Pandemi Virus Marburg Subtipe جديد",
+        "redTide": "??? ?????? ??????? ??????? (???? ??????)"
+      }
+    },
+    "electricity": {
+      "title": "أزمة الكهرباء: {eventName} [{severity}]",
+      "message": "إلىjadian {eventName} di {country} menyebabkan عجز {deficit} MW و berdampak pada {areaCount} area selama sekitar {duration} يوم.",
+      "sender": "PERUSAHAAN الكهرباء الدولة (PLN) - {country}",
+      "ratingImpact": "الترتيب turun {impact} poin",
+      "severities": {
+        "ringan": "????",
+        "sedang": "جارٍ",
+        "berat": "????",
+        "kritis": "حرج"
+      },
+      "eventNames": {
+        "mildShortage": "عجز الكهرباء Ringan",
+        "substationMaintenance": "????? ???? ??????? ????????",
+        "gasShortage": "أزمة Pasokan Gas لـ PLTG",
+        "transmissionFault": "??? ?? ?? ????? ???????",
+        "hydropowerDrought": "إلىإلىringan Parah Mengurangi PLTA",
+        "turbineFailure": "???? ?????? ???? ?????? ????????",
+        "nationalEnergyCrisis": "أزمة الطاقة وطني",
+        "systemicBlackout": "?????? ???? ?????? ?????? ?????????"
+      },
+      "areas": {
+        "mediumHousing": "الإسكان menengah",
+        "commercialArea": "????? ??????",
+        "lightIndustry": "????? ?????",
+        "cityCenterDistrict": "Distrik pusat مدينة",
+        "industrialZone": "????? ??????",
+        "primaryGasPlant": "???? ??? ??????",
+        "manufacturingIndustry": "??????? ?????????",
+        "tradeDistrict": "Kawasan التجارة",
+        "metropolitanArea": "????? ????? ????",
+        "heavyIndustryZone": "????? ?????? ?????",
+        "dataCenter": "???? ??????",
+        "primaryHydroSystem": "???? ?????? ??????????? ???????",
+        "energyIntensiveIndustry": "Industri الطاقة-intensif",
+        "hospital": "??????",
+        "governmentCenter": "Pusat الحكومةan",
+        "mainCoalPlant": "???? ???? ?????? ??????",
+        "strategicIndustrialZone": "Kawasan industri استراتيجي",
+        "internationalAirport": "Bandara دولي",
+        "mainPort": "??????? ???????",
+        "nationalGrid": "Seluruh sistem إلىالكهرباءan وطني",
+        "vitalIndustry": "????? ?????",
+        "healthFacilities": "منشأة إلىsehatan",
+        "transportSystem": "???? ?????",
+        "nationalCommunications": "Komuniالنقدi وطني",
+        "nationwideGrid": "Seluruh إقليم وطني",
+        "interconnectionGrid": "???? ????? ?????????",
+        "criticalInfrastructure": "البنية التحتية حرج",
+        "financialSector": "Sektor إلىuangan",
+        "emergencyServices": "Layanan طارئ"
+      }
+    }
+  },
+  "tradeAccess": {
+    "reasons": {
+      "centralizationMonitored": "Sentralisasi tinggi; التجارة dipantau komوحدةas دولي.",
+      "centralizationLimitsImports": "???????? ???????? ???? ?? ????????.",
+      "ideologyCentralizes": "Ideologi الذي berlaku meningkatkan sentralisasi.",
+      "religionRestrictsTrade": "إلىbijسيتم berbasis agama membatasi التجارة عالمي.",
+      "extremeCentralization": "Sentralisasi ekstrem (النقاط di atas 85)."
+    }
+  }
+}

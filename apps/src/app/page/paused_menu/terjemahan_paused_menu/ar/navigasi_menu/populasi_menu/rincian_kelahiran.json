@@ -1,0 +1,17 @@
+{
+  "title": "تفاصيل نمو السكان",
+  "dailyNetGrowth": "النمو Bersih يومan",
+  "perHour": "/ساعة",
+  "births": "المواليد",
+  "deaths": "الوفيات",
+  "factors": "العوامل الذي Memengaruhi",
+  "basePopulation": "السكان Dasar",
+  "people": "شخص",
+  "welfare": "الرفاه",
+  "healthFacilities": "المرافق الصحية",
+  "educationLevel": "مستوى التعليم",
+  "open": "فتح",
+  "points": "نقاط",
+  "index": "مؤشر",
+  "ratio": "(النسبة {value})"
+}

@@ -1,0 +1,76 @@
+{
+  "title": "رضا المواطنين",
+  "infoButton": "معلومات عن إحصاءات رضا المواطنين",
+  "civilSatisfaction": "رضا المواطنين:",
+  "statisticsTab": "الإحصاءات",
+  "increaseTab": "زيادة الرضا",
+  "sectors": {
+    "tax": "الضرائب",
+    "goodsPrices": "أسعار السلع الأساسية",
+    "foodProduction": "إنتاج الغذاء",
+    "electricityProduction": "إنتاج الكهرباء",
+    "housing": "المساكن والتجمعات السكنية",
+    "publicServices": "الخدمات والأماكن العامة",
+    "doctrine": "العقيدة والانفتاح",
+    "economicPolicy": "السياسات والنظام الاقتصادي",
+    "subsidies": "تخصيص الدعم وسياساته"
+  },
+  "info": {
+    "title": "معلومات عن إحصاءات رضا المواطنين",
+    "description": "تلخص قيمة الرضا الحالة العامة ومؤشرات القطاعات، مثل الضرائب والأسعار والغذاء والخدمات العامة. استخدم تبويب الإحصاءات لمراجعة النتائج والانتقال إلى القطاع المعني للاطلاع على السياسات المؤثرة فيه."
+  },
+  "rankingModal": {
+    "title": "تصنيف الرئيس",
+    "subtitle": "تفاصيل أسباب تغير ترتيب الرئيس",
+    "currentScore": "القيمة الحالية",
+    "calculatedDecay": "التناقص المحسوب",
+    "counterPerMonth": "{value} عداد/شهر",
+    "normalEstimate": "التقدير المعتاد: الرضا {satisfaction}، والانفتاح {openness}، و{lowSectors} قطاعات منخفضة، ومكافأة الثقافة. لا يشمل ذلك العدادات أو الأزمات النشطة أو ضغط عجز الخدمات.",
+    "allDirectSources": "جميع المصادر المباشرة للانخفاض",
+    "decayFactorsTitle": "عوامل التناقص وملاحظات التنفيذ",
+    "satisfactionMultiplierLabel": "مضاعف الرضا:",
+    "satisfactionMultiplierText": "25: 0,10 · 40: 0,30 · 65: 0,60 · 80: 0,85 · >80: 1,00.",
+    "currentDirectionLabel": "الاتجاه الحالي:",
+    "currentDirectionText": "انخفاض الرضا أو مؤشرات القطاعات أو الانفتاح، ومكافأة الثقافة، تقلل المضاعف، مما يبطئ التناقص. وتظل عقوبات القطاعات سارية.",
+    "crisisLabel": "أزمة لمدة 30 يومًا:",
+    "crisisText": "تجبر الكوارث أو الأوبئة النشطة المضاعف على بلوغ 1,00، بما فيها الأحداث التي رُفضت بالفعل.",
+    "oldSaveLabel": "الحفظ القديم:",
+    "oldSaveText": "قد تُقرأ الحدود القديمة على أنها مضاعف، فتغير تقدم العداد.",
+    "distinguishableImpactsTitle": "الآثار التي ينبغي التمييز بينها",
+    "distinguishableImpactsP1": "تظهر عقوبة الكهرباء البالغة 13 نقطة في الإشعار، لكن آلية تطبيقها غير مفعّلة بعد. وقد يظل لها أثر غير مباشر عبر الرضا أو مؤشرات القطاعات.",
+    "distinguishableImpactsP2": "تختلف السمعة الدبلوماسية عن الترتيب. ولا يؤدي انخفاض الرضا مباشرةً إلى خفض الترتيب.",
+    "rangeNote": "Rentang nilai 0100; nilai 1 يمكن memicu kudeta. Bonus: penuhi tuntutan demo +10, tangani bencana/wabah +5, respons polisi +2.",
+    "penalties": [
+      {
+        "title": "التناقص التلقائي بمرور الوقت",
+        "amount": "العداد الصحيح = النقاط المخصومة",
+        "detail": "Counter berإضافة tiap شهر sesuai multiplier. Beberapa شهر sekaligus يمكن ينخفضkan beberapa poin."
+      },
+      {
+        "title": "القطاع الرضا منخفض",
+        "amount": "2 per القطاع, setiap 6 شهر (الحد الأقصى 10)",
+        "detail": "Ambang <25 من أجل 9 القطاع: الضريبة, السعر, الغذاء, الكهرباء, السكن, الخدمات publik, إلىsehatan, القانون, إلىterفتحan. Nilai awal الخدمات publik (11), إلىsehatan (12), و القانون (5) sudah di bawah ambang."
+      },
+      {
+        "title": "Demonstrasi الذي لا يزال ditangani",
+        "amount": "1 per demonstrasi per يوم simulasi",
+        "detail": "Dihذلكng selama demo berالحالة نشط, diaجيدan, أو لا يزال berالحالة; غير سارية من أجل demo selesai/إلىrusuhan."
+      },
+      {
+        "title": "Pembubaran demonstrasi مع aparat",
+        "amount": "2 / 5 / 5 / 10 / 20; يمكن berإضافة 5",
+        "detail": "Urutan metode: water cannon, gas air mata, jam malam, Brimob, militer. إلىفشلan الذي memicu إلىrusuhan menambah 5."
+      },
+      {
+        "title": "Menolak المساعدة bencana أو wabah",
+        "amount": "4 لكل رفض",
+        "detail": "Diإلىnakan عند المساعدة pيوجد notifiالخزينةi bencana alam أو wabah ditolak/diaجيدan."
+      },
+      {
+        "title": "Bencana أو wabah إلىdaluwarsa tanpa penanganan",
+        "amount": "1 per إلىjadian",
+        "detail": "Sekali عند event تنتهي tanpa penanganan maupun penolakan tercatat."
+      }
+    ]
+  }
+}

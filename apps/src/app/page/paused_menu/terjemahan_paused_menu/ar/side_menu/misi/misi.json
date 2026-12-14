@@ -1,0 +1,813 @@
+{
+  "title": "مهام الرئيس",
+  "mainMissions": "المهام النشطة",
+  "claimReward": "استلام الجائزة",
+  "completed": "مكتمل",
+  "dailyMissions": "المهام اليومية",
+  "progress": "التقدم",
+  "noActiveMissions": "لا توجد مهام نشطة حاليًا.",
+  "expTotal": "إجمالي الخبرة",
+  "xpUnit": "XP",
+  "suggestedReward": "المكافأة المقترحة",
+  "start": "ابدأ",
+  "previousRewards": "مكافآت المهام السابقة",
+  "unclaimed": "لم تُستلم",
+  "instructions": {
+    "kepuasan_target": "ترقية مؤشر الرضا المواطنين حتى الوصول إلى بحد أدنى 80% عبر فعاليات فعالية أو سياسات عامة.",
+    "event": "افتح قائمة الرضا Rakyat lalu اختر و نظّم فعالية \"{title}\" لـإسعاد المواطنين.",
+    "kesejahteraan": "افتح قائمة السكان & الرفاه lalu luncurkan برنامج \"{title}\" لـ mengangkat taraf hidup المواطنين.",
+    "pinjam_negara": "افتح قائمة Keuangan & الديون lalu lakukan pengajuan قرض modal الثنائي من دولة شريكة.",
+    "pinjam_bank": "افتح قائمة Keuangan & الديون ثم قدّم قرض dana طارئة kepada البنك الدولي.",
+    "hutang_lunas": "افتح قائمة Keuangan & الديون lalu ادفع و وسدّد أقساط قرض دولة الذي sedang berjalan.",
+    "pajak": "افتح قائمة Pajak الدولة lalu atur penyesuaian tarif الضرائب الوطني sesuai arahan.",
+    "ekonomi_default": "افتح قائمة الاقتصاد & Anggaran الوطني ثم طبّق langkah سياسات \"{title}\".",
+    "plt_target": "افتح قائمة الإنتاج الكهرباء ثم ابنِ بحد أدنى {target} unit pembangkit الكهرباء {title}.",
+    "sda_target": "افتح قائمة الإنتاج SDA ثم ابنِ بحد أدنى {target} وحدة المرافق {title}.",
+    "pabrik_target": "افتح قائمة Industri & التصنيع ثم أنشئ بحد أدنى {target} وحدة {title}.",
+    "peternakan_target": "افتح قطاع الثروة الحيوانية ثم طوّر بحد أدنى {target} وحدة المرافق {title}.",
+    "agrikultur_target": "افتح قطاع الزراعة ثم ابنِ بحد أدنى {target} وحدة {title}.",
+    "perikanan_target": "افتح قطاع مصايد الأسماك ثم طوّر بحد أدنى {target} وحدة المرافق {title}.",
+    "pangan_target": "افتح قائمة الإنتاج Pangan ثم أنشئ بحد أدنى {target} وحدة {title}.",
+    "plt": "افتح قائمة الإنتاج الكهرباء ثم ابنِ unit pembangkit الكهرباء {title}.",
+    "produksi_default": "افتح قائمة الإنتاج الوطني ثم ابنِ المرافق {title}.",
+    "infra": "افتح قائمة  منشآت Publik ثم ابنِ و sediakan {targetText}infrastruktur النقل {title}.",
+    "hukum": "افتح قائمة إنفاذ القانون & الأمن ثم أنشئ {targetText}المرافق {title} demi ketertiban.",
+    "sport": "افتح قائمة الرياضة & ترفيه ثم ابنِ {targetText}sarana rekreasi {title} bagi masyarakat.",
+    "komersial": "افتح قطاع تجاري Publik ثم طوّر {targetText}pusat bisnis {title}.",
+    "layanan_default": "افتح قائمة Tempat Umum ثم ابنِ {targetText}المرافق {title}.",
+    "hunian": "افتح قائمة Hunian & Permukiman ثم ابنِ بحد أدنى {target} وحدة مشروع perumahan {title}.",
+    "penelitian": "افتح قائمة مختبر بحث & التقنية ثم طوّر مشروع inovasi {title}.",
+    "pertahanan": "افتح قائمة الدفاع & عسكري lalu laksanakan إجراء استراتيجي {title}.",
+    "geopolitik": "افتح قائمة الدبلوماسية & Kedubes lalu lakukan تعاون الثنائي berupa {title}.",
+    "pbb": "افتح منتدى الجلسة الأمم المتحدة ثم قدّم أو شارك في التصويت لـ جدول الأعمال \"{title}\".",
+    "organisasi_pbb": "افتح قائمة العلاقات الدولية lalu jalin تعاون أو عضوية بـ هيئة {title}.",
+    "organisasi_regional": "افتح قائمة المنظمة الإقليمية lalu aktifkan hubungan الدبلوماسية أو تعاون بـ blok {title}.",
+    "ideologi": "افتح قائمة Nilai & أيديولوجيا الدولة lalu ambil إجراء تعزيز أو تحديث الفلسفة الوطنية.",
+    "agama": "افتح قائمة الحياة الدينية ثم أدر التعايش و سياسات المعتقدات الرسمية للدولة.",
+    "sosial_default": "افتح قائمة اجتماعي ثقافي ثم طبّق سياسات {title}.",
+    "kementerian": "افتح قائمة مجلس الوزراء & الوزارات lalu lakukan تعيين أو رفع الكفاءة في {title}.",
+    "krisis": "افتح panel الاستجابة الطوارئ ثم قدّم إجراء مواجهة الأزمة \"{title}\".",
+    "populasi": "افتح indikator السكان ثم أنشئ برنامجًا سياسات لـ{title}.",
+    "default": "نفّذ إجراء \"{title}\" عبر القائمة ذات الصلة لـإكمال هذه المهمة.",
+    "unitMin": "بحد أدنى {target} unit"
+  },
+  "missions": {
+    "aliansi_pertahanan": {
+      "title": "أنشئ تحالف الدفاع عسكري"
+    },
+    "angka_kelahiran": {
+      "title": "ترقية Angka Kelahiran الوطني"
+    },
+    "bangun_barak": {
+      "title": "Barak عسكري"
+    },
+    "bangun_gudang_senjata": {
+      "title": "???? ???????"
+    },
+    "bangun_hangar_tank": {
+      "title": "Hangar دبابة"
+    },
+    "bangun_kedubes": {
+      "title": "ابنِ السفارة Besar Bilateral"
+    },
+    "bangun_pangkalan_laut": {
+      "title": "Pangkalan البحر"
+    },
+    "bangun_pangkalan_udara": {
+      "title": "Pangkalan الجوي"
+    },
+    "bangun_plta": {
+      "title": "???? ???? ????????? (PLTA)"
+    },
+    "bangun_pltb": {
+      "title": "???? ???? ???? (PLTB)"
+    },
+    "bangun_pltfn": {
+      "title": "???? ???? ???????? ?????? (PLTFN)"
+    },
+    "bangun_pltg": {
+      "title": "???? ???? ????? (PLTG)"
+    },
+    "bangun_pltgl": {
+      "title": "PLT Gelombang البحر (PLTGL)"
+    },
+    "bangun_plth": {
+      "title": "???? ???? ?????????? (PLTH)"
+    },
+    "bangun_pltn": {
+      "title": "???? ???? ????? (PLTN)"
+    },
+    "bangun_pltp": {
+      "title": "???? ???? ?????? ????? (PLTP)"
+    },
+    "bangun_plts": {
+      "title": "???? ???? ????? (PLTS)"
+    },
+    "bangun_pltu": {
+      "title": "???? ???? ?????? (PLTU)"
+    },
+    "budidaya_mutiara": {
+      "title": "????? ??????"
+    },
+    "dk_bantuan_logistik": {
+      "title": "المساعدات Logistik"
+    },
+    "dk_blokade_ekonomi": {
+      "title": "Blokade الاقتصاد"
+    },
+    "dk_blokade_laut": {
+      "title": "Blokade البحر"
+    },
+    "dk_blokade_penuh": {
+      "title": "???? ????"
+    },
+    "dk_dukung_negara": {
+      "title": "Dukung الدولة"
+    },
+    "dk_invasi_militer": {
+      "title": "Invasi عسكري"
+    },
+    "doktrin_keterbukaan": {
+      "title": "Ubah Doktrin & Keterbukaan الدولة"
+    },
+    "edukasi_dasar": {
+      "title": "??????? ??????????"
+    },
+    "edukasi_laboratorium": {
+      "title": "مختبر بحث"
+    },
+    "edukasi_lanjutan": {
+      "title": "??????? ???????? ??????"
+    },
+    "edukasi_lembaga": {
+      "title": "Lembaga التعليم Khusus"
+    },
+    "edukasi_menengah": {
+      "title": "??????? ????????"
+    },
+    "edukasi_observatorium": {
+      "title": "???? ????"
+    },
+    "edukasi_prasekolah": {
+      "title": "???? ?? ??? ??????? ?????? ??????? ???????"
+    },
+    "edukasi_pusat_kembang": {
+      "title": "Pusat Pengembangan التقنية"
+    },
+    "edukasi_pusat_riset": {
+      "title": "Pusat البحوث الوطني"
+    },
+    "edukasi_universitas": {
+      "title": "????? ??????"
+    },
+    "ekspor_perdagangan": {
+      "title": "Ekspor Komoditas التجارة"
+    },
+    "event_balap_f1": {
+      "title": "???? ????????? 1"
+    },
+    "event_festival": {
+      "title": "??????"
+    },
+    "event_karnaval": {
+      "title": "??????"
+    },
+    "event_konser": {
+      "title": "??? ??????"
+    },
+    "event_olimpiade": {
+      "title": "??????? ?????????"
+    },
+    "event_piala_davis": {
+      "title": "??? ?????"
+    },
+    "event_piala_fifa": {
+      "title": "??? ?????? ???? ?????"
+    },
+    "event_piala_rugbi": {
+      "title": "??? ?????? ??????"
+    },
+    "ganti_agama": {
+      "title": "غيّر الديانة / Kepercayaan Resmi الدولة"
+    },
+    "ganti_ideologi": {
+      "title": "غيّر أيديولوجيا الدولة"
+    },
+    "hapus_tunawisma": {
+      "title": "Entaskan Warga Tunawisma إلى Hunian Layak"
+    },
+    "harga_pokok": {
+      "title": "????? ????? ????? ????????"
+    },
+    "hukum_akademi_polisi": {
+      "title": "???????? ??????"
+    },
+    "hukum_bantuan": {
+      "title": "Pusat المساعدات Hukum"
+    },
+    "hukum_kejaksaan": {
+      "title": "??????? ??????"
+    },
+    "hukum_pengadilan": {
+      "title": "????? ?????"
+    },
+    "hukum_pos_polisi": {
+      "title": "???? ????"
+    },
+    "hunian_apartemen": {
+      "title": "شقق حديث & High-Rise"
+    },
+    "hunian_mansion": {
+      "title": "???? ????? ?????"
+    },
+    "hunian_subsidi": {
+      "title": "????? ????? ??????"
+    },
+    "hutang_lunas": {
+      "title": "سدد Cicilan Pinjaman & الديون"
+    },
+    "ideologi_negara": {
+      "title": "Penguatan Dasar أيديولوجيا الدولة"
+    },
+    "impor_perdagangan": {
+      "title": "??????? ????? ????????"
+    },
+    "indeks_kesejahteraan": {
+      "title": "Capai مؤشر الرفاه Rakyat 75%"
+    },
+    "infra_bandara": {
+      "title": "Bandara الدولية"
+    },
+    "infra_helipad": {
+      "title": "Helipad & Pangkalan الجوي مدني"
+    },
+    "infra_jalan_raya": {
+      "title": "Jalan Raya الوطني"
+    },
+    "infra_jalur_sepeda": {
+      "title": "???? ????????"
+    },
+    "infra_kereta_bawah": {
+      "title": "???? ???????"
+    },
+    "infra_pelabuhan": {
+      "title": "Pelabuhan الدولية"
+    },
+    "infra_stasiun_kereta": {
+      "title": "???? ????"
+    },
+    "infra_terminal_bus": {
+      "title": "???? ??????"
+    },
+    "kebijakan_bank_sentral": {
+      "title": "????? ???? ????? ????? ???????"
+    },
+    "kebun_kakao": {
+      "title": "????? ?????"
+    },
+    "kebun_karet": {
+      "title": "????? ????"
+    },
+    "kebun_kopi": {
+      "title": "????? ????"
+    },
+    "kebun_sawit": {
+      "title": "????? ???? ?????"
+    },
+    "kebun_sayur": {
+      "title": "????? ??????"
+    },
+    "kebun_tebu": {
+      "title": "????? ??? ?????"
+    },
+    "kebun_teh": {
+      "title": "????? ???"
+    },
+    "kepuasan_target": {
+      "title": "Capai مؤشر الرضا Rakyat 80%"
+    },
+    "kes_bantuan_pendidikan": {
+      "title": "المساعدات التعليم Siswa"
+    },
+    "kes_bantuan_tunai": {
+      "title": "المساعدات Tunai Langsung"
+    },
+    "kes_jaminan_kesehatan": {
+      "title": "Jaminan الصحة Universal"
+    },
+    "kes_pasar_murah": {
+      "title": "Pasar Murah الوطني"
+    },
+    "kes_perbaikan_rumah": {
+      "title": "????? ??????? ???????"
+    },
+    "kes_subsidi_pangan": {
+      "title": "??? ??????? ????????"
+    },
+    "kilang_gas_alam": {
+      "title": "????? ??? ?????"
+    },
+    "kilang_minyak_bumi": {
+      "title": "????? ???"
+    },
+    "komersial_grosir": {
+      "title": "???? ????? ???? ?????????"
+    },
+    "komersial_hotel": {
+      "title": "???? ????"
+    },
+    "komersial_mall": {
+      "title": "??? ????? ????"
+    },
+    "komersial_restoran": {
+      "title": "????? ????? ?????? ???????"
+    },
+    "kontrak_penelitian": {
+      "title": "Kerja Sama عقد البحوث الدولية"
+    },
+    "krisis_bencana_alam": {
+      "title": "قدّم المساعدات الطوارئ الكوارث Alam"
+    },
+    "krisis_klaim_hadiah": {
+      "title": "استلام الجائزة المساعدات SDA Harian"
+    },
+    "krisis_operasi_polisi": {
+      "title": "????? ????? ??????? ???????"
+    },
+    "krisis_separatisme": {
+      "title": "Redam Ketegangan الانفصال Provinsi"
+    },
+    "krisis_wabah_penyakit": {
+      "title": "Tangani Wabah Penyakit & قدّم Vaksin"
+    },
+    "ladang_gandum": {
+      "title": "??? ???"
+    },
+    "ladang_jagung": {
+      "title": "??? ???"
+    },
+    "ladang_kedelai": {
+      "title": "??? ??? ??????"
+    },
+    "ladang_umbi": {
+      "title": "??? ?????"
+    },
+    "layanan_darurat": {
+      "title": "Kesiapan Unit خدمات الطوارئ Medis"
+    },
+    "medis_pusat_diagnostik": {
+      "title": "???? ?????"
+    },
+    "medis_rs_besar": {
+      "title": "?????? ????"
+    },
+    "medis_rs_kecil": {
+      "title": "?????? ????"
+    },
+    "menteri_rekrut_kesehatan": {
+      "title": "Angkat Menteri الصحة Spesialis"
+    },
+    "menteri_rekrut_keuangan": {
+      "title": "????? ???? ????? ?????"
+    },
+    "menteri_rekrut_pendidikan": {
+      "title": "Angkat Menteri التعليم Cendekiawan"
+    },
+    "menteri_rekrut_pertahanan": {
+      "title": "Angkat Menteri الدفاع Veteran"
+    },
+    "menteri_rekrut_polisi": {
+      "title": "????? ???? ???? ?? ?????"
+    },
+    "menteri_rekrut_tier_tinggi": {
+      "title": "????? ???? ????? (??????? ?????? / ??????)"
+    },
+    "naikkan_hubungan": {
+      "title": "ترقية Hubungan Bilateral Positif"
+    },
+    "operasi_sabotase": {
+      "title": "Operasi التخريب البنية التحتية Musuh"
+    },
+    "operasi_serang_negara": {
+      "title": "Deklarasi Invasi عسكري"
+    },
+    "operasi_spionase": {
+      "title": "Operasi التجسس Rahasia"
+    },
+    "pabrik_air_mineral": {
+      "title": "Pabrik Air المعادن"
+    },
+    "pabrik_beras": {
+      "title": "???? ???"
+    },
+    "pabrik_besi": {
+      "title": "???? ?????"
+    },
+    "pabrik_daging": {
+      "title": "???? ?????? ??????"
+    },
+    "pabrik_gula": {
+      "title": "???? ???"
+    },
+    "pabrik_kayu": {
+      "title": "???? ?????? ?????"
+    },
+    "pabrik_mesin": {
+      "title": "???? ?????? ??????? ?????"
+    },
+    "pabrik_mie_instan": {
+      "title": "???? ????????? ????? ???????"
+    },
+    "pabrik_minyak_goreng": {
+      "title": "???? ??? ???"
+    },
+    "pabrik_roti": {
+      "title": "????"
+    },
+    "pabrik_semen_beton": {
+      "title": "???? ????? ???????"
+    },
+    "pabrik_semikonduktor": {
+      "title": "???? ????? ??????"
+    },
+    "pabrik_susu": {
+      "title": "???? ????? ?????????"
+    },
+    "pajak_kelola": {
+      "title": "????? ????? ???????"
+    },
+    "pajak_naik": {
+      "title": "??? ?????? ???????"
+    },
+    "pajak_turun": {
+      "title": "??? ?????? ???????"
+    },
+    "pakta_non_agresi": {
+      "title": "Ratifikasi ميثاق Non-Agresi"
+    },
+    "pbb_fao": {
+      "title": "FAO - Pangan & Pertanian الأمم المتحدة"
+    },
+    "pbb_ilo": {
+      "title": "ILO - منظمة Buruh الدولية"
+    },
+    "pbb_imf": {
+      "title": "IMF - Dana Moneter الدولية"
+    },
+    "pbb_imo": {
+      "title": "IMO - منظمة Maritim الدولية"
+    },
+    "pbb_interpol": {
+      "title": "Interpol"
+    },
+    "pbb_itu": {
+      "title": "ITU - منظمة Telekomunikasi"
+    },
+    "pbb_unesco": {
+      "title": "UNESCO - التعليم & ثقافي الأمم المتحدة"
+    },
+    "pbb_unhcr": {
+      "title": "UNHCR - Komisioner Pengungsi الأمم المتحدة"
+    },
+    "pbb_unicef": {
+      "title": "UNICEF - Dana Anak-anak الأمم المتحدة"
+    },
+    "pbb_who": {
+      "title": "WHO - منظمة الصحة Dunia"
+    },
+    "pbb_wmo": {
+      "title": "WMO - منظمة Meteorologi Dunia"
+    },
+    "pbb_world_bank": {
+      "title": "Bank Dunia - Lembaga Keuangan عالمي"
+    },
+    "pbb_wto": {
+      "title": "WTO - منظمة التجارة Dunia"
+    },
+    "pdb_ranking": {
+      "title": "Naikkan Peringkat PDB الوطني"
+    },
+    "perikanan_ikan": {
+      "title": "????? ??????? ???????? ??????"
+    },
+    "pertahankan_wilayah": {
+      "title": "Kelola Wilayah الذي Direbut / Aneksasi"
+    },
+    "peternakan_ayam": {
+      "title": "الثروة الحيوانية Ayam Unggas"
+    },
+    "peternakan_domba": {
+      "title": "الثروة الحيوانية Domba & Kambing"
+    },
+    "peternakan_sapi_perah": {
+      "title": "الثروة الحيوانية Sapi Perah"
+    },
+    "peternakan_sapi_potong": {
+      "title": "الثروة الحيوانية Sapi Potong"
+    },
+    "pinjam_bank": {
+      "title": "اقتراض من البنك الدولي"
+    },
+    "pinjam_negara": {
+      "title": "اقتراض من الدولة Lain"
+    },
+    "program_icbm": {
+      "title": "Pengembangan  منشآت Rudal ICBM"
+    },
+    "reg_arab_league": {
+      "title": "Liga Arab - تحالف Kawasan Arab"
+    },
+    "reg_asean": {
+      "title": "????? - ???? ??? ????"
+    },
+    "reg_au": {
+      "title": "??????? ???????? - ??????? ????????"
+    },
+    "reg_brics": {
+      "title": "BRICS - Blok الاقتصاد Berkembang"
+    },
+    "reg_eu": {
+      "title": "??????? ???????? - ????? ????????? ???????"
+    },
+    "reg_g20": {
+      "title": "?????? ???????"
+    },
+    "reg_liga_arab": {
+      "title": "????? ????? ???????"
+    },
+    "reg_nato": {
+      "title": "NATO - ميثاق الدفاع Atlantik Utara"
+    },
+    "reg_oas": {
+      "title": "OAS - الدولة-دولة Amerika"
+    },
+    "reg_oki": {
+      "title": "OKI - منظمة Kerja Sama Islam"
+    },
+    "reg_opec": {
+      "title": "OPEC - الدولة Pengekspor Minyak"
+    },
+    "reg_uni_afrika": {
+      "title": "??????? ???????? (AU)"
+    },
+    "resolusi_embargo_ekonomi": {
+      "title": "Embargo الاقتصاد"
+    },
+    "resolusi_embargo_senjata": {
+      "title": "??? ??? ???????"
+    },
+    "resolusi_invasi": {
+      "title": "???? ???? ?????"
+    },
+    "resolusi_larangan_perang": {
+      "title": "Larangan الحرب"
+    },
+    "resolusi_larangan_produksi": {
+      "title": "Larangan الإنتاج"
+    },
+    "riset_agrikultur_cerdas": {
+      "title": "بحث الزراعة Cerdas Multi-Komoditas"
+    },
+    "riset_aliansi_tahan": {
+      "title": "بحث Protokol تحالف الدفاع"
+    },
+    "riset_diplomasi_kedubes": {
+      "title": "بحث Optimalisasi Manfaat السفارة"
+    },
+    "riset_drone_otonom": {
+      "title": "بحث طائرة مسيّرة Pengintai تكتيكي"
+    },
+    "riset_eksplorasi_sda": {
+      "title": "بحث Eksplorasi المعادن & الطاقة"
+    },
+    "riset_harmonisasi_fiskal": {
+      "title": "بحث Harmonisasi Fiskal عالمي"
+    },
+    "riset_jet_tempur": {
+      "title": "بحث طائرة نفاثة قتالي Superioritas"
+    },
+    "riset_mitigasi_bencana": {
+      "title": "بحث Mitigasi الكوارث Alam عالمي"
+    },
+    "riset_otomasi": {
+      "title": "بحث Otomasi Fabrikasi & Semikonduktor"
+    },
+    "riset_pangan_dasar": {
+      "title": "بحث Pengolahan Pangan Dasar"
+    },
+    "riset_perikanan_terpadu": {
+      "title": "بحث Budidaya مصايد الأسماك Terpadu"
+    },
+    "riset_peternakan_presisi": {
+      "title": "بحث الثروة الحيوانية دقيق حديث"
+    },
+    "riset_pos_perbatasan": {
+      "title": "بحث Pos الدفاع Perbatasan"
+    },
+    "riset_radar_pesisir": {
+      "title": "بحث رادار الساحلية الشاطئ"
+    },
+    "riset_rekayasa_material": {
+      "title": "بحث Rekayasa Material التصنيع"
+    },
+    "riset_senjata_presisi": {
+      "title": "بحث Senapan Serbu دقيق"
+    },
+    "riset_tank_gen5": {
+      "title": "بحث دبابة قتالي جيل 5"
+    },
+    "riset_tank_komposit": {
+      "title": "بحث دبابة قتالي Komposit"
+    },
+    "riset_upgrade_card": {
+      "title": "ترقية Kartu بحث إلى Level II / III"
+    },
+    "sawah_padi": {
+      "title": "??? ???"
+    },
+    "silo_nuklir": {
+      "title": "????????? ?????? ?????? ??????? ???????"
+    },
+    "sistem_ekonomi": {
+      "title": "Perubahan Sistem الاقتصاد"
+    },
+    "sport_bioskop": {
+      "title": "????? ?????? ???"
+    },
+    "sport_esports": {
+      "title": "???? ???????? ???????????"
+    },
+    "sport_gokart": {
+      "title": "???? ???? ????"
+    },
+    "sport_golf": {
+      "title": "???? ????"
+    },
+    "sport_gym": {
+      "title": "???? ????? ????? ?????"
+    },
+    "sport_kolam_renang": {
+      "title": "???? ???"
+    },
+    "sport_sirkuit_balap": {
+      "title": "???? ????"
+    },
+    "sport_stadion": {
+      "title": "Stadion الوطني"
+    },
+    "sport_stadion_intl": {
+      "title": "Stadion الدولية"
+    },
+    "sport_teater": {
+      "title": "????"
+    },
+    "subsidi": {
+      "title": "????? ????? ???????"
+    },
+    "surplus_apbn": {
+      "title": "Capai Surplus Anggaran الوطني"
+    },
+    "tambak_udang": {
+      "title": "????? ??????"
+    },
+    "tambang_batu_bara": {
+      "title": "???? ???"
+    },
+    "tambang_bijih_besi": {
+      "title": "???? ??? ??????"
+    },
+    "tambang_emas": {
+      "title": "???? ???"
+    },
+    "tambang_garam": {
+      "title": "???? ???"
+    },
+    "tambang_litium": {
+      "title": "???? ??????"
+    },
+    "tambang_ltj": {
+      "title": "???? ????? ????? ?????"
+    },
+    "tambang_uranium": {
+      "title": "???? ????????"
+    },
+    "tekan_kematian": {
+      "title": "??? ?????? ??????? ????????"
+    },
+    "toleransi_agama": {
+      "title": "Harmoni & الحياة الدينية"
+    },
+    "upgrade_darat": {
+      "title": "الترقية القوة البري"
+    },
+    "upgrade_garda_nasional": {
+      "title": "Pemberdayaan Garda الوطني"
+    },
+    "upgrade_kemendag": {
+      "title": "ترقية الوزارات التجارة"
+    },
+    "upgrade_kemendikbud": {
+      "title": "ترقية الوزارات التعليم"
+    },
+    "upgrade_kemenhan": {
+      "title": "ترقية الوزارات الدفاع"
+    },
+    "upgrade_kemenkes": {
+      "title": "ترقية الوزارات الصحة"
+    },
+    "upgrade_kemenkeu": {
+      "title": "ترقية الوزارات Keuangan"
+    },
+    "upgrade_kemenkumham": {
+      "title": "ترقية الوزارات Kehakiman"
+    },
+    "upgrade_kemenlh": {
+      "title": "ترقية الوزارات Lingkungan Hidup"
+    },
+    "upgrade_kemenpar": {
+      "title": "ترقية الوزارات Pariwisata"
+    },
+    "upgrade_kemensains": {
+      "title": "ترقية الوزارات العلوم & بحث"
+    },
+    "upgrade_laut": {
+      "title": "الترقية القوة البحر"
+    },
+    "upgrade_polisi": {
+      "title": "الترقية Efektivitas Kepolisian"
+    },
+    "upgrade_udara": {
+      "title": "الترقية القوة الجوي"
+    }
+  },
+  "categories": {
+    "ekonomi": "الاقتصاد & Pajak",
+    "event": "Gelar فعالية",
+    "geopolitik": "الجغرافيا السياسية & الدبلوماسية",
+    "hunian": "??????? ????????? ????????",
+    "kabinet": "مجلس الوزراء & Menteri",
+    "kementerian": "الوزارات & الأمن",
+    "kesejahteraan": "المساعدات اجتماعي & الرفاه",
+    "krisis": "Manajemen Krisis & الطوارئ",
+    "layanan_publik": "خدمات Publik &  منشآت",
+    "organisasi_pbb": "Badan & منظمة الأمم المتحدة",
+    "organisasi_regional": "المنظمة الإقليمية الدولية",
+    "pangan": "Pangan & الزراعة",
+    "penelitian": "بحث & مختبر",
+    "pertahanan": "الدفاع & عسكري",
+    "populasi": "السكان & Demografi",
+    "produksi": "الإنتاج SDA & الطاقة",
+    "resolusi_dk_pbb": "مجلس الأمن الأمم المتحدة",
+    "resolusi_pbb": "Majelis Umum الأمم المتحدة",
+    "sosial_budaya": "اجتماعي ثقافي & أيديولوجيا"
+  },
+  "labels": {
+    "Agama": "الديانة",
+    "Agrikultur": "الزراعة",
+    "Armada Aktif": "Armada نشط",
+    "Badan PBB": "Badan الأمم المتحدة",
+    "Bank Sentral": "????? ???????",
+    "Bantuan Sosial": "المساعدات اجتماعي",
+    "Dewan Keamanan": "مجلس الأمن",
+    "Diplomasi": "الدبلوماسية",
+    "Gelar Acara": "Gelar فعالية",
+    "Hunian": "???????",
+    "Ideologi": "أيديولوجيا",
+    "Infrastruktur": "البنية التحتية",
+    "Infrastruktur Militer": "البنية التحتية عسكري",
+    "Intelijen": "الاستخبارات",
+    "Keamanan": "الأمن",
+    "Keamanan Nasional": "الأمن الوطني",
+    "Kedutaan Besar": "السفارة Besar",
+    "Kelistrikan": "الكهرباء",
+    "Kementerian": "الوزارات",
+    "Kesehatan": "الصحة",
+    "Keterbukaan": "????????",
+    "Komersial": "تجاري",
+    "Layanan Darurat": "خدمات الطوارئ",
+    "Logistik": "??????? ?????????",
+    "Manufaktur": "التصنيع",
+    "Mineral & Energi": "المعادن & الطاقة",
+    "Olahan Pangan": "الأغذية المصنعة",
+    "Olahraga & Hiburan": "الرياضة & ترفيه",
+    "Operasi Militer": "Operasi عسكري",
+    "Pendidikan": "التعليم",
+    "Penegakan Hukum": "إنفاذ القانون",
+    "Perikanan": "مصايد الأسماك",
+    "Peternakan": "الثروة الحيوانية",
+    "Populasi": "السكان",
+    "Regional": "الإقليمية",
+    "Rekrutmen Menteri": "????? ???????",
+    "Resolusi PBB": "Resolusi الأمم المتحدة",
+    "Riset Diplomasi": "بحث الدبلوماسية",
+    "Riset Ekonomi": "بحث الاقتصاد",
+    "Riset Militer": "بحث عسكري",
+    "Riset Umum": "بحث عام",
+    "Senjata Strategis": "Senjata استراتيجي",
+    "Sistem Ekonomi": "Sistem الاقتصاد",
+    "Tanggap Darurat": "الاستجابة الطوارئ",
+    "Tingkat Hubungan": "المستوى Hubungan",
+    "Wilayah Kependudukan": "Wilayah السكان"
+  },
+  "claimSuccess": "Selamat! مكافأة misi \"{title}\" berhasil diklaim: {reward}!"
+}

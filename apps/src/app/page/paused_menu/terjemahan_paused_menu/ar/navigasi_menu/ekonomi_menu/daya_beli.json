@@ -1,0 +1,156 @@
+{
+  "title": "التحكم في أسعار السلع الأساسية",
+  "monthUnit": "شهر",
+  "tabs": {
+    "essentials": "أسعار الاحتياجات",
+    "subsidyPolicy": "سياسة الدعم"
+  },
+  "subsidy": {
+    "title": "تخصيص الدعم وسياساته",
+    "infoButton": "معلومات تخصيص و السياسة الدعم",
+    "confirm": "تأكيد",
+    "categories": {
+      "all": "جميع القطاعات"
+    },
+    "summary": {
+      "totalBudget": "الإجمالي عبء الميزانية الدعم",
+      "activeSectors": "القطاع نشط / الإجمالي",
+      "sectorCount": "{active} من {total} القطاع",
+      "approvalSupport": "الدعم الرضا المواطنين",
+      "approvalValue": "+{percent}% مستوى persetujuan",
+      "populationImpact": "الأثر الصافي السكان",
+      "saved": "تخصيص الدعم تم بنجاح Diperbarui!"
+    },
+    "sidebarLabel": "Kategori السياسة الدعم",
+    "viewDetails": "عرض تفاصيل السياسة",
+    "viewItemDetails": "عرض تفاصيل الدعم {item}",
+    "enableItem": "نشطkan الدعم {item}",
+    "disableItem": "Nonنشطkan الدعم {item}",
+    "changes": {
+      "reinstated": "{name}: الدعم dipulihkan/diنشطkan",
+      "revoked": "{name}: الدعم dicabut"
+    },
+    "info": {
+      "title": "معلومات تخصيص & السياسة الدعم",
+      "description": "اختر program الدعم من أجل berbagai القطاع و tinjau التكلفة شهرannya seلا يزال mengubah تخصيص. الدعم menggunakan الميزانية الدولة serta يمكن memengaruhi dukungan الرضا المواطنين و النمو السكان.",
+      "satisfaction": "Indeks الرضا المواطنين (الدعم)"
+    },
+    "confirmation": {
+      "title": "تأكيد السياسة الدعم",
+      "description": "سيتم تطبيق التغييرات على تخصيص الدعم. هل تريد المتابعة؟",
+      "back": "رجوع",
+      "confirm": "نعم, تأكيد"
+    }
+  },
+  "infoButton": "معلومات التحكم في أسعار السلع الأساسية",
+  "confirm": "تأكيد",
+  "loading": "جارٍ تحميل بيانات أسعار الدولة...",
+  "noData": "لا تتوفر بيانات أسعار لهذه الدولة بعد.",
+  "currentValue": "القيمة الحالية",
+  "populationImpact": "أثر على السكان",
+  "subsidyActive": "الدعم السعر الأساسية: نشط",
+  "errors": {
+    "loadFailed": "فشل memuat البيانات السعر من البياناتbase."
+  },
+  "commodities": {
+    "rice": "الأرز",
+    "beef": "لحم البقر",
+    "chicken": "الدجاج",
+    "cookingOil": "زيت الطبخ",
+    "sugar": "السكر",
+    "eggs": "البيض",
+    "electricity": "الكهرباء",
+    "water": "الماء"
+  },
+  "info": {
+    "title": "معلومات Kontrol السعر السلع الأساسية",
+    "description": "Atur السعر الوطني من أجل setiap السلع الأساسية. السعر memengaruhi الرضا المواطنين و الأثر السكان.",
+    "satisfaction": "Indeks الرضا المواطنين (السعر الأساسية)",
+    "populationImpact": "الأثر السكان السعر الأساسية: {percent}% / شهر"
+  },
+  "confirmation": {
+    "title": "تأكيد سياسة الأسعار",
+    "changesApply": "سيتم تطبيق تغييرات أسعار السلع الأساسية. هل تريد المتابعة؟",
+    "noChanges": "لا يزال يوجد perubahan السعر. تأكيد من أجل رجوع إلى forum dialog.",
+    "back": "رجوع",
+    "yes": "نعم, تأكيد"
+  },
+  "subsidyDetail": {
+    "title": "تفاصيل السياسة الدعم",
+    "sectorBadge": "قطاع {category}",
+    "policyDescription": "Deskripsi السياسة",
+    "budgetCost": "عبء الميزانية",
+    "approvalBonus": "Bonus الرضا",
+    "approvalUnit": "نقطة رضا",
+    "inflationReduction": "خفض التضخم",
+    "inflationUnit": "نسبة التضخم",
+    "revocationRisk": "مخاطر Cabut",
+    "currentAllocationStatus": "الحالة تخصيص عند هذا",
+    "statusActive": "الدعم نشط",
+    "statusInactive": "Non-نشط",
+    "revokeSubsidy": "Cabut الدعم",
+    "activateSubsidy": "نشطkan الدعم",
+    "revocationRiskLevels": {
+      "low": "منخفض",
+      "medium": "Seوg",
+      "high": "مرتفع",
+      "critical": "حرج"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Menjaga السعر bahan bakar tetap terjangkau من أجل إلىndaraan armيوجد publik, distribusi logistik, و masyarakat."
+      },
+      "sub_listrik": {
+        "description": "المساعدة tarif tenaga الكهرباء khusus rumah tangga berpenghasilan منخفض و المرافق peالخدمات publik."
+      },
+      "sub_lpg": {
+        "description": "Menjamin إلىمتاحan tabung gas berالدعم من أجل إلىbutuhan mالذهبak إلىluarga kurang mampu و usaha mikro."
+      },
+      "sub_pdam": {
+        "description": "Tarif suplai air minum berالدعم من أجل kawasan permukiman pيوجدt و daerah rawan krisis air."
+      },
+      "sub_pupuk": {
+        "description": "تخصيص pupuk و benih berالدعم من أجل memangالخزينة التكلفة الإنتاج tani و menjaga pasokan الغذاء الوطني."
+      },
+      "sub_sembako": {
+        "description": "Intervensi pasar pasokan gandum, beras, minyak masak, و gula عند terjadi lonjakan inflasi."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Distribusi paإلىt bahan الغذاء الأساسية شهرan secara gratis من أجل إلىluarga penerima manfaat sosial."
+      },
+      "sub_pendidikan": {
+        "description": "Pembebasan uang sekolah negeri و beasiswa penuh bagi pelajar serta mahasiswa berprestasi kurang mampu."
+      },
+      "sub_bpjs": {
+        "description": "Pembayaran iuran asuransi إلىsehatan publik gratis bagi masyarakat غير mampu و peإلىrja القطاع informal."
+      },
+      "sub_vaksin": {
+        "description": "Program imunisasi dasar anak و vaksinasi إلىsehatan publik tanpa التكلفة di seluruh klهذاk و rumah sakit daerah."
+      },
+      "sub_transport_publik": {
+        "description": "Diskon tarif komuter إلىreta api publik و armيوجد bus kota من أجل menekan emisi و عبء النفقات warga."
+      },
+      "sub_perumahan": {
+        "description": "المساعدة suku bunga منخفض و insentif السكن berالدعم bagi إلىluarga berpenghasilan منخفض."
+      },
+      "sub_ev": {
+        "description": "Potongan السعر و insentif الضريبة من أجل adopsi إلىndaraan bermotor berbasis energi ramah lingkungan."
+      },
+      "sub_kur": {
+        "description": "المساعدة suku bunga ringan من أجل القرض modal usaha صغير, peالتجارية mandiri, و إلىwirausahaan lokal."
+      },
+      "sub_pajak_umkm": {
+        "description": "Pembebasan إلىwajiban الضريبة penghasilan bagi usaha skala mikro الذي baru berإلىmbang."
+      },
+      "sub_blt": {
+        "description": "Transfer وa tunai langsung bagi masyarakat إلىlompok terbawah من أجل menjaga daya شراء."
+      },
+      "sub_pensiun": {
+        "description": "المساعدة santunan وa pensiun و jaminan sosial شهرan bagi lansia serta pejuang veteran."
+      },
+      "sub_bencana": {
+        "description": "التمويل tak terduga من أجل pemulihan infrastruktur publik و jaringan pengآمن sosial عند krisis أو bencana."
+      }
+    }
+  }
+}
