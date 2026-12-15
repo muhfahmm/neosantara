@@ -1,0 +1,101 @@
+{
+  "menu": "Меню",
+  "profile": "профиль",
+  "statusBar": {
+    "gems": "ГЕМС",
+    "kesejahteraan": "ВЕЛЬФАР",
+    "peringkat": "РАНК",
+    "kepuasan": "САТИСФАКЦИЯ",
+    "kasNegara": "НАЦИОНАЛЬНАЯ ТРАНСУРИЯ",
+    "populasi": "Население",
+    "fpsMonitor": "МОНИТОР ФПС"
+  },
+  "fpsDetails": {
+    "title": "Map Performance Подробности",
+    "copyLog": "Копировать журнал",
+    "renderTime": "Время рендеринга",
+    "longTasks": "Длинные задачи JavaScript",
+    "cityLabels": "Городские этикетки",
+    "filledPolygons": "Заполненные полигоны",
+    "zoomScale": "Шкала Зума",
+    "canvas": "Canvas (Width × Height @ DPR)",
+    "cameraEvents": "События камеры",
+    "perSecond": "в секунду"
+  },
+  "tooltips": {
+    "gems": "Нажмите, чтобы открыть магазин драгоценных камней",
+    "gemsTitle": "Игрок Gems Balance",
+    "gemsDesc": "Нажмите, чтобы купить драгоценные камни в магазине драгоценных камней.",
+    "kesejahteraan": "Нажмите, чтобы просмотреть детали благосостояния",
+    "peringkat": "Нажмите, чтобы просмотреть детали ранга",
+    "kepuasan": "Нажмите, чтобы просмотреть детали удовлетворенности",
+    "kasNegara": "Нажмите, чтобы открыть Национальный казначейский магазин (NEO)",
+    "kasNegaraTitle": "Национальный бюджет казначейства",
+    "kasNegaraDesc": "Нажмите, чтобы добавить средства в национальную казну в магазине NEO.",
+    "populasi": "Нажмите, чтобы просмотреть демографические данные",
+    "populationTitle": "Демографические детали",
+    "births": "Рождение",
+    "deaths": "Смерти",
+    "netGrowth": "Чистый рост",
+    "fps": "Открытый FPS монитор"
+  },
+  "actions": {
+    "quickSave": "Быстрая экономия",
+    "restart": "Перезапустить",
+    "openMenu": "Меню открытой паузы",
+    "zoom": "Зум"
+  },
+  "navigation": {
+    "gameMenu": "Игровое меню",
+    "mainMenu": "Главное меню Навигация",
+    "subMenu": "Навигация по субменю",
+    "mainMap": "Основное моделирование",
+    "globalMap": "Карта мира",
+    "top": {
+      "groupLabel": "Карта просмотра навигации",
+      "map": "Тактическая карта",
+      "diplomacy": "Дипломатические отношения",
+      "focusHome": "Focus & Zoom для вашей страны"
+    },
+    "main": {
+      "kepuasan": "удовлетворение",
+      "populasi": "Население",
+      "produksiKonsumsi": "Производство и потребление",
+      "ekonomi": "Экономика",
+      "pembangunan": "Строительство",
+      "pertahanan": "оборона",
+      "geopolitik": "Геополитика",
+      "sosialBudaya": "Общество и культура",
+      "kementerian": "Министерства"
+    },
+    "sub": {
+      "kepuasanStatistics": "Статистика удовлетворенности",
+      "increaseSatisfaction": "Повышение удовлетворенности",
+      "populationSummary": "Резюме населения",
+      "trade": "Торговля",
+      "tax": "Налоги",
+      "loans": "Кредиты",
+      "income": "Доход",
+      "purchasingPower": "Покупательная способность",
+      "economicSystem": "Экономическая система",
+      "production": "Производство",
+      "publicFacilities": "Государственные учреждения",
+      "housing": "Жилье и поселения",
+      "nationalGrid": "Национальная электросеть",
+      "foodIndustry": "Пищевая промышленность",
+      "attackCountry": "Нападение на страну",
+      "intelligence": "разведка",
+      "capturedTerritory": "Захваченная территория",
+      "fleet": "Флот",
+      "icbm": "Межконтинентальная баллистическая ракета",
+      "un": "ООН",
+      "embassy": "посольство",
+      "internationalOrganizations": "Международные организации",
+      "relationLevel": "Уровень отношений",
+      "religion": "Религия и верования",
+      "nationalIdeology": "Национальная идеология",
+      "opennessDoctrine": "Доктрина и открытость",
+      "ministry": "Министерства"
+    }
+  }
+}
