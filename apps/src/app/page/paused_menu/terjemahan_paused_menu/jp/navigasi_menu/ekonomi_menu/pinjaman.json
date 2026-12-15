@@ -1,0 +1,119 @@
+{
+  "title": "ローン&ローン",
+  "infoButton": "貸出情報と債務",
+  "dayUnit": "生年月日",
+  "monthUnit": "月 日",
+  "tabs": {
+    "bilateral": "その他の国",
+    "multilateral": "世界研究所",
+    "history": "プロフィール"
+  },
+  "search": {
+    "placeholder": "融資状態の名前を見つける...",
+    "ariaLabel": "融資状態の名前を見つける"
+  },
+  "summary": {
+    "debtRatio": "GDPに対する議論率",
+    "safeLimit": "安全なボーダー:",
+    "totalDebt": "総負荷沈殿物"
+  },
+  "institutions": {
+    "imf": "国際モンター基金(IMF)",
+    "worldBank": "世界銀行"
+  },
+  "bilateral": {
+    "noResults": "国は検索にマッチしません。",
+    "maximum": "スマートフォン",
+    "gracePeriod": "長さ",
+    "borrow": "借入金"
+  },
+  "institution": {
+    "restrictedBanner": "IMF融資と世界銀行はブロックされています。 全国平均セクターで50%以上のコミュニティ病態学。",
+    "blocked": "プロモーションブロック",
+    "available": "詳細情報",
+    "cooldownRemaining": "{date}",
+    "interest": "花 % {percent}",
+    "amount": "ローンカウント",
+    "decreaseAmount": "マイナス 1億",
+    "setMaximumAmount": "15万セット",
+    "repaymentTerm": "返却テナー",
+    "submit": "クレジットを提出",
+    "errors": {
+      "restricted": "IMFローンと世界銀行は、50%以上の国平均で、コミュニスト州では利用できません。",
+      "cooldown": "{date}",
+      "invalidAmount": "有効なローンの数を入力してください。",
+      "maximum": "NEO の {institution} {amount}",
+      "termRange": "180〜1825日の間、テナントを選ぶ。"
+    }
+  },
+  "terms": {
+    "title": "テノールを選択",
+    "selected": "選択された",
+    "shortDefault": "6ヶ月",
+    "options": {
+      "sixMonths": "6ヶ月",
+      "nineMonths": "9ヶ月",
+      "oneYear": "1 年",
+      "twoYears": "2 年",
+      "threeYears": "3 年",
+      "fourYears": "4 年",
+      "fiveYears": "5 年"
+    }
+  },
+  "history": {
+    "active": "アクティブ・デビット( {count}",
+    "paid": "{count}",
+    "emptyActive": "有効債務なし。",
+    "emptyPaid": "融資はまだ支払われていません。",
+    "paymentAria": "ローン決済確認 {source}",
+    "headers": {
+      "source": "カントリー",
+      "principal": "ローンポイント",
+      "interest": "スタートフラワー",
+      "paid": "有料",
+      "penalty": "良い。",
+      "currentTotal": "総流れ",
+      "dueDate": "秋のテンポ"
+    }
+  },
+  "confirmation": {
+    "title": "同意する",
+    "source": "ローンソース",
+    "amount": "ローンカウント",
+    "interest": "フラワーズ",
+    "term": "長さ",
+    "totalPayment": "総支払",
+    "summary": "ローンサマリー",
+    "cashBalance": "州の現金サルド",
+    "outstanding": "荷を積まれる合計",
+    "ready": "ローンは確認する準備ができています",
+    "approvalNote": "ローンは、承認時に州の現金に直接追加されます。",
+    "cancel": "キャンセル",
+    "confirm": "同意する"
+  },
+  "payment": {
+    "title": "お支払い確認",
+    "amountDue": "{amount}",
+    "sourceLabel": "融資について",
+    "insufficientAlert": "この支払いを行う国には十分な現金はありません。",
+    "insufficient": "この融資を支払うのに十分なお金はありません。",
+    "payNow": "今すぐ購入"
+  },
+  "penalties": {
+    "generalTitle": "割賦預金ペイ",
+    "detailTitle": "詳細 デンダペイ",
+    "loanData": "融資データ",
+    "accumulated": "蓄積された罰金",
+    "missed": "ログイン",
+    "general": {
+      "paragraphOne": "借入金が成立し、全額を支払わない場合、制度は、州の棺からいくらかの支払いとなります。",
+      "paragraphTwo": "それでも残っている場合は、毎月見逃し、罰金が加えられたようにマークされたローン。",
+      "paragraphThree": "この計算は二国間および多国間融資に適用されます。"
+    }
+  },
+  "info": {
+    "title": "融資・融資情報",
+    "paragraphOne": "別の国またはグローバル機関から借入金すると、現金と総債権が州に加算されます。 各ローンには、その興味と期限がありますので、同意する前に条件を確認してください。",
+    "paragraphTwo": "GDPに対する債務比率は、州の経済規模に合計債務を比較します。 安全限度額は60%で、有効ボーナスで変更できます。 融資履歴を監視し、罰金を避けるために事前支払いを行います。"
+  }
+}

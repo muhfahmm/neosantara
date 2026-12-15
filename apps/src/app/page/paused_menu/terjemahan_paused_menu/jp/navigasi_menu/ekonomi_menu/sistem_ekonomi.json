@@ -1,0 +1,180 @@
+{
+  "title": "経済システムと政策",
+  "infoButton": "情報政策・経済システム",
+  "ariaLabel": "政策部と経済システム",
+  "monthUnit": "月 日",
+  "yearUnit": "生年月日",
+  "tabs": {
+    "spectrum": "システムスペクトラム",
+    "policies": "ポリシーカード",
+    "ownership": "生産の所有物"
+  },
+  "satisfaction": "人々の満足度指数(経済政策)",
+  "info": {
+    "title": "政策・経済システム情報",
+    "description": "経済システムのスペクトルを設定し、セクターポリシーを選択し、生産部門の所有権または国化率を調整します。 政策は、経済の方向と国の利益を形成する。"
+  },
+  "spectrum": {
+    "populationImpact": "人口影響",
+    "policyScore": "ポリシースコア: / 100 {score}",
+    "category": "カテゴリー: {category}",
+    "centralizedScale": "0%認証(COMANDO)",
+    "freeMarketScale": "ツイート",
+    "netPopulationImpact": "純の人口への影響",
+    "gdpGrowthBonus": "GDP成長ボーナス",
+    "categories": {
+      "centralized": "センター",
+      "mixed": "ミックス",
+      "freeMarket": "フリーマーケット"
+    },
+    "presets": {
+      "command": "絶対コマンド",
+      "socialism": "社会主義",
+      "mixed": "ミックス",
+      "regulatedMarket": "規制市場",
+      "laissezFaire": "ラワシーズ・フェール"
+    },
+    "systems": {
+      "command": {
+        "title": "経済コマンド(共同経済)",
+        "description": "政府は価格の抑制、生産のクォータおよび資源配分の絶対制御にあります。 BUMNは、経済産業全体を支配します。"
+      },
+      "marketSocialism": {
+        "title": "市場社会主義(市場社会主義)",
+        "description": "重要なセクターは厳格な規制状態によって制御され、中小企業は限られた結果のインバルで動作することを可能にします。"
+      },
+      "mixed": {
+        "title": "混合経済(混合経済)",
+        "description": "政府規制の役割と民間市場メカニズムの理想的なバランス。 状態は基本的な公共サービスを管理する。"
+      },
+      "regulatedMarket": {
+        "title": "規制フリーマーケット(通常マーケット)",
+        "description": "民間市場は経済成長の主役となった。 政府は、ライバルとマクロの安定性に焦点を当てています。"
+      },
+      "laissezFaire": {
+        "title": "Laissez -フェール/フリー資本主義",
+        "description": "完全な規制と無制限の市場の自由。 供給と需要の法律でビジネスの競争が進みます。"
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "生活必需品価格制御",
+      "optionA": {
+        "label": "HET/状態価格制限",
+        "effect": "価格は安定していますが、希少性の危険性が高まっています。"
+      },
+      "optionB": {
+        "label": "純粋な市場メカニズム",
+        "effect": "在庫は豊富ですが、急流の急激なサージ率です。"
+      }
+    },
+    "strategic_ownership": {
+      "name": "戦略的産業の所有者",
+      "optionA": {
+        "label": "Monopoly BUMN / 正規化",
+        "effect": "状態の入学が増加していますが、運用効率が低下します。"
+      },
+      "optionB": {
+        "label": "民営化・民間投資家",
+        "effect": "イノベーションと効率性は急速に増加していますが、国のロイヤリティは小さくなっています。"
+      }
+    },
+    "trade_policy": {
+      "name": "外国貿易規制",
+      "optionA": {
+        "label": "タイトなプロテシム",
+        "effect": "国内業界は保護されていますが、消費者の選択肢は限られています。"
+      },
+      "optionB": {
+        "label": "無料取引(無料取引)",
+        "effect": "輸出は急速に増加していますが、地方の産業競争は重いです。"
+      }
+    },
+    "labor_regulation": {
+      "name": "最小労働政策と問い合わせ",
+      "optionA": {
+        "label": "最低のサイズ及び堅い保護",
+        "effect": "労働福祉が高まっていますが、外国投資のアトラクションは落ちています。"
+      },
+      "optionB": {
+        "label": "仕事の柔軟性及び自由な契約",
+        "effect": "労働力が高いが、社会的な不平等の可能性は増加します。"
+      }
+    },
+    "land_property_rights": {
+      "name": "地球と財産の権利",
+      "optionA": {
+        "label": "カントリー&コミュニティの権利",
+        "effect": "土地およびハウジングは州によって制御されます;公共は共同の権利を得ます。"
+      },
+      "optionB": {
+        "label": "プライベート絶対権利",
+        "effect": "土地及び財産の販売は自由です。"
+      }
+    },
+    "labor_unions_rights": {
+      "name": "ユニオンの権利対権利管理",
+      "optionA": {
+        "label": "ユニオン&ワーカー協議会",
+        "effect": "union は州の臓器になりました。工場管理は集団労働者のボードに関与しました。"
+      },
+      "optionB": {
+        "label": "労働市場自由",
+        "effect": "プライベートマネジメントのリード; ジョブストライキは、サプライチェーンの円滑に制限することができます。"
+      }
+    },
+    "monetary_banking": {
+      "name": "モンター&銀行ポリシー",
+      "optionA": {
+        "label": "シングル セントラル バンク & コントロール Devisa",
+        "effect": "銀行は状態によって制御されます;沈殿物は制御され、海外の脱出は制限されます。"
+      },
+      "optionB": {
+        "label": "プライベートバンキング&無料モーダルストリーム",
+        "effect": "競争力のある銀行; 資本は、ヒッチなしで内外に流れます。"
+      }
+    }
+  },
+  "ownership": {
+    "level": "レベル",
+    "stateShare": "地域: % {percent}",
+    "calculatingElectricity": "電気の余剰の見積もりの計算...",
+    "electricityEstimate": "電力がまだ販売されていないため、このお見積もりは、国家予算に入力されていません。 {surplus} {price} {percent} {amount}",
+    "errors": {
+      "noMetadata": "発電所のメタデータは利用できません。剰余金の見積もりはまだ計算できません。",
+      "loadFailed": "発電所メタデータをロードできなかった。"
+    },
+    "sectors": {
+      "electricity": "電気",
+      "mineralsEnergy": "鉱物・エネルギー",
+      "manufacturing": "製造業",
+      "livestock": "ランチ",
+      "agriculture": "農業農業",
+      "fisheries": "釣り",
+      "foodProcessing": "フードフード"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "フリーマーケット",
+        "description": "プライベートマネージド部門; 状態は税金と基本的なロイヤリティを受け入れます。"
+      },
+      "strictRegulation": {
+        "name": "堅い規則",
+        "description": "プライベートはまだ優勢であるが、状態は価格とコパスを調整します。"
+      },
+      "mixed": {
+        "name": "混合経済学",
+        "description": "状態は株式を過大化し、民間事業者を監督しています。"
+      },
+      "stateDominance": {
+        "name": "状態のドミネーション",
+        "description": "状態は最も生産的な資産を制御します。"
+      },
+      "fullNationalization": {
+        "name": "全国籍化",
+        "description": "最新生産資産全体。"
+      }
+    }
+  }
+}

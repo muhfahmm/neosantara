@@ -1,0 +1,19 @@
+{
+  "initiatives": {
+    "cashTransfer": "ライブ現金ヘルプ",
+    "foodSubsidy": "補助金・ポコク",
+    "studentAid": "学生教育ヘルプ",
+    "healthCoverage": "普遍的な健康の保証",
+    "housingUpgrade": "人々の住宅の修理",
+    "nationalMarket": "国民の安い市場"
+  },
+  "success": "「 」を立ち上げました! 目標完了: {title} {date}",
+  "running": "ランニング",
+  "welfareBoost": "ブースト福祉:+ % {value}",
+  "cost": "費用:",
+  "duration": "期間:",
+  "days": "{value}",
+  "active": "アクティブ",
+  "launch": "リリース",
+  "sponsor": "資金イ {title}"
+}

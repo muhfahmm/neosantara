@@ -1,0 +1,156 @@
+{
+  "title": "在庫管理",
+  "monthUnit": "月 日",
+  "tabs": {
+    "essentials": "必要性の価格",
+    "subsidyPolicy": "補助金ポリシー"
+  },
+  "subsidy": {
+    "title": "配分と補助金ポリシー",
+    "infoButton": "助成金の配分と政策",
+    "confirm": "確認",
+    "categories": {
+      "all": "すべてのセクター"
+    },
+    "summary": {
+      "totalBudget": "総負荷補助金",
+      "activeSectors": "活動的なセクター/合計",
+      "sectorCount": "{active} {total}",
+      "approvalSupport": "人々の満足サポート",
+      "approvalValue": "+ % 承認率 {percent}",
+      "populationImpact": "純の人口への影響",
+      "saved": "サブサイド割り当て完了!"
+    },
+    "sidebarLabel": "基本方針カテゴリー",
+    "viewDetails": "ポリシーの詳細を見る",
+    "viewItemDetails": "補助金の詳細を見る {item}",
+    "enableItem": "補助金を有効にします {item}",
+    "disableItem": "無効な補助金ー {item}",
+    "changes": {
+      "reinstated": ": subsidies 復元 / 有効 {name}",
+      "revoked": ": 補助金ーが呼び出された {name}"
+    },
+    "info": {
+      "title": "配分及び潜水政策",
+      "description": "割り当てを変更する前に、さまざまなセクターと月間コストレビューのための補助プログラムを選択します。 補助金は州の予算を使用しており、公的な満足度と人口増加に影響を与えることができます。",
+      "satisfaction": "人の満足度指数(主張)"
+    },
+    "confirmation": {
+      "title": "サブsidyポリシーを確認する",
+      "description": "補助金割り当ての変更が適用されます。 確認",
+      "back": "戻る",
+      "confirm": "はい、確認します。"
+    }
+  },
+  "infoButton": "基本項目制御情報",
+  "confirm": "確認",
+  "loading": "国家価格データを読み込む...",
+  "noData": "この国では価格データが利用できません。",
+  "currentValue": "現在の値",
+  "populationImpact": "人口影響",
+  "subsidyActive": "主要な価格の物質:活動的な",
+  "errors": {
+    "loadFailed": "データベースから価格データをロードできなかった。"
+  },
+  "commodities": {
+    "rice": "ライス",
+    "beef": "ステーキ",
+    "chicken": "チキン",
+    "cookingOil": "フライドオイル",
+    "sugar": "砂糖",
+    "eggs": "卵。",
+    "electricity": "電気",
+    "water": "水。"
+  },
+  "info": {
+    "title": "状態価格制御情報",
+    "description": "全国価格を設定し、各主要商品に代わる。 価格は、公共の満足と人口の影響に影響を与えます。",
+    "satisfaction": "人々の満足度指数(価格ポコク)",
+    "populationImpact": "人口の影響: % /月 {percent}"
+  },
+  "confirmation": {
+    "title": "価格ポリシーを確認する",
+    "changesApply": "生活必需品の価格変更が適用されます。 確認",
+    "noChanges": "価格の変更はありません。 フォーラムダイアログに戻ります。",
+    "back": "戻る",
+    "yes": "はい、確認します。"
+  },
+  "subsidyDetail": {
+    "title": "補助金ポリシー詳細",
+    "sectorBadge": "セクター {category}",
+    "policyDescription": "方針ポリシー",
+    "budgetCost": "予算の負荷",
+    "approvalBonus": "ボーナス満足度",
+    "approvalUnit": "コンプライアンス",
+    "inflationReduction": "減衰インフレ",
+    "inflationUnit": "インフレ",
+    "revocationRisk": "リスクリプス",
+    "currentAllocationStatus": "現在の配分の状態",
+    "statusActive": "活動的な補助金",
+    "statusInactive": "非活動的な",
+    "revokeSubsidy": "補助金",
+    "activateSubsidy": "補助金ーを有効にする",
+    "revocationRiskLevels": {
+      "low": "低い",
+      "medium": "メディア",
+      "high": "高さ",
+      "critical": "クリティカル"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "公共車両、物流流通、社会に手頃な価格の燃料価格を維持"
+      },
+      "sub_listrik": {
+        "description": "特に低所得の世帯および公共サービス施設を請求するのに役立ちます。"
+      },
+      "sub_lpg": {
+        "description": "ガスチューブの空き状況を保証し、貧しい家族やマイクロフォートを調理する必要があります。"
+      },
+      "sub_pdam": {
+        "description": "飲料水の価格は密な区域および水危機のために利用できます。"
+      },
+      "sub_pupuk": {
+        "description": "肥料や種子の割り当ては、農場の生産料を削減し、国民の食料供給を維持するために補助されます。"
+      },
+      "sub_sembako": {
+        "description": "注入サージがあるとき穀物の市場、米、調理油および砂糖を供給して下さい。"
+      },
+      "sub_bantuan_pangan": {
+        "description": "社会的な受益者のための無料の月間食品パッケージ配布。"
+      },
+      "sub_pendidikan": {
+        "description": "公立の学生と学生のための公立のお金と完全な奨学金の解放。"
+      },
+      "sub_bpjs": {
+        "description": "人のための無料の公衆健康保険の支払いは、有能で非公式なセクター労働者ではありません。"
+      },
+      "sub_vaksin": {
+        "description": "クリニックや郡立病院を通して無料で子どもの免疫プログラムと公衆衛生予防接種。"
+      },
+      "sub_transport_publik": {
+        "description": "公共鉄道コミューターの費用と都市バスの車両を割引し、排出量を抑制し、市民の支出の負担を抑えます。"
+      },
+      "sub_perumahan": {
+        "description": "低利息率と低所得層の住宅のインセンティブの助け。"
+      },
+      "sub_ev": {
+        "description": "モーターベースの環境に優しい車を採用する価格の切口および税のインセンティブ。"
+      },
+      "sub_kur": {
+        "description": "中小企業の融資、独立した商人、および地方の起業家のための軽い利息率の援助。"
+      },
+      "sub_pajak_umkm": {
+        "description": "新規成長するマイクロスケールベンチャーのための所得税義務の解放。"
+      },
+      "sub_blt": {
+        "description": "購買力を維持するために、社会の最も低いグループのための直接現金転送。"
+      },
+      "sub_pensiun": {
+        "description": "高齢者やベテランの戦闘員のための年金と月齢社会保障に役立ちます。"
+      },
+      "sub_bencana": {
+        "description": "危機や災害時における公共インフラや社会安全ネットワークの復旧のための資金が期待されていない。"
+      }
+    }
+  }
+}

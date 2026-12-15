@@ -1,0 +1,264 @@
+{
+  "title": "ゲームストア",
+  "coins": "NEOアイテム（コイン）",
+  "gems": "GEMSアイテム",
+  "premium": "追加のカテゴリ",
+  "buy": "購入",
+  "insufficientFunds": "残高不足",
+  "discounts": "限定プロモーション",
+  "inDevelopment": "開発中",
+  "neoBalance": "国庫残高",
+  "gemBalance": "プレミアム通貨残高",
+  "gemUnit": "宝石",
+  "badges": {
+    "popular": "人気",
+    "bestValue": "お得"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "戦術基金",
+    "coin_pkg_2": "事業補助金",
+    "coin_pkg_3": "開発予算",
+    "coin_pkg_4": "国家準備金",
+    "coin_pkg_5": "州債",
+    "coin_pkg_6": "緊急中央銀行"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "ジュエルポーチ",
+    "gem_pkg_2": "宝石の山",
+    "gem_pkg_3": "宝石箱",
+    "gem_pkg_4": "宝石の宝箱",
+    "gem_pkg_5": "宝石倉庫",
+    "gem_pkg_6": "全国金庫"
+  },
+  "premiumItems": {
+    "title": "プレミアムアイテム",
+    "description": "限定パッケージと特別機能にアクセスする"
+  },
+  "discountItems": {
+    "title": "割引商品",
+    "description": "限定オファーと特別価格"
+  },
+  "adItems": {
+    "title": "リワード広告",
+    "description": "広告を見てボーナス NEO または無料ジェムを獲得しましょう"
+  },
+  "ui": {
+    "accountWallet": "アカウントウォレット",
+    "stateTreasury": "財務基金",
+    "buyNow": "今すぐ購入",
+    "oneTimePayment": "1回払い",
+    "alreadyOwned": "すでに所有しています",
+    "activeBadge": "有効",
+    "pbbSectionTitle": "PBBの特権と外交",
+    "eventRemovalSectionTitle": "ランダムイベントの削除",
+    "otherSectionTitle": "その他の機能",
+    "packagesCount": "{count} パッケージ",
+    "flashSaleActive": "アクティブなデイリーフラッシュセール",
+    "autoDiscountSchedule": "自動割引スケジュール (WIB)"
+  },
+  "promos": {
+    "matchingDate": "ゾロ目の日セール {day}.{month}",
+    "megaSale": "ゾロ目の日メガセール {day}.{month}",
+    "payday": "給料日セール",
+    "nextMatchingDate": "次のゾロ目の日 {month}.{month}（{percent}%割引）",
+    "discount": "{percent}% 割引",
+    "activeLine": "{label}開催中！",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "次のプロモーション: {label}",
+    "extra": "追加{badge}",
+    "flashSale": "フラッシュセール"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "クリップボードへのコピーに失敗しました。",
+      "checkoutFailed": "支払いトランザクションを実行できませんでした。",
+      "loginRequired": "チャージするには、まず Google にログインしてください。"
+    },
+    "playStoreMessage": "Google Play Billing を使用した Google Play アプリでの購入。",
+    "backToShop": "ストアに戻る",
+    "confirmTopUp": "チャージを確認",
+    "successTitle": "支払いが成功しました！",
+    "expiredTitle": "期限切れの支払い",
+    "failedTitle": "支払いの失敗/キャンセル",
+    "successMessage": "{amount} {unit}がアカウントウォレットにチャージされました。",
+    "failedMessage": "取引が完了していません。新しい支払い注文はいつでも作成できます。",
+    "createNewOrder": "新しい注文を作成する",
+    "back": "戻る",
+    "timeRemaining": "残り時間 {countdown}",
+    "scanQris": "スキャンコード QRIS",
+    "qrisAlt": "支払いコード QRIS",
+    "qrPreviewUnavailable": "QR プレビューが読み込まれていません。下の「QRを開く」ボタンをクリックしてください。",
+    "copied": "コピーされました",
+    "copyQr": "QRをコピー",
+    "openOrSaveQr": "QRを開く/保存する",
+    "virtualAccount": "バーチャルアカウント {bank}",
+    "copy": "コピー",
+    "transferInstructions": "モバイルバンキングまたはATM {bank}から、{amount}を正確に振り込んでください。",
+    "ewalletQrAlt": "デジタルウォレットのQRコード",
+    "openPaymentApp": "{app} アプリケーションを開きます",
+    "totalUnits": "合計 {amount} {unit}",
+    "totalPayment": "支払総額",
+    "orderId": "注文ID",
+    "copyOrderId": "注文IDをコピー",
+    "paymentInstructionsTitle": "支払い方法:",
+    "paymentInstructionSteps": {
+      "amount": "上記の金額をお支払いください。",
+      "confirmation": "Midtransでの確認後、残高が自動的に反映されます。",
+      "checkStatus": "支払い済みの場合は、「{action}」をクリックします。"
+    },
+    "checkPaymentStatus": "支払い状況の確認",
+    "checkingStatus": "ステータスを確認中...",
+    "statusAutoRefresh": "ステータスは {seconds} 秒ごとに自動的に更新されます",
+    "chooseAnotherPackage": "別のパッケージを選択してください",
+    "step": "ステップ {current} / {total}",
+    "bonusAmount": "+{amount} ボーナス",
+    "total": "合計",
+    "choosePaymentMethod": "支払い方法を選択してください",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "すべての電子ウォレットと M バンキング"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "GoPay アプリケーション経由で支払う"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "ShopeePayで支払う"
+      },
+      "bankTransfer": {
+        "label": "バーチャルアカウント",
+        "subtitle": "BCA、BNI、BRI、ペルマータ、CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "銀行のバーチャルアカウントを選択してください",
+    "processingPayment": "支払いを処理しています...",
+    "payNow": "今すぐ支払う • {amount}",
+    "secureProcessing": "Midtrans Core API 経由で安全に処理"
+  },
+  "walletClaim": {
+    "invalidAmount": "有効なNEOの金額を入力してください。",
+    "exceedsBalance": "金額がアカウント ウォレットの NEO の残高を超えています。",
+    "success": "{amount} NEOを国庫に移しました。ゲームセッションの保存をお忘れなく。",
+    "failed": "NEOを国庫に移せませんでした。",
+    "cancel": "キャンセル",
+    "open": "国庫に移す",
+    "warning": "国庫に移したNEOはこのゲームセッションの国庫に加算されます。セッションを保存せずにニューゲームを始めると失われます。",
+    "amountPlaceholder": "NEOの数量",
+    "all": "すべて",
+    "processing": "移動中...",
+    "confirm": "移動を確定"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "PBB安全保障理事会の常任理事国になる",
+      "subtitle": "拒否権と常任理事国",
+      "description": "自国をPBB安全保障理事会の常任理事国にし、重要な決議に対する拒否権を付与します。",
+      "badge": "エクスクルーシブ"
+    },
+    "un_vote_boost_50": {
+      "title": "PBBでの投票数を+50%",
+      "subtitle": "総会の影響",
+      "description": "PBB総会における自国の投票数を恒久的に50%増加させます。",
+      "badge": "人気のある"
+    },
+    "disable_event_disaster": {
+      "title": "自然災害イベントの削除",
+      "subtitle": "総合的な地理的保護",
+      "description": "あなたの国で発生するランダムな自然災害イベント (地震、洪水、嵐、火山噴火) をすべて排除します。",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "パンデミックおよび流行イベントの削除",
+      "subtitle": "国民健康免疫",
+      "description": "人口を引き起こす地域的な流行イベントや世界的なパンデミックの発生イベントを完全に無効にします。",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "反乱イベントの削除",
+      "subtitle": "絶対的な国内の安定",
+      "description": "あなたの国全体で分離主義的な出来事や武装反乱が起こるリスクを排除します。",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "3倍速ボタンを解放",
+      "subtitle": "最大シミュレーション加速度",
+      "description": "時間操作にシミュレーション速度3倍の設定を追加し、建設や外交を大幅に速く進められるようにします。",
+      "badge": "おすすめ"
+    },
+    "fast_construction_50": {
+      "title": "建設を全面的に高速化",
+      "subtitle": "建設、生産、軍事を 2 倍高速化",
+      "description": "公共施設、生産施設、インフラ、軍事施設およびユニットの建設時間を半分に短縮します（所要時間-50%）。",
+      "badge": "お気に入り"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "限定スペシャルオファー",
+      "confirmTitle": "特別オファーを確認する",
+      "gemsBadge": "宝石の特別オファー",
+      "neoBadge": "NEO コイン特別オファー",
+      "description": "これらの限定オファーは、ゲーム セッションの進行中に時々のみ表示されます。",
+      "later": "後で",
+      "accept": "オファーを受ける"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {
+      "title": "特別オファー 10,000 ジェム",
+      "subtitle": "専用の Flash パッケージロードゲーム",
+      "saveBadge": "33% 節約"
+    },
+    "offer_gem_15k": {
+      "title": "特別オファー 15,000 ジェム",
+      "subtitle": "ゲーム専用の戦略パッケージをロードする",
+      "saveBadge": "35% 節約"
+    },
+    "offer_gem_20k": {
+      "title": "特別オファー 20,000 ジェム",
+      "subtitle": "特別な Sultan パッケージ ロード ゲーム",
+      "saveBadge": "37% 節約"
+    },
+    "offer_neo_50m": {
+      "title": "特別オファー 5,000 万 NEO",
+      "subtitle": "国庫の緊急資金注入",
+      "saveBadge": "38% 節約"
+    },
+    "offer_neo_75m": {
+      "title": "特別オファー 7,500 万 NEO",
+      "subtitle": "経済とインフラの大幅な拡大",
+      "saveBadge": "39% 節約"
+    },
+    "offer_neo_100m": {
+      "title": "特別オファー 1億 NEO",
+      "subtitle": "国家超大国の外貨準備高",
+      "saveBadge": "42% 節約"
+    }
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "フラッシュセール 250,000 NEO",
+      "subtitle": "州財務省貯蓄パッケージ",
+      "saveBadge": "46% 節約"
+    },
+    "discount_neo_mega": {
+      "title": "フラッシュセール 1,500,000 NEO",
+      "subtitle": "急速な経済拡大パッケージ",
+      "saveBadge": "50% 節約"
+    },
+    "discount_gem_starter": {
+      "title": "フラッシュセール 500ジェム",
+      "subtitle": "人気のジェムの割引パッケージ",
+      "saveBadge": "48% 節約"
+    },
+    "discount_gem_mega": {
+      "title": "フラッシュセール 3,000ジェム",
+      "subtitle": "半額ジェム スルタン パッケージ",
+      "saveBadge": "50% 節約"
+    },
+    "bannerDefault": "アクティブな毎日のフラッシュ セール — 限定特別割引",
+    "scheduleLine": "自動割引スケジュール (WIB): ツインデー 1.1 – 10.10 (20%) • メガセール 11.11 & 12.12 (30%) • 給料日プロモーション 25–28 (10%)"
+  }
+}

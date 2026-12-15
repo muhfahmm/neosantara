@@ -1,0 +1,148 @@
+{
+  "title": "Fasifahと国家のイデオ",
+  "tabCountry": "状態のideology",
+  "tabWorld": "ワールド",
+  "searchPlaceholder": "病態や状態を見つける...",
+  "sortDefault": "デフォルト",
+  "sortAvailableFirst": "使用する",
+  "sortAZ": "名称 A-Z",
+  "sortZA": "Z-A 名前",
+  "currentIdeologyBadge": "糖尿病",
+  "scheduledBadge": "スケジュール変更",
+  "scheduledFinishNotice": "完了まであと{days}日（{date}）",
+  "instantCostNotice": "即時コスト: NEO {cost}",
+  "colCountry": "カントリー",
+  "colIdeology": "公式サイト",
+  "noData": "病態学的なデータ無し。",
+  "ideologies": {
+    "demokrasi": "デモクラシー",
+    "monarki": "モナーキー",
+    "kapitalisme": "資本主義",
+    "sosialisme": "社会主義",
+    "komunisme": "コミュニティ",
+    "nasionalisme": "ナショナルリズム",
+    "konservatisme": "保守的",
+    "liberalisme": "リベラリズム",
+    "otoritarianisme": "事務所案内"
+  },
+  "bonuses": {
+    "demokrasi": "税制:+10%",
+    "monarki": "軍力: + 15%",
+    "kapitalisme": "税制: + 50%",
+    "sosialisme": "出産レベルへのボーナス: + 10%",
+    "komunisme": "生産 すべてのリニ: + 10%",
+    "nasionalisme": "食品生産: + 10%",
+    "konservatisme": "税制:+5%",
+    "liberalisme": "税金の入場料: + 25%",
+    "otoritarianisme": "軍の力: + 25%"
+  },
+  "infoModal": {
+    "title": "気象情報",
+    "buttonTitle": "{ideology}",
+    "sectionCharacteristics": "主な特徴",
+    "sectionPros": "もっと詳しく",
+    "sectionCons": "弱点・リスク",
+    "sectionBonuses": "主な効果ボーナス",
+    "btnClose": "閉じる",
+    "details": {
+      "demokrasi": {
+        "description": "人々の手に最も高い力を入れ、定期的に公選挙を経る政府制度。",
+        "characteristics": {
+          "first": "パーティシステムと市民の自由",
+          "second": "高い公共の責任",
+          "third": "人権保護"
+        }
+      },
+      "monarki": {
+        "description": "王様や女王様、または権力を継承した州の頭によって導かれる政府の伝統的なシステム。",
+        "characteristics": {
+          "first": "リネンに基づく漏出",
+          "second": "長期リーダーシップの安定性",
+          "third": "強い文化的伝統"
+        }
+      },
+      "kapitalisme": {
+        "description": "民間の所有者が取引や業界を統括し、利益を得るための経済と政治システム。",
+        "characteristics": {
+          "first": "自由な市場および高い競争",
+          "second": "プライベートパーティーによる資産の保有",
+          "third": "イノベーション主導の金融インセンティブ"
+        }
+      },
+      "sosialisme": {
+        "description": "公衆の幸福のためにプロダクトおよび配分を一緒に管理する社会および経済システム。",
+        "characteristics": {
+          "first": "広い社会保障。",
+          "second": "経済アライメント",
+          "third": "低価格の公共サービスまたは無料"
+        }
+      },
+      "komunisme": {
+        "description": "生産ツールの共同所有により、授業を使わずに社会をつくることを目指しています。",
+        "characteristics": {
+          "first": "州が計画する経済",
+          "second": "1つの党政府",
+          "third": "商品の回収販売"
+        }
+      },
+      "nasionalisme": {
+        "description": "社会、団結、文化、国家の利益を優先するイドロジー。",
+        "characteristics": {
+          "first": "経済・食品の独立性",
+          "second": "国民のアイデンティティの誇り",
+          "third": "外部の影響からの保護"
+        }
+      },
+      "konservatisme": {
+        "description": "伝統の保存、法律、注文、確立された機関を優先する者を理解します。",
+        "characteristics": {
+          "first": "文化的および宗教的価値の安定性",
+          "second": "強い社会的権限",
+          "third": "徐々に変化が起こる"
+        }
+      },
+      "liberalisme": {
+        "description": "個々の自由、市民権、友好的な国際関係および自由な市場に焦点を合わせるideology。",
+        "characteristics": {
+          "first": "個人や市場の自由",
+          "second": "グローバル化支援",
+          "third": "限られた経済規制"
+        }
+      },
+      "otoritarianisme": {
+        "description": "効果的な反対の監督なしで定規の力に焦点を合わせる政治システム。",
+        "characteristics": {
+          "first": "中心およびしっかりしたリーダーシップ",
+          "second": "迅速なリソースを安定化",
+          "third": "国民の規準は堅いです"
+        }
+      }
+    }
+  },
+  "confirmModal": {
+    "titleInfo": "イデオロギーの効果",
+    "titleConfirm": "イデオロギー変更の確認",
+    "activeEffects": "現在のイデオロギー効果",
+    "warningText": "国家イデオロギーを変更するには、7日間の政治的適応、または即時移行の追加コストが必要です。",
+    "btnGradual": "適用率(7日)",
+    "btnInstant": "即時変更（NEO {cost}）",
+    "btnCancel": "キャンセル"
+  },
+  "fundsModal": {
+    "title": "確認が必要です",
+    "desc": "即時変更には{cost} NEOが必要です。",
+    "currentTreasury": "現在の国庫残高：{money} NEO",
+    "btnTakeLoan": "債務を取る",
+    "btnClose": "閉じる"
+  },
+  "noSpecificBonus": "特定のボーナスなし",
+  "feedback": {
+    "pendingChange": "別のイデオロギー変更の処理待ちです。新しい変更を予約する前に完了を待ってください。",
+    "invalidDate": "イデオロギー変更の日時が無効です。"
+  },
+  "changeMessages": {
+    "instant": "国家イデオロギーを{ideology}に即時変更しました。費用：{cost} NEO",
+    "instantCanceled": "国家イデオロギーを{ideology}に即時変更する予定でしたがキャンセルされました。変更費用の{cost} NEOは徴収されません。",
+    "scheduled": "国家イデオロギーを{ideology}に変更する予定を予約しました。期間：{days}日　費用：{cost} NEO"
+  }
+}

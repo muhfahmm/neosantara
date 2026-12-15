@@ -1,0 +1,34 @@
+{
+  "title": "設定",
+  "backToPausedMenu": "休止メニューに戻る",
+  "audio": {
+    "musicVolume": "音楽の音量（{value}%）",
+    "sfxVolume": "効果音の音量（{value}%）"
+  },
+  "display": {
+    "resolution": "画面解像度"
+  },
+  "theme": {
+    "title": "ディスプレイテーマ",
+    "dark": "ダーク",
+    "light": "ライト",
+    "storageError": "テーマ設定は、このデバイスで読み込まれたり保存したりすることはできません。"
+  },
+  "map": {
+    "title": "サイトマップ",
+    "subtitle": "サイトマップ",
+    "bordersOnly": "国制限のみ",
+    "all": "すべての詳細",
+    "showProvinceBorders": "州のボーダー",
+    "showMajorCities": "ビッグシティ",
+    "showCapitals": "代表取締役"
+  },
+  "language": {
+    "title": "言語設定",
+    "subtitle": "ゲームで使用する言語を選択",
+    "selectDesc": "インターフェイス表示とゲームテキストの言語を選択します。",
+    "current": "活動的な言語",
+    "saved": "保存言語オプション"
+  },
+  "themeStorageError": "テーマ設定は、このデバイスで読み込まれたり保存したりすることはできません。"
+}

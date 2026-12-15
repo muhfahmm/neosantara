@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "外交関係レベル",
+    "infoTitle": "関係レベル",
+    "infoDescription": "他の国との外交関係のレベルを見て、関係に基づいて国を探検し、それらを修正するために利用可能な外交活動を使用してください。 関係は、他の国の両側の協力と応答に影響を与えることができます。"
+  },
+  "toolbar": {
+    "legend": "関係の伝説",
+    "improveAllAria": "すべての国の関係を高める",
+    "improveAllTitle": "すべての国を強化",
+    "searchAria": "国や大陸を検索",
+    "searchPlaceholder": "状態を見つける..."
+  },
+  "table": {
+    "number": "いいえ。",
+    "country": "状態の名前",
+    "continent": "コンチネンタル",
+    "embassies": "スタッフ",
+    "relation": "関係レベル",
+    "sortNumber": "数字でソート",
+    "sortCountry": "国名から探す",
+    "sortContinent": "大陸別ソート",
+    "sortEmbassies": "大使館のステータスでソート",
+    "sortRelation": "関係レベルのソート",
+    "emptySearch": "「 」の検索結果はありません。 {query}",
+    "embassyPresent": "大使館があります。",
+    "embassyAbsent": "なし"
+  },
+  "legend": {
+    "title": "外交関係の表示器",
+    "countryCount": "{count}"
+  },
+  "statuses": {
+    "veryPoor": "非常に悪い",
+    "poor": "ログイン",
+    "neutral": "ニュートラル",
+    "good": "確認",
+    "veryGood": "非常によい"
+  },
+  "continents": {
+    "asia": "アジア",
+    "africa": "アフリカ",
+    "europe": "ヨーロッパ",
+    "northAmerica": "北アメリカ",
+    "southAmerica": "南米",
+    "oceania": "オセアニア",
+    "other": "その他"
+  },
+  "diplomacy": {
+    "choosePath": "外交道の選択",
+    "moneyPath": "マネーライン(NEO)",
+    "commodityGiftPath": "商品賞パス",
+    "allCountries": "すべての国"
+  },
+  "humanitarianAid": {
+    "title": "ヒューマンヘルププログラム",
+    "inDevelopmentLine1": "インスタグラム",
+    "inDevelopmentLine2": "研究開発",
+    "description": "国際人道支援配送システムは、建設中です。 あなたの評判と重度の人間性を強化するために、彼の進歩に目を向けてください。",
+    "comingSoon": "プレゼント"
+  }
+}

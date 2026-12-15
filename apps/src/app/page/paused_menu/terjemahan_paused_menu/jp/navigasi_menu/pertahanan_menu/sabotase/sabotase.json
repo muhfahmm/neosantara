@@ -1,0 +1,97 @@
+{
+  "menu": {
+    "title": "サボタージュ",
+    "targetFallback": "ターゲット",
+    "infoTitle": "インフォメーション",
+    "infoDescription": "Sabotage を使用して、他の国でカバーされた操作を実行します。 各操作は予算を必要とし、外交的な結果につながることができます。期待されるリスクと結果を考慮したターゲットを選択します。",
+    "searchPlaceholder": "ターゲットの状態を見つける...",
+    "searchAriaLabel": "検索対象の状態",
+    "spionageTab": "スピオナーゼ",
+    "sabotageTab": "サボタージュ"
+  },
+  "table": {
+    "number": "いいえ。",
+    "country": "カントリー",
+    "land": "ランドマーク",
+    "sea": "海の幸",
+    "air": "エアライン",
+    "totalPower": "総力",
+    "actions": "アクション",
+    "actionTitle": "sabotageの操業を進水して下さい",
+    "actionAria": "{country}"
+  },
+  "confirmation": {
+    "title": "{target}",
+    "operationTarget": "ターゲットサボテージ施設",
+    "personnelTitle": "パーソナルサボテージ",
+    "personnelCount": "サボタージュ: {count}",
+    "recruit": "採用情報",
+    "sendPersonnel": "送信する人材:",
+    "maximum": "最高( ) {count}",
+    "decrease": "貯水員を減らす",
+    "increase": "sabotageの人員を加えて下さい",
+    "countAria": "救世主人員の数",
+    "cancel": "キャンセル",
+    "launch": "Sabotageを起動する",
+    "depleted": "サボテージアウト",
+    "insufficientPersonnel": "saboteur は利用できますが、 人員の操作が必要です。 {available} {required}",
+    "targets": {
+      "pabrik_militer": {
+        "label": "軍の工場及び設備",
+        "legacyLabel": "軍事施設",
+        "description": "軍用倉庫、タンク工場、ハンガー、または敵軍艦ドックを爆破。"
+      },
+      "infrastruktur_energi": {
+        "label": "電気・エネルギーインフラ",
+        "description": "発電所、石油精製、または電力原子炉のホストのサブステーションを解除します。"
+      },
+      "rantai_pasok": {
+        "label": "食品生産サボテージ",
+        "description": "農場の生産の建物、農業、漁業および食糧(少なくとも1つのタイプ)の5%を破壊する。"
+      },
+      "manufaktur": {
+        "label": "製造業",
+        "description": "建物の半導体工場、機械、鉄、セメント、木材の5%を破壊する。"
+      }
+    }
+  },
+  "fuel": {
+    "label": "旅行費",
+    "calculating": "カウント...",
+    "barrels": "オイルバレル",
+    "stock": "株式について",
+    "remaining": "メンテナンス",
+    "fallback": "データベースの料金は利用できません。また、仮見積も利用いたします。",
+    "insufficient": "不十分なオイルの在庫",
+    "warning": "警告: 石油は、PLTU( バレル)の毎日のニーズの下に残っています。 {amount}"
+  },
+  "recruit": {
+    "title": "サボット採用",
+    "personnelNow": "現在のsaboteur:",
+    "person": "スタッフ",
+    "costPerPerson": "人ごとの費用:",
+    "count": "招聘人数:",
+    "maximum": "最高( ) {count}",
+    "totalCost": "総募集費用:",
+    "availableBalance": "利用できる現金/Saldo:",
+    "confirm": "担当: {count}",
+    "insufficientFunds": "NEO 不十分な"
+  },
+  "result": {
+    "title": "Sabotage オペレーション結果",
+    "success": "Sabotage アクション 成功",
+    "failure": "Sabotageアクション失敗",
+    "successMessage": "{operationTarget} {target}",
+    "failureMessage": "対戦相手のセキュリティシステムで戦ったチーム。 {operationTarget} {target}",
+    "lossTitleMilitary": "敵軍事施設での兵器損失",
+    "lossTitleEnergy": "Enemyエネルギーインフラの損失",
+    "lossTitleFood": "エネミー食品生産ビルロス",
+    "lossTitleManufacturing": "エネミー製造ビルディングロス",
+    "lossDescriptionMilitary": "サボタージュは、軍用殺虫剤のターゲットの5%を成功させました。 破壊されたユニットの詳細:",
+    "lossDescriptionEnergy": "標的の電気およびエネルギー鉱物の5%を(タイプごとの少なくとも1つ)破壊しました。 損失の詳細:",
+    "lossDescriptionFood": "4つのターゲット食品生産タブ(少なくとも1つのタイプ)上の建物の5%を破壊しました。 分解された建物の細部:",
+    "lossDescriptionManufacturing": "製造部門の建物の5%を破壊した(タイプ1回以上)。 分解された建物の細部:",
+    "successChance": "運用開始時の成功のチャンス:",
+    "close": "閉じる"
+  }
+}

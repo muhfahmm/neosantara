@@ -1,0 +1,76 @@
+{
+  "title": "国民の満足度",
+  "infoButton": "人々の満足度を示す情報",
+  "civilSatisfaction": "市民の満足:",
+  "statisticsTab": "統計データ",
+  "increaseTab": "満足度を高める",
+  "sectors": {
+    "tax": "税理士法人",
+    "goodsPrices": "生活必需品 Stuffの価格",
+    "foodProduction": "食品生産",
+    "electricityProduction": "電気生産",
+    "housing": "センター・フンアン",
+    "publicServices": "公共サービス&公共施設",
+    "doctrine": "Doktrinとオープンネス",
+    "economicPolicy": "経済システムと政策",
+    "subsidies": "配分と補助金ポリシー"
+  },
+  "info": {
+    "title": "公衆満足度統計情報",
+    "description": "満足度の価値は、税金、価格、食品、および公共サービスなどの一般的な条件とセクター指標をまとめます。 統計タブを使用して、スコアと対応するセクターへのアクセスを見直し、それらに影響を与えるポリシーを確認します。"
+  },
+  "rankingModal": {
+    "title": "社長の順位",
+    "subtitle": "評価値の変更の詳細な原因",
+    "currentScore": "現在の値",
+    "calculatedDecay": "デカイカウント",
+    "counterPerMonth": "カウンター/月 {value}",
+    "normalEstimate": "通常の見積もり: 低セクター、文化ボーナス。 カウンター、活動的な危機、またはサービス欠損圧力に言及しない。 {satisfaction} {openness} {lowSectors}",
+    "allDirectSources": "すべての直接ドロップソース",
+    "decayFactorsTitle": "Decay 要因と実装レコード",
+    "satisfactionMultiplierLabel": "多層満足:",
+    "satisfactionMultiplierText": "25: 01, 10, 6, 40: 01, 30, 65: 0,60.",
+    "currentDirectionLabel": "現在の方向:",
+    "currentDirectionText": "満足度/セクター/低公差と文化的ボーナスは、乗数を縮小し、それによって崩壊を遅くします。 セクターのペナルティはまだ有効です。",
+    "crisisLabel": "30日間の危機:",
+    "crisisText": "アクティブなプラハは、拒否されたイベントを含む1.00のマルチプライヤーを強制しました。",
+    "oldSaveLabel": "古い保存:",
+    "oldSaveText": "古いしきい値は、マルチプライヤーとして読み出し、進捗カウンターを変更できます。",
+    "distinguishableImpactsTitle": "共通の影響。",
+    "distinguishableImpactsP1": "電気のペナルティは通知の13ポイントですが、サービスヘルパーはまだ接続していません。 満足度/セクターによる間接的な影響はまだ可能です。",
+    "distinguishableImpactsP2": "格差は順位によって異なります。 ダウンの満足度はすぐに評価を切らなかった。",
+    "rangeNote": "範囲 0100; 値 1 は、カップリングをトリガーできます。 ボーナス: 説得力のあるデモ+ 10のハンドルのプラハ+ 5の警察の応答+ 2.",
+    "penalties": [
+      {
+        "title": "時間の上の自動腐食",
+        "amount": "カウンターラウンド=ポイント減少",
+        "detail": "カウンターは、複数のペアで毎月増加します。 一度に数ヶ月でポイントを下げることができます。"
+      },
+      {
+        "title": "低い満足のセクター",
+        "amount": "セクター毎の2、6ヶ月ごとに(最大10)",
+        "detail": "アンバン < 25 のための 9 セクター: 税金, 価格, 食品, 電気, 住宅, 公共サービス, 健康, 法律, 開放性. 公共サービス値 (11), 健康 (12), 法律 (5) は、しきい値の下にあります。"
+      },
+      {
+        "title": "未処理のデモ",
+        "amount": "1日のシミュレーションごとの1日シミュレーション",
+        "detail": "デモがアクティブ、無視、またはアンテンブルである限りカウント; 完了/アンレストのデモには適用されません。"
+      },
+      {
+        "title": "装置とのデモンストレーション",
+        "amount": "2 / 5 / 5 / 10 / 20; 5を追加することができます",
+        "detail": "方法順序: 水大砲、涙のガス、curfew、brimob、軍隊。 riot をトリガーする失敗は最大 5 を追加します。"
+      },
+      {
+        "title": "災害・疫病の再利用",
+        "amount": "拒絶反応による4",
+        "detail": "自然災害の通知や破壊の助けを借りた場合の確率は拒否/無視されます。"
+      },
+      {
+        "title": "災害や疫病が未処理",
+        "amount": "イベント1件",
+        "detail": "ハンドリングやデニアルなしで終了したら記録されます。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "title": "国民の満足度",
+  "infoButton": "情報の増加 公共の満足度",
+  "civilSatisfaction": "市民の満足:",
+  "statisticsTab": "統計データ",
+  "increaseTab": "満足度を高める",
+  "events": {
+    "concert": "コンサート",
+    "festival": "フェスティバル",
+    "carnival": "カーニバル",
+    "davisCup": "ダビスカップ",
+    "rugbyWorldCup": "ラグビーワールドカップ",
+    "olympics": "オリンピック",
+    "fifaWorldCup": "FIFAワールドカップ",
+    "f1Race": "F1レース"
+  },
+  "finished": "問合せ先: Rémi Coulom. {date}",
+  "satisfactionBonus": "+ {value}",
+  "sportsBonus": "+ ボーナススポーツ省( %) {value}",
+  "duration": "期間: 日 {days}",
+  "ongoing": "オンゴーイング",
+  "chooseEvent": "イベントを選択",
+  "feedback": {
+    "success": "社長が{title}プログラムを立ち上げました! 予算削減 - NEO. 日中に開催されたイベントは、 {cost} {duration} {endDate}"
+  },
+  "info": {
+    "title": "人々の強化情報",
+    "statisticsTitle": "統計タブ",
+    "statisticsDescription": "今日は満足のいく状態の完全なダッシュボードを表示します。 過去のチャート、満足度(経済、公共サービス)に影響を及ぼす要因、および次の数日間にわたる傾向を予測する要因が含まれています。",
+    "statisticsUse": "適合:戦略的決定を行う前に深い分析。",
+    "increaseTitle": "満足なアップグレードタブ",
+    "increaseDescription": "社長が公正な満足度を向上させるために立ち上げることができるイベントや公共プログラムのリストを表示します。 各イベントには、費用、期間、自己満足度の増加があります。",
+    "eventCompletion": "ショーは期間に応じて実行されます。イベントが完了すると満足度の増加が有効です。",
+    "singleEvent": "1つのショーは、一度だけ有効にすることができます。",
+    "diplomacyBonus": "イベントのリサーチボーナスは、イベントの効果を大幅に増加させることができます。",
+    "tip": "ヒント: 統計タブを最初にチェックして、現在の満足度を表示し、タブのレイズ満足度で最も適したイベントを選択します。",
+    "understood": "了解"
+  },
+  "insufficientFunds": {
+    "title": "資金はフィットしません。",
+    "closeLabel": "十分な資本金",
+    "failed": "{action}",
+    "description": "このアクションを実行するために、国では十分な現金はありません。",
+    "required": "必要な資金:",
+    "available": "利用できる現金:",
+    "shortage": "資金の欠如:",
+    "takeLoan": "テイク・ローン",
+    "sponsor": "{title}"
+  }
+}

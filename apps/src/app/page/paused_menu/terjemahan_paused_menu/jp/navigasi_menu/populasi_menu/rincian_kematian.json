@@ -1,0 +1,23 @@
+{
+  "title": "死亡数 詳細",
+  "dailyDeaths": "毎日の死",
+  "perHour": "/ 時間",
+  "factors": "要因の達成",
+  "lifeExpectancy": "人生の希望",
+  "years": "生年月日",
+  "lifeExpectancyDescription": "より高い寿命は、死率を下げます。",
+  "security": "セキュリティレベル",
+  "securityDescription": "安全環境は、事故と犯罪の死亡率を削減します。",
+  "homeless": "ホームレス",
+  "homelessCount": "{count} {ratio}",
+  "homelessDescription": "1%のホームレスの人は5%で死亡率を高めます。",
+  "healthFacilities": "保健施設",
+  "open": "アクセス",
+  "points": "ログイン",
+  "ratio": "{value}",
+  "healthDescription": "病院の可用性は治療可能な病気の死を下げます。",
+  "foodSecurity": "食品防衛",
+  "foodDescription": "栄養リスクを十分に低減する食品の可用性。",
+  "lawEnforcement": "法律施行",
+  "lawDescription": "福祉指数からの法令・警察の満足度"
+}

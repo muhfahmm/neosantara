@@ -1,0 +1,66 @@
+{
+  "title": "宗教と国信仰",
+  "tabCountry": "国の宗教",
+  "tabWorld": "ワールド",
+  "searchPlaceholder": "宗教や国を見つける",
+  "sortDefault": "デフォルト",
+  "sortAvailableFirst": "使用する",
+  "sortAZ": "名称 A-Z",
+  "sortZA": "Z-A 名前",
+  "currentReligionBadge": "糖尿病",
+  "scheduledBadge": "スケジュール変更",
+  "scheduledFinishNotice": "完了まであと{days}日（{date}）",
+  "instantCostNotice": "即時コスト: NEO {cost}",
+  "colCountry": "カントリー",
+  "colReligion": "主要宗教",
+  "noData": "宗教的なデータはありません。",
+  "religions": {
+    "islam": "イスラーム",
+    "katolik": "カトリック大学",
+    "protestan": "プロテスタント",
+    "kristen_ortodoks": "オルデアル・クリスチャン",
+    "hindu": "ヒンドゥー語",
+    "buddha": "仏陀",
+    "yahudi": "ユダヤ人の",
+    "shinto": "シント",
+    "ateisme": "アテシズム"
+  },
+  "bonuses": {
+    "islam": "食品と資源の数: + 10%",
+    "katolik": "国連の健全な影響:+ 10",
+    "protestan": "販売価格:+ 5%、購入価格:-5%",
+    "kristen_ortodoks": "入場料:+5%",
+    "hindu": "人口増加率:+ 8%",
+    "buddha": "環境税の受諾:+ 10%",
+    "yahudi": "工場開発および鉱山のための時間:-10%",
+    "shinto": "電気生産:+ 10%",
+    "ateisme": "科学研究の速度: + 15%"
+  },
+  "confirmModal": {
+    "titleInfo": "宗教の有効性",
+    "titleConfirm": "宗教変更の確認",
+    "activeEffects": "現在の宗教効果",
+    "warningText": "信念の正式な変化は、7日間の社会的適応または迅速な移行の即時コストを必要とします。",
+    "btnGradual": "適用率(7日)",
+    "btnInstant": "即時変更（NEO {cost}）",
+    "btnCancel": "キャンセル"
+  },
+  "fundsModal": {
+    "title": "確認が必要です",
+    "desc": "即時変更には{cost} NEOが必要です。",
+    "currentTreasury": "現在の国庫残高：{money} NEO",
+    "btnTakeLoan": "債務を取る",
+    "btnClose": "閉じる"
+  },
+  "noSpecificBonus": "特定のボーナスなし",
+  "feedback": {
+    "pendingChange": "その他の宗教的な変更はまだ完了を待っています。 変更を予定する前に完了するまで待ってください。",
+    "invalidDate": "宗教的な変更の無効な日付。"
+  },
+  "changeMessages": {
+    "instant": "国の宗教を{religion}に即時変更しました。費用：{cost} NEO",
+    "instantCanceled": "宗教を{religion}に即時変更する予定でしたがキャンセルされました。変更費用の{cost} NEOは徴収されません。",
+    "scheduled": "宗教を{religion}に変更する予定を予約しました。期間：{days}日　費用：{cost} NEO"
+  },
+  "ariaLabel": "宗教と信念。"
+}

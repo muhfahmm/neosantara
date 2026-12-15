@@ -1,0 +1,289 @@
+{
+  "common": {
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "understand": "了解"
+  },
+  "menu": {
+    "title": "国際ブロック会員",
+    "infoTitle": "国際機関",
+    "infoDescription": "国連機関、専門機関、地域組織を探索する。 それぞれの組織を開き、あなたの国のために利用可能なメンバーシップ、情報、および可能な協力を参照してください。"
+  },
+  "tabs": {
+    "un": "国連機関・特別機関",
+    "regional": "地域・経済ブロック組織"
+  },
+  "cards": {
+    "viewMembership": "{organization}",
+    "information": "{organization}"
+  },
+  "organizationNames": {
+    "default": "国際機関",
+    "interpol": "インターポール",
+    "who": "世界保健機関",
+    "unesco": "国連教育・科学・文化の組織",
+    "wto": "世界貿易機関",
+    "ilo": "国際労働機関",
+    "fao": "国連食品農業機関",
+    "imo": "国際海事機関",
+    "itu": "国際通信連合",
+    "wmo": "世界気象機関",
+    "asean": "東南アジア 国連",
+    "eu": "欧州連合",
+    "arabLeague": "アラブリーグ",
+    "africanUnion": "アフリカ連合",
+    "oic": "イスラム教の認知組織",
+    "brics": "ブラジル、ロシア、インド、中国、南アフリカフォーラム",
+    "nato": "北大西洋防衛パクト",
+    "opec": "油の抽出の国家",
+    "g20": "20代グループ",
+    "apec": "アジア経済協力",
+    "sco": "上海協同組合",
+    "oas": "アメリカ国家機関",
+    "gcc": "ベイコレクション協議会",
+    "mercosur": "サウス・トゥ・マーケット",
+    "commonwealth": "国連の連邦",
+    "g7": "グループセブン",
+    "quad": "外部セキュリティダイアログ",
+    "oecd": "協力機関・経済発展"
+  },
+  "organizationInfo": {
+    "default": {
+      "description": "各国のフォーラム国際協力",
+      "focus": "対話と相互会員ポリシーの調整。"
+    },
+    "interpol": {
+      "description": "警察会員がクロスカントリー犯罪に協力するのに役立つ組織。",
+      "focus": "警察情報の交換、国際援助コーディネート、犯罪被害の解決"
+    },
+    "who": {
+      "description": "国連は、健康における国際協力の指示と調整を行います。",
+      "focus": "公衆衛生、疫病の取り扱い、グローバルヘルスガイドラインの策定"
+    },
+    "unesco": {
+      "description": "教育、科学、文化における相互の連携を促す国連機関。",
+      "focus": "教育、保存、科学、表現の自由。"
+    },
+    "wto": {
+      "description": "国際貿易規則の注文と決済のためのフォーラムを提供する組織。",
+      "focus": "会員間での取引ルール、交渉、および決済条件。"
+    },
+    "ilo": {
+      "description": "国連の高度な労働権と適切な雇用基準。",
+      "focus": "標準的な仕事、労働保護および政府の対話、起業家および労働者。"
+    },
+    "fao": {
+      "description": "国連は飢餓を克服し、食品の抵抗を高めるための国際的な努力を主導しています。",
+      "focus": "持続可能な天然資源の農業、食品、栄養、管理"
+    },
+    "imo": {
+      "description": "U.N.エージェンシーは、国際航行のための安全規制と環境保護を開発しています。",
+      "focus": "船舶の安全・海上保安・海洋汚染防止"
+    },
+    "itu": {
+      "description": "国連機関は、無線スペクトル、衛星軌道、通信規格の使用をコーディネートしています。",
+      "focus": "情報技術とコミュニケーションのグローバルコネクティビティと発展"
+    },
+    "wmo": {
+      "description": "U.N.エージェンシーは、気象観測、気候、水におけるグローバルな連携を促進します。",
+      "focus": "気象データ、早期警告、気候、水質学。"
+    },
+    "asean": {
+      "description": "東南アジア諸国の協力・統合を推進する地域団体",
+      "focus": "政治協力 - セキュリティ、経済、社会の地域文化。",
+      "requirement": "東南アジアの国である必要があります。"
+    },
+    "eu": {
+      "description": "欧州諸国の政治・経済連合(公共機関)と異なる地域における政策",
+      "focus": "市場・国間政策・地域連携の両立",
+      "requirement": "国はヨーロッパにいる必要があります。"
+    },
+    "arabLeague": {
+      "description": "アラブ人のメンバーの調整と相互状態の関係を促進する地域組織。",
+      "focus": "政治・経済・文化・社会協力の相談・協力",
+      "requirement": "国は、中東または北アフリカにある必要があります。"
+    },
+    "africanUnion": {
+      "description": "アフリカにおける団結、平和、発展を促す大陸団体",
+      "focus": "アフリカの統合、紛争解決、持続可能な開発。",
+      "requirement": "国はアフリカ大陸にあるはずです。"
+    },
+    "oic": {
+      "description": "国の会員間での協力と連帯を増幅する政府間の組織。",
+      "focus": "政治コンサルタント、開発、人道支援、イスラム世界の問題",
+      "requirement": "国民の主な宗教はイスラム教でなければなりません。"
+    },
+    "brics": {
+      "description": "各国の協力フォーラムでは、さまざまなグローバル課題における対話と調整を強化しています。",
+      "focus": "グローバル経営における経済・開発・協調",
+      "requirement": "中国とロシアとの関係のスコアは、50以上のものでなければなりません。"
+    },
+    "nato": {
+      "description": "北大西洋地域と欧州諸国の総勢防衛同盟。",
+      "focus": "アライアンス協定に基づく集団的セキュリティと防衛の相談",
+      "requirement": "国は、北アメリカまたはヨーロッパにある必要があります。"
+    },
+    "opec": {
+      "description": "会員オイルポリシーを調整するオイル輸出機関です。",
+      "focus": "石油政策の調整およびエネルギー市場の安定性。",
+      "requirement": "状態は油の生産があるべきです。"
+    },
+    "g20": {
+      "description": "偉大な経済、欧州連合、アフリカ連合の国際経済協力の形態。",
+      "focus": "グローバル経済協調、財務安定性、開発",
+      "requirement": "国は世界のGDPに基づいてトップ20にする必要があります。"
+    }
+  },
+  "info": {
+    "title": "組織情報",
+    "about": "組織について",
+    "focus": "仕事の焦点",
+    "membershipBenefit": "会員/ボーナス効果:",
+    "researchBonus": "国際組織の集団研究: + % 利点に対する {percent}",
+    "benefitInactive": "状態がメンバーになった後、利点は有効です。"
+  },
+  "benefits": {
+    "interpol": "犯罪レベル % {value}",
+    "who": "エピデミックとパンデミックのリスク % {value}",
+    "unesco": "スピードサイエンス研究 % {value}",
+    "wto": "販売価格 %, 購入価格 % {sell} {buy}",
+    "ilo": "生産製造 % {value}",
+    "fao": "食品製造 % {value}",
+    "imo": "釣り結果 % {value}",
+    "itu": "研究速度 % {value}",
+    "wmo": "自然災害のリスク % {value}",
+    "asean": "ビルド速度 % {value}",
+    "eu": "% からのツイート {value}",
+    "arabLeague": "外交の影響 + UN サウンド {value}",
+    "africanUnion": "ビルド速度 % {value}",
+    "oic": "食品製造 % {value}",
+    "brics": "州所得 % {value}",
+    "nato": "軍事力 % {value}",
+    "opec": "油価格 % {value}",
+    "g20": "州所得 % {value}"
+  },
+  "eligibility": {
+    "title": "会員規約",
+    "loading": "状態データを読み込み、条件を確認します。",
+    "error": "レジスタの検証データは読み込めません。 もう一度お試しください。",
+    "requirements": {
+      "geography": {
+        "asean": "東南アジアの国のみが参加可能",
+        "eu": "欧州地域のみが参加可能",
+        "nato": "北米・欧州の国のみが参加可能",
+        "arabLeague": "中東・北アフリカの国のみが参加可能です。",
+        "africanUnion": "アフリカ大陸の国のみが参加できます。"
+      },
+      "oil-production": {
+        "opec": "状態は油の生産があるべきです。"
+      },
+      "diplomacy": {
+        "brics": "中国とロシアとの関係のスコアは、50以上のものでなければなりません。"
+      },
+      "gdp-ranking": {
+        "g20": "国は世界のトップ20のGDPを入力する必要があります。"
+      },
+      "religion": {
+        "oic": "イスラームは、イスラームを第一主義の宗教として持たなければなりません。"
+      }
+    },
+    "reasons": {
+      "geography": {
+        "asean": {
+          "eligible": "あなたの国( )は東南アジアにあります。 {country}",
+          "ineligible": "あなたの国( )は東南アジアではありません。 {country}",
+          "unknown": "ISO の州コードは利用できません。まだ地域が確認されていません。"
+        },
+        "eu": {
+          "eligible": "あなたの国 ( ) はヨーロッパで. {country}",
+          "ineligible": "あなたの国( )は欧州ではなかった。 {country}",
+          "unknown": "この国の大陸データはまだ利用できません。"
+        },
+        "nato": {
+          "eligible": "あなたの国( )は、北アメリカまたはヨーロッパにあります。 {country}",
+          "ineligible": "あなたの国( )は、北アメリカやヨーロッパではなかった。 {country}",
+          "unknown": "この国の大陸データはまだ利用できません。"
+        },
+        "arabLeague": {
+          "eligible": "あなたの国( )は、中東または北アフリカにあります。 {country}",
+          "ineligible": "あなたの国( )は、中東や北アフリカではありません。 {country}",
+          "unknown": "ISO の州コードは利用できません。まだ地域が確認されていません。"
+        },
+        "africanUnion": {
+          "eligible": "あなたの国( )はアフリカ大陸にあります。 {country}",
+          "ineligible": "あなたの国( )はアフリカ大陸ではありません。 {country}",
+          "unknown": "この国の大陸データはまだ利用できません。"
+        }
+      },
+      "oil": {
+        "eligible": "あなたの国( )は で油の生産を持っています。 {country} {value}",
+        "ineligible": "あなたの国( )は石油(生産価値: )の生産を持っていません。 {country} {value}",
+        "unknown": "この国の油生産上のデータは利用できません。"
+      },
+      "diplomacy": {
+        "eligible": "中国の接続スコア( )とロシア( )は、資格があります。 {china} {russia}",
+        "ineligible": "中国の接続スコア( )とロシア( )は、50を超える必要があります。 {china} {russia}",
+        "unknown": "分岐接続データは利用できません。",
+        "loading": "外交関係のスコアを取ること。",
+        "details": "中国との関係:;ロシア: 。 {china} {russia}"
+      },
+      "gdp": {
+        "eligible": "あなたの国( )は、20の主要なGDPネットワールドに入ります。 {country}",
+        "ineligible": "= = = = {country} {rank}",
+        "unknown": "州のGDPの順位は、すべての国から計算することはできません。",
+        "details": "純 PDBの評価: 国. {rank} {total}"
+      },
+      "religion": {
+        "eligible": "あなたの国の主宗教( )はイスラム教徒です。 {country}",
+        "ineligible": "あなたの国の主要宗教( )は、イスラム教ではなく です。 {country} {religion}",
+        "unknown": "この国の第一次宗教的なデータは利用できません。"
+      },
+      "default": "会員資格はまだ確認できません。"
+    }
+  },
+  "members": {
+    "benefitTitle": "入会金・効果",
+    "alreadyMember": "すでにメンバー",
+    "activeMember": "アクティブメンバー",
+    "reviewing": "レビュー ( 日) {days}",
+    "requirementsUnmet": "会員条件はまだ満たされていないか、検証されていません。",
+    "apply": "リクエストを送信",
+    "listTitle": "会員リスト( 国) {count}",
+    "loading": "会員データの読み込み",
+    "empty": "会員データがこの組織に見つかりませんでした。",
+    "you": "確認",
+    "permanent": "固定会員",
+    "regular": "メンバー"
+  },
+  "application": {
+    "defaultCountry": "インドネシア",
+    "title": "会員登録",
+    "pendingTitle": "ツイート",
+    "pendingDescription": "会員総会. {country} {organization}",
+    "reviewPeriod": "レビュー年齢",
+    "daysRemaining": "別の日 {days}",
+    "approvalChance": "チャンスを受け取る",
+    "acceptedTitle": "確認",
+    "acceptedDescription": "おめでとうございます! すべてのメンバーシップボーナスが有効になりました。 {country} {organization} {rate}",
+    "rejectedTitle": "確認",
+    "rejectedDescription": "会員規約の は、会員評議会が以前に拒絶した。 再適用を試みることができます。 {country}",
+    "summaryTitle": "該当する概要",
+    "applicantCountry": "請願者の国:",
+    "targetOrganization": "対象組織:",
+    "processingTime": "プロセス時間:",
+    "simulationDays": "{days}",
+    "estimatedAcceptance": "見積もりを受け取る:",
+    "highChance": "高さ(65% 90%)",
+    "fee": "費用:",
+    "sending": "送信...",
+    "submit": "リクエストを送信"
+  },
+  "insufficientFunds": {
+    "title": "資金はフィットしません。",
+    "close": "不十分な資金情報",
+    "description": "入会金は現金が十分ではありません。",
+    "fee": "入会金:",
+    "available": "利用できる現金:",
+    "shortage": "ラック:"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "外国大使館事務所"
+  },
+  "info": {
+    "title": "スタッフ",
+    "description": "外交官を管理し、あなたの国のために記録されている大使館やパートナーを参照してください。 大使館関係は、州間コミュニケーションをサポートしています。大使館に対する行動は、関係と協力に影響を与えることができます。"
+  },
+  "empty": {
+    "title": "外国大使館の登録はまだありません。",
+    "description": "状況詳細ページを通して大使館を構築し、外交関係を追加し始めます。"
+  },
+  "status": {
+    "active": "アクティブ"
+  },
+  "types": {
+    "embassy": "スタッフ",
+    "trade": "貿易"
+  },
+  "labels": {
+    "continent": "コンチネンタル"
+  },
+  "actions": {
+    "viewDetails": "詳細を見る",
+    "destroyEmbassy": "大使館を破壊する",
+    "close": "閉じる"
+  },
+  "confirm": {
+    "title": "大使館の指示を確認する",
+    "message": "詳細内容を確認してください {country}"
+  },
+  "success": {
+    "title": "成功事例",
+    "message": "からのツイート {country}"
+  }
+}

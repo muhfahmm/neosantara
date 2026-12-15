@@ -1,0 +1,1691 @@
+{
+  "notificationMessages": {
+    "securityCouncilElection": {
+      "sender": "国連総会事務局",
+      "nominationTitle": "国連安全保障理事会・非常任理事国の推薦受付を開始",
+      "nominationMessage": "{year} の国連安全保障理事会の非常任理事国 10 名のうち 5 名を選出するための指名が行われています。推薦は6月1日から14日までニューヨークの国連本部で行われる。",
+      "campaignTitle": "国連安全保障理事会の選挙キャンペーンが始まる",
+      "campaignMessage": "{year} 選挙の外交活動は 6 月 15 日から 24 日まで行われます。投票は6月25日に始まります。",
+      "votingTitle": "国連安全保障理事会選挙の投票が始まる",
+      "votingMessage": "国連総会は、{year}の安全保障理事会非常任理事国5名を選出する投票を開始する。投票は6月25日から29日まで行われます。",
+      "resultsTitle": "国連安全保障理事会の選挙結果",
+      "resultsMessage": "{year} 国連安全保障理事会選挙の結果: {winners}。選出されたメンバーは、1 月 1 日 {startYear} から 12 月 31 日 {endYear} まで務めます。",
+      "noResults": "結果は利用できません"
+    },
+    "ratings": {
+      "satisfaction": "大統領、国民の満足度は {value}/100 まで低下しました。不満は複数の州に広がっている。 10を下回り続ければ、広範な抗議行動は避けられず、国家の安定が脅かされるだろう。直ちに文化祭を開催するか、生活必需品の税金を引き下げてください。",
+      "ranking": "大統領、あなたのリーダーシップに対する国民の信頼は {value}/100 まで低下しました。議会はこの低迷傾向に注目しており、野党の間では弾劾の噂も浮上している。ランキングが 10 を下回ると、追放される危険があります。国民の懸念に応え、物価を安定させ、公共の福祉を守ってください。",
+      "welfare": "大統領、公共福祉指数は {value}/100 まで低下しました。学校、医療、公共インフラなどの基本的な施設の不足により、生活の質が大幅に低下しています。 10を下回ると、この国は深刻な人道危機に直面することになる。学校、病院、公共施設を建設したり、直接現金援助を提供したりできます。"
+    },
+    "rebellion": "大統領、{country}で過激なデモと武装分離主義運動が勃発しました。反政府勢力は中央政府に政治的地位の変更を要求している!",
+    "alliedAidRequest": "{target}は{attacker}の軍隊によって予期せぬ攻撃を受けました。相互防衛同盟条約に基づき、我が国の同盟国は領土主権を守るための軍事支援を要請している。",
+    "diserang": {
+      "threat": "指揮官、隣国{enemy}が国境近くで機甲師団を動員しているのが発見されました。発砲はされていないが、これはあからさまな挑発だ。",
+      "borderAttack": "軍の警戒！ {enemy}の軍隊が私たちの主要な国境基地を攻撃しました！前線では銃撃と砲撃が猛威を振るっている。",
+      "warDeclaration": "大規模な衝突！ {enemy}政府は我が国に対して正式に全面戦争を宣言しました！彼らの戦闘艦隊は急速に進歩しています。",
+      "invasion": "大規模な軍事侵攻！ {enemy}の連合軍が、私たちの州を占領し併合するために地上と空からの侵攻を開始しました！",
+      "invasionWithoutTerritories": "大規模な軍事侵攻！ {enemy}の連合軍が国防を突破するため地上および航空作戦を開始しました。現在、我々には彼らが占領できる併合領土はない。"
+    },
+    "icbm": {
+      "incomingAlert": "最高レベルの緊急事態！ {launcher}から発射され、{target}に直接向かっている核搭載の大陸間弾道ミサイル(ICBM)を防衛レーダーが検出しました!数分以内に影響が予想されます。",
+      "programStarted": "大統領、機密国家核計画プロジェクト ({country}) は {startDate} に正式に開始されました。ウラン濃縮施設、研究用原子炉、戦略的支援インフラが建設中です。完了予定は {endDate} です。",
+      "programCompleted": "戦略的な全国発表！国家原子力計画施設の建設が完了した。 {country} は現在、正式に核保有可能国です。 ICBM の組み立てと核戦争作戦が完全に利用可能になりました。",
+      "testReport": "グローバルインテリジェンスレポート: {tester}はたった今、{target}に向けて核を搭載した大陸間弾道ミサイル(ICBM)の発射実験を実施しました。地震センサーと監視衛星は、実験場で強力な爆風の揺れを記録しました。"
+    },
+    "resolution": {
+      "cardTitle": "国連決議: {resolutionType} — {proposer} によって提案されました",
+      "worldWarBan": "国連外交最新情報！ {proposer}は、{duration}に対する全世界に対する「戦争禁止」を正式に提案しました。この提案は、指定された期間中、指定国への攻撃を禁止する内容となっている。国連総会の投票が間もなく行われます。",
+      "worldProductionBan": "国連外交最新情報！ {proposer} は、{duration} の全世界に対する「生産禁止」を正式に提案しました。 {product} の生産は、選択された期間中停止されます。国連総会の投票が間もなく行われます。",
+      "targeted": {
+        "arms_embargo": "国連外交最新情報！{proposer}は、二国間関係の悪化を理由に、{target}を対象とした武器禁輸措置を{duration}の期間で正式に提案しました（支持スコア：{score}/100）。この期間中は武器貿易が禁止されます。国連総会でまもなく採決が行われます。",
+        "economic_embargo": "国連外交最新情報！{proposer}は、二国間関係の悪化を理由に、{target}を対象とした経済制裁を{duration}の期間で正式に提案しました（支持スコア：{score}/100）。国連総会でまもなく採決が行われます。",
+        "military_invasion": "国連外交最新情報！ {proposer}は二国間関係の悪化を理由に、{duration}の{target}を対象とした「侵略決議」を正式に提案した(スコア: {score}/100)。この決議は他国からの非難なしに侵略を許可するものとなる。国連総会の投票が間もなく行われます。",
+        "production_ban": "国連外交最新情報！ {proposer}は、二国間関係の悪化を理由に、{duration}の{target}を対象とした「生産禁止」を正式に提案しました(スコア: {score}/100)。 {product} の生産は、選択された期間中停止されます。国連総会の投票が間もなく行われます。"
+      }
+    }
+  },
+  "title": "受信箱と通知",
+  "menuButtonLabel": "受信箱 — メッセージと通知",
+  "empty": "メッセージはありません",
+  "tabAll": "全て",
+  "tabUnread": "未読",
+  "tabImportant": "重要",
+  "markRead": "既読マークを付ける",
+  "deleteAll": "すべて削除",
+  "messageStatus": "{total} メッセージ ({unread} 未読)",
+  "clearAll": "すべてのメッセージを削除",
+  "selectToView": "左側のメッセージを選択して詳細を表示します。",
+  "senderLabel": "送信者",
+  "timeLabel": "時間",
+  "government": "政府",
+  "types": {
+    "kepuasan": "国民の満足度",
+    "peringkat": "ランキングとセキュリティ",
+    "kesejahteraan": "福祉",
+    "spionase": "諜報活動とスパイ活動",
+    "sabotase": "施設妨害行為",
+    "diserang": "軍事攻撃",
+    "pemberontakan": "分離主義者の蜂起",
+    "icbm": "弾道ミサイル発射",
+    "perdagangan": "二国間貿易",
+    "geopolitik": "地政学と外交",
+    "bencana": "災害・緊急事態",
+    "ekonomi": "経済と金融",
+    "kebutuhan_pokok": "国民の基本的なニーズ"
+  },
+  "offerMessages": {
+    "embassy": "詳細情報 {user} {partner}",
+    "embassySender": "{partner} 外務省",
+    "defenseAlliance": "{user} 大統領、{partner} 政府は相互防衛同盟を提案しています。両国は侵略や外国からの攻撃があった場合には軍事支援を約束し、戦略的情報を共有することになる。批准するつもりはありますか？",
+    "defenseAllianceSender": "{partner}の安全保障・防衛評議会",
+    "researchContract": "{user}大統領、{partner}の国立研究コンソーシアムが共同研究開発契約を提案しています。両国で知識を共有することで、戦略技術の研究速度が25％向上します。この契約を受け入れますか？",
+    "researchContractSender": "{partner} 研究技術科学省",
+    "tradeRelation": "詳細情報 {user} {partner}",
+    "tradeRelationSender": "{partner} 外務貿易省"
+  },
+  "ratingWarning": {
+    "title": "早期警告: 国民の満足度は低下しています!",
+    "sender": "内務省",
+    "launchFestival": "ソーシャルフェスティバルを立ち上げる",
+    "increaseSatisfaction": "満足度の向上",
+    "rankingTitle": "早期警告: 国民の信頼は低下しています!",
+    "rankingSender": "大統領首席補佐官",
+    "welfareTitle": "早期警告: 公共福祉の危機!",
+    "welfareSender": "人間開発文化省",
+    "demonstratorsDispersed": "デモ参加者は解散した",
+    "disperseDemonstration": "分散デモンストレーション"
+  },
+  "actions": {
+    "accept": "受け入れる",
+    "reject": "拒否する",
+    "confirm": "確認する",
+    "review": "確認",
+    "crackdown": "行動を起こす",
+    "dismiss": "却下する"
+  },
+  "toastTitle": "新しいメッセージを受信しました",
+  "openInbox": "受信箱を開く ({count})",
+  "defaultSender": "政府",
+  "fallbacks": {
+    "partner": "パートナー",
+    "target": "ターゲット",
+    "region": "地域",
+    "disaster": "災害",
+    "epidemic": "感染症"
+  },
+  "nonAggressionOfferTitle": "不可侵条約の提案：{partner}",
+  "nonAggressionRecipient": "大統領",
+  "nonAggressionSender": "{partner} 外務省・外交省",
+  "nonAggressionMessage": "{partner}政府が二国間不可侵条約を正式に提案しました。両国は平和を維持し、軍事侵攻を行わず、国境の安定を保つことを約束します。この条約に署名しますか？",
+  "diplomacyPeaceBadge": "外交と平和",
+  "senderPrefix": "送信者: {sender} |日付: {date}",
+  "economicChangeLabels": {
+    "taxIncrease": "増税",
+    "taxDecrease": "税金が減りました",
+    "priceIncrease": "価格の値上げ",
+    "priceDecrease": "価格が下がりました",
+    "taxLabel": "税の種類",
+    "commodityLabel": "商品",
+    "changeLabel": "変化"
+  },
+  "relation": "関係スコア",
+  "rejectPact": "パクトを拒否する",
+  "acceptPact": "不可侵条約を批准する",
+  "pactRejected": "{partner}との不可侵条約は拒否されました",
+  "pactAccepted": "{partner}との不可侵条約が正式に発効しました",
+  "pbbSecurityCouncilTitle": "国連安全保障理事会: {proposer} → {target}",
+  "pbbSecurityCouncilSender": "国連安全保障理事会",
+  "pbbSecurityCouncilEmergency": "国連安全保障理事会・緊急案件！{proposer}は、外交関係が著しく悪化したため、{target}を対象とする重要作戦「{actionTitle}」の決議案を{duration}の期間で正式に提出しました（スコア：{score}/100）。措置の内容：{actionDesc}。安全保障理事会でまもなく採決が行われます。",
+  "pbbActions": {
+    "military": {
+      "title": "軍事侵攻",
+      "desc": "連合軍は標的国に対して協調攻撃を開始する。"
+    },
+    "economic": {
+      "title": "経済封鎖",
+      "desc": "選択された期間中の工場および鉱山の生産量は 50% 減少しました。"
+    },
+    "naval": {
+      "title": "海上封鎖",
+      "desc": "選択された期間中の工場および鉱山の生産量は 25% 減少しました。"
+    },
+    "full": {
+      "title": "完全封鎖",
+      "desc": "この期間中、対象国は条約の締結や貿易に参加することが禁止される。"
+    },
+    "treasure": {
+      "title": "物流サポート",
+      "desc": "戦略的リソースと物流供給パッケージをターゲットに提供します。"
+    }
+  },
+  "items": {
+    "emas": "金",
+    "uranium": "ウラン",
+    "batu_bara": "石炭",
+    "minyak_bumi": "原油",
+    "gas_alam": "天然ガス",
+    "garam": "塩",
+    "litium": "リチウム",
+    "logam_tanah_jarang": "希土類元素",
+    "bijih_besi": "鉄鉱石",
+    "pabrik_semikonduktor": "半導体",
+    "pabrik_mesin": "産業機械",
+    "pabrik_besi": "スチール＆アイアン",
+    "semen_beton": "セメントとコンクリート",
+    "kayu": "木材と木材",
+    "ayam_unggas": "家禽 鶏肉",
+    "sapi_perah": "乳牛",
+    "sapi_potong": "肉牛",
+    "domba_kambing": "羊とヤギ",
+    "padi": "パディ",
+    "gandum": "小麦",
+    "jagung": "トウモロコシ",
+    "sayur": "野菜",
+    "umbi": "塊茎",
+    "kedelai": "大豆",
+    "kelapa_sawit": "アブラヤシ",
+    "kopi": "コーヒー",
+    "teh": "お茶",
+    "kakao": "ココア",
+    "tebu": "サトウキビ",
+    "karet": "ゴム",
+    "udang": "エビ",
+    "mutiara": "パール",
+    "ikan": "海水魚",
+    "air_mineral": "ミネラルウォーター",
+    "gula": "精製された砂糖",
+    "roti": "ベーカリーのパン",
+    "pengolahan_daging": "加工肉",
+    "mie_instan": "即席麺",
+    "minyak_goreng": "食用油",
+    "susu": "新鮮な牛乳",
+    "beras": "米"
+  },
+  "listTitles": {
+    "tradeJual": "市場の需要: {partner} は {product} の購入を希望しています",
+    "tradeBeli": "貿易オファー: {partner} から {product} を購入します",
+    "tradeRelation": "二国間貿易協定のオファー: {partner}",
+    "spionase": "スパイ活動報告書: {partner}",
+    "sabotase": "インフラストラクチャ妨害行為: {partner}",
+    "diserang": "主権領域への軍事攻撃！",
+    "pemberontakan": "{country}での武装反乱",
+    "icbm": "大陸間大陸間弾道ミサイル発射警告！",
+    "embassy": "大使館: {partner}との関係",
+    "defenseAlliance": "防衛同盟協定: {partner}",
+    "researchContract": "研究契約の提案: {partner}",
+    "hubunganPanas": "激化する外交的緊張: {partner}",
+    "resolusiPBB": "国連決議: {title}",
+    "keamananPBB": "国連安全保障理事会: {proposer} → {target}",
+    "bencana": "自然災害: {province} の {name}",
+    "wabah": "病気の流行: {province} の {name}",
+    "listrik": "エネルギー危機: 電力不足",
+    "hunian": "住宅危機: 住宅赤字",
+    "pangan": "国家食糧安全保障の危機",
+    "tempatUmum": "公共施設とサービスの赤字",
+    "populasi": "人口動態と人口危機",
+    "pajak": "国税の税率調整",
+    "harga": "基本商品価格の調整",
+    "subsidi": "国の補助金政策の変更",
+    "sistemEkonomi": "経済システム改革",
+    "demo": "市民抗議とデモ",
+    "ideologi": "国家イデオロギーの変化",
+    "agama": "国の公式宗教政策",
+    "doktrin": "国家開放原則の変更",
+    "penelitian": "技術研究のブレークスルー",
+    "kabinet": "内閣改造",
+    "keamanan": "国家安全保障状況報告書",
+    "bantuanSekutu": "連合軍の軍事援助",
+    "organisasi": "国際機関への加盟",
+    "kepuasan": "国民の支持率",
+    "peringkat": "世界的な影響力ランキング",
+    "kesejahteraan": "国家繁栄指数"
+  },
+  "trade": {
+    "defaultPartner": "パートナー",
+    "unit": "ユニット",
+    "jualTitle": "市場の需要: {partner} は {product} を購入したいと考えています",
+    "jualBadge": "AIインポート",
+    "jualSender": "{partner}の経済代表団",
+    "jualMessage": "大統領、ご報告です。貿易相手国の{partner}は{product}が不足しており、当国からの輸入を希望しています。{product}を{quantity}単位、1単位あたり{price} NEOで購入する契約が提示されました（輸出総額：{total} NEO）。国庫を増やす好機です！",
+    "exportQty": "輸出数量",
+    "offerPrice": "オファー価格",
+    "totalRevenue": "総収益",
+    "beliTitle": "貿易オファー: {partner} から {product} を購入します",
+    "beliBadge": "AI エクスポート",
+    "beliSender": "{partner}貿易省",
+    "beliMessage": "詳細内容を確認してください {partner} {product} {quantity} {price} {total}",
+    "buyQty": "量",
+    "unitPrice": "単価",
+    "totalCost": "総費用",
+    "reject": "拒否する",
+    "acceptSell": "承認して販売する",
+    "acceptBuy": "承認して購入",
+    "tradeRelationTitle": "二国間貿易協定の提案",
+    "tradeRelationBadge": "貿易協定",
+    "tradeRelationSuccess": "{partner}との貿易協定は批准されました",
+    "signPact": "同意書に署名する"
+  },
+  "defense": {
+    "sabotaseTitle": "インフラストラクチャ妨害行為: {partner}",
+    "sabotaseBadge": "妨害作戦",
+    "sabotaseSuccess": "妨害行為が成功しました",
+    "sabotaseFailed": "妨害行為は阻止されました",
+    "damageImpact": "ダメージの影響: {effect}",
+    "facility": "施設: {target}",
+    "evacuated": "破壊工作部隊は避難しました",
+    "completed": "破壊工作ミッション完了",
+    "spionaseTitle": "スパイ活動報告書: {partner}",
+    "spionaseBadge": "諜報活動とスパイ活動",
+    "spionaseSuccess": "ミッション成功",
+    "spionaseFailed": "捕らえられた工作員",
+    "spionaseArchived": "諜報報告書がアーカイブされました",
+    "agentUpdated": "稼働状況を更新しました",
+    "pemberontakanTitle": "{country} での武装反乱",
+    "pemberontakanSender": "{country} のセキュリティ権限",
+    "pemberontakanBadge": "地域の反乱",
+    "pemberontakanEffect": "分離主義リスク (年/月/日): {risk} |国家不安定リスク",
+    "independenceDeclarationRisk": "独立宣言のリスク",
+    "affectedRegion": "影響を受ける国/地域: {province}",
+    "risk": "リスク: {risk}",
+    "recoveryCost": "復元作業コスト: {cost} NEO",
+    "stabilized": "安定性が回復しました",
+    "quellRebellion": "鎮圧武装反乱",
+    "diserangTitle": "主権領土に対する軍事攻撃！",
+    "diserangBadge": "軍事侵攻",
+    "icbmTitle": "大陸間弾道ミサイル（ICBM）警報！",
+    "icbmBadge": "核と弾道の脅威",
+    "attackSender": "軍司令部",
+    "attackTitles": {
+      "threat": "国境の脅威: 敵軍の出動",
+      "borderAttack": "国境攻撃: 敵大隊が発砲!",
+      "warDeclaration": "敵による正式な宣戦布告！",
+      "invasion": "本格侵攻 領土奪取！",
+      "invasionWithoutTerritories": "全面侵攻​​ 国防総攻撃！"
+    },
+    "attackEffects": {
+      "threat": "外交・緊急出動",
+      "borderAttack": "-5% 軍事力; 50人以上の死傷者",
+      "warDeclaration": "戦争が活発、経済 -15%、支持率 -10%",
+      "invasion": "無防備な場合、プロヴィンスを 1 つ失うリスク",
+      "invasionWithoutTerritories": "併合した領土を失うことはできない"
+    },
+    "icbmTitles": {
+      "incoming": "核大陸間弾道ミサイル（ICBM）の発射を検知！",
+      "programStarted": "機密プロジェクト: 国家核計画が始まる!",
+      "programCompleted": "原子力能力: 国家原子力計画が稼働中!",
+      "testReport": "核大陸間弾道ミサイル実験: {tester}"
+    },
+    "icbmSenders": {
+      "incoming": "国家航空宇宙防衛司令部",
+      "program": "戦略核軍団と国防省",
+      "testReport": "戦略情報および地球規模地震探知機関"
+    },
+    "icbmEffects": {
+      "incoming": "迎撃に失敗した場合、都市は完全に破壊され、数百万人の死傷者が出る",
+      "programStarted": "完了予定日: {endDate}",
+      "programCompleted": "ウラン濃縮施設は稼働中。 ICBMアセンブリのロックが解除されました",
+      "testReport": "{tester} ミサイル備蓄: {count} ユニットが配備準備完了"
+    },
+    "targetLocation": "対象エリア",
+    "defaultTargetLocation": "首都",
+    "deployDefense": "防衛軍を配備する",
+    "defenseDeployed": "軍事防衛軍の配備",
+    "impact": "インパクト",
+    "mobilizationCost": "防衛動員コスト",
+    "estimatedImpact": "推定される影響: 本格的な破壊",
+    "allyAid": {
+      "requestHelp": "味方のサポートをリクエストする",
+      "requested": "連合軍部隊が移動中",
+      "noAllies": "アクティブな防御味方がいない",
+      "sender": "軍司令部",
+      "requestSentTitle": "同盟国の支援が要請されました",
+      "requestSentMessage": "{attacker}によって攻撃された{target}に対する防衛支援リクエストが{count}同盟国に送信されました。彼らの軍隊は首都に向かって進んでいます。",
+      "arrivalTitle": "連合軍が到着",
+      "arrivalMessage": "{ally}の軍隊が{attacker}に対する防衛を支援するために{target}に到着しました。"
+    }
+  },
+  "disaster": {
+    "naturalTitle": "自然災害: {name} IN {province}",
+    "naturalBadge": "自然災害",
+    "victims": "影響を受けた犠牲者",
+    "financialLoss": "経済的損失",
+    "infrastructureDamage": "インフラ被害",
+    "aidCost": "救援・避難費用",
+    "sendAid": "緊急援助を送る",
+    "emergencyAidSuccessTitle": "緊急援助の提供",
+    "emergencyAidSuccessMessage": "{cost} 相当の緊急援助品 NEO が無事に届けられました! {populationText} 大統領の評価は +5 ポイント上昇し、国民の満足度と福祉は向上しました。",
+    "populationSaved": "{count} 人が救われました。",
+    "policeOperationSuccessTitle": "警察の作戦は成功した",
+    "policeOperationSuccessMessage": "警察活動に{cost} NEOを投入しました。大統領の支持率が2ポイント上昇し、治安・満足度・福祉が改善しました。",
+    "handled": "救援を完全派遣",
+    "wabahTitle": "病気の流行: {name} IN {province}",
+    "wabahBadge": "病気の流行",
+    "infected": "感染者確認",
+    "quarantineCost": "検疫管理コスト",
+    "quarantine": "地域隔離の実施",
+    "quarantineSuccess": "地域隔離の実施"
+  },
+  "outbreak": {
+    "distribution": {
+      "pandemicNone": "今年はパンデミックはありません ({chancePercent}%)",
+      "pandemicOne": "今年はパンデミックが 1 件発生 ({chancePercent}%)",
+      "epidemicNone": "今年は流行はありません ({chancePercent}%)",
+      "epidemicOne": "今年の流行は 1 件 ({chancePercent}%)",
+      "epidemicTwo": "今年は 2 つの流行が発生しました ({chancePercent}%)"
+    },
+    "medicalAssistance": {
+      "alreadyHandled": "このアウトブレイクはすでに対処されています。",
+      "populationRestored": "{count} 人が {eventName} から救われました。"
+    }
+  },
+  "geopolitics": {
+    "allianceTitle": "防衛同盟提案: {partner}",
+    "allianceBadge": "軍事同盟",
+    "allianceSigned": "{partner} との防衛同盟が発効します",
+    "acceptAlliance": "防衛同盟を結成する",
+    "researchContractTitle": "研究契約の提案: {partner}",
+    "researchContractBadge": "科学とイノベーション",
+    "researchContractSigned": "{partner} との研究契約が有効です",
+    "acceptResearch": "研究協力を開始する",
+    "hotRelationTitle": "激化する外交的緊張: {partner}",
+    "hotRelationSender": "外務省・外交情報省",
+    "hotRelationTitle20": "関係悪化: {partner} ({score}/100)",
+    "hotRelationMessage20": "外交上の警告！ {partner} との二国間関係は重大なレベル ({score}/100) に低下しました。地政学的緊張の高まりは、経済制裁、外交官の追放、さらには軍事衝突につながる可能性があります。",
+    "hotRelationTitle15": "緊張が高まる: {partner} の関係は {score}/100 に低下",
+    "hotRelationMessage15": "{partner} との外交関係は {score}/100 に低下し、安全基準の 20 を下回りました。和平代表団の派遣または外交援助を検討してください。",
+    "hotRelationTitle10": "紛争の脅威: {partner} との関係はひどく緊張している ({score}/100)",
+    "hotRelationMessage10": "{partner} との緊張が高まっています (スコア: {score}/100)。大使館は、協力が低下し、国民の敵意が高まっていると報告している。",
+    "hotRelationTitle5": "国境の脅威: {partner} との関係は危機的です ({score}/100)",
+    "hotRelationMessage5": "{partner} との外交関係は {score}/100 まで低下しました。敵対する政治勢力と軍事勢力は国境沿いに武器を配備し始めている。",
+    "hotRelationTitle1": "戦争の瀬戸際: {partner} との関係は崩壊しました ({score}/100)",
+    "hotRelationMessage1": "国家非常事態！ {partner} との外交関係は最低点 ({score}/100) に達しました。外交的接触はほぼ遮断され、敵対勢力は最高の準備状態にある。緊急外交行動をとれ！",
+    "hotRelationBadge": "外交危機",
+    "embassyTitle": "大使館の外交任務: {partner}",
+    "embassyBadge": "大使館",
+    "unResolutionTitle": "国連決議: {title}",
+    "resolutionSender": "国連総会事務局",
+    "proposalLabel": "提案",
+    "targetLabel": "ターゲット",
+    "globalTarget": "グローバル（全世界）",
+    "globalSector": "グローバルコモディティセクター",
+    "resolutionTypes": {
+      "war_ban": "戦争禁止",
+      "arms_embargo": "武器禁輸措置",
+      "economic_embargo": "経済制裁",
+      "military_invasion": "侵入の解決策",
+      "production_ban": "生産禁止"
+    },
+    "unResolutionBadge": "国連総会決議",
+    "openResolution": "国連決議の詳細を表示",
+    "openEmbassy": "大使館を開く",
+    "openBilateralDiplomacy": "開かれた二国間外交",
+    "openCountryDetails": "オープン国の詳細"
+  },
+  "basicNeeds": {
+    "electricTitle": "エネルギー危機: 国家的な電力不足",
+    "electricBadge": "エネルギーの必要性",
+    "housingTitle": "住宅危機: 住宅不足",
+    "housingBadge": "住宅ガバナンス",
+    "foodTitle": "国家食糧安全保障の危機",
+    "foodBadge": "食糧安全保障",
+    "publicTitle": "公共インフラと設備の不足",
+    "publicBadge": "公共施設",
+    "populationTitle": "人口動態と人口の危機",
+    "populationBadge": "国民の人口統計",
+    "solveNow": "今すぐ解決してください",
+    "resolved": "危機は解決しました",
+    "buildPowerPlant": "発電所を建てる",
+    "buildHousing": "住宅施設の建設",
+    "boostFood": "食糧生産を促進する",
+    "buildPublicFacilities": "公共施設の建設",
+    "manageDemographics": "人口統計ポリシーの管理"
+  },
+  "tradeValidation": {
+    "closedSystem": {
+      "title": "閉鎖的な経済システム",
+      "message": "あなたの国は「{economyName}」経済システムに従っていますが、世界貿易するには中央集権的すぎます。",
+      "reasons": {
+        "1": "経済システムは中央集権的すぎる (スコア < 60)",
+        "2": "経済部門に対する政府の統制が強すぎる",
+        "3": "保護主義的な政策は国際市場へのアクセスを妨げる"
+      },
+      "solutions": {
+        "1": "混合またはより開放的な経済システムを採用する",
+        "2": "戦略的部門を民営化することで中央集権を軽減する",
+        "3": "自由貿易政策を適用して国際市場を開く"
+      }
+    },
+    "highCentralization": {
+      "title": "経済の集中度が高すぎる",
+      "message": "あなたのシステムは「{economyName}」ですが、世界貿易するには平均的なセクターの集中度が依然として高すぎます (> 85)。",
+      "reasons": {
+        "1": "経済部門の集中化が閾値を超えている (85)",
+        "2": "政府が直接管理している部門が多すぎる",
+        "3": "経済政策は依然として主に中央集権的である"
+      },
+      "solutions": {
+        "1": "製造、貿易、銀行業務における集中化を軽減",
+        "2": "不動産所有権を民間投資に開放",
+        "3": "金融政策と銀行政策を自由化する"
+      }
+    }
+  },
+  "tradeModals": {
+    "closedTitle": "貿易アクセスが拒否されました",
+    "closedSub": "閉鎖市場規制",
+    "closedAlertTitle": "閉鎖的な経済システム / 中央計画",
+    "closedAlertDesc": "国内市場が絶対的な国家管理を強制しているため、相手国 ({partner}) は貿易提案を拒否またはキャンセルしました。",
+    "highCentralizationDesc": "経済部門の平均的な集中化は、国際貿易の限界を超えています。",
+    "indicatorsTitle": "市場集中化指標",
+    "scoreCentralization": "集中化スコア",
+    "nationalization": "国有化",
+    "ideologyFactor": "イデオロギーの要素",
+    "religionFactor": "宗教的要因",
+    "blockingReasonsTitle": "阻害要因:",
+    "reasons": [
+      "極端な経済集中化 (スコア 85 以上)。",
+      "閉鎖的な国家イデオロギー/社会主義は厳格な独占を強制します。",
+      "世界的な多国間貿易圏との保護主義的な摩擦。"
+    ],
+    "dismiss": "理解して閉じる",
+    "dismissInfo": "情報を閉じる",
+    "stepResolutionTitle": "必要な解決手順:",
+    "recommendations": [
+      "経済政策メニューで経済システムを調整する",
+      "経済集中スコアを 85 未満に下げる",
+      "より開かれた貿易と自由な市場政策の採用を検討する"
+    ]
+  },
+  "social": {
+    "religionOfficialPolicy": "国の公式宗教政策",
+    "ideologyShift": "国家イデオロギーの変化",
+    "opennessDoctrine": "国家開放原則の変更",
+    "scheduled": "予定されている",
+    "inProcess": "処理",
+    "officialInForce": "有効",
+    "policyImpact": "政策の影響:",
+    "approval": "承認",
+    "religionLabel": "宗教",
+    "ideologyLabel": "イデオロギー"
+  },
+  "governance": {
+    "cabinetTitle": "内閣改造",
+    "ministry": "省",
+    "level": "レベル",
+    "impact": "インパクト",
+    "researchTitle": "技術研究の進歩",
+    "activeResearch": "活発な研究",
+    "strategicSector": "戦略部門"
+  },
+  "researchNotification": {
+    "sender": "国立研究開発法人",
+    "focusTitle": "研究の焦点が変更されました",
+    "focusMessage": "政府は、国立研究所と研究資金に{name} ({scope})を優先するよう指示しました。 {description}",
+    "startTitle": "新しい研究が始まりました",
+    "upgradeTitle": "研究のアップグレードが開始されました",
+    "startMessage": "政府は研究プロジェクト「{research}」を開始しました。推定完了時間: {duration} 日。",
+    "upgradeMessage": "政府は「{research}」をレベル {level} にアップグレードし始めました。推定完了時間: {duration} 日。",
+    "activeBadge": "活発な研究",
+    "strategicSector": "戦略部門",
+    "newScope": "新しい研究",
+    "upgradeScope": "レベル {level} のアップグレード",
+    "fallbackName": "国家戦略研究",
+    "fallbackScope": "技術革新と開発",
+    "fallbackDescription": "政府は、国家の進歩を加速するために、新たな戦略的研究の焦点を確立しました。",
+    "categories": {
+      "ekonomi": {
+        "name": "経済産業調査",
+        "scope": "生産、製造、採掘、物流",
+        "description": "製造技術の開発、鉱山サプライチェーンの効率向上、生産の自動化、国家の外貨収入の増加。"
+      },
+      "militer": {
+        "name": "軍事および防衛の研究",
+        "scope": "兵器、サイバー戦争、核防衛",
+        "description": "陸海空軍の近代化。サイバー防御の強化。弾道ミサイル迎撃ミサイルの開発。そして軍事用核エネルギーの進歩。"
+      },
+      "diplomasi": {
+        "name": "外交と情報の研究",
+        "scope": "地政学、暗号学、およびグローバル インテリジェンス",
+        "description": "国際諜報ネットワーク、高度な暗号化、国連における外交的影響力の強化。"
+      }
+    }
+  },
+  "security": {
+    "nationalSecurityReport": "国家安全保障状況報告書",
+    "affectedCitizens": "影響を受ける国民",
+    "totalLoss": "総損失",
+    "responseCost": "対応コスト",
+    "securityOperationsComplete": "セキュリティ操作が完了しました",
+    "deploySecurity": "セキュリティ運用の展開",
+    "alliedAid": "連合軍の軍事援助",
+    "allyLabel": "アリー",
+    "attackerLabel": "攻撃側",
+    "allianceStatus": "同盟ステータス",
+    "activeStatus": "アクティブ",
+    "deadlineLabel": "回答期限",
+    "rejectionPenaltyLabel": "拒否ペナルティ",
+    "rejectionPenalty": "関係 {value}",
+    "aidApproved": "軍事援助が承認されました",
+    "requestRejected": "リクエストが拒否されました",
+    "requestExpired": "リクエストの有効期限が切れました",
+    "requestPending": "リクエストは保留中です",
+    "aidAccepted": "軍事援助を受け入れました",
+    "offerExpired": "オファーの有効期限が切れました",
+    "aidRejected": "援助は拒否されました",
+    "infantry": "歩兵部隊",
+    "armored": "装甲車両",
+    "jets": "戦闘機",
+    "warships": "軍艦",
+    "orgMembership": "国際機関への加盟",
+    "accepted": "承認されました",
+    "rejected": "拒否されました",
+    "securityRisk": "セキュリティリスクと公共混乱",
+    "operationsComplete": "セキュリティ操作が完了しました",
+    "ignore": "無視する"
+  },
+  "electricityCrisis": {
+    "hideDetail": "詳細を隠す",
+    "viewDetail": "詳細を表示",
+    "crisisDetail": "危機の詳細",
+    "deficit": "電力不足",
+    "severity": "重大度レベル",
+    "duration": "推定所要時間",
+    "remainingDays": "残り日数",
+    "startDate": "開始日",
+    "affectedAreas": "被災地",
+    "govImpactTitle": "ガバナンスへの影響",
+    "govImpactDesc": "この電力危機は国民の支持率に直接的な悪影響を及ぼします。迅速な対応は信頼を回復するのに役立ちます。",
+    "resolveButton": "影響を解決して適用する",
+    "days": "日"
+  },
+  "demo": {
+    "policyMenuUnavailable": "この需要に対応するポリシー メニューはまだ利用できません。",
+    "currentlyInStreets": "現在街路を埋め尽くしています。",
+    "economyUnavailableTitle": "エコノミーメニューは利用できません",
+    "economyUnavailableMessage": "ポリシーを変更するには、アクティブなゲーム セッションからこのダイアログを開いてください。",
+    "generated": {
+      "subsidyTitle": "大規模デモ: {subsidyName} 補助金削減に反対",
+      "subsidySender": "労働者、学生、市民社会連合",
+      "subsidyMessage": "政府が {subsidyName} 補助金を撤回した後、抗議活動が勃発しました。 {demonstratorCount} 人の周りで人々が通りを埋め尽くし、援助と社会的保護の回復を要求しました。",
+      "priceSender": "消費者組合、貿易業者協会、コミュニティグループ",
+      "priceextremeTitle": "緊急暴動とデモ: {itemName} 価格の高騰",
+      "priceextremeMessage": "{itemName} の価格が Rp {oldPrice} から Rp {newPrice} に {levelJump} レベルに跳ね上がった後、{demonstratorCount} 付近で人々が配送センターをブロックしました。デモ参加者は政策の撤回を要求している。",
+      "pricestandardTitle": "公開デモ: {itemName} の値上げに対する抗議",
+      "pricestandardMessage": "{demonstratorCount} 付近の住民が、{itemName} の価格を Rp {oldPrice} から Rp {newPrice} に値上げすることに抗議しました。消費者団体は価格の安定を求めている。",
+      "taxTitle": "全国ストライキとデモ: {taxName} の増税に反対",
+      "taxSender": "全国労働組合連合会・業界団体連合会",
+      "taxMessage": "{taxName} が {oldRate}% から {newRate}% まで {rateDifference} ポイント上昇した後、{demonstratorCount} 付近で労働者がストライキを開始しました。デモ参加者は政策の撤回を要求している。"
+    },
+    "cause": "原因",
+    "actions": {
+      "ignored": "政府はデモに応じなかった。無視されたとマークされており、抗議活動は続いている。",
+      "fulfilled": {
+        "subsidi": "政府は補助金の要求を受け入れた。デモ参加者は解散し、大統領の支持率は{bonus}ポイント上昇した。",
+        "harga": "政府は価格調整要求を受け入れた。デモ参加者は解散し、大統領の支持率は{bonus}ポイント上昇した。",
+        "pajak": "政府は税務調査の要求を受け入れた。デモ参加者は解散し、大統領の支持率は{bonus}ポイント上昇した。"
+      },
+      "dialogStarted": "政府は抗議活動の代表者との対話フォーラムを開設した。"
+    },
+    "options": {
+      "water_cannon": {
+        "title": "放水砲",
+        "subtitle": "高圧水噴霧",
+        "description": "高圧水流を使用して、致命傷を与えることなく群衆を分散させます。",
+        "effectiveness": "低い (飛散の可能性 40%)",
+        "casualties": "死亡率0%",
+        "impact": "満足度-5、ランキング-2。それが失敗すると、群衆はさらに攻撃的になり、治安部隊を嘲笑するようになる。"
+      },
+      "gas_air_mata": {
+        "title": "催涙ガス",
+        "subtitle": "群衆分散用CSガス",
+        "description": "CSガスを群衆に発射し、目や呼吸器への刺激を引き起こします。",
+        "effectiveness": "中 (飛散確率 70%)",
+        "casualties": "1%3% 負傷または息切れ",
+        "impact": "満足度 -10、ランキング -5。国連からの軽い非難を招く可能性がある。"
+      },
+      "jam_malam": {
+        "title": "夜間外出禁止令と封鎖",
+        "subtitle": "民間非常事態、インターネットの遮断、道路閉鎖",
+        "description": "民間非常事態を宣言し、首都へのアクセス道路を閉鎖し、インターネット通信を遮断します。",
+        "effectiveness": "中（2日かかります）",
+        "casualties": "死亡率0%",
+        "impact": "満足度-8、ランキング-5。事業活動が中断されると、日々のキャッシュフローが一時的に低下します。"
+      },
+      "brimob": {
+        "title": "機動隊",
+        "subtitle": "シールド付き群衆制御ユニット",
+        "description": "デモ参加者を逮捕したり押し返したりするため、警棒を持った防護機動隊を配備する。",
+        "effectiveness": "高 (飛散確率 85%)",
+        "casualties": "5%12% 重傷または重体",
+        "impact": "満足度 -15、ランキング -10。国連の人権非難と外交関係の20ポイント低下を引き起こす。"
+      },
+      "militer": {
+        "title": "軍隊（完全武装）",
+        "subtitle": "装甲車両、戦車、武装要員",
+        "description": "装甲車両、戦車、銃器を出動させて群衆を強制的に解散させます。",
+        "effectiveness": "非常に高い (飛散の可能性は 95%)",
+        "casualties": "20%35% 死亡率",
+        "impact": "満足度 -25、ランキング -20。国連は禁輸措置を発動するための緊急会合を招集する可能性が非常に高い。"
+      }
+    },
+    "causes": {
+      "subsidi": "補助金",
+      "harga": "価格",
+      "pajak": "税金"
+    },
+    "statuses": {
+      "active": "進行中",
+      "inDialogue": "対話の中で",
+      "ignored": "無視されました",
+      "completed": "完了しました",
+      "riot": "暴動",
+      "ongoing": "進行中"
+    },
+    "tooltips": {
+      "hardPower": "治安部隊を動員して群衆を力ずくで解散させる",
+      "dialog": "公開対話を開催し、デモ参加者の懸念に耳を傾ける",
+      "fulfill": "国民の怒りを和らげるためにデモ参加者の経済的要求に応える",
+      "ignore": "政府の介入なしにデモをやめよう"
+    },
+    "mass": "群衆",
+    "people": "国民",
+    "status": "状態",
+    "ongoing": "継続中",
+    "hardPower": "毅然とした行動をとる",
+    "dialog": "オープンダイアログ",
+    "fulfill": "要求を満たす",
+    "ignore": "アクションを無視する",
+    "disperseModalTitle": "国家安全保障行動",
+    "disperseModalSub": "セキュリティ操作オプション",
+    "operationCost": "運用コスト",
+    "cancel": "キャンセル",
+    "confirmDisperse": "はい、分散してください！",
+    "understood": "理解した",
+    "securityUnit": "国内警備部隊",
+    "treasuryBalance": "国庫",
+    "operationOptions": "セキュリティ操作オプション",
+    "effectiveness": "効果",
+    "successChance": "成功のチャンス",
+    "casualties": "死傷者",
+    "consequences": "影響と結果",
+    "highUNReviewRisk": "国際的な国連人権審査のリスクが非常に高い。",
+    "sanctionsLikely": "詳細情報",
+    "executeOperation": "操作の実行",
+    "insufficientFunds": "資金不足",
+    "crowdImpact": "デモ参加者への影響",
+    "injuryImpact": "ガスによる刺激、踏みつけ、身体的損傷",
+    "populationImpact": "国の公式人口を減らす",
+    "dispersed": "群衆は分散した",
+    "stillAtSite": "まだ自分たちの立場を維持している",
+    "confirmTitle": "セキュリティ動作の確認",
+    "confirmSubtitle": "群衆分散行動",
+    "confirmWarning": "この動作は国家強制力を利用しています。衝突、死傷者、国民の満足度低下、支持率低下は避けられない！",
+    "confirmQuestion": "詳細情報",
+    "reportTitleSuccess": "群衆分散作戦報告書",
+    "reportTitleClash": "衝突＆暴動レポート",
+    "injured": "負傷者",
+    "killed": "死亡者数/重篤者数",
+    "remainingProtesters": "残りの抗議者",
+    "dialogForumTitle": "オープンダイアログフォーラム",
+    "warningLabel": "警告",
+    "backToGame": "ゲームに戻る",
+    "laborLeader": "労働組合リーダー",
+    "protesterRep": "デモ参加者代表",
+    "anger": "群衆の怒り",
+    "trust": "パブリックトラスト",
+    "demandsTitle": "公的要求リスト",
+    "refreshChoices": "変更応答オプション",
+    "disperseWithPolice": "機動隊と解散",
+    "sessionStarted": "オープンダイアログが開始されました。緊張を和らげるために最適な対応を選択してください。",
+    "negotiationFailed": "ネゴシエーション サービスに接続できませんでした。",
+    "policyNegotiationFailed": "ポリシーネゴシエーションサービスに接続できませんでした。",
+    "policyChangesConfirmed": "政府は要求を確認します: {demand}。変更点: {changes}。",
+    "policyFollowUpCommitted": "政府は要求を遵守することを約束します: {demand}。",
+    "operation": {
+      "notFoundTitle": "デモが見つかりません",
+      "notFoundMessage": "解散すべき活発なデモは存在しない。",
+      "budgetTitle": "予算が不十分",
+      "insufficientBudget": "国庫には、{operationName} のオペレーションに十分な資金がありません ({currentBudget} NEO が利用可能、{requiredBudget} NEO が必要です)。",
+      "clashTitle": "🔥 衝突/暴動レポート",
+      "reportTitle": "🚨 群衆分散作戦報告書",
+      "sender": "国内警備部隊",
+      "clashMessage": "作戦 {operationName} は抗議活動を鎮圧できませんでした。状況は暴動へとエスカレートした。 {injuredCount} 人の住民が負傷し、{remainingMassa} 人が群衆の中に残っています。",
+      "reportMessage": "オペレーション {operationName} が完了しました。 {remainingMassa} 人は群衆の中に残っています。 {injuredCount} 人の住民が負傷したと報告されました。",
+      "infrastructureTitle": "⚠️ 警告: 抗議活動の暴動でインフラが損傷",
+      "infrastructureSender": "公共事業・国家安全保障省",
+      "infrastructureMessage": "{operationName} の群衆は解散しましたが、抗議活動を鎮めることはできず、暴力的な暴動を引き起こしました。公共施設が被害を受けた。直ちに国家の安定を回復せよ！",
+      "unSanctionsTitle": "🚨 国連緊急会合：経済制裁を提案",
+      "unCondemnationTitle": "🌐 国際的な非難: 人権侵害",
+      "unSender": "国連安全保障理事会と人権理事会",
+      "unSanctionsMessage": "国連安全保障理事会は緊急会合を開き、{country}で多数の死傷者を出した重武装部隊の投入を非難しました。経済制裁決議案がまもなく採決にかけられます（死傷者：{casualties}人）。",
+      "unCondemnationMessage": "国連人権理事会は、{country}への{operationName}の配備を非難した({casualties}の死傷者が報告されている)。 {affectedCountryCount} 人権重視諸国との二国間関係は急激に悪化しました!",
+      "resultRiotTitle": "🔥 作戦失敗/暴動!",
+      "resultWaterCannonFailure": "放水車はデモ参加者を押し返すことができなかった!群衆は警官らに野次を飛ばし、デモは拡大した。満足度 - {kepuasanPenalty} ポイント、大統領ランキング - {ratingPenalty} ポイント。",
+      "resultOperationFailure": "治安部隊は圧倒されました！ {operationName} の配備により衝突が発生しました ({casualties} 人の死傷者)。満足度 - {kepuasanPenalty} ポイントと大統領ランキング - {ratingPenalty} ポイント!",
+      "resultSuccessTitle": "🚨 群衆分散作戦完了",
+      "resultSuccessWithCasualties": "抗議者たちは{operationName}を使って解散させられた。 {casualties} の死傷者または負傷者が報告されました。国民の満足度 - {kepuasanPenalty} ポイントと大統領ランキング - {ratingPenalty} ポイント。",
+      "resultSuccessNoCasualties": "抗議者たちは{operationName}を使って解散させられた。死傷者は報告されていない。国民の満足度 - {kepuasanPenalty} ポイントと大統領ランキング - {ratingPenalty} ポイント。"
+    },
+    "negotiationLines": {
+      "sentence": "{opener} {subject}。",
+      "userOpeners": {
+        "0": "アサート",
+        "1": "州",
+        "2": "発表する",
+        "3": "セット",
+        "4": "提供する",
+        "5": "宣言する",
+        "6": "プロポーズする",
+        "7": "開ける",
+        "8": "推進する",
+        "9": "確保する"
+      },
+      "userSubjects": {
+        "HARD_POWER": {
+          "0": "政府の予算制限",
+          "1": "あらゆる要求の拒否",
+          "2": "フォーラムが閉じる前の警告",
+          "3": "道路封鎖の禁止",
+          "4": "公共サービスを妨害する行為に対する取り締まり",
+          "5": "財政政策の越えてはならない一線"
+        },
+        "SOFT_POWER": {
+          "0": "食品価格ワーキンググループ",
+          "1": "3日間の交渉スケジュール",
+          "2": "米流通の共同監査",
+          "3": "労働者と政府の代表者のためのフォーラム",
+          "4": "VATに関する公開レポート",
+          "5": "コミュニティリーダーとの調停"
+        },
+        "CONCESSION": {
+          "0": "弱い立場にある家族のための米補助金",
+          "1": "緊急現金援助",
+          "2": "基本的な物品に対する付加価値税税率の見直し",
+          "3": "市場価格安定基金",
+          "4": "中小企業向けの減税",
+          "5": "今週の手頃な食事プログラム"
+        }
+      },
+      "npcOpeners": {
+        "0": "群衆は信じている",
+        "1": "聞こえます",
+        "2": "労働者は感じます",
+        "3": "住民の要望",
+        "4": "現場担当者は参照",
+        "5": "被災された家族が待っています",
+        "6": "労働同盟は強調する",
+        "7": "地上にいる人々はこう感じている",
+        "8": "確保する必要があります",
+        "9": "人々は見たいのです"
+      },
+      "npcSubjects": {
+        "HARD_POWER": {
+          "0": "圧力では食料価格は下がらない",
+          "1": "脅しは生活費の解決にはならない",
+          "2": "解決策のない取り締まりは緊張を悪化させるだろう",
+          "3": "完全な拒否は信頼をさらに損なう",
+          "4": "政府は強硬な行動を取る前に耳を傾けるべきだ",
+          "5": "このフォーラムは脅迫の場になってはなりません"
+        },
+        "SOFT_POWER": {
+          "0": "明確なスケジュールがあれば、混雑を抑える理由が得られるでしょう",
+          "1": "対話には測定可能で監視された目標が必要です",
+          "2": "透明性は信頼回復への第一歩です",
+          "3": "責任者が明確に指定されている場合は協力する用意があります",
+          "4": "緊急のニーズに対応できる場合は、お時間をいただくことができます",
+          "5": "このステップはすぐに地上で実証されなければならない"
+        },
+        "CONCESSION": {
+          "0": "この具体的な一歩は、困難に直面している家族に希望をもたらします",
+          "1": "即時の支援により現場の状況を沈静化できる",
+          "2": "この約束は住民が受け取るまで監視されなければならない",
+          "3": "私たちは政府が行動する勇気を持っていることに感謝します",
+          "4": "政策が基本的なニーズを優先すると信頼が高まり始める",
+          "5": "群衆は発表ではなく配信を判断するだろう"
+        }
+      },
+      "successSubjects": {
+        "0": "私たちはこの契約を受け入れ、その実施を監視します",
+        "1": "平和的な解決は可能であり、群衆は整然と解散するだろう"
+      },
+      "riotResponse": "この拒否が暴動を引き起こした。交渉は失敗に終わりました。",
+      "walkoutResponse": "もう忍耐力も尽きました。群衆の代表者はフォーラムから退場します。",
+      "events": {
+        "blockade": "群衆が政府センターへのアクセスを阻止した。",
+        "clashes": "抗議活動の現場付近では散発的な衝突が始まった。",
+        "riot": "不安は広がりつつある。公共施設が被害を受ける恐れがあります。"
+      },
+      "policySubjects": {
+        "tax": "税金政策",
+        "price": "必需品の価格",
+        "subsidy": "補助金の配分"
+      },
+      "noDetailedChanges": "詳細な変更は記録されていません",
+      "policyResponses": {
+        "riot": "政府は、{actionSummary} を含む要求「{demand}」を確認したと聞いています。しかし、群衆はまだ激怒しています。この発表だけでは不安を止めるには十分ではありません。",
+        "walkout": "{subject} ({actionSummary}) に関する「{demand}」の確認を記録しましたが、代表者は我慢の限界に達しました。私たちはフォーラムを離れ、現場での実装の証拠を待ちます。",
+        "success": "政府による要求「{demand}」の確認を受け入れます。 {subject} への記録された変更は {actionSummary} です。私たちはこの合意を広く共有し、その実施を監視します。",
+        "ongoing": "「{demand}」に関する政府の確認を記録しました。 {subject} について、発表された変更は {actionSummary} です。これは関連するステップです。私たちはその施行を待ち、公的代表者にそれを監視するよう要請します。"
+      }
+    }
+  },
+  "economicChange": {
+    "tax": {
+      "sender": "税務・ビジネス協会総局",
+      "increaseTitle": "国民の抗議: {taxName} 増税 ({oldRate}% {newRate}%)",
+      "increaseMessage": "労働組合や企業は、{taxName} の税率が {oldRate}% から {newRate}% に引き上げられたことに不満の声を上げています。この政策は購買力を削減し、業界コストを上昇させると見られている。",
+      "decreaseTitle": "公的承認: {taxName} 減税 ({oldRate}% {newRate}%)",
+      "decreaseMessage": "国民と業界は、{taxName} の税率が {oldRate}% から {newRate}% に引き下げられることを歓迎しています。この動きにより、国内消費と投資の競争力が高まることが期待される。"
+    },
+    "price": {
+      "sender": "市場取引者および消費者協会",
+      "increaseTitle": "価格急騰: {itemName} の上昇 (Rp {oldPrice} Rp {newPrice})",
+      "increaseMessage": "一般家庭と小規模貿易業者は、{itemName} の価格が Rp {oldPrice} から Rp {newPrice} に上昇したと報告しています。この増加は低所得世帯の購買力を圧迫している。",
+      "decreaseTitle": "より手頃な価格: {itemName} の価格が下がります (Rp {oldPrice} Rp {newPrice})",
+      "decreaseMessage": "一般大衆は、{itemName} の価格が Rp {oldPrice} から Rp {newPrice} に下がったことを歓迎しています。より手頃な価格の食料はインフレを安定させ、国民の満足度を向上させるのに役立ちます。"
+    },
+    "subsidy": {
+      "sender": "財務省および市民社会団体",
+      "grantedTitle": "割り当てられた補助金: {subsidyName} が承認されました",
+      "grantedMessage": "国民は、購買力と公共の福祉を支援すると見なされている政府による {subsidyName} 補助金の配分を歓迎しています。",
+      "withdrawnTitle": "国民の不満: {subsidyName} 補助金撤回",
+      "withdrawnMessage": "政府が {subsidyName} の補助金を撤回したことを受けて、不満と抗議の声が上がっています。予算調整により生活費が増加する可能性があります。"
+    },
+    "system": {
+      "sender": "経済調整省および国家経済会議",
+      "title": "経済システム改革: {systemName} ({sliderValue}%)",
+      "message": "政府は国家経済政策の方向性を {systemName} (スペクトル スコア: {sliderValue}%) に更新しました。この変更は、価格設定、戦略的資産所有、労働規制、外国貿易に影響を与えます。",
+      "label": "システム",
+      "spectrum": "スペクトラム",
+      "applied": "ポリシーカードが適用されました"
+    }
+  },
+  "policyNotice": {
+    "policyImpact": "政策の影響",
+    "ministry": "省",
+    "activeResearch": "活発な研究",
+    "strategicSector": "戦略部門"
+  },
+  "durationUnits": {
+    "monthOne": "{count} か月",
+    "monthMany": "{count} か月",
+    "yearOne": "{count}年",
+    "yearMany": "{count}年"
+  },
+  "resultModals": {
+    "provinceReferendumInactiveTitle": "住民投票は廃止されました",
+    "provinceReferendumInactiveMessage": "{target} での住民投票は終了したか、もう実施されていません。何もアクションは取られませんでした。",
+    "provinceCrackdownTitle": "力によって分散された群衆",
+    "provinceCrackdownMessage": "{baseMessage} 治安部隊が群衆を暴力的に解散させた: {casualties} 人の死亡が報告され、緊張は {increase} ポイント {tension}/100 に達した。{referendumNote}",
+    "provinceCrackdownPendingReferendumNote": "この弾圧により、進行中の住民投票における独立支持が強化された。",
+    "provinceCrackdownStartedReferendumNote": "テンションが100に達しました。独立住民投票が始まり、{votingEndsAt}まで実施されます。",
+    "diplomaticActionBlockedTitle": "外交行為の阻止",
+    "diplomaticActionBlockedMessage": "二国間戦争中、または国連の経済制裁が発動されている間は、{country}への提案を処理できません。",
+    "embassyOfferIneligibleTitle": "大使館オファーは対象外となりました",
+    "embassyOfferIneligibleMessage": "大使館建設のオファーを受け入れるには、{country} との関係が少なくとも {minimumRelation} である必要があります。",
+    "embassyAlreadyAvailableTitle": "大使館はすでに利用可能です",
+    "embassyAlreadyAvailableMessage": "{country} の大使館は活動中か建設中であるため、保留中のオファーはもう必要ありません。",
+    "tradeEmbargoTitle": "国連の通商禁止措置により取引がブロックされた",
+    "tradeEmbargoMessage": "国連の経済制裁が続く間は、{country}と貿易できません。",
+    "unknownPartner": "問題の国",
+    "exportSuccessTitle": "エクスポートトランザクションが成功しました",
+    "exportSuccessMessage": "{product} の {quantity} 単位を +{totalPrice} NEO で {country} に輸出しました。両国関係は5ポイント改善した。",
+    "importSuccessTitle": "インポートトランザクションが成功しました",
+    "importSuccessMessage": "{totalPrice} NEO のために {country} から {product} の {quantity} ユニットをインポートしました!両国関係は5ポイント改善した。",
+    "rebellionSuppressedTitle": "反乱鎮圧に成功！",
+    "rebellionSuppressedMessage": "治安部隊が出動し、反乱を鎮圧した。 {cost} NEO が予算から減らされ、大統領ランキングが 2 ポイント増加しました。",
+    "covertInsufficientFundsTitle": "不十分な国庫資金",
+    "covertInsufficientFundsMessage": "「{notificationTitle}」の処理には {cost} NEO が必要ですが、利用できるのは {budget} NEO のみです。アクションは処理されませんでした。通知はまだ応答を待っています。",
+    "covertInsufficientFundsResultTitle": "国庫資金の不足",
+    "covertInsufficientFundsResultMessage": "{cost} NEO は必須です。 {budget} NEO が利用可能です。エージェントはまだ捕まっていないため、資金が十分にあれば通知を処理できます。",
+    "covertSpyHandledTitle": "スパイ工作員を逮捕",
+    "covertSpyHandledMessage": "エージェントは捕らえられた。 {cost} NEO の運営コストが支払われました。スパイ効果は適用されませんでした。",
+    "covertSabotageHandledTitle": "妨害行為は正常に処理されました",
+    "covertSabotageHandledMessage": "損傷は修復されました。 {cost} NEO の運営コストが支払われました。サボタージュ効果は適用されませんでした。",
+    "defenseAttackHandledTitle": "軍事攻撃への対応",
+    "defenseOperationHandledTitle": "防衛作戦成功",
+    "defenseHandledMessage": "「{notificationTitle}」への対応は、国防情報部門によって正常に実行されました。",
+    "allyHelpRejectedTitle": "援助要請は拒否されました",
+    "allyHelpRejectedMessage": "政府は{country}からの軍事援助要請を拒否した。防衛同盟は引き続き有効だが、二国間関係は{penalty}ポイント低下した。",
+    "disasterAidRejectedTitle": "災害援助は拒否される",
+    "disasterAidRejectedMessage": "「{notificationTitle}」に対する援助の提供を拒否しました。世論の否定的な反応により、大統領ランキングは4ポイント低下した。",
+    "diplomacyBlockedGenericTitle": "外交行為の阻止",
+    "diplomacyBlockedGenericMessage": "二国間戦争中、または国連の経済制裁が発動されている間は、外交行動を実行できません。",
+    "covertInsufficientFundsSender": "財務省"
+  },
+  "dynamicNotifications": {
+    "economicCrisis": {
+      "title": "経済危機：国庫残高がマイナスに",
+      "sender": "財務省",
+      "message": "{country} の財政危機: 国庫残高がマイナスになりました ({cash} NEO)。政府は財政の安定を回復しなければならない。",
+      "unknownCountry": "この国"
+    },
+    "diplomacyActions": {
+      "sender": "{country} 外務省",
+      "rejectedOfferSender": "{country} 政府",
+      "ratificationStartedTitle": "{agreement} の批准が始まります",
+      "ratificationStartedMessage": "{agreement} と {country} の批准が開始されました。外交使節団は{arrivalDate}に到着する予定です。",
+      "agreements": {
+        "defenseAlliance": "防衛同盟",
+        "tradeAgreement": "貿易協定",
+        "researchContract": "研究契約"
+      },
+      "sanctionsRemovedTitle": "制裁解除",
+      "sanctionsRemovedMessage": "{country}に対する制裁措置が解除されました。",
+      "embassyDestroyedTitle": "大使館破壊",
+      "embassyDestroyedMessage": "{country}の大使館は破壊されました。外交関係は {relationLoss} ポイント低下しました ({relationPenalty} ポイントのペナルティ)。",
+      "tradeAgreementEndedTitle": "貿易協定は終了しました",
+      "tradeAgreementEndedMessage": "{country}との二国間貿易協定は終了しました。",
+      "nonAggressionRatificationStartedTitle": "不可侵条約の批准が始まる",
+      "nonAggressionRatificationStartedMessage": "{country}との不可侵条約が批准されました。外交使節団は{arrivalDate}に到着する予定です。",
+      "nonAggressionPactEndedTitle": "不可侵条約終了",
+      "nonAggressionPactEndedMessage": "{country}との不可侵条約は終了しました。",
+      "defenseAllianceEndedTitle": "防衛同盟終了",
+      "defenseAllianceEndedMessage": "{country} との防衛同盟は終了しました。",
+      "researchContractEndedTitle": "研究契約は終了しました",
+      "researchContractEndedMessage": "{country}との共同研究契約は終了しました。",
+      "allyCalledTitle": "味方が呼ばれた",
+      "allyCalledMessage": "{country}に関するAllyサポートのリクエストが送信されました。",
+      "sanctionsAppliedTitle": "制裁適用",
+      "sanctionsAppliedMessage": "{country}に制裁措置が適用されました。外交関係は{relationPenalty}ポイント低下します。",
+      "tradeOfferRejectedTitle": "貿易協定の提案は拒否されました",
+      "tradeOfferRejectedMessage": "国 {country} は貿易協定の提案を拒否しました。オファー時の承諾確率は {chance}% でした。",
+      "nonAggressionOfferRejectedTitle": "不可侵条約の提案が拒否されました",
+      "nonAggressionOfferRejectedMessage": "{country}は不可侵条約の提案を拒否しました。提案時の受諾確率は{chance}%でした。"
+    },
+    "diplomacyCompletion": {
+      "sender": "外務省",
+      "pactTitle": "不可侵条約発効",
+      "pactMessage": "批准期間が終了し、{country}との不可侵条約が正式に発効しました。",
+      "agreementTitle": "{agreement} 有効中",
+      "agreementMessage": "批准期間は終了しました。 {country} との {agreement} は現在正式に発効しています。",
+      "agreements": {
+        "defenseAlliance": "防衛同盟",
+        "tradeAgreement": "貿易協定",
+        "researchContract": "研究契約"
+      }
+    },
+    "provinceActions": {
+      "sender": "{country} 政府",
+      "defaultCountryName": "プレイヤーの国",
+      "referendumStartedTitle": "独立住民投票が始まる",
+      "referendumRejectedTitle": "独立住民投票は否決された",
+      "actionFailedTitle": "❌ {action} 失敗しました",
+      "actionSucceededTitle": "🏛️ {action} 完了",
+      "actionRecordedTitle": "🏛️ {action} 録音しました",
+      "actionNames": {
+        "beri_kemerdekaan": "独立住民投票",
+        "referendum_ditolak": "住民投票の結果",
+        "demonstrasi": "デモンストレーション",
+        "pemberontakan": "反乱",
+        "intimidasi": "脅迫",
+        "jarah_provinsi": "地方の略奪",
+        "kirim_bantuan": "援助の提供",
+        "tanamkan_ideologi": "イデオロギーキャンペーン",
+        "tugaskan_misionaris": "宣教師の割り当て",
+        "wajibkan_pajak": "税金の賦課"
+      },
+      "genericSucceededMessage": "{target} でのアクションが確認され、記録されました。",
+      "genericFailedMessage": "{target} のアクションの処理に失敗しました。",
+      "demonstrationMessage": "{target} の住民が抗議活動を行っています。緊張は {tension} で、このレベルでの抗議の可能性は {chance}% です。",
+      "referendumStartedMessage": "{target} の緊張は 100 に達しました。独立住民投票が始まりました。投票は {votingEndsAt} まで実行されます。",
+      "referendumCrackdownMessage": "{target}の緊張は100に達しました。独立住民投票が始まりました。投票は {votingEndsAt} まで行われます。治安部隊は群衆を暴力的に解散させた。{casualties}人の死亡が報告され、緊張は{increase}ポイント{tension}/100ポイント上昇した。",
+      "referendumApprovedMessage": "住民投票の結論: {target} の住民の {voteShare}% が独立に投票しました。",
+      "referendumRejectedMessage": "住民投票の結論: {target} の住民の {voteShare}% が独立に投票したため、提案は否決されました。同領土は依然として州であり、緊張は７０度に低下した。",
+      "referendumAfterCrackdownMessage": "致命的な群衆の解散後、{target} の緊張は 100 に達しました。独立住民投票が始まり、{votingEndsAt} まで実施されます。",
+      "rebellionMessage": "{target} の住民が反乱を起こしました。テンションは {increase} ポイント上昇し、{tension} に達しました。",
+      "intimidationIncreased": "{target} での脅迫キャンペーンは成功しました。緊張は {increase} ポイント上昇しました。",
+      "intimidationAtMaximum": "{target} での脅迫の試みは記録されましたが、緊張はすでに最高潮に達しています。",
+      "lootingIncreased": "{target}での略奪は成功しました。緊張は {increase} ポイント上昇しました。",
+      "lootingAtMaximum": "{target} での略奪は記録されましたが、緊張はすでに最高潮に達しています。",
+      "aidSent": "{item} の形式の {category} 援助が {target} に正常に送信されました。緊張は {reduction} ポイント低下しました。",
+      "aidAtMinimum": "{item} の形式の {category} 援助が {target} に正常に送信されました。すでに最小になっているため、緊張は 0 のままです。",
+      "ideologyFailed": "{target} でのイデオロギー運動は住民が拒否したため失敗に終わりました。緊張は {increase} ポイント上昇しました。ミッション成功の確率は {chance}% です。",
+      "ideologyFailedAtMaximum": "{target} でのイデオロギー運動は住民が拒否したため失敗に終わりました。すでに緊張は最高潮に達しています。ミッション成功の確率は {chance}% です。",
+      "ideologySucceeded": "イデオロギー運動は成功した。 {target} はあなたの国のイデオロギー {ideology} に従います。",
+      "missionaryFailed": "{target} での宣教師の割り当ては住民が拒否したため失敗しました。緊張は {increase} ポイント上昇しました。ミッション成功の確率は {chance}% です。",
+      "missionaryFailedAtMaximum": "{target} での宣教師の割り当ては住民が拒否したため失敗しました。すでに緊張は最高潮に達しています。ミッション成功の確率は {chance}% です。",
+      "missionarySucceeded": "宣教者の任務は成功しました。 {target} はあなたの国の宗教: {religion} に従います。",
+      "taxSucceeded": "{target} で税金が正常に課されました。予算は {taxRevenue} (州予算の 3%) 増加し、国庫の純残高は {netBalanceIncrease} (州のプラスの純残高の 3%) 増加しました。"
+    },
+    "provinceIndependence": {
+      "pbbTitle": "国連占領終了",
+      "referendumTitle": "独立住民投票が承認",
+      "restoredTitle": "地方の独立が回復されました",
+      "pbbSender": "国連統合軍",
+      "pbbMessage": "{target} は国連の占領から解放され、主権が回復されました。",
+      "referendumMessage": "{target} の住民の {voteShare}% が独立に投票し、住民投票は承認されました。併合ステータスが取り消され、領土統計が復元され、地図の色が更新されました。",
+      "restoredMessage": "{target} は独立しました。併合ステータスが取り消され、領土統計が復元され、地図の色が更新されました。"
+    },
+    "provinceIndependenceFailure": {
+      "title": "独立性の回復に失敗しました",
+      "sender": "{country} 政府",
+      "message": "{target} の独立性を処理できませんでした: {error}",
+      "unknownError": "領土データの復元中にエラーが発生しました。"
+    },
+    "invasionDecision": {
+      "approvedTitle": "侵略解決が承認され、攻撃は中止されました",
+      "rejectedTitle": "加盟国は国連の決定を尊重する",
+      "approvedMessage": "{target}に対して{proposer}が提案した侵略決議案は承認されたが、同国は攻撃を続行しなかった。",
+      "rejectedMessage": "{proposer} が {target} に対して提案した侵略決議案は否決されました。同国は義務違反の可能性が25％に達しなかったため攻撃を断念した。",
+      "sender": "国連事務局"
+    },
+    "icbmAssembly": {
+      "title": "組み立て完了: {count} 発の ICBM ミサイルが戦闘準備完了!",
+      "sender": "国家核戦略司令部",
+      "message": "戦略的な全国発表！ {country}用の{count}大陸間弾道ミサイル(ICBM)の組み立てが完了しました。彼らは軍事基地で待機している。アクティブな ICBM 備蓄: {total} ユニット。",
+      "effect": "{count} 個の戦闘準備が整った ICBM ミサイルが兵器庫に追加されました"
+    },
+    "espionageRecovery": {
+      "title": "スパイ効果が終了",
+      "sender": "国家情報局",
+      "message": "スパイ効果は消えた。軍事力とHPは正常に戻りました。兵力と装備の数は変更されません。"
+    },
+    "peacekeeperArrival": {
+      "title": "平和維持軍が到着",
+      "sender": "国連平和維持本部"
+    },
+    "requestedInvasion": {
+      "defenseSender": "防衛省",
+      "foreignAffairsSender": "外務省 — {attackerCountry}",
+      "alliedDefenseSender": "国防省と同盟国 ({attackerCountry})",
+      "sameCountryTitle": "味方の攻撃がキャンセルされました",
+      "sameCountryMessage": "{attackerCountry} と {targetCountry} は同じ国であるため、攻撃は中止されました。",
+      "noCityTitle": "📍 対象都市が選択されていません",
+      "noCityMessage": "{attackerCountry} から {targetCountry} に対する攻撃リクエストは、ターゲット都市が選択されなかったためキャンセルされました。",
+      "invalidCityTitle": "📍 ターゲット都市が無効です",
+      "invalidCityMessage": "{targetCountry} に対する {attackerCountry} による攻撃は、{city} が対象国に所有されなくなったか、地図上で利用できないためキャンセルされました。有効な対象都市を選択してください。",
+      "targetCapturedTitle": "⚔️ 攻撃リクエストはキャンセルされました",
+      "targetCapturedMessage": "{targetCountry} に対する攻撃リクエストは、都市 {city} が現在別の国に支配されているためキャンセルされました。",
+      "attackerGoneTitle": "⚔️ 攻撃リクエストはキャンセルされました",
+      "attackerGoneMessage": "{attackerCountry} が作戦を開始する領域を制御できなくなったため、攻撃リクエストはキャンセルされました。",
+      "declinedTitle": "📩 攻撃リクエストは拒否されました",
+      "declinedMessage": "{attackerCountry} は {targetCountry} への攻撃リクエストを拒否しました。 {amount} NEO オファーの承認確率は {chance}% でした。",
+      "warBanTitle": "🕊️国連決議により攻撃は中止",
+      "warBanMessage": "{attackerCountry} による {targetCountry} に対する計画された攻撃は、世界的な戦争禁止措置が引き続き有効であるため阻止されました。",
+      "selfAttackTitle": "攻撃はキャンセルされました",
+      "selfAttackMessage": "{targetCountry} はあなたの国であるため、攻撃は中止されました。",
+      "acceptedTitle": "⚔️連合軍攻撃作戦開始",
+      "acceptedMessage": "攻撃リクエスト受け付けます！ {attackerCountry}の軍隊は、{amount} NEOの申し出を受け入れた後、{targetCountry}に向かって進んでいます。受け入れられる確率: {chance}%。"
+    },
+    "militaryOperations": {
+      "retreatTitle": "🏳️ 軍隊の撤退",
+      "retreatSender": "国軍本部 ({attacker})",
+      "retreatMessage": "{target} に対する攻撃は終了しました。軍隊は領土を併合することなく本拠地に撤退した。"
+    },
+    "coup": {
+      "sender": "秘密作戦コマンド",
+      "failedTitle": "クーデター作戦失敗",
+      "failedMessages": {
+        "missingData": "国のデータやイデオロギーが不完全である。クーデターは実行されなかった。",
+        "selfTarget": "自国に対するクーデターは実行できません。",
+        "updateUnavailable": "国別データの更新は利用できません。クーデターは実行されなかった。",
+        "intercepted": "{target} でのクーデターの試みは、地元の治安と防諜活動によって阻止されました (成功確率: {chance}%)。外交関係は急落した。",
+        "saveFailed": "対象国のステータスをシミュレーションに保存できませんでした。"
+      },
+      "successTitle": "クーデター成功",
+      "successMessage": "{target}のクーデターは成功しました。対象国は傀儡国家となり、外交関係は {relationIncrease} ポイント改善されました。"
+    },
+    "icbmImpact": {
+      "attackerTitle": "💥 ICBM核攻撃の影響！",
+      "attackerSender": "核戦略司令センター",
+      "attackerMessage": "私たちの ICBM 弾頭は防衛インフラを破壊し、{country} の軍事力を 30% 減少させました。",
+      "defenderTitle": "☢️ ICBM攻撃による軍事的被害！",
+      "defenderSender": "軍司令部",
+      "defenderMessage": "緊急！敵 {country} の ICBM 弾頭の爆発により、我が国の軍事基地は壊滅状態になりました。この国は国防力の15％を失った！",
+      "retaliationTitle": "🚨 ICBM報復攻撃開始!",
+      "retaliationSender": "国防省および国家早期警戒レーダー",
+      "retaliationMessage": "核緊急事態！ {attacker} は攻撃を受けた後も黙ってはいませんでした。彼らは発射を感知し、ただちに{target}の首都に向けて戦略的大陸間弾道ミサイルを発射しました!",
+      "conventionalRetaliationTitle": "⚔️ 報復攻撃: 侵略が開始されました!",
+      "conventionalRetaliationSender": "軍事情報本部",
+      "conventionalRetaliationMessage": "戦争緊急事態！我が国の大陸間弾道ミサイルによる攻撃に応じて、{attacker} の国軍は陸海空艦隊全体を動員して {target} への報復侵攻を開始しました!"
+    },
+    "unapprovedInvasion": {
+      "organizationTitle": "🚫 国際機関の会員資格が取り消されました",
+      "sender": "国連事務局とグローバルコミュニティ",
+      "organizationMessage": "{attacker}は、国連侵略決議の命令なしに{target}を侵略したとして国際機関から追放されました。",
+      "councilTitle": "🏛️ 非常任国連安全保障理事会の議席が剥奪される",
+      "councilSender": "国連安全保障理事会議長職",
+      "councilMessage": "{attacker}の国連安全保障理事会の非常任理事国としての地位は、国連決議の権限なしに{target}に対する違法な軍事侵略を開始したとして剥奪された。特別な議決権と評議会への影響力は剥奪されました。",
+      "sanctionsTitle": "制裁措置",
+      "sanctionsSender": "国連",
+      "sanctionsMessage": "{attacker}による国連決議のない侵攻を受け、{affectedCountries}カ国が制裁措置を検討しています。対象：{target}",
+      "sanctionNoticeTitle": "⚠️国連安全保障理事会決議のない侵略",
+      "sanctionNoticeSender": "国連事務局",
+      "sanctionNoticeMessage": "{attacker}は、その目標に対する承認された有効な国連侵略決議の権限なしに{target}を攻撃しました。 {sanction} は {group} に送信されました。制裁は決議が承認された場合にのみ適用されます。",
+      "sanctionTypes": {
+        "arms_embargo": "武器禁輸措置",
+        "economic_embargo": "経済制裁",
+        "economic": "経済封鎖",
+        "naval": "海上封鎖",
+        "full": "完全封鎖",
+        "military": "軍事侵攻"
+      },
+      "sanctionGroups": {
+        "generalAssembly": "国連総会",
+        "securityCouncil": "国連安全保障理事会"
+      }
+    },
+    "securityCouncilElection": {
+      "sender": "国連総会事務局",
+      "dataTitle": "⚠️国連安全保障理事会選挙データが不完全",
+      "dataMessage": "年次選挙の議題には、193 の加盟国すべてのプロフィールが必要です。有権者プロフィールに一致する {profiledVoters} のみが利用可能です。投票はまだ処理できません。",
+      "delayedTitle": "⚠️国連安全保障理事会選挙議題の遅延",
+      "delayedMessage": "国連安全保障理事会選挙の議題の段階はまだ処理できません。",
+      "loadFailedTitle": "⚠️ 国連安全保障理事会選挙スケジュールの読み込みに失敗しました",
+      "loadFailedMessage": "国別データの読み込みに失敗したため、6 月の選挙の議題を処理できませんでした。"
+    },
+    "embassyCompletion": {
+      "title": "大使館建設完了",
+      "sender": "外務省",
+      "message": "{target} の大使館の建設は完了し、現在稼働中です。"
+    },
+    "militaryAidLate": {
+      "title": "軍事援助の到着が遅すぎた",
+      "sender": "防衛省",
+      "unknownAlly": "同盟国",
+      "message": "{allyCountry}での戦闘が始まる前に軍事援助は到着しなかった。軍隊は帰還し、戦闘には参加しなかった。"
+    },
+    "peacekeeperDeparture": {
+      "title": "平和維持軍派遣",
+      "sender": "国連平和維持本部",
+      "message": "平和維持船団は{target}の首都へ向かっています。到着予定日: {arrivalDate} ({arrivalDays} 旅行日数)。"
+    },
+    "npcWar": {
+      "title": "国家間の戦争",
+      "sender": "外務省 {attacker}",
+      "message": "{attacker} は {target} に対して攻撃を開始しました。軍隊の移動がマップ上に表示され、紛争の最新情報が追って表示されます。"
+    },
+    "aiWar": {
+      "annexTitle": "{attacker} と {target} の間の戦争",
+      "lootTitle": "AI戦争: 略奪された国",
+      "sender": "戦争報告: {attacker}",
+      "annexMessage": "{attacker} は戦争に勝利し、{target} の領土をすべて併合しました。",
+      "lootMessage": "{attacker}は戦争に勝利し、国庫({cash} NEO)と{target}から資源を略奪しました。この国の領土所有権は変わっていない。",
+      "annexModalTitle": "併合国",
+      "lootModalTitle": "略奪された国",
+      "annexModalMessage": "{attacker} が戦争に勝ちました。 {target} の領土はすべて {attacker} の一部となりました。",
+      "lootModalMessage": "{attacker} は戦争に勝利し、{target} から資源を略奪しました。攻撃された国の領土所有権は変わっていない。"
+    },
+    "embassyConstruction": {
+      "title": "大使館建設着工",
+      "sender": "外務省 {country}",
+      "message": "{target}の大使館の建設が開始され、{date}に完了する予定です。"
+    },
+    "aidDelivery": {
+      "title": "連合軍の援助物資が到着",
+      "sender": "外務省 {country}",
+      "message": "{country} からの援助隊が到着しました: {amount} {resource} が国の在庫に追加されました。",
+      "defaultCountryName": "アリー"
+    },
+    "playerLoot": {
+      "title": "略奪作戦成功",
+      "sender": "国軍本部 ({attacker})",
+      "message": "{target}に対する略奪作戦は成功しました! {cash} 国庫からの NEO と天然資源が確保されました。{lossNote}",
+      "lossNote": "自軍の戦闘損失 ({percent}%): {losses}。"
+    },
+    "conquest": {
+      "title": "征服された都市",
+      "pbbTitle": "国連の占領地域",
+      "noCityTitle": "都市併合の中止",
+      "sender": "国軍本部 ({attacker})",
+      "pbbSender": "国連連合軍",
+      "noCitySender": "軍司令部",
+      "cityMessage": "{attacker} の軍隊は、{target} の {city} の都市を占領することに成功しました。 {outcome}{lossNote} 征服された領土は地図上で明るい緑色でハイライト表示されます。",
+      "pbbMessage": "国連連合軍が{target}の{city}市を占領しました。この領土は国連の管理下にあり、参加国の所有権ではありません。{lossNote}",
+      "noCityMessage": "{target} の目的の都市が地図データに見つかりませんでした。領土は変更されませんでした。",
+      "fullCollapse": "首都または記録されているすべての都市が陥落しました。 {target} は崩壊し、完全に併合されました。",
+      "remainingCities": "{target} の他の都市は元の所有権の下に残ります。",
+      "lossNote": "自軍の戦闘損失 ({percent}%): {losses}。"
+    },
+    "pbb": {
+      "sender": "国連事務局",
+      "securityCouncilSender": "国連安全保障理事会",
+      "unauthorizedAttackCancelledTitle": "不正な攻撃計画は中止されました",
+      "unauthorizedAttackCancelledMessage": "{attacker} による {target} に対する攻撃は開始されませんでした。不正な攻撃は {chance}% の確率で続行されます。この試みは紛争が始まる前にキャンセルされました。",
+      "unauthorizedAttacksCancelledTitle": "不正な攻撃は取り消されました",
+      "unauthorizedAttacksCancelledMessage": "{count} 件の承認されていない AI 競合計画がキャンセルされました。解決策のない攻撃は、{chance}% の確率で続行されます。通過した AI 攻撃は制裁なしで継続される可能性があります。",
+      "warBanCancelledTitle": "国連戦争禁止令で攻撃を阻止",
+      "warBanCancelledMessage": "{count} 件の AI 攻撃計画がキャンセルされました。戦争禁止令は有効です。義務チェックに合格するか、違反の可能性があるプランのうち {chance}% のみが続行できます。"
+    },
+    "espionage": {
+      "incomingSender": "国家情報局 ({partner})",
+      "incomingEffect": "未解決の場合、3060日間、軍事力とHPが5%減少します。",
+      "incomingTitles": {
+        "ringan": "軽微なスパイ活動: {partner} による国境侵入",
+        "sedang": "スパイ警告: {partner} による軍事基地侵入",
+        "berat": "主要なスパイ活動: {partner} スパイ ネットワーク"
+      },
+      "incomingMessages": {
+        "ringan": "指揮官、{partner} の外国諜報員が許可なく国境検問所を越えようとして捕まりました。国境警備隊は初期の動きを止めた。",
+        "sedang": "セキュリティ警告！ {partner}のエージェントが東部地域の軍事施設に侵入しました。機密扱いの兵器効果文書が公開される可能性がある。",
+        "berat": "諜報緊急事態! {partner} の高レベルのスパイ ネットワークが、戦略的な国家研究データと我が国の軍事艦隊の位置を漏洩しています。"
+      },
+      "activeTitle": "スパイ効果が有効です",
+      "activeSender": "国家情報局",
+      "activeMessage": "スパイ行為により、ゲーム内 {remainingDays} 日間、軍事力と体力が 0.95 倍に減少しました。兵力と装備の数は変更されません。",
+      "extendedMessage": "新しいスパイ効果は、アクティブな効果を延長または維持しました。軍事力と体力は ×0.95 のまま (効果は重複しません)、残りは {remainingDays} 日です。",
+      "targets": {
+        "default": "国家情報情報",
+        "military": "軍事および防衛情報",
+        "economy": "経済および予算に関するインテリジェンス"
+      },
+      "offensiveSuccessTitle": "スパイ活動は成功しました: {country}",
+      "offensiveFailureTitle": "スパイ活動は失敗しました: {country}",
+      "offensiveMilitaryMessage": "諜報活動報告書: エージェントが {country} から軍事データ ({target}) を抽出しました。合計ユニット数: {totalUnits};陸地: {landUnits}、空軍: {airUnits}、海軍: {navalUnits}。",
+      "offensiveEconomyMessage": "諜報活動報告書: エージェントは {country} から会計データ ({target}) を取得しました。予算: {budget} NEO; 1 日あたりの推定税収: {dailyTax} NEO。",
+      "offensiveGenericMessage": "諜報活動報告書: エージェントは、{country} への侵入と戦略データ ({target}) の抽出に成功しました。相手の機密文書は暗号化されて本部に送られた。",
+      "offensiveFailureMessage": "諜報機関の緊急報告: {country} ({target}) に対するスパイ活動は失敗しました。エージェントは敵対する防諜ネットワークによって発見され、避難する必要がありました。",
+      "offensiveSuccessEffect": "{country} からの諜報データ ({target}) が確保されました。",
+      "offensiveMilitaryEffect": "軍事データ ({target}) が確保されました: 合計 {totalUnits} ユニット。",
+      "offensiveEconomyEffect": "確保された財政データ ({target}): 予算 {budget} NEO、推定日次税 {dailyTax} NEO。",
+      "offensiveFailureEffect": "ミッションは失敗しました。エージェントは {target} を取得できませんでした。",
+      "offensiveSender": "国家情報局 (特殊作戦)"
+    },
+    "sabotage": {
+      "incomingMessage": "{partner} にリンクされた {eventName} が検出されました。重要な施設を保護し、被害に即座に対処します。",
+      "incomingSender": "国防安全保障省",
+      "defaultTarget": "軍事施設",
+      "targetOptions": {
+        "militaryFacility": "軍事施設および工場",
+        "energyInfrastructure": "電力とエネルギーのインフラ",
+        "foodProduction": "食料生産",
+        "manufacturing": "製造業"
+      },
+      "eventNames": {
+        "infrastruktur": "国家インフラ破壊行為",
+        "militer": "軍事施設の爆発",
+        "siber": "防衛ネットワークに対するサイバー攻撃",
+        "nuklir": "核施設破壊行為"
+      },
+      "effects": {
+        "infrastruktur": "未解決のまま放置した場合、建物の電気とエネルギー鉱物の -5%",
+        "militer": "未解決のまま放置すると永久に軍事装備が-5%",
+        "siber": "未解決のまま放置すると永久に軍事装備が-5%",
+        "nuklir": "未解決のまま放置すると永久に軍事装備が-5%"
+      },
+      "impactTitle": "妨害行為による被害が発生しました",
+      "impactSender": "国防安全保障省",
+      "infrastructureResultMessage": "妨害行為により、発電所とエネルギー鉱物施設が種類ごとに 5% (最低 1) 減少しました。ダメージ: {losses}。",
+      "militaryResultMessage": "妨害行為により、軍事装備がカテゴリーごとに 5% 永久に減少しました。損失: {losses}。人員と歩兵は削減されなかった。",
+      "lossEntry": "{unit}: -{lost} (残り {remaining})",
+      "noInfrastructureLosses": "発電所やエネルギー鉱物施設を削減することはできません。",
+      "noMilitaryLosses": "軍事装備を削減することはできませんでした。",
+      "infrastructureItems": {
+        "litium": "リチウム鉱山",
+        "logam_tanah_jarang": "レアアース鉱山",
+        "bijih_besi": "鉄鉱石鉱山"
+      },
+      "offensiveSuccessTitle": "妨害任務は成功しました: {country}",
+      "offensiveFailureTitle": "妨害任務は失敗しました: {country}",
+      "offensiveSuccessMessage": "この秘密作戦により、{country} の {target} に損害が発生しました。対向設備の損傷が確認されている。",
+      "offensiveFailureMessage": "{country} の {target} に対する作戦は、標的の防衛システムによって阻止されました。",
+      "offensiveSuccessEffect": "{target} は損傷し、ターゲットの軍事力は減少しました。",
+      "offensiveFailureEffect": "ミッションは失敗しました。 {target} インストールはそのまま残ります。",
+      "offensiveSender": "特殊部隊および戦闘情報司令部"
+    },
+    "socialCultural": {
+      "religionValues": {
+        "Islam": "イスラム教",
+        "Katolik": "カトリック",
+        "Protestan": "プロテスタント",
+        "Hindu": "ヒンドゥー教",
+        "Buddha": "仏教",
+        "Shinto": "神道",
+        "Yahudi": "ユダヤ教",
+        "Ateisme": "無神論"
+      },
+      "ideologyValues": {
+        "Demokrasi": "民主主義",
+        "Monarki": "君主制",
+        "Kapitalisme": "資本主義",
+        "Sosialisme": "社会主義",
+        "Komunisme": "共産主義",
+        "Nasionalisme": "ナショナリズム",
+        "Konservatisme": "保守主義",
+        "Liberalisme": "リベラリズム",
+        "Otoritarianisme": "権威主義"
+      },
+      "religion": {
+        "title": "州の公式宗教が変更されました: {from} {to}",
+        "scheduledTitle": "宗教変更の予定: {from} {to}",
+        "message": "政府は州の国教を {from} から {to} に変更しました。この決定は社会力学に影響を与えている。",
+        "scheduledMessage": "{from} から {to} への宗教の変更は、{completionDate} に完了する予定です。その日付以降に発効します。",
+        "sender": "宗教・国民文化省",
+        "eventChains": {
+          "atheism_1_msg": "主要なモスクや教会の前で大規模なデモが行われた。",
+          "atheism_1_eff": "-10% 安定性",
+          "atheism_2_msg": "各国の宗教指導者らは宗教住民投票を要求している。",
+          "atheism_2_eff": "-5% 承認",
+          "atheism_3_msg": "宗教国家との外交関係は悪化した。",
+          "atheism_3_eff": "-15 外交",
+          "atheism_islam_1_msg": "全国各地での宗教活動や社会活動の復活。",
+          "atheism_islam_1_eff": "+10% 満足度",
+          "atheism_islam_2_msg": "研究センターと新しい礼拝所の大規模な建設。",
+          "atheism_islam_2_eff": "+5% 開発",
+          "atheism_islam_3_msg": "中東諸国からの投資や補助金が流入している。",
+          "atheism_islam_3_eff": "+15% 資本",
+          "atheism_catholic_1_msg": "精神的な復興と宗教的人道的活動。",
+          "atheism_catholic_1_eff": "+10% 満足度",
+          "atheism_catholic_2_msg": "礼拝所と宗教教育の大規模な建設。",
+          "atheism_catholic_2_eff": "+5% 開発",
+          "atheism_catholic_3_msg": "バチカンおよびヨーロッパの援助機関との緊密な協力。",
+          "atheism_catholic_3_eff": "+10 外交"
+        }
+      },
+      "ideology": {
+        "title": "国家イデオロギーの変化: {from} {to}",
+        "scheduledTitle": "イデオロギー変更の予定: {from} {to}",
+        "message": "政府は国家イデオロギーを {from} から {to} に変更し、国家の社会経済政策に影響を与えました。",
+        "scheduledMessage": "{from} から {to} へのイデオロギーの変更は、{completionDate} に完了する予定です。その日付以降に発効します。",
+        "sender": "国家イデオロギー諮問委員会"
+      },
+      "doctrine": {
+        "title": "新しいポリシー原則: {sliderLabel}",
+        "message": "政府は、{sliderLabel} インジケーターを {fromValue}% から {toValue}% に更新しました。",
+        "sender": "法務・人権・国家政策省",
+        "stats": {
+          "approval": "承認",
+          "stability": "安定性",
+          "diplomacy": "外交",
+          "economy": "経済",
+          "gdp": "GDP",
+          "population": "人口",
+          "satisfaction": "満足",
+          "humanRights": "人権",
+          "tourism": "観光",
+          "foreignInvestment": "海外直接投資",
+          "localIndustry": "地場産業"
+        },
+        "sliders": {
+          "speechScore": "言論と報道の自由",
+          "religionScore": "宗教の自由",
+          "demoScore": "デモをする権利",
+          "transparencyScore": "公共予算の透明性",
+          "mediaScore": "メディアと放送",
+          "internetScore": "インターネットとデジタル アクセス",
+          "borderScore": "国境と入国管理",
+          "tradeScore": "貿易と市場",
+          "diplomacyScore": "外交と多国間問題"
+        }
+      }
+    },
+    "basicNeeds": {
+      "electricity": {
+        "title": "電力不足の警告: {step}% の供給不足",
+        "sender": "PT PLN (ペルセロ) & National Power Grid",
+        "message": "全国の送電網には {deficit} MW (総需要の {step}%) の供給不足があります。現在の生産量は {production} MW ですが、推定消費量は {consumption} MW です。計画停電を防ぐために追加の発電所を稼働させます。この危機により国民の満足度は{ratingPenalty}ポイント低下します。"
+      },
+      "housing": {
+        "title": "住宅不足の警告: 住宅ニーズ",
+        "criticalTitle": "重大な住宅危機: 満足度指数 {satisfaction}/100!",
+        "sender": "住宅・定住地域省",
+        "message": "住宅満足度指数は {satisfaction}/100 です。 {shortage} 人には適切な住宅がありません (人口 {population} の {percentage}% のみが住宅を提供されています)。危機に対処するために、補助金付きの住宅、アパート、その他の住宅を建設します。"
+      },
+      "food": {
+        "title": "食糧不足: {total} カテゴリ中 {count} に注意が必要です",
+        "sender": "農業省および国立食糧庁",
+        "message": "{total} 個の主要カテゴリのうち {count} 個の食品範囲が目標を下回っています。カテゴリには、主食、動物性および植物性タンパク質、野菜、日用品などが含まれます。供給が不足しているカテゴリーでの生産、輸入、流通を増やします。"
+      },
+      "publicServices": {
+        "title": "公共サービスの危機: サービス指数 {score}/100!",
+        "sender": "開発および国家公共サービス省",
+        "message": "公共サービスの満足度指数は {score}/100 で、最小しきい値の 20/100 を下回ります。インフラ、教育、医療、法執行機関、スポーツ、商業サービスは{population}の人々のニーズを満たすことができません。もっと公共施設を建ててください。"
+      },
+      "population": {
+        "title": "人口減少警報",
+        "sender": "内務省",
+        "message": "{country} の人口は、1 日あたり純 {dailyLoss} 人ずつ減少しています。この状況が続けば、その減少は 30 日以内に {monthlyLoss} 人に達すると予測されます。食料、住宅、医療政策を見直します。"
+      }
+    },
+    "populationCrisis": {
+      "title": "{status}",
+      "sender": "人口省",
+      "message": "{factor} は Tier {tier} まで悪化しました。純成長率: {netGrowth} 人/日。",
+      "status": {
+        "nationalCrisis": "国家危機",
+        "foodCrisis": "食糧危機",
+        "demographicPressure": "人口圧力",
+        "needsAttention": "注意が必要です",
+        "stable": "安定した"
+      },
+      "factor": {
+        "pangan": "食糧危機",
+        "hunian": "住宅危機",
+        "overpopulasi": "人口過剰",
+        "kesehatan": "健康危機"
+      }
+    },
+    "cabinet": {
+      "sender": "内閣官房および全国省庁会議",
+      "upgradeTitle": "キャビネットのアップグレード: {department} (レベル {oldLevel} レベル {newLevel})",
+      "upgradeMessage": "大統領と内閣は、追加の資金調達と{department}の運用能力のレベル{oldLevel}からレベル{newLevel}への増強を承認しました。これにより{effect}が強化されます。",
+      "restructureTitle": "内閣再編中: {department} (レベル {oldLevel} レベル {newLevel})",
+      "restructureMessage": "政府は、{department} の省支出効率をレベル {oldLevel} からレベル {newLevel} に調整しました。"
+    },
+    "organization": {
+      "names": {
+        "interpol": "インターポール",
+        "who": "世界保健機関 (WHO)",
+        "unesco": "国連教育科学文化機関 (ユネスコ)",
+        "wto": "世界貿易機関 (WTO)",
+        "ilo": "国際労働機関 (ILO)",
+        "fao": "食糧農業機関 (FAO)",
+        "imo": "国際海事機関 (IMO)",
+        "itu": "国際電気通信連合 (ITU)",
+        "wmo": "世界気象機関 (WMO)",
+        "asean": "東南アジア諸国連合 (ASEAN)",
+        "eu": "欧州連合 (EU)",
+        "arabLeague": "アラブ連盟",
+        "africanUnion": "アフリカ連合 (AU)",
+        "oic": "イスラム協力機構 (OIC)",
+        "brics": "BRICS (ブラジル、ロシア、インド、中国、南アフリカ)",
+        "nato": "北大西洋条約機構 (NATO)",
+        "opec": "石油輸出国機構 (OPEC)",
+        "g20": "20 人グループ (G20)"
+      },
+      "unCategory": "国連機関",
+      "regionalCategory": "地域組織",
+      "acceptedTitle": "{organization} のメンバーシップを承認しました",
+      "rejectedTitle": "{organization} のメンバーシップが拒否されました",
+      "sender": "{organization} 事務局",
+      "acceptedMessage": "30 日間の交渉の後、{country} の {organization} への参加申請が受理されました。メンバーシップとその特典は現在有効です。",
+      "rejectedMessage": "30 日間の交渉の後、{country} の {organization} への参加申請は拒否されました。国は将来的に再度申請する可能性がある。"
+    },
+    "security": {
+      "category": "警察事件",
+      "title": "警察による事件: {eventName}",
+      "sender": "国家警察 ({country})",
+      "message": "{eventName} のインシデントが {country} で報告されました。警察は被害を受けた住民を確保し、事件を捜査し、治安の回復に向けた措置を講じている。",
+      "risk": "公衆衛生と法執行機関にわたるセキュリティ リスク: {percent}%",
+      "people": "人々",
+      "events": {
+        "armedRobbery": "武装強盗",
+        "financialRobbery": "金融センター強盗",
+        "burglary": "強盗と盗難",
+        "organizedCrime": "組織犯罪ネットワーク",
+        "unrest": "暴動と社会的混乱",
+        "pickpocketing": "公共エリアでのスリ",
+        "vehicleTheft": "車両盗難",
+        "digitalFraud": "デジタル詐欺",
+        "vandalism": "公共施設破壊行為",
+        "kidnapping": "誘拐",
+        "extortion": "ビジネス恐喝",
+        "humanTrafficking": "人身売買"
+      }
+    },
+    "tradeModal": {
+      "recommendation1": "経済政策で経済システムを変える。",
+      "recommendation2": "経済集中スコアを 85 未満に下げます。",
+      "recommendation3": "よりオープンなイデオロギーと貿易規制を検討してください。",
+      "reason1": "極端な経済集中化 (スコア 85 以上)。",
+      "reason2": "閉鎖的なイデオロギーは国家統制を強化します。",
+      "reason3": "国際貿易圏との保護主義的な摩擦。",
+      "customReason": "{partner} との貿易は、国家の外交要件および規制要件を満たしていません。現在の経済システム: {economy}。"
+    },
+    "alliedAid": {
+      "title": "軍事援助要請: {target}",
+      "sender": "国防省 {target}",
+      "allyStrength": "味方の強さ",
+      "attackerStrength": "攻撃側の戦力"
+    }
+  },
+  "dynamicEventTranslations": {
+    "disaster": {
+      "message": "{eventName} は {country} を攻撃し、{victims} の人々に影響を与え、{loss} NEO に損害を与えました。救援物資を送り、ただちに避難を開始してください。",
+      "messageWithScale": "{eventName} は {country} を攻撃し、{victims} の人々に影響を与え、{loss} NEO に損害を与えました。 {severityNote} 直ちに救援物資を送り、避難を開始してください。",
+      "sender": "国家災害管理庁 ({country})",
+      "isolatedScale": "現場分析により、孤立した規模の災害が確認されました。",
+      "catastrophicScale": "現場の分析により、壊滅的な災害が確認されました。",
+      "categories": {
+        "geological": "地質災害",
+        "hydrometeorological": "水文気象災害",
+        "fire": "火災",
+        "coastal": "海洋および沿岸災害",
+        "environmentalHealth": "環境衛生危機"
+      },
+      "eventNames": {
+        "earthquakeLight": "小規模な地震",
+        "earthquakeMajor": "大地震",
+        "volcanicEruption": "火山の噴火",
+        "tsunami": "津波",
+        "landslide": "地滑り",
+        "majorFlood": "大洪水",
+        "flashFlood": "鉄砲水",
+        "drought": "長引く干ばつ",
+        "tropicalStorm": "熱帯低気圧",
+        "cyclone": "熱帯低気圧",
+        "tornado": "竜巻",
+        "hailstorm": "極端なひょう嵐",
+        "forestFire": "森林火災",
+        "peatFire": "泥炭地火災",
+        "industrialFire": "産業火災",
+        "settlementFire": "密集地火災",
+        "coastalErosion": "海岸侵食",
+        "waterspout": "竜巻",
+        "seaLevelRise": "海面上昇",
+        "foodPoisoning": "集団食中毒",
+        "waterContamination": "飲料水の汚染",
+        "airPollution": "極度の大気汚染",
+        "hazardousWaste": "有害廃棄物の危機",
+        "heatwave": "致命的な熱波",
+        "snowstorm": "極度の吹雪と凍傷",
+        "sinkhole": "突然の巨大な陥没穴",
+        "refineryFire": "製油所および倉庫火災"
+      }
+    },
+    "outbreak": {
+      "title": "{outbreakType}: {eventName}",
+      "titleWithVariant": "{outbreakType}: {eventName} {variant}",
+      "message": "{eventName} が {country} で検出されました。 {infected} 人の感染者がおり、{duration} 日間で推定 {deaths} 人の死亡者が発生しています。公衆衛生対策を直ちに実施してください。",
+      "messageWithVariant": "{eventName} が {country} で検出されました。 {infected} 人の感染者がおり、{duration} 日間で推定 {deaths} 人の死亡者が発生しています。健康状態: {variant}。公衆衛生対策を直ちに実施してください。",
+      "sender": "保健省およびWHO ({country})",
+      "epidemic": "病気 アウトブレイク",
+      "pandemic": "世界的なパンデミック",
+      "localizedCluster": "ローカライズされたクラスター",
+      "superSpreader": "スーパースプレッダー株の突然変異",
+      "categories": {
+        "infectious": "感染症（エピデミック）",
+        "animalAndPlant": "動植物の病気（流行性）",
+        "mutations": "遺伝子変異とスーパーバグ",
+        "pandemic": "世界的なパンデミック"
+      },
+      "eventNames": {
+        "dengue": "デング熱の流行",
+        "malaria": "マラリアの発生",
+        "cholera": "コレラのアウトブレイク",
+        "typhoid": "腸チフスの流行",
+        "tuberculosis": "結核の流行",
+        "hepatitisA": "A型肝炎の流行",
+        "measles": "麻疹の流行",
+        "polio": "ポリオの発生",
+        "diphtheria": "ジフテリアの流行",
+        "rabies": "狂犬病の発生",
+        "avianFlu": "H5N1 鳥インフルエンザ",
+        "footAndMouth": "口蹄疫 (FMD)",
+        "ricePlanthopper": "イネウンカの侵入",
+        "ganoderma": "霊芝菌",
+        "tungro": "ライスタングロウイルス",
+        "ratInfestation": "ネズミの大量侵入",
+        "bananaWilt": "バナナの青枯病",
+        "africanSwineFever": "アフリカ豚コレラ (ASF)",
+        "superbug": "薬剤耐性を持つスーパーバグの発生",
+        "candidaAuris": "致命的なカンジダ・オーリスの発生",
+        "autoimmune": "集団自己免疫疾患",
+        "globalInfluenza": "世界的なインフルエンザのパンデミック",
+        "coronavirusVariant": "変異したコロナウイルスのパンデミック",
+        "pathogenX": "新型ウイルスのパンデミック（病原体X）",
+        "mpox": "サル痘（Mpox）パンデミック",
+        "hivVariant": "新たなHIV/AIDS変異種のパンデミック",
+        "zombieVirus": "ゾンビウイルス (バイオラボアウトブレイク)",
+        "engineeredSpanishFlu": "操作されたスペイン風邪の突然変異",
+        "mysteriousEncephalitis": "謎の脳炎の発生",
+        "congoHemorrhagicFever": "コンゴ出血熱流行（CCHF）",
+        "marburgVariant": "新しいマールブルグウイルス亜型のパンデミック",
+        "redTide": "海洋生物毒素の異常 (赤潮)"
+      }
+    },
+    "electricity": {
+      "title": "電力危機: {eventName} [{severity}]",
+      "message": "{country} の {eventName} により、{deficit} の MW 不足が発生し、推定 {duration} 日間にわたり {areaCount} エリアに影響を及ぼしました。",
+      "sender": "国営電力会社 (PLN) {country}",
+      "ratingImpact": "評価が {impact} ポイント減少しました",
+      "severities": {
+        "ringan": "軽度",
+        "sedang": "適度",
+        "berat": "厳しい",
+        "kritis": "致命的"
+      },
+      "eventNames": {
+        "mildShortage": "軽度の電力不足",
+        "substationMaintenance": "主な変電所の保守",
+        "gasShortage": "ガス工場のガス供給危機",
+        "transmissionFault": "主送電線障害",
+        "hydropowerDrought": "干ばつにより水力発電が減少",
+        "turbineFailure": "石炭火力発電所のタービン故障",
+        "nationalEnergyCrisis": "国家エネルギー危機",
+        "systemicBlackout": "大規模な全身停電"
+      },
+      "areas": {
+        "mediumHousing": "中級住宅地",
+        "commercialArea": "商業地区",
+        "lightIndustry": "軽工業",
+        "cityCenterDistrict": "都心地区",
+        "industrialZone": "工業地帯",
+        "primaryGasPlant": "主なガス発電所",
+        "manufacturingIndustry": "製造業",
+        "tradeDistrict": "貿易地区",
+        "metropolitanArea": "首都圏",
+        "heavyIndustryZone": "重工業地帯",
+        "dataCenter": "データセンター",
+        "primaryHydroSystem": "主な水力発電システム",
+        "energyIntensiveIndustry": "エネルギー多消費産業",
+        "hospital": "病院",
+        "governmentCenter": "政府センター",
+        "mainCoalPlant": "主な石炭火力発電所",
+        "strategicIndustrialZone": "戦略的産業特区",
+        "internationalAirport": "国際空港",
+        "mainPort": "メインポート",
+        "nationalGrid": "全国の電力網全体",
+        "vitalIndustry": "重要な産業",
+        "healthFacilities": "医療施設",
+        "transportSystem": "輸送システム",
+        "nationalCommunications": "全国通信",
+        "nationwideGrid": "全国グリッド",
+        "interconnectionGrid": "相互接続グリッド",
+        "criticalInfrastructure": "重要なインフラストラクチャ",
+        "financialSector": "金融セクター",
+        "emergencyServices": "緊急サービス"
+      }
+    }
+  },
+  "tradeAccess": {
+    "reasons": {
+      "centralizationMonitored": "高度な中央集権化により、貿易は国際的な監視下に置かれます。",
+      "centralizationLimitsImports": "高度な集中化により輸入が制限されます。",
+      "ideologyCentralizes": "現在のイデオロギーは中央集権化を進めています。",
+      "religionRestrictsTrade": "宗教に基づく政策により、世界貿易が制限されています。",
+      "extremeCentralization": "極端な集中化 (スコア 85 以上)。"
+    }
+  }
+}

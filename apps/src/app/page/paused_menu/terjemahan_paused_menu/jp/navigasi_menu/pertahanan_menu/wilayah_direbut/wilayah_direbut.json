@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "占領地域",
+    "infoTitle": "占領地域",
+    "infoDescription": "このリストには、完全に別々に占領されている国や都市が含まれています。 地図上での制御変更後のデータです。",
+    "emptyTitle": "領土を取らない",
+    "emptyDescription": "領事または占有都市 ここに表示されます。 {country}",
+    "countryFallback": "カントリー"
+  },
+  "summary": {
+    "description": "区域の下の制御 {country}",
+    "annexedCountries": "アネクテーション状態: {count}",
+    "capturedCities": "管理される都市: {count}"
+  },
+  "territory": {
+    "fullAnnexation": "フルアネックス",
+    "capturedCityCount": "{count}",
+    "showCities": "{count}"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "スピオナーゼ",
+    "targetFallback": "ターゲット",
+    "infoTitle": "インフォメーション",
+    "infoDescription": "他の国の情報を収集するためにespionageを使用してください。 各操作は予算を必要とし、外交的な結果につながることができます。期待されるリスクと結果を考慮したターゲットを選択します。",
+    "searchPlaceholder": "ターゲットの状態を見つける...",
+    "searchAriaLabel": "検索対象の状態",
+    "spionageTab": "スピオナーゼ",
+    "sabotageTab": "サボタージュ"
+  },
+  "table": {
+    "number": "いいえ。",
+    "country": "カントリー",
+    "land": "ランドマーク",
+    "sea": "海の幸",
+    "air": "エアライン",
+    "totalPower": "総力",
+    "actions": "アクション",
+    "actionTitle": "エスピオン・ミッションの立ち上げ",
+    "actionAria": "espionage ミッションを {country}"
+  },
+  "confirmation": {
+    "title": "{target}",
+    "operationTarget": "操作の Spionase の宛先",
+    "personnelTitle": "人材インテリジェンス",
+    "personnelCount": "目: {count}",
+    "recruit": "採用情報",
+    "sendPersonnel": "送信する人材:",
+    "maximum": "最高( ) {count}",
+    "decrease": "浸透の人員を減らして下さい",
+    "increase": "espionageの人員を加えて下さい",
+    "countAria": "受診者数",
+    "cancel": "キャンセル",
+    "launch": "スタートミッション",
+    "depleted": "アイズアウト",
+    "insufficientPersonnel": "スパイは で利用可能ですが、操作は 人員が必要です。 {available} {required}",
+    "targets": {
+      "militer": {
+        "label": "軍事知性と防衛",
+        "description": "軍の本部を侵入して、艦隊の数、戦闘技術、およびループ準備を明らかにする。"
+      },
+      "ekonomi": {
+        "label": "経済インテリジェンスと予算",
+        "description": "州の予算の残高、税金、日課税の領収書の見積もりを削減します。"
+      }
+    }
+  },
+  "fuel": {
+    "label": "旅行費",
+    "calculating": "カウント...",
+    "barrels": "オイルバレル",
+    "stock": "株式について",
+    "remaining": "メンテナンス",
+    "fallback": "データベースの料金は利用できません。また、仮見積も利用いたします。",
+    "insufficient": "不十分なオイルの在庫",
+    "warning": "警告: 石油は、PLTU( バレル)の毎日のニーズの下に残っています。 {amount}"
+  },
+  "recruit": {
+    "title": "スパイ募集",
+    "personnelNow": "現在のスパイ:",
+    "person": "スタッフ",
+    "costPerPerson": "人ごとの費用:",
+    "count": "招聘人数:",
+    "maximum": "最高( ) {count}",
+    "totalCost": "総募集費用:",
+    "availableBalance": "利用できる現金/Saldo:",
+    "confirm": "担当: {count}",
+    "insufficientFunds": "NEO 不十分な"
+  },
+  "result": {
+    "title": "操作の Spionase の結果",
+    "success": "Spionage ミッションの成功",
+    "failure": "情熱の使命は失敗しました",
+    "successMessage": "ターゲットに分類されたインテルを収集するために管理された当社のインテリジェンスエージェント。 {operationTarget} {target}",
+    "failureMessage": "ローカルセキュリティ当局によって検出されたインテリジェンスエージェント。 {operationTarget} {target}",
+    "successChance": "運用開始時の成功のチャンス:",
+    "close": "閉じる"
+  },
+  "report": {
+    "fiscalTitle": "フィカルレポート {country}",
+    "budget": "州の予算",
+    "dailyTax": "税制優遇措置",
+    "daily": "生年月日",
+    "militaryTitle": "軍部隊報告 {country}",
+    "land": "ランドマーク",
+    "air": "エアライン",
+    "sea": "海の幸",
+    "unitsAndPower": "{units} {power}",
+    "total": "合計: {units} {power} {health}",
+    "noUnits": "検出される単位無し。",
+    "unit": "ユニット",
+    "power": "パワー",
+    "health": "モバイル",
+    "taxLabels": {
+      "income_tax": "プライベート所得税",
+      "corporate_tax": "法人税",
+      "vat": "付加価値税(PPN)",
+      "cigarette_tax": "カット",
+      "environment_tax": "環境税"
+    }
+  }
+}

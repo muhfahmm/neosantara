@@ -1,0 +1,15 @@
+{
+  "source": "出発地",
+  "ongoingCount": "{count} アクティビティが進行中です",
+  "subtitle": "外交と防衛活動",
+  "activeSince": "開始日時",
+  "eta": "到着予定時刻",
+  "target": "目的地",
+  "intercept": "インターセプト/中止",
+  "title": "活動追跡",
+  "empty": "進行中のアクティビティはありません。",
+  "actions": {
+    "open": "活動追跡を開く",
+    "close": "活動追跡を閉じる"
+  }
+}

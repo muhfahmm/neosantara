@@ -1,0 +1,271 @@
+{
+  "header": {
+    "title": "閣僚委員会",
+    "close": "ミニスターのキャビネットボードメニューを閉じる",
+    "info": "キャビネットボード&ガイド情報",
+    "sections": "ミニスターのボード。"
+  },
+  "capital": {
+    "change": "資本の移転・移転",
+    "changeShort": "アクセス",
+    "relocationTitle": "移転および置換",
+    "search": "街の検索",
+    "searchPlaceholder": "街を探し...",
+    "noCityMatch": "{query}",
+    "current": "現在の資本金",
+    "select": "資本の選択",
+    "confirmClose": "市街の送迎確認を閉じる",
+    "confirmTitle": "資本振込確認",
+    "old": "旧資本金",
+    "new": "新資本金",
+    "relocationCost": "正式移転費用:",
+    "currentTreasury": "現在の状態の現金:",
+    "estimatedTreasury": "現金の推定残り:",
+    "cooldownPolicy": "クールダウンルール 年。 {years}",
+    "cooldownNotice": "資本金が設定されると、資本金を延ばすことはできません。",
+    "insufficientFunds": "NEO による移転費用の不十分な現金。 {cost}",
+    "set": "資本金の設定"
+  },
+  "tabs": {
+    "kementerian": "営業部",
+    "keamanan": "セキュリティ",
+    "layanan": "サービス"
+  },
+  "level": "レベル {level} {max}",
+  "dailyCost": "{cost}",
+  "tooltips": {
+    "currentLevel": "現在のレベル",
+    "downgrade": "クリックして、 (ダウングレード) に降下します {level}",
+    "jump": "レベル {level} {cost}",
+    "negativeDaily": "日々の収入はマイナスになります。",
+    "insufficientCash": "{level} {cost}",
+    "unsupported": "このアップグレードは、現在の現金および毎日の収入によってサポートされていません"
+  },
+  "candidate": {
+    "select": "候補者の大臣を選択",
+    "upgradeNext": "候補のミニスターのアップグレードを選択 1 レベル: NEO {cost}",
+    "selectFor": "{name}",
+    "title": "大臣候補者",
+    "close": "候補者の大臣を閉じる",
+    "insufficientIncome": "国の日常ネットは十分ではありません。 この候補者は、ネットの NEO が必要です。 {cost}",
+    "active": "をアップグレードしました。 {tier} {effect}",
+    "tier": "大臣 {tier}",
+    "serving": "シェーク",
+    "recruitmentCost": "募集料金",
+    "replace": "大臣の置換",
+    "netInsufficient": "ネット・インフルエンザなし",
+    "hire": "リクルート大臣"
+  },
+  "guide": {
+    "title": "キャビネット協議会ガイド",
+    "description": "大臣配置と部門レベルの増加による状態の省力、セキュリティ、およびサービスの管理。 毎日の予算、ボーナスおよびサービスのためのキャビネットのアカウント。 レベルボックスの1つを押して、そのレベルに直接ジャンプすると、すべてのレベルから渡されたコストが加算されます。 ロードされたボックスを押して、レベルを下げ、毎日の運用コストを削減します。",
+    "understand": "了解"
+  },
+  "department": {
+    "info": "{name}",
+    "closeInfo": "詳細情報 {name}",
+    "levelInfo": "レベル情報",
+    "currentEffect": "現在の効果",
+    "nextLevel": "次のレベル",
+    "upgradeToLevel": "レベル へのアップグレード {level}",
+    "levelShortcut": "任意のレベルボックスを押して、そのレベルに直接移動します。",
+    "maxLevel": "最高レベル( {max}",
+    "effects": "ソリューション"
+  },
+  "confirm": {
+    "upgrade": "アップグレード",
+    "cancel": "キャンセル",
+    "costFromTo": "からのツイート {from} {to}",
+    "totalCost": "総費用:",
+    "currentTreasury": "現在の状態の現金:",
+    "treasuryAfterUpgrade": "現金アップグレード後:",
+    "levelTransition": "レベル {from} {to}",
+    "downgradeDescription": "日々の運用コストを削減します。 {from} {to}",
+    "dailyCostCurrent": "現在の毎日料金( レベル ): {level}",
+    "dailyCostNew": "毎日の料金(レベル ): {level}",
+    "downgrade": "レベルを下げる"
+  },
+  "common": {
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "active": "アクティブ"
+  },
+  "effects": {
+    "none": "特定の効果無し",
+    "level": "{value} {label}",
+    "trade": "セールスプライス + % 購入価格 - % {sell} {buy}"
+  },
+  "effectLabels": {
+    "infrastruktur": "ビルドスピード",
+    "pendidikan": "食品・天然資源の生産",
+    "sains": "研究時間(災害)",
+    "kesehatan": "パンデミック&エピデダによる死",
+    "olahraga": "イベントの強化の有効性",
+    "kehakiman": "犯罪レベル",
+    "pertahanan": "軍の力(土地/海/空気)",
+    "luar-negeri": "その他の国のアコードのオッズ",
+    "kebudayaan": "大統領格付け低下",
+    "pariwisata": "旅行サイトからの収入",
+    "lingkungan": "チャンスと影響 自然災害被害",
+    "perumahan": "収容容量",
+    "pembangunan": "ビルドスピード",
+    "perdagangan": "販売価格と購入価格",
+    "keuangan": "税制入学",
+    "polisi": "犯罪レベル",
+    "garda-nasional": "占領地におけるセパラティズム",
+    "komandan-angkatan-darat": "土地の力",
+    "komandan-armada": "シーフォース",
+    "layanan-darurat": "自然災害の死骸",
+    "bank-sentral": "ローンセキュアボーダー"
+  },
+  "departments": {
+    "infrastruktur": {
+      "name": "インフラ省",
+      "description": "道路、橋梁、および国家インフラプロジェクトの構築を管理します。",
+      "effects": [
+        "速度を造ります: レベルごとの+ 1%"
+      ]
+    },
+    "pendidikan": {
+      "name": "教育委員会",
+      "description": "カリキュラム、学校、食資源の生産性向上などを設定します。",
+      "effects": [
+        "食品および天然資源の生産を増加して下さい:レベルごとの+ 1%"
+      ]
+    },
+    "sains": {
+      "name": "科学・研究",
+      "description": "技術の研究開発、国民の革新および研究の時間の効率。",
+      "effects": [
+        "研究の速度/時間を減らして下さい:レベルごとの-1%"
+      ]
+    },
+    "kesehatan": {
+      "name": "保健省",
+      "description": "病院の管理、予防接種、および疫学の治療。",
+      "effects": [
+        "パンデミックとエピデミックによる死亡率の低下: -1%"
+      ]
+    },
+    "olahraga": {
+      "name": "スポーツ部",
+      "description": "国民のスポーツ施設を開発し、喜びの強化プログラムの効果の割合を高めて下さい。",
+      "effects": [
+        "でき事の強化 有効: レベルごとの+ 1%"
+      ]
+    },
+    "kehakiman": {
+      "name": "法務省",
+      "description": "法執行および州正義システムを維持して下さい。",
+      "effects": [
+        "犯罪レベル: -1%/レベル"
+      ]
+    },
+    "pertahanan": {
+      "name": "防衛部",
+      "description": "軍事力と国家防衛を設定します。",
+      "effects": [
+        "軍の力: レベル(土地/海/空気)ごとの+ 1%"
+      ]
+    },
+    "luar-negeri": {
+      "name": "外務省",
+      "description": "外交関係および州間協力をセットアップして下さい。",
+      "effects": [
+        "他国のアコードの増加:+ 1%/レベル"
+      ]
+    },
+    "kebudayaan": {
+      "name": "文化庁",
+      "description": "文化、国家アイデンティティ、リーダーシップの評判を維持します。",
+      "effects": [
+        "社長の評価を下げて下さい:レベルごとの-1%"
+      ]
+    },
+    "pariwisata": {
+      "name": "観光省",
+      "description": "観光部門を開発し、目的地を最適化します。",
+      "effects": [
+        "旅行場所の収入:+ 1レベルあたりの1%"
+      ]
+    },
+    "lingkungan": {
+      "name": "環境省",
+      "description": "水力学および地質学の危険で自然な持続可能性そして神秘を管理して下さい。",
+      "effects": [
+        "チャンスおよび事故の影響を減らして下さい:レベルごとの-1%"
+      ]
+    },
+    "perumahan": {
+      "name": "住宅省",
+      "description": "レジデンシーの調整と住宅容量の拡大",
+      "effects": [
+        "収容能力:+ 1%/レベル"
+      ]
+    },
+    "pembangunan": {
+      "name": "開発部",
+      "description": "大規模な国家開発プロジェクトとゾーニングのアレンジを監督する。",
+      "effects": [
+        "速度を造ります: レベルごとの+ 1%"
+      ]
+    },
+    "perdagangan": {
+      "name": "商務省",
+      "description": "輸出輸入政策と州間貿易関係を設定。",
+      "effects": [
+        "販売価格:+ 1%/レベル",
+        "購入価格: -1%/レベル"
+      ]
+    },
+    "keuangan": {
+      "name": "財務省",
+      "description": "国の予算・税金・会計方針の管理",
+      "effects": [
+        "税制優遇:+ 1%/レベル"
+      ]
+    },
+    "polisi": {
+      "name": "警察",
+      "description": "日常の公序良俗に反する。",
+      "effects": [
+        "犯罪レベル: -1%/レベル"
+      ]
+    },
+    "garda-nasional": {
+      "name": "国民の監視",
+      "description": "国内の安定性を維持し、占有区域の皮脂症を処理します。",
+      "effects": [
+        "占領地帯のセパラチズムを減らして下さい:-レベルごとの1%"
+      ]
+    },
+    "komandan-angkatan-darat": {
+      "name": "軍の司令官",
+      "description": "国の土地の防衛に軍事力をリード.",
+      "effects": [
+        "軍隊の軍の力: レベルごとの+ 1%"
+      ]
+    },
+    "komandan-armada": {
+      "name": "艦隊の司令官",
+      "description": "ネイビーを導き、国の水を守ります。",
+      "effects": [
+        "海軍軍部隊:+ 1%/レベル"
+      ]
+    },
+    "layanan-darurat": {
+      "name": "緊急サービス",
+      "description": "自然災害の迅速な対応と緩和に対処する。",
+      "effects": [
+        "自然災害の死亡数を削減: -1%/レベル"
+      ]
+    },
+    "bank-sentral": {
+      "name": "中央銀行",
+      "description": "金融政策、国債の能力、州債務の安全性制限の制御。",
+      "effects": [
+        "ローンの安全な限界を増加して下さい:レベルごとの+ 1%"
+      ]
+    }
+  }
+}

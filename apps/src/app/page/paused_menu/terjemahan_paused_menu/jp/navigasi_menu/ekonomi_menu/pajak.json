@@ -1,0 +1,40 @@
+{
+  "title": "税理士法人",
+  "infoButton": "税務方針情報",
+  "confirm": "確認",
+  "taxes": {
+    "policyTitle": "魚頭税政策",
+    "vat": "付加価値税(PPN)",
+    "corporate": "法人税",
+    "personalIncome": "プライベート所得税",
+    "excise": "カット",
+    "environmental": "環境税"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "オルデアル・クリスチャン・ボーナス: プライベート・税務受付 + % {percent}",
+    "buddhaEnvironmental": "仏ボーナス:環境税の受付+% {percent}",
+    "ministry": "ボーナス財務省:全税領収書 + % (+ NEO) {percent} {amount}",
+    "democracy": "民主主義ボーナス:すべての税領収書+ % {percent}",
+    "capitalism": "ボーナス資本主義:全税領収書 + % {percent}",
+    "liberalism": "ボーナスリベラリズム:すべての税領収書 + % {percent}",
+    "conservatism": "ボーナス・コンサベーティブ:全税レシート+ % {percent}",
+    "fiscalHarmony": "グローバル・フィジカル・ハーモナイゼーション・ボーナス:全税領収書 + % {percent}"
+  },
+  "summary": {
+    "totalRevenue": "総所得税",
+    "bonus": "+ ボーナス( %) = {percent}",
+    "populationImpact": "課税人口の影響: % / 月 {percent}"
+  },
+  "info": {
+    "title": "税務政策情報",
+    "description": "国税運賃を調整し、軍事支出と公共インフラを融資します。 慎重に、高い税金は、人々の抗議をトリガーすることができます!",
+    "satisfaction": "人民満足指数(税)"
+  },
+  "confirmation": {
+    "title": "税金の要求を確認する",
+    "changesApply": "税率の変更は、選択した時点で適用されます。 確認",
+    "noChanges": "運賃の変更はありません。 フォーラムダイアログに戻ります。",
+    "back": "戻る",
+    "yes": "はい、確認します。"
+  }
+}

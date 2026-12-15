@@ -1,0 +1,101 @@
+{
+  "menu": "メニュー",
+  "profile": "プロフィール",
+  "statusBar": {
+    "gems": "ジェム",
+    "kesejahteraan": "福祉",
+    "peringkat": "ランク",
+    "kepuasan": "満足度",
+    "kasNegara": "国庫",
+    "populasi": "人口",
+    "fpsMonitor": "FPSモニター"
+  },
+  "fpsDetails": {
+    "title": "地図パフォーマ 詳細",
+    "copyLog": "コピーログ",
+    "renderTime": "レンダリングの時間",
+    "longTasks": "JavaScript ロングタスク",
+    "cityLabels": "都市ラベル",
+    "filledPolygons": "塗りつぶされたポリゴン",
+    "zoomScale": "ズーム倍率",
+    "canvas": "キャンバス（高さ×幅）",
+    "cameraEvents": "カメライベント",
+    "perSecond": "1秒あたり"
+  },
+  "tooltips": {
+    "gems": "ジェムスストアを開くためにクリック",
+    "gemsTitle": "ジェム残高",
+    "gemsDesc": "ジェムストアでジェムを購入するにはクリックしてください。",
+    "kesejahteraan": "クリックして福祉の詳細を見る",
+    "peringkat": "クリックしてランクの詳細を見る",
+    "kepuasan": "クリックして満足度の詳細を見る",
+    "kasNegara": "クリックして国庫ストア（NEO）を開く",
+    "kasNegaraTitle": "国家予算",
+    "kasNegaraDesc": "NEOストアで国庫資金を追加するにはクリックしてください。",
+    "populasi": "クリックして人口詳細を見る",
+    "populationTitle": "人口の詳細",
+    "births": "出生",
+    "deaths": "死亡",
+    "netGrowth": "純増減",
+    "fps": "FPSモニターの詳細を開く"
+  },
+  "actions": {
+    "quickSave": "高速保存",
+    "restart": "リスタート",
+    "openMenu": "メニューを開く",
+    "zoom": "ズーム"
+  },
+  "navigation": {
+    "gameMenu": "ゲームメニュー",
+    "mainMenu": "メインメニューナビゲーション",
+    "subMenu": "サブメニューナビゲーション",
+    "mainMap": "主なシミュレーション",
+    "globalMap": "グローバルマップ",
+    "top": {
+      "groupLabel": "サイトマップ",
+      "map": "戦術マップ",
+      "diplomacy": "外交関係",
+      "focusHome": "自国への焦点とズーム"
+    },
+    "main": {
+      "kepuasan": "満足度",
+      "populasi": "人口",
+      "produksiKonsumsi": "生産及び消費",
+      "ekonomi": "経済産業",
+      "pembangunan": "開発",
+      "pertahanan": "防衛",
+      "geopolitik": "ジオポリティクス",
+      "sosialBudaya": "社会と文化",
+      "kementerian": "省庁"
+    },
+    "sub": {
+      "kepuasanStatistics": "満足度統計",
+      "increaseSatisfaction": "満足度を高める",
+      "populationSummary": "人口集計",
+      "trade": "貿易",
+      "tax": "税金",
+      "loans": "融資",
+      "income": "収入",
+      "purchasingPower": "購買力",
+      "economicSystem": "経済システム",
+      "production": "生産工程",
+      "publicFacilities": "公共の場所",
+      "housing": "住宅",
+      "nationalGrid": "全国送電網",
+      "foodIndustry": "食品産業",
+      "attackCountry": "他国を攻撃",
+      "intelligence": "諜報",
+      "capturedTerritory": "占領地",
+      "fleet": "艦隊",
+      "icbm": "インターコンチネンタル 弾道 ミサイル",
+      "un": "国連",
+      "embassy": "大使館",
+      "internationalOrganizations": "国際機関",
+      "relationLevel": "関係レベル",
+      "religion": "宗教",
+      "nationalIdeology": "国家イデオロギー",
+      "opennessDoctrine": "開放政策",
+      "ministry": "省庁"
+    }
+  }
+}
