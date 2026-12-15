@@ -1,0 +1,1335 @@
+{
+  "unavailable": "データが利用できない",
+  "city": "市",
+  "capital": "首都",
+  "annexedProvinceName": "州 {name}",
+  "originalTerritory": "元の領土: {country}",
+  "ideology": "イデオロギー",
+  "religion": "宗教",
+  "relation": "関係",
+  "tension": "緊張",
+  "demonstrationChance": "抗議 {value}%",
+  "rebellionChance": "反乱 {value}%",
+  "referendumPending": "{date}まで住民投票が進行中",
+  "referendumFailed": "国民投票結果の処理に失敗しました",
+  "tabs": {
+    "general": "一般情報",
+    "geopolitics": "地政学",
+    "military": "軍事作戦",
+    "constructionProgress": "建設の進捗状況"
+  },
+  "tensionLevels": {
+    "veryStable": "非常に安定しています",
+    "stable": "安定した",
+    "neutral": "中立",
+    "hot": "高い",
+    "veryHot": "非常に高い"
+  },
+  "actions": {
+    "embassyBuilding": "工事中",
+    "destroyEmbassy": "大使館を破壊する",
+    "buildEmbassy": "大使館を建てる",
+    "ratifying": "批准待ち",
+    "nonAggressionPact": "不可侵条約",
+    "endNonAggressionPact": "不可侵条約を破棄する",
+    "defenseAlliance": "防衛同盟",
+    "endDefenseAlliance": "防衛同盟を解消",
+    "trade": "貿易協定",
+    "endTrade": "貿易関係を終わらせる",
+    "researchContract": "研究契約",
+    "endResearchContract": "研究契約の終了",
+    "sendTroops": "軍隊を派遣する",
+    "callAlly": "同盟国に支援を要請",
+    "imposeSanction": "制裁を課す",
+    "removeSanction": "制裁の解除",
+    "giveTroops": "軍隊を提供する",
+    "giveGift": "ギフトを贈る",
+    "improveRelation": "関係を改善する",
+    "requestHelp": "援助を要請する",
+    "transferTerritory": "領土を譲渡",
+    "attack": "攻撃する",
+    "espionage": "スパイ活動",
+    "sabotage": "妨害行為",
+    "nuclearWar": "核戦争",
+    "coup": "クーデターを起こす",
+    "requestAttack": "攻撃を要求する",
+    "insult": "侮辱する"
+  },
+  "tooltips": {
+    "diplomacyBlocked": "二国間戦争や国連の通商禁止中は外交行動が阻止される。",
+    "tradeIdeologyRestricted": "貿易協定は共産主義者や社会主義者のイデオロギーには利用できません。",
+    "attackInProgress": "{country} への攻撃はすでに進行中です"
+  },
+  "common": {
+    "cancel": "キャンセル",
+    "confirm": "確認する",
+    "close": "閉じる"
+  },
+  "embassy": {
+    "otherContinent": "その他",
+    "buildTitle": "大使館の建設を確認する",
+    "buildConfirm": "大使館を建てる",
+    "insufficientBudget": "資金不足",
+    "buildPromptPrefix": "詳細情報 {country}",
+    "buildCostIn": "の建設費",
+    "is": "は",
+    "withBuildTime": "建設時間は",
+    "days": "日",
+    "currentBudget": "現在の国庫:",
+    "afterBuildBudget": "建設後の国庫残高：",
+    "destroyTitle": "大使館破壊の確認",
+    "destroyConfirm": "大使館を破壊する",
+    "destroyPrompt": "詳細情報 {country}",
+    "destroyPromptPrefix": "詳細情報 {country}",
+    "cannotUndo": "この操作は元に戻すことができません。",
+    "relationReqTitle": "大使館はまだ建てられない",
+    "understood": "了解",
+    "relationReqPrefix": "{country} との関係",
+    "relationReqMid": "以上である必要があります",
+    "relationReqSuffix": "と大使館を建設できます。現在の関係値："
+  },
+  "pact": {
+    "destroyTitle": "不可侵条約の終了を確認",
+    "destroyPromptPrefix": "{country}との不可侵条約を終了しますか？",
+    "destroyPromptSuffix": "この措置は外交関係に影響を与える可能性がある。",
+    "destroyConfirm": "協定の終了",
+    "buildTitle": "不可侵条約を確認する",
+    "buildPromptPrefix": "詳細情報 {country}",
+    "buildDescription": "この協定が受け入れられれば、両国が合意された期間は相互攻撃を控えることが確認されることになる。",
+    "buildConfirm": "協定を締結する"
+  },
+  "alliance": {
+    "buildTitle": "防衛同盟を確認する",
+    "buildPromptPrefix": "詳細情報 {country}",
+    "buildPromptSuffix": "受け入れられれば、両国は攻撃されたときに互いに助け合うことになる。",
+    "buildConfirm": "同盟を提案する",
+    "destroyTitle": "防衛同盟の終了を確認する",
+    "destroyPromptPrefix": "詳細情報 {country}",
+    "destroyPromptSuffix": "これは将来の軍事支援に影響を及ぼす可能性がある。",
+    "destroyConfirm": "同盟を終了する"
+  },
+  "trade": {
+    "buildTitle": "貿易協定の確認",
+    "buildPromptPrefix": "詳細情報 {country}",
+    "buildPromptSuffix": "受け入れられれば、両国間の貿易ルートが開かれることになる。",
+    "buildConfirm": "契約の確立",
+    "destroyTitle": "貿易関係の終了を確認する",
+    "destroyPromptPrefix": "詳細情報 {country}",
+    "destroyPromptSuffix": "「パートナー」メニューから再度確立できます。",
+    "destroyConfirm": "貿易関係を終わらせる"
+  },
+  "research": {
+    "destroyTitle": "研究契約の終了を確認する",
+    "destroyPromptPrefix": "詳細情報 {country}",
+    "destroyPromptSuffix": "契約終了により研究協力は終了となります。",
+    "destroyConfirm": "契約の終了",
+    "buildTitle": "研究契約の確認",
+    "buildPromptPrefix": "詳細情報 {country}",
+    "buildBonusDescription": "この協力により、すべての国内研究の期間がパートナー国ごとに {percent} 短縮されます。",
+    "buildConfirm": "契約開始"
+  },
+  "sendTroops": {
+    "title": "派遣部隊の確認",
+    "promptPrefix": "詳細情報 {country}",
+    "promptSuffix": "これは外交関係に影響を与え、軍事的対応を引き起こす可能性がある。",
+    "confirm": "軍隊を派遣する"
+  },
+  "callAlly": {
+    "title": "同盟者に電話をかけることを確認する",
+    "promptPrefix": "詳細情報 {country}",
+    "promptSuffix": "あなたの同盟国は軍事支援やその他の援助を送ることができます。",
+    "confirm": "味方に電話する"
+  },
+  "sanction": {
+    "title": "制裁の発動を確認する",
+    "promptPrefix": "詳細情報 {country}",
+    "promptMid": "制裁を課せばその国との外交関係は縮小する",
+    "currentNetBalance": "現在の正味国庫残高",
+    "impactPerSanction": "制裁ごとの影響",
+    "afterSanctionNetBalance": "制裁後の国庫純残高",
+    "confirm": "制裁を課す"
+  },
+  "province": {
+    "actionOptions": {
+      "beri_kemerdekaan": {
+        "label": "独立性を付与する",
+        "description": "併合を終了し、この領土を独立国として回復します。"
+      },
+      "tugaskan_misionaris": {
+        "label": "宣教師を割り当てる",
+        "description": "地域の多数派の宗教をあなたの国の宗教に合わせて変換します。国際的な宗教宣教の研究は成功の可能性を高めます。"
+      },
+      "wajibkan_pajak": {
+        "label": "課税の執行",
+        "description": "州予算に 3% を追加する税を課し、あなたの国のプラスの州純財政残高を 3% 増加させます。"
+      },
+      "kirim_bantuan": {
+        "label": "援助を送る",
+        "description": "州の生産部門から援助物資を選択してください。援助により地域の緊張度が最大25ポイント下がり、緊張度が0でも送ることができます。"
+      },
+      "tanamkan_ideologi": {
+        "label": "イデオロギーを促進する",
+        "description": "この州であなたの国のイデオロギーを宣伝してください。イデオロギー普及の研究は成功の可能性を高めます。"
+      },
+      "jarah_provinsi": {
+        "label": "戦利品の州",
+        "description": "{province} で資源抽出作戦を実施します。この襲撃は彼らの資産を没収し、地域の緊張を高めることになるだろう。"
+      },
+      "intimidasi": {
+        "label": "脅迫する",
+        "description": "{province}で脅迫作戦を実行する。これは不安を引き起こし、地域の緊張を急激に高めるでしょう。"
+      }
+    },
+    "liberateLabel": "国を解放する",
+    "liberateDescription": "国連占領を終わらせ、この国の主権を回復してください。",
+    "resultPrefix": "結果",
+    "succeeded": "成功しました",
+    "failed": "失敗した",
+    "succeededLower": "成功しました",
+    "failedLower": "失敗した",
+    "actionResultFor": "行動結果",
+    "actionResultSummary": "{country} に対する {action} の結果。",
+    "actionCompletionMessage": "{action}：{status}",
+    "for": "のために",
+    "successChance": "成功の可能性",
+    "validation": {
+      "missingReligion": "プレイヤーの国の宗教は利用できません。",
+      "religionUpdateUnavailable": "州の宗教データを更新できませんでした。",
+      "missingIdeology": "プレイヤーの国のイデオロギーは利用できません。",
+      "ideologyUpdateUnavailable": "州のイデオロギー データを更新できませんでした。",
+      "tensionUnavailable": "州の緊張データは入手できません。"
+    },
+    "ideologyResultTitle": "イデオロギー推進の成果",
+    "ideologyLabel": "イデオロギー",
+    "missionaryLabel": "宣教師",
+    "ideologyResultFor": "イデオロギー推進の結果",
+    "actionFailedProcess": "州のアクションを処理できませんでした。",
+    "sameReligion": "宗教はすでに一致しています",
+    "sameIdeology": "イデオロギーはすでに一致しています",
+    "taxEnforced": "課税の実施",
+    "sameReligionTitle": "この州はすでにあなたの国の宗教に従っています",
+    "sameIdeologyTitle": "この州はすでにあなたの国のイデオロギーに従っています",
+    "taxEnforcedTitle": "この州ではすでに課税が施行されている",
+    "confirmPrefix": "確認する",
+    "targetLabel": "ターゲット",
+    "aidTitle": "援助を選択してください",
+    "chooseAidItem": "援助アイテムを選択してください",
+    "production": "生産",
+    "chooseAidSector": "この州で利用可能な援助セクターを選択してください。",
+    "sendAid": "援助を送る"
+  },
+  "geopolitics": {
+    "requestHelpTitle": "援助要請の確認",
+    "requestHelpConfirm": "リクエスト",
+    "requestHelpPromptPrefix": "詳細情報 {country}",
+    "requestHelpPromptSuffix": "援助には、軍事的、経済的、または人道的支援が含まれる場合があります。",
+    "aidRequestInProgressTitle": "援助要請中",
+    "aidRequestInProgressMessage": "{country} への援助リクエストが処理されているか、援助はすでに出発しています。この国にさらにリクエストする前に、到着を待ってください。",
+    "aidRelationTooLowTitle": "関係は十分に高くありません",
+    "aidRelationTooLowMessage": "{country} との関係は現在、{relation}/100 です。援助を要請するには、関係者が少なくとも 41 歳に達している必要があります。",
+    "giveTerritoryTitle": "領土移転の確認",
+    "recipient": "受信者",
+    "noAnnexedTerritories": "併合領土なし",
+    "territoryTransferError": "領土を譲渡できませんでした。それがまだあなたの管理下にあることを確認してください。",
+    "give": "移行",
+    "improveRelationTitle": "外交関係の改善",
+    "targetCountry": "対象国",
+    "giveAidPrefix": "援助を提供する",
+    "to": "に",
+    "every10kNeo": "毎",
+    "level": "レベル",
+    "relationLower": "関係",
+    "yourNeoBudget": "NEO の予算",
+    "inputAidNominal": "援助額を入力(NEO)",
+    "inputAidPlaceholder": "NEO金額を入力(10,000単位)",
+    "quickPreset": "+{amount}",
+    "max": "最大",
+    "relationCalcTitle": "関係増加の計算",
+    "current": "現在",
+    "afterGiving": "贈った後",
+    "insufficientNeoBudget": "NEO の予算が不足しています",
+    "available": "利用可能",
+    "minAidWarning": "最低援助額は 1 関係レベルあたり 10,000 NEO です。",
+    "maxRelationReached": "この国との関係はすでに最大（100）に達しています。",
+    "improve": "改善する",
+    "giveGiftTitle": "商品ギフトを贈る",
+    "recipientCountry": "受取国",
+    "sendCommodityAidPrefix": "物資援助を送る",
+    "every10kValue": "相当するすべての場合",
+    "commodityValue": "商品価値",
+    "willIncrease": "増加します",
+    "relationLevel": "関係レベル",
+    "availableCommodityStock": "利用可能な商品在庫",
+    "unit": "単位",
+    "unitLower": "単位",
+    "selectCommodityProduct": "コモディティ製品を選択してください",
+    "commodityAmount": "商品数量（個）",
+    "insufficientCommodityStock": "商品の在庫が不足しています",
+    "giveGift": "ギフトを贈る",
+    "giveTroopsTitle": "軍隊への援助を提供する",
+    "ally": "アリー",
+    "militaryPower": "軍事力",
+    "you": "あなた",
+    "transferAid": "移転援助",
+    "army": "軍",
+    "navy": "海軍",
+    "airForce": "空軍",
+    "totalUnitsToSend": "送信する総ユニット数",
+    "processing": "処理...",
+    "resetAll": "すべてリセット",
+    "stock": "ストック",
+    "commodityGiftSummary": "{country} への商品の贈り物は、商品価値の {threshold} ごとに関係を 1 レベル増加させます。",
+    "estimatedDiplomaticValue": "推定外交価値 ({quantity} x {unitValue})",
+    "giftBelowThreshold": "現在の商品価値 ({value}) は、関係を 1 レベル増やすための最小値 {threshold} に達していません。",
+    "globalEffectAllCountries": "すべての国に対する世界的な影響:",
+    "relationIncreasePerCountry": "各国の +{levels} 関係レベル",
+    "relationAmountRemainder": "{amount} NEO は +{levels} レベルを提供します (残りの {remainder} NEO はカウントされません)。",
+    "improveRelationSummary": "{amount} NEO を {country} に与えると、関係レベルが +1 増加します。",
+    "transferSuccessToast": "{units} 部隊を {country} に転送することに成功しました。関係が +{bonus} 増加しました。",
+    "yourStock": "あなたの株式",
+    "currentAllyForces": "現在の同盟軍",
+    "remainingAllySlots": "{infrastructure} 味方の残り容量",
+    "slotsRemaining": "残り {count} スロット",
+    "usedCapacity": "使用済み",
+    "decreaseUnits": "{count} 個のユニットを削除します",
+    "increaseUnits": "{count} ユニットを追加",
+    "infrastructureFull": "{country} の {infrastructure} の容量がいっぱいです。同盟国は、新しいユニットを収容するために追加のインフラストラクチャを構築する必要があります。",
+    "relationTiers": {
+      "sangat_buruk": "非常に悪い",
+      "buruk": "貧しい",
+      "netral": "中立",
+      "baik": "良い",
+      "sangat_baik": "とても良い"
+    }
+  },
+  "military": {
+    "attackInProgressTitle": "攻撃中",
+    "attackInProgressPrefix": "あなたの国は対して軍事作戦を行っています",
+    "attackInProgressMid": "この作戦が完了するまでは、同じ国に対して二度目の攻撃を行うことはできません。",
+    "attackInProgressSub": "戦争の結果を待って、進行中の作戦を終了するための行動を選択してください。",
+    "attackBlockedTitle": "攻撃不可",
+    "selfAttackPrefix": "ターゲット",
+    "selfAttackSuffix": "あなた自身の国です。国は自国を攻撃することはできません。",
+    "pactAttackPrefix": "不可侵条約が発効している間は、{country} を攻撃することはできません。",
+    "pactAttackMid": "なぜなら、その国はまだ何かに縛られているからです。",
+    "pactAttackSuffix": "あなたの国と一緒に。",
+    "pactAttackNote": "攻撃を開始する前に、国の詳細メニューから不可侵条約を終了してください。",
+    "coupTitle": "クーデター未遂の確認",
+    "coupPromptPrefix": "～でクーデターを起こす",
+    "coupPromptSuffix": "これは政府の安定を脅かすリスクの高い秘密作戦です。",
+    "coupConfirm": "進む",
+    "coupSuccessChance": "成功のチャンス",
+    "coupFactorBase": "基本チャンス",
+    "coupFactorStability": "ターゲットの不安定性",
+    "coupFactorIntel": "インテリジェンスと研究",
+    "coupFactorMilitary": "軍事と防衛",
+    "coupFactorIdeology": "イデオロギーと外交の要素",
+    "coupRiskWarning": "* クーデターが失敗した場合、外交関係は急激に悪化し（-30）、目標は防諜を強化することになる。",
+    "attackMandateActiveTitle": "進行中の攻撃命令",
+    "attackMandatePrefix": "あなたは軍事命令を下しました",
+    "thisCountry": "この国",
+    "attackMandateSuffix": "軍事作戦を開始すること。現在、現場で作戦が進行中です。",
+    "estimatedArrival": "到着・作業完了予定時間",
+    "attackMandateNote": "この国は、進行中の軍事作戦が完了するか撤退するまで、新たな攻撃命令を受けることはできない。",
+    "insultTitle": "侮辱を確認する",
+    "insultPromptPrefix": "公の場で侮辱する",
+    "insultPromptSuffix": "この屈辱的な外交行為は国際関係を悪化させる可能性がある。",
+    "selectCountry": "国を選択してください",
+    "paymentAmount": "支払金額（NEO）",
+    "targetCity": "対象都市",
+    "noCityData": "この国では利用可能な都市データがありません",
+    "paymentChanceNote": "支払い金額に応じて確率が上がります。有効な最小値: 有意義な結果を得るには 20,000 NEO。",
+    "suggest": "提案する",
+    "requestAttackPromptPrefix": "それを要求してください",
+    "requestAttackPromptSuffix": "選択したターゲットに攻撃を開始します。リクエストに対して支払う金額を設定します。",
+    "requestAttackTitle": "軍事攻撃を要請する",
+    "militaryDiplomacyTarget": "軍事外交 - 対象: {country}",
+    "requestAttackPrompt": "{country} に、選択したターゲットへの攻撃を開始するようリクエストします。リクエストに対して支払う金額を設定します。",
+    "addOneThousand": "1,000を追加",
+    "insufficientPersonnel": "対応可能な担当者: {available}、ただし操作には {required} が必要です。",
+    "icbmFailureTitle": "ICBM発射失敗",
+    "icbmLaunchTitle": "ICBMミサイル攻撃開始",
+    "icbmCommandCenter": "核戦略司令センター",
+    "icbmFailureMessage": "攻撃を開始できませんでした。攻撃国とターゲットのデータが有効であり、異なるものであることを確認してください。",
+    "icbmLaunchMessage": "核を搭載した大陸間弾道ミサイル (ICBM) が {country} に向けて発射されました。 210カ国すべてが、この大量破壊兵器の使用に対して5ポイントの外交関係ペナルティを課している。"
+  },
+  "building": {
+    "tabs": {
+      "satisfaction": "国民の満足度",
+      "doctrine": "教義とオープンさ",
+      "electricity": "電力統計",
+      "tax": "税金",
+      "prices": "必需品の価格",
+      "economy": "経済政策と経済制度",
+      "subsidy": "補助金",
+      "construction": "工事",
+      "ariaLabel": "国の詳細カテゴリ"
+    },
+    "countryFallback": "国",
+    "subtabs": {
+      "militaryFacilities": "施設と軍事",
+      "foodProduction": "食料生産",
+      "housing": "ハウジング"
+    },
+    "hargaBarang": {
+      "title": "必需品の価格と手頃な価格",
+      "desc": "国内市場における生活必需品の価格の監視",
+      "foodSubsidyActive": "食料補助金が有効 (+5 ポイント)",
+      "average": "平均：",
+      "avgMarketPrice": "平均市場価格",
+      "basedOnCommodities": "{count} 個の主食商品に基づく",
+      "affordabilityStatus": "手頃な価格のステータス",
+      "consumerPurchasingPower": "消費者の購買力",
+      "priceSatisfactionIndex": "価格満足度指数",
+      "statusVeryAffordable": "非常に手頃な価格",
+      "statusModerate": "中程度 / 普通",
+      "statusHighInflation": "高いインフレ",
+      "statusCheap": "安い",
+      "statusFair": "公平",
+      "statusExpensive": "高い",
+      "statusLabel": "状態：",
+      "commodities": {
+        "harga_beras": "米",
+        "harga_daging_sapi": "牛肉",
+        "harga_ayam": "チキン",
+        "harga_minyak_goreng": "食用油",
+        "harga_gula": "グラニュー糖",
+        "harga_telur": "鶏の卵",
+        "harga_listrik": "電気料金",
+        "harga_air": "上水料金"
+      }
+    },
+    "subsidi": {
+      "title": "政府の補助金政策",
+      "desc": "社会的セーフティネット、必需品の価格介入、エネルギー、公的援助",
+      "totalBudgetBurden": "国家予算の総負担:",
+      "activePrograms": "アクティブなプログラム",
+      "open": "開ける",
+      "subsidiesActive": "{count} 件のアクティブな補助金プログラムが購買力を保護します",
+      "dailyBudgetCost": "日次財務コスト",
+      "dailyBudgetExpense": "1日あたりの国家予算支出",
+      "publicSatisfactionBonus": "一般満足度ボーナス",
+      "positiveImpact": "世間の承認にプラスの影響を与える",
+      "searchPlaceholder": "補助金制度を検索...",
+      "all": "全て",
+      "active": "アクティブ",
+      "inactive": "非アクティブ",
+      "costAllocation": "コスト配分:",
+      "perDay": "ネオ/日",
+      "points": "ポイント"
+    },
+    "sistemEkonomi": {
+      "title": "経済システムと政策のスペクトル",
+      "desc": "自由市場への国家介入と構造政策のバランス",
+      "spectrumPosition": "スペクトル位置:",
+      "categoryCentralized": "集中化",
+      "categoryFreeMarket": "フリーマーケット",
+      "categoryMixed": "混合",
+      "labelCommand": "指示",
+      "labelMixed": "混合",
+      "labelFreeMarket": "フリーマーケット",
+      "economicGrowth": "経済成長",
+      "inflation": "インフレーション",
+      "workerSatisfaction": "従業員の満足度",
+      "investorSatisfaction": "投資家の満足度",
+      "structuralPoliciesTitle": "構造経済政策（7つの政策）",
+      "nationalizationTitle": "戦略的部門の管理と国有化",
+      "stateShare": "状態: {percent}%"
+    },
+    "pajak": {
+      "title": "財政税の構造",
+      "desc": "5つの国内税法からの国庫への収入率",
+      "totalRevenue": "総収益:",
+      "perDaySuffix": "ネオ/日",
+      "avgTaxRate": "平均税率",
+      "fiscalBurden5Sectors": "5つのセクターにわたる財政負担の合計",
+      "estDailyCash": "推定日次財務額",
+      "nationalBudgetIncome": "国家予算収入",
+      "taxSatisfactionIndex": "納税満足度指数",
+      "rateRangeLimit": "レート範囲: {min}% - {max}% (標準 {base}%)",
+      "estimatedRevenue": "推定収益:",
+      "taxes": {
+        "income_tax": "所得税",
+        "corporate_tax": "法人税",
+        "vat": "付加価値税 (VAT)",
+        "cigarette_tax": "タバコと贅沢品の消費税",
+        "environment_tax": "炭素税・環境税"
+      }
+    },
+    "doktrin": {
+      "badge": "国家主義と公開性",
+      "regimes": {
+        "autarki": {
+          "label": "完全に孤立した状態（アウタルキー）",
+          "badge": "アウトタルキックな権威主義者",
+          "desc": "この国は外部世界との関係を遮断し、報道、宗教、デモ、インターネット、貿易を厳しく管理している。"
+        },
+        "proteksionis": {
+          "label": "保護主義と制限国家",
+          "badge": "限定的な保護主義",
+          "desc": "政府は移民の流れを制限し、公共メディアを審査し、デモや団体の許可を厳格化している。"
+        },
+        "moderat": {
+          "label": "中程度および混合状態",
+          "badge": "中程度の混合",
+          "desc": "市民の自由、法に基づく公の秩序、国際経済関係への開放性のバランスをとります。"
+        },
+        "terbuka": {
+          "label": "オープンで民主的な国家",
+          "badge": "開かれた民主主義",
+          "desc": "報道と宗教の自由が保証され、国境は開かれ、インターネットは無料で、政府の透明性は高い。"
+        },
+        "globalis": {
+          "label": "完全にオープンでグローバル化された状態",
+          "badge": "完全にリベラルなグローバリスト",
+          "desc": "報道の自由、開かれた国境、無制限のインターネット、包括的な世界市場の統合が完全に保証されます。"
+        }
+      },
+      "indexTitle": "開放性指数",
+      "categories": {
+        "all": "すべてのインジケーター (9)",
+        "civil": "市民の自由と人権 (4)",
+        "media": "メディアと情報 (2)",
+        "global": "国境と地政学 (3)"
+      },
+      "categoryTags": {
+        "civil": "市民の自由と人権",
+        "media": "メディアとデジタル",
+        "global": "地政学と国境"
+      },
+      "regulationStatus": "規制状況",
+      "statusOpenFree": "オープン&無料",
+      "statusModerate": "バランスの取れた中程度",
+      "statusRestricted": "規制された",
+      "indicators": {
+        "speechScore": {
+          "name": "意見と表現の自由",
+          "desc": "批判、言論の自由、世論の法的保護",
+          "lowLabel": "厳格な検閲（権威主義的）",
+          "highLabel": "完全に無料 (民主的)"
+        },
+        "religionScore": {
+          "name": "宗教的寛容と自由",
+          "desc": "礼拝の自由と少数派の宗教と信念に対する平等な権利の保証",
+          "lowLabel": "義務付けられた国家宗教",
+          "highLabel": "オープンな多元主義と世俗主義"
+        },
+        "demoScore": {
+          "name": "デモを行って組織する権利",
+          "desc": "平和的な抗議活動の開催、労働組合や地域組織の結成の許可",
+          "lowLabel": "全面禁止",
+          "highLabel": "憲法で保護されている"
+        },
+        "transparencyScore": {
+          "name": "公共の透明性と説明責任",
+          "desc": "国家予算、公共政策文書、役人の資産監査の公開",
+          "lowLabel": "絶対的な国家機密",
+          "highLabel": "オープン政府データ"
+        },
+        "mediaScore": {
+          "name": "報道と放送の自由",
+          "desc": "一方的な検閲のないジャーナリスト、テレビ局、印刷メディアの独立性",
+          "lowLabel": "国営メディアの独占",
+          "highLabel": "無料の独立系報道機関"
+        },
+        "internetScore": {
+          "name": "インターネットとデジタルのオープン性",
+          "desc": "恣意的なブロックのないインターネット アクセスとデジタル プラットフォームの自由",
+          "lowLabel": "閉鎖型イントラネット (ファイアウォール)",
+          "highLabel": "オープンで中立的なインターネット"
+        },
+        "borderScore": {
+          "name": "移民と国境に関するポリシー",
+          "desc": "外国人や観光客の入国のしやすさと観光ビザの取得可能性",
+          "lowLabel": "厳格に閉鎖された国境",
+          "highLabel": "世界のビザなし旅行"
+        },
+        "tradeScore": {
+          "name": "外国貿易の開放性",
+          "desc": "輸入関税が低く、製品の輸出が容易で、世界的な投資を歓迎する環境",
+          "lowLabel": "アウトタルキックな保護主義",
+          "highLabel": "多国間自由貿易"
+        },
+        "diplomacyScore": {
+          "name": "外交と国際協力",
+          "desc": "国際機関、平和協定、世界条約への積極的な参加",
+          "lowLabel": "独立した孤立主義",
+          "highLabel": "アクティブなグローバル統合"
+        }
+      }
+    },
+    "hunian": {
+      "badge": "住宅・住宅インフラ部門",
+      "title": "国民住宅",
+      "desc": "人口全体の住宅ニーズを満たすために、補助金付きの住宅ユニット、高層アパート、大邸宅コミュニティの利用可能性を監視します。",
+      "housingCapacity": "収容能力",
+      "people": "人々",
+      "unit": "単位",
+      "perUnit": "人/ユニット",
+      "surplus": "余剰: +{count} 人",
+      "deficit": "赤字: {count} 人",
+      "searchPlaceholder": "住宅タイプを検索...",
+      "all": "すべての住宅",
+      "portion": "{percent}% シェア",
+      "buildingCount": "建物数",
+      "capacityPerUnit": "容量・単位",
+      "totalCapacity": "総容量",
+      "availabilityStatus": "可用性ステータス",
+      "statusActive": "利用可能",
+      "statusUnbuilt": "構築されていません",
+      "items": {
+        "rumah_subsidi": {
+          "label": "住宅補助",
+          "categoryLabel": "手頃な価格の住宅",
+          "desc": "低所得者向け戸建住宅の助成",
+          "detailDesc": "すべての家族がまともな住宅を持てるように、政府が価格優遇措置と利子補助金を提供します。"
+        },
+        "apartemen": {
+          "label": "高層マンション",
+          "categoryLabel": "縦型ハウジング",
+          "desc": "密集市街地における複合高層集合住宅",
+          "detailDesc": "都市の土地効率を最大化し、多くの人口を収容するための高層マンションの建設。"
+        },
+        "mansion": {
+          "label": "マンションと高級住宅",
+          "categoryLabel": "プレミアムハウジング",
+          "desc": "アッパーミドルクラスのための高級住宅コミュニティ",
+          "detailDesc": "プライベートガーデンと高級アメニティを備えた、高所得層向けの広々とした住宅。"
+        }
+      }
+    },
+    "kelistrikan": {
+      "title": "全国送電網統計",
+      "desc": "各国部門にわたる発電容量と消費量のバランス",
+      "production": "生産：",
+      "load": "負荷：",
+      "totalSupply": "総電源供給量",
+      "plantVarietyCount": "{count} 種類の発電所から",
+      "estimatedConsumption": "推定消費量",
+      "viewDetails": "詳細を見る",
+      "estimatedConsumptionDescription": "民間、産業、住宅、軍事部門からの負荷の合計",
+      "satisfactionTitle": "国民満足度指数（電力部門）",
+      "satisfactionDesc": "公共施設、住宅、国内産業への電力供給の可能性",
+      "activeUnits": "{count} アクティブユニット",
+      "operatingAtCapacity": "発電所は設備容量で稼働",
+      "totalNationalLoad": "総消費負荷",
+      "servedPopulation": "サービス対象人口: ~{population} 百万人",
+      "electricityBalance": "電力バランス",
+      "surplusCapacity": "安全な余剰電力",
+      "deficitRisk": "赤字・停電リスク",
+      "surplusNote": "電力の蓄えは需要を満たすのに十分である",
+      "deficitNote": "需要が発電能力を超えている",
+      "electricitySatisfaction": "電気の満足度",
+      "publicAccessLevel": "電力の信頼性と公共アクセス",
+      "consumptionBreakdown": "国家部門の消費内訳",
+      "sectorHousing": "住宅・住宅部門",
+      "sectorHousingDesc": "住宅、アパート、マンションの補助",
+      "sectorPublic": "公共の場所とサービス",
+      "sectorPublicDesc": "学校、病院、オフィス、エンターテイメント",
+      "sectorProduction": "工場と生産センター",
+      "sectorProductionDesc": "製造工場、鉱山、加工",
+      "sectorMilitary": "軍事インフラと基地",
+      "sectorMilitaryDesc": "兵舎、格納庫、海軍および空軍基地",
+      "detailLoadAnalysis": "詳細な消費負荷分析",
+      "activePowerPlants": "稼働中の発電所 ({count} 施設)",
+      "unitProductionLabel": "{prod} MW / ユニット",
+      "unitsActiveCount": "{count} アクティブユニット",
+      "fuelShortageWarning": "燃料不足"
+    },
+    "spektrumKepuasan": {
+      "title": "国民の満足度のスペクトル",
+      "desc": "すべての重要な国家部門にわたる全体的な国民の承認と満足度の指標",
+      "socialStatus": "社会的地位:",
+      "statusVeryStable": "非常に安定しています",
+      "statusStable": "かなり安定",
+      "statusCritical": "危機的/不安",
+      "publicApproval": "公的承認",
+      "publicApprovalDesc": "リーダーシップのパフォーマンスと政府サービスに対する国民の感情を集約する",
+      "stable": "安定した",
+      "highestSector": "最上位セクター",
+      "lowestSector": "改善が必要",
+      "mainSectors": "主要分野",
+      "spectrumLegend": "満足度の範囲:",
+      "severity": {
+        "critical": "致命的",
+        "high": "高い",
+        "medium": "中くらい"
+      },
+      "alertReasons": {
+        "taxBurden": "税率は国民と企業にとって負担が大きすぎます (スコア: {score}%)。",
+        "foodPrice": "必需品は手頃な価格ではありません (スコア: {score}%)。",
+        "foodScore": "食料生産スコアが低下しました (スコア: {score}%)。",
+        "electricityScore": "発電は消費需要を満たせません (スコア: {score}%)。",
+        "housingCapacity": "住宅の収容能力は全人口を収容することができません (スコア: {score}%)。",
+        "publicFacilities": "公共施設はまだ人口のニーズを満たしていません (スコア: {score}%)。",
+        "opennessIndex": "教義と公開性の指数は低いです (スコア: {score}%)。",
+        "economicPolicy": "経済政策は国民の好みに応じてバランスが取れていません (スコア: {score}%)。",
+        "subsidyAllocation": "補助金の割り当ては国民を保護するには不十分です (スコア: {score}%)。",
+        "powerProductionVsDemand": "生産量: {production} MW 対 消費量: {consumption} MW ({ratio}%、安全しきい値: {threshold}%)。",
+        "fuelShortage": "発電所の燃料不足: {materials}",
+        "foodResourceMismatch": "プロダクションがリソース フラグと一致しません: {items}",
+        "foodBelowSafetyThreshold": "食品は安全しきい値 {threshold}% を下回っています: {items}",
+        "constructionMaterialShortage": "{building} の建設のための {materials} が不足しています。",
+        "subsidyBudgetDeficit": "国家予算は赤字です（{budget}）。補助金の合計コストが高すぎます ({subsidyCost} 百万/日)",
+        "legacy": "このアラートの詳細はレガシー データからのものであり、まだ翻訳されていません。"
+      },
+      "grades": {
+        "veryPoor": "非常に悪い",
+        "poor": "貧しい",
+        "neutral": "中立",
+        "good": "良い",
+        "veryGood": "とても良い"
+      },
+      "sectors": {
+        "pajak": {
+          "name": "税金",
+          "desc": "国民と企業にとって手頃な税負担"
+        },
+        "harga": {
+          "name": "必需品の価格",
+          "desc": "毎日必要な8つの主食を安定してお手頃価格で提供"
+        },
+        "pangan": {
+          "name": "食糧生産",
+          "desc": "農畜水産物及び加工食品の生産高の適正化"
+        },
+        "listrik": {
+          "name": "電力生産",
+          "desc": "ピーク消費負荷に対する発電能力の信頼性"
+        },
+        "hunian": {
+          "name": "住宅",
+          "desc": "すべての住民が補助金付きの住宅、アパート、住宅を利用できるようにする"
+        },
+        "layananPublik": {
+          "name": "公共サービスと場所",
+          "desc": "教育、医療、法律、公共娯楽施設へのアクセス"
+        },
+        "keterbukaan": {
+          "name": "教義とオープンネス",
+          "desc": "表現と報道の自由、宗教的寛容、政府の透明性"
+        },
+        "sistem_ekonomi": {
+          "name": "経済政策と経済制度",
+          "desc": "自由市場規制、労働者保護、投資のバランス"
+        },
+        "subsidi": {
+          "name": "補助金の配分と政策",
+          "desc": "社会的保護、食糧援助、エネルギー料金、セーフティネットの適用範囲"
+        }
+      }
+    },
+    "produksiPangan": {
+      "badge": "統合された国家食料部門",
+      "title": "食料生産能力",
+      "desc": "農産物生産量、家畜センター、捕獲および養殖漁業、国内の食品加工産業を監視します。",
+      "totalCapacity": "総設​​置容量",
+      "unitFacility": "ユニット・設備",
+      "facilitiesActive": "稼働中の設備",
+      "allSubsectors": "すべてのサブセクター ({count})",
+      "searchPlaceholder": "食品を検索...",
+      "activeFacilitiesCount": "{count} 件のアクティブな施設",
+      "totalProductionUnits": "合計 {count} 個の食品生産施設",
+      "statusActive": "アクティブ",
+      "statusUnbuilt": "構築されていません",
+      "unit": "単位",
+      "unitSuffixes": {
+        "livestock": "畜産場",
+        "field": "フィールド",
+        "farm": "プランテーション",
+        "fleet": "艦隊",
+        "pond": "養魚場",
+        "factory": "工場"
+      },
+      "subcategories": {
+        "peternakan": {
+          "title": "家畜",
+          "desc": "反芻動物と家禽の国立繁殖センター"
+        },
+        "agrikultur": {
+          "title": "農業",
+          "desc": "主食用作物畑、二次作物、プランテーション"
+        },
+        "perikanan": {
+          "title": "水産",
+          "desc": "海水および淡水の養殖センター"
+        },
+        "olahan_pangan": {
+          "title": "食品加工",
+          "desc": "生の食品をすぐに食べられる主食に加工する工場"
+        }
+      }
+    },
+    "pembangunanSipilMiliter": {
+      "tabCivil": "民間施設",
+      "categoryTitle": "セクターのカテゴリー",
+      "tabMilitary": "軍事とインフラストラクチャー",
+      "searchPlaceholder": "建設アイテムを検索...",
+      "civilianCategories": "民間人のカテゴリー",
+      "activeFleetUnits": "アクティブな艦隊ユニット ({count} 個のユニット タイプ)",
+      "militaryInfraBases": "軍事インフラと基地 ({count} 施設)",
+      "basesSuffix": "拠点",
+      "underConstruction": "建設中 · {date} が完了",
+      "underConstructionDays": "· {days} 日",
+      "inProduction": "運用中 · {date} が完了",
+      "inProductionCount": "+{count} 個が実稼働中",
+      "inConstructionCount": "+{count} 個が建設中",
+      "infantryCapacity": "兵力 / 収容力",
+      "infantryUnitLabel": "兵力 / 収容力",
+      "unit": "単位",
+      "catalog": {
+        "civilCategories": {
+          "kelistrikan_infra": {
+            "title": "電気（発電所）",
+            "description": "国家の発電網インフラ"
+          },
+          "mineral_energi": {
+            "title": "ミネラルとエネルギー",
+            "description": "重要なエネルギー鉱物の鉱山、掘削、採掘"
+          },
+          "manufaktur": {
+            "title": "製造業",
+            "description": "製鉄所、半導体、機械、基礎素材工場"
+          },
+          "peternakan": {
+            "title": "家畜",
+            "description": "反芻動物と家禽の国立繁殖センター"
+          },
+          "agrikultur": {
+            "title": "農業",
+            "description": "食料プランテーション、園芸、プランテーション商品"
+          },
+          "perikanan": {
+            "title": "水産",
+            "description": "海洋および淡水資源の養殖と収穫のためのセンター"
+          },
+          "olahan_pangan": {
+            "title": "食品加工",
+            "description": "生の食品をすぐに食べられる商品に加工する工場"
+          },
+          "infrastruktur": {
+            "title": "インフラストラクチャー",
+            "description": "大量輸送・陸海空物流ネットワーク（8施設タイプ）"
+          },
+          "pendidikan": {
+            "title": "教育",
+            "description": "教育機関・イノベーション研究センター（10施設タイプ）"
+          },
+          "kesehatan": {
+            "title": "健康管理",
+            "description": "医療サービスセンターと診断施設（3施設タイプ）"
+          },
+          "penegakan_hukum": {
+            "title": "法執行機関",
+            "description": "裁判所、警察、法的保護（5施設タイプ）"
+          },
+          "olahraga_hiburan": {
+            "title": "スポーツ&エンターテイメント",
+            "description": "競技会場、レクリエーションセンター、芸術文化施設（10施設タイプ）"
+          },
+          "komersial": {
+            "title": "コマーシャル",
+            "description": "複合商業施設とホテル（3施設タイプ）"
+          },
+          "perumahan": {
+            "title": "ハウジング",
+            "description": "住宅地、高層マンション、高級住宅"
+          }
+        },
+        "civilItems": {
+          "pembangkit_listrik_tenaga_nuklir": {
+            "label": "原子力発電所 (NPP)",
+            "unitSuffix": "単位"
+          },
+          "pembangkit_listrik_tenaga_air": {
+            "label": "水力発電所",
+            "unitSuffix": "単位"
+          },
+          "pembangkit_listrik_tenaga_surya": {
+            "label": "太陽光発電所",
+            "unitSuffix": "単位"
+          },
+          "pembangkit_listrik_tenaga_uap": {
+            "label": "蒸気発電所",
+            "unitSuffix": "単位"
+          },
+          "pembangkit_listrik_tenaga_gas": {
+            "label": "ガス発電所",
+            "unitSuffix": "単位"
+          },
+          "pembangkit_listrik_tenaga_angin": {
+            "label": "風力発電所",
+            "unitSuffix": "単位"
+          },
+          "pembangkit_listrik_tenaga_panas_bumi": {
+            "label": "地熱発電所",
+            "unitSuffix": "単位"
+          },
+          "pembangkit_listrik_tenaga_hidrogen": {
+            "label": "水素発電所",
+            "unitSuffix": "単位"
+          },
+          "pembangkit_listrik_tenaga_gelombang_laut": {
+            "label": "波力発電所",
+            "unitSuffix": "単位"
+          },
+          "pembangkit_listrik_tenaga_fusi_nuklir": {
+            "label": "核融合発電所",
+            "unitSuffix": "単位"
+          },
+          "emas": {
+            "label": "金鉱山",
+            "unitSuffix": "単位"
+          },
+          "uranium": {
+            "label": "ウラン鉱山",
+            "unitSuffix": "単位"
+          },
+          "batu_bara": {
+            "label": "炭鉱",
+            "unitSuffix": "単位"
+          },
+          "minyak_bumi": {
+            "label": "製油所",
+            "unitSuffix": "単位"
+          },
+          "gas_alam": {
+            "label": "天然ガス精製所",
+            "unitSuffix": "単位"
+          },
+          "garam": {
+            "label": "岩塩坑",
+            "unitSuffix": "単位"
+          },
+          "litium": {
+            "label": "リチウム鉱山",
+            "unitSuffix": "単位"
+          },
+          "logam_tanah_jarang": {
+            "label": "レアアースメタル",
+            "unitSuffix": "単位"
+          },
+          "bijih_besi": {
+            "label": "鉄鉱石鉱山",
+            "unitSuffix": "単位"
+          },
+          "pabrik_semikonduktor": {
+            "label": "半導体工場",
+            "unitSuffix": "単位"
+          },
+          "pabrik_mesin": {
+            "label": "機械工場",
+            "unitSuffix": "単位"
+          },
+          "pabrik_besi": {
+            "label": "鉄鋼・製鉄工場",
+            "unitSuffix": "単位"
+          },
+          "semen_beton": {
+            "label": "セメント・コンクリート工場",
+            "unitSuffix": "単位"
+          },
+          "kayu": {
+            "label": "木材産業",
+            "unitSuffix": "単位"
+          },
+          "ayam_unggas": {
+            "label": "養鶏場",
+            "unitSuffix": "単位"
+          },
+          "sapi_perah": {
+            "label": "乳牛牧場",
+            "unitSuffix": "単位"
+          },
+          "sapi_potong": {
+            "label": "肉牛牧場",
+            "unitSuffix": "単位"
+          },
+          "domba_kambing": {
+            "label": "羊とヤギの牧場",
+            "unitSuffix": "単位"
+          },
+          "padi": {
+            "label": "田んぼ",
+            "unitSuffix": "単位"
+          },
+          "gandum": {
+            "label": "麦畑",
+            "unitSuffix": "単位"
+          },
+          "jagung": {
+            "label": "トウモロコシ畑",
+            "unitSuffix": "単位"
+          },
+          "sayur": {
+            "label": "菜園",
+            "unitSuffix": "単位"
+          },
+          "umbi": {
+            "label": "根菜園",
+            "unitSuffix": "単位"
+          },
+          "kedelai": {
+            "label": "大豆畑",
+            "unitSuffix": "単位"
+          },
+          "kelapa_sawit": {
+            "label": "パーム油プランテーション",
+            "unitSuffix": "単位"
+          },
+          "kopi": {
+            "label": "コーヒー農園",
+            "unitSuffix": "単位"
+          },
+          "teh": {
+            "label": "茶畑",
+            "unitSuffix": "単位"
+          },
+          "kakao": {
+            "label": "カカオ農園",
+            "unitSuffix": "単位"
+          },
+          "tebu": {
+            "label": "サトウキビ農園",
+            "unitSuffix": "単位"
+          },
+          "karet": {
+            "label": "ゴム農園",
+            "unitSuffix": "単位"
+          },
+          "ikan": {
+            "label": "海上漁業船団",
+            "unitSuffix": "単位"
+          },
+          "udang": {
+            "label": "シュリンプファーム",
+            "unitSuffix": "単位"
+          },
+          "mutiara": {
+            "label": "真珠養殖場",
+            "unitSuffix": "単位"
+          },
+          "beras": {
+            "label": "米加工工場",
+            "unitSuffix": "単位"
+          },
+          "gula": {
+            "label": "製糖工場",
+            "unitSuffix": "単位"
+          },
+          "roti": {
+            "label": "ベーカリー",
+            "unitSuffix": "単位"
+          },
+          "mie_instan": {
+            "label": "即席麺工場",
+            "unitSuffix": "単位"
+          },
+          "minyak_goreng": {
+            "label": "食用油工場",
+            "unitSuffix": "単位"
+          },
+          "susu": {
+            "label": "乳製品加工工場",
+            "unitSuffix": "単位"
+          },
+          "pengolahan_daging": {
+            "label": "食肉加工工場",
+            "unitSuffix": "単位"
+          },
+          "air_mineral": {
+            "label": "ミネラルウォーター工場",
+            "unitSuffix": "単位"
+          },
+          "jalur_sepeda": {
+            "label": "自転車専用車線",
+            "unitSuffix": "設備"
+          },
+          "jalan_raya": {
+            "label": "国道",
+            "unitSuffix": "設備"
+          },
+          "terminal_bus": {
+            "label": "バスターミナル",
+            "unitSuffix": "設備"
+          },
+          "stasiun_kereta_api": {
+            "label": "鉄道駅",
+            "unitSuffix": "設備"
+          },
+          "kereta_bawah_tanah": {
+            "label": "地下鉄（MRT）",
+            "unitSuffix": "設備"
+          },
+          "pelabuhan": {
+            "label": "国際港",
+            "unitSuffix": "設備"
+          },
+          "bandara": {
+            "label": "国際空港",
+            "unitSuffix": "設備"
+          },
+          "helipad": {
+            "label": "戦術ヘリポート",
+            "unitSuffix": "設備"
+          },
+          "prasekolah": {
+            "label": "幼稚園",
+            "unitSuffix": "建物"
+          },
+          "dasar": {
+            "label": "小学校",
+            "unitSuffix": "建物"
+          },
+          "menengah": {
+            "label": "中学校",
+            "unitSuffix": "建物"
+          },
+          "lanjutan": {
+            "label": "高校",
+            "unitSuffix": "建物"
+          },
+          "universitas": {
+            "label": "大学",
+            "unitSuffix": "キャンパス"
+          },
+          "lembaga_pendidikan": {
+            "label": "専門学校",
+            "unitSuffix": "建物"
+          },
+          "laboratorium": {
+            "label": "科学実験室",
+            "unitSuffix": "設備"
+          },
+          "observatorium": {
+            "label": "天文台",
+            "unitSuffix": "設備"
+          },
+          "pusat_penelitian": {
+            "label": "国立研究センター",
+            "unitSuffix": "設備"
+          },
+          "pusat_pengembangan": {
+            "label": "研究開発センター",
+            "unitSuffix": "設備"
+          },
+          "rumah_sakit_besar": {
+            "label": "大病院",
+            "unitSuffix": "建物"
+          },
+          "rumah_sakit_kecil": {
+            "label": "地域の病院・診療所",
+            "unitSuffix": "建物"
+          },
+          "pusat_diagnostik": {
+            "label": "医療診断センター",
+            "unitSuffix": "設備"
+          },
+          "pusat_bantuan_hukum": {
+            "label": "法律扶助センター",
+            "unitSuffix": "オフィス"
+          },
+          "pengadilan": {
+            "label": "裁判所",
+            "unitSuffix": "オフィス"
+          },
+          "kejaksaan": {
+            "label": "検察庁",
+            "unitSuffix": "オフィス"
+          },
+          "pos_polisi": {
+            "label": "警察署と本部",
+            "unitSuffix": "駅"
+          },
+          "akademi_polisi": {
+            "label": "警察学校",
+            "unitSuffix": "キャンパス"
+          },
+          "kolam_renang": {
+            "label": "アクアティック センター",
+            "unitSuffix": "コンプレックス"
+          },
+          "sirkuit_balap": {
+            "label": "国際競馬場",
+            "unitSuffix": "回路"
+          },
+          "stadion": {
+            "label": "スポーツスタジアム",
+            "unitSuffix": "スタジアム"
+          },
+          "stadion_internasional": {
+            "label": "国際競技場",
+            "unitSuffix": "スタジアム"
+          },
+          "gym": {
+            "label": "フィットネスセンター / ジム",
+            "unitSuffix": "センター"
+          },
+          "golf": {
+            "label": "高級ゴルフコース",
+            "unitSuffix": "コース"
+          },
+          "esports": {
+            "label": "Eスポーツアリーナ",
+            "unitSuffix": "アリーナ"
+          },
+          "gokart": {
+            "label": "ゴーカートトラック",
+            "unitSuffix": "アリーナ"
+          },
+          "bioskop": {
+            "label": "現代映画",
+            "unitSuffix": "建物"
+          },
+          "teater": {
+            "label": "シアター & アート センター",
+            "unitSuffix": "建物"
+          },
+          "mall": {
+            "label": "ショッピングモール",
+            "unitSuffix": "モール"
+          },
+          "hotel": {
+            "label": "コマーシャル ホテル & リゾート",
+            "unitSuffix": "ホテル"
+          },
+          "pusat_grosir_tekstil": {
+            "label": "繊維卸売センター",
+            "unitSuffix": "コンプレックス"
+          },
+          "rumah_subsidi": {
+            "label": "住宅補助",
+            "unitSuffix": "単位",
+            "defaultUnit": "定員：5名/台"
+          },
+          "apartemen": {
+            "label": "高層マンション",
+            "unitSuffix": "建物",
+            "defaultUnit": "収容人数：6,000名/タワー"
+          },
+          "mansion": {
+            "label": "高級マンションコミュニティ",
+            "unitSuffix": "単位",
+            "defaultUnit": "定員：10名/棟"
+          }
+        },
+        "militaryUnits": {
+          "barak": {
+            "label": "歩兵部隊",
+            "unitLabel": "兵力 / 収容力"
+          },
+          "tank_tempur_utama": {
+            "label": "主力戦車",
+            "unitLabel": "単位"
+          },
+          "apc_ifv": {
+            "label": "装甲兵員輸送車および歩兵戦闘車",
+            "unitLabel": "単位"
+          },
+          "artileri_berat": {
+            "label": "重砲",
+            "unitLabel": "単位"
+          },
+          "sistem_peluncur_roket": {
+            "label": "ロケットランチャーシステム",
+            "unitLabel": "単位"
+          },
+          "pertahanan_udara_mobile": {
+            "label": "機動防空",
+            "unitLabel": "単位"
+          },
+          "kendaraan_taktis": {
+            "label": "戦術車両",
+            "unitLabel": "単位"
+          },
+          "kapal_induk": {
+            "label": "空母",
+            "unitLabel": "単位"
+          },
+          "kapal_induk_nuklir": {
+            "label": "原子力空母",
+            "unitLabel": "単位"
+          },
+          "kapal_destroyer": {
+            "label": "デストロイヤー",
+            "unitLabel": "単位"
+          },
+          "kapal_korvet": {
+            "label": "コルベット",
+            "unitLabel": "単位"
+          },
+          "kapal_selam_nuklir": {
+            "label": "原子力潜水艦",
+            "unitLabel": "単位"
+          },
+          "kapal_selam_regular": {
+            "label": "従来型潜水艦",
+            "unitLabel": "単位"
+          },
+          "kapal_ranjau": {
+            "label": "マインスイーパ",
+            "unitLabel": "単位"
+          },
+          "kapal_logistik": {
+            "label": "物流船",
+            "unitLabel": "単位"
+          },
+          "jet_tempur_siluman": {
+            "label": "ステルス戦闘機",
+            "unitLabel": "単位"
+          },
+          "jet_tempur_interceptor": {
+            "label": "迎撃戦闘機",
+            "unitLabel": "単位"
+          },
+          "pesawat_pengebom": {
+            "label": "爆撃機",
+            "unitLabel": "単位"
+          },
+          "helikopter_serang": {
+            "label": "攻撃ヘリコプター",
+            "unitLabel": "単位"
+          },
+          "pesawat_pengintai": {
+            "label": "偵察機",
+            "unitLabel": "単位"
+          },
+          "drone_intai_uav": {
+            "label": "偵察ドローン",
+            "unitLabel": "単位"
+          },
+          "drone_kamikaze": {
+            "label": "カミカゼドローン",
+            "unitLabel": "単位"
+          },
+          "pesawat_angkut": {
+            "label": "輸送機",
+            "unitLabel": "単位"
+          }
+        },
+        "militaryInfrastructures": {
+          "barak": {
+            "label": "兵舎",
+            "supportedUnitsLabel": "歩兵部隊"
+          },
+          "gudang_senjata": {
+            "label": "武器庫",
+            "supportedUnitsLabel": "兵器ユニット"
+          },
+          "hangar_tank": {
+            "label": "戦車格納庫",
+            "supportedUnitsLabel": "装甲戦闘車両"
+          },
+          "pangkalan_udara": {
+            "label": "空軍基地",
+            "supportedUnitsLabel": "航空艦隊ユニット"
+          },
+          "pangkalan_laut": {
+            "label": "海軍基地",
+            "supportedUnitsLabel": "軍艦"
+          }
+        }
+      }
+    }
+  }
+}
