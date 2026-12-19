@@ -2,7 +2,7 @@
   "title": "متجر اللعبة",
   "coins": "عناصر NEO (عملات)",
   "gems": "عناصر GEMS",
-  "premium": "الفئة Tambahan",
+  "premium": "الفئة الإضافية",
   "buy": "شراء",
   "insufficientFunds": "الرصيد غير كافٍ",
   "discounts": "عروض محدودة",
@@ -15,250 +15,250 @@
     "bestValue": "الأفضل"
   },
   "coinPackages": {
-    "coin_pkg_1": "Dana تكتيكي",
+    "coin_pkg_1": "تمويل تكتيكي",
     "coin_pkg_2": "دعم المشاريع",
-    "coin_pkg_3": "Anggaran التطوير",
-    "coin_pkg_4": "Kas Cadangan الوطني",
-    "coin_pkg_5": "Obligasi الدولة",
-    "coin_pkg_6": "Bank Sentral الطوارئ"
+    "coin_pkg_3": "ميزانية التطوير",
+    "coin_pkg_4": "صندوق الاحتياطي الوطني",
+    "coin_pkg_5": "سندات الدولة",
+    "coin_pkg_6": "طوارئ البنك المركزي"
   },
   "gemPackages": {
-    "gem_pkg_1": "Kantong جواهر",
-    "gem_pkg_2": "Tumpukan جواهر",
-    "gem_pkg_3": "Kotak جواهر",
-    "gem_pkg_4": "Peti Harta جواهر",
-    "gem_pkg_5": "Gudang جواهر",
-    "gem_pkg_6": "Brankas الوطني"
+    "gem_pkg_1": "كيس جواهر",
+    "gem_pkg_2": "كومة جواهر",
+    "gem_pkg_3": "صندوق جواهر",
+    "gem_pkg_4": "صندوق كنوز الجواهر",
+    "gem_pkg_5": "مخزن جواهر",
+    "gem_pkg_6": "الخزنة الوطنية"
   },
   "premiumItems": {
     "title": "عنصر مميز",
-    "description": "?????? ??? ??? ????? ?????? ????"
+    "description": "الملامح الخاصة للمجموعات الحصرية"
   },
   "discountItems": {
     "title": "عنصر مخفض",
-    "description": "???? ????? ?????? ?????? ????"
+    "description": "الأسعار الخاصة"
   },
   "adItems": {
-    "title": "????????? ???????",
-    "description": "Tonton iklan لـ bonus NEO أو Gems gratis"
+    "title": "إعلانات محددة",
+    "description": "مشاهدة الإعلانات لكسب العلاوات القريبة من الأرض"
   },
   "ui": {
-    "accountWallet": "????? ??????",
+    "accountWallet": "محفظة الحساب",
     "stateTreasury": "خزينة الدولة",
     "buyNow": "شراء الآن",
-    "oneTimePayment": "???? ?????",
-    "alreadyOwned": "????? ??????",
-    "activeBadge": "???",
-    "pbbSectionTitle": "Keistimewaan الأمم المتحدة & الدبلوماسية",
-    "eventRemovalSectionTitle": "????? ??????? ?????????",
-    "otherSectionTitle": "????? ????",
-    "packagesCount": "{count} ????",
-    "flashSaleActive": "Flash Sale Harian نشط",
-    "autoDiscountSchedule": "???? ???????? ???????? (WIB)"
+    "oneTimePayment": "دفعة لمرة واحدة",
+    "alreadyOwned": "تم امتلاكه بالفعل",
+    "activeBadge": "نشط",
+    "pbbSectionTitle": "امتيازات الأمم المتحدة والدبلوماسية",
+    "eventRemovalSectionTitle": "إزالة الكوارث والأحداث",
+    "otherSectionTitle": "عناصر أخرى",
+    "packagesCount": "{count} باقة",
+    "flashSaleActive": "تخفيض يومي نشط",
+    "autoDiscountSchedule": "جدول الخصم التلقائي"
   },
   "promos": {
-    "matchingDate": "??? ?????? ????????? {day}.{month}",
-    "megaSale": "????? ??? ?????? ????????? {day}.{month}",
-    "payday": "??? ?????? ??????",
-    "nextMatchingDate": "?????? ????????? {month}.{month} (??? {percent}%)",
-    "discount": "??? {percent}%",
-    "activeLine": "{label} ??? ????!",
-    "activeLineWithBadge": "{label} ({badge})",
-    "nextLine": "????? ??????: {label}",
-    "extra": "????? {badge}",
-    "flashSale": "????? ????"
+    "matchingDate": "تاريخ الخصم المتطابق {day}.{month}",
+    "megaSale": "تخفيضات ضخمة في تاريخ متطابق {day}.{month}",
+    "payday": "يوم دفع المرتبات",
+    "nextMatchingDate": "التاريخ المتطابق التالي {month}.{month} (خزينة {percent}%)",
+    "discount": "خصم {percent}%",
+    "activeLine": "{label} نشط الآن!",
+    "activeLineWithBadge": "() {label} {badge}",
+    "nextLine": "الخصم التالي: {label}",
+    "extra": "إضافي {badge}",
+    "flashSale": "تخفيض سريع"
   },
   "paymentFlow": {
     "errors": {
-      "clipboardFailed": "فشل menyalin إلى clipboard.",
-      "checkoutFailed": "فشل membuat transaksi pembayaran.",
-      "loginRequired": "يرجى login Google terlebih dahulu لـ melakukan top up."
+      "clipboardFailed": "تعذر نسخ النص إلى الحافظة.",
+      "checkoutFailed": "تعذر إنشاء معاملة الدفع.",
+      "loginRequired": "يرجى تسجيل الدخول إلى Google أولًا لإجراء الشحن."
     },
-    "playStoreMessage": "Pembelian في aplikasi Google Play menggunakan Google Play Billing.",
+    "playStoreMessage": "في عمليات الشراء على لعبة غوغل تستخدم لعبة غوغل",
     "backToShop": "العودة إلى المتجر",
-    "confirmTopUp": "????? ???????",
-    "successTitle": "Pembayaran ناجح!",
-    "expiredTitle": "????? ?????? ?????",
-    "failedTitle": "Pembayaran فشل / Dibatalkan",
-    "successMessage": "Saldo {amount} {unit} telah masuk إلى dompet akun أنت.",
-    "failedMessage": "Transaksi لا selesai. أنت dapat membuat pesanan pembayaran baru kapan saja.",
-    "createNewOrder": "????? ??? ????",
+    "confirmTopUp": "دعم المؤسسة",
+    "successTitle": "الدفع ناجح!",
+    "expiredTitle": "المدفوعات المستهلكة",
+    "failedTitle": "المدفوعات غير المسددة/الملغاة",
+    "successMessage": "لقد أضيف إلى محفظة حسابك {amount} {unit}",
+    "failedMessage": "ولم تكتمل الصفقة. يمكنك أن تخلق طلب دفع جديد في أي وقت",
+    "createNewOrder": "إنشاء نظام جديد",
     "back": "رجوع",
-    "timeRemaining": "Sisa الوقت {countdown}",
-    "scanQris": "??? ??? QRIS",
-    "qrisAlt": "??? ??? QRIS",
-    "qrPreviewUnavailable": "Pratinjau QR belum termuat. Klik tombol افتح QR في bawah.",
-    "copied": "?? ?????",
-    "copyQr": "??? ??? ????????? ???????",
-    "openOrSaveQr": "افتح / Simpan QR",
-    "virtualAccount": "?????? ????????? {bank}",
-    "copy": "???",
-    "transferInstructions": "Transfer tepat بمقدار {amount} عبر Mobile Banking أو ATM {bank}.",
-    "ewalletQrAlt": "??? ????????? ??????? ?????? ?????",
-    "openPaymentApp": "افتح Aplikasi {app}",
+    "timeRemaining": "المبلغ المتبقي {countdown}",
+    "scanQris": "مسح رمز الاستجابة السريعة",
+    "qrisAlt": "رمز الاستجابة السريعة",
+    "qrPreviewUnavailable": "لم يحمّل ما قبل الاستعراض قم بفتح الأشعة تحت الحمراء",
+    "copied": "نسخ",
+    "copyQr": "نسخ ريال قطري",
+    "openOrSaveQr": "مفتوح/إنقاذ",
+    "virtualAccount": "الحساب الافتراضي {bank}",
+    "copy": "نسخ",
+    "transferInstructions": "التحويل هو بالضبط حجم البنوك المتنقلة أو الصراف الآلي. {amount} {bank}",
+    "ewalletQrAlt": "المحفظة الرقمية",
+    "openPaymentApp": "إفتح {app}",
     "totalUnits": "الإجمالي {amount} {unit}",
-    "totalPayment": "الإجمالي Pembayaran",
-    "orderId": "????? ?????",
-    "copyOrderId": "??? ????? ?????",
-    "paymentInstructionsTitle": "????? ?????:",
+    "totalPayment": "مجموع المدفوعات",
+    "orderId": "بطاقة الهوية",
+    "copyOrderId": "بطاقة هوية",
+    "paymentInstructionsTitle": "كيف تدفع:",
     "paymentInstructionSteps": {
-      "amount": "مكتملkan pembayaran sesuai nominal في atas.",
-      "confirmation": "?????? ????? ???????? ??? ?? ???? Midtrans ????? ?????.",
-      "checkStatus": "???? ??? {action} ??? ????? ?????."
+      "amount": "استكمال دفع المبلغ المحدد أعلاه.",
+      "confirmation": "سيضاف رصيدك تلقائياً بمجرد أن يؤكد (ميدتانت) الدفع",
+      "checkStatus": "اضغطي عليه عندما تدفعي {action}"
     },
-    "checkPaymentStatus": "?????? ?? ???? ?????",
-    "checkingStatus": "???? ?????? ?? ??????...",
-    "statusAutoRefresh": "??????? ?????? ???????? ?? {seconds} ?????",
-    "chooseAnotherPackage": "اختر Paket Lain",
-    "step": "?????? {current} / {total}",
+    "checkPaymentStatus": "حالة السداد",
+    "checkingStatus": "حالة التحقق...",
+    "statusAutoRefresh": "الحالة تسترد تلقائياً كل ثانية {seconds}",
+    "chooseAnotherPackage": "اختيار مجموعة أخرى",
+    "step": "الخطوات / {current} {total}",
     "bonusAmount": "+{amount} مكافأة",
     "total": "الإجمالي",
-    "choosePaymentMethod": "اختر Metode Pembayaran",
+    "choosePaymentMethod": "اختيار طريقة الدفع",
     "methods": {
       "qris": {
         "label": "QRIS",
-        "subtitle": "الكل E-Wallet & M-Banking"
+        "subtitle": "جميع المحافظ الإلكترونية والخدمات المصرفية عبر الهاتف المحمول"
       },
       "gopay": {
         "label": "GoPay",
-        "subtitle": "???? ??? ????? GoPay"
+        "subtitle": "ادفع مع تطبيق غوباي"
       },
       "shopeepay": {
         "label": "ShopeePay",
-        "subtitle": "???? ??? ShopeePay"
+        "subtitle": "ادفع مع شوبي باي"
       },
       "bankTransfer": {
-        "label": "???? ???????",
+        "label": "الحساب الافتراضي",
         "subtitle": "BCA, BNI, BRI, جواهر, CIMB"
       }
     },
-    "chooseVirtualAccountBank": "اختر Bank Virtual Account",
-    "processingPayment": "???? ?????? ?????...",
-    "payNow": "Bayar الآن • {amount}",
-    "secureProcessing": "Diproses aman عبر Midtrans Core API"
+    "chooseVirtualAccountBank": "اختيار مصرف الحساب الافتراضي",
+    "processingPayment": "تجهيز المدفوعات...",
+    "payNow": "ادفع الآن {amount}",
+    "secureProcessing": "مجهزة بطريقة آمنة من خلال تطبيقات منتصف المدة الأساسية"
   },
   "walletClaim": {
-    "invalidAmount": "Masukkan jumlah NEO الذي valid.",
-    "exceedsBalance": "Jumlah melebihi saldo NEO في Dompet Akun.",
-    "success": "{amount} NEO berhasil dicairkan إلى خزينة الدولة. Jangan lupa simpan sesi game أنت.",
-    "failed": "فشل mencairkan NEO.",
+    "invalidAmount": "أدخل كمية صحيحة من الأجسام القريبة من الأرض",
+    "exceedsBalance": "المبلغ يتجاوز رصيد حسابك الجديد",
+    "success": "تم نقل (نيو أو) إلى الخزانة الوطنية تذكر أن تنقذ دورتك {amount}",
+    "failed": "فشل في سحب نيو أو.",
     "cancel": "إلغاء",
-    "open": "Cairkan إلى خزينة الدولة",
-    "warning": "Peringatan: NEO الذي dicairkan akan masuk إلى خزينة الدولة sesi ini و akan hilang jika أنت memulai New Game دون menyimpan sesi.",
-    "amountPlaceholder": "???? NEO",
+    "open": "سحب إلى الخزانة الوطنية",
+    "warning": "سوف تُضاف إلى الخزينة الوطنية لهذه الجلسة وستضيع إذا بدأت لعبة جديدة بدون إنقاذ",
+    "amountPlaceholder": "المبلغ الجديد",
     "all": "الكل",
-    "processing": "???? ?????...",
-    "confirm": "????? ?????"
+    "processing": "يسحب...",
+    "confirm": "النقدية"
   },
   "premiumCatalog": {
     "un_permanent_seat": {
-      "title": "Duduki مجلس الأمن دائم الأمم المتحدة",
-      "subtitle": "Hak Veto & مقعد Permanen",
-      "description": "Menjadikan دولة أنت Anggota دائم مجلس الأمن الأمم المتحدة secara instan beserta hak veto في resolusi استراتيجي.",
-      "badge": "????"
+      "title": "مجلس الأمن التابع للأمم المتحدة",
+      "subtitle": "فيتو باور",
+      "description": "جعل بلدكم عضوا دائما في مجلس الأمن التابع للأمم المتحدة، مع حق النقض على القرارات الاستراتيجية.",
+      "badge": "حصريا"
     },
     "un_vote_boost_50": {
-      "title": "+50% Tambahan صوت في الأمم المتحدة",
-      "subtitle": "تأثير Majelis Umum",
-      "description": "Meningkatkan total bobot suara دولة أنت في Majelis Umum الأمم المتحدة بمقدار +50% secara permanen.",
-      "badge": "????"
+      "title": "+50 في المائة",
+      "subtitle": "الجمعية العامة",
+      "description": "يُزيد دائماً وزن تصويت بلدك في الجمعية العامة للأمم المتحدة بنسبة 50%",
+      "badge": "السكان"
     },
     "disable_event_disaster": {
-      "title": "Hapus Event الكوارث Alam",
-      "subtitle": "Perlindungan Geografis الإجمالي",
-      "description": "Menghapus جميع kemunculan event acak الكوارث الطبيعية (gempa, banjir, badai, gunung meletus) في دولة أنت.",
+      "title": "إزالة أحداث الكوارث الطبيعية",
+      "subtitle": "الحماية الجغرافية الكاملة",
+      "description": "يزيل جميع أحداث الكوارث الطبيعية العشوائية (الزلازل والفيضانات والعواصف والثورات البركانية) من بلدكم.",
       "badge": "بدون شارة"
     },
     "disable_event_pandemic": {
-      "title": "Hapus Event جائحة & Epidemi",
-      "subtitle": "Imunitas الصحة الوطني",
-      "description": "Menonaktifkan sepenuhnya pemicu event تفشي epidemi محلية maupun pandemi global terhadap populasi أنت.",
+      "title": "إزالة الأحداث الوبائية والوبائية",
+      "subtitle": "حصانة الصحة الوطنية",
+      "description": "يعطل تماما الأوبئة المحلية والأحداث العالمية التي تؤثر على سكانك.",
       "badge": "بدون شارة"
     },
     "disable_event_rebellion": {
-      "title": "????? ????? ??????",
-      "subtitle": "??????? ????? ????",
-      "description": "Menghapus risiko event separatisme و pemberontakan bersenjata في جميع الأقاليم دولة أنت.",
+      "title": "أحداث إزالة التمرد",
+      "subtitle": "الاستقرار المنزلي المطلق",
+      "description": "يزيل خطر الانفصال والتمرد المسلح في جميع أنحاء بلدكم.",
       "badge": "بدون شارة"
     },
     "unlock_speed_3x": {
-      "title": "افتح Tombol السرعة 3x",
-      "subtitle": "????? ???????? ??? ???? ??????",
-      "description": "Membuka opsi kecepatan simulasi 3x في kontrol الوقت kalender agar progres pembangunan و الدبلوماسية jauh lebih cepat.",
-      "badge": "???? ??"
+      "title": "القفل 3",
+      "subtitle": "الحد الأقصى لتسريع المحاكاة",
+      "description": "فتح 3x سرعة المحاكاة في الضوابط التقويمية من أجل النهوض بالتشييد والدبلوماسية بشكل أسرع بكثير.",
+      "badge": "التوصية"
     },
     "fast_construction_50": {
-      "title": "تسريعan التطوير الإجمالي",
-      "subtitle": "Bangunan, الإنتاج & عسكري 2x أكثر Cepat",
-      "description": "Mempercepat الوقت pembangunan جميع bangunan umum, المرافق produksi, serta infrastruktur & unit militer بمقدار 2x lipat (-50% المدة).",
-      "badge": "????"
+      "title": "التشييد المعجل",
+      "subtitle": "المباني، الإنتاج",
+      "description": "مضاعفة سرعة جميع المباني العامة، ومرافق الإنتاج، والهياكل الأساسية، وبناء الوحدات العسكرية (50 في المائة).",
+      "badge": "الأفضل"
     }
   },
   "loadOffer": {
     "ui": {
-      "modalTitle": "??? ??? ????? ??????",
-      "confirmTitle": "????? ????? ?????",
-      "gemsBadge": "??? ????? ???",
-      "neoBadge": "??? ????? NEO ???",
-      "description": "Tawaran eksklusif ini hanya muncul sesekali saat أنت melanjutkan sesi permainan.",
-      "later": "???? ??????",
-      "accept": "???????? ??????"
+      "modalTitle": "الحرب الخاصة",
+      "confirmTitle": "لجنة الخبراء الخاصة",
+      "gemsBadge": "معرض خاص للجيم",
+      "neoBadge": "عرض خاص بالعملة الجديدة",
+      "description": "هذا العرض الحصري يظهر أحياناً عندما تستأنف دورة اللعبة",
+      "later": "ربما لاحقا",
+      "accept": "عرض المطالبة"
     }
   },
   "loadOfferCatalog": {
     "offer_gem_10k": {
-      "title": "??? ???: 10,000 ?????",
-      "subtitle": "???? ????? ????? ??????? ????????",
-      "saveBadge": "??? 33%"
+      "title": "عرض خاص: 000 10 غيم",
+      "subtitle": "مجموعة سريعة حصرية للألعاب المأهولة",
+      "saveBadge": "توفير 33%"
     },
     "offer_gem_15k": {
-      "title": "??? ???: 15,000 ?????",
-      "subtitle": "Paket استراتيجي Eksklusif Load Game",
-      "saveBadge": "??? 35%"
+      "title": "عرض خاص: 000 15 شخص",
+      "subtitle": "مجموعة استراتيجية حصرية للألعاب المأهولة",
+      "saveBadge": "توفير 35%"
     },
     "offer_gem_20k": {
-      "title": "??? ???: 20,000 ?????",
-      "subtitle": "???? ????? ????? ??????? ????????",
-      "saveBadge": "??? 37%"
+      "title": "عرض خاص: 000 20 غيم",
+      "subtitle": "مجموعة بريميوم حصرية للألعاب المأهولة",
+      "saveBadge": "توفير 37%"
     },
     "offer_neo_50m": {
-      "title": "??? ???: 50 ????? NEO",
-      "subtitle": "Suntikan Dana الطوارئ خزينة الدولة",
-      "saveBadge": "??? 38%"
+      "title": "عرض خاص: 50M NEO",
+      "subtitle": "صناديق الخزانة الوطنية في حالات الطوارئ",
+      "saveBadge": "توفير 38%"
     },
     "offer_neo_75m": {
-      "title": "??? ???: 75 ????? NEO",
-      "subtitle": "Ekspansi الاقتصاد & البنية التحتية Besar",
-      "saveBadge": "??? 39%"
+      "title": "عرض خاص: 75M NEO",
+      "subtitle": "توسيع الهياكل الأساسية الاقتصادية الرئيسية",
+      "saveBadge": "توفير 39%"
     },
     "offer_neo_100m": {
-      "title": "??? ???: 100 ????? NEO",
-      "subtitle": "Cadangan Devisa Superpower الوطني",
-      "saveBadge": "??? 42%"
+      "title": "عرض خاص: 100M NEO",
+      "subtitle": "الاحتياطي الوطني الرفيع المستوى",
+      "saveBadge": "توفير 42%"
     }
   },
   "discountCatalog": {
     "discount_neo_starter": {
-      "title": "????? ????: 250,000 NEO",
-      "subtitle": "Paket Hemat خزينة الدولة",
-      "saveBadge": "??? 46%"
+      "title": "بيع البرق: 000 250 نيوو",
+      "subtitle": "الخزانة الوطنية",
+      "saveBadge": "توفير 46%"
     },
     "discount_neo_mega": {
-      "title": "????? ????: 1,500,000 NEO",
-      "subtitle": "Paket Ekspansi الاقتصاد Cepat",
-      "saveBadge": "??? 50%"
+      "title": "بيع البرق: 000 500 1 نيوو",
+      "subtitle": "التوسع الاقتصادي السريع",
+      "saveBadge": "توفير 50%"
     },
     "discount_gem_starter": {
-      "title": "????? ????: 500 ?????",
-      "subtitle": "Paket Gems شائع Diskon",
-      "saveBadge": "??? 48%"
+      "title": "تخفيض سريع لـ500 جوهرة",
+      "subtitle": "حزم الأحجار الكريمة الشعبية المخفضة",
+      "saveBadge": "توفير 48%"
     },
     "discount_gem_mega": {
-      "title": "????? ????: 3,000 ?????",
-      "subtitle": "???? ????? ????? ???? ?????",
-      "saveBadge": "??? 50%"
+      "title": "بيع فلاش 3000 جوهرة",
+      "subtitle": "نصف بريميوم جيمز بوندل",
+      "saveBadge": "توفير 50%"
     },
-    "bannerDefault": "Flash Sale Harian نشط — Diskon Spesial Terbatas",
-    "scheduleLine": "???? ???????? ???????? (WIB): ?????? ????????? 1.1?10.10 (20%) ? ????? ??? 11.11 ?12.12 (30%) ? ??? ?????? ?? ?????? 25?28 (10%)"
+    "bannerDefault": "النشاط اليومي",
+    "scheduleLine": "جدول الخصم التلقائي: 1.1–10.10 (20%)، 11.11–12.12 (30%)، 25–28 (10%)"
   }
 }
