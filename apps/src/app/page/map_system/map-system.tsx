@@ -132,6 +132,7 @@ import { getDaysElapsed } from '@/app/logic/production_logic';
 import {
     calculatePlayerDailyMaterialsInRust,
     flushNpcCountrySimulation,
+    getNpcCountrySimulationReadOnly,
     getNpcCountrySimulationSnapshot,
     restoreNpcCountrySimulationState,
     applyNpcCountrySimulationState,
@@ -1693,7 +1694,7 @@ export default function MapPage() {
 
             const detailSnap = countryDetailLatestRef.current;
             const randomFactors = createDailyMarketPriceFactors(currentDate);
-            const npcSnapshot = getNpcCountrySimulationSnapshot();
+            const npcSnapshot = getNpcCountrySimulationReadOnly();
             const productionCountries = [
                 ...(npcSnapshot ? Object.values(npcSnapshot.countries) : []),
                 ...(detailSnap ? [detailSnap] : []),
@@ -8752,6 +8753,12 @@ export default function MapPage() {
     }, []);
 
     useEffect(() => {
+        if (
+            process.env.NODE_ENV === 'production' &&
+            process.env.NEXT_PUBLIC_ENABLE_DATE_TIMING_LOG !== '1'
+        ) {
+            return;
+        }
         const timing = pendingDateTimingRef.current;
         if (!timing || timing.commitStartedAt === null) return;
 
