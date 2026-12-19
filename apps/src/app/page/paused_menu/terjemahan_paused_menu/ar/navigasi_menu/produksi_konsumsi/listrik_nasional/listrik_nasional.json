@@ -23,7 +23,7 @@
     "productionAndMining": "الإنتاج والتعدين",
     "industryCount": "{count} نوعًا من الصناعات",
     "publicPlaces": "الأماكن العامة",
-    "publicFacilitiesCount": "{count} المرافق publik",
+    "publicFacilitiesCount": "مرافق عامة {count}",
     "defenseSecurity": "الدفاع والأمن",
     "basesInfrastructureCount": "{count} قاعدة ومنشأة",
     "housingSettlements": "المساكن والتجمعات السكنية",
