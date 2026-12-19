@@ -1009,6 +1009,7 @@ export default function TopLeftIcon({
                               <img
                                 src={imageUrl}
                                 alt={selectedNotification.title || 'Ilustrasi Notifikasi'}
+                                decoding="async"
                                 className="w-full max-h-56 sm:max-h-64 object-contain rounded-xl"
                                 onError={(e) => {
                                   // Fallback sembunyikan jika ada error load gambar
