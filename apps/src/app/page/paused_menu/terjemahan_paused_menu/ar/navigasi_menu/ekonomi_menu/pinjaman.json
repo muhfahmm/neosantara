@@ -4,33 +4,33 @@
   "dayUnit": "يوم",
   "monthUnit": "شهر",
   "tabs": {
-    "bilateral": "الدولة Lain",
+    "bilateral": "بلدان أخرى",
     "multilateral": "مؤسسات دولية",
     "history": "السجل"
   },
   "search": {
-    "placeholder": "ابحث الاسم الدولة peminjam...",
-    "ariaLabel": "ابحث الاسم الدولة peminjam"
+    "placeholder": "ابحثوا عن المقترض",
+    "ariaLabel": "بلد مقترض البحث"
   },
   "summary": {
-    "debtRatio": "Rasio الديون terhيوجدp PDB",
-    "safeLimit": "Batas آمن:",
+    "debtRatio": "نسبة الدين إلى الناتج المحلي الإجمالي",
+    "safeLimit": "حدود آمنة:",
     "totalDebt": "الإجمالي عبء الديون"
   },
   "institutions": {
-    "imf": "التمويل Moneter Interالوطني (IMF)",
+    "imf": "صندوق النقد الدولي",
     "worldBank": "البنك الدولي"
   },
   "bilateral": {
-    "noResults": "غير يوجد الدولة الذي cocok مع pencarian.",
+    "noResults": "لا توجد بلدان تطابق بحثك",
     "maximum": "الحد الأقصى",
     "gracePeriod": "فترة السماح",
     "borrow": "اقتراض"
   },
   "institution": {
-    "restrictedBanner": "القرض IMF و Bank Dunia diblokir: ideologi Komunis مع rata-rata الوطنيisasi القطاع di atas 50%.",
+    "restrictedBanner": "وقروض صندوق النقد الدولي والبنك الدولي مجمدة: الإيديولوجية الشيوعية التي يتجاوز متوسط معدل التأميم 50 في المائة.",
     "blocked": "تم حظر الطلب",
-    "available": "يمكن pinjam sekarang",
+    "available": "متاح للاقتراض الآن",
     "cooldownRemaining": "متاح رجوع pيوجد {date}",
     "interest": "فائدة {percent}%",
     "amount": "الكمية القرض",
@@ -39,15 +39,15 @@
     "repaymentTerm": "مدة السداد",
     "submit": "تقديم طلب القرض",
     "errors": {
-      "restricted": "القرض IMF و Bank Dunia غير متاح bagi الدولة Komunis مع rata-rata الوطنيisasi di atas 50%.",
-      "cooldown": "أنت يمكن mengajukan القرض رجوع setelah {date}.",
-      "invalidAmount": "Masukkan الكمية القرض الذي valid.",
+      "restricted": "وقروض صندوق النقد الدولي والبنك الدولي غير متاحة للبلدان الشيوعية التي يتجاوز متوسط معدل التأميم 50 في المائة.",
+      "cooldown": "يمكنك طلب قرض آخر بعد {date}",
+      "invalidAmount": "أدخل مبلغ القرض صالحًا.",
       "maximum": "الحد الأقصى للقرض من جهة {institution} هو {amount} NEO.",
-      "termRange": "اختر tenor antara 180 و 1825 يوم."
+      "termRange": "اختر فترة ما بين 180 و 1825 يوماً"
     }
   },
   "terms": {
-    "title": "اختر Tenor",
+    "title": "اختيار مصطلح",
     "selected": "محدد",
     "shortDefault": "6 أشهر",
     "options": {
@@ -62,15 +62,15 @@
   },
   "history": {
     "active": "الديون نشط ({count})",
-    "paid": "تم Lunas ({count})",
+    "paid": "دفعة (الحساب) {count}",
     "emptyActive": "غير يوجد الديون نشط.",
-    "emptyPaid": "لا يزال يوجد القرض الذي dilunasi.",
-    "paymentAria": "تأكيد pembayaran القرض {source}",
+    "emptyPaid": "ولم تدفع أي قروض بعد.",
+    "paymentAria": "دفع القرض {source}",
     "headers": {
       "source": "الدولة",
       "principal": "الأساسية القرض",
       "interest": "فائدة مبدئية",
-      "paid": "تم Dibayar",
+      "paid": "دفع",
       "penalty": "الغرامة",
       "currentTotal": "الإجمالي عند هذا",
       "dueDate": "تاريخ الاستحقاق"
@@ -78,42 +78,42 @@
   },
   "confirmation": {
     "title": "تأكيد القرض",
-    "source": "Sumber القرض",
+    "source": "المصدر",
     "amount": "الكمية القرض",
     "interest": "الفائدة",
     "term": "مدة السداد",
-    "totalPayment": "الإجمالي Pembayaran",
+    "totalPayment": "مجموع المدفوعات",
     "summary": "ملخص القرض",
     "cashBalance": "رصيد الخزينة",
-    "outstanding": "الإجمالي Terالديون",
-    "ready": "القرض siap diتأكيد",
-    "approvalNote": "القرض akan langsung diإضافةkan إلى الخزينة الدولة عند disetujui.",
+    "outstanding": "إجمالي الدين المستحق",
+    "ready": "القرض جاهز للتأكيد",
+    "approvalNote": "سيُضاف القرض مباشرة إلى خزينة الدولة عند الموافقة عليه.",
     "cancel": "إلغاء",
     "confirm": "تأكيد القرض"
   },
   "payment": {
-    "title": "تأكيد Pembayaran",
-    "amountDue": "أنت akan membayar {amount}",
+    "title": "التعويض",
+    "amountDue": "أنت على وشك أن تدفع {amount}",
     "sourceLabel": "من أجل القرض من",
-    "insufficientAlert": "خزينة الدولة غير كافٍ من أجل melakukan pembayaran هذا.",
-    "insufficient": "Uang غير كافٍ من أجل membayar penuh القرض هذا",
+    "insufficientAlert": "ولا تملك الخزانة الوطنية ما يكفي من الأموال لهذا المبلغ.",
+    "insufficient": "لا توجد أموال كافية لدفع هذا القرض بالكامل",
     "payNow": "ادفع الآن"
   },
   "penalties": {
     "generalTitle": "شرح غرامة التأخر في السداد",
-    "detailTitle": "تفاصيل Denda Telat Bayar",
+    "detailTitle": "تفاصيل غرامة التأخر في السداد",
     "loanData": "البيانات القرض",
     "accumulated": "الغرامة المتراكمة",
     "missed": "دفعات متأخرة",
     "general": {
-      "paragraphOne": "Jika القرض jatuh tempo و غير يمكن dibayar penuh, sistem akan membayar sebanyak mungkin من الخزينة الدولة.",
-      "paragraphTwo": "Jika masih يوجد sisa, القرض ditأنتi sebagai terlewat و denda diإضافةkan setiap شهر.",
-      "paragraphThree": "Perhذلكngan هذا سارية من أجل القرض bilateral و multilateral."
+      "paragraphOne": "وعندما يحين موعد تقديم القرض ولا يمكن دفعه بالكامل، يدفع النظام أكبر قدر ممكن من الخزينة الوطنية.",
+      "paragraphTwo": "وإذا بقي رصيد، يُعتبر القرض متأخرا، وتُضاف عقوبة كل شهر.",
+      "paragraphThree": "وينطبق ذلك على كل من القروض الثنائية والمتعددة الأطراف."
     }
   },
   "info": {
     "title": "معلومات القرض & الديون",
-    "paragraphOne": "القرض من الدولة lain أو lembaga dunia menambah الخزينة sekaligus إجمالي الديون الدولة. Setiap القرض لديه bunga و tanggal jatuh tempo, jadi periksa إلىtentuannya seلا يزال menyetujui.",
-    "paragraphTwo": "Rasio الديون terhيوجدp PDB membandingkan إجمالي الديون مع ukuran الاقتصاد الدولة. Batas آمن dasarnya 60% و يمكن berubah karena bonus الذي نشط. Pantau riwayat القرض و lakukan pembayaran seلا يزال jatuh tempo من أجل menghinمن denda."
+    "paragraphOne": "القروض من بلدان أخرى أو مؤسسات دولية تضيف إلى الخزينة الوطنية وكذلك الديون الإجمالية للبلد ولكل قرض مصلحة وموعد مناسب، لذلك استعراض الشروط قبل قبولها.",
+    "paragraphTwo": "نسبة الدين إلى الناتج المحلي الإجمالي تقارن مجموع الديون بحجم اقتصاد البلاد أما الحد الأدنى الآمن للقاعدة فهو 60 في المائة وقد يتغير مع العلاوات النشطة. راقب تاريخ قرضك وأدفع قبل الموعد المحدد لتجنب العقوبات"
   }
 }
