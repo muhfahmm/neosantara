@@ -29,7 +29,7 @@
     "allDirectSources": "جميع المصادر المباشرة للانخفاض",
     "decayFactorsTitle": "عوامل التناقص وملاحظات التنفيذ",
     "satisfactionMultiplierLabel": "مضاعف الرضا:",
-    "satisfactionMultiplierText": "25: 0,10 · 40: 0,30 · 65: 0,60 · 80: 0,85 · >80: 1,00.",
+    "satisfactionMultiplierText": "25: 0.10 · 40: 0.30 · 65: 0.60 · 80: 0.85 ; >80: 1.00.",
     "currentDirectionLabel": "الاتجاه الحالي:",
     "currentDirectionText": "انخفاض الرضا أو مؤشرات القطاعات أو الانفتاح، ومكافأة الثقافة، تقلل المضاعف، مما يبطئ التناقص. وتظل عقوبات القطاعات سارية.",
     "crisisLabel": "أزمة لمدة 30 يومًا:",
@@ -39,37 +39,37 @@
     "distinguishableImpactsTitle": "الآثار التي ينبغي التمييز بينها",
     "distinguishableImpactsP1": "تظهر عقوبة الكهرباء البالغة 13 نقطة في الإشعار، لكن آلية تطبيقها غير مفعّلة بعد. وقد يظل لها أثر غير مباشر عبر الرضا أو مؤشرات القطاعات.",
     "distinguishableImpactsP2": "تختلف السمعة الدبلوماسية عن الترتيب. ولا يؤدي انخفاض الرضا مباشرةً إلى خفض الترتيب.",
-    "rangeNote": "Rentang nilai 0100; nilai 1 يمكن memicu kudeta. Bonus: penuhi tuntutan demo +10, tangani bencana/wabah +5, respons polisi +2.",
+    "rangeNote": "النطاق الأعظم: 0-100؛ وقد تؤدي نسبة 1 إلى الانقلاب. العناوين: تلبية طلبات الاحتجاج + 10، معالجة كارثة أو تفشي +5، استجابة الشرطة +2.",
     "penalties": [
       {
         "title": "التناقص التلقائي بمرور الوقت",
-        "amount": "العداد الصحيح = النقاط المخصومة",
-        "detail": "Counter berإضافة tiap شهر sesuai multiplier. Beberapa شهر sekaligus يمكن ينخفضkan beberapa poin."
+        "amount": "العداد التراكمي = النقاط المخصومة",
+        "detail": "يزداد العدّاد كل شهر وفق المضاعف، وقد تنخفض عدة نقاط في عدة أشهر متتابعة."
       },
       {
-        "title": "القطاع الرضا منخفض",
-        "amount": "2 per القطاع, setiap 6 شهر (الحد الأقصى 10)",
-        "detail": "Ambang <25 من أجل 9 القطاع: الضريبة, السعر, الغذاء, الكهرباء, السكن, الخدمات publik, إلىsehatan, القانون, إلىterفتحan. Nilai awal الخدمات publik (11), إلىsehatan (12), و القانون (5) sudah di bawah ambang."
+        "title": "رضا القطاع منخفض",
+        "amount": "نقطتان لكل قطاع كل 6 أشهر (الحد الأقصى 10)",
+        "detail": "الحد الأدنى أقل من 25 لـ9 قطاعات: الضرائب والأسعار والغذاء والكهرباء والإسكان والخدمات العامة والصحة والقانون والانفتاح. القيم الأولية للخدمات العامة والصحة والقانون هي 11 و12 و5 وهي أقل من الحد."
       },
       {
-        "title": "Demonstrasi الذي لا يزال ditangani",
-        "amount": "1 per demonstrasi per يوم simulasi",
-        "detail": "Dihذلكng selama demo berالحالة نشط, diaجيدan, أو لا يزال berالحالة; غير سارية من أجل demo selesai/إلىrusuhan."
+        "title": "مظاهرة لم تُعالج",
+        "amount": "نقطة واحدة لكل مظاهرة في كل يوم محاكاة",
+        "detail": "يُحتسب ذلك بينما المظاهرة نشطة أو متجاهلة أو لم تُبتّ؛ ولا ينطبق بعد انتهاء المظاهرة أو تحولها إلى أعمال شغب."
       },
       {
-        "title": "Pembubaran demonstrasi مع aparat",
-        "amount": "2 / 5 / 5 / 10 / 20; يمكن berإضافة 5",
-        "detail": "Urutan metode: water cannon, gas air mata, jam malam, Brimob, militer. إلىفشلan الذي memicu إلىrusuhan menambah 5."
+        "title": "تفريق مظاهرة بالقوات",
+        "amount": "2 / 5 / 5 / 10 / 20؛ ويمكن أن يزيدها 5",
+        "detail": "ترتيب الأساليب: خراطيم المياه والغاز المسيل للدموع وحظر التجول ووحدات مكافحة الشغب والجيش. يضيف الفشل الذي يسبب أعمال شغب 5 نقاط."
       },
       {
-        "title": "Menolak المساعدة bencana أو wabah",
-        "amount": "4 لكل رفض",
-        "detail": "Diإلىnakan عند المساعدة pيوجد notifiالخزينةi bencana alam أو wabah ditolak/diaجيدan."
+        "title": "رفض المساعدة في كارثة أو تفشٍ",
+        "amount": "4 نقاط لكل رفض",
+        "detail": "يُطبق عند رفض المساعدة المعلنة لكارثة طبيعية أو تفشٍ أو تجاهلها."
       },
       {
-        "title": "Bencana أو wabah إلىdaluwarsa tanpa penanganan",
-        "amount": "1 per إلىjadian",
-        "detail": "Sekali عند event تنتهي tanpa penanganan maupun penolakan tercatat."
+        "title": "انتهاء الكارثة أو التفشي دون معالجة",
+        "amount": "نقطة واحدة لكل حادث",
+        "detail": "يُحتسب مرة واحدة عند انتهاء الحدث دون معالجة ولا دون تسجيل رفض."
       }
     ]
   }
