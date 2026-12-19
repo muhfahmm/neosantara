@@ -163,6 +163,10 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
         try {
             setSaveFiles(await fetchLoadableGameSaves());
         } catch (error) {
+            if (error instanceof Error && error.name === 'AuthRequiredError') {
+                setSaveFiles([]);
+                return;
+            }
             console.error("Error fetching save files:", error);
         } finally {
             setIsLoadingSaves(false);
