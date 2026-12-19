@@ -1,4 +1,4 @@
-// Mapping asset gambar untuk notifikasi inbox berdasarkan tradeType, eventName, atau title
+﻿// Mapping asset gambar untuk notifikasi inbox berdasarkan tradeType, eventName, atau title
 
 export function getInboxNotificationImage(notif: any): string | null {
   if (!notif) return null;
