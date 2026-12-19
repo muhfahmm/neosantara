@@ -133,6 +133,14 @@ function getConcurrentCountryStateUpdates(
   );
 }
 
+export function hasNpcCountrySimulationState(): boolean {
+  return Boolean(activeNpcSimulationState);
+}
+
+export function getNpcCountrySimulationReadOnly(): Readonly<NpcSimulationState> | null {
+  return activeNpcSimulationState;
+}
+
 export function getNpcCountrySimulationSnapshot(): NpcSimulationState | null {
   if (!activeNpcSimulationState) return null;
   return JSON.parse(JSON.stringify(activeNpcSimulationState)) as NpcSimulationState;
