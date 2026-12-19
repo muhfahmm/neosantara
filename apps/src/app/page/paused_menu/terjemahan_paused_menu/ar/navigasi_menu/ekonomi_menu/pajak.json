@@ -4,21 +4,21 @@
   "confirm": "تأكيد",
   "taxes": {
     "policyTitle": "السياسة الضريبية",
-    "vat": "ضريبة القيمة المضافة (PPN)",
+    "vat": "ضريبة القيمة المضافة",
     "corporate": "ضريبة الشركات",
     "personalIncome": "ضريبة الدخل الشخصي",
-    "excise": "الضريبة الانتقائية",
+    "excise": "ضريبة الإنجاز",
     "environmental": "الضريبة البيئية"
   },
   "bonuses": {
-    "orthodoxPersonal": "Bonus Kristen Ortodoks: penerimaan الضريبة pribadi +{percent}%",
-    "buddhaEnvironmental": "Bonus Buddha: penerimaan الضريبة lingkungan +{percent}%",
-    "ministry": "Bonus وزارة إلىuangan: seluruh penerimaan الضريبة +{percent}% (+{amount} NEO)",
-    "democracy": "Bonus Demokrasi: seluruh penerimaan الضريبة +{percent}%",
-    "capitalism": "Bonus Kapitalisme: seluruh penerimaan الضريبة +{percent}%",
-    "liberalism": "Bonus Liberalisme: seluruh penerimaan الضريبة +{percent}%",
-    "conservatism": "Bonus Konservatisme: seluruh penerimaan الضريبة +{percent}%",
-    "fiscalHarmony": "Bonus Harmonisasi Fiskal Global: seluruh penerimaan الضريبة +{percent}%"
+    "orthodoxPersonal": "المكافأة الأرثوذكسية الشرقية: الإيرادات الضريبية الشخصية + {percent}",
+    "buddhaEnvironmental": "السندات البوذية: الإيرادات الضريبية البيئية + {percent}",
+    "ministry": "مكافأة وزارة المالية: جميع إيرادات الضرائب +٪ (+ NEO) {percent} {amount}",
+    "democracy": "منحة الديمقراطية: جميع الإيرادات الضريبية + {percent}",
+    "capitalism": "العلاوات الرأسمالية: جميع الإيرادات الضريبية + {percent}",
+    "liberalism": "منحة الحرية: جميع الإيرادات الضريبية + {percent}",
+    "conservatism": "منحة المحافظة: جميع الإيرادات الضريبية + {percent}",
+    "fiscalHarmony": "منحة المواءمة المالية العالمية: جميع الإيرادات الضريبية + {percent}"
   },
   "summary": {
     "totalRevenue": "إجمالي إيرادات الضرائب",
@@ -27,13 +27,13 @@
   },
   "info": {
     "title": "معلومات سياسة الضرائب",
-    "description": "Sesuaikan tarif الضريبة الوطني من أجل memالتكلفةi belanja militer و infrastruktur publik. Hati-hati, الضريبة مرتفع يمكن memicu protes المواطنين!",
-    "satisfaction": "Indeks الرضا المواطنين (الضريبة)"
+    "description": "اضبط التعرفة الضريبية الوطنية لتغطية الإنفاق العسكري والبنية التحتية العامة. احذر؛ فقد تؤدي الضرائب المرتفعة إلى احتجاجات المواطنين!",
+    "satisfaction": "مؤشر الترضية العامة (الفاكس)"
   },
   "confirmation": {
     "title": "تأكيد تعديلات الضرائب",
     "changesApply": "سيُطبق التغيير في معدلات الضرائب وفق اختياراتك. هل تريد المتابعة؟",
-    "noChanges": "لا يزال يوجد perubahan tarif. تأكيد من أجل رجوع إلى forum dialog.",
+    "noChanges": "ولم تتغير أي معدلات ضريبية. التأكيد على العودة إلى منتدى الحوار.",
     "back": "رجوع",
     "yes": "نعم, تأكيد"
   }
