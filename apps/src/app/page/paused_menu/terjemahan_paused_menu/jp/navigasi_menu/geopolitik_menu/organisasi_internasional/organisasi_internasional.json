@@ -231,7 +231,7 @@
         "eligible": "あなたの国( )は、20の主要なGDPネットワールドに入ります。 {country}",
         "ineligible": "= = = = {country} {rank}",
         "unknown": "州のGDPの順位は、すべての国から計算することはできません。",
-        "details": "純 PDBの評価: 国. {rank} {total}"
+        "details": "純PDB評価：順位 {rank} {total}"
       },
       "religion": {
         "eligible": "あなたの国の主宗教( )はイスラム教徒です。 {country}",

@@ -4,17 +4,17 @@
     "infoTitle": "контролируемые территории",
     "infoDescription": "Этот список включает полностью аннексированные страны и города, которые все еще контролируются отдельно. Данные отражают изменения в контроле на карте.",
     "emptyTitle": "Ни одна территория не контролируется",
-    "emptyDescription": "Территории или города, контролируемые{country}Он появится здесь.",
+    "emptyDescription": "Территории или города, контролируемые {country} Он появится здесь.",
     "countryFallback": "Страна"
   },
   "summary": {
-    "description": "территорий под{country}контроль",
+    "description": "территорий под {country} контроль",
     "annexedCountries": "Страны, включенные в приложение:{count}",
     "capturedCities": "Города захвачены:{count}"
   },
   "territory": {
     "fullAnnexation": "Полная аннексия",
-    "capturedCityCount": "{count}захваченные города",
-    "showCities": "Посмотреть города{count})"
+    "capturedCityCount": "{count} захваченные города",
+    "showCities": "Посмотреть города {count})"
   }
 }

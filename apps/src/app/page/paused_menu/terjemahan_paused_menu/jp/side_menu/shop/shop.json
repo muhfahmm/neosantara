@@ -74,7 +74,7 @@
       "checkoutFailed": "支払いトランザクションを実行できませんでした。",
       "loginRequired": "チャージするには、まず Google にログインしてください。"
     },
-    "playStoreMessage": "Google Play Billing を使用した Google Play アプリでの購入。",
+    "playStoreMessage": "Google Play 請求 を使用した Google Play アプリでの購入。",
     "backToShop": "ストアに戻る",
     "confirmTopUp": "チャージを確認",
     "successTitle": "支払いが成功しました！",
@@ -135,7 +135,7 @@
     "chooseVirtualAccountBank": "銀行のバーチャルアカウントを選択してください",
     "processingPayment": "支払いを処理しています...",
     "payNow": "今すぐ支払う • {amount}",
-    "secureProcessing": "Midtrans Core API 経由で安全に処理"
+    "secureProcessing": "Midtrans コア API 経由で安全に処理"
   },
   "walletClaim": {
     "invalidAmount": "有効なNEOの金額を入力してください。",
@@ -208,7 +208,7 @@
   "loadOfferCatalog": {
     "offer_gem_10k": {
       "title": "特別オファー 10,000 ジェム",
-      "subtitle": "専用の Flash パッケージロードゲーム",
+      "subtitle": "限定フラッシュセールパッケージ",
       "saveBadge": "33% 節約"
     },
     "offer_gem_15k": {
@@ -218,7 +218,7 @@
     },
     "offer_gem_20k": {
       "title": "特別オファー 20,000 ジェム",
-      "subtitle": "特別な Sultan パッケージ ロード ゲーム",
+      "subtitle": "特別な スルタン パッケージ ロード ゲーム",
       "saveBadge": "37% 節約"
     },
     "offer_neo_50m": {

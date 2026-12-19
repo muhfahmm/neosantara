@@ -872,16 +872,16 @@
   "economicChange": {
     "tax": {
       "sender": "Directorate General of Taxation & Business Associations",
-      "increaseTitle": "Public Protest: {taxName} Tax Raised ({oldRate}% {newRate}%)",
+      "increaseTitle": "Public Protest: {taxName} Tax Raised ({oldRate}% → {newRate}%)",
       "increaseMessage": "Workers' unions and businesses have voiced discontent over the {taxName} rate increase from {oldRate}% to {newRate}%. The policy is seen as reducing purchasing power and raising industry costs.",
-      "decreaseTitle": "Public Approval: {taxName} Tax Reduced ({oldRate}% {newRate}%)",
+      "decreaseTitle": "Public Approval: {taxName} Tax Reduced ({oldRate}% → {newRate}%)",
       "decreaseMessage": "The public and industry welcome the {taxName} rate reduction from {oldRate}% to {newRate}%. The move is expected to boost domestic consumption and investment competitiveness."
     },
     "price": {
       "sender": "Market Traders' & Consumers' Association",
-      "increaseTitle": "Price Surge: {itemName} Rises (Rp {oldPrice} Rp {newPrice})",
+      "increaseTitle": "Price Surge: {itemName} Rises (Rp {oldPrice} → Rp {newPrice})",
       "increaseMessage": "Households and small traders report a rise in {itemName} prices from Rp {oldPrice} to Rp {newPrice}. The increase is putting pressure on lower-income households' purchasing power.",
-      "decreaseTitle": "More Affordable: {itemName} Price Falls (Rp {oldPrice} Rp {newPrice})",
+      "decreaseTitle": "More Affordable: {itemName} Price Falls (Rp {oldPrice} → Rp {newPrice})",
       "decreaseMessage": "The public welcomes the drop in {itemName} prices from Rp {oldPrice} to Rp {newPrice}. More affordable food helps stabilize inflation and improve public satisfaction."
     },
     "subsidy": {
@@ -1458,9 +1458,9 @@
     },
     "cabinet": {
       "sender": "Cabinet Secretariat & National Council of Ministries",
-      "upgradeTitle": " CABINET UPGRADE: {department} (Level {oldLevel} Level {newLevel})",
+      "upgradeTitle": " CABINET UPGRADE: {department} (Level {oldLevel} → {newLevel})",
       "upgradeMessage": "The President and Cabinet approved additional funding and increased operational capacity for {department}, from Level {oldLevel} to Level {newLevel}. This strengthens {effect}.",
-      "restructureTitle": "CABINET RESTRUCTURING: {department} (Level {oldLevel} Level {newLevel})",
+      "restructureTitle": "CABINET RESTRUCTURING: {department} (Level {oldLevel} → {newLevel})",
       "restructureMessage": "The government adjusted ministry spending efficiency for {department}, from Level {oldLevel} to Level {newLevel}."
     },
     "organization": {

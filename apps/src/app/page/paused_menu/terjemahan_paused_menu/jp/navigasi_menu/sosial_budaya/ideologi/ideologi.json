@@ -1,6 +1,6 @@
 {
-  "title": "Fasifahと国家のイデオ",
-  "tabCountry": "状態のideology",
+  "title": "イデオロギーと国家方針",
+  "tabCountry": "国家のイデオロギー",
   "tabWorld": "ワールド",
   "searchPlaceholder": "病態や状態を見つける...",
   "sortDefault": "デフォルト",
@@ -102,7 +102,7 @@
         }
       },
       "liberalisme": {
-        "description": "個々の自由、市民権、友好的な国際関係および自由な市場に焦点を合わせるideology。",
+        "description": "個々の自由、市民権、友好的な国際関係および自由な市場に焦点を合わせるイデオロギー。",
         "characteristics": {
           "first": "個人や市場の自由",
           "second": "グローバル化支援",

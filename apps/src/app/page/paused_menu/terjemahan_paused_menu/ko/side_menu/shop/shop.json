@@ -85,16 +85,16 @@
     "createNewOrder": "새 주문 생성",
     "back": "뒤로",
     "timeRemaining": "남은 시간 {countdown}",
-    "scanQris": "인도네시아 표준 큐알 코드 스캔",
-    "qrisAlt": "인도네시아 표준 결제 큐알 코드",
-    "qrPreviewUnavailable": "큐알 코드 미리보기를 불러오지 못했습니다. 아래 큐알 코드 열기 버튼을 클릭하세요.",
+    "scanQris": "인도네시아 표준 QR 코드 스캔",
+    "qrisAlt": "인도네시아 표준 결제 QR 코드",
+    "qrPreviewUnavailable": "QR 코드 미리보기를 불러오지 못했습니다. 아래 QR 코드 열기 버튼을 클릭하세요.",
     "copied": "복사됨",
-    "copyQr": "큐알 코드 복사",
-    "openOrSaveQr": "큐알 코드 열기/저장",
+    "copyQr": "QR 코드 복사",
+    "openOrSaveQr": "QR 코드 열기/저장",
     "virtualAccount": "가상계좌 {bank}",
     "copy": "복사",
     "transferInstructions": "모바일 뱅킹이나 {bank} 은행의 현금자동입출금기를 통해 {amount}을 정확히 이체하세요.",
-    "ewalletQrAlt": "디지털 지갑 큐알 코드",
+    "ewalletQrAlt": "디지털 지갑 QR 코드",
     "openPaymentApp": "{app} 애플리케이션을 엽니다.",
     "totalUnits": "합계 {amount} {unit}",
     "totalPayment": "총 결제금액",
@@ -116,7 +116,7 @@
     "choosePaymentMethod": "결제 방법 선택",
     "methods": {
       "qris": {
-        "label": "큐리스",
+        "label": "QRIS",
         "subtitle": "모든 전자 지갑 및 M-뱅킹"
       },
       "gopay": {
@@ -147,7 +147,7 @@
     "warning": "경고: 캐시된 NEO는 이번 세션에 국고로 들어가며 세션을 저장하지 않고 새 게임을 시작하면 손실됩니다.",
     "amountPlaceholder": "NEO 수",
     "all": "모두",
-    "processing": "녹는중...",
+    "processing": "처리 중...",
     "confirm": "지불 확인"
   },
   "premiumCatalog": {

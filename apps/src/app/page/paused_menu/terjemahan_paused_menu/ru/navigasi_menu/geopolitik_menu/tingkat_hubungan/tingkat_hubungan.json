@@ -28,7 +28,7 @@
   },
   "legend": {
     "title": "Показатели дипломатических отношений",
-    "countryCount": "(){count}страны)"
+    "countryCount": "(){count} страны)"
   },
   "statuses": {
     "veryPoor": "Очень бедный",

@@ -5,23 +5,23 @@
     "title": "Стратегические рекомендации и анализ:{sector}",
     "subtitle": "Оценка жилищного потенциала в отношении населения",
     "sectionTitle": "Подробности жилищного анализа",
-    "itemCount": "{count}Типы жилья",
+    "itemCount": "{count} Типы жилья",
     "build": "строить",
-    "itemDetails": "Возможности:{capacity}человек/подразделение · Построено:{count}единицы{total}люди",
-    "unitsNeeded": "+{count}Необходимые единицы",
+    "itemDetails": "Возможности:{capacity} человек/подразделение · Построено:{count} единицы {total} люди",
+    "unitsNeeded": "+{count} Необходимые единицы",
     "sufficient": "достаточный",
     "capacityPerUnit": "Мощность на единицу",
     "installedCapacity": "Установленная мощность",
     "capacityDeficit": "Дефицит жилищного потенциала",
     "capacitySurplus": "Избыток жилищного потенциала",
     "people": "люди",
-    "summaryDeficit": "Существует дефицит жилищного потенциала{deficit}Бездомные (homeless). Подумайте о строительстве хотя бы{units}больше{sector}единицы.",
-    "summarySufficient": "Национальный жилищный потенциал является достаточным, с избытком{surplus}против общей численности населения{population}."
+    "summaryDeficit": "Существует дефицит жилищного потенциала {deficit} Бездомные. Подумайте о строительстве хотя бы {units} больше {sector} единицы.",
+    "summarySufficient": "Национальный жилищный потенциал является достаточным, с избытком {surplus} против общей численности населения {population}."
   },
   "buildings": {
     "rumah_subsidi": "Доступное государственное жилье",
     "apartemen": "Современные высотные апартаменты",
-    "mansion": "Роскошный комплекс Mansion"
+    "mansion": "Роскошный жилой комплекс"
   },
   "tabs": {
     "rumah_subsidi": "Доступное жилье",
@@ -35,13 +35,13 @@
   },
   "actions": {
     "aiSuggestions": "Посмотреть стратегические жилищные рекомендации",
-    "build": "строить{building}",
+    "build": "строить {building}",
     "buildingInfo": "Построение информации",
-    "groupInfo": "{building}Информация",
+    "groupInfo": "{building} Информация",
     "unit": "единицы",
     "people": "Люди",
     "person": "человек",
-    "shortage": " {count}Люди остаются бездомными из-за нехватки жилья.{percent}% населения не проживает."
+    "shortage": " {count} Люди остаются бездомными из-за нехватки жилья.{percent}% населения не проживает."
   },
   "info": {
     "day": "день",
@@ -55,7 +55,7 @@
     "totalCapacity": "Общая мощность",
     "populationNeed": "Потребность (население)",
     "housingSurplus": "Избыток жилья",
-    "homelessShortage": "Бездомные / Homeless",
+    "homelessShortage": "Бездомные",
     "surplus": "(избыток)",
     "homeless": "(бездомный)",
     "coverage": "Покрытие",
@@ -63,7 +63,7 @@
     "registeredUnits": "Зарегистрированные единицы",
     "unitCapacity": "Вместимость/единица",
     "totalCategoryCapacity": "Общая емкость категории",
-    "accommodates": "Проживание{percent}% от общей численности населения страны.",
+    "accommodates": "Проживание {percent}% от общей численности населения страны.",
     "satisfactionHousing": "Индекс удовлетворенности населения (жилье)",
     "buildingInfoTitle": "Строительная информация -{building}",
     "electricityUnit": "Потребляемая электроэнергия (на единицу):",
@@ -92,18 +92,18 @@
     "insufficientFunds": "Недостаточное финансирование",
     "start": "Начало строительства",
     "totalTime": "Общее время строительства:",
-    "productionPerDay": "{building}Производство в день:",
+    "productionPerDay": "{building} Производство в день:",
     "satisfactionImpact": "Влияние удовлетворенности:"
   },
   "warning": {
-    "built": "Успех! построенный{count} {building}.",
+    "built": "Успех! построенный {count} {building}.",
     "budgetOrMaterials": "Объем строительства превышает имеющийся бюджет или материалы (максимум){max}).",
-    "insufficientFunds": "Национальная казна не располагает достаточными средствами для строительства{count} {building}!",
-    "materialTabMissing": "Ни одна производственная вкладка не зарегистрирована{material}.",
-    "materialProducedInTab": "{material}производится в{tab}вкладка.",
+    "insufficientFunds": "Национальная казна не располагает достаточными средствами для строительства {count} {building}!",
+    "materialTabMissing": "Ни одна производственная вкладка не зарегистрирована {material}.",
+    "materialProducedInTab": "{material} производится в {tab} вкладка.",
     "emptyMaterials": "Нет материалов на складе",
-    "cannotContinue": "Строительство{building}Не может продолжаться, потому что следующие материалы отсутствуют (0):",
+    "cannotContinue": "Строительство {building} Не может продолжаться, потому что следующие материалы отсутствуют (0):",
     "clickMaterial": "Нажмите на имя материала в списке выше, чтобы просмотреть информацию о его производстве.",
-    "closeAndRestock": "Close & Restock"
+    "closeAndRestock": "Закрыть и пополнить запас"
   }
 }

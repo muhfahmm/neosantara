@@ -14,7 +14,7 @@
     "fifaWorldCup": "FIFAワールドカップ",
     "f1Race": "F1レース"
   },
-  "finished": "問合せ先: Rémi Coulom. {date}",
+  "finished": "問い合わせ先：Rémi Coulom. {date}",
   "satisfactionBonus": "+ {value}",
   "sportsBonus": "+ ボーナススポーツ省( %) {value}",
   "duration": "期間: 日 {days}",

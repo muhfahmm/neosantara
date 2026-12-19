@@ -29,7 +29,7 @@
     "power": "パワー",
     "versus": "VSシリーズ",
     "fuelLabel": "燃料攻撃",
-    "automation": "軍隊の蒸発のAutomatization:",
+    "automation": "軍隊移動の自動化：",
     "deployAll": "高められたすべて(100%)",
     "resetAll": "リセット すべて (0%)",
     "unitType": "兵器・部隊の種類",
@@ -38,11 +38,11 @@
     "resetGroup": "リセット (0%)",
     "cancel": "キャンセル",
     "confirm": "攻撃を確認する",
-    "militaryAidTitle": "管理者のミラー HELP",
+    "militaryAidTitle": "管理者による軍事援助",
     "militaryAidConfirm": "ツイート",
     "peacekeeperTitle": "社長の投資顧問",
     "peacekeeperConfirm": "ツイート",
-    "militaryAidSender": "Sender スクエア",
+    "militaryAidSender": "軍事援助送信者",
     "militaryAidTarget": "味方された力"
   },
   "mandate": {
@@ -61,7 +61,7 @@
   "units": {
     "barak": "不当な力",
     "tank_tempur_utama": "メインバトルタンク",
-    "apc_ifv": "装甲人員のTranquilityおよびInfantryの戦闘車",
+    "apc_ifv": "装甲兵員輸送車両",
     "artileri_berat": "重いアーチェリー",
     "sistem_peluncur_roket": "ロケットランチャーシステム",
     "pertahanan_udara_mobile": "移動式空気防衛",
@@ -123,7 +123,7 @@
     "retreatClose": "リトリート&クローズレポート"
   },
   "analysis": {
-    "title": "農業のDEFENSE及びフェムール",
+    "title": "農業防衛と封鎖",
     "subtitle": "軍事インテリジェンスオペレーション分析",
     "attackerYou": "攻撃スクワッド (あなた)",
     "coalition": "国連ジョイントフォース",
@@ -145,10 +145,10 @@
     "winProbability": {
       "title": "チャンスの推定勝利",
       "user": "機会 (あなた) 勝つ {country}",
-      "opponent": "機会 (opponent) 勝つ {country}",
+      "opponent": "勝利を選択（相手） {country}",
       "draw": "シリーズチャンス",
       "simulations": "シミュレーション {count}",
-      "balanced": "Imbang: 優秀な党は明確ではないです"
+      "balanced": "互角：優勢な勢力は明確ではありません"
     }
   },
   "warResult": {
@@ -170,7 +170,7 @@
     "defenseScore": "防衛スコア( ) {country}",
     "defenderScore": "防衛スコア( ) {country}",
     "lossTitle": "ユニットミス詳細",
-    "lossDescription": "損失のEsticityは戦闘力の低下に基づいてdisproportionateです。",
+    "lossDescription": "損失の不均衡は、戦闘力の低下に基づいています。",
     "lossEntry": "{quantity} {unit}",
     "noLosses": "記録された単位を欠落させません。",
     "remaining": "{remaining} {deployed}",

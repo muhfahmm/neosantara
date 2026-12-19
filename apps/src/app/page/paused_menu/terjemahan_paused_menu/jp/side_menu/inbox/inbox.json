@@ -345,7 +345,7 @@
     }
   },
   "disaster": {
-    "naturalTitle": "自然災害: {name} IN {province}",
+    "naturalTitle": "自然災害：{province}の{name}",
     "naturalBadge": "自然災害",
     "victims": "影響を受けた犠牲者",
     "financialLoss": "経済的損失",
@@ -358,7 +358,7 @@
     "policeOperationSuccessTitle": "警察の作戦は成功した",
     "policeOperationSuccessMessage": "警察活動に{cost} NEOを投入しました。大統領の支持率が2ポイント上昇し、治安・満足度・福祉が改善しました。",
     "handled": "救援を完全派遣",
-    "wabahTitle": "病気の流行: {name} IN {province}",
+    "wabahTitle": "疫病発生：{province}の{name}",
     "wabahBadge": "病気の流行",
     "infected": "感染者確認",
     "quarantineCost": "検疫管理コスト",
@@ -985,7 +985,7 @@
       "researchContractEndedTitle": "研究契約は終了しました",
       "researchContractEndedMessage": "{country}との共同研究契約は終了しました。",
       "allyCalledTitle": "味方が呼ばれた",
-      "allyCalledMessage": "{country}に関するAllyサポートのリクエストが送信されました。",
+      "allyCalledMessage": "{country}への同盟支援要請を送信しました。",
       "sanctionsAppliedTitle": "制裁適用",
       "sanctionsAppliedMessage": "{country}に制裁措置が適用されました。外交関係は{relationPenalty}ポイント低下します。",
       "tradeOfferRejectedTitle": "貿易協定の提案は拒否されました",
@@ -1413,7 +1413,7 @@
     "basicNeeds": {
       "electricity": {
         "title": "電力不足の警告: {step}% の供給不足",
-        "sender": "PT PLN (ペルセロ) & National Power Grid",
+        "sender": "PT PLN（ペルセロ）とNational Power Grid",
         "message": "全国の送電網には {deficit} MW (総需要の {step}%) の供給不足があります。現在の生産量は {production} MW ですが、推定消費量は {consumption} MW です。計画停電を防ぐために追加の発電所を稼働させます。この危機により国民の満足度は{ratingPenalty}ポイント低下します。"
       },
       "housing": {
@@ -1441,7 +1441,7 @@
     "populationCrisis": {
       "title": "{status}",
       "sender": "人口省",
-      "message": "{factor} は Tier {tier} まで悪化しました。純成長率: {netGrowth} 人/日。",
+      "message": "{factor} はランク{tier}まで悪化しました。純成長率： {netGrowth} 人/日。",
       "status": {
         "nationalCrisis": "国家危機",
         "foodCrisis": "食糧危機",

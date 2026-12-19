@@ -85,7 +85,7 @@
     "totalPayment": "総支払",
     "summary": "ローンサマリー",
     "cashBalance": "州の現金サルド",
-    "outstanding": "荷を積まれる合計",
+    "outstanding": "未払い合計",
     "ready": "ローンは確認する準備ができています",
     "approvalNote": "ローンは、承認時に州の現金に直接追加されます。",
     "cancel": "キャンセル",

@@ -18,23 +18,23 @@
     "totalPower": "Полная сила",
     "actions": "Меры",
     "actionTitle": "Запуск шпионской миссии",
-    "actionAria": "Запуск шпионской миссии в{country}"
+    "actionAria": "Запуск шпионской миссии в {country}"
   },
   "confirmation": {
-    "title": "Подтвердить шпионаж в{target}",
+    "title": "Подтвердить шпионаж в {target}",
     "operationTarget": "Шпионская операция Объективная",
     "personnelTitle": "Интеллектуальный персонал",
     "personnelCount": "Шпионы:{count}",
     "recruit": "набирать",
     "sendPersonnel": "Персонал для развертывания:",
-    "maximum": "Максимально{count})",
+    "maximum": "Максимально {count})",
     "decrease": "Сокращение шпионского персонала",
     "increase": "Увеличение шпионского персонала",
     "countAria": "Подсчет шпионского персонала",
     "cancel": "отменить",
     "launch": "Запуск миссии",
     "depleted": "Никаких шпионов не осталось",
-    "insufficientPersonnel": "{available}Шпионы есть, но эта операция требует{required}персонал.",
+    "insufficientPersonnel": "{available} Шпионы есть, но эта операция требует {required} персонал.",
     "targets": {
       "militer": {
         "label": "Военная и оборонная разведка",
@@ -54,7 +54,7 @@
     "remaining": "оставаться",
     "fallback": "База данных недоступна, стоимость временно оценивается.",
     "insufficient": "Недостаточные запасы нефти",
-    "warning": "Предупреждение: оставшаяся нефть ниже суточной потребности электростанции{amount}бочки)."
+    "warning": "Предупреждение: оставшаяся нефть ниже суточной потребности электростанции {amount} бочки)."
   },
   "recruit": {
     "title": "Вербовка шпионов",
@@ -62,40 +62,40 @@
     "person": "персонал",
     "costPerPerson": "Стоимость на человека:",
     "count": "Номер для набора:",
-    "maximum": "Максимально{count})",
+    "maximum": "Максимально {count})",
     "totalCost": "Общая стоимость набора:",
     "availableBalance": "Казначейство / Баланс:",
-    "confirm": "Набор персонала{count})",
+    "confirm": "Набор персонала {count})",
     "insufficientFunds": "Недостаточный NEO"
   },
   "result": {
     "title": "Результаты шпионской операции",
     "success": "Миссия шпионажа успешна",
     "failure": "Шпионская миссия провалилась",
-    "successMessage": "Шпионская операция{operationTarget}успешно осуществляется в{target}Наши агенты разведки собрали секретную информацию цели.",
-    "failureMessage": "Шпионская операция{operationTarget}неудавшийся в{target}Местные силы безопасности обнаружили наших агентов разведки.",
+    "successMessage": "Шпионская операция {operationTarget} успешно осуществляется в {target} Наши агенты разведки собрали секретную информацию цели.",
+    "failureMessage": "Шпионская операция {operationTarget} неудавшийся в {target} Местные силы безопасности обнаружили наших агентов разведки.",
     "successChance": "Шанс на успех при запуске операции:",
     "close": "Закрыть"
   },
   "report": {
-    "fiscalTitle": "{country}Финансовый отчет",
+    "fiscalTitle": "{country} Финансовый отчет",
     "budget": "Национальный бюджет",
     "dailyTax": "Предполагаемые налоговые поступления",
     "daily": "день",
-    "militaryTitle": "{country}Доклад о военной мощи",
+    "militaryTitle": "{country} Доклад о военной мощи",
     "land": "Земля",
     "air": "Воздух",
     "sea": "море",
-    "unitsAndPower": "{units}единицы - сила{power}",
-    "total": "Всего:{units}единицы - сила{power}HP{health}",
+    "unitsAndPower": "{units} единицы - сила {power}",
+    "total": "Всего:{units} единицы - сила {power}HP{health}",
     "noUnits": "Единицы не обнаружены.",
     "unit": "единица",
     "power": "сила",
-    "health": "HP",
+    "health": "HP — здоровье",
     "taxLabels": {
       "income_tax": "Персональный подоходный налог",
       "corporate_tax": "Корпоративный налог",
-      "vat": "Налог на добавленную стоимость (VAT)",
+      "vat": "Налог на добавленную стоимость",
       "cigarette_tax": "Акцизный налог",
       "environment_tax": "Экологический налог"
     }

@@ -27,7 +27,7 @@
     "enableItem": "補助金を有効にします {item}",
     "disableItem": "無効な補助金ー {item}",
     "changes": {
-      "reinstated": ": subsidies 復元 / 有効 {name}",
+      "reinstated": "補助金の復元 / 有効 {name}",
       "revoked": ": 補助金ーが呼び出された {name}"
     },
     "info": {

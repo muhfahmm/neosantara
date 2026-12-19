@@ -3,15 +3,15 @@
   "infoButton": "Национальная электросетевая информация",
   "tabs": {
     "user": "Ваш баланс",
-    "global": "Баланс{count}Страны"
+    "global": "Баланс {count} Страны"
   },
   "searchPlaceholder": "Поиск названий стран...",
   "searchAriaLabel": "Поиск по названиям стран",
-  "statsTitle": "Статистика Grid",
+  "statsTitle": "Статистика сети",
   "totalProduction": "Общее производство электроэнергии",
   "estimatedConsumption": "Предполагаемое потребление",
   "viewDetails": "Посмотреть детали",
-  "megawattUnit": "MW",
+  "megawattUnit": "МВт",
   "detail": {
     "title": "Расчетное снижение потребления электроэнергии",
     "activePlants": "Активные электростанции",
@@ -21,11 +21,11 @@
     "nationalSurplus": "Избыток национальной власти",
     "nationalDeficit": "Национальный дефицит электроэнергии",
     "productionAndMining": "Производство и добыча",
-    "industryCount": "{count}Типы отраслей",
+    "industryCount": "{count} Типы отраслей",
     "publicPlaces": "Государственные учреждения",
-    "publicFacilitiesCount": "{count}общественные объекты",
+    "publicFacilitiesCount": "{count} общественные объекты",
     "defenseSecurity": "Оборона и безопасность",
-    "basesInfrastructureCount": "{count}Базы и инфраструктура",
+    "basesInfrastructureCount": "{count} Базы и инфраструктура",
     "housingSettlements": "Жилье и поселения",
     "householdLoad": "Спрос на жилье",
     "tabs": {

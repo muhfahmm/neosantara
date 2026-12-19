@@ -35,7 +35,7 @@
     "KIRIM_DANA_DARURAT": "send reconstruction aid to help residents affected by the disaster",
     "BANTUAN_TERBATAS": "conduct a basic evacuation due to limited aid funds",
     "OPERASI_PENERTIBAN": "deploy police operations to handle the security incident",
-    "PATROLI_RUTIN": "step up routine patrols because there is not enough funding for a special operation",
+    "PATROLI_RUTIN": "maximize routine patrols because there is not enough funding for a special operation",
     "TERIMA_PEMBELIAN": "accept the import offer to meet industrial needs",
     "TOLAK_PEMBELIAN": "reject the purchase offer because supplies are sufficient or funds are being prioritized",
     "PENGAMATAN_PASAR": "monitor commodity market trends",

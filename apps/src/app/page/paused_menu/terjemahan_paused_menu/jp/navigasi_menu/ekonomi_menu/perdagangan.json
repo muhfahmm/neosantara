@@ -2,7 +2,7 @@
   "title": "貿易",
   "market": {
     "title": "詳細情報",
-    "priceInfoButton": "WTO&Regionの価格効果情報を見る",
+    "priceInfoButton": "WTOおよび地域別の価格影響情報を見る",
     "blockedInfoButton": "市場ブロック情報",
     "blockedInfoTitle": "情報ブロック",
     "blockedTitle": "ブロックされた貿易",
@@ -178,8 +178,8 @@
       "padi": "パディファーム",
       "gandum": "小麦ファーム",
       "jagung": "トウモロコシファーム",
-      "sayur": "Mayur 野菜",
-      "umbi": "Umbianファーム",
+      "sayur": "野菜",
+      "umbi": "根菜",
       "kedelai": "大豆ファーム",
       "kelapa_sawit": "ヤシヤシヤシヤシヤシの植林",
       "kopi": "コーヒー工場",
@@ -194,7 +194,7 @@
       "gula": "砂糖の生産",
       "roti": "パンの生産",
       "pengolahan_daging": "肉加工",
-      "mie_instan": "生産のMi Instan",
+      "mie_instan": "インスタント麺の生産",
       "minyak_goreng": "フライドオイルの生産",
       "susu": "ミルクの生産"
     },

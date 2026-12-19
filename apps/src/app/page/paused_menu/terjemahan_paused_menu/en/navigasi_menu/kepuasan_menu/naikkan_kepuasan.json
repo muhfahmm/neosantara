@@ -21,7 +21,7 @@
   "ongoing": "In Progress",
   "chooseEvent": "Choose an Event",
   "feedback": {
-    "success": "The President launched the {title} program! Budget reduced by -{cost} NEO. The event will run for {duration} days, end, and improve satisfaction on {endDate}."
+    "success": "The President launched the {title} program! Budget reduced by -{cost} NEO. The event will run for {duration} days and conclude on {endDate}, improving satisfaction."
   },
   "info": {
     "title": "Public Satisfaction Improvement Information",

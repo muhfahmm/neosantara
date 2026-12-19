@@ -25,7 +25,7 @@
     "noResults": "검색어와 일치하는 국가가 없습니다.",
     "maximum": "한계",
     "gracePeriod": "유예기간",
-    "borrow": "빌리다"
+    "borrow": "대출받기"
   },
   "institution": {
     "restrictedBanner": "국제통화기금과 세계은행 대출이 차단되었습니다. 평균 국유화율이 50%를 넘는 공산주의 이념입니다.",
@@ -37,7 +37,7 @@
     "decreaseAmount": "100만 감소",
     "setMaximumAmount": "1500만으로 설정",
     "repaymentTerm": "상환기간",
-    "submit": "크레딧 신청",
+    "submit": "대출 신청",
     "errors": {
       "restricted": "평균 국유화율이 50%를 넘는 공산주의 국가에서는 국제통화기금과 세계은행 대출을 이용할 수 없습니다.",
       "cooldown": "{date} 이후에 다른 대출을 신청할 수 있습니다.",
@@ -70,7 +70,7 @@
       "source": "국가",
       "principal": "대출 원금",
       "interest": "초기이자",
-      "paid": "유급의",
+      "paid": "상환액",
       "penalty": "패널티",
       "currentTotal": "현재 합계",
       "dueDate": "마감일"
@@ -80,7 +80,7 @@
     "title": "대출 확인",
     "source": "대출처",
     "amount": "대출금액",
-    "interest": "관심",
+    "interest": "이자",
     "term": "유예기간",
     "totalPayment": "총 결제금액",
     "summary": "대출 요약",
@@ -114,6 +114,6 @@
   "info": {
     "title": "대출 및 부채 정보",
     "paragraphOne": "다른 나라나 국제 기관으로부터의 대출은 국가의 총 부채뿐만 아니라 국고에 추가됩니다. ",
-    "paragraphTwo": "국내총생산 대비 부채 비율은 총부채를 국가 경제 규모와 비교합니다."
+    "paragraphTwo": "국내총생산 대비 부채 비율은 총부채와 국가 경제 규모를 비교합니다. 안전 기준은 기본적으로 60%이며 적용 중인 보너스에 따라 변동할 수 있습니다. 대출 기록을 확인하고 기한 전에 상환하여 연체료를 피하세요."
   }
 }

@@ -2,7 +2,7 @@
   "title": "Настройки",
   "backToPausedMenu": "Вернуться в меню паузы",
   "audio": {
-    "musicVolume": "Музыкальный том{value}%)",
+    "musicVolume": "Музыкальный том {value}%)",
     "sfxVolume": "Звуковые эффекты (){value}%)"
   },
   "display": {

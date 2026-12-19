@@ -12,17 +12,17 @@
   "search": "Поиск...",
   "desktopOnlyGuard": {
     "title": "Веб-доступ ограничен",
-    "description": "Система моделирования Neosantara работает как бэкэнд-сервис и API. Интерфейс игры доступен только через официальный рабочий стол или мобильное приложение.",
+    "description": "Система моделирования Neosantara работает как серверная служба и интерфейс API. Интерфейс игры доступен только через официальный рабочий стол или мобильное приложение.",
     "desktopLabel": "Настольное приложение",
-    "desktopPlatform": "Windows (.exe)",
+    "desktopPlatform": "Windows — настольное приложение (.exe)",
     "mobileLabel": "Мобильное приложение",
-    "mobilePlatform": "Android (.apk)",
+    "mobilePlatform": "Android — мобильное приложение (.apk)",
     "returnToPortal": "Вернуться на портал загрузки",
     "middlewareHint": "Запустите npm run dev или npm run electron:start в терминале, чтобы открыть игру в настольном приложении."
   },
   "authErrors": {
     "required": "Войдите в Google, прежде чем получить доступ к сохраненным играм.",
-    "googleClientIdMissing": "Идентификатор клиента Google Desktop не настроен.",
+    "googleClientIdMissing": "Идентификатор настольного клиента Google не настроен.",
     "googleTokenMissing": "Аутентификация Google не вернула токен идентификации.",
     "googleLoginTimeout": "Время входа в Google истекло. Повторите попытку.",
     "googleLoginCancelled": "Вход через Google был отменён.",
@@ -36,10 +36,10 @@
     "countryProfileReadOnly": "Встроенные страновые профили только для чтения. Сохраните изменения религии или идеологии в ваших данных об игре.",
     "productionCategoryNotFound": "Категории производственных требований не найдены.",
     "buildingRequirementsNotFound": "Требования к строительству не найдены.",
-    "productionRequirementsLoadFailed": "Не выполнил требования к производству.",
+    "productionRequirementsLoadFailed": "Не удалось загрузить требования к производству.",
     "priceDataLoadFailed": "Не удалось установить цены на товары.",
     "savePayloadTooLarge": "Размер данных сохранения превышает лимит в 15 МБ.",
-    "saveJsonInvalid": "Недействительный формат сохранения JSON.",
+    "saveJsonInvalid": "Недействительный формат сохранения данных.",
     "savePayloadInvalid": "Недействительные данные.",
     "saveVersionRequired": "Включите ожидаемую версию (целое число >= 1) при обновлении сохранения.",
     "saveConflict": "Данные сохранения обновлены на другом устройстве или вкладке. Перезагрузите страницу перед повторным сохранением.",
@@ -49,14 +49,14 @@
     "tourismDataLoadFailed": "Не удалось загрузить данные о туристической привлекательности.",
     "simulationOriginInvalid": "Недействительное происхождение запроса.",
     "simulationPayloadTooLarge": "Полезная нагрузка превышает допустимый предел размера.",
-    "simulationJsonInvalid": "Недействительный формат JSON.",
+    "simulationJsonInvalid": "Недействительный формат данных моделирования.",
     "simulationTimingInvalid": "Недействительные данные о сроках.",
     "checkoutBankRequired": "Выберите банк назначения для банковских переводов.",
     "checkoutRateLimited": "Слишком много попыток проверки. Попробуйте еще раз через 1 минуту.",
     "checkoutInvalid": "Недействительный запрос.",
     "checkoutPackageUnavailable": "Верхний пакет не найден или неактивен.",
     "checkoutItemAlreadyOwned": "Вы уже владеете этой премией.",
-    "checkoutPendingLimit": "Вы можете иметь максимум{max}Незавершенные сделки за один раз.",
+    "checkoutPendingLimit": "Одновременно можно иметь не более {max} незавершённых сделок.",
     "checkoutPaymentFailed": "Не удалось создать платеж. Повторите попытку.",
     "checkoutFailed": "Во время обработки проверки произошла ошибка.",
     "midtransPayloadInvalid": "Недействительная полезная нагрузка.",
@@ -69,7 +69,7 @@
     "gemsRequestInvalid": "Недействительный запрос на расходы.",
     "gemsBalanceInsufficient": "Недостаточно драгоценных камней в вашем кошельке.",
     "gemsSpendConflict": "Этот идентификатор расхода уже использовался для другой суммы.",
-    "gemsSpendIdInvalid": "Недействительный ID.",
+    "gemsSpendIdInvalid": "Недействительный идентификатор.",
     "gemsSpendFailed": "Не удалось вычесть драгоценные камни из вашего кошелька.",
     "neoClaimRequestInvalid": "Недействительный запрос на вывод NEO.",
     "neoBalanceInsufficient": "Недостаток NEO в вашем кошельке.",
@@ -85,10 +85,10 @@
   "apiMessages": {
     "gameSaveUpdated": "Файл сохранения успешно обновлён."
   },
-  "infoTitle": "{title}Информация",
+  "infoTitle": "{title} Информация",
   "understand": "Понял.",
   "errorBoundary": {
-    "title": "NEOSANTARA RECOVERY MODE",
+    "title": "Режим восстановления NEOSANTARA",
     "description": "Что-то пошло не так при загрузке интерфейса системы. Перезагрузите страницу или перейдите прямо к симуляции.",
     "startSimulation": "Начать моделирование",
     "reload": "Перезагрузить"
@@ -102,11 +102,11 @@
     "title": "Стоимость проезда",
     "calculating": "Вычисление...",
     "barrels": "баррели нефти",
-    "stock": "Акции",
-    "remaining": "оставаться",
+    "stock": "Запасы",
+    "remaining": "Осталось",
     "fallback": "База данных недоступна, стоимость оценивается.",
     "insufficient": "Недостаточные запасы нефти.",
-    "warning": "Оставшаяся нефть ниже суточной потребности электростанции{amount}бочки)."
+    "warning": "Оставшаяся нефть ниже суточной потребности электростанции {amount} бочки)."
   },
   "rootConstructionModal": {
     "title": "Подтверждение строительства",
@@ -122,14 +122,14 @@
     "cancel": "отменить",
     "materialShortage": "Недостаточные материалы",
     "quantityOverStock": "Количественное превышение запасов",
-    "insufficientFunds": "Недостаточное финансирование",
+    "insufficientFunds": "Недостаточно средств",
     "startConstruction": "Начало строительства"
   },
   "rootAISuggestionsModal": {
     "title": "Стратегические рекомендации и анализ:{sector}",
     "subtitle": "Обзор потребностей и условий в секторе",
-    "itemCount": "{count}предметы",
-    "openItem": "Открыть{item}"
+    "itemCount": "{count} предметы",
+    "openItem": "Открыть {item}"
   },
   "tiers": {
     "veryGood": "Отлично",

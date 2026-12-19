@@ -52,20 +52,20 @@
     "pbbSectionTitle": "Привилегии ООН и дипломатии",
     "eventRemovalSectionTitle": "Случайное удаление события",
     "otherSectionTitle": "Другие особенности",
-    "packagesCount": "{count}Пакеты",
-    "flashSaleActive": "Ежедневная продажа Flash",
-    "autoDiscountSchedule": "Расписание автоматических скидок (WIB)"
+    "packagesCount": "{count} Пакеты",
+    "flashSaleActive": "Ежедневная продажа Флэш",
+    "autoDiscountSchedule": "Расписание автоматических скидок (местное время)"
   },
   "promos": {
-    "matchingDate": "Двойная дата сделки{day}.{month}",
-    "megaSale": "Двойная дата Mega Sale{day}.{month}",
+    "matchingDate": "Двойная дата сделки {day}.{month}",
+    "megaSale": "Двойная дата — мега-распродажа{day}.{month}",
     "payday": "Ежемесячный платеж",
-    "nextMatchingDate": "Двойная дата{month}.{month}(){percent}% скидка",
+    "nextMatchingDate": "Двойная дата {month}.{month}(){percent}% скидка",
     "discount": "{percent}% выбытия",
-    "activeLine": "{label}Живой!",
+    "activeLine": "{label} Живой!",
     "activeLineWithBadge": "{label}(){badge})",
     "nextLine": "Следующая сделка:{label}",
-    "extra": "дополнительно{badge}",
+    "extra": "дополнительно {badge}",
     "flashSale": "Льняная распродажа"
   },
   "paymentFlow": {
@@ -74,29 +74,29 @@
       "checkoutFailed": "Не удалось создать платежную операцию.",
       "loginRequired": "Войдите в Google, прежде чем сделать пополнение."
     },
-    "playStoreMessage": "Покупки в приложении в Google Play используют Google Play Billing.",
+    "playStoreMessage": "Покупки в приложении в Google Play используют система платежей Google Play.",
     "backToShop": "Вернуться в магазин",
-    "confirmTopUp": "УТВЕРЖДЕНИЕ ТОП-UP",
+    "confirmTopUp": "ПОДТВЕРЖДЕНИЕ ПОПОЛНЕНИЯ",
     "successTitle": "Успешный платеж!",
     "expiredTitle": "Оплата закончилась",
     "failedTitle": "Неудачный платеж / отменен",
-    "successMessage": "{amount} {unit}Он был добавлен в кошелек вашего аккаунта.",
+    "successMessage": "{amount} {unit} Он был добавлен в кошелек вашего аккаунта.",
     "failedMessage": "Сделка не была завершена. Вы можете создать новый платежный ордер в любое время.",
     "createNewOrder": "Создаем новый порядок",
     "back": "Назад",
-    "timeRemaining": "{countdown}оставшийся",
+    "timeRemaining": "{countdown} оставшийся",
     "scanQris": "Сканировать QRIS код",
     "qrisAlt": "Платежный код QRIS",
-    "qrPreviewUnavailable": "QR Preview не загружается. Нажмите Open QR ниже.",
+    "qrPreviewUnavailable": "Предпросмотр кода не загружается. Нажмите «Открыть код» ниже.",
     "copied": "Копирован",
-    "copyQr": "Копировать QR",
-    "openOrSaveQr": "Скачать / Save QR",
-    "virtualAccount": "Виртуальный аккаунт{bank}",
+    "copyQr": "Копировать код",
+    "openOrSaveQr": "Скачать / сохранить код",
+    "virtualAccount": "Виртуальный аккаунт {bank}",
     "copy": "Копия",
-    "transferInstructions": "Передача точно{amount}через{bank}Мобильный банкинг или банкомат.",
+    "transferInstructions": "Передача точно {amount} через {bank} Мобильный банкинг или банкомат.",
     "ewalletQrAlt": "Цифровой кошелек QR-код",
-    "openPaymentApp": "Открыть{app}",
-    "totalUnits": "Всего{amount} {unit}",
+    "openPaymentApp": "Открыть {app}",
+    "totalUnits": "Всего {amount} {unit}",
     "totalPayment": "Общий платеж",
     "orderId": "Идентификатор заказа",
     "copyOrderId": "Идентификатор заказа",
@@ -104,14 +104,14 @@
     "paymentInstructionSteps": {
       "amount": "Заполните платеж за точную сумму, указанную выше.",
       "confirmation": "Ваш баланс будет добавлен автоматически после подтверждения оплаты.",
-      "checkStatus": "щелкнуть{action}Как только вы заплатите."
+      "checkStatus": "щелкнуть {action} Как только вы заплатите."
     },
     "checkPaymentStatus": "Проверьте статус оплаты",
     "checkingStatus": "Проверить статус...",
-    "statusAutoRefresh": "Статус обновляется автоматически каждый{seconds}секунды",
+    "statusAutoRefresh": "Статус обновляется автоматически каждый {seconds} секунды",
     "chooseAnotherPackage": "Выберите другой пакет",
-    "step": "Шаг вперед{current}/{total}",
-    "bonusAmount": "+{amount}Бонус",
+    "step": "Шаг вперед {current}/{total}",
+    "bonusAmount": "+{amount} Бонус",
     "total": "Всего",
     "choosePaymentMethod": "Выберите способ оплаты",
     "methods": {
@@ -120,22 +120,22 @@
         "subtitle": "Все электронные кошельки и мобильный банкинг"
       },
       "gopay": {
-        "label": "GoPay",
+        "label": "GoPay (платёжный сервис)",
         "subtitle": "Оплата с помощью приложения GoPay"
       },
       "shopeepay": {
-        "label": "ShopeePay",
+        "label": "ShopeePay (платёжный сервис)",
         "subtitle": "Оплата через ShopeePay"
       },
       "bankTransfer": {
         "label": "Виртуальный аккаунт",
-        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+        "subtitle": "Банки: BCA, BNI, BRI, Permata, CIMB"
       }
     },
     "chooseVirtualAccountBank": "Выберите банк виртуальных счетов",
     "processingPayment": "Обработка платежей...",
-    "payNow": "Платить сейчас{amount}",
-    "secureProcessing": "Безопасная обработка через API Midtrans Core"
+    "payNow": "Платить сейчас {amount}",
+    "secureProcessing": "Безопасная обработка через API платежного ядра Midtrans"
   },
   "walletClaim": {
     "invalidAmount": "Введите действительную сумму NEO.",
@@ -182,7 +182,7 @@
       "badge": "—"
     },
     "unlock_speed_3x": {
-      "title": "Скачать 3x Speed",
+      "title": "Скачать ускорение ×3",
       "subtitle": "Максимальное ускорение моделирования",
       "description": "Разблокирует 3-кратную скорость моделирования в календарных элементах управления, чтобы ускорить строительство и дипломатию.",
       "badge": "РЕКОМЕНДУЕТСЯ"
@@ -199,7 +199,7 @@
       "modalTitle": "Ограниченная временная специальная оферта",
       "confirmTitle": "КОНКРЕТНАЯ СПЕЦИАЛЬНАЯ ОФЕРА",
       "gemsBadge": "Специальное предложение Gems",
-      "neoBadge": "Специальное предложение NEO Coin",
+      "neoBadge": "Специальное предложение монет NEO",
       "description": "Это эксклюзивное предложение иногда появляется, когда вы возобновляете игровую сессию.",
       "later": "Возможно позже",
       "accept": "Претензионное предложение"
@@ -208,7 +208,7 @@
   "loadOfferCatalog": {
     "offer_gem_10k": {
       "title": "Оригинальное название: 10,000 Gems",
-      "subtitle": "Эксклюзивный Quick Bundle для загруженных игр",
+      "subtitle": "Эксклюзивный набор для загруженных игр",
       "saveBadge": "33% скидки"
     },
     "offer_gem_15k": {
@@ -218,7 +218,7 @@
     },
     "offer_gem_20k": {
       "title": "Оригинальное название: 20000 Gems",
-      "subtitle": "Premium Bundle для загруженных игр",
+      "subtitle": "Премиальная набор для загруженных игр",
       "saveBadge": "37% скидки"
     },
     "offer_neo_50m": {
@@ -239,26 +239,26 @@
   },
   "discountCatalog": {
     "discount_neo_starter": {
-      "title": "Продажа Flash: 250 000 NEO",
-      "subtitle": "Национальный фонд казначейства Saver Bundle",
+      "title": "Продажа Флэш: 250 000 NEO",
+      "subtitle": "Сберегательный набор национального казначейства",
       "saveBadge": "46% скидок"
     },
     "discount_neo_mega": {
-      "title": "Продажа Flash: 1 500 000 NEO",
+      "title": "Продажа Флэш: 1 500 000 NEO",
       "subtitle": "Быстрая экономическая экспансия",
       "saveBadge": "50% скидки"
     },
     "discount_gem_starter": {
-      "title": "Продажа Flash: 500 драгоценных камней",
-      "subtitle": "Популярные скидки Gems Bundle",
+      "title": "Продажа Флэш: 500 драгоценных камней",
+      "subtitle": "Популярные скидки Gems набор",
       "saveBadge": "48% из них"
     },
     "discount_gem_mega": {
-      "title": "Продажа Flash: 3000 драгоценных камней",
-      "subtitle": "Премиальные драгоценные камни Bundle",
+      "title": "Продажа Флэш: 3000 драгоценных камней",
+      "subtitle": "Премиальные драгоценные камни набор",
       "saveBadge": "50% скидки"
     },
-    "bannerDefault": "Ежедневная продажа Flash Active — специальные скидки ограниченного времени",
-    "scheduleLine": "Расписание автоматических скидок (WIB): двойные даты 1.1-10.10 (20%) • Мега-продажа 11.11 и 12.12 (30%) • Сделка до зарплаты, дни 25-28 (10%)"
+    "bannerDefault": "Ежедневная продажа Активная флэш-продажа — специальные скидки ограниченного времени",
+    "scheduleLine": "Расписание автоматических скидок (местное время): двойные даты 1.1-10.10 (20%) • Мега-продажа 11.11 и 12.12 (30%) • Сделка до зарплаты, дни 25-28 (10%)"
   }
 }

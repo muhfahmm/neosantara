@@ -1,7 +1,7 @@
 {
-  "title": "進化するNeraca&Exposure",
+  "title": "収支情報",
   "infoButton": "残高情報の取得と利用",
-  "cashBalance": "総Saldoの現金状態:",
+  "cashBalance": "現在の現金収支：",
   "mainTabs": {
     "budget": "予算",
     "gdp": "ナショナル&ワールドGDP",
@@ -12,7 +12,7 @@
     "title": "ブルート国内製品(GDP)",
     "infoButton": "PDB情報",
     "infoTitle": "ブルト国内製品案内",
-    "infoDescription": "GDPは、マクロ州 の経済力を測定します。 国のリストはnetto GDPに基づいています。 {country}",
+    "infoDescription": "GDPは国のマクロ経済力を測定します。国リストは純GDPに基づいて並べ替えられます。 {country}",
     "rankCategories": "国家評価カテゴリ",
     "rankRich": "リッチ (130)",
     "rankDeveloping": "成長 (3113s)",
@@ -46,7 +46,7 @@
     "outcome": "年会費"
   },
   "summary": {
-    "detailTitle": "状態と PDB の Sect の詳細",
+    "detailTitle": "状態とGDPの部門別詳細",
     "incomeTitle": "収入の詳細(統計収入)",
     "outcomeTitle": "安価な詳細(ステートロード)",
     "goldProduction": "ゴールデン鉱山生産( ユニット) {count}",
@@ -62,7 +62,7 @@
     "registeredTourism": "登録された伝統・グローバルボイス {count}",
     "tourismBonus": "+ ゲストパージ( %) {percent}",
     "goldShare": "黄金の鉱山",
-    "goldShareUnits": "ゴールデン・マイニング・ステート ( 単位) {count}",
+    "goldShareUnits": "金鉱山の産出量（単位）{count}",
     "goldShareFormula": "{count} {percent} {amount}",
     "dailyEstimate": "毎日の推定における国家予算",
     "dailyTotal": "総日収入:",
@@ -75,7 +75,7 @@
     "cabinetTab": "キャビネット( ) {count}",
     "subsidyTab": "補助金割り当て( ) {count}",
     "totalTab": "総合曝露",
-    "totalSummaryTitle": "トータルエクスポーションまとめ",
+    "totalSummaryTitle": "支出総額",
     "cabinetTotal": "キャビネット操作料( ) {count}",
     "ministrySubtotal": "副社長( ) {count}",
     "securitySubtotal": "セキュリティ・サブトタル ( ) {count}",
@@ -91,7 +91,7 @@
     "subtotal": "{category}",
     "totalCabinetCosts": "総キャビネットの評議会の通年:",
     "modal": {
-      "title": "状態のExodusの配分",
+      "title": "国家支出の割り当て",
       "description": "状態の予算の割り当てを設定します。 各カテゴリは、経済の安定性と人々の福祉に異なる影響を持っています。",
       "military": "軍事保存",
       "subsidy": "公共の提出荷重",
@@ -104,7 +104,7 @@
       "effects": {
         "military": "影響: 保証安定性",
         "subsidy": "影響:合意レベル",
-        "education": "影響:SDMの質および長期生産性",
+        "education": "影響：人的資源の質と長期的な生産性",
         "health": "影響:人の満足と疫病の予防",
         "infrastructure": "影響:長期経済の生産性",
         "civilService": "固定料金、従業員数の調整",
@@ -129,7 +129,7 @@
     "g20": "ボーナスG20:納税受付+20%"
   },
   "info": {
-    "title": "インナー・ナラカ情報&露出",
+    "title": "インナー・ナラカ収支情報",
     "description": "バランスとGDPへの影響を含む州の所得源と支出の詳細を確認します。 PDBサマリータブ、収入と抽出を使用して、すべての予算の部分を確認します。"
   },
   "departments": {
@@ -159,20 +159,20 @@
     "categories": {
       "energy": "確認",
       "food": "アプリケーション",
-      "educationHealth": "POINT & NESSの特長",
+      "educationHealth": "教育・保健",
       "transportHousing": "交通・変更",
       "smallBusiness": "UMKM&エコノミ",
       "socialProtection": "ツイート"
     },
-    "allocation": "ACTIF からのツイート {category} {active} {total}",
+    "allocation": "{category}の補助金配分（稼働 {active}/{total}）",
     "status": "ステータス",
     "active": "アクティブ(有料)",
     "inactive": "アクティブでない(計画/無効)",
     "subtotal": "サブタイトル: {category}",
-    "total": "総Susidiの配分のエキス:",
+    "total": "補助金配分の支出合計：",
     "items": {
       "fuel": "燃料の補足及び輸送エネルギー",
-      "electricity": "ハウスキーピングの力 Tarif の補助金",
+      "electricity": "家庭用電力料金の補助金",
       "cookingGas": "ホーム クッキングガス補助",
       "water": "明確な水サービス サブサイド",
       "fertilizer": "肥料&サプロディファーム",
@@ -185,8 +185,8 @@
       "housing": "住宅と人民センターの物質",
       "greenTransport": "環境の友好的な交通機関のにおい",
       "microcredit": "マイクロワーククレジットフラワー補助金",
-      "microTax": "Microentrepreneur税の自由なにおい",
-      "cashAid": "現金直接ヘルプ(BLT)",
+      "microTax": "零細事業者向け税制の軽減",
+      "cashAid": "現金直接給付（BLT）",
       "pension": "人の退職プログラム。",
       "disaster": "災害緊急支援基金"
     }

@@ -218,7 +218,28 @@ fn calculate_rating_decay_multiplier(
     multiplier.clamp(0.0, 1.0)
 }
 
-fn calculate_npc_daily_metrics(input: &NpcDailyMetricsInput) -> Map<String, Value> {
+#[derive(Debug, Serialize)]
+struct NpcDailyMetricsUpdates {
+    kepuasan: f64,
+    sector_deficit_month_counter: f64,
+    sector_deficit_kepuasan_penalty: f64,
+    #[serde(rename = "presidentRating")]
+    president_rating: f64,
+    rating_month_counter: f64,
+    last_rating_threshold: f64,
+    kesejahteraan: f64,
+    kesejahteraan_decay: f64,
+    kesejahteraan_month_counter: f64,
+    last_kesejahteraan_threshold: f64,
+}
+
+#[derive(Debug, Serialize)]
+struct NpcDailyMetricsResult {
+    slug: String,
+    updates: NpcDailyMetricsUpdates,
+}
+
+fn calculate_npc_daily_metrics(input: &NpcDailyMetricsInput) -> NpcDailyMetricsUpdates {
     let months_passed = finite_or(input.months_passed, 0.0).max(0.0);
     let low_sector_count = finite_or(input.low_sector_count, 0.0).max(0.0);
     let accumulated_deficit_months = if low_sector_count > 0.0 {
@@ -293,49 +314,29 @@ fn calculate_npc_daily_metrics(input: &NpcDailyMetricsInput) -> Map<String, Valu
     let kesejahteraan =
         (finite_or(input.kesejahteraan, 50.0) - total_welfare_decrease).clamp(1.0, 100.0);
 
-    let mut updates = Map::new();
-    updates.insert("kepuasan".to_string(), json!(satisfaction));
-    updates.insert(
-        "sector_deficit_month_counter".to_string(),
-        json!(sector_deficit_month_counter),
-    );
-    updates.insert(
-        "sector_deficit_kepuasan_penalty".to_string(),
-        json!(sector_deficit_kepuasan_penalty),
-    );
-    updates.insert("presidentRating".to_string(), json!(president_rating));
-    updates.insert(
-        "rating_month_counter".to_string(),
-        json!(final_rating_counter),
-    );
-    updates.insert("last_rating_threshold".to_string(), json!(new_multiplier));
-    updates.insert("kesejahteraan".to_string(), json!(kesejahteraan));
-    updates.insert(
-        "kesejahteraan_decay".to_string(),
-        json!(finite_or(input.kesejahteraan_decay, 0.0) + total_welfare_decrease),
-    );
-    updates.insert(
-        "kesejahteraan_month_counter".to_string(),
-        json!(welfare_counter),
-    );
-    updates.insert(
-        "last_kesejahteraan_threshold".to_string(),
-        json!(welfare_threshold),
-    );
-    updates
+    NpcDailyMetricsUpdates {
+        kepuasan: satisfaction,
+        sector_deficit_month_counter,
+        sector_deficit_kepuasan_penalty,
+        president_rating,
+        rating_month_counter: final_rating_counter,
+        last_rating_threshold: new_multiplier,
+        kesejahteraan,
+        kesejahteraan_decay: finite_or(input.kesejahteraan_decay, 0.0) + total_welfare_decrease,
+        kesejahteraan_month_counter: welfare_counter,
+        last_kesejahteraan_threshold: welfare_threshold,
+    }
 }
 
-fn calculate_npc_daily_metrics_batch(input: NpcDailyMetricsBatch) -> Vec<Value> {
-    let results: Vec<Value> = input
-        .countries
-        .iter()
-        .map(|country| {
-            json!({
-                "slug": country.slug,
-                "updates": calculate_npc_daily_metrics(country),
-            })
-        })
-        .collect();
+fn calculate_npc_daily_metrics_batch(input: NpcDailyMetricsBatch) -> Vec<NpcDailyMetricsResult> {
+    let mut results = Vec::with_capacity(input.countries.len());
+    for country in input.countries {
+        let updates = calculate_npc_daily_metrics(&country);
+        results.push(NpcDailyMetricsResult {
+            slug: country.slug,
+            updates,
+        });
+    }
     results
 }
 
@@ -393,31 +394,27 @@ fn calculate_food_metrics_from_input(input: &FoodMetricsInput) -> FoodMetrics {
         };
     }
 
-    let production_by_key: HashMap<&str, f64> = input
-        .commodities
-        .iter()
-        .map(|commodity| (commodity.key.as_str(), finite_or(commodity.production, 0.0)))
-        .collect();
-    let consumption_by_key: HashMap<&str, f64> = input
-        .commodities
-        .iter()
-        .map(|commodity| {
+    let pop_k = population / 1000.0;
+    let mut metrics_by_key: HashMap<&str, (f64, f64)> =
+        HashMap::with_capacity(input.commodities.len());
+    for commodity in &input.commodities {
+        metrics_by_key.insert(
+            commodity.key.as_str(),
             (
-                commodity.key.as_str(),
-                (population / 1000.0) * finite_or(commodity.consumption_per_capita, 0.0),
-            )
-        })
-        .collect();
+                finite_or(commodity.production, 0.0),
+                pop_k * finite_or(commodity.consumption_per_capita, 0.0),
+            ),
+        );
+    }
 
     let family_ratios = |family: &[String], clamp_coverage: bool| -> Option<f64> {
         family
             .iter()
             .filter_map(|key| {
-                let consumption = *consumption_by_key.get(key.as_str())?;
+                let &(production, consumption) = metrics_by_key.get(key.as_str())?;
                 if consumption <= 0.0 {
                     return None;
                 }
-                let production = *production_by_key.get(key.as_str()).unwrap_or(&0.0);
                 let ratio = production / consumption;
                 Some(if clamp_coverage {
                     ratio.clamp(0.0, 1.0)

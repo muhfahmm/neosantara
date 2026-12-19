@@ -10,7 +10,7 @@
   "bonusInfo": {
     "title": "研究ボーナス・補正一覧",
     "ariaLabel": "ボーナス情報と研究修飾子",
-    "unescoMembership": "UNESCO メンバーシップ:",
+    "unescoMembership": "UNESCO加盟：",
     "ituMembership": "ITU メンバーシップ:",
     "activeBonus": "アクティブ ({effect})",
     "inactive": "無効",
@@ -44,7 +44,7 @@
     "researchTimeEffect": "研究時間の影響:",
     "atheismBonus": "無神論ボーナス:",
     "researchTimeBonus": "-{value}% 研究時間",
-    "unescoMembership": "UNESCO メンバーシップ:",
+    "unescoMembership": "UNESCO加盟：",
     "ituMembership": "ITU メンバーシップ:",
     "researchSpeedBonus": "+{value}% 研究速度",
     "scienceResearch": "科学と研究:",

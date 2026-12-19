@@ -5,17 +5,17 @@
     "title": "Стратегические рекомендации и анализ:{sector}",
     "subtitle": "Оценка потребностей и доступности государственных объектов",
     "sectionTitle": "Подробности анализа объектов",
-    "itemCount": "{count}сооружения",
+    "itemCount": "{count} сооружения",
     "build": "строить",
-    "facilityDetails": "{count}Идеальная цель (Ideal Target):{target}единицы",
-    "facilityDeficit": "Коротко{count}единицы",
-    "facilitySufficient": "Достаточно{count}единицы)",
+    "facilityDetails": "{count} Идеальная цель:{target} единицы",
+    "facilityDeficit": "Коротко {count} единицы",
+    "facilitySufficient": "Достаточно {count} единицы)",
     "satisfactionIndex": "Индекс удовлетворенности ·{sector}",
     "perCapitaRatio": "Соотношение капита",
     "fulfillment": "Ставка исполнения",
-    "summarySufficient": "{sector}Объектов достаточно для всего населения.",
-    "summaryLimited": "{sector}Объекты все еще ограничены и нуждаются в дальнейшем развитии.",
-    "summaryCrisis": "{sector}Кризис объекта: уровень выполнения очень низкий."
+    "summarySufficient": "{sector} Объектов достаточно для всего населения.",
+    "summaryLimited": "{sector} Объекты все еще ограничены и нуждаются в дальнейшем развитии.",
+    "summaryCrisis": "{sector} Кризис объекта: уровень выполнения очень низкий."
   },
   "groups": {
     "infrastruktur": {
@@ -78,7 +78,7 @@
     "gym": "спортзалы",
     "golf": "Поля для гольфа",
     "esports": "киберспортивные арены",
-    "gokart": "Go-Kart Треки",
+    "gokart": "Картинговые трассы",
     "bioskop": "кинотеатры",
     "teater": "Театры",
     "mall": "Торговые центры",
@@ -87,24 +87,24 @@
   },
   "actions": {
     "aiSuggestions": "См. рекомендации по стратегическим общественным объектам",
-    "build": "строить{building}",
+    "build": "строить {building}",
     "buildingInfo": "Построение информации",
-    "groupInfo": "{group}Информация",
+    "groupInfo": "{group} Информация",
     "standardAICapacity": "Национальный стандартный потенциал",
-    "oneBuilding": "1 Здание:{capacity}люди",
+    "oneBuilding": "1 Здание:{capacity} люди",
     "averageSatisfaction": "Средний индекс удовлетворенности",
     "publicSatisfaction": "Удовлетворенность общества ({group})",
     "satisfactionIndex": "Индекс удовлетворенности (){group})",
     "emptyMaterials": "Нет материалов на складе",
-    "cannotContinue": "Строительство{building}Не может продолжаться, потому что следующие материалы отсутствуют (0):",
+    "cannotContinue": "Строительство {building} Не может продолжаться, потому что следующие материалы отсутствуют (0):",
     "clickMaterial": "Нажмите на имя материала в списке выше, чтобы просмотреть информацию о его производстве.",
-    "closeAndRestock": "Close & Restock"
+    "closeAndRestock": "Закрыть и пополнить запас"
   },
   "info": {
     "title": "Строительная информация -{building}",
-    "dailyRevenue": "Общий ежедневный доход{unit}):",
+    "dailyRevenue": "Общий ежедневный доход {unit}):",
     "revenuePerUnit": "Общий доход на единицу:",
-    "dailyProduction": "Ежедневное производство (Total Daily Production){unit}):",
+    "dailyProduction": "Ежедневное производство{unit}):",
     "productionPerUnit": "Общий объем производства на единицу:",
     "electricityTotal": "Потребление электроэнергии (всего):",
     "electricityUnit": "Потребляемая электроэнергия (на единицу):",
@@ -141,14 +141,14 @@
     "totalTime": "Общее время строительства:",
     "day": "День",
     "days": "Дни",
-    "productionPerDay": "{building}Производство в день:",
-    "revenuePerDay": "{unit}Доход в день:",
+    "productionPerDay": "{building} Производство в день:",
+    "revenuePerDay": "{unit} Доход в день:",
     "satisfactionImpact": "Влияние удовлетворенности:"
   },
   "warning": {
     "budgetOrMaterials": "Объем строительства превышает имеющийся бюджет или материалы (максимум){max}).",
-    "insufficientFunds": "Национальная казна не располагает достаточными средствами для строительства{count} {building}!",
-    "materialTabMissing": "Ни одна производственная вкладка не зарегистрирована{material}.",
-    "materialProducedInTab": "{material}производится в{tab}вкладка."
+    "insufficientFunds": "Национальная казна не располагает достаточными средствами для строительства {count} {building}!",
+    "materialTabMissing": "Ни одна производственная вкладка не зарегистрирована {material}.",
+    "materialProducedInTab": "{material} производится в {tab} вкладка."
   }
 }

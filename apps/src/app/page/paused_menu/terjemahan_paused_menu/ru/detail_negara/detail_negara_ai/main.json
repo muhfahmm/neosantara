@@ -2,15 +2,15 @@
   "unavailable": "Недоступные данные",
   "city": "Город",
   "capital": "капитал",
-  "annexedProvinceName": "провинция{name}",
+  "annexedProvinceName": "провинция {name}",
   "originalTerritory": "Оригинальная территория:{country}",
   "ideology": "Идеология",
   "religion": "Религия",
   "relation": "Отношения",
   "tension": "напряженность",
-  "demonstrationChance": "Протест{value}%",
-  "rebellionChance": "Восстание{value}%",
-  "referendumPending": "Референдум продолжается до{date}",
+  "demonstrationChance": "Протест {value}%",
+  "rebellionChance": "Восстание {value}%",
+  "referendumPending": "Референдум продолжается до {date}",
   "referendumFailed": "Не удалось добиться результатов референдума",
   "tabs": {
     "general": "Общая информация",
@@ -58,7 +58,7 @@
   "tooltips": {
     "diplomacyBlocked": "Дипломатические действия блокируются во время двусторонней войны или эмбарго ООН.",
     "tradeIdeologyRestricted": "Торговое соглашение недоступно коммунистическим или социалистическим идеологиям.",
-    "attackInProgress": "Нападение на{country}Уже в процессе"
+    "attackInProgress": "Нападение на {country} Уже в процессе"
   },
   "common": {
     "cancel": "отменить",
@@ -70,7 +70,7 @@
     "buildTitle": "Подтвердить строительство посольства",
     "buildConfirm": "Построить посольство",
     "insufficientBudget": "Недостаточное казначейство",
-    "buildPromptPrefix": "Хотите построить посольство в{country}?",
+    "buildPromptPrefix": "Хотите построить посольство в {country}?",
     "buildCostIn": "Стоимость строительства в",
     "is": "это",
     "withBuildTime": "со временем строительства",
@@ -79,12 +79,12 @@
     "afterBuildBudget": "После строительства Национальное казначейство будет",
     "destroyTitle": "Подтвердить уничтожение посольства",
     "destroyConfirm": "Уничтожить посольство",
-    "destroyPrompt": "Вы уверены, что хотите уничтожить посольство в Нью-Йорке?{country}Это действие не может быть отменено.",
+    "destroyPrompt": "Вы уверены, что хотите уничтожить посольство в Нью-Йорке?{country} Это действие не может быть отменено.",
     "destroyPromptPrefix": "Вы уверены, что хотите уничтожить посольство в Нью-Йорке?{country}?",
     "cannotUndo": "Это действие не может быть отменено.",
     "relationReqTitle": "Посольство пока строить нельзя",
     "understood": "Понятно",
-    "relationReqPrefix": "Отношения с{country}",
+    "relationReqPrefix": "Отношения с {country}",
     "relationReqMid": "должен достичь хотя бы",
     "relationReqSuffix": "Построить посольство. Текущие отношения"
   },
@@ -94,13 +94,13 @@
     "destroyPromptSuffix": "Это может повлиять на дипломатические отношения.",
     "destroyConfirm": "Конец пакта",
     "buildTitle": "Подтвердить пакт о ненападении",
-    "buildPromptPrefix": "Хотели бы вы предложить пакт о ненападении{country}?",
+    "buildPromptPrefix": "Хотели бы вы предложить пакт о ненападении {country}?",
     "buildDescription": "В случае принятия этот пакт подтвердит, что обе страны будут воздерживаться от нападок друг на друга в течение согласованного срока.",
     "buildConfirm": "Установить пакт"
   },
   "alliance": {
     "buildTitle": "Подтверждает оборонный альянс",
-    "buildPromptPrefix": "Хотели бы вы предложить оборонный альянс с{country}?",
+    "buildPromptPrefix": "Хотели бы вы предложить оборонный альянс с {country}?",
     "buildPromptSuffix": "В случае принятия обе страны придут на помощь друг другу при нападении.",
     "buildConfirm": "Предложить альянс",
     "destroyTitle": "Подтвердить окончание оборонного альянса",
@@ -110,27 +110,27 @@
   },
   "trade": {
     "buildTitle": "Подтвердить торговое соглашение",
-    "buildPromptPrefix": "Хотели бы вы предложить торговое соглашение{country}?",
+    "buildPromptPrefix": "Хотели бы вы предложить торговое соглашение {country}?",
     "buildPromptSuffix": "Если это будет принято, это откроет торговые пути между двумя странами.",
     "buildConfirm": "Установить соглашение",
     "destroyTitle": "Подтвердить прекращение торговых отношений",
-    "destroyPromptPrefix": "Вы уверены, что хотите прекратить торговые отношения с{country}?",
+    "destroyPromptPrefix": "Вы уверены, что хотите прекратить торговые отношения с {country}?",
     "destroyPromptSuffix": "Вы можете установить их снова через меню Партнеров.",
     "destroyConfirm": "Прекращение торговых отношений"
   },
   "research": {
     "destroyTitle": "Подтвердить заключение исследовательского контракта",
-    "destroyPromptPrefix": "Вы уверены, что хотите завершить исследовательский контракт с{country}?",
+    "destroyPromptPrefix": "Вы уверены, что хотите завершить исследовательский контракт с {country}?",
     "destroyPromptSuffix": "Завершение контракта завершит исследовательское сотрудничество.",
     "destroyConfirm": "Конечный контракт",
     "buildTitle": "Подтвердить исследовательский контракт",
-    "buildPromptPrefix": "Начать исследовательский контракт с{country}?",
-    "buildBonusDescription": "Это сотрудничество сокращает продолжительность всех национальных исследований.{percent}страны-партнера.",
+    "buildPromptPrefix": "Начать исследовательский контракт с {country}?",
+    "buildBonusDescription": "Это сотрудничество сокращает продолжительность всех национальных исследований.{percent} страны-партнера.",
     "buildConfirm": "Начать контракт"
   },
   "sendTroops": {
     "title": "Подтверждаем отправку войск",
-    "promptPrefix": "Отправить войска в{country}?",
+    "promptPrefix": "Отправить войска в {country}?",
     "promptSuffix": "Это может повлиять на дипломатические отношения и вызвать военный ответ.",
     "confirm": "Отправить войска"
   },
@@ -142,7 +142,7 @@
   },
   "sanction": {
     "title": "Подтвердить введение санкций",
-    "promptPrefix": "вводить санкции против{country}?",
+    "promptPrefix": "вводить санкции против {country}?",
     "promptMid": "Введение санкций приведет к сокращению дипломатических отношений с этой страной.",
     "currentNetBalance": "Текущий чистый баланс казначейства",
     "impactPerSanction": "Влияние на санкции",
@@ -173,11 +173,11 @@
       },
       "jarah_provinsi": {
         "label": "Провинция Лут",
-        "description": "Провести операцию по добыче ресурсов в{province}Этот рейд захватит их активы и усилит региональную напряженность."
+        "description": "Провести операцию по добыче ресурсов в {province} Этот рейд захватит их активы и усилит региональную напряженность."
       },
       "intimidasi": {
         "label": "запугивать",
-        "description": "Провести операцию по запугиванию в{province}Это вызовет волнения и резко усилит региональную напряженность."
+        "description": "Провести операцию по запугиванию в {province} Это вызовет волнения и резко усилит региональную напряженность."
       }
     },
     "liberateLabel": "Освободительная страна",
@@ -188,7 +188,7 @@
     "succeededLower": "успех",
     "failedLower": "неудачный",
     "actionResultFor": "Результат действия",
-    "actionResultSummary": "Результатом{action}для{country}.",
+    "actionResultSummary": "Результатом {action} для {country}.",
     "actionCompletionMessage": "{action} {status}.",
     "for": "для",
     "successChance": "Шанс на успех",
@@ -221,12 +221,12 @@
   "geopolitics": {
     "requestHelpTitle": "Подтвердить просьбу о помощи",
     "requestHelpConfirm": "Просьба",
-    "requestHelpPromptPrefix": "Хотели бы вы обратиться за помощью к{country}?",
+    "requestHelpPromptPrefix": "Хотели бы вы обратиться за помощью к {country}?",
     "requestHelpPromptSuffix": "Помощь может включать военную, экономическую или гуманитарную поддержку.",
     "aidRequestInProgressTitle": "Просьба о помощи в прогрессе",
-    "aidRequestInProgressMessage": "Ваш запрос на помощь{country}Обрабатывается или помощь уже в пути. Подождите, пока он прибудет, прежде чем просить больше из этой страны.",
+    "aidRequestInProgressMessage": "Ваш запрос на помощь {country} Обрабатывается или помощь уже в пути. Подождите, пока он прибудет, прежде чем просить больше из этой страны.",
     "aidRelationTooLowTitle": "Отношения недостаточно высоки",
-    "aidRelationTooLowMessage": "Отношения с{country}В настоящее время{relation}Отношения должны достигать не менее 41, чтобы запросить помощь.",
+    "aidRelationTooLowMessage": "Отношения с {country} В настоящее время {relation} Отношения должны достигать не менее 41, чтобы запросить помощь.",
     "giveTerritoryTitle": "Подтвердить передачу территории",
     "recipient": "Получатель",
     "noAnnexedTerritories": "Никаких аннексированных территорий",
@@ -278,22 +278,22 @@
     "processing": "Обработка...",
     "resetAll": "Перезагрузить все",
     "stock": "Акции",
-    "commodityGiftSummary": "Товарный подарок на{country}Повысить отношения на 1 уровень для каждого{threshold}в товарной стоимости.",
-    "estimatedDiplomaticValue": "Расчетная дипломатическая ценность ({quantity}х{unitValue})",
-    "giftBelowThreshold": "Текущая товарная стоимость ({value}) не достигла минимального{threshold}Повысить отношения на 1 уровень.",
+    "commodityGiftSummary": "Товарный подарок на {country} Повысить отношения на 1 уровень для каждого {threshold} в товарной стоимости.",
+    "estimatedDiplomaticValue": "Расчетная дипломатическая ценность ({quantity} х {unitValue})",
+    "giftBelowThreshold": "Текущая товарная стоимость ({value}) не достигла минимального {threshold} Повысить отношения на 1 уровень.",
     "globalEffectAllCountries": "Глобальное воздействие на все страны:",
-    "relationIncreasePerCountry": "+{levels}Уровень отношений в каждой стране",
-    "relationAmountRemainder": "{amount}NEO предоставляет +{levels}Уровни (остальные){remainder}NEO не считается.",
-    "improveRelationSummary": "дарить{amount}NEO{country}Повышает отношения на +1 уровень.",
-    "transferSuccessToast": "Успешно переведен{units}воинские части к{country}Отношения увеличились на +{bonus}.",
+    "relationIncreasePerCountry": "+{levels} Уровень отношений в каждой стране",
+    "relationAmountRemainder": "{amount}NEO предоставляет +{levels} Уровни (остальные){remainder}NEO не считается.",
+    "improveRelationSummary": "дарить {amount}NEO{country} Повышает отношения на +1 уровень.",
+    "transferSuccessToast": "Успешно переведен {units} воинские части к {country} Отношения увеличились на +{bonus}.",
     "yourStock": "Ваши акции",
     "currentAllyForces": "Нынешние союзники",
-    "remainingAllySlots": "{infrastructure}Вместимость союзников остается",
-    "slotsRemaining": "{count}Оставшиеся слоты",
+    "remainingAllySlots": "{infrastructure} Вместимость союзников остается",
+    "slotsRemaining": "{count} Оставшиеся слоты",
     "usedCapacity": "использованный",
-    "decreaseUnits": "Удалить{count}единицы",
-    "increaseUnits": "Добавить{count}единицы",
-    "infrastructureFull": "The{infrastructure}способность{country}Он полон. Ваш союзник должен построить дополнительную инфраструктуру для размещения новых подразделений.",
+    "decreaseUnits": "Удалить {count} единицы",
+    "increaseUnits": "Добавить {count} единицы",
+    "infrastructureFull": "Возможность размещения союзника «{infrastructure}» в стране {country} исчерпана. Ваш союзник должен построить дополнительную инфраструктуру для размещения новых подразделений.",
     "relationTiers": {
       "sangat_buruk": "Очень бедный",
       "buruk": "бедный",
@@ -310,7 +310,7 @@
     "attackBlockedTitle": "Недоступная атака",
     "selfAttackPrefix": "Цель",
     "selfAttackSuffix": "Это ваша собственная страна. Страна не может атаковать сама себя.",
-    "pactAttackPrefix": "Вы не можете атаковать{country}Пакт о ненападении действует.",
+    "pactAttackPrefix": "Вы не можете атаковать {country} Пакт о ненападении действует.",
     "pactAttackMid": "Потому что эта страна по-прежнему связана",
     "pactAttackSuffix": "со своей страной.",
     "pactAttackNote": "Прекратить действие пакта о ненападении с помощью меню «Детали страны» до начала атаки.",
@@ -344,14 +344,14 @@
     "requestAttackPromptSuffix": "Начать атаку на выбранную вами цель. Установите сумму, которую вы готовы заплатить за запрос.",
     "requestAttackTitle": "Требовать военного нападения",
     "militaryDiplomacyTarget": "Военная дипломатия - цель:{country}",
-    "requestAttackPrompt": "Просить, чтобы{country}Начать атаку на выбранную вами цель. Установите сумму, которую вы готовы заплатить за запрос.",
+    "requestAttackPrompt": "Просить, чтобы {country} Начать атаку на выбранную вами цель. Установите сумму, которую вы готовы заплатить за запрос.",
     "addOneThousand": "Добавить 1000",
-    "insufficientPersonnel": "Доступный персонал:{available}Но операция требует{required}.",
+    "insufficientPersonnel": "Доступный персонал:{available} Но операция требует {required}.",
     "icbmFailureTitle": "Запуск МБР провалился",
     "icbmLaunchTitle": "Запущен ракетный удар МБР",
     "icbmCommandCenter": "Стратегический ядерный командный центр",
     "icbmFailureMessage": "Атаку не удалось начать. Убедитесь, что данные атакующей страны и цели действительны и различны.",
-    "icbmLaunchMessage": "Межконтинентальная баллистическая ракета (МБР) с ядерным оружием запущена в направлении{country}Все 210 стран налагают 5-балльный штраф за использование этого оружия массового уничтожения."
+    "icbmLaunchMessage": "Межконтинентальная баллистическая ракета (МБР) с ядерным оружием запущена в направлении {country} Все 210 стран налагают 5-балльный штраф за использование этого оружия массового уничтожения."
   },
   "building": {
     "tabs": {
@@ -377,7 +377,7 @@
       "foodSubsidyActive": "Активное питание (+5 баллов)",
       "average": "Средний:",
       "avgMarketPrice": "Средняя рыночная цена",
-      "basedOnCommodities": "основанный на{count}основные продовольственные товары",
+      "basedOnCommodities": "основанный на {count} основные продовольственные товары",
       "affordabilityStatus": "Статус доступности",
       "consumerPurchasingPower": "Потребительская покупательная способность",
       "priceSatisfactionIndex": "Индекс удовлетворенности цен",
@@ -405,7 +405,7 @@
       "totalBudgetBurden": "Общее бремя национального бюджета:",
       "activePrograms": "Активные программы",
       "open": "Открыть",
-      "subsidiesActive": "{count}Программы активных субсидий защищают покупательную способность",
+      "subsidiesActive": "{count} Программы активных субсидий защищают покупательную способность",
       "dailyBudgetCost": "Ежедневные казначейские расходы",
       "dailyBudgetExpense": "Расходы национального бюджета за день",
       "publicSatisfactionBonus": "Бонус общественного удовлетворения",
@@ -451,7 +451,7 @@
       "taxes": {
         "income_tax": "Подоходный налог",
         "corporate_tax": "Корпоративный налог",
-        "vat": "Налог на добавленную стоимость (VAT)",
+        "vat": "Налог на добавленную стоимость",
         "cigarette_tax": "Акциз на табачные изделия и предметы роскоши",
         "environment_tax": "Углерод и экологический налог"
       }
@@ -535,7 +535,7 @@
         "internetScore": {
           "name": "Интернет и цифровая открытость",
           "desc": "Доступ в интернет без произвольной блокировки и свобода цифровых платформ",
-          "lowLabel": "Закрытая сеть (Firewall)",
+          "lowLabel": "Закрытая сеть",
           "highLabel": "Открытый и нейтральный интернет"
         },
         "borderScore": {
@@ -566,8 +566,8 @@
       "people": "Люди",
       "unit": "Подразделения",
       "perUnit": "Люди / Единство",
-      "surplus": "Излишки: +{count}Люди",
-      "deficit": "Дефицит:{count}Люди",
+      "surplus": "Излишки: +{count} Люди",
+      "deficit": "Дефицит:{count} Люди",
       "searchPlaceholder": "Поиск типов жилья...",
       "all": "Все жилье",
       "portion": "{percent}% Доля",
@@ -604,19 +604,19 @@
       "production": "Производство:",
       "load": "Загрузка:",
       "totalSupply": "Полное энергоснабжение",
-      "plantVarietyCount": "из{count}Типы электростанций",
+      "plantVarietyCount": "из {count} Типы электростанций",
       "estimatedConsumption": "Предполагаемое потребление",
       "viewDetails": "Посмотреть детали",
       "estimatedConsumptionDescription": "Общая нагрузка гражданского, промышленного, жилищного и военного секторов",
       "satisfactionTitle": "Индекс удовлетворенности населения (сектор электроэнергетики)",
       "satisfactionDesc": "Доступность электроснабжения для общественных объектов, резиденций и национальной промышленности",
-      "activeUnits": "{count}Активные единицы",
+      "activeUnits": "{count} Активные единицы",
       "operatingAtCapacity": "Электростанции, работающие на установленной мощности",
       "totalNationalLoad": "Общая нагрузка потребления",
-      "servedPopulation": "Численность населения: ~{population}миллион человек",
+      "servedPopulation": "Численность населения: ~{population} миллион человек",
       "electricityBalance": "Электрический баланс",
       "surplusCapacity": "Избыток безопасной энергии",
-      "deficitRisk": "Риск отключения / Blackout Risk",
+      "deficitRisk": "Риск отключения электросети",
       "surplusNote": "Запасов электроэнергии достаточно для удовлетворения спроса",
       "deficitNote": "Спрос превышает мощность производства электроэнергии",
       "electricitySatisfaction": "Удовлетворенность электричеством",
@@ -631,9 +631,9 @@
       "sectorMilitary": "Военная инфраструктура и базы",
       "sectorMilitaryDesc": "казармы, ангары, военно-морские и воздушные базы",
       "detailLoadAnalysis": "Подробный анализ потребительской нагрузки",
-      "activePowerPlants": "Активные электростанции ({count}Помещения)",
+      "activePowerPlants": "Активные электростанции ({count} Помещения)",
       "unitProductionLabel": "{prod}MW/единица",
-      "unitsActiveCount": "{count}Активные единицы",
+      "unitsActiveCount": "{count} Активные единицы",
       "fuelShortageWarning": "Нехватка топлива"
     },
     "spektrumKepuasan": {
@@ -642,7 +642,7 @@
       "socialStatus": "Социальный статус:",
       "statusVeryStable": "Очень стабильный",
       "statusStable": "Довольно стабильный",
-      "statusCritical": "Беспокойство / Unrest",
+      "statusCritical": "Беспокойство",
       "publicApproval": "Публичное одобрение",
       "publicApprovalDesc": "Совокупное общественное мнение в отношении эффективности руководства и государственных услуг",
       "stable": "стабильный",
@@ -668,9 +668,9 @@
         "powerProductionVsDemand": "Производство:{production}MW против потребления:{consumption}MW{ratio}%, безопасный порог:{threshold}%).",
         "fuelShortage": "Дефицит топлива электростанций:{materials}",
         "foodResourceMismatch": "Производство не соответствует флагам ресурсов:{items}",
-        "foodBelowSafetyThreshold": "Питание ниже безопасного порога{threshold}%:{items}",
-        "constructionMaterialShortage": "Нехватка{materials}для строительства{building}.",
-        "subsidyBudgetDeficit": "Национальный бюджет находится в дефиците.{budget}Общие затраты на субсидирование слишком высоки.{subsidyCost}миллион/день",
+        "foodBelowSafetyThreshold": "Питание ниже безопасного порога {threshold}%:{items}",
+        "constructionMaterialShortage": "Нехватка {materials} для строительства {building}.",
+        "subsidyBudgetDeficit": "Национальный бюджет находится в дефиците.{budget} Общие затраты на субсидирование слишком высоки.{subsidyCost} миллион/день",
         "legacy": "Эта деталь оповещения исходит из устаревших данных и пока не имеет перевода."
       },
       "grades": {
@@ -728,8 +728,8 @@
       "facilitiesActive": "Активно действующие объекты",
       "allSubsectors": "Все подсекторы ({count})",
       "searchPlaceholder": "Поиск продовольственных товаров...",
-      "activeFacilitiesCount": "{count}Активные объекты",
-      "totalProductionUnits": "Всего{count}Производственные продовольственные объекты",
+      "activeFacilitiesCount": "{count} Активные объекты",
+      "totalProductionUnits": "Всего {count} Производственные продовольственные объекты",
       "statusActive": "Активный",
       "statusUnbuilt": "Не построено",
       "unit": "единицы",
@@ -766,14 +766,14 @@
       "tabMilitary": "Военные и инфраструктура",
       "searchPlaceholder": "Поиск строительных объектов...",
       "civilianCategories": "Гражданские категории",
-      "activeFleetUnits": "Активные подразделения флота ({count}Типы единиц)",
-      "militaryInfraBases": "Военная инфраструктура и базы (){count}Помещения)",
+      "activeFleetUnits": "Активные подразделения флота ({count} Типы единиц)",
+      "militaryInfraBases": "Военная инфраструктура и базы (){count} Помещения)",
       "basesSuffix": "Основания",
-      "underConstruction": "Строительство · завершено{date}",
-      "underConstructionDays": "•{days}дни",
-      "inProduction": "В производстве · завершает{date}",
-      "inProductionCount": "+{count}в производстве",
-      "inConstructionCount": "+{count}строящийся",
+      "underConstruction": "Строительство · завершено {date}",
+      "underConstructionDays": "•{days} дни",
+      "inProduction": "В производстве · завершает {date}",
+      "inProductionCount": "+{count} в производстве",
+      "inConstructionCount": "+{count} строящийся",
       "infantryCapacity": "Войска / Вместимость",
       "infantryUnitLabel": "Войска / Вместимость",
       "unit": "единицы",
@@ -1058,7 +1058,7 @@
             "unitSuffix": "сооружения"
           },
           "kereta_bawah_tanah": {
-            "label": "Метро (MRT)",
+            "label": "Метро",
             "unitSuffix": "сооружения"
           },
           "pelabuhan": {
@@ -1174,7 +1174,7 @@
             "unitSuffix": "арены"
           },
           "gokart": {
-            "label": "Трек Go-Kart",
+            "label": "Картинговая трасса",
             "unitSuffix": "арены"
           },
           "bioskop": {
@@ -1208,7 +1208,7 @@
             "defaultUnit": "Вместимость: 6000 человек/башня"
           },
           "mansion": {
-            "label": "Роскошный особняк Community",
+            "label": "Роскошный жилой комплекс сообщества",
             "unitSuffix": "единицы",
             "defaultUnit": "Вместимость: 10 человек / особняк"
           }

@@ -9,7 +9,7 @@
   "security": "Уровень безопасности",
   "securityDescription": "Безопасная окружающая среда снижает смертность от несчастных случаев и преступлений.",
   "homeless": "Бездомность",
-  "homelessCount": "{count}люди{ratio}%)",
+  "homelessCount": "{count} люди {ratio}%)",
   "homelessDescription": "Каждое увеличение бездомности на 1% увеличивает смертность на 5%.",
   "healthFacilities": "Медицинские учреждения",
   "open": "Открыть",

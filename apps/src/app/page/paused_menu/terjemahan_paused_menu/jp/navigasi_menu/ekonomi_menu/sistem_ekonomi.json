@@ -18,7 +18,7 @@
     "populationImpact": "人口影響",
     "policyScore": "ポリシースコア: / 100 {score}",
     "category": "カテゴリー: {category}",
-    "centralizedScale": "0%認証(COMANDO)",
+    "centralizedScale": "0％集中（計画経済）",
     "freeMarketScale": "ツイート",
     "netPopulationImpact": "純の人口への影響",
     "gdpGrowthBonus": "GDP成長ボーナス",
@@ -37,7 +37,7 @@
     "systems": {
       "command": {
         "title": "経済コマンド(共同経済)",
-        "description": "政府は価格の抑制、生産のクォータおよび資源配分の絶対制御にあります。 BUMNは、経済産業全体を支配します。"
+        "description": "政府が価格抑制、生産割当、資源配分を絶対的に統制します。国営企業が経済産業全体を支配します。"
       },
       "marketSocialism": {
         "title": "市場社会主義(市場社会主義)",
@@ -52,7 +52,7 @@
         "description": "民間市場は経済成長の主役となった。 政府は、ライバルとマクロの安定性に焦点を当てています。"
       },
       "laissezFaire": {
-        "title": "Laissez -フェール/フリー資本主義",
+        "title": "レッセフェール／自由資本主義",
         "description": "完全な規制と無制限の市場の自由。 供給と需要の法律でビジネスの競争が進みます。"
       }
     }
@@ -61,7 +61,7 @@
     "price_control": {
       "name": "生活必需品価格制御",
       "optionA": {
-        "label": "HET/状態価格制限",
+        "label": "最高価格／政府設定価格",
         "effect": "価格は安定していますが、希少性の危険性が高まっています。"
       },
       "optionB": {
@@ -72,7 +72,7 @@
     "strategic_ownership": {
       "name": "戦略的産業の所有者",
       "optionA": {
-        "label": "Monopoly BUMN / 正規化",
+        "label": "国営企業による独占／規制",
         "effect": "状態の入学が増加していますが、運用効率が低下します。"
       },
       "optionB": {
@@ -117,7 +117,7 @@
       "name": "ユニオンの権利対権利管理",
       "optionA": {
         "label": "ユニオン&ワーカー協議会",
-        "effect": "union は州の臓器になりました。工場管理は集団労働者のボードに関与しました。"
+        "effect": "労働組合は国法上の組織となり、工場経営には労働者委員会が参加します。"
       },
       "optionB": {
         "label": "労働市場自由",
@@ -127,7 +127,7 @@
     "monetary_banking": {
       "name": "モンター&銀行ポリシー",
       "optionA": {
-        "label": "シングル セントラル バンク & コントロール Devisa",
+        "label": "単一の中央銀行と外貨管理",
         "effect": "銀行は状態によって制御されます;沈殿物は制御され、海外の脱出は制限されます。"
       },
       "optionB": {

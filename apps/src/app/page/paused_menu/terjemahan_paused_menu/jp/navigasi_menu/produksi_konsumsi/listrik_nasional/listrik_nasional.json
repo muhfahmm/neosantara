@@ -3,7 +3,7 @@
   "infoButton": "全国電力網情報",
   "tabs": {
     "user": "あなたのナラカ",
-    "global": "Neraca カントリー {count}"
+    "global": "国別収支 {count}"
   },
   "searchPlaceholder": "国名を検索...",
   "searchAriaLabel": "国名検索",
@@ -26,7 +26,7 @@
     "publicFacilitiesCount": "公共施設 {count}",
     "defenseSecurity": "& セキュリティ防衛",
     "basesInfrastructureCount": "ベース&インフラ {count}",
-    "housingSettlements": "Hunian & Vicinity(ウンアン&ヴィッシティ)",
+    "housingSettlements": "住宅・周辺地域",
     "householdLoad": "ハウスロード",
     "tabs": {
       "all": "すべてのセクター",
@@ -51,7 +51,7 @@
       "entertainment": "エンターテイメント",
       "militaryDefense": "軍隊及び防衛",
       "police": "警察",
-      "housing": "Hunian & Vicinity(ウンアン&ヴィッシティ)"
+      "housing": "住宅・周辺地域"
     },
     "buildings": {
       "emas": "金鉱山",
@@ -103,7 +103,7 @@
     "pembangkit_listrik_tenaga_surya": "太陽光発電発電機(PLTS)",
     "pembangkit_listrik_tenaga_uap": "蒸気発電機(PLTU)",
     "pembangkit_listrik_tenaga_gas": "ガス発電機(PLTG)",
-    "pembangkit_listrik_tenaga_angin": "Bayuの発電機(PLTB)",
+    "pembangkit_listrik_tenaga_angin": "風力発電の発電機(PLTB)",
     "pembangkit_listrik_tenaga_panas_bumi": "地球熱発電(PLTP)",
     "pembangkit_listrik_tenaga_hidrogen": "水素発電機(PLTH)",
     "pembangkit_listrik_tenaga_gelombang_laut": "海洋波の発電機(PLTGL)",

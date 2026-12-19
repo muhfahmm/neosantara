@@ -11,6 +11,7 @@
     "build": "next build --webpack",
     "export": "next export",
     "start": "next start",
+    "compare:i18n": "node scripts/compare-i18n.js",
     "tauri:serve": "cross-env NODE_ENV=production PORT=3001 next build --webpack && cross-env NODE_ENV=production PORT=3001 next start",
     "tauri:serve-mobile": "cross-env NODE_ENV=production PORT=3002 next build --webpack && cross-env NODE_ENV=production PORT=3002 next start",
     "lint": "eslint",

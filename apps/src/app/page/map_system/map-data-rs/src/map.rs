@@ -125,7 +125,11 @@ fn should_draw_province_lines(
     show_borders: bool,
     scale: f64,
     zooming: bool,
+    is_panning: bool,
 ) -> bool {
+    if is_panning {
+        return false;
+    }
     if is_mobile {
         show_borders && scale >= 1.0
     } else {
@@ -194,12 +198,15 @@ impl CachedFeature {
     fn get_path_for_render(&self, detail_level: usize, is_panning: bool) -> Option<Path2d> {
         let level = detail_level.min(2);
         if is_panning {
+            let pan_level = level.min(1);
             let paths = self.paths.borrow();
-            for cached_level in (0..=level).rev() {
+            for cached_level in 0..=pan_level {
                 if let Some(path) = &paths[cached_level] {
                     return Some(path.clone());
                 }
             }
+            drop(paths);
+            return self.get_path(pan_level);
         }
         self.get_path(level)
     }
@@ -319,6 +326,8 @@ struct CachedCityOwnership {
     radius_y: f64,
     cells: Vec<Vec<(f64, f64)>>,
     color: JsValue,
+    is_transparent: bool,
+    path: Option<Path2d>,
 }
 
 fn point_in_polygon(poly: &[(f64, f64)], px: f64, py: f64) -> bool {
@@ -441,6 +450,7 @@ struct Styles {
     flag_bg: JsValue,
     flag_text: JsValue,
     label_outline: JsValue,
+    owned_city_text: JsValue,
 }
 
 fn continent_color(continent: &str) -> &'static str {
@@ -534,6 +544,11 @@ pub struct MapEngine {
     cached_capital_labels: Vec<(usize, f64, f64)>,
     cached_capital_labels_scale: f64,
     visible_features: Vec<usize>,
+    unselected_visible_paths: Vec<Path2d>,
+    visible_capitals: Vec<usize>,
+    cached_label_font_scale: f64,
+    cached_capital_font: String,
+    cached_city_font: String,
     feature_grid: Vec<Vec<usize>>,
     feature_query_marks: Vec<u32>,
     feature_query_generation: u32,
@@ -595,6 +610,11 @@ impl MapEngine {
             cached_capital_labels: Vec::new(),
             cached_capital_labels_scale: f64::NAN,
             visible_features: Vec::with_capacity(256),
+            unselected_visible_paths: Vec::with_capacity(64),
+            visible_capitals: Vec::with_capacity(128),
+            cached_label_font_scale: f64::NAN,
+            cached_capital_font: String::new(),
+            cached_city_font: String::new(),
             feature_grid: vec![Vec::new(); 36 * 18],
             feature_query_marks: Vec::new(),
             feature_query_generation: 0,
@@ -617,6 +637,7 @@ impl MapEngine {
                 flag_bg: JsValue::from_str("#0f172a"),
                 flag_text: JsValue::from_str("#fbbf24"),
                 label_outline: JsValue::from_str("rgba(0, 0, 0, 0.90)"),
+                owned_city_text: JsValue::from_str("#00C853"),
             },
             selected_country_iso: None,
             selected_lower: None,
@@ -1301,6 +1322,24 @@ impl MapEngine {
                         )
                     })
             };
+            let is_transparent = matches!(
+                city.owner_color.as_str(),
+                "transparent" | "rgba(0, 0, 0, 0)" | "none"
+            );
+            let path = if !is_transparent && !cells.is_empty() {
+                Path2d::new().ok().map(|p| {
+                    for ring in &cells {
+                        p.move_to(ring[0].0, ring[0].1);
+                        for pt in &ring[1..] {
+                            p.line_to(pt.0, pt.1);
+                        }
+                        p.close_path();
+                    }
+                    p
+                })
+            } else {
+                None
+            };
             ownership.push(CachedCityOwnership {
                 cells,
                 city_id: city.city_id,
@@ -1312,6 +1351,8 @@ impl MapEngine {
                 radius_x: extent_x,
                 radius_y: extent_y,
                 color: JsValue::from_str(&city.owner_color),
+                is_transparent,
+                path,
             });
         }
 
@@ -1686,8 +1727,8 @@ impl MapEngine {
         self.dirty = false;
 
         let _ = self.ctx.set_transform(1.0, 0.0, 0.0, 1.0, 0.0, 0.0);
-        self.ctx.set_line_join("round");
-        self.ctx.set_line_cap("round");
+        self.ctx.set_line_join("bevel");
+        self.ctx.set_line_cap("butt");
         self.ctx.set_fill_style(&self.styles.bg);
         self.ctx.fill_rect(0.0, 0.0, self.width, self.height);
 
@@ -1728,8 +1769,7 @@ impl MapEngine {
             let sel = self.selected_lower.as_deref();
             let is_sel = |f: &CachedFeature| sel.map_or(false, |s| !f.iso.is_empty() && f.iso == s);
             // Raster cache hanya untuk overview zoom-out penuh (scale <= 1.25).
-            // Di atas 1.25, gunakan vector rendering karena viewport spatial culling membatasi
-            // negara yang dirender ke jumlah sangat sedikit (< 20 feature), jauh lebih cepat & tajam.
+            // Di atas 1.25 selalu gunakan vector rendering agar peta tetap tajam (HD) tanpa burik.
             let use_raster_cache = self.scale <= 1.25;
             let use_global_batches =
                 detail_level == 0 && visible.len() * 4 >= self.features.len() * 3;
@@ -1824,7 +1864,8 @@ impl MapEngine {
             }
             if !drew_cached_map {
                 // Pass 1: Fill visible features
-                let mut unselected_visible_paths = Vec::new();
+                let mut unselected_visible_paths = std::mem::take(&mut self.unselected_visible_paths);
+                unselected_visible_paths.clear();
                 let mut selected_path_to_draw = None;
 
                 for &i in &visible {
@@ -1883,6 +1924,7 @@ impl MapEngine {
                     self.ctx.set_line_width((1.4 / self.scale).clamp(0.4, 2.0));
                     self.ctx.stroke_with_path(&sel_path);
                 }
+                self.unselected_visible_paths = unselected_visible_paths;
             }
 
             for &feature_index in &visible {
@@ -1890,9 +1932,11 @@ impl MapEngine {
                 let Some(city_indices) = self.city_ownership_by_iso.get(&feature.iso) else {
                     continue;
                 };
+                let mut clipped = false;
                 for &city_index in city_indices {
                     let city = &self.city_ownership[city_index];
-                    if city.cells.is_empty()
+                    if city.is_transparent
+                        || city.cells.is_empty()
                         || city.x + city.radius_x < vx0
                         || city.x - city.radius_x > vx1
                         || city.y + city.radius_y < vy0
@@ -1900,27 +1944,22 @@ impl MapEngine {
                     {
                         continue;
                     }
-                    let Some(country_path) = feature.get_path(detail_level) else {
+                    let Some(city_path) = &city.path else {
                         continue;
                     };
-                    let is_transparent = city.color.as_string().map_or(false, |c| {
-                        c == "transparent" || c == "rgba(0, 0, 0, 0)" || c == "none"
-                    });
-                    if !is_transparent {
+                    if !clipped {
+                        let Some(country_path) = feature.get_path(detail_level) else {
+                            break;
+                        };
                         self.ctx.save();
                         self.ctx.clip_with_path_2d(&country_path);
-                        self.ctx.set_fill_style(&city.color);
-                        self.ctx.begin_path();
-                        for ring in &city.cells {
-                            self.ctx.move_to(ring[0].0, ring[0].1);
-                            for p in &ring[1..] {
-                                self.ctx.line_to(p.0, p.1);
-                            }
-                            self.ctx.close_path();
-                        }
-                        self.ctx.fill();
-                        self.ctx.restore();
+                        clipped = true;
                     }
+                    self.ctx.set_fill_style(&city.color);
+                    self.ctx.fill_with_path_2d(city_path);
+                }
+                if clipped {
+                    self.ctx.restore();
                 }
             }
 
@@ -1970,6 +2009,7 @@ impl MapEngine {
                 self.show_province_borders,
                 self.scale,
                 zooming,
+                self.is_panning,
             ) && !self.province_lines.is_empty()
             {
                 let coarse = province_lines_use_coarse_detail(self.scale, self.is_panning);
@@ -2068,32 +2108,35 @@ impl MapEngine {
         let margin = 40.0 / self.scale;
         let is_panning = self.is_panning;
         let is_phone = is_phone_device();
-        let visible_capitals: Vec<_> = self
-            .capitals
-            .iter()
-            .filter(|c| {
-                if !c.is_capital
-                    && !should_show_non_capital_flags(is_phone, self.scale, is_panning, zooming)
-                {
-                    return false;
-                }
-                c.x >= vx0 - margin
-                    && c.x <= vx1 + margin
-                    && c.y >= vy0 - margin
-                    && c.y <= vy1 + margin
-            })
-            .collect();
+        let mut visible_capitals = std::mem::take(&mut self.visible_capitals);
+        visible_capitals.clear();
+        for (idx, c) in self.capitals.iter().enumerate() {
+            if !c.is_capital
+                && !should_show_non_capital_flags(is_phone, self.scale, is_panning, zooming)
+            {
+                continue;
+            }
+            if c.x >= vx0 - margin
+                && c.x <= vx1 + margin
+                && c.y >= vy0 - margin
+                && c.y <= vy1 + margin
+            {
+                visible_capitals.push(idx);
+            }
+        }
 
-        for cap in &visible_capitals {
+        for &idx in &visible_capitals {
+            let cap = &self.capitals[idx];
             let image = cap
                 .flag_idx
                 .and_then(|i| self.capital_flags.get(i))
                 .map(|(_, img)| img);
             self.draw_capital_flag(image, &cap.flag_iso, cap.x, cap.y, animating);
         }
+        self.visible_capitals = visible_capitals;
 
-        // Label hanya saat zoom cukup; jangan gambar label jika kamera sedang berinterpolasi cepat
-        if !draw_labels || self.scale <= 1.2 || animating || zooming {
+        // Label hanya saat zoom cukup; jangan gambar label jika kamera sedang berinterpolasi cepat atau sedang di-pan
+        if !draw_labels || self.scale <= 1.2 || animating || zooming || is_panning {
             return;
         }
 
@@ -2110,8 +2153,15 @@ impl MapEngine {
             self.rebuild_capital_label_layout();
         }
 
-        let font_size = (8.0 + (self.scale - 1.0) * 0.5) / self.scale;
-        let capital_font_size = (8.8 + (self.scale - 1.0) * 0.5) / self.scale;
+        if self.cached_label_font_scale.is_nan()
+            || (self.scale - self.cached_label_font_scale).abs() > f64::EPSILON
+        {
+            let font_size = (8.0 + (self.scale - 1.0) * 0.5) / self.scale;
+            let capital_font_size = (8.8 + (self.scale - 1.0) * 0.5) / self.scale;
+            self.cached_capital_font = format!("bold {}px sans-serif", capital_font_size);
+            self.cached_city_font = format!("500 {}px sans-serif", font_size);
+            self.cached_label_font_scale = self.scale;
+        }
         self.ctx.set_line_width(2.5 / self.scale);
         self.ctx.set_stroke_style(&self.styles.label_outline);
 
@@ -2134,12 +2184,10 @@ impl MapEngine {
             }
 
             if pass_capital {
-                self.ctx
-                    .set_font(&format!("bold {}px sans-serif", capital_font_size));
+                self.ctx.set_font(&self.cached_capital_font);
                 self.ctx.set_fill_style(&self.styles.capital_text);
             } else {
-                self.ctx
-                    .set_font(&format!("500 {}px sans-serif", font_size));
+                self.ctx.set_font(&self.cached_city_font);
                 self.ctx.set_fill_style(&self.styles.city_text);
             }
 
@@ -2162,7 +2210,7 @@ impl MapEngine {
                 }
                 let label = &capital.name;
                 if capital.owner_country.is_some() {
-                    self.ctx.set_fill_style(&JsValue::from_str("#00C853"));
+                    self.ctx.set_fill_style(&self.styles.owned_city_text);
                 } else if pass_capital {
                     self.ctx.set_fill_style(&self.styles.capital_text);
                 } else {

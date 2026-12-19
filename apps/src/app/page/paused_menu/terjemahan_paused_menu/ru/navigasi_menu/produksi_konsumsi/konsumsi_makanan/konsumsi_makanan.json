@@ -4,10 +4,10 @@
   "totalProduction": "Всего производства",
   "totalConsumption": "Общее потребление",
   "net": "Нет.",
-  "commodityCount": "{count}Товары",
-  "analyzeSector": "Стратегический анализ для{sector}сектор",
-  "detailCommodity": "{commodity}Данные о потреблении",
-  "buildCommodity": "строить{commodity}",
+  "commodityCount": "{count} Товары",
+  "analyzeSector": "Стратегический анализ для {sector} сектор",
+  "detailCommodity": "{commodity} Данные о потреблении",
+  "buildCommodity": "строить {commodity}",
   "satisfactionIndex": "Индекс удовлетворенности населения (продукты питания)",
   "infoTitle": "Информация о пищевой промышленности и общественном потреблении",
   "infoDescription": "Обзор производства, потребления и чистого баланса продовольственных товаров по секторам. Используйте информационную кнопку товара, чтобы увидеть его детали, или кнопку добавления, чтобы открыть меню производства.",
@@ -52,7 +52,7 @@
     "sectionTitle": "Товарные детали",
     "totalDeficit": "Полный дефицит",
     "totalSurplus": "Полный избыток",
-    "commodityCount": "{count}товары",
+    "commodityCount": "{count} товары",
     "detailAction": "Подробности",
     "openProduction": "Открытая производственная страница"
   },
@@ -67,10 +67,10 @@
     "deficit": "дефицит",
     "productionPerUnit": "Производство / единица",
     "buildingsNeeded": "Необходимые здания",
-    "unitCount": "{count}Подразделения",
+    "unitCount": "{count} Подразделения",
     "conclusion": "Резюме анализа:",
-    "conclusionText": "Чтобы покрыть дефицит{deficit}и достичь избытка минимум +1, рекомендуем строить{buildings} {label}объектов.",
-    "buildButton": "строить{buildings}Подразделения"
+    "conclusionText": "Чтобы покрыть дефицит {deficit} и достичь избытка минимум +1, рекомендуем строить {buildings} {label} объектов.",
+    "buildButton": "строить {buildings} Подразделения"
   },
   "bonuses": {
     "communism": "{percent}% от премии за идеологию коммунизма",
@@ -78,6 +78,6 @@
     "islam": "{percent}% от премии исламской религии",
     "fao": "{percent}% от членства в ФАО",
     "conjunction": "и",
-    "summary": "Производство увеличилось за счет{bonuses}."
+    "summary": "Производство увеличилось за счет {bonuses}."
   }
 }

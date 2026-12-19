@@ -7,7 +7,7 @@
     "natoBonus": "NATO加盟国では、陸・海・空の戦闘力と総HPがさらに{percent}%上昇します。"
   },
   "tabs": {
-    "activeFleet": "活動的な艦隊",
+    "activeFleet": "稼働中の艦隊",
     "infrastructure": "インフラ"
   },
   "groups": {
@@ -85,7 +85,7 @@
     "ministry": "防衛部",
     "ministryDescription": "ボーナス + % ミリオンマイザーの軍事力。 キャビネットレベル(1ブロックあたり1%)と、ミニスターの任命ボーナスがあります。 {percent}",
     "commanders": "司令官のマトラの保証",
-    "commandersDescription": "軍隊の司令官は+ %の軍隊力を与えます、Fleetの司令官は+ %の海力(ブロック単位1%)を与えます。 {land} {sea}",
+    "commandersDescription": "陸軍司令官は陸軍戦力を+%、艦隊司令官は海軍戦力を+%与えます（ブロックごとに1％）。 {land} {sea}",
     "ideologyTitle": "イデオロギー（{ideology}）",
     "ideologyDescription": "州の教義に基づいて国民の軍力に影響を与えます。",
     "allianceResearch": "軍事連合と研究",
@@ -118,7 +118,7 @@
     "warehouseTime": "プレサイドアサルトライフル",
     "warehouseCapacity": "サイバー攻撃コマンド",
     "hangarTime": "合成コンバットタンク",
-    "hangarCapacity": "Otonomロケットアーチェリー",
+    "hangarCapacity": "自律型ロケット兵器",
     "airbaseTime": "戦術的なスカウトドローン",
     "airbaseCapacity": "現代潜水艦",
     "navalBaseTime": "海岸沿岸レーダー",
@@ -131,7 +131,7 @@
     "mobileAirDefense": "移動式空気防衛",
     "tacticalVehicles": "戦術車両",
     "tanks": "メインコンバットタンク(MBT)",
-    "apc": "装甲人員のTranquilityおよびInfantryの戦闘車",
+    "apc": "装甲兵員輸送車両",
     "airJets": "デモンバトルジェット&インターセプター",
     "bombers": "ボンバー平面。",
     "attackHelicopters": "ヘリコプター攻撃",
@@ -192,10 +192,10 @@
     "warehouseTitle": "装甲容量の細部",
     "navalTitle": "海底容量の細部",
     "airbaseTitle": "空気基礎容量の細部",
-    "currentInfantry": "現在のインファントリー",
+    "currentInfantry": "現在の歩兵",
     "barracksCount": "バラックの数",
     "tank": "メインバトルタンク",
-    "apc": "装甲人員のTranquilityおよびInfantryの戦闘車",
+    "apc": "装甲兵員輸送車両",
     "totalVehicles": "総車両",
     "hangarCount": "ハンガー数",
     "artillery": "重いアーチェリー",

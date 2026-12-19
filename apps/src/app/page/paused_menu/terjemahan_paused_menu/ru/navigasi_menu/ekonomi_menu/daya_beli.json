@@ -14,8 +14,8 @@
     },
     "summary": {
       "totalBudget": "Общий бюджет субсидий",
-      "activeSectors": "Активные сектора / Total",
-      "sectorCount": "{active}из{total}секторы",
+      "activeSectors": "Активные сектора / Всего",
+      "sectorCount": "{active} из {total} секторы",
       "approvalSupport": "Поддержка общественного удовлетворения",
       "approvalValue": "+{percent}% рейтинг одобрения",
       "populationImpact": "Влияние чистого населения",
@@ -23,11 +23,11 @@
     },
     "sidebarLabel": "Категории политики субсидирования",
     "viewDetails": "Посмотреть детали политики",
-    "viewItemDetails": "Посмотреть{item}Подробности субсидирования",
-    "enableItem": "допускать{item}субсидия",
-    "disableItem": "инвалид{item}субсидия",
+    "viewItemDetails": "Посмотреть {item} Подробности субсидирования",
+    "enableItem": "допускать {item} субсидия",
+    "disableItem": "инвалид {item} субсидия",
     "changes": {
-      "reinstated": "{name}Восстановленная субсидия / Enabled",
+      "reinstated": "{name} Субсидия восстановлена",
       "revoked": "{name}: субсидия отменена"
     },
     "info": {
@@ -77,7 +77,7 @@
   },
   "subsidyDetail": {
     "title": "Подробная информация о политике субсидирования",
-    "sectorBadge": "{category}Сектор",
+    "sectorBadge": "{category} Сектор",
     "policyDescription": "Описание политики",
     "budgetCost": "Бюджетные расходы",
     "approvalBonus": "Бонус за удовлетворение",

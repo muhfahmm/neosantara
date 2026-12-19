@@ -12,8 +12,8 @@
   "welfareBoost": "Повышение благосостояния: +{value}%",
   "cost": "Стоимость:",
   "duration": "Продолжительность:",
-  "days": "{value}дни",
+  "days": "{value} дни",
   "active": "Активный",
   "launch": "Запуск",
-  "sponsor": "Фонд{title}"
+  "sponsor": "Фонд {title}"
 }
