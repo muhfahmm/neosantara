@@ -10,7 +10,7 @@
   "rewardClaimed": "تم الاستلام",
   "rewardLocked": "مقفلة",
   "progress": "التقدم",
-  "claimedToast": "Selamat! مكافأة pencapaian \"{title}\" berhasil diklaim: {reward}!",
+  "claimedToast": "تهانينا! لقد طلبت مكافأة الإنجاز {title} {reward}",
   "categories": {
     "all": "الكل الفئة",
     "kepuasan": "الرضا & الرفاه",
@@ -27,40 +27,40 @@
   },
   "items": {
     "negara_sejahtera": {
-      "title": "الدولة Sejahtera",
-      "description": "ترقية مؤشر الرفاه الوطني بمقدار +10 من الهدف السابق حتى الوصول إلى الهدف puncak 100/100."
+      "title": "الأمة المزدهرة",
+      "description": "رفع مؤشر الرفاه الوطني بمقدار + 10 على الهدف السابق إلى أن يبلغ الهدف الأقصى البالغ 100/100."
     },
     "kebahagiaan_merata": {
       "title": "سعادة للجميع",
-      "description": "ترقية مؤشر الرضا المواطنين بمقدار +10 من الهدف bertahap حتى menyentuh الرضا maksimal 100%."
+      "description": "رفع مستوى الرضا العام عن طريق + 10 في كل مرحلة إلى أن يصل إلى أقصى 100 في المائة."
     },
     "rumah_untuk_semua": {
-      "title": "Rumah لـالكل",
-      "description": "Atasi عجز الإسكان أو turunkan jumlah المواطنين tunawisma حتى batas minimum."
+      "title": "الإسكان للجميع",
+      "description": "عدل العجز السكني أو خفض عدد المشردين إلى الحد الأدنى."
     },
     "layanan_untuk_semua": {
       "title": "خدمات لـالكل",
-      "description": "Penuhi احتياجات dasar populasi, seperti الغذاء, الكهرباء, الإسكان, و tempat umum."
+      "description": "وفّر الاحتياجات الأساسية للسكان، مثل الغذاء والكهرباء والإسكان والأماكن العامة."
     },
     "penduduk_sehat": {
       "title": "سكان يتمتعون بصحة جيدة",
-      "description": "Jaga kesehatan masyarakat و minimalkan angka kematian akibat تفشي أو penyakit حتى في bawah 20%."
+      "description": "حافظ على صحة المجتمع وقلل وفيات التفشي أو المرض إلى أقل من 20%."
     },
     "pertumbuhan_terjaga": {
       "title": "نمو مستدام",
-      "description": "حافظ على laju pertumbuhan populasi agar tetap فائض (+) لمدة 6 شهر متتالية دون mengalami عجز (-). Petunjuk: تأكد توفير الغذاء, المرافق الإسكان, و استقرار الأمن selalu متوفرة agar لا يحدث انخفاض populasi."
+      "description": "المحافظة على معدل النمو السكاني بحيث يبقى في فائض (+) لمدة 6 أشهر متتالية دون أن يشهد عجزا (-). التعليمات: التأكد من أن الإمدادات الغذائية والمرافق السكنية والاستقرار الأمني ​​كافية دائمًا حتى لا يحدث انخفاض عدد السكان."
     },
     "mandiri_energi": {
-      "title": "Mandiri الطاقة",
-      "description": "Penuhi احتياجات الكهرباء الوطني دون عجز لمدة beberapa شهر dalam game."
+      "title": "استقلال الطاقة",
+      "description": "تلبية الطلب الوطني على الكهرباء دون عجز لعدة أشهر في إطار اللعبة."
     },
     "lumbung_pangan": {
       "title": "فائض غذائي",
-      "description": "Penuhi احتياجات الغذاء المواطنين و capai فائض produksi."
+      "description": "تلبية احتياجات السكان الغذائية وتحقيق فائض الإنتاج."
     },
     "anggaran_sehat": {
       "title": "ميزانية متوازنة",
-      "description": "Catat فائض anggaran و pendapatan الخزينة دولة الذي stabil لمدة periode {periodText} (الهدف evaluasi: {targetDate})."
+      "description": "لاحظ فائض الميزانية والإيرادات النقدية المستقرة للدولة خلال الفترة (هدف التقييم: ). {periodText} {targetDate}"
     },
     "bebas_utang": {
       "title": "خالية من الديون",
@@ -68,240 +68,240 @@
     },
     "mitra_dagang_dunia": {
       "title": "شريك تجاري عالمي",
-      "description": "نفّذ transaksi في السوق التجاري العالمي بـ بالضغط على بيع, شراء, أو بيع الكل لـلزيادة الخزينة دولة و وتوسيع التجارة العالمية."
+      "description": "قم بصفقة على السوق التجارية العالمية من خلال الضغط على الشراء، شراء، أو بيع جميع لزيادة أموال الدولة وتوسيع التجارة العالمية."
     },
     "daya_beli_terjaga": {
-      "title": "Daya شراء Terjaga",
-      "description": "حافظ على مؤشر الرضا Rakyat atas Harga Barang Pokok في atas الهدف bertahap: 65, 75, و 80. استلم المكافأة حاليًا لـلتفعيل الهدف التالي!"
+      "title": "القوة الشرائية المحمية",
+      "description": "الحفاظ على رضا الجمهور عن أسعار السلع الأساسية التي تتجاوز الأهداف الرئيسية البالغة 65 و 75 و 80. أطلب المكافأة الحالية لفتح الهدف التالي"
     },
     "pembangun_bangsa": {
       "title": "بناء الأمة",
-      "description": "ابنِ المرافق produksi, الخدمات umum, و الإسكان."
+      "description": "بناء مرافق الإنتاج، والخدمات العامة، والإسكان."
     },
     "kota_terhubung": {
       "title": "مدن مترابطة",
-      "description": "ابنِ beberapa أنواع infrastruktur النقل."
+      "description": "بناء عدة أنواع من الهياكل الأساسية للنقل."
     },
     "pelayanan_publik_lengkap": {
       "title": "خدمات عامة متكاملة",
-      "description": "ابنِ المرافق التعليم, kesehatan, و الخدمات العامة الأخرى."
+      "description": "بناء التعليم والرعاية الصحية وغيرها من مرافق الخدمة العامة."
     },
     "penjaga_negeri": {
       "title": "حارس الوطن",
-      "description": "ابنِ infrastruktur pertahanan و ارفع kesiapan الأسطول."
+      "description": "بناء الهياكل الأساسية للدفاع وتحسين استعداد الأسطول"
     },
     "mata_telinga_negara": {
-      "title": "Mata و Telinga الدولة",
-      "description": "مكتملkan operasi الاستخبارات بنجاح."
+      "title": "عينا الدولة وآراءها",
+      "description": "أكمل عملية الاستخبارات بنجاح."
     },
     "wilayah_terkelola": {
       "title": "أقاليم مُدارة",
       "description": "استقر الأقاليم المحتلة أو الملحقّة."
     },
     "kesiapan_strategis": {
-      "title": "Kesiapan استراتيجي",
-      "description": "مكتملkan الهدف pembangunan أو penelitian pertahanan tingkat lanjut."
+      "title": "التأهب الاستراتيجي",
+      "description": "أنجز هدف متقدم في بناء الدفاع أو البحث"
     },
     "tanggap_bencana": {
       "title": "الاستجابة الكوارث",
-      "description": "Petunjuk: قدّم bantuan و أكمِل penanganan terhadap 100 حدث الكوارث الطبيعية التي ضربت دولة."
+      "description": "أرني المساعدة والانتهاء من معالجة 100 كارثة طبيعية أصابت البلد."
     },
     "bangun_kelistrikan": {
       "title": "التطوير الكهرباء",
-      "description": "Petunjuk: ابنِ المرافق الكهرباء حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق الكهرباء حتى يصل المجموع الوطني إلى 100 لتعزيز استقلال الطاقة في البلاد"
     },
     "bangun_mineral_energi": {
       "title": "التطوير المعادن & الطاقة",
-      "description": "Petunjuk: ابنِ المرافق المعادن & الطاقة حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق طاقة المعادن حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_manufaktur": {
       "title": "التطوير التصنيع",
-      "description": "Petunjuk: ابنِ المرافق التصنيع حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق تصنيع حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_peternakan": {
       "title": "التطوير الثروة الحيوانية",
-      "description": "Petunjuk: ابنِ المرافق الثروة الحيوانية حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق للماشية حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_agrikultur": {
       "title": "التطوير الزراعة",
-      "description": "Petunjuk: ابنِ المرافق الزراعة حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء المرافق الزراعية حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_perikanan": {
       "title": "التطوير مصايد الأسماك",
-      "description": "Petunjuk: ابنِ المرافق مصايد الأسماك حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق لصيد الأسماك حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلد."
     },
     "bangun_olahan_pangan": {
       "title": "التطوير الأغذية المصنعة",
-      "description": "Petunjuk: ابنِ المرافق الأغذية المصنعة حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق تجهيز الأغذية حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلد"
     },
     "bangun_infrastruktur": {
       "title": "التطوير البنية التحتية",
-      "description": "Petunjuk: ابنِ المرافق البنية التحتية حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق البنية التحتية حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_pendidikan": {
       "title": "التطوير التعليم",
-      "description": "Petunjuk: ابنِ المرافق التعليم حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق التعليم حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_kesehatan": {
       "title": "التطوير الصحة",
-      "description": "Petunjuk: ابنِ المرافق الصحة حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق الرعاية الصحية حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_penegakan_hukum": {
       "title": "التطوير إنفاذ القانون",
-      "description": "Petunjuk: ابنِ المرافق إنفاذ القانون حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق إنفاذ القانون حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_olahraga_hiburan": {
       "title": "التطوير الرياضة & ترفيه",
-      "description": "Petunjuk: ابنِ المرافق الرياضة & ترفيه حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق الترفيه الرياضية حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_komersial": {
       "title": "التطوير تجاري",
-      "description": "Petunjuk: ابنِ المرافق تجاري حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق تجارية حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_rumah_subsidi": {
       "title": "التطوير إسكان مدعوم",
-      "description": "Petunjuk: ابنِ المرافق إسكان مدعوم حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق سكنية مدعومة حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلد"
     },
     "bangun_apartemen": {
       "title": "التطوير شقق",
-      "description": "Petunjuk: ابنِ المرافق شقق حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "بناء مرافق الشقق حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_mansion": {
-      "title": "التطوير Mansion",
-      "description": "Petunjuk: ابنِ المرافق Mansion حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "title": "بناء القصر",
+      "description": "بناء مرافق قصر حتى يصل المجموع الوطني إلى 100 لتعزيز سيادة البلاد"
     },
     "bangun_infrastruktur_militer": {
       "title": "التطوير البنية التحتية عسكري",
-      "description": "Petunjuk: ابنِ المرافق البنية التحتية عسكري حتى الوصول إلى الهدف 100 مبانٍ وطنية لـتعزيز السيادة دولة."
+      "description": "التعليمات: قم ببناء مرافق البنية التحتية العسكرية للوصول إلى هدف 100 مبنى وطني لتعزيز السيادة الوطنية."
     },
     "riset_ekonomi_industri": {
       "title": "البحوث الاقتصادية والصناعية",
-      "description": "Petunjuk: مكتملkan جميع 12 مشروع penelitian في قطاع البحوث الاقتصادية والصناعية في المركز الوطني للبحوث والأبحاث."
+      "description": "التعليمات: استكمال جميع المشاريع البحثية الـ 12 في قطاع البحوث الاقتصادية والصناعية في المركز القومي للبحوث والبحوث."
     },
     "riset_militer_pertahanan": {
       "title": "البحوث العسكرية والدفاعية",
-      "description": "Petunjuk: مكتملkan جميع 18 مشروع penelitian في قطاع البحوث العسكرية والدفاعية في المركز الوطني للبحوث والأبحاث."
+      "description": "التعليمات: استكمال جميع المشاريع البحثية الثمانية عشر في قطاع البحوث العسكرية والدفاعية في المركز القومي للبحوث والبحوث."
     },
     "riset_diplomasi_intelijen": {
       "title": "البحوث الدبلوماسية والاستخباراتية",
-      "description": "Petunjuk: مكتملkan جميع 25 مشروع penelitian في قطاع البحوث الدبلوماسية والاستخباراتية في المركز الوطني للبحوث والأبحاث."
+      "description": "التعليمات: استكمال جميع المشاريع البحثية الخمسة والعشرين في قطاع أبحاث الدبلوماسية والاستخبارات في المركز القومي للبحوث والبحوث."
     },
     "kementerian_sempurna": {
-      "title": "الوزارات Maksimal",
-      "description": "Petunjuk: ترقية جميع 15 kementerian في tab الوزارات حتى الوصول إلى Level 20/20 (جميع 20 خانات ممتلئة)."
+      "title": "الوزارتان المحسنتان",
+      "description": "التعليمات: قم بترقية جميع الوزارات الـ 15 في علامة تبويب الوزارات حتى تصل إلى المستوى 20/20 (تم ملء جميع الصناديق العشرين)."
     },
     "keamanan_sempurna": {
-      "title": "الأمن Tangguh",
-      "description": "Petunjuk: ترقية جميع 4 departemen keamanan في tab الأمن حتى الوصول إلى Level 20/20 (جميع 20 خانات ممتلئة)."
+      "title": "الأمن القوي",
+      "description": "التعليمات: قم بترقية جميع أقسام الأمان الأربعة في علامة التبويب \"الأمان\" حتى تصل إلى المستوى 20/20 (تم ملء جميع الصناديق العشرين)."
     },
     "layanan_sempurna": {
-      "title": "خدمات Prima",
-      "description": "Petunjuk: ترقية جميع 2 institusi الخدمات في tab خدمات حتى الوصول إلى Level 20/20 (جميع 20 خانات ممتلئة)."
+      "title": "الخدمات الممتازة",
+      "description": "التعليمات: قم بترقية جميع مؤسستي الخدمة في علامة التبويب \"الخدمات\" حتى تصل إلى المستوى 20/20 (تم ملء جميع الصناديق العشرين)."
     },
     "membangun_kedutaan_besar": {
-      "title": "Membangun السفارة Besar",
-      "description": "Petunjuk: ابنِ سفارة رسمية في جميع {target} دولة شريكة حول العالم."
+      "title": "إنشاء السفارات",
+      "description": "ملحوظة: بناء سفارات رسمية في جميع الدول الشريكة في العالم. {target}"
     },
     "pakta_non_agresi": {
-      "title": "ميثاق Non Agresi",
-      "description": "Petunjuk: توصلوا و وقّعوا معاهدة ميثاق non-agresi bersama جميع {target} دولة شريكة حول العالم."
+      "title": "ميثاق عدم الاعتداء",
+      "description": "نتفق ونوقع على معاهدة عدم الاعتداء مع جميع شركاء العالم. {target}"
     },
     "aliansi_pertahanan": {
       "title": "تحالف الدفاع",
-      "description": "Petunjuk: أنشئ ميثاق pertahanan militer aliansi bersama جميع {target} دولة شريكة حول العالم."
+      "description": "تشكيل تحالف دفاعي عسكري مشترك مع جميع البلدان الشريكة في جميع أنحاء العالم. {target}"
     },
     "perjanjian_dagang": {
       "title": "اتفاقية تجارية",
-      "description": "Petunjuk: أبرم تعاون شراكة ekonomi و صادقوا على معاهدة تجارية ثنائية بـ جميع {target} دولة شريكة حول العالم."
+      "description": "التوجهات: إقامة شراكات اقتصادية والتصديق على الاتفاقيات التجارية الثنائية مع كافة الدول الشريكة في العالم. {target}"
     },
     "kontrak_penelitian": {
       "title": "عقد البحوث",
-      "description": "Petunjuk: توصلوا عقد تعاون بحثي و sains الثنائي bersama جميع {target} دولة شريكة حول العالم."
+      "description": "التعليمات: الاتفاق على عقود التعاون البحثي والعلمي الثنائية مع كافة الدول الشريكة في العالم. {target}"
     },
     "beri_tentara": {
       "title": "إرسال قوات",
-      "description": "Petunjuk: قدّم مساهمة bantuan قوات عسكرية militer إلى جميع {target} دولة شريكة حول العالم."
+      "description": "التعليمات: توزيع مساهمات المساعدات من القوات العسكرية على كافة الدول الشريكة في العالم. {target}"
     },
     "beri_hadiah": {
-      "title": "Beri مكافأة",
-      "description": "Petunjuk: أرسل أموال المساعدة و منح hadiah الدبلوماسية إلى جميع {target} دولة شريكة حول العالم."
+      "title": "أعطِ الهدايا",
+      "description": "التعليمات: إرسال أموال المساعدات ومنح الجوائز الدبلوماسية إلى كافة الدول الشريكة في العالم. {target}"
     },
     "tingkatkan_hubungan": {
-      "title": "ترقية Hubungan",
-      "description": "Petunjuk: نفّذ الدبلوماسية الثنائي intensif من أجل تحسين العلاقات بـ جميع {target} دولة شريكة حول العالم."
+      "title": "تحسين العلاقات",
+      "description": "الاتجاهات: القيام بدبلوماسية ثنائية مكثفة لتحسين العلاقات مع كافة الدول الشريكة في العالم. {target}"
     },
     "minta_bantuan": {
-      "title": "Minta المساعدات",
-      "description": "Petunjuk: قدّم و تلقي طلب bantuan الدبلوماسية من جميع {target} دولة شريكة حول العالم."
+      "title": "المساعدة",
+      "description": "التعليمات: إرسال واستقبال طلبات المساعدة الدبلوماسية من كافة الدول الشريكة في العالم. {target}"
     },
     "berikan_wilayah": {
       "title": "نقل الأقاليم",
-      "description": "Petunjuk: مكتملkan اتفاقية geopolitik نقل الأقاليم بـ {target} دولة شريكة حول العالم."
+      "description": "تلميح: أكمل الاتفاقيات الجيوسياسية بشأن نقل الأراضي مع الدول الشريكة حول العالم. {target}"
     },
     "kesamaan_agama": {
-      "title": "Solidaritas الديانة Dunia",
-      "description": "أبرم keharmonisan بـ الدول حول العالم التي تتبع agama نفس مع دولتك."
+      "title": "التضامن الديني العالمي",
+      "description": "بناء الوئام مع البلدان في جميع أنحاء العالم التي تشارك دين بلدكم."
     },
     "kesamaan_ideologi": {
-      "title": "Kemitraan أيديولوجيا Dunia",
-      "description": "أبرم persatuan doktrin بـ الدول حول العالم التي تتبع أيديولوجيا نفس مع دولتك."
+      "title": "الشراكة الإيديولوجية العالمية",
+      "description": "بناء الوحدة مع البلدان في جميع أنحاء العالم التي تشارك أيديولوجية بلدكم."
     },
     "tanggap_pandemi": {
-      "title": "Penanganan جائحة",
-      "description": "Petunjuk: استجب, اتخذ تدابير حجر صحي, و pulihkan الحالة الصحية الوطني من 100 أزمات pandemi global."
+      "title": "الاستجابة الشاملة",
+      "description": "التعليمات: الاستجابة وتوفير إجراءات الحجر الصحي وتعافي الأوضاع الصحية الوطنية من 100 أزمة وبائية عالمية."
     },
     "tanggap_epidemi": {
       "title": "مكافحة الأوبئة",
-      "description": "Petunjuk: قدّم bantuan medis طارئة و tangani 100 تفشي epidemi محلية حتى انتشارها تحت السيطرة."
+      "description": "أعطني مساعدة طبية طارئة وتعامل مع 100 وباء محلي حتى يتم احتواء الانتشار"
     }
   },
   "dynamicBadges": {
     "welfareTarget": "الهدف الرفاه: {target}/100",
     "satisfactionTarget": "الهدف الرضا: {target}%",
     "diseaseMortality": "وفيات الأمراض: {rate}%",
-    "estimatedLivesAtRisk": "تقديري jiwa terancam: {count} jiwa",
-    "currentSurplusMonths": "Surplus berjalan: {current} / 6 شهر",
-    "targetDuration": "المدة الهدف: 1 tahun (حتى {date})",
-    "recordedSurplusMonths": "Surplus tercatat: {current} / 12 شهر",
+    "estimatedLivesAtRisk": "العدد التقديري للأرواح المعرضة للخطر: {count}",
+    "currentSurplusMonths": "الفائض الحالي:  6 أشهر {current}",
+    "targetDuration": "المدة المستهدفة: سنة واحدة (حتى [تاريخ]) {date}",
+    "recordedSurplusMonths": "الفائض المسجل:  12 شهرا {current}",
     "marketComplete": "اكتملت معاملات السوق العالمي",
     "marketPending": "لم تتم معاملات عالمية بعد",
-    "priceTierTarget": "الهدف tahap {stage}: {target}/100",
-    "priceSatisfactionIndex": "مؤشر الرضا harga pokok: {value}/100",
+    "priceTierTarget": "الهدف: /100 {stage} {target}",
+    "priceSatisfactionIndex": "مؤشر رضا أسعار السلع الأساسية: /100 {value}",
     "totalFacilities": "الإجمالي المرافق: {count}",
-    "researchComplete": "القطاع selesai ({current}/{target})",
+    "researchComplete": "القطاع مكتمل (الهدف الحالي) {current} {target}",
     "researchTarget": "الهدف: أكمِل {target} بحث",
-    "researchProgress": "التقدم بحث: {current} / {target} selesai",
+    "researchProgress": "تقدم البحث: / مكتمل {current} {target}",
     "allSlotsComplete": "جميع 20 خانات ممتلئة ({current}/{target})",
-    "managementTarget": "الهدف: {count} {unit} level 20/20",
+    "managementTarget": "الهدف: {الحساب  على المستوى 20/20 {count} {unit}",
     "departmentsMaxed": "اكتمال المستوى الأقصى 20/20: {current} / {total} إدارة",
     "goalComplete": "مكتمل ({current}/{target})",
     "transferComplete": "اكتمل النقل ({current}/{target})",
     "targetCountries": "الهدف: {target} دولة",
     "countryProgress": "التقدم: {current} / {target} دولة",
     "religion": "الديانة: {name}",
-    "sameReligion": "Seagama: {current} / {target} دولة",
+    "sameReligion": "نفس الدين: {current} {target}",
     "ideology": "أيديولوجيا: {name}",
-    "sameIdeology": "Seideologi: {current} / {target} دولة",
-    "disasterComplete": "الكوارث teratasi ({current}/{target})",
-    "disasterTarget": "الهدف: {target} bencana",
-    "pandemicComplete": "جائحة teratasi ({current}/{target})",
-    "pandemicTarget": "الهدف: {target} pandemi",
+    "sameIdeology": "نفس الإيديولوجيا: {current} {target}",
+    "disasterComplete": "الكوارث التي حُلّت (الهدف الحالي) {current} {target}",
+    "disasterTarget": "الهدف: الكوارث المستهدفة {target}",
+    "pandemicComplete": "تم حل الوباء ( / ) {current} {target}",
+    "pandemicTarget": "الهدف: الوباء {target}",
     "epidemicComplete": "تم احتواء الأوبئة ({current}/{target})",
-    "epidemicTarget": "الهدف: {target} epidemi",
+    "epidemicTarget": "الهدف: الوباء {target}",
     "progress": "التقدم: {current} / {target}",
     "managementUnits": {
       "ministries": "الوزارات",
       "security": "إدارات الأمن",
-      "services": "institusi الخدمات"
+      "services": "مؤسسات الخدمات"
     }
   },
   "building_achievements": {
     "title_template": "التطوير {name}",
-    "desc_template": "Petunjuk: ابنِ +{target} المرافق {name} baru الوطني (progres من bangunan baru الذي dibangun).",
-    "badge_template": "الهدف Tahap {stage}: +{target} Bangunan Baru",
+    "desc_template": "تلميح: بناء + مرافق وطنية جديدة (تقدم المباني الجديدة التي تم بناؤها). {target} {name}",
+    "badge_template": "الهدف: المباني الجديدة {stage} {target}",
     "progress_badge": "مبانٍ جديدة: {current} / {target}",
-    "finished_desc": "Selamat! أنت telah menyelesaikan جميع tahap ekspansi pembangunan {name} الوطني (+{target} bangunan baru).",
-    "finished_badge": "التطوير مكتمل (+5.000 Bangunan)",
+    "finished_desc": "تهانينا! أكملت كل مرحلة من التوسع الوطني (المباني الجديدة) {name} {target}",
+    "finished_badge": "التشييد المكتمل (+ 000 5 مبنى)",
     "names": {
       "kelistrikan": "الكهرباء",
       "mineral_energi": "المعادن & الطاقة",
@@ -323,6 +323,6 @@
     },
     "total_facilities": "الإجمالي  منشآت الوطني: {total}"
   },
-  "noAchievements": "لا توجد pencapaian الذي sesuai بـ filter.",
+  "noAchievements": "لا توجد إنجازات تتطابق مع مرشحين مختارين",
   "oneYear": "سنة واحدة"
 }
