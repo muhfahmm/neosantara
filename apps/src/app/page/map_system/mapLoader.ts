@@ -1,4 +1,4 @@
-﻿import { mergeClaimedTerritories } from './world-map-geometry';
+import { mergeClaimedTerritories } from './world-map-geometry';
 import { COUNTRIES_DATA, CAPITALS_DATA } from './map-data';
 import { mapTracker } from './mapLoadTracker';
 import { isMobileDevice, optimizeGeojsonForMobile, renderInstantMobileCanvasPreview } from './rust_map_mobile';
@@ -47,7 +47,7 @@ interface WindowWithMapCache extends Window {
 
 let wasmInitPromise: Promise<MapEngineModule> | null = null;
 let geojsonPromise: Promise<string> | null = null;
-const MAP_ENGINE_WASM_URL = '/map_engine_rs_bg.wasm?v=lto-opt-20261213-v1';
+const MAP_ENGINE_WASM_URL = '/map_engine_rs_bg.wasm?v=crisp-vec-20261216-v5';
 
 function getMapWindow(): WindowWithMapCache | undefined {
   return typeof window !== 'undefined' ? (window as WindowWithMapCache) : undefined;
