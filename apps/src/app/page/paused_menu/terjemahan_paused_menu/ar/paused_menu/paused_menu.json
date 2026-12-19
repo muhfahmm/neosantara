@@ -6,7 +6,7 @@
     "restart": "إعادة التشغيل",
     "settings": "الإعدادات",
     "keyboardShortcuts": "اختصارات لوحة المفاتيح",
-    "googleLogin": "حساب Google / Play Games",
+    "googleLogin": "حساب غوغل/لعب الألعاب",
     "exitGame": "الخروج من اللعبة"
   },
   "googleLogin": {
@@ -15,16 +15,16 @@
     "heading": "ربط حساب Google",
     "description": "استخدم حساب Google لتسجيل الدخول. لم تتم مزامنة تقدّم اللعبة تلقائيًا بعد.",
     "notConnected": "غير متصل",
-    "connectedAs": "متصل باسم {email}",
+    "connectedAs": "متصل بالحساب {email}",
     "continueButton": "المتابعة باستخدام Google",
     "signOutButton": "تسجيل الخروج من Google",
-    "signingIn": "جارٍ الاتصال...",
-    "configurationRequired": "لم تُكتمل إعدادات Firebase. أكمل متغيرات Firebase في apps/.env.local ثم أعد تشغيل الخادم.",
-    "playGamesButton": "المتابعة باستخدام Google Play Games",
-    "playGamesConfigurationRequired": "على نظام Android، أكمل Firebase Android App ID وWeb Client ID الخاص بـ Play Games وGame Services Project ID ومعرّف اللعبة في strings.xml.",
-    "playGamesAndroidOnly": "يتوفر Google Play Games في تطبيق Android فقط. يستخدم المتصفح تسجيل الدخول عبر Firebase لـ Google.",
+    "signingIn": "جارٍ تسجيل الدخول...",
+    "configurationRequired": "قاعدة الإطفاء ليست مهيأة أضف متغيرات قاعدة الإطفاء إلى التطبيق/المحل، ثم أعيد تشغيل الخادم.",
+    "playGamesButton": "استمر في لعبة غوغل",
+    "playGamesConfigurationRequired": "من أجل (أندرويد) ، تمويه هويّة (إف بي سي أندرويدز) و(بلاي ألعاب على الإنترنت) هويّة هوية مشروع خدمات الألعاب و(هوية اللعبة)",
+    "playGamesAndroidOnly": "جوجل بلا ألعاب متاحة في برنامج أندرويد (البروسر) يستخدم إشارة (غوغل فايرباس)",
     "loginCancelled": "تم إلغاء تسجيل الدخول. لم تدخل إلى حسابك ويمكنك المحاولة مجددًا في أي وقت.",
-    "authError": "فشل تسجيل الدخول. تحقق من إعدادات Firebase وPlay Games والنطاقات المسموح بها."
+    "authError": "لقد فشلت الإشارة تحقق من تشكيلة قاعات النار ولعب الألعاب وسمحت بالمجالات"
   },
   "settings": {
     "title": "الإعدادات",
@@ -36,16 +36,16 @@
     "themeDark": "داكن",
     "themeLight": "فاتح",
     "mapDisplayTitle": "عرض حدود الخريطة والمدن",
-    "mapDisplayBadge": "MAP DISPLAY",
+    "mapDisplayBadge": "عرض الخريطة",
     "mapBordersOnly": "حدود الدول فقط",
     "mapAllDetails": "جميع التفاصيل",
     "mapProvinceBorders": "حدود المحافظات",
     "mapMajorCities": "المدن الكبرى",
     "mapCapitals": "العواصم",
     "languageTitle": "إعدادات اللغة",
-    "languageSubtitle": "LANGUAGE SELECTOR",
+    "languageSubtitle": "اختيار اللغة",
     "languageDesc": "اختر لغة واجهة المستخدم ونصوص اللعبة.",
-    "themeStorageError": "تعذر قراءة تفضيل المظهر أو حفظه على هذا الجهاز."
+    "themeStorageError": "تعذرت قراءة تفضيلات المظهر أو حفظها على هذا الجهاز."
   },
   "saveGameModal": {
     "title": "حفظ اللعبة",
@@ -65,9 +65,9 @@
     "savingButton": "جارٍ الحفظ...",
     "overwriteWarning": "سيتم استبدال هذا الحفظ. هل تريد المتابعة؟",
     "overwriteTitle": "هل تريد استبدال «{name}»؟",
-    "overwriteDesc": "سيتم استبدال الخانة الحالية بتقدّم اللعبة الحالي.",
+    "overwriteDesc": "سيتم استبدال خانة الحفظ هذه بتقدّم اللعبة الحالي.",
     "overwriteCancel": "إلغاء",
-    "overwriteConfirm": "نعم، استبدال",
+    "overwriteConfirm": "نعم، استبدال الحفظ",
     "overwriting": "جارٍ الحفظ..."
   },
   "saveAuthModal": {
@@ -104,7 +104,7 @@
   "exitModal": {
     "defaultTitle": "إنهاء جلسة المحاكاة؟",
     "defaultSubtitle": "بروتوكول الإنهاء",
-    "defaultMessage": "هل أنت متأكد من مغادرة NEOSANTARA؟ تأكد من حفظ جميع تقدّم المحاكاة.",
+    "defaultMessage": "هل أنت متأكد من أنك تريد الخروج من نيوسانتا؟ تأكد من أن تقدمك في المحاكاة قد تم إنقاذه",
     "defaultConfirm": "الخروج من اللعبة",
     "mainMenuTitle": "الخروج من اللعبة؟",
     "mainMenuSubtitle": "تأكيد الخروج",
@@ -115,7 +115,7 @@
   "keyboardModal": {
     "title": "اختصارات لوحة المفاتيح",
     "backLabel": "العودة إلى قائمة الإيقاف المؤقت",
-    "searchPlaceholder": "ابحث عن مفتاح أو وظيفة (مثل: Map، Pause، Tab)...",
+    "searchPlaceholder": "ابحث عن مفتاح أو وظيفة (مثل: الخريطة، الإيقاف المؤقت، علامة التبويب)...",
     "searchAria": "البحث عن اختصار لوحة المفاتيح",
     "clearSearchAria": "مسح البحث",
     "categoryAll": "الكل",
