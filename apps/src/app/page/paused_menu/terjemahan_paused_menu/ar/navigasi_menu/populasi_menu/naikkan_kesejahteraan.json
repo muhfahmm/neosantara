@@ -1,15 +1,15 @@
 {
   "initiatives": {
-    "cashTransfer": "المساعدة Tunai Langsung",
+    "cashTransfer": "المساعدة النقدية المباشرة",
     "foodSubsidy": "الدعم الغذاء الأساسية",
-    "studentAid": "المساعدة التعليم Siswa",
-    "healthCoverage": "Jaminan الصحة Universal",
-    "housingUpgrade": "Perجيدan Perumahan المواطنين",
-    "nationalMarket": "Pasar Murah الوطني"
+    "studentAid": "مساعدة الطلاب في مجال التعليم",
+    "healthCoverage": "التغطية الصحية الشاملة",
+    "housingUpgrade": "تحسين المساكن العامة",
+    "nationalMarket": "السوق الوطنية الرخيصة"
   },
-  "success": "هذاsiatif \"{title}\" نجح diluncurkan! Target selesai: {date}.",
+  "success": "تم إطلاق مبادرة \"الملكية\" الهدف مكتمل: {title} {date}",
   "running": "تستمر",
-  "welfareBoost": "Boost الرفاه: +{value}%",
+  "welfareBoost": "الرفاهية {value}",
   "cost": "التكلفة:",
   "duration": "المدة:",
   "days": "{value} يوم",
