@@ -10,7 +10,7 @@ import { isCountryUnderEconomicEmbargo } from './7_geopolitik/1_PBB/1_resolusi_P
 import { useLanguage } from '@/app/page/paused_menu/terjemahan_paused_menu/languageLogic';
 import {
   applyNpcCountrySimulationStates,
-  getNpcCountrySimulationSnapshot,
+  hasNpcCountrySimulationState,
   NPC_COUNTRY_SIMULATION_UPDATED_EVENT,
 } from '@/app/logic/npc_country_simulation/npcCountrySimulation';
 import type { NotificationMessage } from '@/app/page/menus/inbox/logic/1_notifikasi_kepuasan_dan_peringkat/1_kepuasan/kepuasanLogic';
@@ -168,8 +168,7 @@ function ModalsManager({
 
   useEffect(() => {
     const refreshNpcCountries = () => {
-      const snapshot = getNpcCountrySimulationSnapshot();
-      if (!snapshot) {
+      if (!hasNpcCountrySimulationState()) {
         setPrefetchedAllCountries(null);
         return;
       }
