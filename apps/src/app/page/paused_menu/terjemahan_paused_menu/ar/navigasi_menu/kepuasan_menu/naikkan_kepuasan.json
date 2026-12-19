@@ -11,14 +11,14 @@
     "davisCup": "كأس ديفيز",
     "rugbyWorldCup": "كأس العالم للرجبي",
     "olympics": "الألعاب الأولمبية",
-    "fifaWorldCup": "كأس العالم FIFA",
+    "fifaWorldCup": "كأس العالم",
     "f1Race": "سباق F1"
   },
   "finished": "مكتمل: {date}",
   "satisfactionBonus": "+{value}% رضا",
   "sportsBonus": "+مكافأة وزارة الرياضة ({value}%)",
   "duration": "المدة: {days} يوم",
-  "ongoing": "جارٍ",
+  "ongoing": "التقدم المحرز",
   "chooseEvent": "اختر فعالية",
   "feedback": {
     "success": "أطلق الرئيس برنامج {title}! انخفضت الميزانية بمقدار -{cost} NEO. تستمر الفعالية {duration} يومًا، وتنتهي في {endDate} مع زيادة الرضا."
