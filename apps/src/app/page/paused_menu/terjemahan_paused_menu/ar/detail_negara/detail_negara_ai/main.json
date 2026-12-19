@@ -70,8 +70,8 @@
     "buildTitle": "تأكيد بناء السفارة",
     "buildConfirm": "بناء السفارة",
     "insufficientBudget": "الخزينة غير كافية",
-    "buildPromptPrefix": "Apakah أنت ingin memبناء السفارة di {country}?",
-    "buildCostIn": "التكلفة البناء di",
+    "buildPromptPrefix": "هل تريد بناء سفارة في {country}؟",
+    "buildCostIn": "تكلفة التشييد",
     "is": "هي",
     "withBuildTime": "مع الوقت البناء",
     "days": "يوم",
@@ -79,74 +79,74 @@
     "afterBuildBudget": "بعد البناء ستصبح الخزينة",
     "destroyTitle": "تأكيد هدم السفارة",
     "destroyConfirm": "هدم السفارة",
-    "destroyPrompt": "Apakah أنت yakin ingin mengهدم السفارة di {country}? الإجراء هذا لا يمكن diإلغاءkan.",
-    "destroyPromptPrefix": "Apakah أنت yakin ingin mengهدم السفارة di {country}?",
-    "cannotUndo": "الإجراء هذا لا يمكن diإلغاءkan.",
-    "relationReqTitle": "إلىdutaan لم يمكن Dibangun",
+    "destroyPrompt": "هل أنت متأكد من رغبتك في هدم السفارة في {country}؟ لا يمكن التراجع عن هذا الإجراء.",
+    "destroyPromptPrefix": "هل أنت متأكد من رغبتك في هدم السفارة في {country}؟",
+    "cannotUndo": "لا يمكن التراجع عن هذا الإجراء.",
+    "relationReqTitle": "تعذر بناء السفارة",
     "understood": "فهمت",
     "relationReqPrefix": "العلاقات مع {country}",
-    "relationReqMid": "harus mencapai mهذاmal",
-    "relationReqSuffix": "لـ memبناء السفارة. العلاقات حاليًا"
+    "relationReqMid": "يجب أن يصل مستوى العلاقة إلى",
+    "relationReqSuffix": "لبناء السفارة. مستوى العلاقة الحالي:"
   },
   "pact": {
-    "destroyTitle": "تأكيد Putus Pakta Non-Agresi",
-    "destroyPromptPrefix": "Apakah أنت yakin ingin إنهاء pakta non-agresi مع {country}?",
+    "destroyTitle": "تأكيد إنهاء ميثاق عدم الاعتداء",
+    "destroyPromptPrefix": "هل أنت متأكد من رغبتك في إنهاء ميثاق عدم الاعتداء مع {country}؟",
     "destroyPromptSuffix": "الإجراء هذا يمكن يؤثر العلاقات الدبلوماسية.",
     "destroyConfirm": "إنهاء الحلف",
-    "buildTitle": "تأكيد Pakta Non-Agresi",
-    "buildPromptPrefix": "Apakah أنت ingin تقديم Pakta Non-Agresi إلى {country}?",
-    "buildDescription": "Pakta هذا سي ساري إذا قُبل و menegaskan bahwa الدولتين الدولة لن يتعرض بعضهما الهجوم قيد jangka الوقت التي المتفق عليها.",
+    "buildTitle": "تأكيد ميثاق عدم الاعتداء",
+    "buildPromptPrefix": "هل تريد عرض ميثاق عدم الاعتداء على {country}؟",
+    "buildDescription": "يسري هذا الميثاق عند قبوله ويؤكد على ألا تتعرض الدولتان للهجوم من بعضها خلال المدة المتفق عليها.",
     "buildConfirm": "عقد الحلف"
   },
   "alliance": {
     "buildTitle": "تأكيد تحالف دفاعي",
-    "buildPromptPrefix": "Apakah أنت ingin تقديم تحالف دفاعي مع {country}?",
-    "buildPromptSuffix": "إذا قُبل, الدولتين الدولة سي يتعرض بعضهما membantu عند diserang.",
+    "buildPromptPrefix": "هل تريد عرض تحالف دفاعي على {country}؟",
+    "buildPromptSuffix": "إذا قُبل، ستتعاون الدولتان للدعم المتبادل عند تعرض إحدىهما للهجوم.",
     "buildConfirm": "اقتراح التحالف",
     "destroyTitle": "تأكيد إنهاء التحالف الدفاعي",
-    "destroyPromptPrefix": "Apakah أنت yakin ingin إنهاء تحالف دفاعي مع {country}?",
-    "destroyPromptSuffix": "هذا يمكن berالتأثير pada الدعم العسكرية di masa depan.",
+    "destroyPromptPrefix": "هل أنت متأكد من رغبتك في إنهاء التحالف الدفاعي مع {country}؟",
+    "destroyPromptSuffix": "قد يؤثر ذلك على المساعدة العسكرية مستقبلًا.",
     "destroyConfirm": "إنهاء التحالف"
   },
   "trade": {
     "buildTitle": "تأكيد اتفاقية تجارية",
-    "buildPromptPrefix": "Apakah أنت ingin تقديم اتفاقية تجارية إلى {country}?",
-    "buildPromptSuffix": "هذا سي membuka jalur التجارة بين الدولتين الدولة إذا قُبل.",
+    "buildPromptPrefix": "هل تريد عرض اتفاقية تجارية على {country}؟",
+    "buildPromptSuffix": "سيؤدي قبولها إلى افتتاح مسارات التجارة بين الدولتين.",
     "buildConfirm": "عقد الاتفاقية",
     "destroyTitle": "تأكيد إنهاء العلاقات التجارية",
-    "destroyPromptPrefix": "Apakah أنت yakin ingin إنهاء العلاقات dagang مع {country}?",
-    "destroyPromptSuffix": "أنت يمكن menjalin إلىmbali عبر menu Mitra.",
-    "destroyConfirm": "Putus العلاقات"
+    "destroyPromptPrefix": "هل أنت متأكد من رغبتك في إنهاء العلاقات التجارية مع {country}؟",
+    "destroyPromptSuffix": "يمكنك إعادة إقامتها لاحقًا عبر قائمة الشركاء.",
+    "destroyConfirm": "إنهاء العلاقات"
   },
   "research": {
-    "destroyTitle": "تأكيد Hentikan عقد بحث",
-    "destroyPromptPrefix": "Apakah أنت yakin ingin menghentikan عقد بحث مع {country}?",
-    "destroyPromptSuffix": "Menghentikan kontrak سي إنهاء kolaborasi البحث.",
+    "destroyTitle": "تأكيد إنهاء عقد البحث",
+    "destroyPromptPrefix": "هل أنت متأكد من رغبتك في إنهاء عقد البحث مع {country}؟",
+    "destroyPromptSuffix": "إن إنهاء العقد سينهي التعاون البحثي.",
     "destroyConfirm": "إنهاء العقد",
     "buildTitle": "تأكيد عقد بحث",
-    "buildPromptPrefix": "Mulai عقد بحث مع {country}?",
-    "buildBonusDescription": "Kolaborasi هذا mengurangi durasi الكل البحث nasional seكبير {percent} per الدولة mitra.",
+    "buildPromptPrefix": "هل تبدأ عقدًا بحثيًا مع {country}؟",
+    "buildBonusDescription": "يقلل هذا التعاون مدة جميع الأبحاث الوطنية بمقدار {percent} لكل دولة شريكة.",
     "buildConfirm": "بدء العقد"
   },
   "sendTroops": {
     "title": "تأكيد إرسال القوات",
     "promptPrefix": "إرسال القوات إلى {country}?",
-    "promptSuffix": "الإجراء هذا يمكن يؤثر العلاقات الدبلوماسية و يثير respons العسكرية.",
+    "promptSuffix": "وقد يؤثر ذلك على العلاقات الدبلوماسية ويثير استجابة عسكرية.",
     "confirm": "إرسال القوات"
   },
   "callAlly": {
     "title": "تأكيد استدعاء حليف",
-    "promptPrefix": "Apakah أنت ingin memanggil الحليف لـ membantu melawan {country}?",
-    "promptSuffix": "الحليف mungkin mengirim الدعم العسكرية أو المساعدة lain.",
+    "promptPrefix": "هل تريد استدعاء الحليف للمساعدة في مواجهة {country}؟",
+    "promptSuffix": "آليك قد ترسل الدعم العسكري أو مساعدة أخرى",
     "confirm": "استدعاء حليف"
   },
   "sanction": {
     "title": "تأكيد فرض عقوبات",
     "promptPrefix": "فرض عقوبات على {country}؟",
-    "promptMid": "التقديم sanksi سي menurunkan العلاقات الدبلوماسية مع الدولة tersebut",
+    "promptMid": "إن فرض الجزاءات سيقلل العلاقات الدبلوماسية مع ذلك البلد",
     "currentNetBalance": "صافي الخزينة حاليًا",
-    "impactPerSanction": "التأثير tiap sanksi",
-    "afterSanctionNetBalance": "صافي الخزينة setelah sanksi",
+    "impactPerSanction": "الأثر لكل عقوبة",
+    "afterSanctionNetBalance": "صافي رصيد الخزانة بعد الجزاءات",
     "confirm": "فرض العقوبات"
   },
   "province": {
@@ -157,27 +157,27 @@
       },
       "tugaskan_misionaris": {
         "label": "تكليف مبشّر",
-        "description": "تغيير الدين الغالبية الإقليم هذا agar متطابقة مع الدين الدولة أنت. البحث البعثة إلىالدينan الدولي meningkatkan فرصة النجاح."
+        "description": "أديري غالبية دين الإقليم ليطابق دين بلدك وتزيد بحوث البعثة الدينية الدولية من فرص النجاح."
       },
       "wajibkan_pajak": {
         "label": "فرض دفع الضرائب",
-        "description": "Memساريkan الضرائب مع إضافي 3% الميزانية المقاطعة و زيادة 3% صافي الخزينة نقطةitif المقاطعة لـ الدولة أنت."
+        "description": "فرض ضريبة تضيف 3% إلى ميزانية المقاطعة وتزيد من رصيد خزينة المقاطعة"
       },
       "kirim_bantuan": {
         "label": "إرسال المساعدة",
-        "description": "اختيار المساعدة من القطاع الإنتاج المقاطعة. المساعدة mengurangi التوتر حتى 25 نقطة و tetap يمكن diأرسل عند التوتر 0."
+        "description": "اختر المعونة من قطاع إنتاج المقاطعة فالمعونة تقلل من حدة التوتر بما يصل إلى 25 نقطة ولا يزال بالإمكان إرسالها عندما يكون التوتر صفرا."
       },
       "tanamkan_ideologi": {
         "label": "زرع الإيديولوجيا",
-        "description": "Menanamkan الإيديولوجيا الدولة أنت إلى المقاطعة هذا. البحث Penyebaran الإيديولوجيا meningkatkan فرصة النجاح."
+        "description": "تعزيز إيديولوجية بلدك في هذه المقاطعة ويزيد البحث عن نشر الأفكار من فرص النجاح."
       },
       "jarah_provinsi": {
         "label": "نهب المقاطعة",
-        "description": "Lakukan العملية ekstrالإجراء sumber الطاقة di {province}. Penjarahan هذا سي merampas aset mereka و يثير التوتر الإقليم."
+        "description": "إجراء عملية استخراج الموارد في . وستصادر هذه الغارة أصولها وتغذي التوتر الإقليمي. {province}"
       },
       "intimidasi": {
         "label": "ترهيب",
-        "description": "Lakukan العملية ترهيب di {province}. الإجراء هذا سي يثير gejolak و meningkatkan التوتر الإقليم بشكل كبير."
+        "description": "إجراء عملية ترهيب في . وسيسبب ذلك اضطرابات ويزيد حدة التوتر الإقليمي. {province}"
       }
     },
     "liberateLabel": "تحرير الدولة",
@@ -193,23 +193,23 @@
     "for": "لـ",
     "successChance": "فرصة النجاح",
     "validation": {
-      "missingReligion": "الدين الدولة pemain لم متاح.",
+      "missingReligion": "دين اللاعب الريفي غير متاح",
       "religionUpdateUnavailable": "البيانات الدين المقاطعة لا يمكن تحديثها.",
-      "missingIdeology": "الإيديولوجيا الدولة pemain لم متاح.",
+      "missingIdeology": "إيديولوجية اللاعب القطرية غير متاحة",
       "ideologyUpdateUnavailable": "البيانات الإيديولوجيا المقاطعة لا يمكن تحديثها.",
       "tensionUnavailable": "البيانات التوتر المقاطعة لا متاح."
     },
-    "ideologyResultTitle": "النتيجة Penanaman الإيديولوجيا",
+    "ideologyResultTitle": "نتائج النهوض بالآفات",
     "ideologyLabel": "الإيديولوجيا",
     "missionaryLabel": "مبشّر",
-    "ideologyResultFor": "النتيجة penanaman الإيديولوجيا لـ",
+    "ideologyResultFor": "نتائج الترويج للأدوية",
     "actionFailedProcess": "تعذر معالجة إجراء المقاطعة.",
     "sameReligion": "الدين متطابق",
     "sameIdeology": "الإيديولوجيا متطابقة",
     "taxEnforced": "فُرضت الضرائب",
-    "sameReligionTitle": "الدين المقاطعة sudah متطابقة مع الدين الدولة أنت",
-    "sameIdeologyTitle": "الإيديولوجيا المقاطعة sudah متطابقة مع الإيديولوجيا الدولة أنت",
-    "taxEnforcedTitle": "الضرائب sudah مُفرض di المقاطعة هذا",
+    "sameReligionTitle": "المقاطعة تتبع بالفعل دين بلدكم",
+    "sameIdeologyTitle": "المقاطعة تتبع إيديولوجية بلدكم",
+    "taxEnforcedTitle": "فرض الضرائب في هذه المقاطعة",
     "confirmPrefix": "تأكيد",
     "targetLabel": "الهدف",
     "aidTitle": "اختيار المساعدة",
@@ -221,16 +221,16 @@
   "geopolitics": {
     "requestHelpTitle": "تأكيد طلب المساعدة",
     "requestHelpConfirm": "طلب",
-    "requestHelpPromptPrefix": "Apakah أنت ingin meطلب المساعدة إلى {country}?",
-    "requestHelpPromptSuffix": "المساعدة يمكن berupa الدعم العسكرية, الاقتصاد, أو الإنسانية.",
-    "aidRequestInProgressTitle": "Permintaan المساعدة متوسط جارٍ",
-    "aidRequestInProgressMessage": "Permintaan المساعدة إلى {country} متوسط عولجت أو المساعدةnya متوسط قيد perjalanan. Tunggu حتى المساعدة tiba قبل meminta lagi من الدولة هذا.",
+    "requestHelpPromptPrefix": "هل ترغب في طلب المساعدة من ؟ {country}",
+    "requestHelpPromptSuffix": "وقد تشمل المعونة الدعم العسكري أو الاقتصادي أو الإنساني.",
+    "aidRequestInProgressTitle": "طلب المساعدة في التقدم",
+    "aidRequestInProgressMessage": "طلب المساعدة الخاص بك  يجري تجهيزه أو المعونة في طريقها انتظر وصوله قبل طلب المزيد من هذا البلد {country}",
     "aidRelationTooLowTitle": "العلاقات لم كافٍ جيد",
-    "aidRelationTooLowMessage": "العلاقات مع {country} حاليًا {relation}/100. العلاقات harus mencapai mهذاmal 41 لـ meطلب المساعدة.",
+    "aidRelationTooLowMessage": "العلاقات مع  هي حالياً /100. ويجب أن تصل العلاقات إلى 41 على الأقل لطلب المعونة. {country} {relation}",
     "giveTerritoryTitle": "تأكيد تقديم إقليم",
     "recipient": "المتلقي",
     "noAnnexedTerritories": "لا يوجد الإقليم الضم",
-    "territoryTransferError": "الإقليم لا يمكن diقدم. Pastikan الإقليم لا يزال dikuasai.",
+    "territoryTransferError": "ولا يمكن نقل الإقليم. تأكد من أنه لا يزال تحت سيطرتك",
     "give": "قدم",
     "improveRelationTitle": "تحسين العلاقات الدبلوماسية",
     "targetCountry": "الدولة الهدف",
@@ -240,60 +240,60 @@
     "level": "مستوى",
     "relationLower": "العلاقات",
     "yourNeoBudget": "الميزانية NEO أنت",
-    "inputAidNominal": "Input المبلغ المساعدة (NEO)",
-    "inputAidPlaceholder": "Masukkan المبلغ NEO (إلىlipatan 10.000)",
-    "quickPreset": "+{amount}",
+    "inputAidNominal": "مدخلات المساعدة الاسمية (NEO)",
+    "inputAidPlaceholder": "قيمة الأجسام القريبة من الأرض (بزيادة قدرها 000 10)",
+    "quickPreset": "+ {amount}",
     "max": "الحد الأقصى",
-    "relationCalcTitle": "Kalkulasi Peningkatan العلاقات",
+    "relationCalcTitle": "زيادة حساب العلاقات",
     "current": "حاليًا",
-    "afterGiving": "Setelah التقديم",
+    "afterGiving": "بعد الغوص",
     "insufficientNeoBudget": "الميزانية NEO أنت لا كافية",
     "available": "متاح",
-    "minAidWarning": "Mهذاmal التقديم المساعدة adalah 10.000 NEO لـ 1 مستوى العلاقات.",
-    "maxRelationReached": "مستوى العلاقات مع الدولة هذا sudah mencapai nilai mالإجراءmum (100).",
-    "improve": "مستوىkan",
+    "minAidWarning": "ويبلغ الحد الأدنى للمعونة 000 10 جنيه استرليني لمستوى واحد من العلاقات.",
+    "maxRelationReached": "وقد بلغت العلاقات مع هذا البلد الحد الأقصى (100).",
+    "improve": "تحسين",
     "giveGiftTitle": "تقديم هدية السلع",
     "recipientCountry": "الدولة المتلقي",
     "sendCommodityAidPrefix": "إرسال المساعدة السلع إلى",
-    "every10kValue": "Setiap مكافئ",
-    "commodityValue": "Nilai السلع",
-    "willIncrease": "سي menaikkan",
+    "every10kValue": "لكل مكافئ",
+    "commodityValue": "قيمة السلع الأساسية",
+    "willIncrease": "ستزداد",
     "relationLevel": "مستوى العلاقات",
     "availableCommodityStock": "المخزون السلع متاح",
     "unit": "وحدة",
     "unitLower": "وحدة",
-    "selectCommodityProduct": "اختر Produk السلع",
+    "selectCommodityProduct": "منتجات السلع الأساسية المختارة",
     "commodityAmount": "العدد السلع (وحدة)",
     "insufficientCommodityStock": "المخزون السلع أنت لا كافية",
-    "giveGift": "قدم Hadiah",
-    "giveTroopsTitle": "Beri المساعدة القوات العسكرية",
+    "giveGift": "أعطني هدية",
+    "giveTroopsTitle": "تقديم المعونة العسكرية",
     "ally": "الحليف",
-    "militaryPower": "Power العسكرية",
+    "militaryPower": "القوة العسكرية",
     "you": "أنت",
     "transferAid": "تحويل المساعدة",
     "army": "القوات البرية",
     "navy": "القوات البحرية",
     "airForce": "القوات الجوية",
-    "totalUnitsToSend": "الإجمالي وحدة التي سي diأرسل",
+    "totalUnitsToSend": "مجموع الوحدات التي أرسلت",
     "processing": "جارٍ المعالجة...",
     "resetAll": "إعادة ضبط الكل",
     "stock": "المخزون",
-    "commodityGiftSummary": "المساعدة السلع لـ {country} meningkatkan العلاقات 1 مستوى setiap nilai السلع mencapai {threshold}.",
-    "estimatedDiplomaticValue": "تقديري nilai الدبلوماسية ({quantity} x {unitValue})",
-    "giftBelowThreshold": "Nilai السلع حاليًا ({value}) لم mencapai batas الحد الأدنى {threshold} لـ menaikkan العلاقات 1 مستوى.",
-    "globalEffectAllCountries": "Efek global إلى جميع الدولة:",
-    "relationIncreasePerCountry": "+{levels} مستوى العلاقات لـ setiap الدولة",
-    "relationAmountRemainder": "المبلغ {amount} NEO memberi +{levels} مستوى (المتبقي {remainder} NEO لا dihitung).",
-    "improveRelationSummary": "Memقدم {amount} NEO إلى {country} meningkatkan العلاقات +1 مستوى.",
-    "transferSuccessToast": "نجح menتحويل {units} وحدة القوات إلى {country}. العلاقات meningkat +{bonus}.",
+    "commodityGiftSummary": "المساعدة السلعية لزيادة العلاقة إلى مستوى واحد تصل إليه كل قيمة سلعة. {country} {threshold}",
+    "estimatedDiplomaticValue": "القيمة الدبلوماسية التقديرية ({quantity} × {unitValue})",
+    "giftBelowThreshold": "لم تصل قيمة السلعة الحالية ( ) إلى الحد الأدنى لرفع العلاقة بمقدار مستوى واحد. {value} {threshold}",
+    "globalEffectAllCountries": "التأثير العالمي على جميع البلدان:",
+    "relationIncreasePerCountry": "مستويات العلاقات لكل بلد {levels}",
+    "relationAmountRemainder": "الأجسام القريبة من الأرض الاسمية تعطي + معدل (لا يتم احتساب الأجسام القريبة من الأرض المتبقية). {amount} {levels} {remainder}",
+    "improveRelationSummary": "مبلغ } نيو أوروبو }يزيد العلاقات بمستوى +1 {amount} {country}",
+    "transferSuccessToast": "ونجحت في نقل القوات إلى . العلاقات ترتفع {units} {country} {bonus}",
     "yourStock": "المخزون أنت",
     "currentAllyForces": "القوات الحليف حاليًا",
     "remainingAllySlots": "المتبقي السعة {infrastructure} الحليف",
-    "slotsRemaining": "{count} خانة terالمتبقي",
+    "slotsRemaining": "{count}",
     "usedCapacity": "مستخدمة",
     "decreaseUnits": "أقلi {count} وحدة",
-    "increaseUnits": "Tambah {count} وحدة",
-    "infrastructureFull": "السعة {infrastructure} di {country} sudah ممتلئ. الحليف يحتاج membangun البنية التحتية إضافي لـ menampung وحدة جديد.",
+    "increaseUnits": "يضاف {count}",
+    "infrastructureFull": "القدرة ممتلئة. احتاج الحلفاء إلى بناء بنية تحتية إضافية لاستيعاب الوحدات الجديدة. {infrastructure} {country}",
     "relationTiers": {
       "sangat_buruk": "سيء جدًا",
       "buruk": "سيء",
@@ -304,66 +304,66 @@
   },
   "military": {
     "attackInProgressTitle": "الهجوم لا يزال جارٍ",
-    "attackInProgressPrefix": "الدولة أنت متوسط menjalankan عمليات عسكرية terhadap",
+    "attackInProgressPrefix": "بلادك تقوم بعملية عسكرية ضد",
     "attackInProgressMid": "أنت لا يمكن شن الهجوم الدولتين إلى الدولة التي متطابقة قبل العملية هذا اكتمل.",
-    "attackInProgressSub": "Tunggu حتى النتيجة حرب ditentukan و اختر الإجراء لـ إنهاء العملية التي متوسط جارٍ.",
-    "attackBlockedTitle": "الهجوم لا يمكن Dilakukan",
+    "attackInProgressSub": "انتظار نتائج الحرب واختيار إجراء لإنهاء العملية الجارية.",
+    "attackBlockedTitle": "هجوم غير متاح",
     "selfAttackPrefix": "الهدف",
-    "selfAttackSuffix": "adalah الدولة أنت sendiri. الدولة لا يمكن شن الهجوم terhadap dirinya sendiri.",
-    "pactAttackPrefix": "أنت لا يمكن الهجوم {country} kساحة Pakta Non-Agresi لا يزال ساري.",
-    "pactAttackMid": "kساحة الدولة tersebut لا يزال terikat",
+    "selfAttackSuffix": "بلدك لا يمكن لبلد أن يهاجم نفسه.",
+    "pactAttackPrefix": "لا يمكنك مهاجمة  في حين أن ميثاق عدم الاعتداء هو في الواقع. {country}",
+    "pactAttackMid": "لأن ذلك البلد ما زال مُلزِماً",
     "pactAttackSuffix": "مع الدولة أنت.",
-    "pactAttackNote": "Putus pakta non-agresi terأكثر dahulu عبر menu Detail الدولة قبل شن الهجوم.",
+    "pactAttackNote": "أنهي اتفاق عدم الاعتداء عبر قائمة التفاصيل القطرية قبل شن هجوم",
     "coupTitle": "تأكيد شن انقلاب",
-    "coupPromptPrefix": "شن انقلاب di",
-    "coupPromptSuffix": "هذا adalah العملية rahasia التي beمخاطر مرتفع terhadap مستقرitas الحكومةan.",
+    "coupPromptPrefix": "ابدأ الانقلاب",
+    "coupPromptSuffix": "وهذه عملية سرية عالية المخاطر تهدد استقرار الحكومة.",
     "coupConfirm": "تنفيذ",
     "coupSuccessChance": "فرصة النجاح",
     "coupFactorBase": "الفرصة الأساسية",
-    "coupFactorStability": "إلىلامستقرan الهدف",
+    "coupFactorStability": "عدم الاستقرار المستهدف",
     "coupFactorIntel": "الاستخبارات والبحث",
-    "coupFactorMilitary": "العسكرية & Pertahanan",
-    "coupFactorIdeology": "Faktor الإيديولوجيا & الدبلوماسية",
-    "coupRiskWarning": "* إذا kudeta فشل, العلاقات الدبلوماسية سي memسيء كبير (-30) و الهدف سي memperإلىtat kontra-intelijen.",
+    "coupFactorMilitary": "الدفاع العسكري",
+    "coupFactorIdeology": "دبلوماسية العوامل الايديولوجية",
+    "coupRiskWarning": "* إذا فشل الانقلاب، ستتدهور العلاقات الدبلوماسية تدهورا حادا (-30) وسيشد الهدف مكافحة التجسس.",
     "attackMandateActiveTitle": "Mأنتt الهجوم متوسط جارٍ",
-    "attackMandatePrefix": "أنت telah menginstruksikan komando العسكرية",
+    "attackMandatePrefix": "لقد أمرت القيادة العسكرية",
     "thisCountry": "الدولة هذا",
-    "attackMandateSuffix": "لـ شن عمليات عسكرية. العملية حاليًا متوسط نشط جارٍ di ملعب.",
-    "estimatedArrival": "تقديري الوقت tiba / penyelesaian العملية",
-    "attackMandateNote": "الدولة هذا لا يمكن menerima mأنتt الهجوم جديد حتى عمليات عسكرية التي متوسط جارٍ diاكتملkan أو ditarik mundur.",
+    "attackMandateSuffix": "لإطلاق عملية عسكرية وتنشط العملية حاليا في الميدان.",
+    "estimatedArrival": "الوقت المقدر للوصول/العملية",
+    "attackMandateNote": "ولا يمكن للبلاد أن تقبل بتفويضات هجومية جديدة حتى تنتهي العمليات العسكرية الجارية أو تنسحب.",
     "insultTitle": "تأكيد إهانة",
-    "insultPromptPrefix": "إهانة العامة أو pemimpin",
-    "insultPromptSuffix": "الإجراء الدبلوماسية التي memalukan يمكن memperسيء العلاقات الدولي.",
+    "insultPromptPrefix": "إهانة عامة",
+    "insultPromptSuffix": "وقد يؤدي هذا العمل الدبلوماسي المذل إلى تفاقم العلاقات الدولية.",
     "selectCountry": "اختر الدولة",
     "paymentAmount": "العدد الدفع (NEO)",
-    "targetCity": "المدينة التي Diserang",
+    "targetCity": "المدينة المستهدفة",
     "noCityData": "لا يوجد البيانات المدينة لـ الدولة هذا",
-    "paymentChanceNote": "الفرصة meningkat seiring كبيرnya الدفع. الحد الأدنى فعّال: 20.000 NEO لـ النتيجة التي berarti.",
+    "paymentChanceNote": "وتزداد الفرصة مع مبلغ الدفع. الحد الأدنى الفعّال: 000 20 من الأجسام القريبة من الأرض كنتيجة مجدية.",
     "suggest": "اقتراح",
     "requestAttackPromptPrefix": "طلب",
-    "requestAttackPromptSuffix": "شن الهجوم terhadap الهدف اختيار أنت. Tetapkan العدد التي bersedia أنت الدفع لـ permintaan tersebut.",
-    "requestAttackTitle": "Minta الهجوم العسكرية",
+    "requestAttackPromptSuffix": "شن هجوم على هدف من اختيارك حدد المبلغ الذي ستدفعه لطلبك",
+    "requestAttackTitle": "طلب الهجوم العسكري",
     "militaryDiplomacyTarget": "الدبلوماسية العسكرية - الهدف: {country}",
-    "requestAttackPrompt": "Minta {country} شن الهجوم terhadap الهدف اختيار أنت. Tetapkan العدد التي bersedia أنت الدفع لـ permintaan tersebut.",
+    "requestAttackPrompt": "أطلب أن تطلق (البلد) هجوماً على هدف من اختيارك حدد المبلغ الذي ستدفعه لطلبك {country}",
     "addOneThousand": "أضف 1.000",
-    "insufficientPersonnel": "الصحافةonel متاح {available}, tetapi العملية يتطلب {required} الصحافةonel.",
-    "icbmFailureTitle": "فشل Meluncurkan ICBM",
+    "insufficientPersonnel": "الموظفون المتاحون: ، لكن العملية تتطلب . {available} {required}",
+    "icbmFailureTitle": "فشل في إطلاق ICBM",
     "icbmLaunchTitle": "الهجوم صاروخ ICBM أُطلق",
-    "icbmCommandCenter": "مركز Komando الاستراتيجية نووي",
-    "icbmFailureMessage": "الهجوم لا يمكن أُطلق. Pastikan البيانات الدولة penyerang و الهدف valid وأيضًا berbeda.",
-    "icbmLaunchMessage": "Satu وحدة صاروخ باليستي عابر للقارات (ICBM) berإلىpala نووي نجح أُطلق نحو {country}. جميع 210 الدولة memقدم عقوبة العلاقات الدبلوماسية 5 نقطة atas penggunaan سلاح تدمير شامل هذا."
+    "icbmCommandCenter": "مركز القيادة الاستراتيجية النووية",
+    "icbmFailureMessage": "ولا يمكن شن الهجوم. تأكد من صحة بيانات البلد المهاجم والبيانات المستهدفة ومختلفة.",
+    "icbmLaunchMessage": "وأُطلقت في البلد وحدة قذائف تسيارية ذات رأس من القارة. وتعاقب جميع البلدان الـ 210 على العلاقات الدبلوماسية 5 نقاط لاستخدام أسلحة الدمار الشامل هذه. {country}"
   },
   "building": {
     "tabs": {
       "satisfaction": "الرضا المواطنون",
       "doctrine": "المذهب والانفتاح",
-      "electricity": "Statistik الكهرباء",
+      "electricity": "إحصاءات الكهرباء",
       "tax": "الضرائب",
       "prices": "أسعار السلع الأساسية",
       "economy": "السياسة والنظام الاقتصادي",
       "subsidy": "الإعانات",
       "construction": "البناء",
-      "ariaLabel": "الفئة detail الدولة"
+      "ariaLabel": "فئات التفاصيل القطرية"
     },
     "countryFallback": "الدولة",
     "subtabs": {
@@ -373,13 +373,13 @@
     },
     "hargaBarang": {
       "title": "أسعار السلع الأساسية & إمكانية وصول المواطنين",
-      "desc": "Pemantauan المؤشر السعر الاحتياجات الأساسية المجتمع di السوق المحلي",
+      "desc": "رصد أسعار الضرورات الأساسية في السوق المحلية",
       "foodSubsidyActive": "الإعانات الغذاء نشط (+5 نقطة)",
       "average": "المتوسط:",
       "avgMarketPrice": "المتوسط السعر السوق",
-      "basedOnCommodities": "Berالأساسيةkan {count} السلع الغذاء الأساسية",
+      "basedOnCommodities": "استناداً إلى {count}",
       "affordabilityStatus": "الحالة إمكانية الوصول",
-      "consumerPurchasingPower": "الطاقة beli المجتمع konsumen",
+      "consumerPurchasingPower": "القوة الشرائية للمستهلكين",
       "priceSatisfactionIndex": "المؤشر الرضا السعر",
       "statusVeryAffordable": "ميسور جدًا",
       "statusModerate": "متوسط / مناسب",
@@ -393,35 +393,35 @@
         "harga_daging_sapi": "اللحوم البقر",
         "harga_ayam": "اللحوم الدجاج",
         "harga_minyak_goreng": "الزيت الطبخ",
-        "harga_gula": "السكر Pasir",
+        "harga_gula": "السكر المحصول",
         "harga_telur": "البيض الدجاج",
-        "harga_listrik": "Tarif الكهرباء",
-        "harga_air": "Tarif المياه الصافي"
+        "harga_listrik": "معدلات الكهرباء",
+        "harga_air": "معدلات المياه النظيفة"
       }
     },
     "subsidi": {
       "title": "السياسة الإعانات الحكومة",
-      "desc": "Bantalan اجتماعي, intervensi السعر bahan الأساسية, energi, و المساعدة المجتمع",
-      "totalBudgetBurden": "الإجمالي العبء الميزانية Nasional:",
+      "desc": "شبكات الأمان الاجتماعي، والتدخلات الأساسية في أسعار السلع، والطاقة، والمساعدة العامة",
+      "totalBudgetBurden": "مجموع عبء الميزانية الوطنية:",
       "activePrograms": "البرنامج نشط",
       "open": "منفتح",
-      "subsidiesActive": "{count} البرنامج الإعانات نشط melindungi الطاقة beli",
+      "subsidiesActive": "برامج الإعانة النشطة تحمي القوة الشرائية {count}",
       "dailyBudgetCost": "العبء الخزينة اليومي",
-      "dailyBudgetExpense": "النفقات الخزينة الميزانية Nasional يوميًا",
+      "dailyBudgetExpense": "الإنفاق على الميزانية الوطنية في اليوم",
       "publicSatisfactionBonus": "مكافأة الرضا المواطنون",
-      "positiveImpact": "التأثير نقطةitif terhadap الصحافةetujuan العامة",
+      "positiveImpact": "التأثير الإيجابي على موافقة الجمهور",
       "searchPlaceholder": "ابحث البرنامج الإعانات...",
       "all": "الكل",
       "active": "نشط",
-      "inactive": "Nonنشط",
-      "costAllocation": "Aloالخزينةi التكلفة:",
+      "inactive": "غير فعال",
+      "costAllocation": "توزيع التكاليف:",
       "perDay": "NEO/يوم",
       "points": "نقطة"
     },
     "sistemEkonomi": {
-      "title": "Sistem الاقتصاد & الطيف السياسة",
-      "desc": "إلىseimbangan intervensi الدولة terhadap السوق الحر و السياسات الهيكلية",
-      "spectrumPosition": "نقطةisi الطيف:",
+      "title": "النظام الاقتصادي والطيف السياسي",
+      "desc": "ميزان تدخل الدولة في السوق الحرة والسياسة الهيكلية",
+      "spectrumPosition": "موقع سبكتروم:",
       "categoryCentralized": "مركزي",
       "categoryFreeMarket": "السوق الحر",
       "categoryMixed": "مختلط",
@@ -432,26 +432,26 @@
       "inflation": "التضخم",
       "workerSatisfaction": "رضا العمال",
       "investorSatisfaction": "رضا المستثمرين",
-      "structuralPoliciesTitle": "السياسات الهيكلية Perالاقتصادan (7 السياسة)",
+      "structuralPoliciesTitle": "السياسات الاقتصادية الهيكلية (7 سياسات)",
       "nationalizationTitle": "مستوى السيطرة & التأميم القطاع الاستراتيجية",
       "stateShare": "الدولة: {percent}%"
     },
     "pajak": {
-      "title": "Struktur السياسة Perالضرائبan Fiskal",
-      "desc": "Tarif الإيرادات الخزينة الميزانية Nasional من 5 instrumen perالضرائبan المحلي",
+      "title": "هيكل الضرائب المالية",
+      "desc": "معدلات الإيرادات للخزينة الوطنية من 5 أدوات ضريبية محلية",
       "totalRevenue": "الإجمالي الإيرادات:",
       "perDaySuffix": "NEO / يوم",
-      "avgTaxRate": "المتوسط Tarif الضرائب",
-      "fiscalBurden5Sectors": "العبء fiskal gabungan 5 القطاع",
+      "avgTaxRate": "متوسط معدل الضرائب",
+      "fiscalBurden5Sectors": "العبء المالي المشترك في 5 قطاعات",
       "estDailyCash": "تقديري الخزينة اليومي",
-      "nationalBudgetIncome": "Pemasukan الخزينة الميزانية Nasional",
+      "nationalBudgetIncome": "إيرادات الميزانية الوطنية",
       "taxSatisfactionIndex": "المؤشر الرضا الضرائب",
-      "rateRangeLimit": "Batas rentang tarif: {min}% - {max}% (Stأنتr {base}%)",
+      "rateRangeLimit": "حد نطاق السعر: % - % (قياسي %) {min} {max} {base}",
       "estimatedRevenue": "تقديري الإيرادات:",
       "taxes": {
-        "income_tax": "ضريبة الدخل (PPh)",
+        "income_tax": "ضريبة الدخل",
         "corporate_tax": "ضريبة الشركات",
-        "vat": "ضريبة القيمة المضافة (PPN)",
+        "vat": "ضريبة القيمة المضافة",
         "cigarette_tax": "ضرائب التبغ والسلع الفاخرة",
         "environment_tax": "ضريبة الكربون والبيئة"
       }
@@ -460,34 +460,34 @@
       "badge": "المذهب والانفتاح الدولة",
       "regimes": {
         "autarki": {
-          "label": "الدولة Terisolasi الإجمالي (Autarki)",
-          "badge": "استبدادي Autarki",
-          "desc": "الدولة إنهاء العلاقات مع dunia luar, mengontrol إلىtat الصحافة, الدين, مظاهراتnstrasi, الإنترنت, و التجارة."
+          "label": "الدولة المعزولة بالكامل (آوتاركي)",
+          "badge": "الكاتب",
+          "desc": "وقطعت الدولة الروابط مع العالم الخارجي، والرقابة الصارمة على الصحافة، والدين، والمظاهرات، والإنترنت، والتجارة."
         },
         "proteksionis": {
-          "label": "الدولة حمائي & Terbatas",
-          "badge": "حمائي Terbatas",
-          "desc": "الحكومة membatasi arus الهجرة و menyaring الإعلام العامة وأيضًا memperإلىtat izin مظاهراتnstrasi و organisasi."
+          "label": "الدولة المقيدة للحماية",
+          "badge": "محدودية الحماية",
+          "desc": "وقامت الحكومة بتقييد تدفقات الهجرة وغربلة وسائل الإعلام العامة وشددت من تصاريح المظاهرات والمنظمات."
         },
         "moderat": {
           "label": "الدولة معتدل & مختلط",
           "badge": "معتدل مختلط",
-          "desc": "Menyeimbangkan بين الحرية مدني, إلىtertiban hukum العامة, و إلىمنفتحan الاقتصاد العلاقات الدولي."
+          "desc": "توازن الحريات المدنية والنظام العام بموجب القانون والانفتاح على العلاقات الاقتصادية الدولية."
         },
         "terbuka": {
           "label": "الدولة منفتح & ديمقراطي",
           "badge": "ديمقراطي منفتح",
-          "desc": "الحرية الصحافة & الدين terjamin, الحدود منفتح, الإنترنت bebas, و الشفافية الحكومةan مرتفع."
+          "desc": "إن حرية الصحافة والدين مكفولة، والحدود مفتوحة، والشبكة الإلكترونية حرة، والشفافية الحكومية عالية."
         },
         "globalis": {
           "label": "الدولة عولمي & منفتح ممتلئ",
           "badge": "عولمي حر تمامًا",
-          "desc": "Jaminan ممتلئ الحرية الصحافة, الحدود bebas, الإنترنت منفتح mutlak, و integrasi السوق global menyeluruh."
+          "desc": "الضمانات الكاملة لحرية الصحافة، والحدود المفتوحة، والشبكة غير المقيدة، والتكامل العالمي الشامل في الأسواق."
         }
       },
-      "indexTitle": "المؤشر إلىمنفتحan",
+      "indexTitle": "مؤشر الانفتاح",
       "categories": {
-        "all": "الكل Indikator (9)",
+        "all": "جميع المؤشرات (9)",
         "civil": "الحرية مدني & حقوق الإنسان (4)",
         "media": "الإعلام & المعلومات (2)",
         "global": "الحدود & الجغرافيا السياسية (3)"
@@ -503,56 +503,56 @@
       "statusRestricted": "مقيد باللوائح",
       "indicators": {
         "speechScore": {
-          "name": "الحرية Berpenيمكن & Berekspresi",
-          "desc": "مستوى perlindungan hukum terhadap kritik, الحرية berbicara, و beropهذا العامة",
-          "lowLabel": "Sensor إلىras (استبدادي)",
+          "name": "حرية الرأي",
+          "desc": "الحماية القانونية للنقد وحرية التعبير والرأي العام",
+          "lowLabel": "الرقابة الصارمة",
           "highLabel": "حر تمامًا (ديمقراطي)"
         },
         "religionScore": {
-          "name": "Toleransi & الحرية الدين",
-          "desc": "Jaminan الحرية beribadah, إلىمكافئan الحقوق penganut الدين و إلىyakinan minoritas",
+          "name": "التسامح الديني",
+          "desc": "ضمانات حرية العبادة والحقوق المتساوية لأديان ومعتقدات الأقليات",
           "lowLabel": "دين واحد إلزامي",
           "highLabel": "تعددية وعلمانية منفتحة"
         },
         "demoScore": {
-          "name": "الحقوق Berمظاهراتnstrasi & Berserikat",
-          "desc": "Izin melakukan unjuk rasa damai, pembentukan serikat peإلىrja و organisasi المجتمع",
+          "name": "حق التظاهر وتكوين الجمعيات",
+          "desc": "السماح بعقد احتجاجات سلمية وتشكيل نقابات عمال ومنظمات مجتمعية",
           "lowLabel": "محظور تمامًا",
           "highLabel": "محمية دستوريًا"
         },
         "transparencyScore": {
           "name": "الشفافية & المساءلة العامة",
-          "desc": "إلىمنفتحan الميزانية belanja الدولة, dokumen السياسة العامة, و audit إلىkayaan pejabat",
+          "desc": "فتح الميزانيات الوطنية، وثائق السياسة العامة، ومراجعات ثروة المسؤولين",
           "lowLabel": "سر دولة مطلق",
-          "highLabel": "Open Government البيانات"
+          "highLabel": "البيانات الحكومية المفتوحة"
         },
         "mediaScore": {
-          "name": "الحرية الصحافة & Penyiaran",
-          "desc": "استقلال jurnalis, stasiun televisi, و الإعلام cetak independen دون sensor sepiالحقوق",
+          "name": "بث مجاني للصحافة",
+          "desc": "استقلال الصحفيين ومحطات التلفزيون ووسائط الإعلام المطبوعة دون رقابة انفرادية",
           "lowLabel": "الإعلام محتكَر للدولة",
           "highLabel": "صحافة مستقلة حرة"
         },
         "internetScore": {
-          "name": "إلىمنفتحan الإنترنت & رقمي",
-          "desc": "Akses jaringan الإنترنت دون pemblokiran sewenang-wenang و الحرية platform رقمي",
-          "lowLabel": "شبكة داخلية مغلقة (Firewall)",
+          "name": "الانفتاح الرقمي",
+          "desc": "الوصول إلى شبكة الإنترنت دون إعاقة تعسفية وحرية استخدام المنصات الرقمية",
+          "lowLabel": "إنترانت مغلقة (جدار الحماية)",
           "highLabel": "إنترنت محايد ومنفتح"
         },
         "borderScore": {
           "name": "السياسة الهجرة & الحدود",
-          "desc": "إلىmudahan masuknya warga asing, turis mancaالدولة, و الإيرادات visa kunjungan",
+          "desc": "تيسير دخول الرعايا والسياح الأجانب، وتوافر تأشيرات الزوار",
           "lowLabel": "حدود مغلقة بشدة",
           "highLabel": "إعفاء عالمي من التأشيرة"
         },
         "tradeScore": {
-          "name": "إلىمنفتحan التجارة الخارجية",
-          "desc": "Tarif impor منخفض, إلىmudahan ekspor produk, وأيضًا iklim investasi perusahaan global",
-          "lowLabel": "حمائيme Autarki",
+          "name": "فتح التجارة الخارجية",
+          "desc": "انخفاض التعريفات الجمركية على الواردات، وسهولة تصدير المنتجات، ومناخ ترحيب للاستثمار العالمي",
+          "lowLabel": "الحماية",
           "highLabel": "سوق حر متعدد الأطراف"
         },
         "diplomacyScore": {
           "name": "الدبلوماسية & التعاون الدولي",
-          "desc": "Partisipasi نشط قيد organisasi الدولي, pakta perdamaian, و traktat global",
+          "desc": "المشاركة النشطة في المنظمات الدولية، واتفاقات السلام، والمعاهدات العالمية",
           "lowLabel": "انعزال مستقل",
           "highLabel": "اندماج عالمي نشط"
         }
@@ -560,8 +560,8 @@
     },
     "hunian": {
       "badge": "القطاع السكن & البنية التحتية المساكن",
-      "title": "السكن والمساكن Nasional",
-      "desc": "مراقبة إلىمتاحan وحدة منزل الإعانات, مبنى شقق عمودية, وأيضًا منطقة قصر قيد memenuhi الاحتياجات papan جميع penduduk الدولة.",
+      "title": "الإسكان الوطني",
+      "desc": "رصد مدى توافر الوحدات السكنية المدعومة، والشقق المرتفعة، ومجتمعات القصر لتلبية الاحتياجات السكنية لجميع السكان.",
       "housingCapacity": "الطاقة الاستيعابية",
       "people": "شخص",
       "unit": "وحدة",
@@ -581,37 +581,37 @@
         "rumah_subsidi": {
           "label": "سكن مدعوم",
           "categoryLabel": "سكن ميسور",
-          "desc": "منزل tapak berالإعانات لـ المجتمع berpengالنتيجةan منخفض",
-          "detailDesc": "Disediسي الحكومة مع insentif السعر و الإعانات bunga agar جميع إلىluarga memiliki السكن layak huni."
+          "desc": "دور معزولة مدعومة للأسر المعيشية المنخفضة الدخل",
+          "detailDesc": "توفرها الحكومة بحوافز الأسعار وإعانات الفوائد حتى يمكن لكل أسرة أن يكون لها منزل لائق."
         },
         "apartemen": {
           "label": "شقق عمودية",
-          "categoryLabel": "السكن Vertikal",
-          "desc": "مجمع السكن vertikal terintegrasi ruang المدينة padat",
-          "detailDesc": "البناء menara شقة berمستوى لـ meالحد الأقصىkan efisiensi أرض perالمدينةan و menampung السكان كبير."
+          "categoryLabel": "الإسكان الرأسي",
+          "desc": "المجمعات المتكاملة للمساكن في المناطق الحضرية الكثيفة",
+          "detailDesc": "بناء أبراج شقق متعددة المراحل من أجل زيادة كفاءة الأراضي الحضرية إلى أقصى حد، وسكن عدد كبير من السكان."
         },
         "mansion": {
           "label": "قصور ومساكن فاخرة",
           "categoryLabel": "سكن راقٍ",
-          "desc": "منطقة pemukiman eksklusif kalangan menengah إلى atas",
-          "detailDesc": "منزل bertapak luas مع إلىlengkapan taman privat و المنشآت eksklusif لـ segmen الاقتصاد atas."
+          "desc": "التجمعات السكنية الخالصة لفئة المنتصف",
+          "detailDesc": "البيوت العنيفة ذات الحدائق الخاصة والمنافع الحصرية لقطاع الدخل الأعلى."
         }
       }
     },
     "kelistrikan": {
       "title": "إحصاءات شبكة الكهرباء الوطنية",
-      "desc": "إلىseimbangan السعة محطات التوليدan الطاقة terhadap العبء الاستهلاك القطاع nasional",
+      "desc": "رصيد القدرة على توليد الطاقة مقابل الاستهلاك في جميع القطاعات الوطنية",
       "production": "الإنتاج:",
       "load": "العبء:",
       "totalSupply": "إجمالي إمدادات المحطات",
-      "plantVarietyCount": "من {count} varian محطات التوليد energi",
-      "estimatedConsumption": "الاستهلاك Terتقديري",
+      "plantVarietyCount": "من متغير محطة الطاقة {count}",
+      "estimatedConsumption": "الاستهلاك التقديري",
       "viewDetails": "عرض التفاصيل",
-      "estimatedConsumptionDescription": "العبء الإجمالي من القطاع مدني, industri, السكن, و العسكرية",
+      "estimatedConsumptionDescription": "مجموع الحمولة من القطاعات المدنية والصناعية والسكنية والعسكرية",
       "satisfactionTitle": "المؤشر الرضا المواطنون (القطاع الكهرباء)",
-      "satisfactionDesc": "إلىمتاحan الإمداد الكهرباء bagi المنشآت عام, المساكن, و lهذا industri الدولة",
+      "satisfactionDesc": "توفير إمدادات الكهرباء للمرافق العامة والمساكن والصناعة الوطنية",
       "activeUnits": "{count} وحدة نشط",
-      "operatingAtCapacity": "محطات التوليد berالعملية sesuai السعة terpasang",
+      "operatingAtCapacity": "محطات توليد الطاقة العاملة في مجال الطاقة",
       "totalNationalLoad": "الإجمالي العبء الاستهلاك",
       "servedPopulation": "السكان المخدومون: ~{population} مليون شخص",
       "electricityBalance": "ميزان الطاقة الكهربائية",
@@ -620,17 +620,17 @@
       "surplusNote": "احتياطي الطاقة الكهرباء كافية الاحتياجات",
       "deficitNote": "الاحتياجات تتجاوز السعة الإمداد محطات التوليد",
       "electricitySatisfaction": "رضا الكهرباء",
-      "publicAccessLevel": "مستوى إلىأنتlan الطاقة و akses العامة",
-      "consumptionBreakdown": "تفاصيل استهلاك الأحمال القطاع Nasional",
+      "publicAccessLevel": "موثوقية السلطة والوصول العام",
+      "consumptionBreakdown": "توزيع استهلاك القطاع الوطني",
       "sectorHousing": "قطاع السكن والمساكن",
       "sectorHousingDesc": "منزل الإعانات, شقة, قصر",
       "sectorPublic": "المرافق العامة والخدمات العامة",
-      "sectorPublicDesc": "Sekolah, منزل sakit, مكتب, hiburan",
+      "sectorPublicDesc": "المدارس والمستشفيات والمكاتب والترفيه",
       "sectorProduction": "المصانع ومراكز الإنتاج",
-      "sectorProductionDesc": "مصنع الصناعة التحويلية, منجم, pengoأرض",
+      "sectorProductionDesc": "محطات التصنيع، الألغام، التجهيز",
       "sectorMilitary": "البنية التحتية والقواعد العسكرية",
-      "sectorMilitaryDesc": "Barak, hangar, قاعدة بحرية & udara",
-      "detailLoadAnalysis": "Detail Analisis العبء الاستهلاك",
+      "sectorMilitaryDesc": "الثكنات والثكنات والقواعد الجوية البحرية",
+      "detailLoadAnalysis": "تفاصيل تحليل القروض الاستهلاكية",
       "activePowerPlants": "محطات الكهرباء النشطة ({count} المنشآت)",
       "unitProductionLabel": "{prod} MW / وحدة",
       "unitsActiveCount": "{count} وحدة نشط",
@@ -638,13 +638,13 @@
     },
     "spektrumKepuasan": {
       "title": "طيف رضا المواطنين",
-      "desc": "Indikator الصحافةetujuan عام العامة و الرضا di جميع القطاع vital nasional",
+      "desc": "مؤشرات الموافقة العامة والترضية العامة في جميع القطاعات الوطنية الحيوية",
       "socialStatus": "الوضع الاجتماعي:",
       "statusVeryStable": "شديد الاستقرار",
       "statusStable": "مستقر إلى حد معقول",
       "statusCritical": "حرج / اضطرابات",
       "publicApproval": "الموافقة العامة للمواطنين",
-      "publicApprovalDesc": "Agregat sentimen العامة terhadap kinerja إلىpemimpinan و peالخدمات الدولة",
+      "publicApprovalDesc": ":: تجميع الشعور العام تجاه أداء القيادة والخدمات الحكومية",
       "stable": "مستقر",
       "highestSector": "أعلى قطاع",
       "lowestSector": "يحتاج إلى تحسين",
@@ -656,22 +656,22 @@
         "medium": "متوسط"
       },
       "alertReasons": {
-        "taxBurden": "العبء tarif الضرائب terlalu berat bagi المواطنون و usaha (skor {score}%).",
-        "foodPrice": "أسعار السلع الأساسية لا terjangkau (skor {score}%).",
-        "foodScore": "Skor إنتاج الغذاء turun (skor {score}%).",
-        "electricityScore": "الطاقة محطات التوليد لا menutup العبء الاستهلاك (skor {score}%).",
-        "housingCapacity": "السعة السكن لا menampung جميع penduduk (skor {score}%).",
-        "publicFacilities": "المنشآت العامة لم memenuhi الاحتياجات penduduk (skor {score}%).",
-        "opennessIndex": "المؤشر doktrin و إلىمنفتحan منخفض (skor {score}%).",
-        "economicPolicy": "السياسة الاقتصاد لا seimbang menurut preferensi المواطنون (skor {score}%).",
-        "subsidyAllocation": "Aloالخزينةi الإعانات أقل memadai لـ perlindungan المواطنون (skor {score}%).",
-        "powerProductionVsDemand": "الإنتاج {production} MW dibanding الاستهلاك {consumption} MW ({ratio}%, batas aman {threshold}%).",
+        "taxBurden": "والمعدلات الضريبية مرهقة للغاية بالنسبة للجمهور والأعمال التجارية (الأساس:  في المائة). {score}",
+        "foodPrice": "ولا يمكن تحمل تكاليف السلع الأساسية (الأساس:  في المائة). {score}",
+        "foodScore": "وانخفضت معدلات إنتاج الأغذية (الأساس:  في المائة). {score}",
+        "electricityScore": "ولا يمكن لتوليد الطاقة أن يلبي الطلب على الاستهلاك (أساس: ٪). {score}",
+        "housingCapacity": "ولا يمكن أن تستوعب القدرة على الإسكان جميع السكان (الأساس:  في المائة). {score}",
+        "publicFacilities": "المرافق العامة لا تلبي احتياجات السكان بعد (الأساس: %). {score}",
+        "opennessIndex": "انخفاض مؤشر العقيدة والانفتاح (الدرجة%). {score}",
+        "economicPolicy": "والسياسة الاقتصادية غير متوازنة وفقاً للأفضليات العامة (الأساس:  في المائة). {score}",
+        "subsidyAllocation": "ولا يكفي تخصيص الإعانة لحماية الجمهور (الأساس:  في المائة). {score}",
+        "powerProductionVsDemand": "إنتاج ميغاواط مقارنة باستهلاك ميغاواط (%، الحد الآمن%). {production} {consumption} {ratio} {threshold}",
         "fuelShortage": "الوقود محطات التوليد عجز: {materials}",
-        "foodResourceMismatch": "الإنتاج لا sesuai flag sumber الطاقة: {items}",
-        "foodBelowSafetyThreshold": "الغذاء di bawah batas aman {threshold}%: {items}",
-        "constructionMaterialShortage": "نقص material {materials} لـ البناء {building}.",
-        "subsidyBudgetDeficit": "الميزانية الدولة عجز ({budget}), العبء الإجمالي الإعانات terlalu مرتفع ({subsidyCost} M/يوم)",
-        "legacy": "تفاصيل alert هذا الأرزal من البيانات قديم و لم memiliki teks terjemahan."
+        "foodResourceMismatch": "الإنتاج لا يطابق أعلام الموارد: {items}",
+        "foodBelowSafetyThreshold": "الأغذية تحت الحد الآمن %: {threshold} {items}",
+        "constructionMaterialShortage": "عدم وجود مواد للبناء. {materials} {building}",
+        "subsidyBudgetDeficit": "العجز في الميزانية الوطنية ( )؛ ومجموع تكاليف الإعانة مرتفع جداً (المعونة المقدمة) {budget} {subsidyCost}",
+        "legacy": "وتفاصيل الإنذار هذه مستمدة من البيانات القديمة وليس لديها ترجمة بعد."
       },
       "grades": {
         "veryPoor": "سيء جدًا",
@@ -683,47 +683,47 @@
       "sectors": {
         "pajak": {
           "name": "الضرائب",
-          "desc": "إمكانية الوصول العبء tarif fiskal bagi المجتمع و pelaku usaha"
+          "desc": "تحمل عبء الضرائب على عامة الناس وقطاع الأعمال"
         },
         "harga": {
           "name": "أسعار السلع الأساسية",
-          "desc": "مستقرitas و إمكانية الوصول 8 bahan الغذاء الأساسية الاحتياجات اليومي"
+          "desc": "تحقيق الاستقرار والقدرة على تحمل تكاليف 8 من الأغذية الأساسية لتلبية الاحتياجات اليومية"
         },
         "pangan": {
           "name": "إنتاج الغذاء",
-          "desc": "إلىكافٍan النتيجة panen pertanian, الثروة الحيوانية, الصيد البحري و oأرض"
+          "desc": "كفاية المنتجات الزراعية والماشية ومصائد الأسماك والمنتجات الغذائية المجهزة"
         },
         "listrik": {
           "name": "إنتاج الكهرباء",
-          "desc": "إلىأنتlan السعة الطاقة محطات التوليد terhadap العبء puncak الاستهلاك"
+          "desc": "موثوقية القدرة على توليد الطاقة من عبء الاستهلاك الأقصى"
         },
         "hunian": {
           "name": "السكن والمساكن",
-          "desc": "إلىمتاحan منزل الإعانات, شقة, و الإسكان bagi جميع warga"
+          "desc": "توافر المساكن المدعومة والشقق والسكن لجميع المقيمين"
         },
         "layananPublik": {
           "name": "الخدمات العامة والأماكن العامة",
-          "desc": "Akses المنشآت التعليم, الصحة, المنشآت hukum, و rekreasi العامة"
+          "desc": "الحصول على التعليم والرعاية الصحية والمرافق القانونية ومرافق الترفيه العامة"
         },
         "keterbukaan": {
           "name": "المذهب والانفتاح",
-          "desc": "الحرية berekspresi, الصحافة, toleransi الدين و الشفافية الحكومةan"
+          "desc": "حرية التعبير والصحافة والتسامح الديني والشفافية الحكومية"
         },
         "sistem_ekonomi": {
           "name": "السياسة والنظام الاقتصادي",
-          "desc": "إلىseimbangan reالسكرsi السوق الحر, proteksi tenaga إلىrja, و investasi"
+          "desc": "رصيد تنظيم السوق الحرة، وحماية العمال، والاستثمار"
         },
         "subsidi": {
           "name": "تخصيص وسياسة الإعانات",
-          "desc": "Cakupan perlindungan اجتماعي, المساعدة الغذاء, tarif energi, و jaring pengaman"
+          "desc": "تغطية الحماية الاجتماعية، والمعونة الغذائية، ومعدلات الطاقة، وشبكات الأمان"
         }
       }
     },
     "produksiPangan": {
-      "badge": "القطاع الغذاء Nasional Terpadu",
+      "badge": "القطاع الغذائي الوطني المتكامل",
       "title": "طاقة إنتاج الغذاء",
-      "desc": "مراقبة النتيجة السلع الزراعة, sentra الثروة الحيوانية, الصيد البحري tangkap و التربية, وأيضًا industri pengoأرض bahan الغذاء nasional.",
-      "totalCapacity": "السعة الإجمالية Terpasang",
+      "desc": ":: رصد إنتاج السلع الأساسية الزراعية، ومراكز الماشية، وصيد الأسماك وتربية الأحياء المائية، والصناعة الوطنية لتجهيز الأغذية.",
+      "totalCapacity": "مجموع القدرات الأساسية",
       "unitFacility": "وحدة / المنشآت",
       "facilitiesActive": "المنشآت النشطة تعمل",
       "allSubsectors": "جميع القطاعات الفرعية ({count})",
@@ -744,19 +744,19 @@
       "subcategories": {
         "peternakan": {
           "title": "الثروة الحيوانية",
-          "desc": "Sentra pembiسي ternak ruminansia و unggas nasional"
+          "desc": "مراكز التكاثر الوطنية للمستنقعات والدواجن"
         },
         "agrikultur": {
           "title": "الزراعة",
-          "desc": "أرض السلع الغذاء الأساسية, palawija, و perبستانan"
+          "desc": "حقول المحاصيل الغذائية الأساسية، المحاصيل الثانوية، المزارع"
         },
         "perikanan": {
           "title": "الصيد البحري",
-          "desc": "Sentra التربية حوض الصيد البحري laut & المياه tawar"
+          "desc": "مراكز تربية الأحياء المائية البحرية والعذبة"
         },
         "olahan_pangan": {
           "title": "صناعة الأغذية",
-          "desc": "مصنع pengoأرض bahan mentah الغذاء تصبح bahan الأساسية siap الاستهلاك"
+          "desc": "العوامل التي تجهز الأغذية الخام إلى المواد الجاهزة"
         }
       }
     },
@@ -766,7 +766,7 @@
       "tabMilitary": "العسكرية والبنية التحتية",
       "searchPlaceholder": "ابحث عن عناصر البناء...",
       "civilianCategories": "الفئات المدنية",
-      "activeFleetUnits": "وحدات الأسطول النشطة ({count} Jenis وحدة)",
+      "activeFleetUnits": "وحدات الأسطول النشيطة {count}",
       "militaryInfraBases": "البنية التحتية العسكرية والقواعد ({count} المنشآت)",
       "basesSuffix": "قاعدة",
       "underConstruction": "قيد الإنشاء · اكتمل {date}",
@@ -781,59 +781,59 @@
         "civilCategories": {
           "kelistrikan_infra": {
             "title": "الكهرباء (محطات التوليد)",
-            "description": "البنية التحتية grid محطات التوليد tenaga الكهرباء nasional"
+            "description": "الهياكل الأساسية لشبكات توليد الطاقة الوطنية"
           },
           "mineral_energi": {
             "title": "المعادن والطاقة",
-            "description": "منجم, pengeboran و ekstrالإجراء mineral حرج energi"
+            "description": "الألغام، الحفر، استخراج المعادن الحيوية من الطاقة"
           },
           "manufaktur": {
             "title": "الصناعة التحويلية",
-            "description": "مصنع peleburan besi, semikonduktor, mesin, و material الأساسية"
+            "description": "مصاهر الحديد وشبه الموصل والآلات والنباتات المادية الأساسية"
           },
           "peternakan": {
             "title": "الثروة الحيوانية",
-            "description": "Sentra pembiسي ternak ruminansia و unggas nasional"
+            "description": "مراكز التكاثر الوطنية للمستنقعات والدواجن"
           },
           "agrikultur": {
             "title": "الزراعة",
-            "description": "Perبستانan الغذاء, hortikultura, و السلع perبستانan"
+            "description": "المزارع الغذائية، والبستنة، والسلع الزراعية"
           },
           "perikanan": {
             "title": "الصيد البحري",
-            "description": "Sentra التربية و tangkap sumber الطاقة laut & المياه tawar"
+            "description": "مراكز الزراعة وجني الموارد البحرية وموارد المياه العذبة"
           },
           "olahan_pangan": {
             "title": "صناعة الأغذية",
-            "description": "مصنع pengoأرض bahan mentah الغذاء تصبح السلع siap saji"
+            "description": "العوامل التي تجهز الأغذية الخام إلى السلع الأساسية الجاهزة"
           },
           "infrastruktur": {
             "title": "البنية التحتية",
-            "description": "Jaringan transportasi شامل, logistik darat, laut و udara (8 Jenis المنشآت)"
+            "description": "شبكات النقل البري والبحري والسوقيات الجوية (8 أنواع من المرافق)"
           },
           "pendidikan": {
             "title": "التعليم",
-            "description": "Lembaga التعليم berjenjang و مركز riset inovasi (10 Jenis المنشآت)"
+            "description": "المؤسسات التعليمية ومراكز بحوث الابتكار (10 أنواع من المرافق)"
           },
           "kesehatan": {
             "title": "الصحة",
-            "description": "مركز peالخدمات medis و المنشآت diagnostik الصحة (3 Jenis المنشآت)"
+            "description": "مراكز الخدمات الطبية ومرافق التشخيص (3 أنواع مرافق)"
           },
           "penegakan_hukum": {
             "title": "إنفاذ القانون",
-            "description": "Sistem peradilan, إلىpolisian, و pengayoman hukum (5 Jenis المنشآت)"
+            "description": "المحاكم والشرطة والحماية القانونية (5 أنواع من المرافق)"
           },
           "olahraga_hiburan": {
             "title": "الرياضة والترفيه",
-            "description": "ساحة pertandingan, gelanggang rekreasi, و المنشآت seni buالطاقة (10 Jenis المنشآت)"
+            "description": "أماكن المنافسة ومراكز الترفيه والمرافق الفنية والثقافية (10 أنواع من المرافق)"
           },
           "komersial": {
             "title": "تجارة",
-            "description": "Sentra التجارة ritel terpadu و perفندقan (3 Jenis المنشآت)"
+            "description": "مراكز التجزئة والفنادق المتكاملة (3 أنواع مرافق)"
           },
           "perumahan": {
             "title": "الإسكان",
-            "description": "منطقة pemukiman, شقق عمودية, و السكن فاخر"
+            "description": "المناطق السكنية، والشققق المرتفعة، والمساكن الكمالية"
           }
         },
         "civilItems": {
@@ -914,19 +914,19 @@
             "unitSuffix": "وحدة"
           },
           "pabrik_semikonduktor": {
-            "label": "مصنع Semikonduktor",
+            "label": "مصنع سامية",
             "unitSuffix": "وحدة"
           },
           "pabrik_mesin": {
-            "label": "مصنع Mesin",
+            "label": "مصنع الآلات",
             "unitSuffix": "وحدة"
           },
           "pabrik_besi": {
-            "label": "مصنع Baja / Besi",
+            "label": "الصلب/محطة الحديد",
             "unitSuffix": "وحدة"
           },
           "semen_beton": {
-            "label": "مصنع Semen & Beton",
+            "label": "مصنع الأسمنت",
             "unitSuffix": "وحدة"
           },
           "kayu": {
@@ -934,71 +934,71 @@
             "unitSuffix": "وحدة"
           },
           "ayam_unggas": {
-            "label": "الثروة الحيوانية الدجاج Unggas",
+            "label": "مزرعة بولتري",
             "unitSuffix": "وحدة"
           },
           "sapi_perah": {
-            "label": "الثروة الحيوانية البقر Perah",
+            "label": "مزرعة داري للماشية",
             "unitSuffix": "وحدة"
           },
           "sapi_potong": {
-            "label": "الثروة الحيوانية البقر Potong",
+            "label": "مزرعة لحم البقر",
             "unitSuffix": "وحدة"
           },
           "domba_kambing": {
-            "label": "الثروة الحيوانية Domba & Kambing",
+            "label": "مزرعة غوات",
             "unitSuffix": "وحدة"
           },
           "padi": {
-            "label": "أرض Padi",
+            "label": "حقول الأرز",
             "unitSuffix": "وحدة"
           },
           "gandum": {
-            "label": "أرض Gandum",
+            "label": "حقول القمح",
             "unitSuffix": "وحدة"
           },
           "jagung": {
-            "label": "أرض Jagung",
+            "label": "حقول الذرة",
             "unitSuffix": "وحدة"
           },
           "sayur": {
-            "label": "بستان Sayuran",
+            "label": "الحديقة النباتية",
             "unitSuffix": "وحدة"
           },
           "umbi": {
-            "label": "بستان Umbi-umbian",
+            "label": "الحدائق الأمبيانية",
             "unitSuffix": "وحدة"
           },
           "kedelai": {
-            "label": "أرض إلىdelai",
+            "label": "مزرعة فول الصويا",
             "unitSuffix": "وحدة"
           },
           "kelapa_sawit": {
-            "label": "Perبستانan إلىlapa Sawit",
+            "label": "مزرعة جوز الهند النخيل",
             "unitSuffix": "وحدة"
           },
           "kopi": {
-            "label": "Perبستانan Kopi",
+            "label": "زراعة القهوة",
             "unitSuffix": "وحدة"
           },
           "teh": {
-            "label": "Perبستانan Teh",
+            "label": "محطة الشاي",
             "unitSuffix": "وحدة"
           },
           "kakao": {
-            "label": "Perبستانan Kakao",
+            "label": "زراعة الكاكاو",
             "unitSuffix": "وحدة"
           },
           "tebu": {
-            "label": "Perبستانan Tebu",
+            "label": "زراعة السكر",
             "unitSuffix": "وحدة"
           },
           "karet": {
-            "label": "Perبستانan Karet",
+            "label": "المطاط",
             "unitSuffix": "وحدة"
           },
           "ikan": {
-            "label": "الصيد البحري Tangkap Laut",
+            "label": "أسطول الصيد البحري",
             "unitSuffix": "وحدة"
           },
           "udang": {
@@ -1006,11 +1006,11 @@
             "unitSuffix": "وحدة"
           },
           "mutiara": {
-            "label": "التربية Mutiara",
+            "label": "مزرعة اللؤلؤ",
             "unitSuffix": "وحدة"
           },
           "beras": {
-            "label": "مصنع Pengoأرض الأرز",
+            "label": "محطة تجهيز الأرز",
             "unitSuffix": "وحدة"
           },
           "gula": {
@@ -1018,11 +1018,11 @@
             "unitSuffix": "وحدة"
           },
           "roti": {
-            "label": "مصنع Roti",
+            "label": "بيكري",
             "unitSuffix": "وحدة"
           },
           "mie_instan": {
-            "label": "مصنع Mie Instan",
+            "label": "مصنع المعكرونة الفورية",
             "unitSuffix": "وحدة"
           },
           "minyak_goreng": {
@@ -1030,15 +1030,15 @@
             "unitSuffix": "وحدة"
           },
           "susu": {
-            "label": "مصنع Pengoأرض Susu",
+            "label": "مصنع تجهيز الألبان",
             "unitSuffix": "وحدة"
           },
           "pengolahan_daging": {
-            "label": "مصنع Pengoأرض اللحوم",
+            "label": "محطة تجهيز اللحوم",
             "unitSuffix": "وحدة"
           },
           "air_mineral": {
-            "label": "مصنع المياه Mineral",
+            "label": "مصنع المياه المعدنية",
             "unitSuffix": "وحدة"
           },
           "jalur_sepeda": {
@@ -1054,19 +1054,19 @@
             "unitSuffix": "المنشآت"
           },
           "stasiun_kereta_api": {
-            "label": "Stasiun إلىreta Api",
+            "label": "محطة القطار",
             "unitSuffix": "المنشآت"
           },
           "kereta_bawah_tanah": {
-            "label": "إلىreta Bawah Tanah (MRT)",
+            "label": "مترو الانفاق (مترو الأنفاق)",
             "unitSuffix": "المنشآت"
           },
           "pelabuhan": {
-            "label": "Pelabuhan الدولي",
+            "label": "الميناء الدولي",
             "unitSuffix": "المنشآت"
           },
           "bandara": {
-            "label": "Bأنتra الدولي",
+            "label": "المطار الدولي",
             "unitSuffix": "المنشآت"
           },
           "helipad": {
@@ -1078,7 +1078,7 @@
             "unitSuffix": "مبنى"
           },
           "dasar": {
-            "label": "Sekolah الأساسية",
+            "label": "المدرسة الابتدائية",
             "unitSuffix": "مبنى"
           },
           "menengah": {
@@ -1094,7 +1094,7 @@
             "unitSuffix": "حرم جامعي"
           },
           "lembaga_pendidikan": {
-            "label": "Lembaga التعليم Voالخزينةi",
+            "label": "المدرسة المهنية",
             "unitSuffix": "مبنى"
           },
           "laboratorium": {
@@ -1106,55 +1106,55 @@
             "unitSuffix": "المنشآت"
           },
           "pusat_penelitian": {
-            "label": "مركز البحث Nasional",
+            "label": "المركز القومي للبحوث",
             "unitSuffix": "المنشآت"
           },
           "pusat_pengembangan": {
-            "label": "مركز Riset & Pengembangan",
+            "label": "مركز البحوث والتطوير",
             "unitSuffix": "المنشآت"
           },
           "rumah_sakit_besar": {
-            "label": "منزل Sakit كبير (مركز)",
+            "label": "المستشفى الرئيسي",
             "unitSuffix": "مبنى"
           },
           "rumah_sakit_kecil": {
-            "label": "منزل Sakit Daerah / Klهذاk",
+            "label": "المستشفى الإقليمي/العيادة",
             "unitSuffix": "مبنى"
           },
           "pusat_diagnostik": {
-            "label": "مركز Diagnostik Medis",
+            "label": "مركز التشخيص الطبي",
             "unitSuffix": "المنشآت"
           },
           "pusat_bantuan_hukum": {
-            "label": "مركز المساعدة Hukum",
+            "label": "مركز المساعدة القانونية",
             "unitSuffix": "مكتب"
           },
           "pengadilan": {
-            "label": "مبنى Pengadilan",
+            "label": "المحكمة",
             "unitSuffix": "مكتب"
           },
           "kejaksaan": {
-            "label": "مبنى إلىjaksaan",
+            "label": "مكتب المدعي العام",
             "unitSuffix": "مكتب"
           },
           "pos_polisi": {
-            "label": "نقطة & Marالخزينة Polisi",
+            "label": "مركز الشرطة",
             "unitSuffix": "نقطة"
           },
           "akademi_polisi": {
-            "label": "Akademi إلىpolisian",
+            "label": "أكاديمية الشرطة",
             "unitSuffix": "حرم جامعي"
           },
           "kolam_renang": {
-            "label": "مسبح",
+            "label": "مسبح نشط",
             "unitSuffix": "مجمع"
           },
           "sirkuit_balap": {
-            "label": "حلبة Balap الدولي",
+            "label": "المسار الدولي",
             "unitSuffix": "حلبة"
           },
           "stadion": {
-            "label": "ملعب Olahraga",
+            "label": "ستاديوم الرياضة",
             "unitSuffix": "ملعب"
           },
           "stadion_internasional": {
@@ -1162,39 +1162,39 @@
             "unitSuffix": "ملعب"
           },
           "gym": {
-            "label": "مركز إلىbugaran / Gym",
+            "label": "مركز اللياقة/جيم",
             "unitSuffix": "مركز"
           },
           "golf": {
-            "label": "ملعب Golf Eksklusif",
+            "label": "دورة غولف حصرية",
             "unitSuffix": "ملعب"
           },
           "esports": {
-            "label": "ساحة Esports",
+            "label": "ساحة الرياضات الإلكترونية",
             "unitSuffix": "ساحة"
           },
           "gokart": {
-            "label": "حلبة Gokart",
+            "label": "دائرة غوكارت",
             "unitSuffix": "ساحة"
           },
           "bioskop": {
-            "label": "مبنى Bioskop Modern",
+            "label": "السينما الحديثة",
             "unitSuffix": "مبنى"
           },
           "teater": {
-            "label": "مبنى Teater & Seni",
+            "label": "مركز المسرح للفنون",
             "unitSuffix": "مبنى"
           },
           "mall": {
-            "label": "مركز Perbelanjaan (مركز تسوق)",
+            "label": "صندوق التسوق",
             "unitSuffix": "مركز تسوق"
           },
           "hotel": {
-            "label": "فندق & Resor تجارة",
+            "label": "الفندق التجاري",
             "unitSuffix": "فندق"
           },
           "pusat_grosir_tekstil": {
-            "label": "مركز Grosir Tekstil",
+            "label": "مركز بيع المنسوجات",
             "unitSuffix": "مجمع"
           },
           "rumah_subsidi": {
@@ -1205,7 +1205,7 @@
           "apartemen": {
             "label": "شقق عمودية",
             "unitSuffix": "مبنى",
-            "defaultUnit": "السعة 6.000 شخص/tower"
+            "defaultUnit": "6000 حياة/قدرة برج"
           },
           "mansion": {
             "label": "منطقة قصر فاخر",
@@ -1223,7 +1223,7 @@
             "unitLabel": "وحدة"
           },
           "apc_ifv": {
-            "label": "إلىndaraan Pengangkut الصحافةonel Lapis Baja و إلىndaraan Tempur Infanteri",
+            "label": "ناقلة أفراد مدرعة ومركبات قتال مشاة",
             "unitLabel": "وحدة"
           },
           "artileri_berat": {
