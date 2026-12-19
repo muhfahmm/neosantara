@@ -136,6 +136,10 @@ export function observeFirebaseAuth(
 }
 
 export async function signInWithGoogle(): Promise<void> {
+    if (!isFirebaseConfigured) {
+        throw new AuthRequiredError();
+    }
+
     const auth = getFirebaseAuth();
     await setPersistence(auth, browserLocalPersistence);
 
@@ -271,7 +275,11 @@ export async function checkIsUserAuthenticated(): Promise<boolean> {
     }
     if (!isFirebaseConfigured) return false;
     try {
-        const auth = getFirebaseAuth();
+        if (!isFirebaseConfigured) {
+        throw new AuthRequiredError();
+    }
+
+    const auth = getFirebaseAuth();
         if (auth.currentUser) return true;
 
         // Coba pulihkan sesi Desktop Tauri jika ada token di OS Keychain
@@ -322,6 +330,10 @@ export async function getFirebaseAccessToken(): Promise<{ uid: string; token: st
         }
         setGameStateActiveUser(state.uid);
         return { uid: state.uid, token: state.idToken };
+    }
+
+    if (!isFirebaseConfigured) {
+        throw new AuthRequiredError();
     }
 
     const auth = getFirebaseAuth();
