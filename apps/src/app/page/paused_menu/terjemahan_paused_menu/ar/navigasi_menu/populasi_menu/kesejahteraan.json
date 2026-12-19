@@ -35,7 +35,7 @@
     "fulfilled": "مكتمل بنسبة 100%",
     "housing": "السكن",
     "addSubsidizedHomes": "إضافة مساكن مدعومة",
-    "openness": "إلىterفتحan",
+    "openness": "الانفتاح",
     "rightsFreedom": "حقوق الإنسان والحريات",
     "ensurePressFreedom": "ضمان حرية الصحافة",
     "optimal": "مثالي بنسبة 100%"
@@ -70,7 +70,7 @@
     "pandemic": "الجائحة:",
     "perYear": "%/سنة",
     "perMonth": "%/شهر",
-    "whoBonus": "WHO -5%",
+    "whoBonus": "منظمة الصحة العالمية -5%",
     "scale": "مقياس الصحة والأوبئة:",
     "tiers": {
       "critical": "حرج! 75-100%",
@@ -91,7 +91,7 @@
     "title": "تأثير إنفاذ القانون",
     "currentScore": "النتيجة الحالية:",
     "crimeRisk": "مخاطر الجريمة:",
-    "interpolBonus": "Interpol -5%",
+    "interpolBonus": "الإنتربول -5%",
     "scale": "مقياس إنفاذ القانون:",
     "tiers": {
       "crisis": "أزمة! معدل الجريمة مرتفع",
