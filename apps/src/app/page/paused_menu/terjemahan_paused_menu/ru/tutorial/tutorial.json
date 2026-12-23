@@ -3,7 +3,8 @@
     "advisorAlt": "Национальный советник",
     "message": "Добро пожаловать.{playerName} Сегодня ваш первый день в качестве главы государства.",
     "skip": "Конец",
-    "continue": "ПРОДОЛЖИТЬ"
+    "continue": "ПРОДОЛЖИТЬ",
+    "presidentTitle": "Президент"
   },
   "overlay": {
     "stepCount": "Шаг вперед {current} из {total}",

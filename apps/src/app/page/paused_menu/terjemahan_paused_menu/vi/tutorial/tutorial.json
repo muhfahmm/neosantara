@@ -3,7 +3,8 @@
     "advisorAlt": "Cố Vấn Quốc Gia",
     "message": "Chào mừng, {playerName}. Hôm nay là ngày đầu tiên của bạn trên cương vị nguyên thủ quốc gia.",
     "skip": "KẾT THÚC",
-    "continue": "TIẾP TỤC"
+    "continue": "TIẾP TỤC",
+    "presidentTitle": "Tổng thống"
   },
   "overlay": {
     "stepCount": "Bước {current} trên {total}",

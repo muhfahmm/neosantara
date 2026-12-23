@@ -3,7 +3,8 @@
     "advisorAlt": "ที่ปรึกษาแห่งรัฐ",
     "message": "ยินดีต้อนรับ {playerName} วันนี้คือวันแรกของคุณในฐานะประมุขแห่งรัฐ",
     "skip": "จบ",
-    "continue": "ดำเนินการต่อ"
+    "continue": "ดำเนินการต่อ",
+    "presidentTitle": "ท่านประธานาธิบดี"
   },
   "overlay": {
     "stepCount": "ขั้นตอนที่ {current} จาก {total}",

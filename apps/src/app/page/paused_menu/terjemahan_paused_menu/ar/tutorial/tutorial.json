@@ -3,7 +3,8 @@
     "advisorAlt": "مستشار الدولة",
     "message": "مرحبًا، {playerName}. هذا اليوم الأول لك بصفته رئيس الدولة.",
     "skip": "إنهاء",
-    "continue": "متابعة"
+    "continue": "متابعة",
+    "presidentTitle": "سيادة الرئيس"
   },
   "overlay": {
     "stepCount": "الخطوة {current} من {total}",

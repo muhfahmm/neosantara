@@ -3,7 +3,8 @@
     "advisorAlt": "国家顾问",
     "message": "欢迎您，{playerName}。今天是您担任国家元首的第一天。",
     "skip": "跳过",
-    "continue": "继续"
+    "continue": "继续",
+    "presidentTitle": "总统阁下"
   },
   "overlay": {
     "stepCount": "第 {current} 步，共 {total} 步",

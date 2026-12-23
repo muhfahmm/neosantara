@@ -3,7 +3,8 @@
     "advisorAlt": "Devlet Danışmanı",
     "message": "Hoş geldiniz, {playerName}. Bugün devlet başkanı olarak ilk gününüz.",
     "skip": "BİTİR",
-    "continue": "DEVAM ET"
+    "continue": "DEVAM ET",
+    "presidentTitle": "Başkan"
   },
   "overlay": {
     "stepCount": "{total} adımdan {current}. adım",

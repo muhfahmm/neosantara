@@ -3,7 +3,8 @@
     "advisorAlt": "국가 고문",
     "message": "환영합니다, {playerName}님. 오늘은 국가 원수로서의 첫날입니다.",
     "skip": "건너뛰기",
-    "continue": "계속"
+    "continue": "계속",
+    "presidentTitle": "대통령님"
   },
   "overlay": {
     "stepCount": "{current}/{total} 단계",

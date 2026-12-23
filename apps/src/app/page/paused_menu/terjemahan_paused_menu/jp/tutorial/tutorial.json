@@ -3,7 +3,8 @@
     "advisorAlt": "国家顧問",
     "message": "ようこそ、{playerName}さん。今日は、国家の指導者としての最初の日です。",
     "skip": "スキップ",
-    "continue": "次へ"
+    "continue": "次へ",
+    "presidentTitle": "大統領"
   },
   "overlay": {
     "stepCount": "ステップ {current}/{total}",

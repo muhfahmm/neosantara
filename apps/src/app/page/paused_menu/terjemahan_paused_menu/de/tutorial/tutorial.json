@@ -3,7 +3,8 @@
     "advisorAlt": "Staatsberater",
     "message": "Willkommen, {playerName}. Heute ist Ihr erster Tag als Staatsoberhaupt.",
     "skip": "BEENDEN",
-    "continue": "WEITER"
+    "continue": "WEITER",
+    "presidentTitle": "Präsident"
   },
   "overlay": {
     "stepCount": "Schritt {current} von {total}",

@@ -3,7 +3,8 @@
     "advisorAlt": "National Advisor",
     "message": "Welcome, {playerName}. Today is your first day as head of state.",
     "skip": "END",
-    "continue": "CONTINUE"
+    "continue": "CONTINUE",
+    "presidentTitle": "President"
   },
   "overlay": {
     "stepCount": "Step {current} of {total}",

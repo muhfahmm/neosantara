@@ -3,7 +3,8 @@
     "advisorAlt": "Penasihat Negara",
     "message": "Selamat datang, {playerName}. Hari ini merupakan hari pertama anda sebagai ketua negara.",
     "skip": "TAMATKAN",
-    "continue": "TERUSKAN"
+    "continue": "TERUSKAN",
+    "presidentTitle": "Presiden"
   },
   "overlay": {
     "stepCount": "Langkah {current} daripada {total}",

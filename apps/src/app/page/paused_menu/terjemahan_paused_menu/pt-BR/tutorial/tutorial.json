@@ -3,7 +3,8 @@
     "advisorAlt": "Conselheiro de Estado",
     "message": "Bem-vindo, {playerName}. Hoje é o seu primeiro dia como chefe de Estado.",
     "skip": "ENCERRAR",
-    "continue": "CONTINUAR"
+    "continue": "CONTINUAR",
+    "presidentTitle": "Presidente"
   },
   "overlay": {
     "stepCount": "Etapa {current} de {total}",

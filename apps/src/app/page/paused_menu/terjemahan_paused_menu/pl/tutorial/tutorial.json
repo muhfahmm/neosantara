@@ -3,7 +3,8 @@
     "advisorAlt": "Doradca Państwowy",
     "message": "Witaj, {playerName}. Dziś jest Twój pierwszy dzień na stanowisku głowy państwa.",
     "skip": "ZAKOŃCZ",
-    "continue": "DALEJ"
+    "continue": "DALEJ",
+    "presidentTitle": "Prezydencie"
   },
   "overlay": {
     "stepCount": "Krok {current} z {total}",
