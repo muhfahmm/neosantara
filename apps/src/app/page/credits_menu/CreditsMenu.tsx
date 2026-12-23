@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo } from 'react';
-import { ArrowLeft, ScrollText } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../paused_menu/terjemahan_paused_menu/languageLogic';
 import styles from './credits-menu.module.css';
 
@@ -78,76 +78,59 @@ export function CreditsMenu({ onBack }: CreditsMenuProps) {
 
   return (
     <main
-      className="relative isolate flex h-screen h-[100dvh] flex-col overflow-hidden bg-root-canvas text-root-text"
+      className="flex h-screen h-[100dvh] flex-col overflow-hidden bg-[#0b1018] text-slate-100 font-sans px-8 sm:px-14 lg:px-24 pt-10"
       aria-labelledby="credits-title"
     >
-      <div className="pointer-events-none absolute inset-0 opacity-[0.05]" aria-hidden="true">
-        <div className="absolute inset-0" style={{
-          backgroundImage: 'linear-gradient(var(--root-color-accent, #00FFAA) 1px, transparent 1px), linear-gradient(90deg, var(--root-color-accent, #00FFAA) 1px, transparent 1px)',
-          backgroundSize: '56px 56px',
-        }} />
-      </div>
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col overflow-hidden">
-        <header className="relative z-10 flex shrink-0 items-center gap-4 border-b border-root-border bg-root-surface/80 px-4 py-4 sm:px-8 lg:px-12">
-          <button
-            type="button"
-            onClick={onBack}
-            className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg border border-root-border bg-root-surface px-3 text-xs font-bold uppercase tracking-wider text-root-muted transition hover:border-root-accent/40 hover:text-root-accent cursor-pointer"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            {t('menu_utama.credits.back')}
-          </button>
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <ScrollText className="h-5 w-5 text-root-accent" aria-hidden="true" />
-            <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-[0.25em] text-root-accent">
-                {t('menu_utama.credits.terminalLabel')}
-              </p>
-              <h1 id="credits-title" className="truncate text-base font-black uppercase tracking-[0.16em] sm:text-xl text-root-text">
-                {t('menu_utama.credits.title')}
-              </h1>
-            </div>
-          </div>
-        </header>
+      <header className="flex shrink-0 items-center gap-6 pb-8 border-b border-slate-800/80">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors cursor-pointer"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>{t('menu_utama.credits.back')}</span>
+        </button>
+        <h1 id="credits-title" className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-100">
+          {t('menu_utama.credits.title')}
+        </h1>
+      </header>
 
-        <div className={`relative min-h-0 flex-1 overflow-hidden ${styles.viewport}`}>
-          <div className={styles.roll}>
-            <p className="mb-8 text-center font-mono text-[10px] uppercase tracking-[0.28em] text-root-muted">
-              {t('menu_utama.credits.subtitle')}
-            </p>
-            {sections.map((section) => (
-              <section key={section.title} className="mb-8 border-l border-root-border pl-4 sm:mb-10 sm:pl-6">
-                <h2 className="mb-3 font-mono text-xs font-black uppercase tracking-[0.18em] text-root-accent sm:text-sm">
-                  {section.title}
-                </h2>
-                {section.intro && (
-                  <p className="mb-3 text-sm leading-relaxed text-root-body">
-                    {section.intro}
-                  </p>
-                )}
-                {section.entries && (
-                  <dl className="space-y-2">
-                    {section.entries.map(([role, value]) => (
-                      <div key={role} className="grid gap-0.5 text-sm sm:grid-cols-[minmax(12rem,0.8fr)_1.2fr] sm:gap-4">
-                        <dt className="text-root-muted">{t(role)}</dt>
-                        <dd className="font-semibold text-root-text">{t(value)}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-                {section.note && (
-                  <p className="mt-4 text-xs leading-relaxed text-root-muted">{section.note}</p>
-                )}
-                {section.paragraphs && (
-                  <div className="space-y-3 text-sm leading-relaxed text-root-body">
-                    {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-                  </div>
-                )}
-              </section>
-            ))}
-          </div>
+      <div className={`relative min-h-0 flex-1 overflow-hidden ${styles.viewport}`}>
+        <div className={`${styles.roll} max-w-2xl`}>
+          <p className="mb-10 text-xs tracking-wider text-slate-500">
+            {t('menu_utama.credits.subtitle')}
+          </p>
+          {sections.map((section) => (
+            <section key={section.title} className="mb-10">
+              <h2 className="mb-3 text-sm font-semibold tracking-wide text-amber-300/90">
+                {section.title}
+              </h2>
+              {section.intro && (
+                <p className="mb-3 text-sm leading-relaxed text-slate-300">
+                  {section.intro}
+                </p>
+              )}
+              {section.entries && (
+                <dl className="space-y-2">
+                  {section.entries.map(([role, value]) => (
+                    <div key={role} className="grid gap-0.5 text-sm sm:grid-cols-[minmax(12rem,0.8fr)_1.2fr] sm:gap-4">
+                      <dt className="text-slate-400">{t(role)}</dt>
+                      <dd className="text-slate-100">{t(value)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              {section.note && (
+                <p className="mt-4 text-xs leading-relaxed text-slate-500">{section.note}</p>
+              )}
+              {section.paragraphs && (
+                <div className="space-y-3 text-sm leading-relaxed text-slate-300">
+                  {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              )}
+            </section>
+          ))}
         </div>
-
       </div>
     </main>
   );
