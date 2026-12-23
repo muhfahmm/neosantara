@@ -817,72 +817,61 @@ export default function PilihNegaraPage() {
         </div>
 
         {/* RESOURCE MENU DENGAN BORDER BERDASARKAN DATABASE_SDA */}
-        <div className="sda-responsive-width absolute top-[72px] right-2 sm:right-4 lg:top-[80px] lg:right-4 xl:top-[104px] xl:right-6 z-30 flex flex-wrap items-center justify-center lg:justify-end gap-1 lg:gap-1.5 xl:gap-2 pointer-events-auto p-2 lg:p-2.5 xl:p-3.5 bg-root-surface border border-root-accent/30 rounded-xl xl:rounded-2xl">
-          
-          {/* MODERN HEADER */}
-          <div className="flex items-center justify-between w-full mb-1 lg:mb-2 xl:mb-3 pb-1 lg:pb-2 xl:pb-3 border-b border-root-accent/20">
-            <div className="flex items-center gap-1.5 lg:gap-2 xl:gap-3">
-              <div className="p-0.5 lg:p-1 xl:p-1.5 bg-root-accent/10 rounded-lg border border-root-accent/30">
-                <Layers className="w-3 lg:w-3.5 xl:w-4 h-3 lg:h-3.5 xl:h-4 text-root-accent" />
-              </div>
-              <p className="text-[9px] lg:text-[10px] xl:text-xs font-black text-root-text uppercase tracking-wider leading-none">
+        <div className="fixed top-[64px] right-2 sm:right-4 lg:top-[72px] lg:right-4 xl:top-[92px] xl:right-6 z-30 w-[290px] sm:w-[340px] lg:w-[370px] pointer-events-auto p-2.5 lg:p-3 bg-[#0b1018]/90 backdrop-blur-md border border-slate-800/90 rounded-lg shadow-xl">
+
+          {/* HEADER */}
+          <div className="flex items-center justify-between w-full mb-2 pb-1.5 border-b border-slate-800/80">
+            <div className="flex items-center gap-2">
+              <Layers className="w-3.5 h-3.5 text-root-accent" />
+              <p className="text-[10px] font-bold text-slate-200 uppercase tracking-wider leading-none">
                 {t('pilih_negara.natural_resources')}
               </p>
             </div>
 
-            {/* Badge Indikator Tersedia */}
             {hasInteracted && getCurrentSDA ? (
-              <div className="flex items-center gap-1 xl:gap-1.5 bg-root-accent/10 px-1.5 lg:px-2 xl:px-2.5 py-0.5 xl:py-1 rounded-full border border-root-accent/40">
-                <span className="w-1 xl:w-1.5 h-1 xl:h-1.5 rounded-full bg-root-accent animate-pulse"></span>
-                <span className="text-[7px] lg:text-[8px] xl:text-[9px] font-bold text-root-accent uppercase tracking-wide">
-                  {Object.values(getCurrentSDA).filter(Boolean).length}/{resourceMap.length} {t('pilih_negara.available')}
-                </span>
-              </div>
+              <span className="text-[10px] font-mono font-semibold text-root-accent">
+                {Object.values(getCurrentSDA).filter(Boolean).length}/{resourceMap.length} {t('pilih_negara.available')}
+              </span>
             ) : (
-              <div className="flex items-center gap-1 xl:gap-1.5 bg-root-canvas px-1.5 lg:px-2 xl:px-2.5 py-0.5 xl:py-1 rounded-full border border-root-subtle/30">
-                <span className="w-1 xl:w-1.5 h-1 xl:h-1.5 rounded-full bg-root-subtle"></span>
-                <span className="text-[7px] lg:text-[8px] xl:text-[9px] font-bold text-root-subtle uppercase tracking-wide">{t('pilih_negara.select_country')}</span>
-              </div>
+              <span className="text-[10px] font-mono text-slate-500">
+                {t('pilih_negara.select_country')}
+              </span>
             )}
           </div>
-          
-          {/* LOGIKA MAPPING SDA */}
-          {resourceMap.map((resource) => {
-            const Icon = resource.icon;
-            const sdaStatus = getCurrentSDA?.[resource.key as keyof SDAData];
 
-            let borderClass = 'border border-root-accent/20 opacity-70';
-            let dotColor = 'bg-root-subtle';
-            let statusLabel: string | null = null;
-            let statusColor = '';
-            let cardBg = 'bg-root-canvas';
+          {/* 3x3 COMPACT GRID */}
+          <div className="grid grid-cols-3 gap-1.5">
+            {resourceMap.map((resource) => {
+              const Icon = resource.icon;
+              const sdaStatus = getCurrentSDA?.[resource.key as keyof SDAData];
 
-            if (sdaStatus === true) {
-              borderClass = 'border border-root-accent';
-              dotColor = 'bg-root-accent';
-              statusColor = 'text-root-accent';
-              cardBg = 'bg-root-surface';
-            } else if (sdaStatus === false) {
-              borderClass = 'border border-rose-500/50';
-              dotColor = 'bg-rose-500';
-              statusColor = 'text-rose-400';
-              cardBg = 'bg-root-canvas';
-            }
+              let itemClass = 'border-slate-800/80 bg-slate-900/50 text-slate-400';
+              let iconClass = 'text-slate-500';
+              let dotClass = 'bg-slate-600';
 
-            return (
-              <div
-                key={resource.key}
-                className={`flex items-center gap-1 lg:gap-1.5 xl:gap-2 px-1.5 lg:px-2 xl:px-3 py-0.5 lg:py-1 xl:py-1.5 ${cardBg} rounded-lg xl:rounded-xl text-root-text transition-all hover:bg-root-accent hover:text-root-canvas group cursor-pointer ${borderClass}`}
-              >
-                <div className={`w-1 xl:w-1.5 h-1 xl:h-1.5 rounded-full ${dotColor} shrink-0 ${sdaStatus === true ? 'animate-pulse' : ''}`} />
-                <Icon className={`w-2.5 lg:w-3 xl:w-3.5 h-2.5 lg:h-3 xl:h-3.5 ${sdaStatus === true ? 'text-root-accent group-hover:text-root-canvas' : sdaStatus === false ? 'text-rose-400/60 group-hover:text-root-canvas' : 'text-root-subtle group-hover:text-root-canvas'}`} />
-                <span className="text-[7px] lg:text-[8px] xl:text-[9px] font-bold uppercase tracking-wider group-hover:text-root-canvas">{resource.label}</span>
-                {statusLabel && (
-                  <span className={`text-[7px] xl:text-[8px] font-black ml-0.5 ${statusColor} group-hover:text-root-canvas`}>{statusLabel}</span>
-                )}
-              </div>
-            );
-          })}
+              if (sdaStatus === true) {
+                itemClass = 'border-root-accent/40 bg-root-accent/10 text-slate-100';
+                iconClass = 'text-root-accent';
+                dotClass = 'bg-root-accent';
+              } else if (sdaStatus === false) {
+                itemClass = 'border-rose-500/25 bg-rose-950/20 text-slate-500';
+                iconClass = 'text-rose-400/50';
+                dotClass = 'bg-rose-500/70';
+              }
+
+              return (
+                <div
+                  key={resource.key}
+                  className={`flex items-center gap-1.5 px-2 py-1 rounded border text-[9px] font-semibold uppercase tracking-wide truncate ${itemClass}`}
+                  title={resource.label}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dotClass}`} />
+                  <Icon className={`w-3 h-3 shrink-0 ${iconClass}`} />
+                  <span className="truncate">{resource.label}</span>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         {/* Slider Negara */}
@@ -1033,7 +1022,7 @@ function StatusItem({
   icon,
   label,
   value,
-  color = 'text-root-text',
+  color = 'text-slate-100',
 }: {
   icon: React.ReactNode;
   label: string;
@@ -1041,15 +1030,15 @@ function StatusItem({
   color?: string;
 }) {
   return (
-    <div className="flex items-center gap-4 min-w-fit">
-      <div className="p-2 bg-root-surface rounded-xl text-root-accent border border-root-accent/20">
+    <div className="flex items-center gap-2.5 min-w-fit">
+      <div className="text-root-accent/80 shrink-0">
         {icon}
       </div>
       <div className="flex flex-col">
-        <span className="text-[10px] font-black text-root-subtle tracking-widest uppercase leading-none mb-1.5">
+        <span className="text-[9px] font-semibold text-slate-400 tracking-wider uppercase leading-none mb-1">
           {label}
         </span>
-        <span className={`text-[13px] font-black tracking-tighter uppercase leading-none ${color}`}>
+        <span className={`text-xs font-bold tracking-tight uppercase leading-none ${color}`}>
           {value}
         </span>
       </div>
