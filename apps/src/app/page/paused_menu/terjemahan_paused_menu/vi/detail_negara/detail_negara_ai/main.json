@@ -1,0 +1,1335 @@
+{
+  "unavailable": "Dữ liệu không khả dụng",
+  "city": "Thành phố",
+  "capital": "Thủ đô",
+  "annexedProvinceName": "Tỉnh {name}",
+  "originalTerritory": "Lãnh thổ gốc: {country}",
+  "ideology": "Ý thức hệ",
+  "religion": "Tôn giáo",
+  "relation": "Quan hệ",
+  "tension": "Căng thẳng",
+  "demonstrationChance": "Biểu tình {value}%",
+  "rebellionChance": "Nổi dậy {value}%",
+  "referendumPending": "Trưng cầu dân ý diễn ra đến {date}",
+  "referendumFailed": "Xử lý kết quả trưng cầu dân ý thất bại",
+  "tabs": {
+    "general": "Thông tin Chung",
+    "geopolitics": "Địa chính trị",
+    "military": "Chiến dịch Quân sự",
+    "constructionProgress": "Tiến độ Xây dựng"
+  },
+  "tensionLevels": {
+    "veryStable": "Rất Ổn định",
+    "stable": "Ổn định",
+    "neutral": "Trung lập",
+    "hot": "Nóng",
+    "veryHot": "Rất Nóng"
+  },
+  "actions": {
+    "embassyBuilding": "Đang Xây dựng",
+    "destroyEmbassy": "Phá bỏ Đại sứ quán",
+    "buildEmbassy": "Xây dựng Đại sứ quán",
+    "ratifying": "Đang Phê chuẩn",
+    "nonAggressionPact": "Hiệp ước Không Xâm phạm",
+    "endNonAggressionPact": "Chấm dứt Hiệp ước Không Xâm phạm",
+    "defenseAlliance": "Liên minh Phòng thủ",
+    "endDefenseAlliance": "Chấm dứt Liên minh Phòng thủ",
+    "trade": "Hiệp định Thương mại",
+    "endTrade": "Chấm dứt Quan hệ Thương mại",
+    "researchContract": "Hợp đồng Nghiên cứu",
+    "endResearchContract": "Chấm dứt Hợp đồng Nghiên cứu",
+    "sendTroops": "Gửi Quân",
+    "callAlly": "Triệu tập Đồng minh",
+    "imposeSanction": "Áp đặt Trừng phạt",
+    "removeSanction": "Gỡ bỏ Trừng phạt",
+    "giveTroops": "Viện trợ Binh sĩ",
+    "giveGift": "Tặng Quà",
+    "improveRelation": "Cải thiện Quan hệ",
+    "requestHelp": "Yêu cầu Viện trợ",
+    "transferTerritory": "Trao trả Lãnh thổ",
+    "attack": "Tấn công Quốc gia",
+    "espionage": "Tình báo Gián điệp",
+    "sabotage": "Phá hoại",
+    "nuclearWar": "Chiến tranh Hạt nhân",
+    "coup": "Tiến hành Đảo chính",
+    "requestAttack": "Đề nghị Tấn công Quốc gia",
+    "insult": "Lăng mạ"
+  },
+  "tooltips": {
+    "diplomacyBlocked": "Hành động ngoại giao bị chặn trong thời gian chiến tranh song phương hoặc cấm vận của Liên Hợp Quốc.",
+    "tradeIdeologyRestricted": "Hiệp định thương mại không khả dụng đối với ý thức hệ Cộng sản hoặc Xã hội chủ nghĩa.",
+    "attackInProgress": "Cuộc tấn công vào {country} vẫn đang diễn ra"
+  },
+  "common": {
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "close": "Đóng"
+  },
+  "embassy": {
+    "otherContinent": "Khác",
+    "buildTitle": "Xác nhận Xây dựng Đại sứ quán",
+    "buildConfirm": "Xây dựng Đại sứ quán",
+    "insufficientBudget": "Ngân khố Không Đủ",
+    "buildPromptPrefix": "Bạn có muốn xây dựng đại sứ quán tại {country} không?",
+    "buildCostIn": "Chi phí xây dựng tại",
+    "is": "là",
+    "withBuildTime": "với thời gian xây dựng",
+    "days": "ngày",
+    "currentBudget": "Ngân khố quốc gia hiện tại:",
+    "afterBuildBudget": "Sau khi xây dựng, ngân khố sẽ còn",
+    "destroyTitle": "Xác nhận Phá bỏ Đại sứ quán",
+    "destroyConfirm": "Phá bỏ Đại sứ quán",
+    "destroyPrompt": "Bạn có chắc chắn muốn phá bỏ đại sứ quán tại {country} không? Hành động này không thể hoàn tác.",
+    "destroyPromptPrefix": "Bạn có chắc chắn muốn phá bỏ đại sứ quán tại {country} không?",
+    "cannotUndo": "Hành động này không thể hoàn tác.",
+    "relationReqTitle": "Chưa thể Xây dựng Đại sứ quán",
+    "understood": "Đã hiểu",
+    "relationReqPrefix": "Quan hệ với {country}",
+    "relationReqMid": "phải đạt tối thiểu",
+    "relationReqSuffix": "để xây dựng đại sứ quán. Quan hệ hiện tại"
+  },
+  "pact": {
+    "destroyTitle": "Xác nhận Chấm dứt Hiệp ước Không Xâm phạm",
+    "destroyPromptPrefix": "Bạn có chắc chắn muốn chấm dứt hiệp ước không xâm phạm với {country} không?",
+    "destroyPromptSuffix": "Hành động này có thể ảnh hưởng đến quan hệ ngoại giao.",
+    "destroyConfirm": "Chấm dứt Hiệp ước",
+    "buildTitle": "Xác nhận Hiệp ước Không Xâm phạm",
+    "buildPromptPrefix": "Bạn có muốn đề xuất Hiệp ước Không Xâm phạm với {country} không?",
+    "buildDescription": "Hiệp ước này sẽ có hiệu lực nếu được chấp thuận và khẳng định hai quốc gia sẽ không tấn công lẫn nhau trong thời hạn đã thỏa thuận.",
+    "buildConfirm": "Ký kết Hiệp ước"
+  },
+  "alliance": {
+    "buildTitle": "Xác nhận Liên minh Phòng thủ",
+    "buildPromptPrefix": "Bạn có muốn đề xuất Liên minh Phòng thủ với {country} không?",
+    "buildPromptSuffix": "Nếu được chấp thuận, hai quốc gia sẽ hỗ trợ lẫn nhau khi bị tấn công.",
+    "buildConfirm": "Đề xuất Liên minh",
+    "destroyTitle": "Xác nhận Chấm dứt Liên minh Phòng thủ",
+    "destroyPromptPrefix": "Bạn có chắc chắn muốn chấm dứt liên minh phòng thủ với {country} không?",
+    "destroyPromptSuffix": "Điều này có thể ảnh hưởng đến sự hỗ trợ quân sự trong tương lai.",
+    "destroyConfirm": "Chấm dứt Liên minh"
+  },
+  "trade": {
+    "buildTitle": "Xác nhận Hiệp định Thương mại",
+    "buildPromptPrefix": "Bạn có muốn đề xuất hiệp định thương mại với {country} không?",
+    "buildPromptSuffix": "Điều này sẽ mở ra tuyến thương mại giữa hai quốc gia nếu được chấp thuận.",
+    "buildConfirm": "Ký kết Hiệp định",
+    "destroyTitle": "Xác nhận Chấm dứt Quan hệ Thương mại",
+    "destroyPromptPrefix": "Bạn có chắc chắn muốn chấm dứt quan hệ thương mại với {country} không?",
+    "destroyPromptSuffix": "Bạn có thể thiết lập lại thông qua menu Đối tác.",
+    "destroyConfirm": "Chấm dứt Quan hệ"
+  },
+  "research": {
+    "destroyTitle": "Xác nhận Dừng Hợp đồng Nghiên cứu",
+    "destroyPromptPrefix": "Bạn có chắc chắn muốn dừng hợp đồng nghiên cứu với {country} không?",
+    "destroyPromptSuffix": "Việc dừng hợp đồng sẽ chấm dứt hợp tác nghiên cứu.",
+    "destroyConfirm": "Dừng Hợp đồng",
+    "buildTitle": "Xác nhận Hợp đồng Nghiên cứu",
+    "buildPromptPrefix": "Bắt đầu hợp đồng nghiên cứu với {country}?",
+    "buildBonusDescription": "Sự hợp tác này giúp giảm thời gian của toàn bộ nghiên cứu quốc gia đi {percent} cho mỗi quốc gia đối tác.",
+    "buildConfirm": "Bắt đầu Hợp đồng"
+  },
+  "sendTroops": {
+    "title": "Xác nhận Gửi Quân",
+    "promptPrefix": "Gửi quân đến {country}?",
+    "promptSuffix": "Hành động này có thể ảnh hưởng đến quan hệ ngoại giao và kích hoạt phản ứng quân sự.",
+    "confirm": "Gửi Quân"
+  },
+  "callAlly": {
+    "title": "Xác nhận Triệu tập Đồng minh",
+    "promptPrefix": "Bạn có muốn triệu tập đồng minh để hỗ trợ chống lại {country} không?",
+    "promptSuffix": "Đồng minh có thể gửi hỗ trợ quân sự hoặc các hình thức viện trợ khác.",
+    "confirm": "Triệu tập Đồng minh"
+  },
+  "sanction": {
+    "title": "Xác nhận Áp đặt Trừng phạt",
+    "promptPrefix": "Áp đặt trừng phạt đối với {country}?",
+    "promptMid": "Việc áp đặt trừng phạt sẽ làm giảm quan hệ ngoại giao với quốc gia đó",
+    "currentNetBalance": "Ngân khố ròng hiện tại",
+    "impactPerSanction": "Tác động mỗi lệnh trừng phạt",
+    "afterSanctionNetBalance": "Ngân khố ròng sau trừng phạt",
+    "confirm": "Áp đặt Trừng phạt"
+  },
+  "province": {
+    "actionOptions": {
+      "beri_kemerdekaan": {
+        "label": "Trao Độc lập",
+        "description": "Chấm dứt sáp nhập và khôi phục vùng lãnh thổ này thành quốc gia độc lập."
+      },
+      "tugaskan_misionaris": {
+        "label": "Cử Nhà truyền giáo",
+        "description": "Chuyển đổi tôn giáo đa số của vùng này sao cho giống với tôn giáo của quốc gia bạn. Nghiên cứu Sứ mệnh Tôn giáo Quốc tế giúp tăng cơ hội thành công."
+      },
+      "wajibkan_pajak": {
+        "label": "Bắt buộc Nộp thuế",
+        "description": "Áp dụng thuế với phần bổ sung 3% ngân sách tỉnh và tăng 3% ngân khố ròng dương của tỉnh cho quốc gia của bạn."
+      },
+      "kirim_bantuan": {
+        "label": "Gửi Viện trợ",
+        "description": "Chọn viện trợ từ lĩnh vực sản xuất của tỉnh. Viện trợ giúp giảm căng thẳng tới 25 điểm và vẫn có thể gửi khi căng thẳng bằng 0."
+      },
+      "tanamkan_ideologi": {
+        "label": "Truyền bá Ý thức hệ",
+        "description": "Truyền bá ý thức hệ của quốc gia bạn vào tỉnh này. Nghiên cứu Phổ biến Ý thức hệ giúp tăng cơ hội thành công."
+      },
+      "jarah_provinsi": {
+        "label": "Cướp bóc Tỉnh",
+        "description": "Thực hiện chiến dịch khai thác tài nguyên tại {province}. Việc cướp bóc này sẽ chiếm đoạt tài sản của họ và làm bùng phát căng thẳng khu vực."
+      },
+      "intimidasi": {
+        "label": "Đe dọa",
+        "description": "Thực hiện chiến dịch đe dọa tại {province}. Hành động này sẽ kích động bất ổn và làm căng thẳng khu vực tăng vọt."
+      }
+    },
+    "liberateLabel": "Giải phóng Quốc gia",
+    "liberateDescription": "Chấm dứt sự chiếm đóng của Liên Hợp Quốc và khôi phục chủ quyền cho quốc gia này.",
+    "resultPrefix": "Kết quả",
+    "succeeded": "Thành công",
+    "failed": "Thất bại",
+    "succeededLower": "thành công",
+    "failedLower": "thất bại",
+    "actionResultFor": "Kết quả hành động",
+    "actionResultSummary": "Kết quả {action} cho {country}.",
+    "actionCompletionMessage": "Hành động {action} {status}.",
+    "for": "cho",
+    "successChance": "Cơ hội thành công",
+    "validation": {
+      "missingReligion": "Tôn giáo của quốc gia người chơi chưa khả dụng.",
+      "religionUpdateUnavailable": "Không thể cập nhật dữ liệu tôn giáo của tỉnh.",
+      "missingIdeology": "Ý thức hệ của quốc gia người chơi chưa khả dụng.",
+      "ideologyUpdateUnavailable": "Không thể cập nhật dữ liệu ý thức hệ của tỉnh.",
+      "tensionUnavailable": "Dữ liệu căng thẳng của tỉnh không khả dụng."
+    },
+    "ideologyResultTitle": "Kết quả Truyền bá Ý thức hệ",
+    "ideologyLabel": "Ý thức hệ",
+    "missionaryLabel": "Nhà truyền giáo",
+    "ideologyResultFor": "Kết quả truyền bá ý thức hệ cho",
+    "actionFailedProcess": "Xử lý hành động cấp tỉnh thất bại.",
+    "sameReligion": "Tôn giáo Đã Giống nhau",
+    "sameIdeology": "Ý thức hệ Đã Giống nhau",
+    "taxEnforced": "Đã Áp dụng Thuế",
+    "sameReligionTitle": "Tôn giáo của tỉnh đã giống với tôn giáo quốc gia của bạn",
+    "sameIdeologyTitle": "Ý thức hệ của tỉnh đã giống với ý thức hệ quốc gia của bạn",
+    "taxEnforcedTitle": "Thuế đã được áp dụng tại tỉnh này",
+    "confirmPrefix": "Xác nhận",
+    "targetLabel": "Mục tiêu",
+    "aidTitle": "Chọn Viện trợ",
+    "chooseAidItem": "Chọn mặt hàng viện trợ",
+    "production": "Sản xuất",
+    "chooseAidSector": "Chọn lĩnh vực viện trợ khả dụng cho tỉnh này.",
+    "sendAid": "Gửi Viện trợ"
+  },
+  "geopolitics": {
+    "requestHelpTitle": "Xác nhận Yêu cầu Viện trợ",
+    "requestHelpConfirm": "Yêu cầu",
+    "requestHelpPromptPrefix": "Bạn có muốn yêu cầu viện trợ từ {country} không?",
+    "requestHelpPromptSuffix": "Viện trợ có thể là hỗ trợ quân sự, kinh tế hoặc nhân đạo.",
+    "aidRequestInProgressTitle": "Yêu cầu Viện trợ Đang Được Xử lý",
+    "aidRequestInProgressMessage": "Yêu cầu viện trợ gửi tới {country} đang được xử lý hoặc hàng viện trợ đang trên đường vận chuyển. Hãy đợi đến khi viện trợ tới nơi trước khi yêu cầu lại từ quốc gia này.",
+    "aidRelationTooLowTitle": "Quan hệ Chưa Đủ Tốt",
+    "aidRelationTooLowMessage": "Quan hệ với {country} hiện tại là {relation}/100. Quan hệ phải đạt tối thiểu 41 để yêu cầu viện trợ.",
+    "giveTerritoryTitle": "Xác nhận Trao trả Lãnh thổ",
+    "recipient": "Bên nhận",
+    "noAnnexedTerritories": "Không có lãnh thổ nào bị sáp nhập",
+    "territoryTransferError": "Không thể chuyển giao lãnh thổ. Hãy đảm bảo lãnh thổ vẫn đang thuộc quyền kiểm soát.",
+    "give": "Trao trả",
+    "improveRelationTitle": "Cải thiện Quan hệ Ngoại giao",
+    "targetCountry": "Quốc gia Mục tiêu",
+    "giveAidPrefix": "Cung cấp viện trợ",
+    "to": "cho",
+    "every10kNeo": "Mỗi",
+    "level": "Cấp",
+    "relationLower": "quan hệ",
+    "yourNeoBudget": "Ngân sách NEO của Bạn",
+    "inputAidNominal": "Nhập Mức Viện trợ (NEO)",
+    "inputAidPlaceholder": "Nhập số tiền NEO (Bội số của 10.000)",
+    "quickPreset": "+{amount}",
+    "max": "Tối đa",
+    "relationCalcTitle": "Tính toán Mức tăng Quan hệ",
+    "current": "Hiện tại",
+    "afterGiving": "Sau khi Viện trợ",
+    "insufficientNeoBudget": "Ngân sách NEO của bạn không đủ",
+    "available": "Hiện có",
+    "minAidWarning": "Mức viện trợ tối thiểu là 10.000 NEO cho 1 cấp quan hệ.",
+    "maxRelationReached": "Mức độ quan hệ với quốc gia này đã đạt giá trị tối đa (100).",
+    "improve": "Cải thiện",
+    "giveGiftTitle": "Tặng Quà Hàng hóa",
+    "recipientCountry": "Quốc gia Nhận",
+    "sendCommodityAidPrefix": "Gửi viện trợ hàng hóa tới",
+    "every10kValue": "Mỗi mức tương đương",
+    "commodityValue": "Giá trị Hàng hóa",
+    "willIncrease": "sẽ tăng",
+    "relationLevel": "Mức độ Quan hệ",
+    "availableCommodityStock": "Lượng Hàng hóa Tồn kho Khả dụng",
+    "unit": "Đơn vị",
+    "unitLower": "đơn vị",
+    "selectCommodityProduct": "Chọn Sản phẩm Hàng hóa",
+    "commodityAmount": "Số lượng Hàng hóa (Đơn vị)",
+    "insufficientCommodityStock": "Lượng hàng hóa tồn kho của bạn không đủ",
+    "giveGift": "Tặng Quà",
+    "giveTroopsTitle": "Viện trợ Lực lượng Quân sự",
+    "ally": "Đồng minh",
+    "militaryPower": "Sức mạnh Quân sự",
+    "you": "Bạn",
+    "transferAid": "Chuyển Viện trợ",
+    "army": "Lục quân",
+    "navy": "Hải quân",
+    "airForce": "Không quân",
+    "totalUnitsToSend": "Tổng số đơn vị sẽ gửi",
+    "processing": "Đang xử lý...",
+    "resetAll": "Đặt lại Tất cả",
+    "stock": "Tồn kho",
+    "commodityGiftSummary": "Viện trợ hàng hóa cho {country} tăng quan hệ thêm 1 cấp mỗi khi giá trị hàng hóa đạt {threshold}.",
+    "estimatedDiplomaticValue": "Giá trị ngoại giao ước tính ({quantity} x {unitValue})",
+    "giftBelowThreshold": "Giá trị hàng hóa hiện tại ({value}) chưa đạt ngưỡng tối thiểu {threshold} để tăng quan hệ thêm 1 cấp.",
+    "globalEffectAllCountries": "Hiệu ứng toàn cầu tới tất cả quốc gia:",
+    "relationIncreasePerCountry": "+{levels} cấp quan hệ cho mỗi quốc gia",
+    "relationAmountRemainder": "Số tiền {amount} NEO mang lại +{levels} cấp (phần dư {remainder} NEO không được tính).",
+    "improveRelationSummary": "Viện trợ {amount} NEO cho {country} giúp tăng quan hệ thêm +1 cấp.",
+    "transferSuccessToast": "Đã chuyển thành công {units} đơn vị quân tới {country}. Quan hệ tăng +{bonus}.",
+    "yourStock": "Tồn kho của Bạn",
+    "currentAllyForces": "Lực lượng Hiện tại của Đồng minh",
+    "remainingAllySlots": "Sức chứa {infrastructure} còn lại của đồng minh",
+    "slotsRemaining": "Còn {count} chỗ trống",
+    "usedCapacity": "Đã sử dụng",
+    "decreaseUnits": "Giảm {count} đơn vị",
+    "increaseUnits": "Tăng {count} đơn vị",
+    "infrastructureFull": "Sức chứa {infrastructure} tại {country} đã đầy. Đồng minh cần xây thêm hạ tầng để tiếp nhận đơn vị mới.",
+    "relationTiers": {
+      "sangat_buruk": "Rất Tệ",
+      "buruk": "Tệ",
+      "netral": "Trung lập",
+      "baik": "Tốt",
+      "sangat_baik": "Rất Tốt"
+    }
+  },
+  "military": {
+    "attackInProgressTitle": "Cuộc Tấn công Vẫn Đang Diễn ra",
+    "attackInProgressPrefix": "Quốc gia của bạn đang tiến hành chiến dịch quân sự chống lại",
+    "attackInProgressMid": "Bạn không thể phát động cuộc tấn công thứ hai vào cùng một quốc gia trước khi chiến dịch này kết thúc.",
+    "attackInProgressSub": "Hãy đợi đến khi kết quả chiến tranh được xác định và chọn hành động để kết thúc chiến dịch đang diễn ra.",
+    "attackBlockedTitle": "Không thể Tiến hành Tấn công",
+    "selfAttackPrefix": "Mục tiêu",
+    "selfAttackSuffix": "chính là quốc gia của bạn. Một quốc gia không thể tự tấn công chính mình.",
+    "pactAttackPrefix": "Bạn không thể tấn công {country} vì Hiệp ước Không Xâm phạm vẫn đang có hiệu lực.",
+    "pactAttackMid": "vì quốc gia đó vẫn đang bị ràng buộc bởi",
+    "pactAttackSuffix": "với quốc gia của bạn.",
+    "pactAttackNote": "Hãy chấm dứt hiệp ước không xâm phạm trước thông qua menu Chi tiết Quốc gia trước khi phát động tấn công.",
+    "coupTitle": "Xác nhận Tiến hành Đảo chính",
+    "coupPromptPrefix": "Tiến hành đảo chính tại",
+    "coupPromptSuffix": "Đây là chiến dịch bí mật có rủi ro cao đối với sự ổn định của chính phủ.",
+    "coupConfirm": "Tiến hành",
+    "coupSuccessChance": "Cơ hội Thành công",
+    "coupFactorBase": "Cơ hội Cơ bản",
+    "coupFactorStability": "Bất ổn của Mục tiêu",
+    "coupFactorIntel": "Tình báo & Nghiên cứu",
+    "coupFactorMilitary": "Quân sự & Quốc phòng",
+    "coupFactorIdeology": "Yếu tố Ý thức hệ & Ngoại giao",
+    "coupRiskWarning": "* Nếu đảo chính thất bại, quan hệ ngoại giao sẽ xấu đi nghiêm trọng (-30) và mục tiêu sẽ thắt chặt phản gián.",
+    "attackMandateActiveTitle": "Mệnh lệnh Tấn công Đang Thực thi",
+    "attackMandatePrefix": "Bạn đã chỉ thị cho bộ tư lệnh quân sự",
+    "thisCountry": "quốc gia này",
+    "attackMandateSuffix": "triển khai chiến dịch quân sự. Chiến dịch hiện đang diễn ra trên thực địa.",
+    "estimatedArrival": "Thời gian dự kiến tới nơi / hoàn thành chiến dịch",
+    "attackMandateNote": "Quốc gia này không thể nhận mệnh lệnh tấn công mới cho đến khi chiến dịch quân sự đang diễn ra được hoàn tất hoặc rút lui.",
+    "insultTitle": "Xác nhận Lăng mạ",
+    "insultPromptPrefix": "Lăng mạ công chúng hoặc lãnh đạo",
+    "insultPromptSuffix": "Hành động ngoại giao khiêu khích này có thể làm xấu đi quan hệ quốc tế.",
+    "selectCountry": "Chọn Quốc gia",
+    "paymentAmount": "Số tiền Chi trả (NEO)",
+    "targetCity": "Thành phố Bị Tấn công",
+    "noCityData": "Không có dữ liệu thành phố cho quốc gia này",
+    "paymentChanceNote": "Cơ hội tăng theo mức chi trả. Mức tối thiểu hiệu quả: 20.000 NEO để đạt kết quả đáng kể.",
+    "suggest": "Đề xuất",
+    "requestAttackPromptPrefix": "Đề nghị",
+    "requestAttackPromptSuffix": "phát động cuộc tấn công vào mục tiêu bạn chọn. Hãy đặt số tiền bạn sẵn sàng trả cho đề nghị này.",
+    "requestAttackTitle": "Đề nghị Tấn công Quân sự",
+    "militaryDiplomacyTarget": "Ngoại giao Quân sự - Mục tiêu: {country}",
+    "requestAttackPrompt": "Đề nghị {country} phát động cuộc tấn công vào mục tiêu bạn chọn. Hãy đặt số tiền bạn sẵn sàng trả cho đề nghị này.",
+    "addOneThousand": "Thêm 1.000",
+    "insufficientPersonnel": "Nhân lực hiện có là {available}, nhưng chiến dịch cần {required} nhân lực.",
+    "icbmFailureTitle": "Phóng ICBM Thất bại",
+    "icbmLaunchTitle": "Đã Phóng Đòn Đánh Tên lửa ICBM",
+    "icbmCommandCenter": "Trung tâm Chỉ huy Chiến lược Hạt nhân",
+    "icbmFailureMessage": "Không thể phóng đòn tấn công. Hãy đảm bảo dữ liệu quốc gia tấn công và mục tiêu hợp lệ và khác nhau.",
+    "icbmLaunchMessage": "Một Tên lửa Đạn đạo Liên lục địa (ICBM) mang đầu đạn hạt nhân đã được phóng thành công hướng tới {country}. Toàn bộ 210 quốc gia áp đặt mức phạt quan hệ ngoại giao 5 điểm do việc sử dụng vũ khí hủy diệt hàng loạt này."
+  },
+  "building": {
+    "tabs": {
+      "satisfaction": "Mức độ Hài lòng",
+      "doctrine": "Học thuyết & Độ mở",
+      "electricity": "Thống kê Điện lực",
+      "tax": "Thuế",
+      "prices": "Giá Nhu yếu phẩm",
+      "economy": "Chính sách & Hệ thống Kinh tế",
+      "subsidy": "Trợ cấp",
+      "construction": "Xây dựng",
+      "ariaLabel": "Danh mục chi tiết quốc gia"
+    },
+    "countryFallback": "Quốc gia",
+    "subtabs": {
+      "militaryFacilities": "Cơ sở & Quân sự",
+      "foodProduction": "Sản xuất Lương thực",
+      "housing": "Nhà ở"
+    },
+    "hargaBarang": {
+      "title": "Giá Nhu yếu phẩm & Khả năng Chi trả của Người dân",
+      "desc": "Theo dõi chỉ số giá các nhu cầu thiết yếu của người dân trên thị trường nội địa",
+      "foodSubsidyActive": "Trợ cấp Lương thực Đang bật (+5 Điểm)",
+      "average": "Trung bình:",
+      "avgMarketPrice": "Giá Thị trường Trung bình",
+      "basedOnCommodities": "Dựa trên {count} mặt hàng lương thực thiết yếu",
+      "affordabilityStatus": "Trạng thái Khả năng Chi trả",
+      "consumerPurchasingPower": "Sức mua của người tiêu dùng",
+      "priceSatisfactionIndex": "Chỉ số Hài lòng về Giá",
+      "statusVeryAffordable": "Rất Phải chăng",
+      "statusModerate": "Trung bình / Đủ dùng",
+      "statusHighInflation": "Lạm phát Cao",
+      "statusCheap": "Rẻ",
+      "statusFair": "Hợp lý",
+      "statusExpensive": "Cao",
+      "statusLabel": "Trạng thái:",
+      "commodities": {
+        "harga_beras": "Gạo",
+        "harga_daging_sapi": "Thịt bò",
+        "harga_ayam": "Thịt gà",
+        "harga_minyak_goreng": "Dầu ăn",
+        "harga_gula": "Đường cát",
+        "harga_telur": "Trứng gà",
+        "harga_listrik": "Giá điện",
+        "harga_air": "Giá nước sạch"
+      }
+    },
+    "subsidi": {
+      "title": "Chính sách Trợ cấp của Chính phủ",
+      "desc": "Lưới an sinh xã hội, can thiệp giá nhu yếu phẩm, năng lượng và hỗ trợ người dân",
+      "totalBudgetBurden": "Tổng Gánh nặng Ngân sách Quốc gia:",
+      "activePrograms": "Chương trình Đang bật",
+      "open": "Mở",
+      "subsidiesActive": "{count} chương trình trợ cấp đang hoạt động bảo vệ sức mua",
+      "dailyBudgetCost": "Gánh nặng Ngân khố Hằng ngày",
+      "dailyBudgetExpense": "Chi tiêu ngân khố từ Ngân sách Quốc gia mỗi ngày",
+      "publicSatisfactionBonus": "Điểm Hài lòng Cộng thêm",
+      "positiveImpact": "Tác động tích cực đến sự ủng hộ của công chúng",
+      "searchPlaceholder": "Tìm chương trình trợ cấp...",
+      "all": "Tất cả",
+      "active": "Đang bật",
+      "inactive": "Không hoạt động",
+      "costAllocation": "Phân bổ Chi phí:",
+      "perDay": "NEO/ngày",
+      "points": "Điểm"
+    },
+    "sistemEkonomi": {
+      "title": "Hệ thống Kinh tế & Phổ Chính sách",
+      "desc": "Sự cân bằng giữa can thiệp nhà nước đối với thị trường tự do và các chính sách cơ cấu",
+      "spectrumPosition": "Vị trí trên Phổ:",
+      "categoryCentralized": "Tập trung",
+      "categoryFreeMarket": "Thị trường Tự do",
+      "categoryMixed": "Hỗn hợp",
+      "labelCommand": "Chỉ huy",
+      "labelMixed": "Hỗn hợp",
+      "labelFreeMarket": "Thị trường Tự do",
+      "economicGrowth": "Tăng trưởng Kinh tế",
+      "inflation": "Lạm phát",
+      "workerSatisfaction": "Mức độ Hài lòng của Lao động",
+      "investorSatisfaction": "Mức độ Hài lòng của Nhà đầu tư",
+      "structuralPoliciesTitle": "Chính sách Cơ cấu Kinh tế (7 Chính sách)",
+      "nationalizationTitle": "Mức độ Kiểm soát & Quốc hữu hóa Lĩnh vực Chiến lược",
+      "stateShare": "Nhà nước: {percent}%"
+    },
+    "pajak": {
+      "title": "Cơ cấu Chính sách Thuế Tài khóa",
+      "desc": "Mức thu ngân khố cho Ngân sách Quốc gia từ 5 công cụ thuế nội địa",
+      "totalRevenue": "Tổng Nguồn thu:",
+      "perDaySuffix": "NEO / ngày",
+      "avgTaxRate": "Thuế suất Trung bình",
+      "fiscalBurden5Sectors": "Gánh nặng tài khóa kết hợp của 5 lĩnh vực",
+      "estDailyCash": "Ngân khố Hằng ngày Ước tính",
+      "nationalBudgetIncome": "Khoản thu ngân khố của Ngân sách Quốc gia",
+      "taxSatisfactionIndex": "Chỉ số Hài lòng về Thuế",
+      "rateRangeLimit": "Giới hạn khoảng thuế suất: {min}% - {max}% (Chuẩn {base}%)",
+      "estimatedRevenue": "Thu nhập Ước tính:",
+      "taxes": {
+        "income_tax": "Thuế Thu nhập",
+        "corporate_tax": "Thuế Doanh nghiệp / Tập đoàn",
+        "vat": "Thuế Giá trị gia tăng (VAT)",
+        "cigarette_tax": "Thuế Thuốc lá & Hàng Xa xỉ",
+        "environment_tax": "Thuế Carbon & Môi trường"
+      }
+    },
+    "doktrin": {
+      "badge": "Học thuyết & Độ mở Quốc gia",
+      "regimes": {
+        "autarki": {
+          "label": "Quốc gia Biệt lập Hoàn toàn (Tự cung Tự cấp)",
+          "badge": "Độc tài Tự cấp",
+          "desc": "Nhà nước cắt đứt quan hệ với thế giới bên ngoài, kiểm soát chặt chẽ báo chí, tôn giáo, biểu tình, internet và thương mại."
+        },
+        "proteksionis": {
+          "label": "Quốc gia Bảo hộ & Hạn chế",
+          "badge": "Bảo hộ Hạn chế",
+          "desc": "Chính phủ hạn chế dòng người nhập cư, kiểm duyệt truyền thông công chúng và siết chặt giấy phép biểu tình cũng như hội đoàn."
+        },
+        "moderat": {
+          "label": "Quốc gia Ôn hòa & Hỗn hợp",
+          "badge": "Ôn hòa Hỗn hợp",
+          "desc": "Cân bằng giữa tự do dân sự, trật tự pháp luật công cộng và độ mở kinh tế trong quan hệ quốc tế."
+        },
+        "terbuka": {
+          "label": "Quốc gia Cởi mở & Dân chủ",
+          "badge": "Dân chủ Cởi mở",
+          "desc": "Tự do báo chí & tôn giáo được bảo đảm, biên giới thông thoáng, internet tự do và minh bạch chính phủ cao."
+        },
+        "globalis": {
+          "label": "Quốc gia Toàn cầu hóa & Mở cửa Hoàn toàn",
+          "badge": "Toàn cầu Tự do Hoàn toàn",
+          "desc": "Bảo đảm toàn diện tự do báo chí, biên giới tự do, internet mở hoàn toàn và hội nhập sâu rộng vào thị trường toàn cầu."
+        }
+      },
+      "indexTitle": "Chỉ số Độ mở",
+      "categories": {
+        "all": "Tất cả Chỉ số (9)",
+        "civil": "Tự do Dân sự & Nhân quyền (4)",
+        "media": "Truyền thông & Thông tin (2)",
+        "global": "Biên giới & Địa chính trị (3)"
+      },
+      "categoryTags": {
+        "civil": "Dân sự & Nhân quyền",
+        "media": "Truyền thông & Kỹ thuật số",
+        "global": "Địa chính trị & Biên giới"
+      },
+      "regulationStatus": "Trạng thái Quy định",
+      "statusOpenFree": "Cởi mở & Tự do",
+      "statusModerate": "Ôn hòa Cân bằng",
+      "statusRestricted": "Bị Hạn chế bởi Quy định",
+      "indicators": {
+        "speechScore": {
+          "name": "Tự do Ngôn luận & Biểu đạt",
+          "desc": "Mức độ bảo vệ pháp lý đối với quyền phê bình, tự do phát ngôn và bày tỏ quan điểm công khai",
+          "lowLabel": "Kiểm duyệt Khắc nghiệt (Độc tài)",
+          "highLabel": "Tự do Hoàn toàn (Dân chủ)"
+        },
+        "religionScore": {
+          "name": "Khoan dung & Tự do Tôn giáo",
+          "desc": "Bảo đảm quyền tự do thờ tự, bình đẳng quyền lợi cho tín đồ các tôn giáo và tín ngưỡng thiểu số",
+          "lowLabel": "Bắt buộc Một Tôn giáo Duy nhất",
+          "highLabel": "Đa nguyên & Thế tục Cởi mở"
+        },
+        "demoScore": {
+          "name": "Quyền Biểu tình & Lập hội",
+          "desc": "Cho phép biểu tình ôn hòa, thành lập công đoàn và các tổ chức xã hội",
+          "lowLabel": "Cấm Hoàn toàn",
+          "highLabel": "Được Hiến pháp Bảo vệ"
+        },
+        "transparencyScore": {
+          "name": "Minh bạch & Trách nhiệm Giải trình Công",
+          "desc": "Công khai ngân sách chi tiêu nhà nước, văn bản chính sách công và kiểm toán tài sản quan chức",
+          "lowLabel": "Bí mật Nhà nước Tuyệt đối",
+          "highLabel": "Dữ liệu Chính phủ Mở"
+        },
+        "mediaScore": {
+          "name": "Tự do Báo chí & Phát thanh Truyền hình",
+          "desc": "Sự độc lập của nhà báo, đài truyền hình và báo in độc lập không bị kiểm duyệt đơn phương",
+          "lowLabel": "Truyền thông Độc quyền Nhà nước",
+          "highLabel": "Báo chí Độc lập Tự do"
+        },
+        "internetScore": {
+          "name": "Độ mở Internet & Kỹ thuật số",
+          "desc": "Truy cập mạng internet không bị chặn tùy tiện và tự do sử dụng các nền tảng số",
+          "lowLabel": "Mạng Nội bộ Đóng (Tường lửa)",
+          "highLabel": "Internet Trung lập & Mở"
+        },
+        "borderScore": {
+          "name": "Chính sách Nhập cư & Biên giới",
+          "desc": "Mức độ thuận lợi cho công dân nước ngoài, khách du lịch quốc tế nhập cảnh và cấp thị thực",
+          "lowLabel": "Biên giới Đóng chặt Nghiêm ngặt",
+          "highLabel": "Miễn Thị thực Toàn cầu"
+        },
+        "tradeScore": {
+          "name": "Độ mở Thương mại Đối ngoại",
+          "desc": "Thuế nhập khẩu thấp, xuất khẩu hàng hóa thuận lợi và môi trường đầu tư cho doanh nghiệp toàn cầu",
+          "lowLabel": "Chủ nghĩa Bảo hộ Tự cấp",
+          "highLabel": "Thị trường Tự do Đa phương"
+        },
+        "diplomacyScore": {
+          "name": "Ngoại giao & Hợp tác Quốc tế",
+          "desc": "Tham gia tích cực vào các tổ chức quốc tế, hiệp ước hòa bình và điều ước toàn cầu",
+          "lowLabel": "Biệt lập Tự chủ",
+          "highLabel": "Hội nhập Toàn cầu Tích cực"
+        }
+      }
+    },
+    "hunian": {
+      "badge": "Lĩnh vực Nhà ở & Hạ tầng Khu dân cư",
+      "title": "Nhà ở & Khu dân cư Quốc gia",
+      "desc": "Theo dõi nguồn cung nhà ở trợ giá, tòa nhà chung cư cao tầng và khu biệt thự nhằm đáp ứng nhu cầu chỗ ở cho toàn bộ dân số quốc gia.",
+      "housingCapacity": "Sức chứa Hiện có",
+      "people": "Người",
+      "unit": "Đơn vị",
+      "perUnit": "Người/Đơn vị",
+      "surplus": "Thặng dư +{count} Người",
+      "deficit": "Thiếu hụt {count} Người",
+      "searchPlaceholder": "Tìm loại hình nhà ở...",
+      "all": "Tất cả Nhà ở",
+      "portion": "{percent}% Tỉ trọng",
+      "buildingCount": "Số lượng Công trình",
+      "capacityPerUnit": "Sức chứa / Đơn vị",
+      "totalCapacity": "Tổng Sức chứa",
+      "availabilityStatus": "Trạng thái Khả dụng",
+      "statusActive": "Sẵn sàng Hoạt động",
+      "statusUnbuilt": "Chưa Xây dựng",
+      "items": {
+        "rumah_subsidi": {
+          "label": "Nhà ở Trợ giá",
+          "categoryLabel": "Nhà ở Giá phải chăng",
+          "desc": "Nhà ở mặt đất được trợ giá dành cho người dân thu nhập thấp",
+          "detailDesc": "Được chính phủ cung cấp kèm ưu đãi giá và trợ cấp lãi suất để mọi gia đình đều có chỗ ở đạt chuẩn."
+        },
+        "apartemen": {
+          "label": "Chung cư Cao tầng",
+          "categoryLabel": "Nhà ở Cao tầng",
+          "desc": "Tổ hợp nhà ở cao tầng tích hợp trong không gian đô thị đông đúc",
+          "detailDesc": "Xây dựng các tòa tháp chung cư nhiều tầng nhằm tối ưu hiệu quả sử dụng đất đô thị và đáp ứng dân số lớn."
+        },
+        "mansion": {
+          "label": "Biệt thự & Khu Dân cư Cao cấp",
+          "categoryLabel": "Nhà ở Cao cấp",
+          "desc": "Khu dân cư biệt lập dành cho tầng lớp trung lưu trở lên",
+          "detailDesc": "Nhà ở khuôn viên rộng rãi với sân vườn riêng và tiện ích cao cấp dành cho phân khúc kinh tế thượng lưu."
+        }
+      }
+    },
+    "kelistrikan": {
+      "title": "Thống kê Lưới điện Quốc gia",
+      "desc": "Sự cân bằng giữa công suất phát điện và phụ tải tiêu thụ của các lĩnh vực quốc gia",
+      "production": "Sản xuất:",
+      "load": "Phụ tải:",
+      "totalSupply": "Tổng Nguồn cung Phát điện",
+      "plantVarietyCount": "Từ {count} loại nhà máy phát điện",
+      "estimatedConsumption": "Tiêu thụ Ước tính",
+      "viewDetails": "Xem Chi tiết",
+      "estimatedConsumptionDescription": "Tổng phụ tải từ lĩnh vực dân sự, công nghiệp, nhà ở và quân sự",
+      "satisfactionTitle": "Chỉ số Hài lòng của Người dân (Ngành Điện)",
+      "satisfactionDesc": "Khả năng cung ứng điện cho cơ sở công cộng, khu dân cư và các dây chuyền công nghiệp quốc gia",
+      "activeUnits": "{count} Tổ máy Hoạt động",
+      "operatingAtCapacity": "Nhà máy vận hành đúng công suất lắp đặt",
+      "totalNationalLoad": "Tổng Phụ tải Tiêu thụ",
+      "servedPopulation": "Dân số được phục vụ: ~{population} Triệu Người",
+      "electricityBalance": "Cân bằng Công suất Điện",
+      "surplusCapacity": "Dự phòng Công suất An toàn",
+      "deficitRisk": "Thiếu hụt / Nguy cơ Mất điện",
+      "surplusNote": "Nguồn điện dự phòng đáp ứng đủ nhu cầu",
+      "deficitNote": "Nhu cầu vượt quá công suất cung ứng của nhà máy điện",
+      "electricitySatisfaction": "Mức độ Hài lòng về Điện",
+      "publicAccessLevel": "Mức độ ổn định nguồn điện và tiếp cận công cộng",
+      "consumptionBreakdown": "Chi tiết Phụ tải Tiêu thụ theo Lĩnh vực Quốc gia",
+      "sectorHousing": "Lĩnh vực Nhà ở / Khu dân cư",
+      "sectorHousingDesc": "Nhà ở trợ giá, chung cư, biệt thự",
+      "sectorPublic": "Công trình Công cộng & Dịch vụ Công",
+      "sectorPublicDesc": "Trường học, bệnh viện, cơ quan, giải trí",
+      "sectorProduction": "Nhà máy & Trung tâm Sản xuất",
+      "sectorProductionDesc": "Nhà máy chế tạo, hầm mỏ, chế biến",
+      "sectorMilitary": "Hạ tầng & Căn cứ Quân sự",
+      "sectorMilitaryDesc": "Doanh trại, nhà chứa máy bay, căn cứ hải quân & không quân",
+      "detailLoadAnalysis": "Phân tích Chi tiết Phụ tải Tiêu thụ",
+      "activePowerPlants": "Nhà máy Điện Đang hoạt động ({count} Cơ sở)",
+      "unitProductionLabel": "{prod} MW / đơn vị",
+      "unitsActiveCount": "{count} Đơn vị Hoạt động",
+      "fuelShortageWarning": "Thiếu hụt nhiên liệu"
+    },
+    "spektrumKepuasan": {
+      "title": "Phổ Mức độ Hài lòng của Người dân",
+      "desc": "Chỉ số đồng thuận chung của công chúng và mức độ hài lòng trên toàn bộ các lĩnh vực thiết yếu quốc gia",
+      "socialStatus": "Trạng thái Xã hội:",
+      "statusVeryStable": "Rất Ổn định",
+      "statusStable": "Khá Ổn định",
+      "statusCritical": "Nguy cấp / Bất ổn",
+      "publicApproval": "Sự Ủng hộ Chung của Người dân",
+      "publicApprovalDesc": "Tổng hợp tâm lý công chúng đối với hiệu quả lãnh đạo và dịch vụ của nhà nước",
+      "stable": "Ổn định",
+      "highestSector": "Lĩnh vực Cao nhất",
+      "lowestSector": "Cần Cải thiện",
+      "mainSectors": "Lĩnh vực Chính",
+      "spectrumLegend": "Phổ Mức độ Hài lòng:",
+      "severity": {
+        "critical": "Nguy cấp",
+        "high": "Cao",
+        "medium": "Trung bình"
+      },
+      "alertReasons": {
+        "taxBurden": "Gánh nặng thuế suất quá cao đối với người dân và doanh nghiệp (điểm {score}%).",
+        "foodPrice": "Giá nhu yếu phẩm vượt quá khả năng chi trả (điểm {score}%).",
+        "foodScore": "Điểm sản xuất lương thực sụt giảm (điểm {score}%).",
+        "electricityScore": "Công suất phát điện không đáp ứng đủ phụ tải tiêu thụ (điểm {score}%).",
+        "housingCapacity": "Sức chứa nhà ở không đủ đáp ứng toàn bộ dân số (điểm {score}%).",
+        "publicFacilities": "Cơ sở công cộng chưa đáp ứng đủ nhu cầu của người dân (điểm {score}%).",
+        "opennessIndex": "Chỉ số học thuyết và độ mở thấp (điểm {score}%).",
+        "economicPolicy": "Chính sách kinh tế mất cân đối theo đánh giá của người dân (điểm {score}%).",
+        "subsidyAllocation": "Phân bổ trợ cấp chưa đủ để bảo vệ đời sống người dân (điểm {score}%).",
+        "powerProductionVsDemand": "Sản lượng {production} MW so với tiêu thụ {consumption} MW ({ratio}%, ngưỡng an toàn {threshold}%).",
+        "fuelShortage": "Nhiên liệu nhà máy điện bị thiếu hụt: {materials}",
+        "foodResourceMismatch": "Sản xuất không khớp với cờ tài nguyên: {items}",
+        "foodBelowSafetyThreshold": "Lương thực dưới ngưỡng an toàn {threshold}%: {items}",
+        "constructionMaterialShortage": "Thiếu vật liệu {materials} để xây dựng {building}.",
+        "subsidyBudgetDeficit": "Ngân sách quốc gia thâm hụt ({budget}), tổng gánh nặng trợ cấp quá cao ({subsidyCost} M/ngày)",
+        "legacy": "Chi tiết cảnh báo này đến từ dữ liệu cũ và chưa có nội dung bản dịch."
+      },
+      "grades": {
+        "veryPoor": "Rất Kém",
+        "poor": "Kém",
+        "neutral": "Trung bình",
+        "good": "Tốt",
+        "veryGood": "Rất Tốt"
+      },
+      "sectors": {
+        "pajak": {
+          "name": "THUẾ",
+          "desc": "Mức độ hợp lý của gánh nặng thuế tài khóa đối với người dân và doanh nghiệp"
+        },
+        "harga": {
+          "name": "GIÁ NHU YẾU PHẨM",
+          "desc": "Sự ổn định và khả năng chi trả của 8 mặt hàng lương thực thiết yếu hằng ngày"
+        },
+        "pangan": {
+          "name": "SẢN XUẤT LƯƠNG THỰC",
+          "desc": "Mức độ đáp ứng của sản lượng nông nghiệp, chăn nuôi, thủy sản và thực phẩm chế biến"
+        },
+        "listrik": {
+          "name": "SẢN XUẤT ĐIỆN",
+          "desc": "Độ tin cậy của công suất phát điện trước phụ tải tiêu thụ đỉnh"
+        },
+        "hunian": {
+          "name": "NHÀ Ở & KHU DÂN CƯ",
+          "desc": "Nguồn cung nhà ở trợ giá, chung cư và khu dân cư cho toàn bộ công dân"
+        },
+        "layananPublik": {
+          "name": "DỊCH VỤ CÔNG & CÔNG TRÌNH CÔNG CỘNG",
+          "desc": "Khả năng tiếp cận các cơ sở giáo dục, y tế, tư pháp và giải trí công cộng"
+        },
+        "keterbukaan": {
+          "name": "HỌC THUYẾT & ĐỘ MỞ",
+          "desc": "Tự do biểu đạt, báo chí, khoan dung tôn giáo và minh bạch chính phủ"
+        },
+        "sistem_ekonomi": {
+          "name": "CHÍNH SÁCH & HỆ THỐNG KINH TẾ",
+          "desc": "Sự cân bằng giữa điều tiết thị trường tự do, bảo vệ lao động và đầu tư"
+        },
+        "subsidi": {
+          "name": "PHÂN BỔ & CHÍNH SÁCH TRỢ CẤP",
+          "desc": "Phạm vi bảo trợ xã hội, hỗ trợ lương thực, giá năng lượng và lưới an sinh"
+        }
+      }
+    },
+    "produksiPangan": {
+      "badge": "Ngành Lương thực Quốc gia Tích hợp",
+      "title": "Năng lực Sản xuất Lương thực",
+      "desc": "Theo dõi sản lượng hàng hóa nông nghiệp, trung tâm chăn nuôi, đánh bắt và nuôi trồng thủy sản cũng như công nghiệp chế biến lương thực quốc gia.",
+      "totalCapacity": "Tổng Công suất Lắp đặt",
+      "unitFacility": "Đơn vị / Cơ sở",
+      "facilitiesActive": "Cơ sở đang hoạt động",
+      "allSubsectors": "Tất cả Phân ngành ({count})",
+      "searchPlaceholder": "Tìm mặt hàng lương thực...",
+      "activeFacilitiesCount": "{count} Cơ sở Hoạt động",
+      "totalProductionUnits": "Tổng {count} đơn vị cơ sở sản xuất lương thực",
+      "statusActive": "Đang hoạt động",
+      "statusUnbuilt": "Chưa Xây dựng",
+      "unit": "đơn vị",
+      "unitSuffixes": {
+        "livestock": "trang trại",
+        "field": "cánh đồng",
+        "farm": "vườn",
+        "fleet": "đội tàu",
+        "pond": "ao nuôi",
+        "factory": "nhà máy"
+      },
+      "subcategories": {
+        "peternakan": {
+          "title": "Chăn nuôi",
+          "desc": "Trung tâm nhân giống gia súc nhai lại và gia cầm quốc gia"
+        },
+        "agrikultur": {
+          "title": "Nông nghiệp",
+          "desc": "Đất trồng cây lương thực chính, hoa màu và cây công nghiệp"
+        },
+        "perikanan": {
+          "title": "Thủy sản",
+          "desc": "Trung tâm nuôi trồng thủy sản nước mặn & nước ngọt"
+        },
+        "olahan_pangan": {
+          "title": "Thực phẩm Chế biến",
+          "desc": "Nhà máy chế biến nguyên liệu thực phẩm thô thành nhu yếu phẩm sẵn sàng tiêu dùng"
+        }
+      }
+    },
+    "pembangunanSipilMiliter": {
+      "tabCivil": "Cơ sở Dân sự",
+      "categoryTitle": "Danh mục Lĩnh vực",
+      "tabMilitary": "Quân sự & Hạ tầng",
+      "searchPlaceholder": "Tìm hạng mục xây dựng...",
+      "civilianCategories": "Danh mục Dân sự",
+      "activeFleetUnits": "Đơn vị Lực lượng Hoạt động ({count} Loại Đơn vị)",
+      "militaryInfraBases": "Hạ tầng Quân sự & Căn cứ ({count} Cơ sở)",
+      "basesSuffix": "Căn cứ",
+      "underConstruction": "Đang xây dựng · hoàn thành {date}",
+      "underConstructionDays": "· {days} ngày",
+      "inProduction": "Đang chế tạo · hoàn thành {date}",
+      "inProductionCount": "+{count} đang chế tạo",
+      "inConstructionCount": "+{count} đang xây dựng",
+      "infantryCapacity": "Binh sĩ / Sức chứa",
+      "infantryUnitLabel": "Binh sĩ / Sức chứa",
+      "unit": "đơn vị",
+      "catalog": {
+        "civilCategories": {
+          "kelistrikan_infra": {
+            "title": "Điện lực (Nhà máy Phát điện)",
+            "description": "Hạ tầng lưới nhà máy phát điện quốc gia"
+          },
+          "mineral_energi": {
+            "title": "Khoáng sản & Năng lượng",
+            "description": "Khai thác mỏ, khoan thăm dò và khai khoáng năng lượng chiến lược"
+          },
+          "manufaktur": {
+            "title": "Chế tạo",
+            "description": "Nhà máy luyện sắt, bán dẫn, máy móc và vật liệu cơ bản"
+          },
+          "peternakan": {
+            "title": "Chăn nuôi",
+            "description": "Trung tâm nhân giống gia súc nhai lại và gia cầm quốc gia"
+          },
+          "agrikultur": {
+            "title": "Nông nghiệp",
+            "description": "Đồn điền lương thực, cây trồng làm vườn và nông sản công nghiệp"
+          },
+          "perikanan": {
+            "title": "Thủy sản",
+            "description": "Trung tâm nuôi trồng và đánh bắt nguồn lợi biển & nước ngọt"
+          },
+          "olahan_pangan": {
+            "title": "Thực phẩm Chế biến",
+            "description": "Nhà máy chế biến nguyên liệu thực phẩm thô thành hàng hóa chế biến sẵn"
+          },
+          "infrastruktur": {
+            "title": "Hạ tầng",
+            "description": "Mạng lưới giao thông đại chúng, hậu cần đường bộ, đường biển và đường không (8 Loại Cơ sở)"
+          },
+          "pendidikan": {
+            "title": "Giáo dục",
+            "description": "Hệ thống cơ sở giáo dục phân cấp và trung tâm nghiên cứu đổi mới (10 Loại Cơ sở)"
+          },
+          "kesehatan": {
+            "title": "Y tế",
+            "description": "Trung tâm dịch vụ y tế và cơ sở chẩn đoán sức khỏe (3 Loại Cơ sở)"
+          },
+          "penegakan_hukum": {
+            "title": "Thực thi Pháp luật",
+            "description": "Hệ thống tòa án, cảnh sát và bảo vệ pháp luật (5 Loại Cơ sở)"
+          },
+          "olahraga_hiburan": {
+            "title": "Thể thao & Giải trí",
+            "description": "Đấu trường thi đấu, khu vui chơi giải trí và cơ sở văn hóa nghệ thuật (10 Loại Cơ sở)"
+          },
+          "komersial": {
+            "title": "Thương mại",
+            "description": "Trung tâm thương mại bán lẻ tích hợp và dịch vụ khách sạn (3 Loại Cơ sở)"
+          },
+          "perumahan": {
+            "title": "Nhà ở",
+            "description": "Khu dân cư, chung cư cao tầng và nhà ở cao cấp"
+          }
+        },
+        "civilItems": {
+          "pembangkit_listrik_tenaga_nuklir": {
+            "label": "Nhà máy Điện Hạt nhân",
+            "unitSuffix": "đơn vị"
+          },
+          "pembangkit_listrik_tenaga_air": {
+            "label": "Nhà máy Thủy điện",
+            "unitSuffix": "đơn vị"
+          },
+          "pembangkit_listrik_tenaga_surya": {
+            "label": "Nhà máy Điện Mặt trời",
+            "unitSuffix": "đơn vị"
+          },
+          "pembangkit_listrik_tenaga_uap": {
+            "label": "Nhà máy Nhiệt điện Hơi nước",
+            "unitSuffix": "đơn vị"
+          },
+          "pembangkit_listrik_tenaga_gas": {
+            "label": "Nhà máy Điện Tua-bin Khí",
+            "unitSuffix": "đơn vị"
+          },
+          "pembangkit_listrik_tenaga_angin": {
+            "label": "Nhà máy Điện Gió",
+            "unitSuffix": "đơn vị"
+          },
+          "pembangkit_listrik_tenaga_panas_bumi": {
+            "label": "Nhà máy Điện Địa nhiệt",
+            "unitSuffix": "đơn vị"
+          },
+          "pembangkit_listrik_tenaga_hidrogen": {
+            "label": "Nhà máy Điện Hydro",
+            "unitSuffix": "đơn vị"
+          },
+          "pembangkit_listrik_tenaga_gelombang_laut": {
+            "label": "Nhà máy Điện Sóng biển",
+            "unitSuffix": "đơn vị"
+          },
+          "pembangkit_listrik_tenaga_fusi_nuklir": {
+            "label": "Nhà máy Điện Nhiệt hạch",
+            "unitSuffix": "đơn vị"
+          },
+          "emas": {
+            "label": "Mỏ Vàng",
+            "unitSuffix": "đơn vị"
+          },
+          "uranium": {
+            "label": "Mỏ Uranium",
+            "unitSuffix": "đơn vị"
+          },
+          "batu_bara": {
+            "label": "Mỏ Than đá",
+            "unitSuffix": "đơn vị"
+          },
+          "minyak_bumi": {
+            "label": "Nhà máy Lọc Dầu mỏ",
+            "unitSuffix": "đơn vị"
+          },
+          "gas_alam": {
+            "label": "Nhà máy Chế biến Khí đốt Tự nhiên",
+            "unitSuffix": "đơn vị"
+          },
+          "garam": {
+            "label": "Mỏ Muối",
+            "unitSuffix": "đơn vị"
+          },
+          "litium": {
+            "label": "Mỏ Lithium",
+            "unitSuffix": "đơn vị"
+          },
+          "logam_tanah_jarang": {
+            "label": "Đất hiếm",
+            "unitSuffix": "đơn vị"
+          },
+          "bijih_besi": {
+            "label": "Mỏ Quặng Sắt",
+            "unitSuffix": "đơn vị"
+          },
+          "pabrik_semikonduktor": {
+            "label": "Nhà máy Chất bán dẫn",
+            "unitSuffix": "đơn vị"
+          },
+          "pabrik_mesin": {
+            "label": "Nhà máy Chế tạo Máy móc",
+            "unitSuffix": "đơn vị"
+          },
+          "pabrik_besi": {
+            "label": "Nhà máy Thép / Sắt",
+            "unitSuffix": "đơn vị"
+          },
+          "semen_beton": {
+            "label": "Nhà máy Xi măng & Bê tông",
+            "unitSuffix": "đơn vị"
+          },
+          "kayu": {
+            "label": "Công nghiệp Gỗ",
+            "unitSuffix": "đơn vị"
+          },
+          "ayam_unggas": {
+            "label": "Trang trại Chăn nuôi Gia cầm",
+            "unitSuffix": "đơn vị"
+          },
+          "sapi_perah": {
+            "label": "Trang trại Bò sữa",
+            "unitSuffix": "đơn vị"
+          },
+          "sapi_potong": {
+            "label": "Trang trại Bò thịt",
+            "unitSuffix": "đơn vị"
+          },
+          "domba_kambing": {
+            "label": "Trang trại Cừu & Dê",
+            "unitSuffix": "đơn vị"
+          },
+          "padi": {
+            "label": "Cánh đồng Lúa",
+            "unitSuffix": "đơn vị"
+          },
+          "gandum": {
+            "label": "Cánh đồng Lúa mì",
+            "unitSuffix": "đơn vị"
+          },
+          "jagung": {
+            "label": "Cánh đồng Ngô",
+            "unitSuffix": "đơn vị"
+          },
+          "sayur": {
+            "label": "Vườn Rau xanh",
+            "unitSuffix": "đơn vị"
+          },
+          "umbi": {
+            "label": "Vườn Cây lấy củ",
+            "unitSuffix": "đơn vị"
+          },
+          "kedelai": {
+            "label": "Cánh đồng Đậu nành",
+            "unitSuffix": "đơn vị"
+          },
+          "kelapa_sawit": {
+            "label": "Đồn điền Cọ dầu",
+            "unitSuffix": "đơn vị"
+          },
+          "kopi": {
+            "label": "Đồn điền Cà phê",
+            "unitSuffix": "đơn vị"
+          },
+          "teh": {
+            "label": "Đồn điền Chè",
+            "unitSuffix": "đơn vị"
+          },
+          "kakao": {
+            "label": "Đồn điền Ca cao",
+            "unitSuffix": "đơn vị"
+          },
+          "tebu": {
+            "label": "Đồn điền Mía",
+            "unitSuffix": "đơn vị"
+          },
+          "karet": {
+            "label": "Đồn điền Cao su",
+            "unitSuffix": "đơn vị"
+          },
+          "ikan": {
+            "label": "Đội tàu Đánh bắt Hải sản",
+            "unitSuffix": "đơn vị"
+          },
+          "udang": {
+            "label": "Đầm Nuôi Tôm",
+            "unitSuffix": "đơn vị"
+          },
+          "mutiara": {
+            "label": "Nuôi cấy Ngọc trai",
+            "unitSuffix": "đơn vị"
+          },
+          "beras": {
+            "label": "Nhà máy Xay xát Gạo",
+            "unitSuffix": "đơn vị"
+          },
+          "gula": {
+            "label": "Nhà máy Đường",
+            "unitSuffix": "đơn vị"
+          },
+          "roti": {
+            "label": "Nhà máy Bánh mì",
+            "unitSuffix": "đơn vị"
+          },
+          "mie_instan": {
+            "label": "Nhà máy Mì Ăn liền",
+            "unitSuffix": "đơn vị"
+          },
+          "minyak_goreng": {
+            "label": "Nhà máy Dầu ăn",
+            "unitSuffix": "đơn vị"
+          },
+          "susu": {
+            "label": "Nhà máy Chế biến Sữa",
+            "unitSuffix": "đơn vị"
+          },
+          "pengolahan_daging": {
+            "label": "Nhà máy Chế biến Thịt",
+            "unitSuffix": "đơn vị"
+          },
+          "air_mineral": {
+            "label": "Nhà máy Nước khoáng",
+            "unitSuffix": "đơn vị"
+          },
+          "jalur_sepeda": {
+            "label": "Làn đường Xe đạp",
+            "unitSuffix": "cơ sở"
+          },
+          "jalan_raya": {
+            "label": "Quốc lộ",
+            "unitSuffix": "cơ sở"
+          },
+          "terminal_bus": {
+            "label": "Bến xe Buýt",
+            "unitSuffix": "cơ sở"
+          },
+          "stasiun_kereta_api": {
+            "label": "Nhà ga Đường sắt",
+            "unitSuffix": "cơ sở"
+          },
+          "kereta_bawah_tanah": {
+            "label": "Tàu điện ngầm (MRT)",
+            "unitSuffix": "cơ sở"
+          },
+          "pelabuhan": {
+            "label": "Cảng Quốc tế",
+            "unitSuffix": "cơ sở"
+          },
+          "bandara": {
+            "label": "Sân bay Quốc tế",
+            "unitSuffix": "cơ sở"
+          },
+          "helipad": {
+            "label": "Bãi đáp Trực thăng Chiến thuật",
+            "unitSuffix": "cơ sở"
+          },
+          "prasekolah": {
+            "label": "Mầm non / Mẫu giáo",
+            "unitSuffix": "tòa nhà"
+          },
+          "dasar": {
+            "label": "Trường Tiểu học",
+            "unitSuffix": "tòa nhà"
+          },
+          "menengah": {
+            "label": "Trường Trung học Cơ sở",
+            "unitSuffix": "tòa nhà"
+          },
+          "lanjutan": {
+            "label": "Trường Trung học Phổ thông",
+            "unitSuffix": "tòa nhà"
+          },
+          "universitas": {
+            "label": "Trường Đại học",
+            "unitSuffix": "khuôn viên"
+          },
+          "lembaga_pendidikan": {
+            "label": "Cơ sở Giáo dục Nghề nghiệp",
+            "unitSuffix": "tòa nhà"
+          },
+          "laboratorium": {
+            "label": "Phòng thí nghiệm Khoa học",
+            "unitSuffix": "cơ sở"
+          },
+          "observatorium": {
+            "label": "Đài Thiên văn",
+            "unitSuffix": "cơ sở"
+          },
+          "pusat_penelitian": {
+            "label": "Trung tâm Nghiên cứu Quốc gia",
+            "unitSuffix": "cơ sở"
+          },
+          "pusat_pengembangan": {
+            "label": "Trung tâm Nghiên cứu & Phát triển",
+            "unitSuffix": "cơ sở"
+          },
+          "rumah_sakit_besar": {
+            "label": "Bệnh viện Lớn (Trung ương)",
+            "unitSuffix": "tòa nhà"
+          },
+          "rumah_sakit_kecil": {
+            "label": "Bệnh viện Khu vực / Phòng khám",
+            "unitSuffix": "tòa nhà"
+          },
+          "pusat_diagnostik": {
+            "label": "Trung tâm Chẩn đoán Y khoa",
+            "unitSuffix": "cơ sở"
+          },
+          "pusat_bantuan_hukum": {
+            "label": "Trung tâm Trợ giúp Pháp lý",
+            "unitSuffix": "văn phòng"
+          },
+          "pengadilan": {
+            "label": "Tòa án",
+            "unitSuffix": "văn phòng"
+          },
+          "kejaksaan": {
+            "label": "Viện Kiểm sát",
+            "unitSuffix": "văn phòng"
+          },
+          "pos_polisi": {
+            "label": "Trạm & Trụ sở Cảnh sát",
+            "unitSuffix": "trạm"
+          },
+          "akademi_polisi": {
+            "label": "Học viện Cảnh sát",
+            "unitSuffix": "khuôn viên"
+          },
+          "kolam_renang": {
+            "label": "Bể bơi Thể thao Dưới nước",
+            "unitSuffix": "tổ hợp"
+          },
+          "sirkuit_balap": {
+            "label": "Đường đua Quốc tế",
+            "unitSuffix": "đường đua"
+          },
+          "stadion": {
+            "label": "Sân vận động Thể thao",
+            "unitSuffix": "sân vận động"
+          },
+          "stadion_internasional": {
+            "label": "Sân vận động Quốc tế",
+            "unitSuffix": "sân vận động"
+          },
+          "gym": {
+            "label": "Trung tâm Thể hình / Gym",
+            "unitSuffix": "trung tâm"
+          },
+          "golf": {
+            "label": "Sân Golf Độc quyền",
+            "unitSuffix": "sân"
+          },
+          "esports": {
+            "label": "Đấu trường Thể thao Điện tử",
+            "unitSuffix": "đấu trường"
+          },
+          "gokart": {
+            "label": "Trường đua Gokart",
+            "unitSuffix": "đấu trường"
+          },
+          "bioskop": {
+            "label": "Rạp Chiếu phim Hiện đại",
+            "unitSuffix": "tòa nhà"
+          },
+          "teater": {
+            "label": "Nhà hát & Nghệ thuật",
+            "unitSuffix": "tòa nhà"
+          },
+          "mall": {
+            "label": "Trung tâm Thương mại (Mall)",
+            "unitSuffix": "trung tâm"
+          },
+          "hotel": {
+            "label": "Khách sạn & Khu nghỉ dưỡng Thương mại",
+            "unitSuffix": "khách sạn"
+          },
+          "pusat_grosir_tekstil": {
+            "label": "Trung tâm Bán buôn Dệt may",
+            "unitSuffix": "tổ hợp"
+          },
+          "rumah_subsidi": {
+            "label": "Nhà ở Trợ giá",
+            "unitSuffix": "đơn vị",
+            "defaultUnit": "Sức chứa 5 người/đơn vị"
+          },
+          "apartemen": {
+            "label": "Chung cư Cao tầng",
+            "unitSuffix": "tòa nhà",
+            "defaultUnit": "Sức chứa 6.000 người/tòa tháp"
+          },
+          "mansion": {
+            "label": "Khu Biệt thự Cao cấp",
+            "unitSuffix": "đơn vị",
+            "defaultUnit": "Sức chứa 10 người/biệt thự"
+          }
+        },
+        "militaryUnits": {
+          "barak": {
+            "label": "Bộ binh",
+            "unitLabel": "Binh sĩ / Sức chứa"
+          },
+          "tank_tempur_utama": {
+            "label": "Xe tăng Chiến đấu Chủ lực",
+            "unitLabel": "đơn vị"
+          },
+          "apc_ifv": {
+            "label": "Xe bọc thép Chở quân và Xe chiến đấu Bộ binh",
+            "unitLabel": "đơn vị"
+          },
+          "artileri_berat": {
+            "label": "Pháo hạng nặng",
+            "unitLabel": "đơn vị"
+          },
+          "sistem_peluncur_roket": {
+            "label": "Hệ thống Phóng Rốc-két",
+            "unitLabel": "đơn vị"
+          },
+          "pertahanan_udara_mobile": {
+            "label": "Phòng không Cơ động",
+            "unitLabel": "đơn vị"
+          },
+          "kendaraan_taktis": {
+            "label": "Xe Chiến thuật",
+            "unitLabel": "đơn vị"
+          },
+          "kapal_induk": {
+            "label": "Tàu sân bay",
+            "unitLabel": "đơn vị"
+          },
+          "kapal_induk_nuklir": {
+            "label": "Tàu sân bay Hạt nhân",
+            "unitLabel": "đơn vị"
+          },
+          "kapal_destroyer": {
+            "label": "Tàu Khu trục",
+            "unitLabel": "đơn vị"
+          },
+          "kapal_korvet": {
+            "label": "Tàu Hộ vệ",
+            "unitLabel": "đơn vị"
+          },
+          "kapal_selam_nuklir": {
+            "label": "Tàu ngầm Hạt nhân",
+            "unitLabel": "đơn vị"
+          },
+          "kapal_selam_regular": {
+            "label": "Tàu ngầm Thông thường",
+            "unitLabel": "đơn vị"
+          },
+          "kapal_ranjau": {
+            "label": "Tàu Quét mìn",
+            "unitLabel": "đơn vị"
+          },
+          "kapal_logistik": {
+            "label": "Tàu Hậu cần",
+            "unitLabel": "đơn vị"
+          },
+          "jet_tempur_siluman": {
+            "label": "Tiêm kích Tàng hình",
+            "unitLabel": "đơn vị"
+          },
+          "jet_tempur_interceptor": {
+            "label": "Tiêm kích Đánh chặn",
+            "unitLabel": "đơn vị"
+          },
+          "pesawat_pengebom": {
+            "label": "Máy bay Ném bom",
+            "unitLabel": "đơn vị"
+          },
+          "helikopter_serang": {
+            "label": "Trực thăng Tấn công",
+            "unitLabel": "đơn vị"
+          },
+          "pesawat_pengintai": {
+            "label": "Máy bay Trinh sát",
+            "unitLabel": "đơn vị"
+          },
+          "drone_intai_uav": {
+            "label": "Máy bay Không người lái Trinh sát",
+            "unitLabel": "đơn vị"
+          },
+          "drone_kamikaze": {
+            "label": "Máy bay Không người lái Cảm tử",
+            "unitLabel": "đơn vị"
+          },
+          "pesawat_angkut": {
+            "label": "Máy bay Vận tải",
+            "unitLabel": "đơn vị"
+          }
+        },
+        "militaryInfrastructures": {
+          "barak": {
+            "label": "Doanh trại Quân đội",
+            "supportedUnitsLabel": "Bộ binh"
+          },
+          "gudang_senjata": {
+            "label": "Kho Vũ khí",
+            "supportedUnitsLabel": "Đơn vị Vũ khí"
+          },
+          "hangar_tank": {
+            "label": "Nhà chứa Xe tăng",
+            "supportedUnitsLabel": "Đơn vị Xe chiến đấu Bọc thép"
+          },
+          "pangkalan_udara": {
+            "label": "Căn cứ Không quân",
+            "supportedUnitsLabel": "Đơn vị Không quân"
+          },
+          "pangkalan_laut": {
+            "label": "Căn cứ Hải quân",
+            "supportedUnitsLabel": "Đơn vị Tàu chiến"
+          }
+        }
+      }
+    }
+  }
+}

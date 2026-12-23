@@ -1,0 +1,40 @@
+{
+  "title": "Steuern",
+  "infoButton": "Informationen zur Steuerpolitik",
+  "confirm": "Bestätigen",
+  "taxes": {
+    "policyTitle": "Fiskalische Steuerpolitik",
+    "vat": "Mehrwertsteuer (MwSt.)",
+    "corporate": "Körperschaftsteuer",
+    "personalIncome": "Einkommensteuer",
+    "excise": "Verbrauchsteuer",
+    "environmental": "Umweltsteuer"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Bonus Orthodoxes Christentum: Einkommensteuereinnahmen +{percent}%",
+    "buddhaEnvironmental": "Bonus Buddhismus: Umweltsteuereinnahmen +{percent}%",
+    "ministry": "Bonus Finanzministerium: gesamte Steuereinnahmen +{percent}% (+{amount} NEO)",
+    "democracy": "Bonus Demokratie: gesamte Steuereinnahmen +{percent}%",
+    "capitalism": "Bonus Kapitalismus: gesamte Steuereinnahmen +{percent}%",
+    "liberalism": "Bonus Liberalismus: gesamte Steuereinnahmen +{percent}%",
+    "conservatism": "Bonus Konservatismus: gesamte Steuereinnahmen +{percent}%",
+    "fiscalHarmony": "Bonus Globale Fiskalharmonisierung: gesamte Steuereinnahmen +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "Gesamte Steuereinnahmen",
+    "bonus": "+ Bonus ({percent}%) =",
+    "populationImpact": "Bevölkerungsauswirkung der Steuern: {percent}% / Monat"
+  },
+  "info": {
+    "title": "Informationen zur Steuerpolitik",
+    "description": "Passen Sie die nationalen Steuersätze an, um Militärausgaben und öffentliche Infrastruktur zu finanzieren. Vorsicht: Hohe Steuern können Volksproteste auslösen!",
+    "satisfaction": "Volkszufriedenheitsindex (Steuern)"
+  },
+  "confirmation": {
+    "title": "Steuerforderungen bestätigen",
+    "changesApply": "Die Änderungen der Steuersätze werden gemäß Ihrer Auswahl angewendet. Fortfahren?",
+    "noChanges": "Noch keine Tarifänderungen. Bestätigen Sie, um zum Dialogforum zurückzukehren.",
+    "back": "Zurück",
+    "yes": "Ja, bestätigen"
+  }
+}

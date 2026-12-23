@@ -1,0 +1,17 @@
+{
+  "title": "Nüfus Artışı Ayrıntıları",
+  "dailyNetGrowth": "Günlük Net Artış",
+  "perHour": "/sa",
+  "births": "Doğumlar",
+  "deaths": "Ölümler",
+  "factors": "Etkileyen Faktörler",
+  "basePopulation": "Temel Nüfus",
+  "people": "kişi",
+  "welfare": "Refah",
+  "healthFacilities": "Sağlık Tesisleri",
+  "educationLevel": "Eğitim Düzeyi",
+  "open": "Aç",
+  "points": "PUAN",
+  "index": "ENDEKS",
+  "ratio": "(oran {value})"
+}

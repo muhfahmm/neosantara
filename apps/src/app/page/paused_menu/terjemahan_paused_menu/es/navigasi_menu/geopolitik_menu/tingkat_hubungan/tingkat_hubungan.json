@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "Nivel de relaciones diplomáticas",
+    "infoTitle": "Nivel de relaciones",
+    "infoDescription": "Consulta el nivel de relaciones diplomáticas con otros países, busca países por relación y utiliza las acciones diplomáticas disponibles para mejorarlas. Las relaciones influyen en la cooperación bilateral y en la respuesta de otros países."
+  },
+  "toolbar": {
+    "legend": "Leyenda de relaciones",
+    "improveAllAria": "Mejorar relaciones con todos los países",
+    "improveAllTitle": "Mejorar relaciones con todos los países",
+    "searchAria": "Buscar país o continente",
+    "searchPlaceholder": "Buscar país / continente..."
+  },
+  "table": {
+    "number": "N.º",
+    "country": "Nombre del país",
+    "continent": "Continente",
+    "embassies": "Embajadas",
+    "relation": "Nivel de relación",
+    "sortNumber": "Ordenar por número",
+    "sortCountry": "Ordenar por nombre del país",
+    "sortContinent": "Ordenar por continente",
+    "sortEmbassies": "Ordenar por estado de embajada",
+    "sortRelation": "Ordenar por nivel de relación",
+    "emptySearch": "No hay datos que coincidan con la búsqueda \"{query}\".",
+    "embassyPresent": "Con embajada",
+    "embassyAbsent": "Sin embajada"
+  },
+  "legend": {
+    "title": "Indicadores de relación diplomática",
+    "countryCount": "({count} países)"
+  },
+  "statuses": {
+    "veryPoor": "Muy mala",
+    "poor": "Mala",
+    "neutral": "Neutral",
+    "good": "Buena",
+    "veryGood": "Muy buena"
+  },
+  "continents": {
+    "asia": "Asia",
+    "africa": "África",
+    "europe": "Europa",
+    "northAmerica": "América del Norte",
+    "southAmerica": "América del Sur",
+    "oceania": "Oceanía",
+    "other": "Otros"
+  },
+  "diplomacy": {
+    "choosePath": "Elegir vía diplomática",
+    "moneyPath": "Vía monetaria (NEO)",
+    "commodityGiftPath": "Vía de regalo de materias primas",
+    "allCountries": "Todos los países"
+  },
+  "humanitarianAid": {
+    "title": "Programa de ayuda humanitaria",
+    "inDevelopmentLine1": "En",
+    "inDevelopmentLine2": "Desarrollo",
+    "description": "El sistema internacional de envío de ayuda humanitaria se encuentra en fase de desarrollo. Mantente atento a las novedades para fortalecer tu reputación y hegemonía humanitaria.",
+    "comingSoon": "Próximamente"
+  }
+}

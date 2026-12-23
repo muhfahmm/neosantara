@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "Spionage",
+    "targetFallback": "Ziel",
+    "infoTitle": "Nachrichtendienst",
+    "infoDescription": "Nutze Spionage, um Informationen über andere Länder zu sammeln. Jede Operation erfordert Budget und kann diplomatische Folgen haben; wähle Ziele unter Abwägung von Risiko und erwartetem Ergebnis.",
+    "searchPlaceholder": "Zielland suchen...",
+    "searchAriaLabel": "Zielland suchen",
+    "spionageTab": "Spionage",
+    "sabotageTab": "Sabotage"
+  },
+  "table": {
+    "number": "Nr.",
+    "country": "Land",
+    "land": "Land",
+    "sea": "See",
+    "air": "Luft",
+    "totalPower": "Gesamtstärke",
+    "actions": "Aktionen",
+    "actionTitle": "Spionagemission starten",
+    "actionAria": "Spionagemission gegen {country} starten"
+  },
+  "confirmation": {
+    "title": "Spionagebestätigung {target}",
+    "operationTarget": "Zweck der Spionageoperation",
+    "personnelTitle": "Nachrichtendienstpersonal",
+    "personnelCount": "Spione: {count}",
+    "recruit": "Rekrutieren",
+    "sendPersonnel": "Zu entsendendes Personal:",
+    "maximum": "Maximal ({count})",
+    "decrease": "Spionagepersonal verringern",
+    "increase": "Spionagepersonal erhöhen",
+    "countAria": "Anzahl des Spionagepersonals",
+    "cancel": "Abbrechen",
+    "launch": "Mission starten",
+    "depleted": "Keine Spione verfügbar",
+    "insufficientPersonnel": "Verfügbare Spione: {available}, für die Operation werden jedoch {required} Einsatzkräfte benötigt.",
+    "targets": {
+      "militer": {
+        "label": "Militär- & Verteidigungsaufklärung",
+        "description": "Infiltriert das militärische Hauptquartier, um Truppenstärke, Kampftechnologie und Einsatzbereitschaft aufzudecken."
+      },
+      "ekonomi": {
+        "label": "Wirtschafts- & Haushaltsaufklärung",
+        "description": "Deckt den Staatshaushaltssaldo, Steuersätze und geschätzte tägliche Steuereinnahmen auf."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Reisekosten",
+    "calculating": "Wird berechnet...",
+    "barrels": "Barrel Öl",
+    "stock": "Bestand",
+    "remaining": "Rest",
+    "fallback": "Datenbanktarif nicht verfügbar; Kosten nutzen eine vorläufige Schätzung.",
+    "insufficient": "Erdölbestand nicht ausreichend",
+    "warning": "Warnung: Verbleibendes Öl liegt unter dem Tagesbedarf der Dampfkraftwerke ({amount} Barrel)."
+  },
+  "recruit": {
+    "title": "Spione rekrutieren",
+    "personnelNow": "Aktuelle Spione:",
+    "person": "Einsatzkräfte",
+    "costPerPerson": "Kosten pro Person:",
+    "count": "Rekrutierungsanzahl:",
+    "maximum": "Maximal ({count})",
+    "totalCost": "Gesamtrekrutierungskosten:",
+    "availableBalance": "Verfügbare Staatskasse / Guthaben:",
+    "confirm": "Rekrutieren ({count})",
+    "insufficientFunds": "Nicht genügend NEO"
+  },
+  "result": {
+    "title": "Ergebnis der Spionageoperation",
+    "success": "Spionagemission erfolgreich",
+    "failure": "Spionagemission fehlgeschlagen",
+    "successMessage": "Die Spionageoperation{operationTarget} wurde in {target} erfolgreich durchgeführt. Unsere Geheimagenten konnten vertrauliche Informationen des Ziels sammeln.",
+    "failureMessage": "Die Spionageoperation{operationTarget} ist in {target} fehlgeschlagen. Der Geheimagent wurde von den örtlichen Sicherheitsbehörden entdeckt.",
+    "successChance": "Erfolgsaussicht beim Start der Operation:",
+    "close": "Schließen"
+  },
+  "report": {
+    "fiscalTitle": "Fiskalbericht {country}",
+    "budget": "Staatshaushalt",
+    "dailyTax": "Geschätzte Steuereinnahmen",
+    "daily": "Tag",
+    "militaryTitle": "Bericht zur Militärstärke {country}",
+    "land": "Land",
+    "air": "Luft",
+    "sea": "See",
+    "unitsAndPower": "{units} Einheiten · Stärke {power}",
+    "total": "Gesamt: {units} Einheiten · Stärke {power} · LP {health}",
+    "noUnits": "Keine Einheiten entdeckt.",
+    "unit": "Einheit",
+    "power": "Stärke",
+    "health": "LP",
+    "taxLabels": {
+      "income_tax": "Einkommensteuer",
+      "corporate_tax": "Körperschaftsteuer",
+      "vat": "Mehrwertsteuer (MwSt.)",
+      "cigarette_tax": "Verbrauchsteuer",
+      "environment_tax": "Umweltsteuer"
+    }
+  }
+}

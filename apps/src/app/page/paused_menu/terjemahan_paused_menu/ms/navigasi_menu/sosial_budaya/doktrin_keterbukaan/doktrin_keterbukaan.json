@@ -1,0 +1,94 @@
+{
+  "title": "Doktrin Keterbukaan Negara",
+  "subtitle": "Tetapan kebebasan sivil, kawalan media & maklumat, serta sempadan geopolitik.",
+  "ariaLabel": "Bahagian doktrin dan keterbukaan",
+  "scoreLabel": "Skor Keterbukaan Negara",
+  "tabCivil": "Kebebasan Sivil & Hak Asasi",
+  "tabMedia": "Media & Maklumat",
+  "tabGlobal": "Sempadan & Geopolitik",
+  "thresholdLowLabel": "Kesan Dasar Ketat (<30%)",
+  "thresholdHighLabel": "Kesan Dasar Terbuka (>70%)",
+  "regimes": {
+    "autarki": {
+      "label": "Negara Terasing Sepenuhnya (Autarki)",
+      "badge": "Pengasingan Ekstrem",
+      "desc": "Negara menutup diri sepenuhnya daripada dunia luar, mengenakan penapisan akhbar dan internet yang ketat, mengharamkan demonstrasi, dan menguatkuasakan autarki ekonomi."
+    },
+    "proteksionis": {
+      "label": "Negara Perlindungan & Autoritarian",
+      "badge": "Jenis Terhad",
+      "desc": "Kerajaan mengehadkan pergerakan rakyat dan imigresen, menapis saluran media awam dengan ketat, serta menyekat hak tunjuk perasaan demi kestabilan kuasa."
+    },
+    "moderat": {
+      "label": "Negara Sederhana & Campuran",
+      "badge": "Jenis Sederhana",
+      "desc": "Negara mengimbangi antara perlindungan kebebasan sivil, peraturan ketenteraman awam, dan keterbukaan ekonomi perdagangan luar negeri."
+    },
+    "demokratis": {
+      "label": "Negara Terbuka & Demokratik",
+      "badge": "Jenis Demokratik",
+      "desc": "Jaminan kebebasan bersuara dan akhbar ditegakkan, sempadan agak terbuka, akses internet bebas, dan ketelusan belanjawan awam tinggi."
+    },
+    "globalis": {
+      "label": "Negara Globalis & Pasaran Bebas",
+      "badge": "Hegemon Pasaran Bebas",
+      "desc": "Penguatkuasaan penuh hak asasi manusia, kebebasan kewartawanan dan demonstrasi sepenuhnya, dasar bebas visa sejagat, serta pasaran bebas tanpa halangan."
+    }
+  },
+  "indicators": {
+    "speechScore": {
+      "title": "Kebebasan Bersuara & Berekspresi",
+      "desc": "Tahap kebebasan warganegara dalam menyuarakan pendapat, mengkritik kerajaan, dan membincangkan idea politik tanpa ancaman hukuman jenayah.",
+      "lowNotice": "Penapisan ketat dikenakan terhadap setiap kritikan terhadap rejim pemerintah; ancaman undang-undang bagi penentang politik.",
+      "highNotice": "Rakyat bebas bersuara tanpa sekatan penapisan; jaminan penuh terhadap kepelbagaian pendapat awam."
+    },
+    "religionScore": {
+      "title": "Kebebasan Beragama & Kepercayaan",
+      "desc": "Jaminan perlembagaan bagi setiap rakyat untuk menganut, beribadat, atau menukar keyakinan tanpa diskriminasi negara.",
+      "lowNotice": "Agama dikawal ketat oleh badan kerajaan; aliran tidak rasmi dipantau atau dilarang beroperasi.",
+      "highNotice": "Perlindungan penuh ke atas kebebasan beragama dan hak minoriti untuk beribadat di seluruh pelosok negara."
+    },
+    "demoScore": {
+      "title": "Hak Demonstrasi & Tunjuk Perasaan",
+      "desc": "Kemudahan warganegara untuk berhimpun secara aman dan mengadakan demonstrasi bagi menyuarakan aspirasi awam.",
+      "lowNotice": "Tunjuk perasaan diharamkan sama sekali dan disuraikan secara paksa oleh pasukan keselamatan; tindakan tegas terhadap penganjur.",
+      "highNotice": "Demonstrasi aman dilindungi undang-undang tanpa memerlukan permit yang rumit daripada pihak polis."
+    },
+    "transparencyScore": {
+      "title": "Ketelusan & Akauntabiliti Kerajaan",
+      "desc": "Keterbukaan belanjawan negara, ketelusan tender perolehan awam, serta kemudahan akses data siasatan rasuah.",
+      "lowNotice": "Belanjawan perbelanjaan dan transaksi awam dirahsiakan rapat di bawah status rahsia negara.",
+      "highNotice": "Semua audit kewangan dan perbelanjaan negara diterbitkan secara terbuka kepada rakyat."
+    },
+    "mediaScore": {
+      "title": "Kebebasan Akhbar & Media Massa",
+      "desc": "Kebebasan media cetak, televisyen, dan wartawan dalam membuat liputan penyiasatan tanpa penapisan dan campur tangan pihak berkuasa.",
+      "lowNotice": "Semua stesen televisyen dan agensi berita beroperasi di bawah mandat serta penapisan kementerian penerangan.",
+      "highNotice": "Kewartawanan penyiasatan bebas beroperasi dan memantau setiap dasar awam tanpa campur tangan."
+    },
+    "internetScore": {
+      "title": "Keterbukaan Akses Internet & Maklumat Digital",
+      "desc": "Tahap keterbukaan rangkaian telekomunikasi internet terhadap portal berita dunia, media sosial, dan trafik web global.",
+      "lowNotice": "Negara melaksanakan tembok api kebangsaan dan intranet tertutup; akses ke web global ditapis ketat.",
+      "highNotice": "Akses internet bebas tanpa penapisan tembok api; kelajuan rangkaian digital bertaraf global."
+    },
+    "borderScore": {
+      "title": "Keterbukaan Sempadan & Dasar Visa",
+      "desc": "Dasar imigresen kebangsaan bagi ketibaan pelancong antarabangsa, ekspatriat, pekerja asing, dan pelarian.",
+      "lowNotice": "Sempadan ditutup rapat dengan kawalan tentera sempadan; visa luar negara hampir mustahil diluluskan.",
+      "highNotice": "Penguatkuasaan bebas visa lawatan untuk puluhan negara rakan bagi menarik pelancong dan pelabur."
+    },
+    "tradeScore": {
+      "title": "Dasar Tarif & Perdagangan Antarabangsa",
+      "desc": "Tahap keterbukaan peraturan import dan eksport barangan, duti import, tarif perlindungan industri, dan kuota dagangan.",
+      "lowNotice": "Pelaksanaan perlindungan tarif ekstrem dan kuota ketat demi memaksa penggantian import.",
+      "highNotice": "Penghapusan halangan tarif dagangan dan pembukaan zon perdagangan bebas seluas-luasnya."
+    },
+    "diplomacyScore": {
+      "title": "Penglibatan Kerjasama Global & Diplomasi",
+      "desc": "Komitmen diplomasi negara dalam pertubuhan antarabangsa, perjanjian pelbagai hala, pakatan pertahanan, dan misi keamanan PBB.",
+      "lowNotice": "Doktrin pengasingan berkecuali yang tegar; enggan mengikat diri pada perjanjian dan konvensyen antarabangsa.",
+      "highNotice": "Negara berperanan aktif sebagai pemacu utama inisiatif multilateralisme dan misi keamanan dunia."
+    }
+  }
+}

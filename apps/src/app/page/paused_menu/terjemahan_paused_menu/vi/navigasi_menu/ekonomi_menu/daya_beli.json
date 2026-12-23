@@ -1,0 +1,156 @@
+{
+  "title": "Kiểm soát Giá Nhu yếu phẩm",
+  "monthUnit": "tháng",
+  "tabs": {
+    "essentials": "Giá Nhu yếu phẩm",
+    "subsidyPolicy": "Chính sách Trợ cấp"
+  },
+  "subsidy": {
+    "title": "Phân bổ & Chính sách Trợ cấp",
+    "infoButton": "Thông tin phân bổ và chính sách trợ cấp",
+    "confirm": "Xác nhận",
+    "categories": {
+      "all": "Tất cả Lĩnh vực"
+    },
+    "summary": {
+      "totalBudget": "Tổng Gánh nặng Ngân sách Trợ cấp",
+      "activeSectors": "Lĩnh vực Đang bật / Tổng số",
+      "sectorCount": "{active} trên {total} lĩnh vực",
+      "approvalSupport": "Hỗ trợ Mức độ Hài lòng",
+      "approvalValue": "+{percent}% tỉ lệ ủng hộ",
+      "populationImpact": "Tác động Ròng đến Dân số",
+      "saved": "Đã cập nhật phân bổ trợ cấp thành công!"
+    },
+    "sidebarLabel": "Danh mục chính sách trợ cấp",
+    "viewDetails": "Xem Chi tiết Chính sách",
+    "viewItemDetails": "Xem chi tiết trợ cấp {item}",
+    "enableItem": "Bật trợ cấp {item}",
+    "disableItem": "Tắt trợ cấp {item}",
+    "changes": {
+      "reinstated": "{name}: đã khôi phục/kích hoạt trợ cấp",
+      "revoked": "{name}: đã thu hồi trợ cấp"
+    },
+    "info": {
+      "title": "Thông tin Phân bổ & Chính sách Trợ cấp",
+      "description": "Chọn chương trình trợ cấp cho các lĩnh vực khác nhau và xem xét chi phí hằng tháng trước khi thay đổi phân bổ. Trợ cấp sử dụng ngân sách quốc gia và có thể ảnh hưởng đến mức độ hài lòng của người dân cũng như tăng trưởng dân số.",
+      "satisfaction": "Chỉ số Hài lòng của Người dân (Trợ cấp)"
+    },
+    "confirmation": {
+      "title": "Xác nhận chính sách trợ cấp",
+      "description": "Các thay đổi về phân bổ trợ cấp sẽ được áp dụng. Tiếp tục?",
+      "back": "Quay lại",
+      "confirm": "Có, xác nhận"
+    }
+  },
+  "infoButton": "Thông tin kiểm soát giá nhu yếu phẩm",
+  "confirm": "Xác nhận",
+  "loading": "Đang tải dữ liệu giá của quốc gia...",
+  "noData": "Chưa có dữ liệu giá cho quốc gia này.",
+  "currentValue": "Giá trị hiện tại",
+  "populationImpact": "Tác động dân số",
+  "subsidyActive": "Trợ cấp giá nhu yếu phẩm: đang bật",
+  "errors": {
+    "loadFailed": "Không thể tải dữ liệu giá từ cơ sở dữ liệu."
+  },
+  "commodities": {
+    "rice": "Gạo",
+    "beef": "Thịt bò",
+    "chicken": "Thịt gà",
+    "cookingOil": "Dầu ăn",
+    "sugar": "Đường",
+    "eggs": "Trứng",
+    "electricity": "Điện",
+    "water": "Nước"
+  },
+  "info": {
+    "title": "Thông tin Kiểm soát Giá Nhu yếu phẩm",
+    "description": "Điều chỉnh giá quốc gia cho từng mặt hàng thiết yếu. Giá cả ảnh hưởng đến mức độ hài lòng của người dân và tác động dân số.",
+    "satisfaction": "Chỉ số Hài lòng của Người dân (Giá Nhu yếu phẩm)",
+    "populationImpact": "Tác động dân số từ giá nhu yếu phẩm: {percent}% / tháng"
+  },
+  "confirmation": {
+    "title": "Xác nhận chính sách giá",
+    "changesApply": "Các thay đổi về giá nhu yếu phẩm sẽ được áp dụng. Tiếp tục?",
+    "noChanges": "Chưa có thay đổi nào về giá. Xác nhận để quay lại hộp thoại.",
+    "back": "Quay lại",
+    "yes": "Có, xác nhận"
+  },
+  "subsidyDetail": {
+    "title": "Chi tiết Chính sách Trợ cấp",
+    "sectorBadge": "LĨNH VỰC {category}",
+    "policyDescription": "Mô tả Chính sách",
+    "budgetCost": "Gánh nặng Ngân sách",
+    "approvalBonus": "Điểm Hài lòng Cộng thêm",
+    "approvalUnit": "Tín nhiệm",
+    "inflationReduction": "Giảm Lạm phát",
+    "inflationUnit": "Lạm phát",
+    "revocationRisk": "Rủi ro Thu hồi",
+    "currentAllocationStatus": "Trạng thái Phân bổ Hiện tại",
+    "statusActive": "Trợ cấp Đang bật",
+    "statusInactive": "Không hoạt động",
+    "revokeSubsidy": "Thu hồi Trợ cấp",
+    "activateSubsidy": "Kích hoạt Trợ cấp",
+    "revocationRiskLevels": {
+      "low": "Thấp",
+      "medium": "Trung bình",
+      "high": "Cao",
+      "critical": "Nguy cấp"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Giữ giá nhiên liệu ở mức phải chăng cho phương tiện công cộng, vận tải hậu cần và người dân."
+      },
+      "sub_listrik": {
+        "description": "Hỗ trợ giá điện dành riêng cho các hộ gia đình thu nhập thấp và các cơ sở dịch vụ công."
+      },
+      "sub_lpg": {
+        "description": "Đảm bảo nguồn cung bình gas trợ giá phục vụ nhu cầu nấu nướng của các hộ nghèo và doanh nghiệp siêu nhỏ."
+      },
+      "sub_pdam": {
+        "description": "Giá nước sạch trợ cấp cho các khu dân cư đông đúc và những vùng có nguy cơ thiếu nước."
+      },
+      "sub_pupuk": {
+        "description": "Phân bổ phân bón và hạt giống trợ giá nhằm cắt giảm chi phí sản xuất nông nghiệp và giữ vững nguồn cung lương thực quốc gia."
+      },
+      "sub_sembako": {
+        "description": "Can thiệp thị trường đối với nguồn cung lúa mì, gạo, dầu ăn và đường khi xảy ra lạm phát tăng vọt."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Phân phát miễn phí các gói lương thực thiết yếu hằng tháng cho các gia đình thuộc diện hưởng trợ cấp xã hội."
+      },
+      "sub_pendidikan": {
+        "description": "Miễn học phí trường công lập và cấp học bổng toàn phần cho học sinh, sinh viên có thành tích tốt nhưng hoàn cảnh khó khăn."
+      },
+      "sub_bpjs": {
+        "description": "Chi trả miễn phí phí bảo hiểm y tế công cộng cho người dân nghèo và lao động khu vực phi chính thức."
+      },
+      "sub_vaksin": {
+        "description": "Chương trình tiêm chủng cơ bản cho trẻ em và vắc-xin y tế công cộng miễn phí tại tất cả phòng khám và bệnh viện địa phương."
+      },
+      "sub_transport_publik": {
+        "description": "Giảm giá vé tàu ngoại ô công cộng và xe buýt nội đô nhằm giảm khí thải và gánh nặng chi tiêu cho người dân."
+      },
+      "sub_perumahan": {
+        "description": "Hỗ trợ lãi suất thấp và ưu đãi nhà ở trợ giá cho các gia đình có thu nhập thấp."
+      },
+      "sub_ev": {
+        "description": "Giảm giá bán và ưu đãi thuế nhằm thúc đẩy việc sử dụng phương tiện giao thông chạy bằng năng lượng thân thiện với môi trường."
+      },
+      "sub_kur": {
+        "description": "Hỗ trợ lãi suất ưu đãi cho các khoản vay vốn kinh doanh nhỏ, tiểu thương tự doanh và khởi nghiệp địa phương."
+      },
+      "sub_pajak_umkm": {
+        "description": "Miễn nghĩa vụ thuế thu nhập cho các doanh nghiệp quy mô siêu nhỏ mới phát triển."
+      },
+      "sub_blt": {
+        "description": "Hỗ trợ chuyển tiền mặt trực tiếp cho nhóm người dân thu nhập thấp nhất để duy trì sức mua."
+      },
+      "sub_pensiun": {
+        "description": "Hỗ trợ lương hưu và bảo đảm an sinh xã hội hằng tháng cho người cao tuổi cũng như cựu chiến binh."
+      },
+      "sub_bencana": {
+        "description": "Quỹ dự phòng phục hồi hạ tầng công cộng và mạng lưới an sinh xã hội khi xảy ra khủng hoảng hoặc thiên tai."
+      }
+    }
+  }
+}

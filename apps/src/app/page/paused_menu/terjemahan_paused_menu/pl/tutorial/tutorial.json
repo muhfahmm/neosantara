@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "advisorAlt": "Doradca Państwowy",
+    "message": "Witaj, {playerName}. Dziś jest Twój pierwszy dzień na stanowisku głowy państwa.",
+    "skip": "ZAKOŃCZ",
+    "continue": "DALEJ"
+  },
+  "overlay": {
+    "stepCount": "Krok {current} z {total}",
+    "skip": "Pomiń",
+    "previous": "Wstecz",
+    "next": "Dalej",
+    "finish": "Zakończ"
+  },
+  "steps": {
+    "tampilanUtama": {
+      "title": "Widok główny",
+      "body": "Mapa przedstawia terytorium kraju, a data symulacji wskazuje czas w grze. Budżet pokazuje stan kasy oraz bilans netto, populacja określa liczbę mieszkańców, natomiast zadowolenie odzwierciedla ocenę obywateli."
+    },
+    "aturWaktu": {
+      "title": "Kontrola czasu",
+      "body": "Użyj przycisku start/pauza oraz regulatora prędkości, aby sterować symulacją; sytuacja w kraju zmienia się wraz z upływem czasu. Spróbuj uruchomić, a następnie zatrzymać czas, lub przejdź dalej po przeczytaniu."
+    },
+    "kondisiEkonomi": {
+      "title": "Sytuacja gospodarcza",
+      "body": "Otwórz menu Gospodarka, aby sprawdzić przychody i wydatki państwa. Porównaj je ze sobą, aby zobaczyć, czy bilans netto Twojego budżetu jest dodatni czy ujemny."
+    },
+    "pembangunanSederhana": {
+      "title": "Podstawowa rozbudowa",
+      "body": "Otwórz menu Budowa, a następnie wybierz obiekt lub zakład produkcyjny, który chcesz wznieść. Przed wybudowaniem jednej jednostki sprawdź koszty oraz zapotrzebowanie na materiały. Ten krok jest opcjonalny — żaden zakup nie jest wymagany."
+    },
+    "simpanPermainan": {
+      "title": "Zapisz grę",
+      "body": "Zapisz grę poprzez Menu gry lub przycisk Zapisz, aby wybrać miejsce zapisu. Postępy można wznowić później; od teraz jesteś gotowy do samodzielnego zarządzania państwem."
+    }
+  }
+}

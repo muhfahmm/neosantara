@@ -1,0 +1,17 @@
+{
+  "title": "Szczegóły wzrostu populacji",
+  "dailyNetGrowth": "Dzienny przyrost netto",
+  "perHour": "/dzień",
+  "births": "Urodzenia",
+  "deaths": "Zgony",
+  "factors": "Czynniki wpływające",
+  "basePopulation": "Populacja bazowa",
+  "people": "os.",
+  "welfare": "Dobrobyt",
+  "healthFacilities": "Placówki medyczne",
+  "educationLevel": "Poziom edukacji",
+  "open": "Otwórz",
+  "points": "PKT",
+  "index": "WSK.",
+  "ratio": "(współczynnik {value})"
+}

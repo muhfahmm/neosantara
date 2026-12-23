@@ -1,0 +1,23 @@
+{
+  "title": "Ölüm Oranı Ayrıntıları",
+  "dailyDeaths": "Günlük Ölümler",
+  "perHour": "/sa",
+  "factors": "Etkileyen Faktörler",
+  "lifeExpectancy": "Ortalama Yaşam Süresi",
+  "years": "yıl",
+  "lifeExpectancyDescription": "Ortalama yaşam süresi ne kadar yüksek olursa ölüm oranı o kadar düşük olur.",
+  "security": "Güvenlik Düzeyi",
+  "securityDescription": "Güvenli bir ortam kaza ve suç kaynaklı ölümleri azaltır.",
+  "homeless": "Evsizler",
+  "homelessCount": "{count} kişi (%{ratio})",
+  "homelessDescription": "Evsizlikteki her %1'lik artış ölümleri %5 artırır.",
+  "healthFacilities": "Sağlık Tesisleri",
+  "open": "Aç",
+  "points": "PUAN",
+  "ratio": "(oran {value})",
+  "healthDescription": "Hastane erişimi tedavi edilebilir hastalıklardan kaynaklı ölümleri azaltır.",
+  "foodSecurity": "Gıda Güvenliği",
+  "foodDescription": "Yeterli gıda bulunabilirliği yetersiz beslenme riskini azaltır.",
+  "lawEnforcement": "Hukuk Uygulaması",
+  "lawDescription": "Refah Endeksi'ndeki hukuk ve emniyet memnuniyeti."
+}

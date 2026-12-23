@@ -1,0 +1,76 @@
+{
+  "title": "Satisfação Popular",
+  "infoButton": "Informações das estatísticas de satisfação popular",
+  "civilSatisfaction": "Satisfação Civil:",
+  "statisticsTab": "Estatísticas",
+  "increaseTab": "Aumentar Satisfação",
+  "sectors": {
+    "tax": "Impostos",
+    "goodsPrices": "Preços de Bens Essenciais",
+    "foodProduction": "Produção de Alimentos",
+    "electricityProduction": "Produção de Eletricidade",
+    "housing": "Habitação e Assentamentos",
+    "publicServices": "Serviços Públicos e Instalações",
+    "doctrine": "Doutrina e Abertura",
+    "economicPolicy": "Política e Sistema Econômico",
+    "subsidies": "Alocação e Política de Subsídios"
+  },
+  "info": {
+    "title": "Informações das Estatísticas de Satisfação Popular",
+    "description": "A pontuação de satisfação resume as condições gerais e indicadores setoriais como impostos, preços, alimentos e serviços públicos. Use a aba Estatísticas para revisar as pontuações e acesse o setor correspondente para ver as políticas que o afetam."
+  },
+  "rankingModal": {
+    "title": "Aprovação Presidencial",
+    "subtitle": "Detalhamento dos fatores que alteram sua pontuação de aprovação",
+    "currentScore": "Pontuação atual",
+    "calculatedDecay": "Decaimento calculado",
+    "counterPerMonth": "{value} contador/mês",
+    "normalEstimate": "Estimativa normal: satisfação {satisfaction}, abertura {openness}, {lowSectors} setores baixos e bônus de Cultura. Exclui contadores, crises ativas ou pressão por déficit de serviços públicos.",
+    "allDirectSources": "Todas as fontes diretas de queda",
+    "decayFactorsTitle": "Fatores de decaimento e notas de implementação",
+    "satisfactionMultiplierLabel": "Multiplicador de satisfação:",
+    "satisfactionMultiplierText": "25: 0,10 · 40: 0,30 · 65: 0,60 · 80: 0,85 · >80: 1,00.",
+    "currentDirectionLabel": "Efeitos atuais:",
+    "currentDirectionText": "satisfação, setores ou abertura baixos e o bônus de Cultura reduzem o multiplicador, desacelerando o decaimento. As penalidades setoriais continuam válidas.",
+    "crisisLabel": "Crise de 30 dias:",
+    "crisisText": "desastres ou surtos ativos forçam o multiplicador para 1,00, incluindo eventos que foram recusados.",
+    "oldSaveLabel": "Saves antigos:",
+    "oldSaveText": "limites antigos podem ser lidos como multiplicador e alterar o progresso do contador.",
+    "distinguishableImpactsTitle": "Impactos a distinguir",
+    "distinguishableImpactsP1": "Uma penalidade elétrica de 13 pontos aparece na notificação, mas seu auxiliar de aplicação ainda não está conectado. Efeitos indiretos via satisfação ou setores ainda podem ocorrer.",
+    "distinguishableImpactsP2": "Reputação diplomática é separada da aprovação. Queda na satisfação não reduz diretamente a aprovação.",
+    "rangeNote": "Faixa de pontuação 0–100; pontuação 1 pode desencadear um golpe. Bônus: atender reivindicações de protestos +10, lidar com desastre/surto +5, resposta policial +2.",
+    "penalties": [
+      {
+        "title": "Decaimento automático ao longo do tempo",
+        "amount": "Contador inteiro = pontos reduzidos",
+        "detail": "O contador aumenta todo mês conforme o multiplicador. Vários meses acumulados podem reduzir vários pontos."
+      },
+      {
+        "title": "Setores com satisfação baixa",
+        "amount": "2 por setor, a cada 6 meses (máximo 10)",
+        "detail": "Limite <25 para 9 setores: impostos, preços, alimentos, eletricidade, habitação, serviços públicos, saúde, leis e abertura. Os valores iniciais de serviços públicos (11), saúde (12) e leis (5) já começam abaixo do limite."
+      },
+      {
+        "title": "Manifestações não resolvidas",
+        "amount": "1 por manifestação por dia de simulação",
+        "detail": "Contabilizado enquanto um protesto estiver ativo, ignorado ou sem status; não se aplica a protestos resolvidos ou tumultos."
+      },
+      {
+        "title": "Dispersão de manifestações com força",
+        "amount": "2 / 5 / 5 / 10 / 20; pode aumentar em 5",
+        "detail": "Ordem dos métodos: canhão de água, gás lacrimogêneo, toque de recolher, brigada móvel, forças armadas. Falhas que geram tumulto adicionam 5."
+      },
+      {
+        "title": "Recusar ajuda em desastres ou surtos",
+        "amount": "4 por recusa",
+        "detail": "Aplicado quando a ajuda em uma notificação de desastre natural ou surto é recusada ou ignorada."
+      },
+      {
+        "title": "Desastre ou surto expirado sem ação",
+        "amount": "1 por evento",
+        "detail": "Aplicado uma vez quando o evento termina sem resposta nem recusa registrada."
+      }
+    ]
+  }
+}

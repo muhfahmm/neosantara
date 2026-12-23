@@ -1,0 +1,34 @@
+{
+  "title": "Ayarlar",
+  "backToPausedMenu": "Duraklatma menüsüne dön",
+  "audio": {
+    "musicVolume": "Müzik Sesi (%{value})",
+    "sfxVolume": "Ses Efektleri (%{value})"
+  },
+  "display": {
+    "resolution": "Ekran Çözünürlüğü"
+  },
+  "theme": {
+    "title": "Görünüm Teması",
+    "dark": "Koyu",
+    "light": "Açık",
+    "storageError": "Tema tercihi bu cihazda okunamıyor veya kaydedilemiyor."
+  },
+  "map": {
+    "title": "Harita Çizgi ve Şehir Görünümü",
+    "subtitle": "HARİTA GÖRÜNÜMÜ",
+    "bordersOnly": "Yalnızca Ülke Sınırları",
+    "all": "Tüm Ayrıntılar",
+    "showProvinceBorders": "İl Sınır Çizgileri",
+    "showMajorCities": "Büyük Şehirler",
+    "showCapitals": "Başkentler"
+  },
+  "language": {
+    "title": "Dil Ayarları",
+    "subtitle": "DİL SEÇİMİ",
+    "selectDesc": "Arayüz ve oyun metinleri için görüntüleme dilini seçin.",
+    "current": "Etkin Dil",
+    "saved": "Dil seçimi kaydedildi"
+  },
+  "themeStorageError": "Tema tercihi bu cihazda okunamıyor veya kaydedilemiyor."
+}

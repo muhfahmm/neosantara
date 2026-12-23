@@ -1,0 +1,97 @@
+{
+  "menu": {
+    "title": "Sabotaje",
+    "targetFallback": "Objetivo",
+    "infoTitle": "Inteligencia",
+    "infoDescription": "Usa el Sabotaje para ejecutar operaciones encubiertas contra otros países. Cada operación requiere presupuesto y puede tener consecuencias diplomáticas; elige los objetivos considerando los riesgos y los resultados esperados.",
+    "searchPlaceholder": "Buscar país objetivo...",
+    "searchAriaLabel": "Buscar país objetivo",
+    "spionageTab": "Espionaje",
+    "sabotageTab": "Sabotaje"
+  },
+  "table": {
+    "number": "N.º",
+    "country": "País",
+    "land": "Tierra",
+    "sea": "Mar",
+    "air": "Aire",
+    "totalPower": "Fuerza Total",
+    "actions": "Acciones",
+    "actionTitle": "Lanzar operación de sabotaje",
+    "actionAria": "Lanzar operación de sabotaje en {country}"
+  },
+  "confirmation": {
+    "title": "Confirmar Sabotaje a {target}",
+    "operationTarget": "Instalación Objetivo del Sabotaje",
+    "personnelTitle": "Personal de Sabotaje",
+    "personnelCount": "Saboteadores: {count}",
+    "recruit": "Reclutar",
+    "sendPersonnel": "Personal a enviar:",
+    "maximum": "Máximo ({count})",
+    "decrease": "Reducir personal de sabotaje",
+    "increase": "Aumentar personal de sabotaje",
+    "countAria": "Cantidad de personal de sabotaje",
+    "cancel": "Cancelar",
+    "launch": "Lanzar Sabotaje",
+    "depleted": "Sin Saboteadores",
+    "insufficientPersonnel": "Hay {available} saboteadores disponibles, pero la operación requiere {required} efectivos.",
+    "targets": {
+      "pabrik_militer": {
+        "label": "Instalaciones y Fábricas Militares",
+        "legacyLabel": "Instalaciones Militares",
+        "description": "Detonar depósitos de municiones, fábricas de tanques, hangares de aeronaves o astilleros de buques de guerra enemigos."
+      },
+      "infrastruktur_energi": {
+        "label": "Infraestructura Eléctrica y Energética",
+        "description": "Inutilizar subestaciones de centrales eléctricas, refinerías de petróleo o instalaciones de reactores eléctricos."
+      },
+      "rantai_pasok": {
+        "label": "Sabotaje de Producción de Alimentos",
+        "description": "Destruir el 5% de los edificios de producción de Ganadería, Agricultura, Pesca y Alimentos Procesados (mínimo 1 por tipo)."
+      },
+      "manufaktur": {
+        "label": "Sabotaje de Manufactura",
+        "description": "Destruir el 5% de las fábricas de semiconductores, maquinaria, hierro, cemento y madera (mínimo 1 por tipo)."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Costo de viaje",
+    "calculating": "Calculando...",
+    "barrels": "barriles de petróleo",
+    "stock": "Stock",
+    "remaining": "Restante",
+    "fallback": "Tarifas de la base de datos no disponibles; el costo usa una estimación temporal.",
+    "insufficient": "Reservas de petróleo insuficientes",
+    "warning": "Advertencia: el petróleo restante está por debajo del requerimiento diario de la central térmica ({amount} barriles)."
+  },
+  "recruit": {
+    "title": "Reclutar Saboteadores",
+    "personnelNow": "Saboteadores Actuales:",
+    "person": "efectivos",
+    "costPerPerson": "Costo Por Persona:",
+    "count": "Cantidad a Reclutar:",
+    "maximum": "Máximo ({count})",
+    "totalCost": "Costo Total de Reclutamiento:",
+    "availableBalance": "Tesoro / Saldo Disponible:",
+    "confirm": "Reclutar ({count})",
+    "insufficientFunds": "NEO Insuficiente"
+  },
+  "result": {
+    "title": "Resultado de la Operación de Sabotaje",
+    "success": "Acción de Sabotaje Exitosa",
+    "failure": "Acción de Sabotaje Fallida",
+    "successMessage": "La operación de sabotaje{operationTarget} se ejecutó con éxito en {target}. Las instalaciones objetivo fueron destruidas o inutilizadas.",
+    "failureMessage": "La operación de sabotaje{operationTarget} fracasó en {target}. El equipo de saboteadores fue frustrado por los sistemas de seguridad enemigos.",
+    "lossTitleMilitary": "Pérdidas de Armamento en Instalaciones Enemigas",
+    "lossTitleEnergy": "Pérdidas de Infraestructura Energética Enemiga",
+    "lossTitleFood": "Pérdidas en Edificios de Producción de Alimentos Enemigos",
+    "lossTitleManufacturing": "Pérdidas en Edificios de Manufactura Enemigos",
+    "lossDescriptionMilitary": "El sabotaje logró inutilizar el 5% de las instalaciones de equipo militar del objetivo. Desglose de unidades destruidas:",
+    "lossDescriptionEnergy": "El sabotaje destruyó el 5% de los edificios de electricidad y minerales energéticos del objetivo (mínimo 1 por tipo). Desglose de pérdidas:",
+    "lossDescriptionFood": "El sabotaje destruyó el 5% de los edificios en las cuatro pestañas de producción de alimentos del objetivo (mínimo 1 por tipo). Desglose de edificios destruidos:",
+    "lossDescriptionManufacturing": "El sabotaje destruyó el 5% de los edificios en la categoría de Manufactura (mínimo 1 por tipo). Desglose de edificios destruidos:",
+    "successChance": "Probabilidad de éxito al lanzar la operación:",
+    "close": "Cerrar"
+  }
+}

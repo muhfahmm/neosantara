@@ -1,0 +1,50 @@
+{
+  "title": "Zadowolenie obywateli",
+  "infoButton": "Informacje o podnoszeniu zadowolenia obywateli",
+  "civilSatisfaction": "Zadowolenie cywilne:",
+  "statisticsTab": "Statystyki",
+  "increaseTab": "Podnieś zadowolenie",
+  "events": {
+    "concert": "Koncert",
+    "festival": "Festiwal",
+    "carnival": "Karnawał",
+    "davisCup": "Puchar Davisa",
+    "rugbyWorldCup": "Puchar Świata w Rugby",
+    "olympics": "Igrzyska Olimpijskie",
+    "fifaWorldCup": "Mistrzostwa Świata FIFA",
+    "f1Race": "Wyścig F1"
+  },
+  "finished": "Zakończono: {date}",
+  "satisfactionBonus": "+{value}% zadowolenia",
+  "sportsBonus": "+Premia Ministerstwa Sportu ({value}%)",
+  "duration": "Czas trwania: {days} dni",
+  "ongoing": "W trakcie",
+  "chooseEvent": "Wybierz wydarzenie",
+  "feedback": {
+    "success": "Prezydent uruchomił program {title}! Budżet zmniejszony o -{cost} NEO. Wydarzenie potrwa {duration} dni, a po jego zakończeniu {endDate} wzrośnie zadowolenie."
+  },
+  "info": {
+    "title": "Informacje o podnoszeniu zadowolenia obywateli",
+    "statisticsTitle": "Karta Statystyki",
+    "statisticsDescription": "Wyświetla pełny panel aktualnego stanu zadowolenia obywateli. Zawiera wykresy historyczne, czynniki wpływające na zadowolenie (gospodarka, bezpieczeństwo, usługi publiczne) oraz prognozę trendu na najbliższe dni.",
+    "statisticsUse": "Najlepsze do: dogłębnej analizy przed podjęciem decyzji strategicznych.",
+    "increaseTitle": "Karta Podnieś zadowolenie",
+    "increaseDescription": "Wyświetla listę wydarzeń i programów publicznych, które prezydent może uruchomić, aby zwiększyć zadowolenie obywateli. Każde wydarzenie ma własny koszt, czas trwania i premię do zadowolenia.",
+    "eventCompletion": "Wydarzenie trwa zgodnie z czasem trwania; wzrost zadowolenia następuje po jego zakończeniu.",
+    "singleEvent": "Jednocześnie może być aktywne tylko jedno wydarzenie.",
+    "diplomacyBonus": "Premia z badań nad dyplomacją wydarzeń może znacząco zwiększyć efekt wydarzenia.",
+    "tip": "Wskazówka: najpierw sprawdź kartę Statystyki, aby poznać aktualny poziom zadowolenia, a następnie wybierz najodpowiedniejsze wydarzenie na karcie Podnieś zadowolenie.",
+    "understood": "Rozumiem"
+  },
+  "insufficientFunds": {
+    "title": "Niewystarczające środki",
+    "closeLabel": "Zamknij okno niewystarczających środków",
+    "failed": "{action} nie powiodło się!",
+    "description": "Skarb państwa nie ma wystarczających środków na wykonanie tej akcji.",
+    "required": "Wymagane środki:",
+    "available": "Dostępny budżet:",
+    "shortage": "Brakująca kwota:",
+    "takeLoan": "Zaciągnij pożyczkę",
+    "sponsor": "Sponsoruj: {title}"
+  }
+}

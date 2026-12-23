@@ -1,0 +1,328 @@
+{
+  "title": "Thành Tựu Tổng Thống",
+  "tabMisi": "Nhiệm vụ",
+  "tabPencapaian": "Thành tựu",
+  "totalUnlocked": "Đã mở khóa",
+  "filterAll": "Tất cả",
+  "filterLocked": "Chưa mở khóa",
+  "filterUnlocked": "Đã mở khóa",
+  "filterCategory": "Danh mục",
+  "rewardClaimed": "Đã nhận",
+  "rewardLocked": "Đã khóa",
+  "progress": "Tiến độ",
+  "claimedToast": "Chúc mừng! Đã nhận thành công phần thưởng thành tựu \"{title}\": {reward}!",
+  "categories": {
+    "all": "Tất cả danh mục",
+    "kepuasan": "Hài lòng & Phúc lợi",
+    "populasi": "Dân số",
+    "produksi": "Sản xuất & Tiêu dùng",
+    "ekonomi": "Kinh tế",
+    "pembangunan": "Xây dựng",
+    "penelitian": "Nghiên cứu",
+    "kementerian": "Bộ & Nội các",
+    "geopolitik": "Địa chính trị & Ngoại giao",
+    "sosial_budaya": "Xã hội & Văn hóa",
+    "pertahanan": "Quốc phòng",
+    "tanggap_darurat": "Ứng phó khẩn cấp"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "Quốc Gia Thịnh Vượng",
+      "description": "Tăng chỉ số phúc lợi quốc gia thêm +10 so với mục tiêu trước đó cho đến khi đạt mục tiêu tối đa 100/100."
+    },
+    "kebahagiaan_merata": {
+      "title": "Hạnh Phúc Toàn Dân",
+      "description": "Tăng chỉ số hài lòng của người dân thêm +10 theo từng giai đoạn cho đến khi đạt mức hài lòng tối đa 100%."
+    },
+    "rumah_untuk_semua": {
+      "title": "Nhà Ở Cho Mọi Người",
+      "description": "Giải quyết tình trạng thiếu hụt nhà ở hoặc giảm số người vô gia cư xuống mức tối thiểu."
+    },
+    "layanan_untuk_semua": {
+      "title": "Dịch Vụ Cho Mọi Người",
+      "description": "Đáp ứng các nhu cầu cơ bản của dân số như lương thực, điện năng, nhà ở và công trình công cộng."
+    },
+    "penduduk_sehat": {
+      "title": "Dân Cư Khỏe Mạnh",
+      "description": "Bảo vệ sức khỏe cộng đồng và giảm thiểu tỷ lệ tử vong do dịch bệnh xuống dưới 20%."
+    },
+    "pertumbuhan_terjaga": {
+      "title": "Tăng Trưởng Ổn Định",
+      "description": "Duy trì tốc độ tăng trưởng dân số ở mức thặng dư (+) trong 6 tháng liên tiếp mà không bị thâm hụt (-). Gợi ý: Đảm bảo luôn đáp ứng đủ lương thực, cơ sở nhà ở và ổn định an ninh để không xảy ra sụt giảm dân số."
+    },
+    "mandiri_energi": {
+      "title": "Tự Chủ Năng Lượng",
+      "description": "Đáp ứng nhu cầu điện năng quốc gia không bị thiếu hụt trong nhiều tháng trong trò chơi."
+    },
+    "lumbung_pangan": {
+      "title": "Kho Lương Thực",
+      "description": "Đáp ứng nhu cầu lương thực của người dân và đạt thặng dư sản xuất."
+    },
+    "anggaran_sehat": {
+      "title": "Ngân Sách Lành Mạnh",
+      "description": "Ghi nhận thặng dư ngân sách và nguồn thu ngân khố quốc gia ổn định trong giai đoạn {periodText} (mục tiêu đánh giá: {targetDate})."
+    },
+    "bebas_utang": {
+      "title": "Không Nợ Công",
+      "description": "Thanh toán toàn bộ các khoản vay quốc gia đang lưu hành."
+    },
+    "mitra_dagang_dunia": {
+      "title": "Đối Tác Thương Mại Toàn Cầu",
+      "description": "Thực hiện giao dịch trên Thị trường Thương mại Toàn cầu bằng cách nhấn Bán, Mua hoặc Bán tất cả để tăng ngân khố quốc gia và mở rộng giao thương toàn cầu."
+    },
+    "daya_beli_terjaga": {
+      "title": "Giữ Vững Sức Mua",
+      "description": "Duy trì Chỉ số Hài lòng của Người dân về Giá Hàng hóa Thiết yếu vượt các mốc mục tiêu: 65, 75 và 80. Nhận thưởng hiện tại để kích hoạt mục tiêu tiếp theo!"
+    },
+    "pembangun_bangsa": {
+      "title": "Kiến Thiết Quốc Gia",
+      "description": "Xây dựng các cơ sở sản xuất, dịch vụ công và nhà ở."
+    },
+    "kota_terhubung": {
+      "title": "Đô Thị Kết Nối",
+      "description": "Xây dựng nhiều loại hình cơ sở hạ tầng giao thông."
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "Dịch Vụ Công Toàn Diện",
+      "description": "Xây dựng các cơ sở giáo dục, y tế và các dịch vụ công khác."
+    },
+    "penjaga_negeri": {
+      "title": "Người Bảo Vệ Đất Nước",
+      "description": "Xây dựng cơ sở hạ tầng quốc phòng và nâng cao mức độ sẵn sàng của lực lượng."
+    },
+    "mata_telinga_negara": {
+      "title": "Tai Mắt Quốc Gia",
+      "description": "Hoàn thành thành công các chiến dịch tình báo."
+    },
+    "wilayah_terkelola": {
+      "title": "Lãnh Thổ Ổn Định",
+      "description": "Ổn định các vùng lãnh thổ đã chiếm giữ hoặc sáp nhập."
+    },
+    "kesiapan_strategis": {
+      "title": "Sẵn Sàng Chiến Lược",
+      "description": "Hoàn thành các mục tiêu xây dựng hoặc nghiên cứu quốc phòng nâng cao."
+    },
+    "tanggap_bencana": {
+      "title": "Ứng Phó Thiên Tai",
+      "description": "Gợi ý: Phân bổ viện trợ và hoàn tất xử lý 100 sự kiện thiên tai xảy ra trên toàn quốc."
+    },
+    "bangun_kelistrikan": {
+      "title": "Xây Dựng Điện Lực",
+      "description": "Gợi ý: Xây dựng các cơ sở Điện lực đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_mineral_energi": {
+      "title": "Xây Dựng Khoáng Sản & Năng Lượng",
+      "description": "Gợi ý: Xây dựng các cơ sở Khoáng sản & Năng lượng đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_manufaktur": {
+      "title": "Xây Dựng Sản Xuất Công Nghiệp",
+      "description": "Gợi ý: Xây dựng các cơ sở Sản xuất Công nghiệp đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_peternakan": {
+      "title": "Xây Dựng Chăn Nuôi",
+      "description": "Gợi ý: Xây dựng các cơ sở Chăn nuôi đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_agrikultur": {
+      "title": "Xây Dựng Nông Nghiệp",
+      "description": "Gợi ý: Xây dựng các cơ sở Nông nghiệp đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_perikanan": {
+      "title": "Xây Dựng Thủy Sản",
+      "description": "Gợi ý: Xây dựng các cơ sở Thủy sản đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_olahan_pangan": {
+      "title": "Xây Dựng Chế Biến Thực Phẩm",
+      "description": "Gợi ý: Xây dựng các cơ sở Chế biến Thực phẩm đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_infrastruktur": {
+      "title": "Xây Dựng Cơ Sở Hạ Tầng",
+      "description": "Gợi ý: Xây dựng các cơ sở Hạ tầng đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_pendidikan": {
+      "title": "Xây Dựng Giáo Dục",
+      "description": "Gợi ý: Xây dựng các cơ sở Giáo dục đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_kesehatan": {
+      "title": "Xây Dựng Y Tế",
+      "description": "Gợi ý: Xây dựng các cơ sở Y tế đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_penegakan_hukum": {
+      "title": "Xây Dựng Thực Thi Pháp Luật",
+      "description": "Gợi ý: Xây dựng các cơ sở Thực thi Pháp luật đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "Xây Dựng Thể Thao & Giải Trí",
+      "description": "Gợi ý: Xây dựng các cơ sở Thể thao & Giải trí đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_komersial": {
+      "title": "Xây Dựng Thương Mại",
+      "description": "Gợi ý: Xây dựng các cơ sở Thương mại đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_rumah_subsidi": {
+      "title": "Xây Dựng Nhà Ở Trợ Cấp",
+      "description": "Gợi ý: Xây dựng các cơ sở Nhà ở Trợ cấp đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_apartemen": {
+      "title": "Xây Dựng Chung Cư",
+      "description": "Gợi ý: Xây dựng các cơ sở Chung cư đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_mansion": {
+      "title": "Xây Dựng Biệt Thự",
+      "description": "Gợi ý: Xây dựng các cơ sở Biệt thự đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "Xây Dựng Hạ Tầng Quân Sự",
+      "description": "Gợi ý: Xây dựng các cơ sở Hạ tầng Quân sự đạt mục tiêu 100 công trình quốc gia để củng cố chủ quyền đất nước."
+    },
+    "riset_ekonomi_industri": {
+      "title": "Nghiên Cứu Kinh Tế & Công Nghiệp",
+      "description": "Gợi ý: Hoàn thành toàn bộ 12 dự án nghiên cứu thuộc lĩnh vực Nghiên cứu Kinh tế & Công nghiệp tại Trung tâm Nghiên cứu Quốc gia."
+    },
+    "riset_militer_pertahanan": {
+      "title": "Nghiên Cứu Quân Sự & Quốc Phòng",
+      "description": "Gợi ý: Hoàn thành toàn bộ 18 dự án nghiên cứu thuộc lĩnh vực Nghiên cứu Quân sự & Quốc phòng tại Trung tâm Nghiên cứu Quốc gia."
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "Nghiên Cứu Ngoại Giao & Tình Báo",
+      "description": "Gợi ý: Hoàn thành toàn bộ 25 dự án nghiên cứu thuộc lĩnh vực Nghiên cứu Ngoại giao & Tình báo tại Trung tâm Nghiên cứu Quốc gia."
+    },
+    "kementerian_sempurna": {
+      "title": "Nội Các Tối Đa",
+      "description": "Gợi ý: Nâng cấp toàn bộ 15 bộ trong thẻ Bộ ngành lên đến Cấp 20/20 (lấp đầy toàn bộ 20 ô)."
+    },
+    "keamanan_sempurna": {
+      "title": "An Ninh Vững Mạnh",
+      "description": "Gợi ý: Nâng cấp toàn bộ 4 cục an ninh trong thẻ An ninh lên đến Cấp 20/20 (lấp đầy toàn bộ 20 ô)."
+    },
+    "layanan_sempurna": {
+      "title": "Dịch Vụ Xuất Sắc",
+      "description": "Gợi ý: Nâng cấp toàn bộ 2 cơ quan dịch vụ trong thẻ Dịch vụ lên đến Cấp 20/20 (lấp đầy toàn bộ 20 ô)."
+    },
+    "membangun_kedutaan_besar": {
+      "title": "Xây Dựng Đại Sứ Quán",
+      "description": "Gợi ý: Xây dựng đại sứ quán chính thức tại toàn bộ {target} quốc gia đối tác trên thế giới."
+    },
+    "pakta_non_agresi": {
+      "title": "Hiệp Ước Không Xâm Lược",
+      "description": "Gợi ý: Thỏa thuận và ký kết hiệp ước không xâm lược với toàn bộ {target} quốc gia đối tác trên thế giới."
+    },
+    "aliansi_pertahanan": {
+      "title": "Liên Minh Quốc Phòng",
+      "description": "Gợi ý: Thành lập hiệp ước liên minh phòng thủ quân sự với toàn bộ {target} quốc gia đối tác trên thế giới."
+    },
+    "perjanjian_dagang": {
+      "title": "Hiệp Định Thương Mại",
+      "description": "Gợi ý: Thiết lập hợp tác đối tác kinh tế và phê chuẩn hiệp định thương mại song phương với toàn bộ {target} quốc gia đối tác trên thế giới."
+    },
+    "kontrak_penelitian": {
+      "title": "Hợp Đồng Nghiên Cứu",
+      "description": "Gợi ý: Ký kết hợp đồng hợp tác nghiên cứu và khoa học song phương với toàn bộ {target} quốc gia đối tác trên thế giới."
+    },
+    "beri_tentara": {
+      "title": "Viện Trợ Quân Đội",
+      "description": "Gợi ý: Điều động đóng góp lực lượng quân đội hỗ trợ cho toàn bộ {target} quốc gia đối tác trên thế giới."
+    },
+    "beri_hadiah": {
+      "title": "Trao Quà Tặng",
+      "description": "Gợi ý: Gửi quỹ viện trợ và quà tặng ngoại giao cho toàn bộ {target} quốc gia đối tác trên thế giới."
+    },
+    "tingkatkan_hubungan": {
+      "title": "Nâng Cao Quan Hệ",
+      "description": "Gợi ý: Tiến hành ngoại giao song phương tích cực nhằm cải thiện quan hệ với toàn bộ {target} quốc gia đối tác trên thế giới."
+    },
+    "minta_bantuan": {
+      "title": "Đề Nghị Viện Trợ",
+      "description": "Gợi ý: Gửi và tiếp nhận yêu cầu hỗ trợ ngoại giao từ toàn bộ {target} quốc gia đối tác trên thế giới."
+    },
+    "berikan_wilayah": {
+      "title": "Chuyển Nhượng Lãnh Thổ",
+      "description": "Gợi ý: Hoàn tất thỏa thuận địa chính trị chuyển nhượng lãnh thổ với {target} quốc gia đối tác trên thế giới."
+    },
+    "kesamaan_agama": {
+      "title": "Đoàn Kết Tôn Giáo Toàn Cầu",
+      "description": "Xây dựng quan hệ hài hòa với các quốc gia trên thế giới có cùng tôn giáo với quốc gia của bạn."
+    },
+    "kesamaan_ideologi": {
+      "title": "Đối Tác Ý Thức Hệ Toàn Cầu",
+      "description": "Xây dựng khối đoàn kết học thuyết với các quốc gia trên thế giới có cùng ý thức hệ với quốc gia của bạn."
+    },
+    "tanggap_pandemi": {
+      "title": "Xử Lý Đại Dịch",
+      "description": "Gợi ý: Ứng phó, áp dụng biện pháp cách ly và phục hồi tình trạng y tế quốc gia trước 100 cuộc khủng hoảng đại dịch toàn cầu."
+    },
+    "tanggap_epidemi": {
+      "title": "Kiểm Soát Dịch Bệnh",
+      "description": "Gợi ý: Cung cấp hỗ trợ y tế khẩn cấp và xử lý 100 ổ dịch địa phương cho đến khi kiểm soát được sự lây lan."
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "Mục tiêu phúc lợi: {target}/100",
+    "satisfactionTarget": "Mục tiêu hài lòng: {target}%",
+    "diseaseMortality": "Tỷ lệ tử vong do bệnh: {rate}%",
+    "estimatedLivesAtRisk": "Ước tính số người có nguy cơ: {count} người",
+    "currentSurplusMonths": "Thặng dư hiện tại: {current} / 6 tháng",
+    "targetDuration": "Thời hạn mục tiêu: 1 năm (đến {date})",
+    "recordedSurplusMonths": "Thặng dư đã ghi nhận: {current} / 12 tháng",
+    "marketComplete": "Giao dịch thị trường toàn cầu: hoàn tất",
+    "marketPending": "Chưa có giao dịch toàn cầu",
+    "priceTierTarget": "Mục tiêu giai đoạn {stage}: {target}/100",
+    "priceSatisfactionIndex": "Chỉ số hài lòng giá hàng thiết yếu: {value}/100",
+    "totalFacilities": "Tổng số cơ sở: {count}",
+    "researchComplete": "Lĩnh vực hoàn tất ({current}/{target})",
+    "researchTarget": "Mục tiêu: hoàn thành {target} nghiên cứu",
+    "researchProgress": "Tiến độ nghiên cứu: {current} / {target} hoàn thành",
+    "allSlotsComplete": "Đã lấp đầy 20 ô ({current}/{target})",
+    "managementTarget": "Mục tiêu: {count} {unit} cấp 20/20",
+    "departmentsMaxed": "Tối đa 20/20: {current} / {total} cơ quan",
+    "goalComplete": "Hoàn tất ({current}/{target})",
+    "transferComplete": "Chuyển nhượng hoàn tất ({current}/{target})",
+    "targetCountries": "Mục tiêu: {target} quốc gia",
+    "countryProgress": "Tiến độ: {current} / {target} quốc gia",
+    "religion": "Tôn giáo: {name}",
+    "sameReligion": "Cùng tôn giáo: {current} / {target} quốc gia",
+    "ideology": "Ý thức hệ: {name}",
+    "sameIdeology": "Cùng ý thức hệ: {current} / {target} quốc gia",
+    "disasterComplete": "Đã khắc phục thiên tai ({current}/{target})",
+    "disasterTarget": "Mục tiêu: {target} thiên tai",
+    "pandemicComplete": "Đã khắc phục đại dịch ({current}/{target})",
+    "pandemicTarget": "Mục tiêu: {target} đại dịch",
+    "epidemicComplete": "Đã khắc phục dịch bệnh ({current}/{target})",
+    "epidemicTarget": "Mục tiêu: {target} dịch bệnh",
+    "progress": "Tiến độ: {current} / {target}",
+    "managementUnits": {
+      "ministries": "bộ",
+      "security": "cục an ninh",
+      "services": "cơ quan dịch vụ"
+    }
+  },
+  "building_achievements": {
+    "title_template": "Xây Dựng {name}",
+    "desc_template": "Gợi ý: Xây dựng thêm +{target} cơ sở {name} mới trên toàn quốc (tiến độ tính từ các công trình mới được xây).",
+    "badge_template": "Mục Tiêu Giai Đoạn {stage}: +{target} Công Trình Mới",
+    "progress_badge": "Công Trình Mới: {current} / {target}",
+    "finished_desc": "Chúc mừng! Bạn đã hoàn thành toàn bộ các giai đoạn mở rộng xây dựng {name} quốc gia (+{target} công trình mới).",
+    "finished_badge": "Hoàn Thành Xây Dựng (+5.000 Công Trình)",
+    "names": {
+      "kelistrikan": "Điện Lực",
+      "mineral_energi": "Khoáng Sản & Năng Lượng",
+      "manufaktur": "Sản Xuất Công Nghiệp",
+      "peternakan": "Chăn Nuôi",
+      "agrikultur": "Nông Nghiệp",
+      "perikanan": "Thủy Sản",
+      "olahan_pangan": "Chế Biến Thực Phẩm",
+      "infrastruktur": "Cơ Sở Hạ Tầng",
+      "pendidikan": "Giáo Dục",
+      "kesehatan": "Y Tế",
+      "penegakan_hukum": "Thực Thi Pháp Luật",
+      "olahraga_hiburan": "Thể Thao & Giải Trí",
+      "komersial": "Thương Mại",
+      "rumah_subsidi": "Nhà Ở Trợ Cấp",
+      "apartemen": "Chung Cư",
+      "mansion": "Biệt Thự",
+      "infrastruktur_militer": "Hạ Tầng Quân Sự"
+    },
+    "total_facilities": "Tổng Cơ Sở Quốc Gia: {total}"
+  },
+  "noAchievements": "Không có thành tựu nào phù hợp với bộ lọc.",
+  "oneYear": "1 Năm"
+}

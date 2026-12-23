@@ -1,0 +1,109 @@
+{
+  "title": "Empréstimos e Dívidas",
+  "infoButton": "Informações sobre empréstimos e dívidas",
+  "dayUnit": "dias",
+  "monthUnit": "meses",
+  "tabs": { "bilateral": "Outros Países", "multilateral": "Instituições Globais", "history": "Histórico" },
+  "search": { "placeholder": "Pesquisar nome do país credor...", "ariaLabel": "Pesquisar nome do país credor" },
+  "summary": {
+    "debtRatio": "Relação Dívida/PIB",
+    "safeLimit": "Limite Seguro:",
+    "totalDebt": "Carga Total da Dívida"
+  },
+  "institutions": { "imf": "Fundo Monetário Internacional (FMI)", "worldBank": "Banco Mundial" },
+  "bilateral": {
+    "noResults": "Nenhum país corresponde à pesquisa.",
+    "maximum": "Teto",
+    "gracePeriod": "Carência",
+    "borrow": "Tomar Empréstimo"
+  },
+  "institution": {
+    "restrictedBanner": "Empréstimos do FMI e do Banco Mundial bloqueados: ideologia comunista com média de nacionalização setorial acima de 50%.",
+    "blocked": "Solicitação bloqueada",
+    "available": "Disponível para empréstimo agora",
+    "cooldownRemaining": "Disponível novamente em {date}",
+    "interest": "Juros de {percent}%",
+    "amount": "Valor do Empréstimo",
+    "decreaseAmount": "Reduzir 1 milhão",
+    "setMaximumAmount": "Definir 15 milhões",
+    "repaymentTerm": "Prazo de Pagamento",
+    "submit": "Solicitar Crédito",
+    "errors": {
+      "restricted": "Empréstimos do FMI e do Banco Mundial não estão disponíveis para países comunistas com média de nacionalização acima de 50%.",
+      "cooldown": "Você poderá solicitar um novo empréstimo após {date}.",
+      "invalidAmount": "Insira um valor de empréstimo válido.",
+      "maximum": "O empréstimo máximo para {institution} é de {amount} NEO.",
+      "termRange": "Selecione um prazo entre 180 e 1825 dias."
+    }
+  },
+  "terms": {
+    "title": "Selecionar Prazo",
+    "selected": "Selecionado",
+    "shortDefault": "6 meses",
+    "options": {
+      "sixMonths": "6 Meses",
+      "nineMonths": "9 Meses",
+      "oneYear": "1 Ano",
+      "twoYears": "2 Anos",
+      "threeYears": "3 Anos",
+      "fourYears": "4 Anos",
+      "fiveYears": "5 Anos"
+    }
+  },
+  "history": {
+    "active": "Dívidas Ativas ({count})",
+    "paid": "Quitadas ({count})",
+    "emptyActive": "Não há dívidas ativas.",
+    "emptyPaid": "Ainda não há empréstimos quitados.",
+    "paymentAria": "Confirmar pagamento do empréstimo de {source}",
+    "headers": {
+      "source": "País",
+      "principal": "Valor Principal",
+      "interest": "Juros Iniciais",
+      "paid": "Já Pago",
+      "penalty": "Multa",
+      "currentTotal": "Total Atual",
+      "dueDate": "Vencimento"
+    }
+  },
+  "confirmation": {
+    "title": "Confirmar Empréstimo",
+    "source": "Fonte do Empréstimo",
+    "amount": "Valor do Empréstimo",
+    "interest": "Juros",
+    "term": "Prazo de Carência",
+    "totalPayment": "Pagamento Total",
+    "summary": "Resumo do Empréstimo",
+    "cashBalance": "Saldo do Tesouro Nacional",
+    "outstanding": "Total Devido",
+    "ready": "Empréstimo pronto para confirmação",
+    "approvalNote": "O valor do empréstimo será adicionado imediatamente ao tesouro nacional após a aprovação.",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar Empréstimo"
+  },
+  "payment": {
+    "title": "Confirmar Pagamento",
+    "amountDue": "Você pagará {amount}",
+    "sourceLabel": "para o empréstimo de",
+    "insufficientAlert": "O tesouro nacional não possui fundos suficientes para realizar este pagamento.",
+    "insufficient": "Dinheiro insuficiente para quitar integralmente este empréstimo",
+    "payNow": "Pagar Agora"
+  },
+  "penalties": {
+    "generalTitle": "Explicação de Multa por Atraso",
+    "detailTitle": "Detalhes da Multa por Atraso",
+    "loanData": "Dados do Empréstimo",
+    "accumulated": "Multa acumulada",
+    "missed": "Em atraso",
+    "general": {
+      "paragraphOne": "Se um empréstimo vencer e não puder ser quitado integralmente, o sistema pagará o máximo possível usando o tesouro nacional.",
+      "paragraphTwo": "Se ainda restar saldo devedor, o empréstimo será marcado como em atraso e uma multa será adicionada mensalmente.",
+      "paragraphThree": "Esse cálculo se aplica a empréstimos bilaterais e multilaterais."
+    }
+  },
+  "info": {
+    "title": "Informações sobre Empréstimos e Dívidas",
+    "paragraphOne": "Empréstimos de outros países ou instituições globais aumentam o caixa e a dívida total do país. Cada empréstimo tem juros e data de vencimento; portanto, verifique os termos antes de confirmar.",
+    "paragraphTwo": "A relação dívida/PIB compara a dívida total com o tamanho da economia do país. O limite seguro básico é de 60% e pode variar conforme bônus ativos. Acompanhe o histórico de empréstimos e efetue os pagamentos antes do vencimento para evitar multas."
+  }
+}

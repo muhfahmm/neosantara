@@ -1,0 +1,17 @@
+{
+  "title": "Detalhes do Crescimento Populacional",
+  "dailyNetGrowth": "Crescimento Líquido Diário",
+  "perHour": "/h",
+  "births": "Nascimentos",
+  "deaths": "Óbitos",
+  "factors": "Fatores que Influenciam",
+  "basePopulation": "População Base",
+  "people": "pessoas",
+  "welfare": "Bem-Estar",
+  "healthFacilities": "Instalações de Saúde",
+  "educationLevel": "Nível Educacional",
+  "open": "Abrir",
+  "points": "PONTOS",
+  "index": "ÍNDICE",
+  "ratio": "(proporção {value})"
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Ustawienia",
+  "backToPausedMenu": "Wróć do menu pauzy",
+  "audio": {
+    "musicVolume": "Głośność Muzyki ({value}%)",
+    "sfxVolume": "Efekty Dźwiękowe ({value}%)"
+  },
+  "display": {
+    "resolution": "Rozdzielczość Ekranu"
+  },
+  "theme": {
+    "title": "Motyw Wyglądu",
+    "dark": "Ciemny",
+    "light": "Jasny",
+    "storageError": "Nie można odczytać ani zapisać preferencji motywu na tym urządzeniu."
+  },
+  "map": {
+    "title": "Wyświetlanie Granic i Miast na Mapie",
+    "subtitle": "WIDOK MAPY",
+    "bordersOnly": "Tylko Granice Państw",
+    "all": "Wszystkie Szczegóły",
+    "showProvinceBorders": "Granice Prowincji",
+    "showMajorCities": "Duże Miasta",
+    "showCapitals": "Stolice"
+  },
+  "language": {
+    "title": "Ustawienia Języka",
+    "subtitle": "WYBÓR JĘZYKA",
+    "selectDesc": "Wybierz język interfejsu i tekstów gry.",
+    "current": "Aktywny Język",
+    "saved": "Wybór języka zapisany"
+  },
+  "themeStorageError": "Nie można odczytać ani zapisać preferencji motywu na tym urządzeniu."
+}

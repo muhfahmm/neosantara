@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "Lãnh thổ đã chiếm",
+    "infoTitle": "Lãnh thổ đã chiếm",
+    "infoDescription": "Danh sách này bao gồm các quốc gia đã bị sáp nhập hoàn toàn cũng như các thành phố vẫn đang được kiểm soát riêng lẻ. Dữ liệu cập nhật theo sự thay đổi quyền kiểm soát trên bản đồ.",
+    "emptyTitle": "Chưa có lãnh thổ nào bị chiếm",
+    "emptyDescription": "Các lãnh thổ hoặc thành phố do {country} kiểm soát sẽ xuất hiện tại đây.",
+    "countryFallback": "Quốc gia"
+  },
+  "summary": {
+    "description": "Lãnh thổ dưới quyền kiểm soát của {country}",
+    "annexedCountries": "Quốc gia đã sáp nhập: {count}",
+    "capturedCities": "Thành phố đã chiếm: {count}"
+  },
+  "territory": {
+    "fullAnnexation": "Sáp nhập hoàn toàn",
+    "capturedCityCount": "{count} thành phố đã chiếm",
+    "showCities": "Xem thành phố ({count})"
+  }
+}

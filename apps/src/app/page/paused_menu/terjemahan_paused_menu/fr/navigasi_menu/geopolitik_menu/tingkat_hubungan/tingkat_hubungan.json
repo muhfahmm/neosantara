@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "Niveau des relations diplomatiques",
+    "infoTitle": "Niveau des relations",
+    "infoDescription": "Consultez le niveau des relations diplomatiques avec les autres pays, filtrez les nations par statut relationnel et utilisez les actions diplomatiques disponibles pour les améliorer. Les relations influencent la coopération bilatérale et les réactions des autres pays."
+  },
+  "toolbar": {
+    "legend": "Légende des relations",
+    "improveAllAria": "Améliorer les relations avec tous les pays",
+    "improveAllTitle": "Améliorer les relations avec tous les pays",
+    "searchAria": "Rechercher un pays ou un continent",
+    "searchPlaceholder": "Rechercher pays / continent..."
+  },
+  "table": {
+    "number": "N°",
+    "country": "Nom du pays",
+    "continent": "Continent",
+    "embassies": "Ambassades",
+    "relation": "Niveau de relation",
+    "sortNumber": "Trier par numéro",
+    "sortCountry": "Trier par nom de pays",
+    "sortContinent": "Trier par continent",
+    "sortEmbassies": "Trier par statut d'ambassade",
+    "sortRelation": "Trier par niveau de relation",
+    "emptySearch": "Aucune donnée ne correspond à la recherche \"{query}\".",
+    "embassyPresent": "Ambassade présente",
+    "embassyAbsent": "Aucune"
+  },
+  "legend": {
+    "title": "Indicateurs de relations diplomatiques",
+    "countryCount": "({count} pays)"
+  },
+  "statuses": {
+    "veryPoor": "Très mauvaises",
+    "poor": "Mauvaises",
+    "neutral": "Neutres",
+    "good": "Bonnes",
+    "veryGood": "Très bonnes"
+  },
+  "continents": {
+    "asia": "Asie",
+    "africa": "Afrique",
+    "europe": "Europe",
+    "northAmerica": "Amérique du Nord",
+    "southAmerica": "Amérique du Sud",
+    "oceania": "Océanie",
+    "other": "Autres"
+  },
+  "diplomacy": {
+    "choosePath": "Choisir la voie diplomatique",
+    "moneyPath": "Voie financière (NEO)",
+    "commodityGiftPath": "Voie des dons de matières premières",
+    "allCountries": "Tous les pays"
+  },
+  "humanitarianAid": {
+    "title": "Programme d'aide humanitaire",
+    "inDevelopmentLine1": "En cours de",
+    "inDevelopmentLine2": "développement",
+    "description": "Le système d'envoi d'aide humanitaire internationale est actuellement en développement. Restez à l'écoute pour renforcer votre réputation et votre rayonnement humanitaire.",
+    "comingSoon": "Bientôt disponible"
+  }
+}

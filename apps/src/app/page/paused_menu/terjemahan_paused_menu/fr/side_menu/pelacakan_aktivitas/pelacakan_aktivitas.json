@@ -1,0 +1,15 @@
+{
+  "source": "Origine",
+  "ongoingCount": "{count} activité(s) en cours",
+  "subtitle": "ACTIVITÉS DIPLOMATIQUES & DE DÉFENSE",
+  "activeSince": "En cours depuis",
+  "eta": "Arrivée Estimée",
+  "target": "Destination",
+  "intercept": "Intercepter / Annuler",
+  "title": "Suivi des Activités",
+  "empty": "Aucune activité en cours.",
+  "actions": {
+    "open": "Ouvrir le suivi des activités",
+    "close": "Fermer le suivi des activités"
+  }
+}

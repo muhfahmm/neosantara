@@ -1,0 +1,180 @@
+{
+  "title": "Ekonomi Politikaları ve Sistem",
+  "infoButton": "Ekonomi politikaları ve sistem bilgileri",
+  "ariaLabel": "Ekonomi politikaları ve sistem bölümü",
+  "monthUnit": "ay",
+  "yearUnit": "yıl",
+  "tabs": {
+    "spectrum": "Sistem Spektrumu",
+    "policies": "Politika Kartları",
+    "ownership": "Üretim Mülkiyeti"
+  },
+  "satisfaction": "Halk Memnuniyeti Endeksi (Ekonomi Politikası)",
+  "info": {
+    "title": "Ekonomi Politikaları ve Sistem Bilgileri",
+    "description": "Ekonomik sistem spektrumunu ayarlayın, sektörel politikalar seçin ve üretim sektörlerinin mülkiyetini veya kamulaştırma düzeyini düzenleyin. Politika değişiklikleri ekonominin yönünü ve devletin kâr payını şekillendirir."
+  },
+  "spectrum": {
+    "populationImpact": "Nüfus etkisi",
+    "policyScore": "Politika Puanı: {score}/100",
+    "category": "Kategori: {category}",
+    "centralizedScale": "%0 MERKEZİ (KOMUTA)",
+    "freeMarketScale": "%100 SERBEST PİYASA",
+    "netPopulationImpact": "Net Nüfus Etkisi",
+    "gdpGrowthBonus": "GSYİH Büyüme Bonusu",
+    "categories": {
+      "centralized": "Merkezi",
+      "mixed": "Karma",
+      "freeMarket": "Serbest Piyasa"
+    },
+    "presets": {
+      "command": "Mutlak Komuta",
+      "socialism": "Sosyalizm",
+      "mixed": "Karma",
+      "regulatedMarket": "Düzenlenmiş Piyasa",
+      "laissezFaire": "Laissez-Faire"
+    },
+    "systems": {
+      "command": {
+        "title": "Komuta Ekonomisi",
+        "description": "Hükümet fiyat belirleme, üretim kotaları ve kaynak dağılımı üzerinde mutlak kontrole sahiptir. KİT'ler tüm ekonomik sektörlere hâkimdir."
+      },
+      "marketSocialism": {
+        "title": "Piyasa Sosyalizmi",
+        "description": "Hayati sektörler sıkı düzenlemelerle devlet kontrolündedir; küçük ve orta ölçekli işletmelerin ise sınırlı kâr kurallarıyla faaliyet göstermesine izin verilir."
+      },
+      "mixed": {
+        "title": "Karma Ekonomi",
+        "description": "Devlet düzenlemesi ile özel piyasa mekanizmalarının özgürlüğü arasında ideal bir denge. Devlet temel kamu hizmetlerini yönetir."
+      },
+      "regulatedMarket": {
+        "title": "Düzenlenmiş Serbest Piyasa",
+        "description": "Ekonomik büyümenin ana itici gücü özel piyasadır. Hükümet rekabet denetimine ve makroekonomik istikrara odaklanır."
+      },
+      "laissezFaire": {
+        "title": "Laissez-Faire / Serbest Kapitalizm",
+        "description": "Tam kuralsızlaştırma ve sınırsız piyasa özgürlüğü. İş dünyası rekabeti arz ve talep yasasına göre işler."
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "Temel Fiyat Kontrolü",
+      "optionA": {
+        "label": "Devlet Tavan Fiyatı",
+        "effect": "Fiyat istikrarı korunur, ancak mal kıtlığı riski artar."
+      },
+      "optionB": {
+        "label": "Saf Piyasa Mekanizması",
+        "effect": "Mal stoğu bol olur, ancak ani enflasyon sıçramalarına açıktır."
+      }
+    },
+    "strategic_ownership": {
+      "name": "Stratejik Sanayi Mülkiyeti",
+      "optionA": {
+        "label": "KİT Tekeli / Kamulaştırma",
+        "effect": "Devlet hazinesi gelirleri artar, ancak operasyonel verimlilik daha düşüktür."
+      },
+      "optionB": {
+        "label": "Özelleştirme ve Özel Yatırımcılar",
+        "effect": "İnovasyon ve verimlilik hızla artar, ancak devletin imtiyaz geliri daha düşüktür."
+      }
+    },
+    "trade_policy": {
+      "name": "Dış Ticaret Düzenlemesi",
+      "optionA": {
+        "label": "Sıkı Korumacılık",
+        "effect": "Yerli sanayi korunur, ancak tüketici seçenekleri sınırlanır."
+      },
+      "optionB": {
+        "label": "Serbest Ticaret",
+        "effect": "İhracat ve ithalat hızla artar, ancak yerli sanayi için rekabet daha zorlaşır."
+      }
+    },
+    "labor_regulation": {
+      "name": "İşgücü Politikası ve Asgari Ücret",
+      "optionA": {
+        "label": "Yüksek Asgari Ücret ve Sıkı Koruma",
+        "effect": "İşçi refahı artar, ancak yabancı yatırım çekiciliği düşer."
+      },
+      "optionB": {
+        "label": "Çalışma Esnekliği ve Serbest Sözleşmeler",
+        "effect": "İstihdam emilimi yüksek olur, ancak toplumsal eşitsizlik potansiyeli artar."
+      }
+    },
+    "land_property_rights": {
+      "name": "Arazi ve Mülkiyet Hakları",
+      "optionA": {
+        "label": "Devlet Mülkiyeti ve Ortak Kullanım Hakkı",
+        "effect": "Arazi ve konutlar devletin kontrolündedir; vatandaşlar ortak kullanım hakkına sahip olur."
+      },
+      "optionB": {
+        "label": "Mutlak Özel Mülkiyet Hakkı",
+        "effect": "Arazi ve mülk alım-satımı serbestçe gerçekleştirilir."
+      }
+    },
+    "labor_unions_rights": {
+      "name": "Sendika Hakları ve Yönetim Hakları",
+      "optionA": {
+        "label": "Devlet Sendikaları ve İşçi Konseyleri",
+        "effect": "Sendikalar devlet organına dönüşür; fabrika yönetimine kolektif işçi konseyleri katılır."
+      },
+      "optionB": {
+        "label": "İşgücü Piyasası Özgürlüğü",
+        "effect": "Özel yönetim liderlik eder; tedarik zincirinin aksamaması için grevler sınırlandırılabilir."
+      }
+    },
+    "monetary_banking": {
+      "name": "Para ve Bankacılık Politikası",
+      "optionA": {
+        "label": "Tek Merkez Bankası ve Döviz Kontrolü",
+        "effect": "Bankalar devlet kontrolündedir; döviz denetlenir ve yurt dışına sermaye kaçışı sınırlandırılır."
+      },
+      "optionB": {
+        "label": "Özel Bankacılık ve Serbest Sermaye Akışı",
+        "effect": "Rekabetçi bankacılık; sermaye giriş ve çıkışı engelsiz gerçekleşir."
+      }
+    }
+  },
+  "ownership": {
+    "level": "Seviye",
+    "stateShare": "Devlet payı: %{percent}",
+    "calculatingElectricity": "Tahmini elektrik fazlası hesaplanıyor...",
+    "electricityEstimate": "Fazladan tahmini devlet payı: {surplus} MW × {price} NEO × %{percent} = {amount} NEO. Elektrikte henüz alım-satım işlemi bulunmadığından bu tahmin Ulusal Bütçeye dahil edilmemiştir.",
+    "errors": {
+      "noMetadata": "Elektrik santrali meta verileri mevcut değil; fazla tahmini henüz hesaplanamıyor.",
+      "loadFailed": "Elektrik santrali meta verileri yüklenemedi."
+    },
+    "sectors": {
+      "electricity": "Elektrik",
+      "mineralsEnergy": "Mineraller ve Enerji",
+      "manufacturing": "İmalat",
+      "livestock": "Hayvancılık",
+      "agriculture": "Tarım",
+      "fisheries": "Balıkçılık",
+      "foodProcessing": "Gıda İşleme"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "Serbest Piyasa",
+        "description": "Sektör özel sektör tarafından yönetilir; devlet temel vergi ve imtiyaz payı alır."
+      },
+      "strictRegulation": {
+        "name": "Sıkı Düzenleme",
+        "description": "Devlet fiyatları ve kotaları düzenlerken özel sektör hâlâ baskındır."
+      },
+      "mixed": {
+        "name": "Karma Ekonomi",
+        "description": "Devlet çoğunluk hissesine sahiptir ve özel işletmecileri denetler."
+      },
+      "stateDominance": {
+        "name": "Devlet Hâkimiyeti",
+        "description": "Devlet üretken varlıkların neredeyse tamamını kontrol eder."
+      },
+      "fullNationalization": {
+        "name": "Tam Kamulaştırma",
+        "description": "Tüm üretken varlıklar devlet tarafından yönetilir."
+      }
+    }
+  }
+}

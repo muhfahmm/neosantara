@@ -1,0 +1,101 @@
+{
+  "menu": "Menú",
+  "profile": "Perfil",
+  "statusBar": {
+    "gems": "GEMS",
+    "kesejahteraan": "BIENESTAR",
+    "peringkat": "CLASIFICACIÓN",
+    "kepuasan": "SATISFACCIÓN",
+    "kasNegara": "TESORO NACIONAL",
+    "populasi": "POBLACIÓN",
+    "fpsMonitor": "MONITOR FPS"
+  },
+  "fpsDetails": {
+    "title": "Detalles de rendimiento del mapa",
+    "copyLog": "Copiar registro",
+    "renderTime": "Tiempo de renderizado",
+    "longTasks": "Tareas largas de JavaScript",
+    "cityLabels": "Etiquetas de ciudad",
+    "filledPolygons": "Polígonos rellenos",
+    "zoomScale": "Escala de zoom",
+    "canvas": "Lienzo (Ancho × Alto @ DPR)",
+    "cameraEvents": "Eventos de cámara",
+    "perSecond": "por segundo"
+  },
+  "tooltips": {
+    "gems": "Haz clic para abrir la Tienda de Gems",
+    "gemsTitle": "Saldo de Gems del jugador",
+    "gemsDesc": "Haz clic para comprar Gems en la Tienda de Gemas.",
+    "kesejahteraan": "Haz clic para ver detalles de bienestar",
+    "peringkat": "Haz clic para ver detalles de clasificación",
+    "kepuasan": "Haz clic para ver detalles de satisfacción",
+    "kasNegara": "Haz clic para abrir la Tienda del Tesoro Nacional (NEO)",
+    "kasNegaraTitle": "Presupuesto del Tesoro Nacional",
+    "kasNegaraDesc": "Haz clic para aumentar el tesoro nacional en la Tienda NEO.",
+    "populasi": "Haz clic para ver detalles de población",
+    "populationTitle": "Desglose demográfico",
+    "births": "Nacimientos",
+    "deaths": "Fallecimientos",
+    "netGrowth": "Crecimiento neto",
+    "fps": "Abrir detalles del monitor FPS"
+  },
+  "actions": {
+    "quickSave": "Guardado rápido",
+    "restart": "Reiniciar",
+    "openMenu": "Abrir menú de pausa",
+    "zoom": "Zoom"
+  },
+  "navigation": {
+    "gameMenu": "Menú del juego",
+    "mainMenu": "Navegación del menú principal",
+    "subMenu": "Navegación de submenús",
+    "mainMap": "Simulación principal",
+    "globalMap": "Mapa global",
+    "top": {
+      "groupLabel": "Navegación de vista del mapa",
+      "map": "Mapa táctico",
+      "diplomacy": "Relaciones diplomáticas",
+      "focusHome": "Enfocar y acercar a tu país"
+    },
+    "main": {
+      "kepuasan": "Satisfacción",
+      "populasi": "Población",
+      "produksiKonsumsi": "Producción y consumo",
+      "ekonomi": "Economía",
+      "pembangunan": "Construcción",
+      "pertahanan": "Defensa",
+      "geopolitik": "Geopolítica",
+      "sosialBudaya": "Social y cultura",
+      "kementerian": "Ministerios"
+    },
+    "sub": {
+      "kepuasanStatistics": "Estadísticas de satisfacción",
+      "increaseSatisfaction": "Aumentar satisfacción",
+      "populationSummary": "Resumen de población",
+      "trade": "Comercio",
+      "tax": "Impuestos",
+      "loans": "Préstamos",
+      "income": "Ingresos",
+      "purchasingPower": "Poder adquisitivo",
+      "economicSystem": "Sistema económico",
+      "production": "Producción",
+      "publicFacilities": "Espacios públicos",
+      "housing": "Vivienda residencial",
+      "nationalGrid": "Red nacional",
+      "foodIndustry": "Industria alimentaria",
+      "attackCountry": "Atacar país",
+      "intelligence": "Inteligencia",
+      "capturedTerritory": "Territorios capturados",
+      "fleet": "Flota",
+      "icbm": "Misil Balístico Intercontinental",
+      "un": "ONU",
+      "embassy": "Embajadas",
+      "internationalOrganizations": "Organizaciones internacionales",
+      "relationLevel": "Nivel de relación",
+      "religion": "Religión y creencias",
+      "nationalIdeology": "Ideología nacional",
+      "opennessDoctrine": "Doctrina y apertura",
+      "ministry": "Ministerios"
+    }
+  }
+}

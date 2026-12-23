@@ -1,0 +1,40 @@
+{
+  "title": "Impostos",
+  "infoButton": "Informações da política tributária",
+  "confirm": "Confirmar",
+  "taxes": {
+    "policyTitle": "Política Tributária Fiscal",
+    "vat": "Imposto sobre Valor Agregado (IVA)",
+    "corporate": "Imposto Corporativo",
+    "personalIncome": "Imposto de Renda Pessoa Física",
+    "excise": "Imposto Seletivo (Cigarros/Luxo)",
+    "environmental": "Imposto Ambiental"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Bônus Cristão Ortodoxo: arrecadação do imposto pessoal +{percent}%",
+    "buddhaEnvironmental": "Bônus Budista: arrecadação do imposto ambiental +{percent}%",
+    "ministry": "Bônus do Ministério da Fazenda: toda a arrecadação tributária +{percent}% (+{amount} NEO)",
+    "democracy": "Bônus de Democracia: toda a arrecadação tributária +{percent}%",
+    "capitalism": "Bônus de Capitalismo: toda a arrecadação tributária +{percent}%",
+    "liberalism": "Bônus de Liberalismo: toda a arrecadação tributária +{percent}%",
+    "conservatism": "Bônus de Conservadorismo: toda a arrecadação tributária +{percent}%",
+    "fiscalHarmony": "Bônus de Harmonização Fiscal Global: toda a arrecadação tributária +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "Receita Tributária Total",
+    "bonus": "+ bônus ({percent}%) =",
+    "populationImpact": "Impacto populacional dos impostos: {percent}% / mês"
+  },
+  "info": {
+    "title": "Informações da Política Tributária",
+    "description": "Ajuste as alíquotas tributárias nacionais para financiar gastos militares e infraestrutura pública. Cuidado: impostos altos podem provocar protestos populares!",
+    "satisfaction": "Índice de Satisfação Popular (Impostos)"
+  },
+  "confirmation": {
+    "title": "Confirmar alterações tributárias",
+    "changesApply": "As alterações nas alíquotas tributárias serão aplicadas conforme sua escolha. Continuar?",
+    "noChanges": "Ainda não há alterações nas alíquotas. Confirme para retornar ao diálogo.",
+    "back": "Voltar",
+    "yes": "Sim, confirmar"
+  }
+}

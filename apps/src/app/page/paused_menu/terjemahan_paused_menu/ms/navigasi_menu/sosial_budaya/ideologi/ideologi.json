@@ -1,0 +1,148 @@
+{
+  "title": "Falsafah & Ideologi Negara",
+  "tabCountry": "Ideologi Negara",
+  "tabWorld": "Dunia",
+  "searchPlaceholder": "Cari ideologi atau negara...",
+  "sortDefault": "Lalai",
+  "sortAvailableFirst": "Tersedia Dahulu",
+  "sortAZ": "Nama A-Z",
+  "sortZA": "Nama Z-A",
+  "currentIdeologyBadge": "Sedang Dianuti",
+  "scheduledBadge": "Perubahan Dijadualkan",
+  "scheduledFinishNotice": "Selesai dalam {days} hari ({date})",
+  "instantCostNotice": "Kos Serta-Merta: {cost} NEO",
+  "colCountry": "Negara",
+  "colIdeology": "Ideologi Rasmi",
+  "noData": "Tiada data ideologi.",
+  "ideologies": {
+    "demokrasi": "Demokrasi",
+    "monarki": "Monarki",
+    "kapitalisme": "Kapitalisme",
+    "sosialisme": "Sosialisme",
+    "komunisme": "Komunisme",
+    "nasionalisme": "Nasionalisme",
+    "konservatisme": "Konservatisme",
+    "liberalisme": "Liberalisme",
+    "otoritarianisme": "Autoritarianisme"
+  },
+  "bonuses": {
+    "demokrasi": "Hasil Cukai: +10%",
+    "monarki": "Kekuatan Tentera: +15%",
+    "kapitalisme": "Hasil Cukai: +50%",
+    "sosialisme": "Bonus ke Kadar Kelahiran: +10%",
+    "komunisme": "Pengeluaran Semua Sektor: +10%",
+    "nasionalisme": "Pengeluaran Makanan: +10%",
+    "konservatisme": "Hasil Cukai: +5%",
+    "liberalisme": "Hasil Cukai: +25%",
+    "otoritarianisme": "Kekuatan Tentera: +25%"
+  },
+  "infoModal": {
+    "title": "Maklumat Ideologi",
+    "buttonTitle": "Maklumat {ideology}",
+    "sectionCharacteristics": "Ciri-Ciri Utama",
+    "sectionPros": "Kelebihan & Manfaat",
+    "sectionCons": "Kelemahan & Risiko",
+    "sectionBonuses": "Bonus Kesan Utama Negara",
+    "btnClose": "Tutup",
+    "details": {
+      "demokrasi": {
+        "description": "Sistem pemerintahan yang meletakkan kuasa tertinggi di tangan rakyat dan dilaksanakan melalui pilihan raya berkala.",
+        "characteristics": {
+          "first": "Sistem berbilang parti dan kebebasan sivil",
+          "second": "Akauntabiliti awam yang tinggi",
+          "third": "Perlindungan hak asasi manusia"
+        }
+      },
+      "monarki": {
+        "description": "Sistem pemerintahan tradisional yang dipimpin oleh raja atau permaisuri, atau ketua negara yang mewarisi kuasa.",
+        "characteristics": {
+          "first": "Kepimpinan berdasarkan keturunan",
+          "second": "Kestabilan kepimpinan jangka panjang",
+          "third": "Tradisi budaya yang kukuh"
+        }
+      },
+      "kapitalisme": {
+        "description": "Sistem ekonomi dan politik yang memberi pemilik swasta kawalan ke atas perdagangan dan industri untuk memperoleh keuntungan.",
+        "characteristics": {
+          "first": "Pasaran bebas dan persaingan tinggi",
+          "second": "Pemilikan aset oleh pihak swasta",
+          "third": "Inovasi yang dipacu insentif kewangan"
+        }
+      },
+      "sosialisme": {
+        "description": "Sistem sosial dan ekonomi yang menguruskan alat pengeluaran dan pengagihan secara bersama demi kebajikan awam.",
+        "characteristics": {
+          "first": "Jaminan sosial yang meluas",
+          "second": "Pengagihan ekonomi yang saksama",
+          "third": "Perkhidmatan awam berkos rendah atau percuma"
+        }
+      },
+      "komunisme": {
+        "description": "Ideologi yang bertujuan membentuk masyarakat tanpa kelas melalui pemilikan bersama ke atas alat pengeluaran.",
+        "characteristics": {
+          "first": "Ekonomi yang dirancang sepenuhnya oleh negara",
+          "second": "Pemerintahan satu parti",
+          "third": "Pengagihan barangan secara kolektif"
+        }
+      },
+      "nasionalisme": {
+        "description": "Ideologi yang mengutamakan kedaulatan, perpaduan, budaya, dan kepentingan negara.",
+        "characteristics": {
+          "first": "Berdikari dalam ekonomi dan makanan",
+          "second": "Kebanggaan terhadap identiti kebangsaan",
+          "third": "Perlindungan daripada pengaruh luar"
+        }
+      },
+      "konservatisme": {
+        "description": "Fahaman yang mengutamakan pemeliharaan nilai tradisional, undang-undang, ketenteraman, dan institusi yang telah mantap.",
+        "characteristics": {
+          "first": "Kestabilan nilai budaya dan agama",
+          "second": "Ketenteraman sosial yang kukuh",
+          "third": "Perubahan berlaku secara berperingkat"
+        }
+      },
+      "liberalisme": {
+        "description": "Ideologi yang menumpukan kepada kebebasan individu, hak sivil, hubungan antarabangsa yang mesra, dan pasaran bebas.",
+        "characteristics": {
+          "first": "Kebebasan individu dan pasaran",
+          "second": "Sokongan terhadap globalisasi",
+          "third": "Peraturan ekonomi yang terhad"
+        }
+      },
+      "otoritarianisme": {
+        "description": "Sistem politik yang memusatkan kuasa kepada pemerintah tanpa pengawasan pembangkang yang berkesan.",
+        "characteristics": {
+          "first": "Kepimpinan berpusat dan tegas",
+          "second": "Penggerakkan sumber yang pantas",
+          "third": "Disiplin kebangsaan yang ketat"
+        }
+      }
+    }
+  },
+  "confirmModal": {
+    "titleInfo": "Keberkesanan Ideologi",
+    "titleConfirm": "Pengesahan Perubahan Ideologi",
+    "activeEffects": "Kesan ideologi yang sedang aktif",
+    "warningText": "Perubahan hala tuju ideologi negara memerlukan penyesuaian politik selama 7 hari atau kos serta-merta untuk kestabilan rejim pantas.",
+    "btnGradual": "Laksanakan Berperingkat (7 Hari)",
+    "btnInstant": "Laksanakan Serta-Merta ({cost} NEO)",
+    "btnCancel": "Batal"
+  },
+  "fundsModal": {
+    "title": "Dana Tidak Mencukupi!",
+    "desc": "Anda memerlukan {cost} NEO untuk melaksanakan perubahan serta-merta ini.",
+    "currentTreasury": "Perbendaharaan negara anda kini: {money} NEO",
+    "btnTakeLoan": "Ambil Pinjaman",
+    "btnClose": "Tutup"
+  },
+  "noSpecificBonus": "Tiada bonus khusus",
+  "feedback": {
+    "pendingChange": "Perubahan ideologi lain masih menunggu penyelesaian. Tunggu sehingga selesai sebelum menjadualkan perubahan baharu.",
+    "invalidDate": "Tarikh perubahan ideologi tidak sah."
+  },
+  "changeMessages": {
+    "instant": "Ideologi negara terus ditukar kepada {ideology}. Kos perubahan {cost} NEO.",
+    "instantCanceled": "Ideologi negara terus ditukar kepada {ideology}. Jadual perubahan terdahulu dibatalkan. Kos perubahan {cost} NEO.",
+    "scheduled": "Perubahan ideologi kepada {ideology} dijadualkan dalam {days} hari. Kos {cost} NEO telah ditolak."
+  }
+}

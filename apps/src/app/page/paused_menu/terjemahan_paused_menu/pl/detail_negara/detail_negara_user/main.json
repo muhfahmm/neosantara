@@ -1,0 +1,18 @@
+{
+  "subtitle": "Szczegóły Twojego kraju",
+  "badge": "TWÓJ KRAJ",
+  "capital": "Stolica",
+  "population": "Populacja",
+  "treasury": "Skarb Państwa",
+  "ideology": "Ideologia",
+  "religion": "Główna religia",
+  "dailyGdp": "Dzienny PKB",
+  "faithVictory": "Zwycięstwo religijne",
+  "ideologyVictory": "Zwycięstwo ideologiczne",
+  "militaryPower": "Łączna siła militarna (Potęga)",
+  "land": "Ląd",
+  "sea": "Morze",
+  "air": "Powietrze",
+  "footer": "To jest kraj, którym obecnie rządzisz",
+  "loadError": "Nie udało się załadować danych kraju: {error}"
+}

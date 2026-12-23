@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "Espionagem",
+    "targetFallback": "Alvo",
+    "infoTitle": "Inteligência",
+    "infoDescription": "Use a Espionagem para coletar informações de outros países. Cada operação exige orçamento e pode gerar consequências diplomáticas; escolha o alvo considerando os riscos e os resultados esperados.",
+    "searchPlaceholder": "Buscar país-alvo...",
+    "searchAriaLabel": "Buscar país-alvo",
+    "spionageTab": "Espionagem",
+    "sabotageTab": "Sabotagem"
+  },
+  "table": {
+    "number": "Nº",
+    "country": "País",
+    "land": "Terrestre",
+    "sea": "Naval",
+    "air": "Aéreo",
+    "totalPower": "Força Total",
+    "actions": "Ações",
+    "actionTitle": "Lançar missão de espionagem",
+    "actionAria": "Lançar missão de espionagem em {country}"
+  },
+  "confirmation": {
+    "title": "Confirmar Espionagem em {target}",
+    "operationTarget": "Objetivo da Operação de Espionagem",
+    "personnelTitle": "Agentes de Inteligência",
+    "personnelCount": "Espiões: {count}",
+    "recruit": "Recrutar",
+    "sendPersonnel": "Agentes para enviar:",
+    "maximum": "Máximo ({count})",
+    "decrease": "Reduzir agentes de espionagem",
+    "increase": "Aumentar agentes de espionagem",
+    "countAria": "Quantidade de agentes de espionagem",
+    "cancel": "Cancelar",
+    "launch": "Lançar Missão",
+    "depleted": "Sem Espiões",
+    "insufficientPersonnel": "Há {available} espiões disponíveis, mas a operação exige {required} agentes.",
+    "targets": {
+      "militer": {
+        "label": "Inteligência Militar e de Defesa",
+        "description": "Infiltrar-se no quartel-general militar para revelar o tamanho da frota, tecnologia de combate e prontidão das tropas."
+      },
+      "ekonomi": {
+        "label": "Inteligência Econômica e Orçamentária",
+        "description": "Revelar o saldo orçamentário do país, as alíquotas de impostos e a estimativa diária de arrecadação tributária."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Custo de viagem",
+    "calculating": "Calculando...",
+    "barrels": "barris de petróleo",
+    "stock": "Estoque",
+    "remaining": "Restante",
+    "fallback": "Tarifas do banco de dados indisponíveis; o custo usa uma estimativa temporária.",
+    "insufficient": "Estoque de petróleo insuficiente",
+    "warning": "Aviso: o petróleo restante está abaixo da necessidade diária da usina termelétrica ({amount} barris)."
+  },
+  "recruit": {
+    "title": "Recrutar Espiões",
+    "personnelNow": "Espiões Atuais:",
+    "person": "agentes",
+    "costPerPerson": "Custo por Agente:",
+    "count": "Quantidade a Recrutar:",
+    "maximum": "Máximo ({count})",
+    "totalCost": "Custo Total do Recrutamento:",
+    "availableBalance": "Tesouro / Saldo Disponível:",
+    "confirm": "Recrutar ({count})",
+    "insufficientFunds": "NEO Insuficiente"
+  },
+  "result": {
+    "title": "Resultado da Operação de Espionagem",
+    "success": "Missão de Espionagem Bem-Sucedida",
+    "failure": "Missão de Espionagem Fracassada",
+    "successMessage": "A operação de espionagem{operationTarget} foi executada com sucesso em {target}. Nossos agentes de inteligência obtiveram as informações sigilosas do alvo.",
+    "failureMessage": "A operação de espionagem{operationTarget} falhou em {target}. Os agentes de inteligência foram detectados pelas autoridades de segurança locais.",
+    "successChance": "Chance de sucesso no momento do lançamento da operação:",
+    "close": "Fechar"
+  },
+  "report": {
+    "fiscalTitle": "Relatório Fiscal de {country}",
+    "budget": "Orçamento Nacional",
+    "dailyTax": "Estimativa de Arrecadação Tributária",
+    "daily": "dia",
+    "militaryTitle": "Relatório de Poder Militar de {country}",
+    "land": "Terrestre",
+    "air": "Aéreo",
+    "sea": "Naval",
+    "unitsAndPower": "{units} unidades · força {power}",
+    "total": "Total: {units} unidades · força {power} · HP {health}",
+    "noUnits": "Nenhuma unidade detectada.",
+    "unit": "unidade",
+    "power": "força",
+    "health": "HP",
+    "taxLabels": {
+      "income_tax": "Imposto de Renda Pessoa Física",
+      "corporate_tax": "Imposto Corporativo",
+      "vat": "Imposto sobre Valor Agregado (IVA)",
+      "cigarette_tax": "Imposto Seletivo",
+      "environment_tax": "Imposto Ambiental"
+    }
+  }
+}

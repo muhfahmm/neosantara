@@ -1,0 +1,1691 @@
+{
+  "notificationMessages": {
+    "securityCouncilElection": {
+      "sender": "Secretaría de la Asamblea General de las Naciones Unidas",
+      "nominationTitle": " NOMINACIÓN DE MIEMBROS NO PERMANENTES DEL CS DE LA ONU ABIERTA",
+      "nominationMessage": "Se ha abierto el proceso de candidaturas para elegir a 5 de los 10 miembros no permanentes del Consejo de Seguridad de la ONU para el año {year}. Las nominaciones se realizan del 1 al 14 de junio en la Sede de la ONU, Nueva York.",
+      "campaignTitle": "INICIA LA CAMPAÑA DE ELECCIÓN DEL CS DE LA ONU",
+      "campaignMessage": "La campaña diplomática de los candidatos para la elección del año {year} se desarrolla del 15 al 24 de junio. La votación comienza el 25 de junio.",
+      "votingTitle": " INICIA LA VOTACIÓN DE MIEMBROS NO PERMANENTES DEL CS DE LA ONU",
+      "votingMessage": "La Asamblea General de la ONU comienza la elección de 5 miembros no permanentes del Consejo de Seguridad para el año {year}. La votación se realiza del 25 al 29 de junio.",
+      "resultsTitle": " RESULTADOS DE LA ELECCIÓN DE MIEMBROS NO PERMANENTES DEL CS DE LA ONU",
+      "resultsMessage": "Resultados de la elección del Consejo de Seguridad de la ONU del año {year}: {winners}. Los miembros electos ejercerán del 1 de enero de {startYear} al 31 de diciembre de {endYear}.",
+      "noResults": "resultados aún no disponibles"
+    },
+    "ratings": {
+      "satisfaction": "¡Informe al Presidente! El índice de satisfacción ciudadana ha caído a {value}/100. El descontento comienza a extenderse por varias provincias. Si sigue cayendo por debajo de 10, ¡una ola de protestas masivas será inevitable y la estabilidad nacional estará amenazada! Por favor, lance pronto un festival cultural o reduzca los impuestos a los bienes básicos.",
+      "ranking": "Presidente, el nivel de confianza popular (su Índice de Aprobación) ha descendido a {value}/100. El parlamento comienza a notar esta tendencia negativa y ya circulan rumores en la oposición sobre un juicio político. Si el índice cae por debajo de 10, ¡corre el riesgo de ser destituido! Por favor, atienda pronto las demandas del pueblo, estabilice los precios y proteja su bienestar.",
+      "welfare": "Informe al Presidente: el Índice de Bienestar Ciudadano ha caído hasta {value}/100. La falta de servicios básicos como educación, atención médica e infraestructura pública está provocando un deterioro masivo de la calidad de vida. Si continúa empeorando por debajo de 10, ¡una grave crisis humanitaria azotará el país! Construya pronto escuelas, hospitales, espacios públicos o implemente programas de asistencia directa."
+    },
+    "rebellion": "¡Informe al Presidente! Se ha desatado una ola de manifestaciones radicales y un movimiento separatista armado en {country}. ¡Los grupos rebeldes exigen un cambio de estatus político al gobierno central!",
+    "alliedAidRequest": "{target} ha sido atacado por sorpresa por las fuerzas militares de {attacker}. En virtud del Tratado de Alianza de Defensa Mutua, el aliado solicita asistencia militar para defender su soberanía territorial.",
+    "diserang": {
+      "threat": "¡Informe al Comandante! Se ha detectado que el país vecino, {enemy}, está movilizando divisiones blindadas cerca de la zona fronteriza. Aún no se han realizado disparos, pero constituye una provocación abierta.",
+      "borderAttack": "¡ALERTA MILITAR! ¡Las tropas militares de {enemy} atacaron nuestro puesto fronterizo principal! Hay intensos intercambios de fuego y artillería en el frente.",
+      "warDeclaration": "¡CONFLICTO MAYOR! ¡El gobierno de {enemy} ha emitido oficialmente una Declaración de Guerra total contra nuestro país! Sus fuerzas de combate avanzan rápidamente.",
+      "invasion": "¡INVASIÓN MILITAR MASIVA! ¡Las fuerzas conjuntas de {enemy} lanzaron una operación de invasión terrestre y aérea para capturar y anexionar nuestras provincias!",
+      "invasionWithoutTerritories": "¡INVASIÓN MILITAR MASIVA! ¡Las fuerzas conjuntas de {enemy} lanzaron una operación de invasión terrestre y aérea para penetrar nuestra defensa nacional! Actualmente no poseemos territorios anexionados que puedan ser capturados."
+    },
+    "icbm": {
+      "incomingAlert": "¡ALERTA DE EMERGENCIA DE MÁXIMO NIVEL! ¡Los radares de defensa detectaron el lanzamiento de un Misil Balístico Intercontinental (ICBM) con ojiva nuclear desde {launcher} dirigido directamente hacia {target}! ¡El tiempo estimado de impacto es cuestión de minutos!",
+      "programStarted": "¡Informe al Presidente! El Proyecto Secreto de Desarrollo del Programa Nuclear Nacional ({country}) ha comenzado oficialmente el {startDate}. Se están construyendo instalaciones de enriquecimiento de uranio, reactores de investigación e infraestructura estratégica de apoyo. Fecha estimada de finalización: {endDate}.",
+      "programCompleted": "¡NOTICIA ESTRATÉGICA DE ESTADO! ¡La construcción de las Instalaciones del Programa Nuclear Nacional ha concluido por completo! {country} es ahora oficialmente una Nación con Capacidad Nuclear. ¡El acceso al ensamblaje de Misiles ICBM y a las Operaciones de Guerra Nuclear está completamente desbloqueado!",
+      "testReport": "INFORME DE INTELIGENCIA GLOBAL: {tester} acaba de realizar una prueba de lanzamiento de un misil balístico intercontinental (ICBM) con ojiva nuclear hacia {target}. ¡Los sensores sísmicos y satélites de reconocimiento registraron fuertes vibraciones de explosión en el área de pruebas!"
+    },
+    "resolution": {
+      "cardTitle": " Resolución de la ONU: {resolutionType} {proposer}",
+      "worldWarBan": "¡Noticias de Diplomacia de la ONU! {proposer} presentó oficialmente la propuesta de \"Prohibición de Guerra\" para todo el mundo durante {duration}. Esta propuesta establece: Queda prohibido atacar a los países designados durante el período elegido. ¡La votación de la Asamblea General de la ONU se celebrará pronto!",
+      "worldProductionBan": "¡Noticias de Diplomacia de la ONU! {proposer} presentó oficialmente la propuesta de \"Prohibición de Producción\" para todo el mundo durante {duration}. Esta propuesta establece: La producción de {product} se detiene durante el período elegido. ¡La votación de la Asamblea General de la ONU se celebrará pronto!",
+      "targeted": {
+        "arms_embargo": "¡Noticias de Diplomacia de la ONU! {proposer} presentó oficialmente la propuesta de \"Embargo de Venta de Armas\" contra {target} durante {duration} debido a las malas tensiones bilaterales (Puntuación: {score}/100). Esta propuesta establece: Se prohíbe el comercio de armas durante el período elegido. ¡La votación de la Asamblea General de la ONU se celebrará pronto!",
+        "economic_embargo": "¡Noticias de Diplomacia de la ONU! {proposer} presentó oficialmente la propuesta de \"Embargo Económico\" contra {target} durante {duration} debido a las malas tensiones bilaterales (Puntuación: {score}/100). Esta propuesta establece: La producción de fábricas y minas, así como los ingresos estatales, caen un 60% durante el período elegido. ¡La votación de la Asamblea General de la ONU se celebrará pronto!",
+        "military_invasion": "¡Noticias de Diplomacia de la ONU! {proposer} presentó oficialmente la propuesta de \"Resolución de Invasión\" contra {target} durante {duration} debido a las malas tensiones bilaterales (Puntuación: {score}/100). Esta propuesta establece: La resolución permite invadir el país sin condena de otras naciones. ¡La votación de la Asamblea General de la ONU se celebrará pronto!",
+        "production_ban": "¡Noticias de Diplomacia de la ONU! {proposer} presentó oficialmente la propuesta de \"Prohibición de Producción\" contra {target} durante {duration} debido a las malas tensiones bilaterales (Puntuación: {score}/100). Esta propuesta establece: La producción de {product} se detiene durante el período elegido. ¡La votación de la Asamblea General de la ONU se celebrará pronto!"
+      }
+    }
+  },
+  "title": "Bandeja de Entrada y Notificaciones",
+  "menuButtonLabel": "Bandeja de entrada — mensajes y notificaciones",
+  "empty": "No Hay Mensajes",
+  "tabAll": "Todos",
+  "tabUnread": "No Leídos",
+  "tabImportant": "Importantes",
+  "markRead": "Marcar como Leído",
+  "deleteAll": "Eliminar Todo",
+  "messageStatus": "{total} Mensajes ({unread} No Leídos)",
+  "clearAll": "Eliminar Todos los Mensajes",
+  "selectToView": "Selecciona un mensaje a la izquierda para ver los detalles.",
+  "senderLabel": "Remitente",
+  "timeLabel": "Fecha/Hora",
+  "government": "Gobierno",
+  "types": {
+    "kepuasan": "Satisfacción Ciudadana",
+    "peringkat": "Aprobación y Seguridad",
+    "kesejahteraan": "Bienestar",
+    "spionase": "Operaciones de Inteligencia y Espionaje",
+    "sabotase": "Sabotaje de Instalaciones",
+    "diserang": "Ataque Militar",
+    "pemberontakan": "Rebelión Separatista",
+    "icbm": "Lanzamiento de Misil Balístico",
+    "perdagangan": "Comercio Bilateral",
+    "geopolitik": "Geopolítica y Diplomacia",
+    "bencana": "Desastres y Emergencias",
+    "ekonomi": "Economía y Finanzas",
+    "kebutuhan_pokok": "Necesidades Básicas Ciudadanas"
+  },
+  "offerMessages": {
+    "embassy": "Saludos cordiales, Presidente {user}. El gobierno de {partner} presenta una solicitud oficial para establecer una embajada en la capital de su país con el fin de estrechar las relaciones diplomáticas y la cooperación bilateral. ¿Acepta esta solicitud?",
+    "embassySender": "Ministerio de Asuntos Exteriores de {partner}",
+    "defenseAlliance": "Presidente {user}, el gobierno de {partner} propone un tratado de alianza de defensa mutua. Ambos países se comprometen a brindarse apoyo militar y compartir inteligencia estratégica en caso de invasión o ataque extranjero. ¿Está dispuesto a ratificarlo?",
+    "defenseAllianceSender": "Consejo de Seguridad y Defensa de {partner}",
+    "researchContract": "Presidente {user}, el Consorcio Nacional de Investigación de {partner} ofrece un contrato conjunto de investigación y desarrollo. Ambos países compartirán conocimientos y acelerarán la investigación en un 25% en áreas de tecnología estratégica. ¿Acepta este contrato?",
+    "researchContractSender": "Ministerio de Investigación, Tecnología y Ciencia de {partner}",
+    "tradeRelation": "Presidente {user}, el gobierno de {partner} desea ampliar la asociación estratégica y abrir rutas comerciales bilaterales. Este acuerdo otorga acceso exclusivo a productos de exportación-importación e incentivos arancelarios especiales. ¿Acepta ratificarlo?",
+    "tradeRelationSender": "Ministerio de Asuntos Exteriores y Comercio de {partner}"
+  },
+  "ratingWarning": {
+    "title": " Alerta Temprana: ¡La Satisfacción Ciudadana está Cayendo!",
+    "sender": "Ministerio del Interior",
+    "launchFestival": "Lanzar Festival Social",
+    "increaseSatisfaction": "Aumentar Satisfacción",
+    "rankingTitle": " Alerta Temprana: ¡La Confianza Pública está Cayendo!",
+    "rankingSender": "Jefatura de Gabinete Presidencial",
+    "welfareTitle": " Alerta Temprana: ¡Crisis de Bienestar Ciudadano!",
+    "welfareSender": "Ministerio Coordinador de Desarrollo Humano y Cultura",
+    "demonstratorsDispersed": "Multitud Dispersada",
+    "disperseDemonstration": "Dispersar Multitud"
+  },
+  "actions": {
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "confirm": "Confirmar",
+    "review": "Revisar",
+    "crackdown": "Actuar con Firmeza",
+    "dismiss": "Cerrar Notificación"
+  },
+  "toastTitle": "Nuevo Mensaje Recibido",
+  "openInbox": "Abrir Bandeja de Entrada ({count})",
+  "defaultSender": "Gobierno",
+  "fallbacks": {
+    "partner": "Socio",
+    "target": "Objetivo",
+    "region": "Región",
+    "disaster": "Desastre",
+    "epidemic": "Epidemia"
+  },
+  "nonAggressionOfferTitle": "Oferta de Pacto de No Agresión: {partner}",
+  "nonAggressionRecipient": "Presidente",
+  "nonAggressionSender": "Ministerio de Asuntos Exteriores y Diplomacia de {partner}",
+  "nonAggressionMessage": "El gobierno de {partner} propone oficialmente un Pacto de No Agresión bilateral. Ambos países se comprometen a mantener la paz, abstenerse de agresiones militares y preservar la estabilidad fronteriza. ¿Está dispuesto a firmar este acuerdo?",
+  "diplomacyPeaceBadge": "Diplomacia y Paz",
+  "senderPrefix": "Remitente: {sender} | Fecha: {date}",
+  "economicChangeLabels": {
+    "taxIncrease": "Subida de Impuestos",
+    "taxDecrease": "Bajada de Impuestos",
+    "priceIncrease": "Subida de Precios",
+    "priceDecrease": "Bajada de Precios",
+    "taxLabel": "Tipo de Impuesto",
+    "commodityLabel": "Producto",
+    "changeLabel": "Cambio"
+  },
+  "relation": "Puntuación de Relación",
+  "rejectPact": "Rechazar Pacto",
+  "acceptPact": "Ratificar Pacto de No Agresión",
+  "pactRejected": "PACTO DE NO AGRESIÓN CON {partner} RECHAZADO",
+  "pactAccepted": "PACTO DE NO AGRESIÓN CON {partner} EN VIGOR OFICIALMENTE",
+  "pbbSecurityCouncilTitle": "CONSEJO DE SEGURIDAD DE LA ONU: {proposer} → {target}",
+  "pbbSecurityCouncilSender": "Consejo de Seguridad de la ONU",
+  "pbbSecurityCouncilEmergency": "¡EMERGENCIA DEL CONSEJO DE SEGURIDAD DE LA ONU! {proposer} presentó oficialmente el borrador de la Operación Crítica \"{actionTitle}\" contra {target} durante {duration} debido a relaciones diplomáticas extremadamente malas (Puntuación: {score}/100). Esta acción implica: {actionDesc}. ¡La votación del Consejo de Seguridad se celebrará pronto!",
+  "pbbActions": {
+    "military": {
+      "title": "Invasión Militar",
+      "desc": "Todos los ejércitos unidos de todos los países atacan al país seleccionado."
+    },
+    "economic": {
+      "title": "Bloqueo Económico",
+      "desc": "Durante el período seleccionado, la producción de fábricas y minas se reduce en un 50%."
+    },
+    "naval": {
+      "title": "Bloqueo Naval",
+      "desc": "Durante el período seleccionado, la producción de fábricas y minas se reduce en un 25%."
+    },
+    "full": {
+      "title": "Bloqueo Total",
+      "desc": "Durante el período seleccionado, este país no puede firmar ningún contrato ni comerciar."
+    },
+    "treasure": {
+      "title": "Asistencia Logística",
+      "desc": "Proporciona asistencia de recursos y logística al país seleccionado."
+    }
+  },
+  "items": {
+    "emas": "Oro",
+    "uranium": "Uranio",
+    "batu_bara": "Carbón",
+    "minyak_bumi": "Petróleo",
+    "gas_alam": "Gas Natural",
+    "garam": "Sal",
+    "litium": "Litio",
+    "logam_tanah_jarang": "Tierras Raras",
+    "bijih_besi": "Mineral de Hierro",
+    "pabrik_semikonduktor": "Semiconductores",
+    "pabrik_mesin": "Maquinaria Industrial",
+    "pabrik_besi": "Acero y Hierro",
+    "semen_beton": "Cemento y Hormigón",
+    "kayu": "Madera Procesada",
+    "ayam_unggas": "Aves de Corral",
+    "sapi_perah": "Ganado Lechero",
+    "sapi_potong": "Ganado Vacuno",
+    "domba_kambing": "Ovejas y Cabras",
+    "padi": "Arroz con Cáscara",
+    "gandum": "Trigo",
+    "jagung": "Maíz",
+    "sayur": "Verduras",
+    "umbi": "Tubérculos",
+    "kedelai": "Soja",
+    "kelapa_sawit": "Palma Aceitera",
+    "kopi": "Café",
+    "teh": "Té",
+    "kakao": "Cacao",
+    "tebu": "Caña de Azúcar",
+    "karet": "Caucho",
+    "udang": "Camarones",
+    "mutiara": "Perlas",
+    "ikan": "Pescado Marino",
+    "air_mineral": "Agua Mineral",
+    "gula": "Azúcar Refinada",
+    "roti": "Pan Procesado",
+    "pengolahan_daging": "Carne Procesada",
+    "mie_instan": "Fideos Instantáneos",
+    "minyak_goreng": "Aceite de Cocina",
+    "susu": "Leche Fresca",
+    "beras": "Arroz"
+  },
+  "listTitles": {
+    "tradeJual": "Demanda de Mercado: {partner} Quiere Comprar {product}",
+    "tradeBeli": "Oferta Comercial: Comprar {product} de {partner}",
+    "tradeRelation": "Oferta de Tratado de Relación Comercial Bilateral: {partner}",
+    "spionase": "Informe de Espionaje: {partner}",
+    "sabotase": "Sabotaje de Infraestructura: {partner}",
+    "diserang": "¡Ataque Militar Contra el Territorio!",
+    "pemberontakan": "Rebelión Armada en {country}",
+    "icbm": "¡Alerta de Lanzamiento de ICBM Intercontinental!",
+    "embassy": "Embajada: Relaciones con {partner}",
+    "defenseAlliance": "Pacto de Alianza de Defensa: {partner}",
+    "researchContract": "Oferta de Contrato de Investigación: {partner}",
+    "hubunganPanas": "Aumento de Tensión Diplomática: {partner}",
+    "resolusiPBB": "Resolución de la ONU: {title}",
+    "keamananPBB": "Consejo de Seguridad de la ONU: {proposer} → {target}",
+    "bencana": "Desastre Natural: {name} en {province}",
+    "wabah": "Brote de Enfermedad: {name} en {province}",
+    "listrik": "Crisis Energética: Déficit Eléctrico",
+    "hunian": "Crisis Habitacional: Déficit de Vivienda",
+    "pangan": "Crisis Nacional de Seguridad Alimentaria",
+    "tempatUmum": "Déficit de Instalaciones y Lugares Públicos",
+    "populasi": "Crisis Demográfica y de Población",
+    "pajak": "Cambio de Tasas Impositivas Nacionales",
+    "harga": "Ajuste de Precios de Productos Básicos",
+    "subsidi": "Cambio en la Política de Subsidios Nacionales",
+    "sistemEkonomi": "Reforma del Sistema Económico",
+    "demo": "Protestas y Manifestaciones Ciudadanas",
+    "ideologi": "Cambio de Ideología Nacional",
+    "agama": "Definición de Política Religiosa Oficial",
+    "doktrin": "Cambio en la Doctrina de Apertura Nacional",
+    "penelitian": "Avance de Investigación Tecnológica",
+    "kabinet": "Reestructuración de la Composición del Gabinete",
+    "keamanan": "Informe de Estado de Seguridad Nacional",
+    "bantuanSekutu": "Asistencia Militar de Aliados",
+    "organisasi": "Membresía en Organización Internacional",
+    "kepuasan": "Nivel de Satisfacción Pública",
+    "peringkat": "Clasificación de Influencia Global",
+    "kesejahteraan": "Índice de Bienestar Social"
+  },
+  "trade": {
+    "defaultPartner": "Socio",
+    "unit": "Unidades",
+    "jualTitle": "DEMANDA DE MERCADO: {partner} QUIERE COMPRAR {product}",
+    "jualBadge": "Socio Extranjero",
+    "jualSender": "Delegación Económica de {partner}",
+    "jualMessage": "¡Informe al Presidente! Nuestro país socio, {partner}, sufre un déficit del producto {product} y desea importarlo de nosotros. Ofrecen un contrato de compra de {quantity} unidades de {product} a un precio de {price} NEO/unidad (Valor total de exportación: {total} NEO). ¡Es una oportunidad de oro para aumentar las divisas del tesoro nacional!",
+    "exportQty": "CANTIDAD DE EXPORTACIÓN",
+    "offerPrice": "PRECIO OFERTADO",
+    "totalRevenue": "INGRESOS TOTALES",
+    "beliTitle": "OFERTA COMERCIAL: COMPRAR {product} DE {partner}",
+    "beliBadge": "Socio Extranjero",
+    "beliSender": "Ministerio de Comercio de {partner}",
+    "beliMessage": "Saludos respetuosos, Presidente. Nuestro socio comercial, {partner}, nos presenta una oferta especial de exportación. Desean vender {quantity} unidades de {product} a un precio competitivo de {price} NEO/unidad (Total: {total} NEO). Esta oferta es muy beneficiosa para nuestras necesidades industriales nacionales. ¿Está dispuesto a aprobar esta compra?",
+    "buyQty": "CANTIDAD",
+    "unitPrice": "PRECIO UNITARIO",
+    "totalCost": "COSTO TOTAL",
+    "reject": "RECHAZAR",
+    "acceptSell": "APROBAR Y VENDER",
+    "acceptBuy": "APROBAR Y COMPRAR",
+    "tradeRelationTitle": "OFERTA DE TRATADO DE RELACIÓN COMERCIAL BILATERAL",
+    "tradeRelationBadge": "Relación Comercial",
+    "tradeRelationSuccess": "TRATADO COMERCIAL CON {partner} OFICIALIZADO",
+    "signPact": "FIRMAR TRATADO"
+  },
+  "defense": {
+    "sabotaseTitle": "SABOTAJE DE INFRAESTRUCTURA: {partner}",
+    "sabotaseBadge": "Operación de Sabotaje",
+    "sabotaseSuccess": "Sabotaje Exitoso",
+    "sabotaseFailed": "Sabotaje Frustrado",
+    "damageImpact": "Impacto del Daño: {effect}",
+    "facility": "Instalación: {target}",
+    "evacuated": "EQUIPO DE SABOTAJE EVACUADO",
+    "completed": "OPERACIÓN DE SABOTAJE FINALIZADA",
+    "spionaseTitle": " INFORME DE OPERACIÓN DE ESPIONAJE: {partner}",
+    "spionaseBadge": "Inteligencia y Espionaje",
+    "spionaseSuccess": "Misión Exitosa",
+    "spionaseFailed": "Agente Capturado",
+    "spionaseArchived": "El informe de inteligencia ha sido archivado",
+    "agentUpdated": "El estado del agente ha sido actualizado",
+    "pemberontakanTitle": "REBELIÓN ARMADA EN {country}",
+    "pemberontakanSender": "Autoridades de Seguridad de {country}",
+    "pemberontakanBadge": "Rebelión Regional",
+    "pemberontakanEffect": "Riesgo de Separatismo (años / meses / días): {risk} | Riesgo de Inestabilidad Nacional",
+    "independenceDeclarationRisk": "Riesgo de Declaración de Independencia",
+    "affectedRegion": "País/Región Afectada: {province}",
+    "risk": "Riesgo: {risk}",
+    "recoveryCost": "Costo de Operación de Restablecimiento: {cost} NEO",
+    "stabilized": "ESTABILIDAD RESTABLECIDA CON ÉXITO",
+    "quellRebellion": "Sofocar Rebelión con Firmeza",
+    "diserangTitle": " ¡ATAQUE MILITAR CONTRA EL TERRITORIO!",
+    "diserangBadge": "Invasión Militar",
+    "icbmTitle": "¡ALERTA DE LANZAMIENTO DE MISIL BALÍSTICO (ICBM)!",
+    "icbmBadge": "Amenaza Nuclear y Balística",
+    "attackSender": "Cuartel General de las Fuerzas Armadas",
+    "attackTitles": {
+      "threat": "Amenaza Fronteriza: Movilización de Tropas Enemigas",
+      "borderAttack": " Ataque Fronterizo: ¡Batallón Enemigo Abre Fuego!",
+      "warDeclaration": "¡Declaración Formal de Guerra por País Enemigo!",
+      "invasion": "Invasión a Gran Escala: ¡Captura Territorial!",
+      "invasionWithoutTerritories": "Invasión a Gran Escala: ¡Defensa del Territorio Nacional!"
+    },
+    "attackEffects": {
+      "threat": "Diplomacia / Movilización de Emergencia",
+      "borderAttack": "-5% Fuerza Militar, más de 50 Bajas",
+      "warDeclaration": "Guerra Activa, Economía -15%, Aprobación -10%",
+      "invasion": "Riesgo de Perder 1 Provincia si No se Defiende",
+      "invasionWithoutTerritories": "No hay territorios anexionados que puedan perderse"
+    },
+    "icbmTitles": {
+      "incoming": " ¡DETECCIÓN DE LANZAMIENTO DE MISIL NUCLEAR (ICBM)!",
+      "programStarted": " PROYECTO SECRETO: ¡Inicia el Desarrollo del Programa Nuclear!",
+      "programCompleted": " NUCLEAR ACTIVO: ¡El Programa Nuclear Nacional Entra en Operación Oficial!",
+      "testReport": "PRUEBA NUCLEAR Y DE MISIL ICBM: {tester}"
+    },
+    "icbmSenders": {
+      "incoming": "Comando Nacional de Defensa Aérea y Aeroespacial",
+      "program": "Comando Estratégico Nuclear y Ministerio de Defensa",
+      "testReport": "Agencia de Inteligencia Estratégica y Detección Sísmica Global"
+    },
+    "icbmEffects": {
+      "incoming": "Destrucción Total de la Ciudad y Millones de Víctimas si Falla la Intercepción",
+      "programStarted": "Finalización Estimada: {endDate}",
+      "programCompleted": "Instalaciones de Enriquecimiento Nuclear Activas y Ensamblaje de ICBM Desbloqueado",
+      "testReport": "Estado del Arsenal de Misiles de {tester}: {count} Unidades Listas para Combate"
+    },
+    "targetLocation": "Ubicación Objetivo",
+    "defaultTargetLocation": "Capital",
+    "deployDefense": "Desplegar Fuerzas de Defensa",
+    "defenseDeployed": "DEFENSA MILITAR DESPLEGADA",
+    "impact": "Impacto",
+    "mobilizationCost": "Costo de Movilización de Defensa",
+    "estimatedImpact": "Impacto Estimado: Destrucción a Gran Escala",
+    "allyAid": {
+      "requestHelp": "Solicitar Ayuda a Aliados",
+      "requested": "TROPAS ALIADAS EN CAMINO",
+      "noAllies": "No hay aliados de defensa activos",
+      "sender": "Cuartel General de las Fuerzas Armadas",
+      "requestSentTitle": " AYUDA ALIADA SOLICITADA",
+      "requestSentMessage": "La solicitud de asistencia defensiva para {target} durante el ataque de {attacker} se ha enviado a {count} aliados. Sus tropas ya se dirigen hacia la capital.",
+      "arrivalTitle": " TROPAS ALIADAS HAN LLEGADO",
+      "arrivalMessage": "Las fuerzas de {ally} han llegado a {target} para reforzar la defensa contra {attacker}."
+    }
+  },
+  "disaster": {
+    "naturalTitle": "DESASTRE NATURAL: {name} EN {province}",
+    "naturalBadge": "Desastre Natural",
+    "victims": "Víctimas Afectadas",
+    "financialLoss": "Pérdidas Financieras",
+    "infrastructureDamage": "Daños a la Infraestructura",
+    "aidCost": "Costo de Ayuda y Evacuación",
+    "sendAid": "Enviar Ayuda de Emergencia",
+    "emergencyAidSuccessTitle": "AYUDA DE EMERGENCIA ENVIADA",
+    "emergencyAidSuccessMessage": "¡Se entregó con éxito una ayuda de {cost} NEO! {populationText} La Aprobación Presidencial subió +5 puntos, y la satisfacción y el bienestar ciudadano aumentaron.",
+    "populationSaved": "{count} vidas salvadas.",
+    "policeOperationSuccessTitle": "Operación Policial Exitosa",
+    "policeOperationSuccessMessage": "La operación policial fue financiada con éxito por {cost} NEO. La Aprobación Presidencial subió +2 puntos, y aumentaron los niveles de seguridad, satisfacción y bienestar.",
+    "handled": "AYUDA ENTREGADA POR COMPLETO",
+    "wabahTitle": " BROTE DE ENFERMEDAD: {name} EN {province}",
+    "wabahBadge": "Brote de Enfermedad",
+    "infected": "Total de Infectados",
+    "quarantineCost": "Costo de Gestión de Cuarentena",
+    "quarantine": "Aplicar Cuarentena Regional",
+    "quarantineSuccess": "CUARENTENA REGIONAL APLICADA OFICIALMENTE"
+  },
+  "outbreak": {
+    "distribution": {
+      "pandemicNone": "Año seguro, 0 pandemias ({chancePercent}%)",
+      "pandemicOne": "1 pandemia en este año ({chancePercent}%)",
+      "epidemicNone": "Año seguro, 0 epidemias ({chancePercent}%)",
+      "epidemicOne": "1 epidemia en este año ({chancePercent}%)",
+      "epidemicTwo": "2 epidemias en este año ({chancePercent}%)"
+    },
+    "medicalAssistance": {
+      "alreadyHandled": "Este brote ya ha sido atendido.",
+      "populationRestored": "{count} personas fueron salvadas con éxito de {eventName}."
+    }
+  },
+  "geopolitics": {
+    "allianceTitle": " OFERTA DE ALIANZA DE DEFENSA: {partner}",
+    "allianceBadge": "Alianza Militar",
+    "allianceSigned": "ALIANZA DE DEFENSA CON {partner} EN VIGOR OFICIALMENTE",
+    "acceptAlliance": "FORMAR ALIANZA DE DEFENSA",
+    "researchContractTitle": "OFERTA DE CONTRATO DE INVESTIGACIÓN: {partner}",
+    "researchContractBadge": "Ciencia e Innovación",
+    "researchContractSigned": "CONTRATO DE INVESTIGACIÓN CON {partner} EN MARCHA",
+    "acceptResearch": "INICIAR COOPERACIÓN DE INVESTIGACIÓN",
+    "hotRelationTitle": " AUMENTO DE TENSIÓN DIPLOMÁTICA: {partner}",
+    "hotRelationSender": "Ministerio de Asuntos Exteriores e Inteligencia Diplomática",
+    "hotRelationTitle20": "RELACIÓN EN DETERIORO: {partner} ({score}/100)",
+    "hotRelationMessage20": "¡Advertencia diplomática! Las relaciones bilaterales con {partner} cayeron a un nivel crítico ({score}/100). Las tensiones geopolíticas pueden provocar sanciones económicas, expulsión de diplomáticos e incluso confrontación militar.",
+    "hotRelationTitle15": " TENSIÓN EN AUMENTO: {partner} CAE A {score}/100",
+    "hotRelationMessage15": "Las relaciones diplomáticas con {partner} descendieron a {score}/100, por debajo del umbral seguro de 20. Considera enviar una delegación de paz o asistencia diplomática.",
+    "hotRelationTitle10": "AMENAZA DE CONFLICTO: RELACIÓN CON {partner} MUY MALA ({score}/100)",
+    "hotRelationMessage10": "La tensión con {partner} aumenta (puntuación {score}/100). La embajada informa una caída en la cooperación y un fortalecimiento del sentimiento hostil entre la población.",
+    "hotRelationTitle5": "FRONTERA AMENAZADA: RELACIÓN CON {partner} CRÍTICA ({score}/100)",
+    "hotRelationMessage5": "Las relaciones diplomáticas con {partner} cayeron bruscamente a {score}/100. La oposición y las fuerzas armadas de ese país están desplegando armamento en la frontera.",
+    "hotRelationTitle1": " AL BORDE DE LA GUERRA: RELACIÓN CON {partner} ROTA ({score}/100)",
+    "hotRelationMessage1": "¡Emergencia nacional! Las relaciones diplomáticas con {partner} tocaron fondo ({score}/100). El contacto diplomático está casi cortado y el ejército rival está en máxima alerta. ¡Realiza diplomacia de emergencia de inmediato!",
+    "hotRelationBadge": "Crisis Diplomática",
+    "embassyTitle": " REPRESENTACIÓN DIPLOMÁTICA DE EMBAJADA: {partner}",
+    "embassyBadge": "Embajada",
+    "unResolutionTitle": " RESOLUCIÓN DE LA ONU: {title}",
+    "resolutionSender": "Secretaría General de la Asamblea General de la ONU",
+    "proposalLabel": "Propuesta",
+    "targetLabel": "Objetivo",
+    "globalTarget": "Todo el Mundo (Global)",
+    "globalSector": "Sector de Materias Primas Global",
+    "resolutionTypes": {
+      "war_ban": "Prohibición de Guerra",
+      "arms_embargo": "Embargo de Venta de Armas",
+      "economic_embargo": "Embargo Económico",
+      "military_invasion": "Resolución de Invasión",
+      "production_ban": "Prohibición de Producción"
+    },
+    "unResolutionBadge": "Resolución de la Asamblea General de la ONU",
+    "openResolution": "ABRIR DETALLES DE LA RESOLUCIÓN DE LA ONU",
+    "openEmbassy": "Abrir Embajada",
+    "openBilateralDiplomacy": "Abrir Diplomacia Bilateral",
+    "openCountryDetails": "Abrir Detalles del País"
+  },
+  "basicNeeds": {
+    "electricTitle": "CRISIS ENERGÉTICA: DÉFICIT ELÉCTRICO NACIONAL",
+    "electricBadge": "Necesidad Energética",
+    "housingTitle": "CRISIS HABITACIONAL: DÉFICIT DE VIVIENDA CIUDADANA",
+    "housingBadge": "Gestión Habitacional",
+    "foodTitle": "CRISIS NACIONAL DE SEGURIDAD ALIMENTARIA",
+    "foodBadge": "Seguridad Alimentaria",
+    "publicTitle": "DÉFICIT DE INSTALACIONES Y LUGARES PÚBLICOS",
+    "publicBadge": "Instalaciones Públicas",
+    "populationTitle": "CRISIS DEMOGRÁFICA Y DE POBLACIÓN",
+    "populationBadge": "Demografía Ciudadana",
+    "solveNow": "RESOLVER AHORA",
+    "resolved": "CRISIS RESUELTA",
+    "buildPowerPlant": "Construir Central Eléctrica",
+    "buildHousing": "Construir Viviendas",
+    "boostFood": "Aumentar Producción de Alimentos",
+    "buildPublicFacilities": "Construir Instalaciones Públicas",
+    "manageDemographics": "Gestionar Política Demográfica"
+  },
+  "tradeValidation": {
+    "closedSystem": {
+      "title": "SISTEMA ECONÓMICO CERRADO",
+      "message": "Tu país adopta el sistema económico \"{economyName}\", que está demasiado centralizado para realizar comercio global.",
+      "reasons": {
+        "1": "El sistema económico está demasiado centralizado (valor < 60)",
+        "2": "El control gubernamental sobre los sectores económicos es demasiado fuerte",
+        "3": "Las políticas proteccionistas impiden el acceso a los mercados internacionales"
+      },
+      "solutions": {
+        "1": "Cambia el sistema económico a Economía Mixta o más abierta",
+        "2": "Reduce la centralización privatizando algunos sectores estratégicos",
+        "3": "Aplica políticas de Libre Comercio para abrir los mercados internacionales"
+      }
+    },
+    "highCentralization": {
+      "title": "CENTRALIZACIÓN ECONÓMICA DEMASIADO ALTA",
+      "message": "Aunque el sistema económico es \"{economyName}\", el promedio de centralización sectorial sigue siendo demasiado alto (> 85) para el comercio global.",
+      "reasons": {
+        "1": "La centralización de los sectores económicos supera el umbral (85)",
+        "2": "Demasiados sectores están controlados directamente por el gobierno",
+        "3": "La política económica sigue siendo predominantemente centralizada"
+      },
+      "solutions": {
+        "1": "Reduce la centralización en los sectores de manufactura, comercio y banca",
+        "2": "Abre la propiedad de bienes a la inversión privada",
+        "3": "Liberaliza las políticas monetarias y bancarias"
+      }
+    }
+  },
+  "tradeModals": {
+    "closedTitle": "Acceso Comercial Denegado",
+    "closedSub": "Regulación de Mercado Cerrado",
+    "closedAlertTitle": "Sistema Económico Cerrado / Socialista Centralizado",
+    "closedAlertDesc": "El país socio ({partner}) rechazó o canceló la oferta comercial porque tu mercado interno aplica control estatal absoluto.",
+    "highCentralizationDesc": "El promedio de centralización de tus sectores económicos supera el límite permitido para el comercio internacional.",
+    "indicatorsTitle": "Indicadores de Centralización del Mercado",
+    "scoreCentralization": "Puntuación de Centralización",
+    "nationalization": "Nacionalización",
+    "ideologyFactor": "Factor Ideológico",
+    "religionFactor": "Factor Religioso",
+    "blockingReasonsTitle": "Factores Causantes del Bloqueo:",
+    "reasons": [
+      "Centralización económica extrema (puntuación superior a 85).",
+      "La ideología Comunismo/Socialismo Cerrado aumenta el control estatal.",
+      "Fricciones proteccionistas con bloques comerciales internacionales."
+    ],
+    "dismiss": "Entendido y Cerrar",
+    "dismissInfo": "Cerrar Información",
+    "stepResolutionTitle": "Pasos de Solución Necesarios:",
+    "recommendations": [
+      "Cambia el sistema económico en el menú de Política Económica",
+      "Reduce la puntuación de centralización económica por debajo de 85",
+      "Considera una ideología y regulaciones comerciales más abiertas"
+    ]
+  },
+  "social": {
+    "religionOfficialPolicy": "Definición de Política Religiosa Oficial",
+    "ideologyShift": "Cambio de Ideología Nacional",
+    "opennessDoctrine": "Cambio en la Doctrina de Apertura Nacional",
+    "scheduled": "Programado",
+    "inProcess": "En Proceso",
+    "officialInForce": "Oficialmente en Vigor",
+    "policyImpact": "Impacto de la Política:",
+    "approval": "Aprobación",
+    "religionLabel": "Religión",
+    "ideologyLabel": "Ideología"
+  },
+  "governance": {
+    "cabinetTitle": "Reestructuración de la Composición del Gabinete",
+    "ministry": "Ministerio",
+    "level": "Nivel",
+    "impact": "Impacto",
+    "researchTitle": "Avance de Investigación Tecnológica",
+    "activeResearch": "Investigación Activa",
+    "strategicSector": "Sector Estratégico"
+  },
+  "researchNotification": {
+    "sender": "Agencia Nacional de Investigación e Innovación (BRIN)",
+    "focusTitle": "CAMBIO DE ENFOQUE DE INVESTIGACIÓN",
+    "focusMessage": "El gobierno orientó los laboratorios y el presupuesto nacional para priorizar {name} ({scope}). {description}",
+    "startTitle": "NUEVA INVESTIGACIÓN INICIADA",
+    "upgradeTitle": "MEJORA DE INVESTIGACIÓN INICIADA",
+    "startMessage": "El gobierno comenzó a trabajar en la investigación \"{research}\". Tiempo estimado de finalización: {duration} días.",
+    "upgradeMessage": "El gobierno comenzó a mejorar la investigación \"{research}\" al nivel {level}. Tiempo estimado de finalización: {duration} días.",
+    "activeBadge": "Investigación Activa",
+    "strategicSector": "Sector Estratégico",
+    "newScope": "Nueva Investigación",
+    "upgradeScope": "Mejora de Nivel {level}",
+    "fallbackName": "Investigación Estratégica Nacional",
+    "fallbackScope": "Innovación Tecnológica y Desarrollo",
+    "fallbackDescription": "El gobierno definió un nuevo enfoque de investigación estratégica para acelerar el progreso nacional.",
+    "categories": {
+      "ekonomi": {
+        "name": "Investigación Económica e Industrial",
+        "scope": "Producción, Manufactura, Minería y Logística",
+        "description": "Desarrollo de tecnología de manufactura, eficiencia de cadenas de suministro minero, automatización de producción y aumento de ingresos de divisas."
+      },
+      "militer": {
+        "name": "Investigación Militar y de Defensa",
+        "scope": "Armamento, Guerra Cibernética y Defensa Nuclear",
+        "description": "Modernización de flotas de combate terrestres, navales y aéreas; ciberdefensa; sistemas interceptores de misiles balísticos y energía nuclear militar."
+      },
+      "diplomasi": {
+        "name": "Investigación Diplomática y de Inteligencia",
+        "scope": "Geopolítica, Criptografía e Inteligencia Global",
+        "description": "Fortalecimiento de la red internacional de inteligencia, cifrado de alto nivel y poder de negociación diplomática en la ONU."
+      }
+    }
+  },
+  "security": {
+    "nationalSecurityReport": "Informe de Estado de Seguridad Nacional",
+    "affectedCitizens": "Ciudadanos Afectados",
+    "totalLoss": "Pérdida Total",
+    "responseCost": "Costo de Respuesta",
+    "securityOperationsComplete": "OPERACIONES DE SEGURIDAD Y ORDEN COMPLETADAS",
+    "deploySecurity": "Desplegar Operación de Seguridad",
+    "alliedAid": "Asistencia Militar Aliada",
+    "allyLabel": "Aliado",
+    "attackerLabel": "Atacante",
+    "allianceStatus": "Estado de la Alianza",
+    "activeStatus": "ACTIVA",
+    "deadlineLabel": "Plazo de Respuesta",
+    "rejectionPenaltyLabel": "Penalización por Rechazo",
+    "rejectionPenalty": "Relación {value}",
+    "aidApproved": "ASISTENCIA MILITAR APROBADA",
+    "requestRejected": "SOLICITUD RECHAZADA",
+    "requestExpired": "SOLICITUD FINALIZADA / CADUCADA",
+    "requestPending": "SOLICITUD PENDIENTE",
+    "aidAccepted": "ASISTENCIA MILITAR ACEPTADA OFICIALMENTE",
+    "offerExpired": "OFERTA CADUCADA",
+    "aidRejected": "ASISTENCIA RECHAZADA",
+    "infantry": "Tropas de Infantería",
+    "armored": "Vehículos Blindados",
+    "jets": "Cazas de Combate",
+    "warships": "Buques de Guerra",
+    "orgMembership": "Membresía en Organización Internacional",
+    "accepted": "Aceptada",
+    "rejected": "Rechazada",
+    "securityRisk": "Riesgo de Seguridad y Alteración del Orden",
+    "operationsComplete": "OPERACIÓN DE SEGURIDAD FINALIZADA",
+    "ignore": "Ignorar"
+  },
+  "electricityCrisis": {
+    "hideDetail": "Ocultar Detalles",
+    "viewDetail": "Ver Detalles Completos",
+    "crisisDetail": "Detalle de la Crisis",
+    "deficit": "Déficit Eléctrico",
+    "severity": "Nivel de Gravedad",
+    "duration": "Duración Estimada",
+    "remainingDays": "Días Restantes",
+    "startDate": "Inicio",
+    "affectedAreas": "Áreas Afectadas",
+    "govImpactTitle": " Impacto en el Gobierno",
+    "govImpactDesc": "Esta crisis eléctrica afecta directamente el nivel de confianza pública. Cada notificación de déficit reducirá la puntuación de satisfacción ciudadana.",
+    "resolveButton": "Atender y Aplicar Impacto",
+    "days": "días"
+  },
+  "demo": {
+    "policyMenuUnavailable": "El menú de políticas para esta demanda aún no está disponible.",
+    "currentlyInStreets": "llenan actualmente las calles.",
+    "economyUnavailableTitle": "Menú de economía no disponible",
+    "economyUnavailableMessage": "Abre este diálogo desde una sesión de juego activa para cambiar la política.",
+    "generated": {
+      "subsidyTitle": "Manifestación Masiva: Rechazo a la Retirada del Subsidio de {subsidyName}",
+      "subsidySender": "Alianza Obrera, Estudiantes y Coalición de Sociedad Civil",
+      "subsidyMessage": "Estalló una ola de protestas tras la retirada del subsidio de {subsidyName} por parte del gobierno. Aproximadamente {demonstratorCount} personas llenan las calles exigiendo la restitución de la ayuda y protección social.",
+      "priceSender": "Unión de Consumidores, Asociación de Comerciantes y Comunidades Ciudadanas",
+      "priceextremeTitle": "Disturbios y Manifestación de Emergencia: Se Dispara el Precio de {itemName}",
+      "priceextremeMessage": "Alrededor de {demonstratorCount} personas bloquean centros de distribución tras subir el precio de {itemName} en {levelJump} niveles, de Rp {oldPrice} a Rp {newPrice}. La multitud exige derogar la política de precios.",
+      "pricestandardTitle": "Manifestación Ciudadana: Protesta por el Alza de {itemName}",
+      "pricestandardMessage": "Aproximadamente {demonstratorCount} ciudadanos protestan contra la subida del precio de {itemName} de Rp {oldPrice} a Rp {newPrice}. Las asociaciones de consumidores exigen estabilizar los precios.",
+      "taxTitle": "Huelga y Manifestación Nacional: Rechazo al Alza de {taxName}",
+      "taxSender": "Federación de Sindicatos y Asociación Nacional de Industriales",
+      "taxMessage": "Unos {demonstratorCount} trabajadores iniciaron una huelga luego de que la tasa de {taxName} subiera {rateDifference} puntos, de {oldRate}% a {newRate}%. Los manifestantes exigen cancelar la medida."
+    },
+    "cause": "Causa",
+    "actions": {
+      "ignored": "El gobierno no respondió a la manifestación. La protesta se marcó como ignorada y continúa en curso.",
+      "fulfilled": {
+        "subsidi": "El gobierno aceptó las demandas de subsidio. Los manifestantes se dispersaron y la Aprobación Presidencial subió {bonus} puntos.",
+        "harga": "El gobierno aceptó las demandas de ajuste de precios. Los manifestantes se dispersaron y la Aprobación Presidencial subió {bonus} puntos.",
+        "pajak": "El gobierno aceptó las demandas de revisión tributaria. Los manifestantes se dispersaron y la Aprobación Presidencial subió {bonus} puntos."
+      },
+      "dialogStarted": "El gobierno abrió un foro de diálogo con los representantes de los manifestantes."
+    },
+    "options": {
+      "water_cannon": {
+        "title": "Cañón de Agua",
+        "subtitle": "Chorro de agua a alta presión",
+        "description": "Dispara agua a alta presión para dispersar a la multitud sin causar heridas fatales.",
+        "effectiveness": "Baja (40% de probabilidad de dispersión)",
+        "casualties": "0% de víctimas mortales",
+        "impact": "Satisfacción -5, Aprobación -2. Si falla, la multitud se vuelve más agresiva y se burla de las fuerzas de seguridad."
+      },
+      "gas_air_mata": {
+        "title": "Gas Lacrimógeno",
+        "subtitle": "Gas CS para disolver la multitud",
+        "description": "Lanza gas CS sobre la multitud provocando irritación ocular y en las vías respiratorias.",
+        "effectiveness": "Media (70% de probabilidad de dispersión)",
+        "casualties": "1%–3% heridos o con dificultad respiratoria",
+        "impact": "Satisfacción -10, Aprobación -5. Puede provocar condena leve de la ONU."
+      },
+      "jam_malam": {
+        "title": "Toque de Queda y Bloqueo",
+        "subtitle": "Emergencia civil, corte de internet y cierre de vías",
+        "description": "Declara emergencia civil, cierra las vías de acceso a la capital y corta la red de internet.",
+        "effectiveness": "Media (requiere 2 días)",
+        "casualties": "0% de víctimas mortales",
+        "impact": "Satisfacción -8, Aprobación -5. El flujo de caja diario se ralentiza temporalmente por la interrupción comercial."
+      },
+      "brimob": {
+        "title": "Policía Antidisturbios",
+        "subtitle": "Unidades antidisturbios con escudos",
+        "description": "Despliega fuerzas antidisturbios con escudos y porras para arrestar o hacer retroceder a los manifestantes.",
+        "effectiveness": "Alta (85% de probabilidad de dispersión)",
+        "casualties": "5%–12% heridos graves o críticos",
+        "impact": "Satisfacción -15, Aprobación -10. Provoca condena de DD. HH. de la ONU y una caída de 20 puntos en relaciones diplomáticas."
+      },
+      "militer": {
+        "title": "Ejército (Completamente Armado)",
+        "subtitle": "Vehículos blindados, tanques y personal armado",
+        "description": "Despliega vehículos blindados, tanques y armas de fuego para dispersar a la multitud por la fuerza.",
+        "effectiveness": "Muy alta (95% de probabilidad de dispersión)",
+        "casualties": "20%–35% víctimas mortales",
+        "impact": "Satisfacción -25, Aprobación -20. Es casi seguro que la ONU convoque sesión de emergencia para imponer sanciones de embargo."
+      }
+    },
+    "causes": {
+      "subsidi": "Subsidios",
+      "harga": "Precios",
+      "pajak": "Impuestos"
+    },
+    "statuses": {
+      "active": "En curso",
+      "inDialogue": "En diálogo",
+      "ignored": "Ignorada",
+      "completed": "Finalizada",
+      "riot": "Disturbios",
+      "ongoing": "En curso"
+    },
+    "tooltips": {
+      "hardPower": "Usar las fuerzas de seguridad para dispersar a la multitud por la fuerza",
+      "dialog": "Realizar un diálogo público y escuchar las demandas de los manifestantes",
+      "fulfill": "Cumplir las demandas económicas de los manifestantes para calmar el malestar público",
+      "ignore": "Dejar la manifestación sin intervención gubernamental"
+    },
+    "mass": "Multitud",
+    "people": "personas",
+    "status": "Estado",
+    "ongoing": "EN CURSO",
+    "hardPower": "Actuar con Firmeza",
+    "dialog": "Diálogo Abierto",
+    "fulfill": "Cumplir Demandas",
+    "ignore": "Ignorar Protesta",
+    "disperseModalTitle": "Acción de Seguridad Nacional",
+    "disperseModalSub": "Opciones de Operación de Seguridad",
+    "operationCost": "Costo de Operación",
+    "cancel": "Cancelar",
+    "confirmDisperse": "¡Sí, Dispersar!",
+    "understood": "Entendido",
+    "securityUnit": "Unidad de Seguridad Interna",
+    "treasuryBalance": "Tesoro Nacional",
+    "operationOptions": "Opciones de Operación de Seguridad",
+    "effectiveness": "Eficacia",
+    "successChance": "Probabilidad de Éxito",
+    "casualties": "Víctimas",
+    "consequences": "Impacto y Consecuencias",
+    "highUNReviewRisk": "Muy alto riesgo de sesión internacional de DD. HH. de la ONU.",
+    "sanctionsLikely": "¡Resolución de sanciones de embargo de la ONU casi segura!",
+    "executeOperation": "Ejecutar Operación",
+    "insufficientFunds": "Fondos Insuficientes",
+    "crowdImpact": "Impacto sobre los Manifestantes",
+    "injuryImpact": "Irritación por gas, aplastamientos y lesiones físicas",
+    "populationImpact": "Reduce la población oficial del país",
+    "dispersed": "Multitud dispersada con éxito",
+    "stillAtSite": "Aún permanece en el lugar",
+    "confirmTitle": "Confirmar Operación de Fuerzas",
+    "confirmSubtitle": "Acción de Dispersión de Masas",
+    "confirmWarning": "Esta acción utilizará la fuerza coercitiva del Estado. ¡Será inevitable el riesgo de enfrentamientos físicos, víctimas mortales o heridos, caída del Índice de Satisfacción Ciudadana y descenso de la Aprobación Presidencial!",
+    "confirmQuestion": "¿Estás seguro de que deseas desplegar esta operación de dispersión?",
+    "reportTitleSuccess": "INFORME DE OPERACIÓN DE DISPERSIÓN DE MASAS",
+    "reportTitleClash": "INFORME DE ENFRENTAMIENTO / DISTURBIOS",
+    "injured": "Heridos",
+    "killed": "Fallecidos / Críticos",
+    "remainingProtesters": "Manifestantes Restantes",
+    "dialogForumTitle": "Foro de Diálogo Abierto",
+    "warningLabel": "Advertencia",
+    "backToGame": "Volver al Juego",
+    "laborLeader": "Líder Sindical",
+    "protesterRep": "Representante de los Manifestantes",
+    "anger": "Ira de la Multitud",
+    "trust": "Confianza Pública",
+    "demandsTitle": "Lista de Demandas Populares",
+    "refreshChoices": "Cambiar Alternativas de Respuesta",
+    "disperseWithPolice": "Dispersar con Fuerzas de Seguridad",
+    "sessionStarted": "Se inició la sesión de diálogo abierto. Elige la mejor respuesta para aliviar la tensión.",
+    "negotiationFailed": "No se pudo contactar con el servicio de negociación.",
+    "policyNegotiationFailed": "No se pudo contactar con el servicio de negociación de políticas.",
+    "policyChangesConfirmed": "El gobierno confirmó la demanda: {demand}. Cambios: {changes}.",
+    "policyFollowUpCommitted": "El gobierno se comprometió a dar seguimiento a la demanda: {demand}.",
+    "operation": {
+      "notFoundTitle": "Manifestación No Encontrada",
+      "notFoundMessage": "No hay ninguna manifestación activa que pueda dispersarse.",
+      "budgetTitle": "Presupuesto Insuficiente",
+      "insufficientBudget": "El presupuesto del tesoro nacional es insuficiente para la operación {operationName} ({currentBudget} NEO disponibles de {requiredBudget} NEO necesarios).",
+      "clashTitle": "🔥 Informe de Enfrentamiento / Disturbios",
+      "reportTitle": "🚨 Informe de Operación de Dispersión de Masas",
+      "sender": "Unidad de Seguridad Interna",
+      "clashMessage": "La operación {operationName} no logró contener la protesta. La situación derivó en disturbios; {injuredCount} ciudadanos resultaron heridos y quedan {remainingMassa} manifestantes.",
+      "reportMessage": "Operación {operationName} finalizada. Quedan {remainingMassa} manifestantes; se registraron {injuredCount} ciudadanos heridos.",
+      "infrastructureTitle": "⚠️ Alerta: Infraestructura Dañada por Disturbios en Protestas",
+      "infrastructureSender": "Ministerio de Obras Públicas y Seguridad Nacional",
+      "infrastructureMessage": "El intento de dispersar la multitud con {operationName} no logró contener la protesta y desencadenó actos vandálicos. Varias instalaciones públicas sufrieron daños. ¡Restablece pronto la estabilidad nacional!",
+      "unSanctionsTitle": "🚨 La ONU Convoca Sesión de Emergencia: Sanciones de Embargo Económico",
+      "unCondemnationTitle": "🌐 Condena Internacional: Violación de DD. HH.",
+      "unSender": "Consejo de Seguridad y Consejo de DD. HH. de la ONU",
+      "unSanctionsMessage": "El Consejo de Seguridad de la ONU celebró una reunión de emergencia para condenar el uso de fuerza militar con armamento pesado en {country}, que dejó hasta {casualties} víctimas. ¡Se incluirá de inmediato una propuesta de Resolución de Embargo Económico en la agenda de votación!",
+      "unCondemnationMessage": "El Consejo de Derechos Humanos de la ONU condenó el despliegue de {operationName} en {country} ({casualties} víctimas registradas). ¡Las relaciones bilaterales con {affectedCountryCount} países defensores de los DD. HH. cayeron drásticamente!",
+      "resultRiotTitle": "🔥 ¡Operación Fallida / Disturbios!",
+      "resultWaterCannonFailure": "¡El Cañón de Agua no logró hacer retroceder a los manifestantes! La multitud se burla de las fuerzas y la protesta crece. Satisfacción -{kepuasanPenalty} puntos y Aprobación Presidencial -{ratingPenalty} puntos.",
+      "resultOperationFailure": "¡Las fuerzas fueron superadas! El despliegue de {operationName} provocó enfrentamientos ({casualties} víctimas). Satisfacción -{kepuasanPenalty} puntos y Aprobación Presidencial -{ratingPenalty} puntos.",
+      "resultSuccessTitle": "🚨 Operación de Dispersión Finalizada",
+      "resultSuccessWithCasualties": "La multitud fue dispersada con éxito mediante {operationName}. Se registraron {casualties} víctimas mortales o heridas. Satisfacción Ciudadana -{kepuasanPenalty} puntos y Aprobación Presidencial -{ratingPenalty} puntos.",
+      "resultSuccessNoCasualties": "La multitud fue dispersada con éxito mediante {operationName}. No hubo víctimas mortales. Satisfacción Ciudadana -{kepuasanPenalty} puntos y Aprobación Presidencial -{ratingPenalty} puntos."
+    },
+    "negotiationLines": {
+      "sentence": "{opener} {subject}.",
+      "userOpeners": {
+        "0": "Reafirmar",
+        "1": "Comunicar",
+        "2": "Anunciar",
+        "3": "Establecer",
+        "4": "Ofrecer",
+        "5": "Declarar",
+        "6": "Proponer",
+        "7": "Abrir",
+        "8": "Impulsar",
+        "9": "Garantizar"
+      },
+      "userSubjects": {
+        "HARD_POWER": {
+          "0": "los límites del presupuesto gubernamental",
+          "1": "el rechazo total de las demandas",
+          "2": "una advertencia antes de cerrar el foro",
+          "3": "la prohibición de bloqueos viales",
+          "4": "el desalojo de protestas que interrumpan servicios públicos",
+          "5": "la línea roja de la política fiscal"
+        },
+        "SOFT_POWER": {
+          "0": "una mesa de trabajo sobre precios alimentarios",
+          "1": "un calendario de negociación de tres días",
+          "2": "una auditoría conjunta sobre la distribución de arroz",
+          "3": "un foro de representantes sindicales y del gobierno",
+          "4": "un informe público sobre el IVA",
+          "5": "una mediación con líderes comunitarios"
+        },
+        "CONCESSION": {
+          "0": "un subsidio al arroz para familias vulnerables",
+          "1": "asistencia directa en efectivo de emergencia",
+          "2": "la revisión de la tasa de IVA en productos básicos",
+          "3": "un fondo de estabilización de precios de mercado",
+          "4": "un alivio fiscal para pequeñas empresas",
+          "5": "un programa de alimentos económicos esta semana"
+        }
+      },
+      "npcOpeners": {
+        "0": "La multitud considera que",
+        "1": "Escuchamos que",
+        "2": "Los trabajadores sienten que",
+        "3": "Los ciudadanos exigen que",
+        "4": "Los representantes en terreno ven que",
+        "5": "Las familias afectadas esperan que",
+        "6": "La alianza obrera afirma que",
+        "7": "La población en las calles percibe que",
+        "8": "Necesitamos asegurar que",
+        "9": "El pueblo quiere ver que"
+      },
+      "npcSubjects": {
+        "HARD_POWER": {
+          "0": "la presión no reducirá los precios de los alimentos",
+          "1": "las amenazas no son respuesta al costo de vida",
+          "2": "el orden por la fuerza sin soluciones aumentará la tensión",
+          "3": "el rechazo total debilita aún más la confianza",
+          "4": "el gobierno debe escuchar antes de tomar medidas duras",
+          "5": "este foro no debe convertirse en un espacio de intimidación"
+        },
+        "SOFT_POWER": {
+          "0": "un calendario claro nos dará motivos para contener a la multitud",
+          "1": "el diálogo debe incluir metas verificables",
+          "2": "la transparencia es el primer paso para recuperar la confianza",
+          "3": "estamos listos para cooperar si hay responsables definidos",
+          "4": "se puede dar tiempo si se atienden las necesidades urgentes",
+          "5": "esta medida debe demostrarse pronto en la práctica"
+        },
+        "CONCESSION": {
+          "0": "esta medida concreta da esperanza a las familias con dificultades",
+          "1": "la ayuda inmediata puede aliviar la situación en las calles",
+          "2": "este compromiso debe vigilarse hasta que llegue realmente a la gente",
+          "3": "valoramos la disposición del gobierno para actuar",
+          "4": "la confianza empieza a crecer cuando las políticas priorizan lo básico",
+          "5": "la gente juzgará la ejecución real, no solo los anuncios"
+        }
+      },
+      "successSubjects": {
+        "0": "aceptamos este acuerdo; supervisaremos su cumplimiento",
+        "1": "se abre una vía pacífica y la multitud se dispersará en orden"
+      },
+      "riotResponse": "Este rechazo desató disturbios. La negociación fracasó.",
+      "walkoutResponse": "Se agotó nuestra paciencia. Los representantes de la multitud abandonan el foro.",
+      "events": {
+        "blockade": "La multitud bloquea el acceso hacia el centro de gobierno.",
+        "clashes": "Comienzan enfrentamientos esporádicos alrededor del lugar de la protesta.",
+        "riot": "Los disturbios se extienden; las instalaciones públicas corren riesgo de sufrir daños."
+      },
+      "policySubjects": {
+        "tax": "la política tributaria",
+        "price": "el precio de los productos básicos",
+        "subsidy": "la asignación de subsidios"
+      },
+      "noDetailedChanges": "aún no se han registrado cambios detallados",
+      "policyResponses": {
+        "riot": "Escuchamos que el gobierno confirmó la demanda “{demand}”, incluyendo {actionSummary}. Sin embargo, la ira de la multitud sigue al máximo; este anuncio aún no basta para detener los disturbios.",
+        "walkout": "Tomamos nota de la confirmación sobre “{demand}” respecto a {subject} ({actionSummary}), pero la paciencia de los representantes se agotó. Abandonamos el foro y esperaremos pruebas de su aplicación en terreno.",
+        "success": "Aceptamos la confirmación del gobierno sobre la demanda “{demand}”. Los cambios registrados en {subject} son {actionSummary}. Comunicaremos este acuerdo a la multitud y supervisaremos su cumplimiento.",
+        "ongoing": "Tomamos nota de que el gobierno confirmó la demanda “{demand}”. Para {subject}, los cambios comunicados son {actionSummary}. Es un paso relevante; esperaremos su aplicación y pedimos que representantes ciudadanos participen en la supervisión."
+      }
+    }
+  },
+  "economicChange": {
+    "tax": {
+      "sender": "Dirección General de Impuestos y Asociaciones Empresariales",
+      "increaseTitle": "Protesta Pública: Subida de Tasa de {taxName} ({oldRate}% → {newRate}%)",
+      "increaseMessage": "Sindicatos y empresarios expresaron su descontento por el aumento de {taxName} del {oldRate}% al {newRate}%. Se considera que la medida reduce el poder adquisitivo y eleva la carga sobre el capital industrial.",
+      "decreaseTitle": "Aprobación Pública: Reducción de Tasa de {taxName} ({oldRate}% → {newRate}%)",
+      "decreaseMessage": "La población y el sector industrial celebran la reducción de {taxName} del {oldRate}% al {newRate}%. Se espera que la medida estimule el consumo interno y la competitividad de la inversión."
+    },
+    "price": {
+      "sender": "Asociación de Comerciantes de Mercado y Consumidores",
+      "increaseTitle": "Alza de Precios: {itemName} Se Dispara (Rp {oldPrice} → Rp {newPrice})",
+      "increaseMessage": "Hogares y pequeños comerciantes se quejan por el aumento del precio de {itemName} de Rp {oldPrice} a Rp {newPrice}. Este incremento presiona el poder adquisitivo de los ciudadanos de bajos ingresos.",
+      "decreaseTitle": "Precio Accesible: {itemName} Baja (Rp {oldPrice} → Rp {newPrice})",
+      "decreaseMessage": "La ciudadanía celebra la caída del precio de {itemName} de Rp {oldPrice} a Rp {newPrice}. Unos alimentos más accesibles ayudan a contener la inflación y mejoran la satisfacción pública."
+    },
+    "subsidy": {
+      "sender": "Ministerio de Finanzas y Organizaciones Civiles",
+      "grantedTitle": "Asignación de Subsidio: {subsidyName} Aprobado Oficialmente",
+      "grantedMessage": "La decisión del gobierno de asignar el subsidio de {subsidyName} fue bien recibida. Se considera que esta ayuda respalda el poder adquisitivo y el bienestar ciudadano.",
+      "withdrawnTitle": " Descontento Social: Retirada de {subsidyName}",
+      "withdrawnMessage": "Surgieron descontento y protestas después de que el gobierno retirara el subsidio de {subsidyName}. Se teme que el ajuste presupuestario aumente el costo de vida."
+    },
+    "system": {
+      "sender": "Ministerio Coordinador de Economía y Consejo Económico Nacional",
+      "title": "Reforma del Sistema Económico: {systemName} ({sliderValue}%)",
+      "message": "El gobierno actualizó la orientación de la política y el sistema económico nacional a {systemName} (puntuación del espectro: {sliderValue}%). Este cambio afecta precios, propiedad de activos estratégicos, empleo y comercio exterior.",
+      "label": "Sistema",
+      "spectrum": "Espectro",
+      "applied": "Tarjeta de Política Aplicada"
+    }
+  },
+  "policyNotice": {
+    "policyImpact": "Impacto de la Política",
+    "ministry": "Ministerio",
+    "activeResearch": "Investigación Activa",
+    "strategicSector": "Sector Estratégico"
+  },
+  "durationUnits": {
+    "monthOne": "{count} mes",
+    "monthMany": "{count} meses",
+    "yearOne": "{count} año",
+    "yearMany": "{count} años"
+  },
+  "resultModals": {
+    "provinceReferendumInactiveTitle": "El Referéndum Ya No Está en Curso",
+    "provinceReferendumInactiveMessage": "El referéndum en {target} ya finalizó o dejó de estar activo. No se realizó ninguna acción.",
+    "provinceCrackdownTitle": "Multitud Dispersada con Violencia",
+    "provinceCrackdownMessage": "{baseMessage} Las fuerzas dispersaron a la multitud con violencia: se registraron {casualties} víctimas mortales y la tensión subió {increase} puntos hasta {tension}/100.{referendumNote}",
+    "provinceCrackdownPendingReferendumNote": " Esta represión refuerza el apoyo a la independencia en el referéndum en curso.",
+    "provinceCrackdownStartedReferendumNote": " La tensión alcanzó 100; comenzó un referéndum de independencia que durará hasta el {votingEndsAt}.",
+    "diplomaticActionBlockedTitle": "Acción Diplomática Bloqueada",
+    "diplomaticActionBlockedMessage": "La oferta con {country} no puede procesarse mientras siga activa una Guerra Bilateral o un Embargo Económico de la ONU.",
+    "embassyOfferIneligibleTitle": "La Oferta de Embajada Ya No Cumple los Requisitos",
+    "embassyOfferIneligibleMessage": "La relación con {country} debe ser de al menos {minimumRelation} para aceptar la oferta de construcción de una Embajada.",
+    "embassyAlreadyAvailableTitle": "Embajada Ya Disponible",
+    "embassyAlreadyAvailableMessage": "La embajada con {country} ya está activa o en construcción, por lo que la oferta pendiente ya no es necesaria.",
+    "tradeEmbargoTitle": "Transacción Bloqueada por Embargo de la ONU",
+    "tradeEmbargoMessage": "No se puede comerciar con {country} mientras siga vigente el embargo económico de la ONU.",
+    "unknownPartner": "país relacionado",
+    "exportSuccessTitle": "Transacción de Exportación Exitosa",
+    "exportSuccessMessage": "¡Se exportaron con éxito {quantity} unidades de {product} a {country} por +{totalPrice} NEO! La relación bilateral aumentó +5 puntos.",
+    "importSuccessTitle": "Transacción de Importación Exitosa",
+    "importSuccessMessage": "¡Se importaron con éxito {quantity} unidades de {product} de {country} por -{totalPrice} NEO! La relación bilateral aumentó +5 puntos.",
+    "rebellionSuppressedTitle": "¡Rebelión Sofocada con Éxito!",
+    "rebellionSuppressedMessage": "Las fuerzas de seguridad fueron enviadas con éxito y sofocaron la rebelión. Se descontó del presupuesto {cost} NEO, ¡y su Aprobación Presidencial subió +2 puntos!",
+    "covertInsufficientFundsTitle": "TESORO NACIONAL INSUFICIENTE",
+    "covertInsufficientFundsMessage": "Atender \"{notificationTitle}\" requiere {cost} NEO, mientras que el tesoro dispone de {budget} NEO. La acción no se procesó; la notificación sigue esperando respuesta.",
+    "covertInsufficientFundsResultTitle": "Tesoro Nacional Insuficiente",
+    "covertInsufficientFundsResultMessage": "Se requieren {cost} NEO y hay {budget} NEO disponibles. El agente aún no ha sido capturado y la notificación podrá atenderse cuando haya fondos suficientes.",
+    "covertSpyHandledTitle": "Agente de Espionaje Capturado",
+    "covertSpyHandledMessage": "El agente fue capturado con éxito. Se pagó el costo de operación de {cost} NEO; los efectos del espionaje no se aplicaron.",
+    "covertSabotageHandledTitle": "Sabotaje Atendido con Éxito",
+    "covertSabotageHandledMessage": "Los daños fueron contenidos con éxito. Se pagó el costo de operación de {cost} NEO; los efectos del sabotaje no se aplicaron.",
+    "defenseAttackHandledTitle": "Respondiendo al Ataque Militar",
+    "defenseOperationHandledTitle": "Operación de Defensa Exitosa",
+    "defenseHandledMessage": "¡La operación de respuesta \"{notificationTitle}\" fue ejecutada con éxito por la división nacional de defensa e inteligencia!",
+    "allyHelpRejectedTitle": "Solicitud de Ayuda Rechazada",
+    "allyHelpRejectedMessage": "El gobierno rechazó la solicitud de asistencia militar de {country}. La alianza de defensa continúa vigente, pero la relación bilateral descendió {penalty} puntos.",
+    "disasterAidRejectedTitle": "Ayuda por Desastre Rechazada",
+    "disasterAidRejectedMessage": "Rechazaste brindar ayuda para atender \"{notificationTitle}\". La Aprobación Presidencial bajó 4 puntos debido a la respuesta pública negativa.",
+    "diplomacyBlockedGenericTitle": "Acción Diplomática Bloqueada",
+    "diplomacyBlockedGenericMessage": "No se pueden realizar acciones diplomáticas mientras siga activa una Guerra Bilateral o un Embargo Económico de la ONU.",
+    "covertInsufficientFundsSender": "Ministerio de Finanzas"
+  },
+  "dynamicNotifications": {
+    "economicCrisis": {
+      "title": "Crisis Económica: El Tesoro Nacional Pasó a Negativo",
+      "sender": "Ministerio de Finanzas",
+      "message": "Crisis fiscal en {country}: el tesoro nacional pasó a saldo negativo ({cash} NEO). El gobierno debe restablecer la situación fiscal.",
+      "unknownCountry": "este país"
+    },
+    "diplomacyActions": {
+      "sender": "Ministerio de Asuntos Exteriores de {country}",
+      "rejectedOfferSender": "Gobierno de {country}",
+      "ratificationStartedTitle": "Inicia Ratificación de {agreement}",
+      "ratificationStartedMessage": "Inició la ratificación de {agreement} con {country}. Se estima que la misión diplomática llegue el {arrivalDate}.",
+      "agreements": {
+        "defenseAlliance": "Alianza de Defensa",
+        "tradeAgreement": "Tratado Comercial",
+        "researchContract": "Contrato de Investigación"
+      },
+      "sanctionsRemovedTitle": "Sanciones Económicas Levantadas",
+      "sanctionsRemovedMessage": "Se levantaron las sanciones económicas contra {country}.",
+      "embassyDestroyedTitle": "Embajada Destruida",
+      "embassyDestroyedMessage": "La Embajada en {country} fue destruida. La relación diplomática cayó {relationLoss} puntos (penalización de {relationPenalty} puntos).",
+      "tradeAgreementEndedTitle": "Tratado Comercial Finalizado",
+      "tradeAgreementEndedMessage": "El tratado comercial bilateral con {country} ha finalizado.",
+      "nonAggressionRatificationStartedTitle": "Inicia Ratificación del Pacto de No Agresión",
+      "nonAggressionRatificationStartedMessage": "El Pacto de No Agresión con {country} está en proceso de ratificación. Se estima que la misión diplomática llegue el {arrivalDate}.",
+      "nonAggressionPactEndedTitle": "Pacto de No Agresión Finalizado",
+      "nonAggressionPactEndedMessage": "El Pacto de No Agresión con {country} ha finalizado.",
+      "defenseAllianceEndedTitle": "Alianza de Defensa Finalizada",
+      "defenseAllianceEndedMessage": "La Alianza de Defensa con {country} ha finalizado.",
+      "researchContractEndedTitle": "Contrato de Investigación Finalizado",
+      "researchContractEndedMessage": "El contrato de investigación conjunto con {country} ha finalizado.",
+      "allyCalledTitle": "Aliado Convocado",
+      "allyCalledMessage": "Se envió la solicitud de ayuda aliada relacionada con {country}.",
+      "sanctionsAppliedTitle": "Sanciones Económicas Aplicadas",
+      "sanctionsAppliedMessage": "Se aplicaron sanciones económicas contra {country}. La relación bilateral se redujo en {relationPenalty} puntos.",
+      "tradeOfferRejectedTitle": "Oferta de Tratado Comercial Rechazada",
+      "tradeOfferRejectedMessage": "{country} rechazó la oferta de tratado comercial. La probabilidad de aceptación al enviar la oferta era del {chance}%.",
+      "nonAggressionOfferRejectedTitle": "Oferta de Pacto de No Agresión Rechazada",
+      "nonAggressionOfferRejectedMessage": "{country} rechazó la oferta de Pacto de No Agresión. La probabilidad de aceptación al enviar la oferta era del {chance}%."
+    },
+    "diplomacyCompletion": {
+      "sender": "Ministerio de Asuntos Exteriores",
+      "pactTitle": "Pacto de No Agresión Oficialmente en Vigor",
+      "pactMessage": "El período de ratificación concluyó. El Pacto de No Agresión con {country} entra ahora oficialmente en vigor.",
+      "agreementTitle": "{agreement} Oficialmente en Vigor",
+      "agreementMessage": "El período de ratificación concluyó. {agreement} con {country} entra ahora oficialmente en vigor.",
+      "agreements": {
+        "defenseAlliance": "Alianza de Defensa",
+        "tradeAgreement": "Tratado Comercial",
+        "researchContract": "Contrato de Investigación"
+      }
+    },
+    "provinceActions": {
+      "sender": "Gobierno de {country}",
+      "defaultCountryName": "País del Jugador",
+      "referendumStartedTitle": "INICIA REFERÉNDUM DE INDEPENDENCIA",
+      "referendumRejectedTitle": "EL REFERÉNDUM RECHAZÓ LA INDEPENDENCIA",
+      "actionFailedTitle": "❌ {action} FALLIDA",
+      "actionSucceededTitle": "🏛️ {action} COMPLETADA",
+      "actionRecordedTitle": "🏛️ {action} REGISTRADA",
+      "actionNames": {
+        "beri_kemerdekaan": "Referéndum de Independencia",
+        "referendum_ditolak": "Resultado del Referéndum",
+        "demonstrasi": "Manifestación",
+        "pemberontakan": "Rebelión",
+        "intimidasi": "Intimidación",
+        "jarah_provinsi": "Saqueo",
+        "kirim_bantuan": "Envío de Ayuda",
+        "tanamkan_ideologi": "Implantación de Ideología",
+        "tugaskan_misionaris": "Asignación de Misioneros",
+        "wajibkan_pajak": "Imposición Tributaria"
+      },
+      "genericSucceededMessage": "La acción en {target} fue confirmada y registrada.",
+      "genericFailedMessage": "La acción en {target} no pudo procesarse.",
+      "demonstrationMessage": "Los habitantes de {target} realizaron una manifestación. La tensión se sitúa en {tension} y la probabilidad de protesta en este nivel es del {chance}%.",
+      "referendumStartedMessage": "La tensión en {target} alcanzó 100. Comenzó un referéndum de independencia y la votación estará abierta hasta el {votingEndsAt}.",
+      "referendumCrackdownMessage": "La tensión en {target} alcanzó 100. Comenzó un referéndum de independencia y la votación estará abierta hasta el {votingEndsAt}. Las fuerzas dispersaron a la multitud con violencia: se registraron {casualties} víctimas mortales y la tensión subió {increase} puntos hasta {tension}/100.",
+      "referendumApprovedMessage": "Referéndum finalizado: el {voteShare}% de los habitantes de {target} votó a favor de la independencia.",
+      "referendumRejectedMessage": "Referéndum finalizado: el {voteShare}% de los habitantes de {target} votó a favor de la independencia, por lo que la propuesta no fue aprobada. El territorio sigue siendo provincia y la tensión baja a 70.",
+      "referendumAfterCrackdownMessage": "Tras una represión de protestas con víctimas mortales, la tensión en {target} alcanzó 100. Comenzó un referéndum de independencia hasta el {votingEndsAt}.",
+      "rebellionMessage": "Los habitantes de {target} se rebelaron. La tensión aumentó {increase} puntos y ahora alcanza {tension}.",
+      "intimidationIncreased": "La intimidación sobre {target} tuvo éxito. La tensión aumentó {increase} puntos.",
+      "intimidationAtMaximum": "La intimidación sobre {target} quedó registrada, pero la tensión ya está al máximo.",
+      "lootingIncreased": "El saqueo de {target} tuvo éxito. La tensión aumentó {increase} puntos.",
+      "lootingAtMaximum": "El saqueo de {target} quedó registrado, pero la tensión ya está al máximo.",
+      "aidSent": "Se envió con éxito ayuda de {category} en forma de {item} a {target}. La tensión bajó {reduction} puntos.",
+      "aidAtMinimum": "Se envió con éxito ayuda de {category} en forma de {item} a {target}. La tensión se mantiene en 0 porque ya alcanzó el mínimo.",
+      "ideologyFailed": "La implantación de ideología en {target} fracasó por rechazo ciudadano. La tensión subió {increase} puntos. La probabilidad de éxito de esta misión era del {chance}%.",
+      "ideologyFailedAtMaximum": "La implantación de ideología en {target} fracasó por rechazo ciudadano. La tensión ya está al máximo. La probabilidad de éxito de esta misión era del {chance}%.",
+      "ideologySucceeded": "Implantación de ideología exitosa. La ideología de {target} ahora sigue la de tu país: {ideology}.",
+      "missionaryFailed": "La asignación de misioneros en {target} fracasó por rechazo ciudadano. La tensión subió {increase} puntos. La tasa de éxito de esta misión era del {chance}%.",
+      "missionaryFailedAtMaximum": "La asignación de misioneros en {target} fracasó por rechazo ciudadano. La tensión ya está al máximo. La tasa de éxito de esta misión era del {chance}%.",
+      "missionarySucceeded": "Asignación de misioneros exitosa. La religión de {target} ahora sigue la de tu país: {religion}.",
+      "taxSucceeded": "Impuestos aplicados con éxito en {target}. El presupuesto aumentó en {taxRevenue} (3% del presupuesto provincial) y el saldo neto del tesoro subió en {netBalanceIncrease} (3% del saldo neto positivo provincial)."
+    },
+    "provinceIndependence": {
+      "pbbTitle": "OCUPACIÓN DE LA ONU FINALIZADA",
+      "referendumTitle": "REFERÉNDUM DE INDEPENDENCIA APROBADO",
+      "restoredTitle": "INDEPENDENCIA DE LA PROVINCIA RESTAURADA",
+      "pbbSender": "Fuerza Conjunta de la ONU",
+      "pbbMessage": "{target} fue liberada de la ocupación de la ONU y su soberanía fue restaurada.",
+      "referendumMessage": "El {voteShare}% de los habitantes de {target} votó por la independencia y el referéndum fue aprobado. Se revocó el estado de anexión, se restauraron las estadísticas territoriales y se actualizó el color del mapa.",
+      "restoredMessage": "{target} ha obtenido la independencia. Se revocó el estado de anexión, se restauraron las estadísticas territoriales y se actualizó el color del mapa."
+    },
+    "provinceIndependenceFailure": {
+      "title": "ERROR AL RESTAURAR LA INDEPENDENCIA",
+      "sender": "Gobierno de {country}",
+      "message": "La independencia de {target} aún no se procesó: {error}",
+      "unknownError": "Ocurrió un error al restaurar los datos del territorio."
+    },
+    "invasionDecision": {
+      "approvedTitle": "RESOLUCIÓN DE INVASIÓN APROBADA, ATAQUE CANCELADO",
+      "rejectedTitle": "EL ESTADO MIEMBRO RESPETA LA DECISIÓN DE LA ONU",
+      "approvedMessage": "La resolución de invasión de {proposer} contra {target} fue aprobada, pero el país no continuó con el ataque.",
+      "rejectedMessage": "La resolución de invasión de {proposer} contra {target} fue rechazada. El país desistió de atacar después de que no prosperara la probabilidad del 25% de infracción sin mandato.",
+      "sender": "Secretaría de las Naciones Unidas"
+    },
+    "icbmAssembly": {
+      "title": "ENSAMBLAJE COMPLETADO: ¡{count} Misiles ICBM Listos para Combate!",
+      "sender": "Comando Estratégico Nuclear Nacional",
+      "message": "¡NOTICIA ESTRATÉGICA DE ESTADO! ¡El ensamblaje de {count} unidades de Misiles Balísticos Intercontinentales (ICBM) de {country} ha concluido y están en alerta en las bases militares! Inventario total de ICBM activos: {total} unidades.",
+      "effect": "{count} Misiles ICBM Listos para Combate Añadidos al Arsenal"
+    },
+    "espionageRecovery": {
+      "title": "EFECTOS DEL ESPIONAJE FINALIZADOS",
+      "sender": "Agencia Nacional de Inteligencia",
+      "message": "Los efectos del espionaje han desaparecido. La fuerza y los PV militares volvieron a su valor normal; la cantidad de tropas y armamento permanece sin cambios."
+    },
+    "peacekeeperArrival": {
+      "title": "LLEGARON LAS FUERZAS DE PAZ",
+      "sender": "Cuartel de Fuerzas de Paz de la ONU"
+    },
+    "requestedInvasion": {
+      "defenseSender": "Ministerio de Defensa",
+      "foreignAffairsSender": "Ministerio de Asuntos Exteriores — {attackerCountry}",
+      "alliedDefenseSender": "Ministerio de Defensa y Aliados ({attackerCountry})",
+      "sameCountryTitle": "Ataque Aliado Cancelado",
+      "sameCountryMessage": "El ataque fue cancelado porque {attackerCountry} y {targetCountry} son el mismo país.",
+      "noCityTitle": "📍 Ciudad Objetivo No Seleccionada",
+      "noCityMessage": "La solicitud de ataque de {attackerCountry} contra {targetCountry} fue cancelada porque no se seleccionó una ciudad objetivo.",
+      "invalidCityTitle": "📍 Ciudad Objetivo No Válida",
+      "invalidCityMessage": "El ataque de {attackerCountry} contra {targetCountry} fue cancelado porque {city} ya no pertenece al país objetivo o no está disponible en los datos del mapa. Elige una ciudad objetivo válida.",
+      "targetCapturedTitle": "⚔️ Solicitud de Ataque Cancelada",
+      "targetCapturedMessage": "La solicitud de ataque contra {targetCountry} fue cancelada porque la ciudad de {city} ya fue tomada por otro país.",
+      "attackerGoneTitle": "⚔️ Solicitud de Ataque Cancelada",
+      "attackerGoneMessage": "La solicitud de ataque fue cancelada porque {attackerCountry} ya no posee territorio desde el cual lanzar operaciones.",
+      "declinedTitle": "📩 Solicitud de Ataque Rechazada",
+      "declinedMessage": "{attackerCountry} rechazó la solicitud de ataque contra {targetCountry}. La probabilidad de aprobación con la oferta de {amount} NEO era del {chance}%.",
+      "warBanTitle": "🕊️ Ataque Cancelado por Resolución de la ONU",
+      "warBanMessage": "El plan de ataque de {attackerCountry} contra {targetCountry} fue bloqueado porque sigue vigente una prohibición global de guerra.",
+      "selfAttackTitle": "Ataque Cancelado",
+      "selfAttackMessage": "El ataque fue cancelado porque {targetCountry} es tu propio país.",
+      "acceptedTitle": "⚔️ Operación de Ataque Aliado Lanzada",
+      "acceptedMessage": "¡Solicitud de ataque aceptada! Las Fuerzas Armadas de {attackerCountry} avanzan hacia {targetCountry} tras aceptar la oferta de {amount} NEO. Probabilidad de aprobación: {chance}%."
+    },
+    "militaryOperations": {
+      "retreatTitle": "🏳️ TROPAS RETIRADAS",
+      "retreatSender": "Cuartel General de las Fuerzas Armadas ({attacker})",
+      "retreatMessage": "Se puso fin a la operación ofensiva contra {target}. Las fuerzas se retiraron al cuartel principal sin anexionar territorio."
+    },
+    "coup": {
+      "sender": "Comando de Operaciones Encubiertas",
+      "failedTitle": "Operación de Golpe de Estado Fallida",
+      "failedMessages": {
+        "missingData": "Faltan datos del país o de la ideología; no se ejecutó el golpe de Estado.",
+        "selfTarget": "No se puede ejecutar un golpe de Estado contra el propio país.",
+        "updateUnavailable": "Actualización de datos del país no disponible; no se ejecutó el golpe de Estado.",
+        "intercepted": "La operación de golpe de Estado en {target} fue frustrada por fuerzas de seguridad y contrainteligencia locales (probabilidad: {chance}%). Las relaciones diplomáticas cayeron drásticamente.",
+        "saveFailed": "No se pudo guardar el estado del país objetivo en la simulación."
+      },
+      "successTitle": "Operación de Golpe de Estado Exitosa",
+      "successMessage": "La operación de golpe de Estado en {target} tuvo éxito. El país objetivo se convirtió en Estado satélite y la relación diplomática aumentó {relationIncrease} puntos."
+    },
+    "icbmImpact": {
+      "attackerTitle": "💥 ¡IMPACTO NUCLEAR DE ICBM!",
+      "attackerSender": "Centro de Comando Estratégico Nuclear",
+      "attackerMessage": "¡Nuestras ojivas ICBM destruyeron la infraestructura defensiva y redujeron un 30% la fuerza militar de {country}!",
+      "defenderTitle": "☢️ ¡DAÑOS MILITARES POR IMPACTO DE ICBM!",
+      "defenderSender": "Cuartel General de las Fuerzas Armadas",
+      "defenderMessage": "¡ALERTA DE EMERGENCIA! La explosión de ojivas ICBM enemigas ({country}) arrasó nuestras bases militares. ¡El país perdió un 15% de su fuerza militar de defensa nacional!",
+      "retaliationTitle": "🚨 ¡CONTRAATAQUE DE ICBM LANZADO!",
+      "retaliationSender": "Ministerio de Defensa y Radar Nacional de Alerta Temprana",
+      "retaliationMessage": "¡ALERTA DE EMERGENCIA NUCLEAR! {attacker} no se quedó de brazos cruzados tras el ataque. ¡Detectaron el lanzamiento y respondieron lanzando misiles balísticos estratégicos ICBM hacia la capital de {target}!",
+      "conventionalRetaliationTitle": "⚔️ CONTRAATAQUE: ¡OPERACIÓN DE INVASIÓN LANZADA!",
+      "conventionalRetaliationSender": "Cuartel General de Inteligencia Militar",
+      "conventionalRetaliationMessage": "¡EMERGENCIA DE GUERRA! En respuesta a nuestra agresión con misiles ICBM, las fuerzas armadas de {attacker} movilizaron todas sus fuerzas terrestres, navales y aéreas para lanzar una invasión militar de represalia contra {target}!"
+    },
+    "unapprovedInvasion": {
+      "organizationTitle": "🚫 MEMBRESÍA EN ORGANIZACIÓN INTERNACIONAL REVOCADA",
+      "sender": "Secretaría de las Naciones Unidas y Comunidad Global",
+      "organizationMessage": "{attacker} fue expulsado de organizaciones internacionales por lanzar una invasión militar contra {target} sin mandato de una Resolución de Invasión de la ONU.",
+      "councilTitle": "🏛️ ESCAÑO DE MIEMBRO NO PERMANENTE DEL CS DE LA ONU REVOCADO",
+      "councilSender": "Presidencia del Consejo de Seguridad de la ONU",
+      "councilMessage": "Se revocó el estatus de {attacker} como Miembro No Permanente del Consejo de Seguridad de la ONU por lanzar una agresión militar ilegal contra {target} sin mandato de resolución de la ONU. ¡Su derecho especial de voto e influencia en el CS de la ONU fueron anulados!",
+      "sanctionsTitle": "💥 CONDENA INTERNACIONAL Y SANCIONES EN CASCADA",
+      "sanctionsSender": "Ministerio de Asuntos Exteriores y Comunidad Internacional",
+      "sanctionsMessage": "{attacker} recibió sanciones y condenas de la comunidad global por forzar una agresión militar contra {target} sin mandato de la ONU. Las relaciones diplomáticas se deterioraron con otros {affectedCountries} países.",
+      "sanctionNoticeTitle": "⚠️ INVASIÓN SIN RESOLUCIÓN DEL CONSEJO DE SEGURIDAD DE LA ONU",
+      "sanctionNoticeSender": "Secretaría de las Naciones Unidas",
+      "sanctionNoticeMessage": "{attacker} atacó a {target} sin un mandato de Resolución de Invasión de la ONU aprobado y vigente para ese objetivo. Se presentó {sanction} ante {group}; las sanciones solo se aplicarán si la resolución es aprobada.",
+      "sanctionTypes": {
+        "arms_embargo": "Embargo de Venta de Armas",
+        "economic_embargo": "Embargo Económico",
+        "economic": "Bloqueo Económico",
+        "naval": "Bloqueo Naval",
+        "full": "Bloqueo Total",
+        "military": "Invasión Militar"
+      },
+      "sanctionGroups": {
+        "generalAssembly": "Asamblea General de la ONU",
+        "securityCouncil": "Consejo de Seguridad de la ONU"
+      }
+    },
+    "securityCouncilElection": {
+      "sender": "Secretaría de la Asamblea General de las Naciones Unidas",
+      "dataTitle": "⚠️ DATOS DE ELECCIÓN DEL CS DE LA ONU INCOMPLETOS",
+      "dataMessage": "La agenda electoral anual requiere perfiles para los 193 Estados miembros. Actualmente hay {profiledVoters} perfiles coincidentes disponibles; la votación aún no puede procesarse.",
+      "delayedTitle": "⚠️ AGENDA DE ELECCIÓN DEL CS DE LA ONU RETRASADA",
+      "delayedMessage": "Las etapas de la agenda electoral del Consejo de Seguridad de la ONU aún no pueden procesarse.",
+      "loadFailedTitle": "⚠️ ERROR AL CARGAR CALENDARIO ELECTORAL DEL CS DE LA ONU",
+      "loadFailedMessage": "No se pudieron cargar los datos de países, por lo que la agenda electoral de junio aún no puede procesarse."
+    },
+    "embassyCompletion": {
+      "title": "Construcción de Embajada Completada",
+      "sender": "Ministerio de Asuntos Exteriores",
+      "message": "La Embajada en {target} terminó de construirse y ya está activa."
+    },
+    "militaryAidLate": {
+      "title": "La Asistencia Militar No Llegó a Tiempo",
+      "sender": "Ministerio de Defensa",
+      "unknownAlly": "país aliado",
+      "message": "Las tropas de refuerzo no llegaron antes de que comenzara la batalla en {allyCountry}. Las tropas regresaron y no participaron en el combate."
+    },
+    "peacekeeperDeparture": {
+      "title": " Fuerzas de Paz Despachadas",
+      "sender": "Cuartel de Fuerzas de Paz de la ONU",
+      "message": "El convoy de fuerzas de mantenimiento de la paz avanza hacia la capital de {target}. Llegada estimada el {arrivalDate} ({arrivalDays} días de viaje)."
+    },
+    "npcWar": {
+      "title": " GUERRA ENTRE PAÍSES",
+      "sender": "Ministerio de Asuntos Exteriores de {attacker}",
+      "message": "{attacker} lanzó un ataque contra {target}. El movimiento de tropas es visible en el mapa y se informará el desarrollo del conflicto."
+    },
+    "aiWar": {
+      "annexTitle": "GUERRA INTERESTATAL ENTRE {attacker} Y {target}",
+      "lootTitle": "CONFLICTO INTERNACIONAL: PAÍS SAQUEADO",
+      "sender": "Informe de Guerra de {attacker}",
+      "annexMessage": "{attacker} ganó la guerra y anexionó todo el territorio de {target}.",
+      "lootMessage": "{attacker} ganó la guerra y saqueó el tesoro nacional ({cash} NEO) y los recursos de {target}. La soberanía territorial de ese país no cambió.",
+      "annexModalTitle": "PAÍS ANEXIONADO",
+      "lootModalTitle": "PAÍS SAQUEADO",
+      "annexModalMessage": "{attacker} ganó la guerra. Todo el territorio de {target} forma ahora parte de {attacker}.",
+      "lootModalMessage": "{attacker} ganó la guerra y saqueó los recursos de {target}. No hubo cambios en la propiedad territorial del país atacado."
+    },
+    "embassyConstruction": {
+      "title": "Inicia Construcción de Embajada",
+      "sender": "Ministerio de Asuntos Exteriores de {country}",
+      "message": "Comenzó la construcción de la embajada en {target} y está programada para finalizar el {date}."
+    },
+    "aidDelivery": {
+      "title": "Llegó la Ayuda Aliada",
+      "sender": "Ministerio de Asuntos Exteriores de {country}",
+      "message": "Llegó el convoy de ayuda de {country}: se añadieron {amount} de {resource} al inventario nacional.",
+      "defaultCountryName": "Aliado"
+    },
+    "playerLoot": {
+      "title": "OPERACIÓN DE SAQUEO EXITOSA",
+      "sender": "Cuartel General de las Fuerzas Armadas ({attacker})",
+      "message": "¡La operación de saqueo sobre {target} se ejecutó con éxito! Se aseguraron {cash} NEO del tesoro y recursos naturales.{lossNote}",
+      "lossNote": "Bajas de combate de tu flota ({percent}%): {losses}."
+    },
+    "conquest": {
+      "title": "CIUDAD CONQUISTADA CON ÉXITO",
+      "pbbTitle": " TERRITORIO OCUPADO POR LA ONU",
+      "noCityTitle": "Anexión de Ciudad Cancelada",
+      "sender": "Cuartel General de las Fuerzas Armadas ({attacker})",
+      "pbbSender": "Fuerza Conjunta de la ONU",
+      "noCitySender": "Cuartel General de las Fuerzas Armadas",
+      "cityMessage": "Las fuerzas de {attacker} conquistaron con éxito la ciudad de {city} en {target}. {outcome}{lossNote} El territorio conquistado aparece marcado en verde claro en el mapa.",
+      "pbbMessage": "Las fuerzas conjuntas de la ONU ocuparon con éxito la ciudad de {city} en {target}. El territorio queda bajo administración de la ONU, no de un país participante.{lossNote}",
+      "noCityMessage": "No se encontró la ciudad objetivo en {target} en los datos del mapa. No se modificó ningún territorio.",
+      "fullCollapse": "La capital o todas las ciudades registradas han caído; {target} ha colapsado y ha sido anexionado por completo.",
+      "remainingCities": "Las demás ciudades de {target} permanecen bajo su propiedad original.",
+      "lossNote": "Bajas de combate de tu flota ({percent}%): {losses}."
+    },
+    "pbb": {
+      "sender": "Secretaría de las Naciones Unidas",
+      "securityCouncilSender": "Consejo de Seguridad Supremo de la ONU",
+      "unauthorizedAttackCancelledTitle": "Plan de Ataque Sin Mandato Cancelado",
+      "unauthorizedAttackCancelledMessage": "El ataque de {attacker} contra {target} no se lanzó. Los ataques sin mandato solo tienen un {chance}% de probabilidad; este intento se canceló antes de iniciar el conflicto.",
+      "unauthorizedAttacksCancelledTitle": "Ataques Sin Mandato Cancelados",
+      "unauthorizedAttacksCancelledMessage": "Se cancelaron {count} planes de conflicto internacional sin mandato. La probabilidad de ataque sin resolución es del {chance}%; los ataques que superen la verificación de mandato podrán continuar sin sanciones.",
+      "warBanCancelledTitle": "La Prohibición de Guerra de la ONU Detuvo el Ataque",
+      "warBanCancelledMessage": "Se cancelaron {count} planes de agresión militar. Hay una prohibición de guerra activa; solo el {chance}% de los planes que superen la verificación de mandato o la probabilidad de infracción pueden ejecutarse."
+    },
+    "espionage": {
+      "incomingSender": "Agencia Nacional de Inteligencia ({partner})",
+      "incomingEffect": "-5% de fuerza y PV militares durante 30–60 días si no se atiende.",
+      "incomingTitles": {
+        "ringan": " Espionaje Leve: Infiltración Fronteriza de {partner}",
+        "sedang": " Espionaje Moderado: Infiltración en Base Militar por {partner}",
+        "berat": "Espionaje Grave: Red de Espías de {partner}"
+      },
+      "incomingMessages": {
+        "ringan": "¡Informe al Comandante! Se detectó a agentes de inteligencia extranjeros de {partner} intentando cruzar un puesto fronterizo sin permiso oficial. Los guardias fronterizos bloquearon su avance inicial.",
+        "sedang": "¡Alerta de Seguridad! Agentes de espionaje de {partner} se infiltraron en una instalación militar de la región oriental. ¡Documentos secretos sobre eficacia armamentística corren riesgo de filtrarse!",
+        "berat": "¡EMERGENCIA DE INTELIGENCIA! ¡Una red de espionaje de alto nivel de {partner} filtró datos estratégicos de investigación nacional y la posición de nuestras flotas militares!"
+      },
+      "activeTitle": " EFECTO DE ESPIONAJE ACTIVO",
+      "activeSender": "Agencia Nacional de Inteligencia",
+      "activeMessage": "El efecto del espionaje reduce la fuerza y los PV militares a ×0,95 durante {remainingDays} días de juego. La cantidad de tropas y armamento no cambia.",
+      "extendedMessage": "Un nuevo efecto de espionaje prolongó o mantuvo el efecto activo. La fuerza y los PV militares siguen en ×0,95 (no se acumula), con {remainingDays} días restantes.",
+      "targets": {
+        "default": "Información de Inteligencia Estatal",
+        "military": "Inteligencia Militar y Defensa",
+        "economy": "Inteligencia Económica y Presupuesto"
+      },
+      "offensiveSuccessTitle": " Misión de Espionaje Exitosa: {country}",
+      "offensiveFailureTitle": "Misión de Espionaje Fallida: {country}",
+      "offensiveMilitaryMessage": "Informe de operación de inteligencia: el agente extrajo con éxito datos militares ({target}) de {country}. Total de {totalUnits} unidades: tierra {landUnits}, aire {airUnits} y mar {navalUnits}.",
+      "offensiveEconomyMessage": "Informe de operación de inteligencia: el agente obtuvo con éxito datos fiscales ({target}) de {country}. Presupuesto: {budget} NEO; ingresos fiscales diarios estimados: {dailyTax} NEO.",
+      "offensiveGenericMessage": "Informe de operación de inteligencia: el agente se infiltró y extrajo con éxito datos estratégicos ({target}) de {country}. Los documentos secretos rivales fueron cifrados y enviados al cuartel central.",
+      "offensiveFailureMessage": "Informe de emergencia de inteligencia: la misión de espionaje contra {country} ({target}) fracasó. El agente fue detectado por la red de contrainteligencia rival y tuvo que ser evacuado.",
+      "offensiveSuccessEffect": "Datos de inteligencia ({target}) de {country} asegurados con éxito.",
+      "offensiveMilitaryEffect": "Datos militares ({target}) asegurados con éxito: total de {totalUnits} unidades.",
+      "offensiveEconomyEffect": "Datos fiscales ({target}) asegurados con éxito: presupuesto {budget} NEO, impuestos diarios estimados {dailyTax} NEO.",
+      "offensiveFailureEffect": "Misión fallida. El agente no logró obtener los datos de {target}.",
+      "offensiveSender": "Agencia Nacional de Inteligencia (Operaciones Especiales)"
+    },
+    "sabotage": {
+      "incomingMessage": "Se detectó {eventName} vinculado a {partner}. Protege las instalaciones importantes y repara los daños de inmediato.",
+      "incomingSender": "Ministerio de Defensa y Seguridad",
+      "defaultTarget": "Instalación Militar",
+      "targetOptions": {
+        "militaryFacility": "Instalaciones y Fábricas Militares",
+        "energyInfrastructure": "Infraestructura Eléctrica y Energética",
+        "foodProduction": "Producción de Alimentos",
+        "manufacturing": "Manufactura"
+      },
+      "eventNames": {
+        "infrastruktur": "sabotaje de infraestructura nacional",
+        "militer": "explosión de instalación militar",
+        "siber": "ciberataque contra la red de defensa",
+        "nuklir": "sabotaje de instalación nuclear"
+      },
+      "effects": {
+        "infrastruktur": "-5% en instalaciones eléctricas y minerales energéticos si se ignora",
+        "militer": "-5% en armamento de forma permanente si se ignora",
+        "siber": "-5% en armamento de forma permanente si se ignora",
+        "nuklir": "-5% en armamento de forma permanente si se ignora"
+      },
+      "impactTitle": "DAÑOS POR SABOTAJE OCURRIDOS",
+      "impactSender": "Ministerio de Defensa y Seguridad",
+      "infrastructureResultMessage": "El sabotaje redujo las instalaciones eléctricas y minerales energéticos en un 5% por tipo (mínimo 1). Daños: {losses}.",
+      "militaryResultMessage": "El sabotaje redujo permanentemente el armamento en un 5% por categoría. Pérdidas: {losses}. El personal e infantería no se redujeron.",
+      "lossEntry": "{unit}: -{lost} (restantes {remaining})",
+      "noInfrastructureLosses": "No hay instalaciones eléctricas ni minerales energéticos que puedan reducirse.",
+      "noMilitaryLosses": "No hay armamento que pueda reducirse.",
+      "infrastructureItems": {
+        "litium": "Mina de Litio",
+        "logam_tanah_jarang": "Mina de Tierras Raras",
+        "bijih_besi": "Mina de Mineral de Hierro"
+      },
+      "offensiveSuccessTitle": "Misión de Sabotaje Exitosa: {country}",
+      "offensiveFailureTitle": "Misión de Sabotaje Fallida: {country}",
+      "offensiveSuccessMessage": "La operación encubierta dañó con éxito {target} en territorio de {country}. Se confirmaron daños en la instalación rival.",
+      "offensiveFailureMessage": "La operación contra {target} en territorio de {country} fue frustrada por el sistema de defensa rival.",
+      "offensiveSuccessEffect": "La instalación {target} fue dañada con éxito y la fuerza militar objetivo se redujo.",
+      "offensiveFailureEffect": "Misión fallida. La instalación {target} permanece intacta.",
+      "offensiveSender": "Comando de Fuerzas Especiales e Inteligencia de Combate"
+    },
+    "socialCultural": {
+      "religionValues": {
+        "Islam": "Islam",
+        "Katolik": "Catolicismo",
+        "Protestan": "Protestantismo",
+        "Hindu": "Hinduismo",
+        "Buddha": "Budismo",
+        "Shinto": "Sintoísmo",
+        "Yahudi": "Judaísmo",
+        "Ateisme": "Ateísmo"
+      },
+      "ideologyValues": {
+        "Demokrasi": "Democracia",
+        "Monarki": "Monarquía",
+        "Kapitalisme": "Capitalismo",
+        "Sosialisme": "Socialismo",
+        "Komunisme": "Comunismo",
+        "Nasionalisme": "Nacionalismo",
+        "Konservatisme": "Conservadurismo",
+        "Liberalisme": "Liberalismo",
+        "Otoritarianisme": "Autoritarismo"
+      },
+      "religion": {
+        "title": " Cambio de Religión Oficial del Estado: {from} → {to}",
+        "scheduledTitle": "Cambio de Religión Programado: {from} → {to}",
+        "message": "El gobierno cambió el estatus de la religión oficial del Estado de {from} a {to}. Esta decisión generó dinámicas sociales en la población.",
+        "scheduledMessage": "El cambio de religión de {from} a {to} está programado para completarse el {completionDate}. El cambio entrará en vigor después de esa fecha.",
+        "sender": "Ministerio de Asuntos Religiosos y Cultura Nacional",
+        "eventChains": {
+          "atheism_1_msg": "Se realizaron grandes manifestaciones frente a las principales mezquitas e iglesias.",
+          "atheism_1_eff": "-10% Estabilidad",
+          "atheism_2_msg": "Líderes religiosos nacionales exigieron un referéndum religioso.",
+          "atheism_2_eff": "-5% Aprobación",
+          "atheism_3_msg": "Se deterioraron las relaciones diplomáticas con países religiosos.",
+          "atheism_3_eff": "-15 Diplomacia",
+          "atheism_islam_1_msg": "Resurgimiento de actividades religiosas y sociales en todo el país.",
+          "atheism_islam_1_eff": "+10% Satisfacción",
+          "atheism_islam_2_msg": "Construcción masiva de nuevos centros de estudio y lugares de culto.",
+          "atheism_islam_2_eff": "+5% Desarrollo",
+          "atheism_islam_3_msg": "Fluyen inversiones y subvenciones desde países de Medio Oriente.",
+          "atheism_islam_3_eff": "+15% Capital",
+          "atheism_catholic_1_msg": "Despertar espiritual y acciones humanitarias religiosas.",
+          "atheism_catholic_1_eff": "+10% Satisfacción",
+          "atheism_catholic_2_msg": "Construcción masiva de templos y centros de educación religiosa.",
+          "atheism_catholic_2_eff": "+5% Desarrollo",
+          "atheism_catholic_3_msg": "Estrecha cooperación con el Vaticano y agencias donantes europeas.",
+          "atheism_catholic_3_eff": "+10 Diplomacia"
+        }
+      },
+      "ideology": {
+        "title": " Cambio de Ideología Nacional: {from} → {to}",
+        "scheduledTitle": "Cambio de Ideología Programado: {from} → {to}",
+        "message": "El gobierno cambió el rumbo de la ideología nacional de {from} a {to}. Este cambio impacta en las políticas sociales y económicas nacionales.",
+        "scheduledMessage": "El cambio de ideología de {from} a {to} está programado para completarse el {completionDate}. El cambio entrará en vigor después de esa fecha.",
+        "sender": "Consejo Consultivo para el Cambio de Ideología Nacional"
+      },
+      "doctrine": {
+        "title": "Nueva Política de Doctrina: {sliderLabel}",
+        "message": "El gobierno actualizó el indicador {sliderLabel} del {fromValue}% al {toValue}%.",
+        "sender": "Ministerio de Justicia, Derechos Humanos y Política de Estado",
+        "stats": {
+          "approval": "Aprobación",
+          "stability": "Estabilidad",
+          "diplomacy": "Diplomacia",
+          "economy": "Economía",
+          "gdp": "PIB",
+          "population": "Población",
+          "satisfaction": "Satisfacción",
+          "humanRights": "DD. HH.",
+          "tourism": "Turismo",
+          "foreignInvestment": "Inversión Extranjera",
+          "localIndustry": "Industria Local"
+        },
+        "sliders": {
+          "speechScore": "Libertad de Expresión y Prensa",
+          "religionScore": "Libertad Religiosa",
+          "demoScore": "Derecho de Manifestación y Protesta",
+          "transparencyScore": "Transparencia Presupuestaria y Pública",
+          "mediaScore": "Medios y Radiodifusión",
+          "internetScore": "Acceso a Internet y Digital",
+          "borderScore": "Fronteras e Inmigración",
+          "tradeScore": "Comercio y Mercados",
+          "diplomacyScore": "Diplomacia y Multilateralismo"
+        }
+      }
+    },
+    "basicNeeds": {
+      "electricity": {
+        "title": "ALERTA DE CRISIS ELÉCTRICA: Déficit de Energía del {step}%",
+        "sender": "Red Eléctrica Nacional (PLN)",
+        "message": "La red eléctrica nacional sufre un déficit de suministro de {deficit} MW ({step}% de la carga total). La producción actual es de {production} MW, mientras que el consumo estimado alcanza {consumption} MW. Pon en marcha centrales adicionales de inmediato para evitar apagones rotativos. Esta crisis reduce la satisfacción ciudadana en {ratingPenalty} puntos."
+      },
+      "housing": {
+        "title": "ALERTA DE DÉFICIT HABITACIONAL: Necesidad de Vivienda Ciudadana",
+        "criticalTitle": "CRISIS CRÍTICA DE VIVIENDA: ¡Índice de Satisfacción {satisfaction}/100!",
+        "sender": "Ministerio de Vivienda y Asentamientos Humanos",
+        "message": "El índice de satisfacción habitacional está en {satisfaction}/100. Un total de {shortage} habitantes aún carece de vivienda digna (solo el {percentage}% de un total de {population} habitantes cuenta con cobertura). Construye viviendas subsidiadas, apartamentos u otros complejos habitacionales para superar esta crisis."
+      },
+      "food": {
+        "title": " DÉFICIT ALIMENTARIO: {count} de {total} Categorías Requieren Atención",
+        "sender": "Ministerio de Agricultura y Agencia Nacional de Alimentos",
+        "message": "La cobertura de necesidades alimentarias en {count} de {total} categorías esenciales está por debajo del objetivo. Las categorías abarcan alimentos básicos, proteínas animales y vegetales, verduras y artículos esenciales. Aumenta la producción, importación o distribución en las categorías rezagadas."
+      },
+      "publicServices": {
+        "title": " CRISIS DE SERVICIOS PÚBLICOS: ¡Índice de Servicios {score}/100!",
+        "sender": "Ministerio de Desarrollo y Servicios Públicos Nacionales",
+        "message": "El índice de satisfacción de servicios públicos está en {score}/100, por debajo del límite mínimo de 20/100. La infraestructura, educación, salud, aplicación de la ley, deportes y servicios comerciales aún no cubren las necesidades de {population} habitantes. Construye instalaciones públicas de inmediato."
+      },
+      "population": {
+        "title": " Alerta de Déficit Poblacional",
+        "sender": "Ministerio del Interior",
+        "message": "La población de {country} disminuye en términos netos en {dailyLoss} habitantes al día. Si la situación continúa, se estima una caída de {monthlyLoss} habitantes en 30 días. Revisa las políticas de alimentación, vivienda y servicios de salud."
+      }
+    },
+    "populationCrisis": {
+      "title": "{status}",
+      "sender": "Ministerio de Población",
+      "message": "{factor} empeoró al Nivel {tier}. Crecimiento neto: {netGrowth} hab./día.",
+      "status": {
+        "nationalCrisis": "CRISIS NACIONAL",
+        "foodCrisis": "CRISIS ALIMENTARIA",
+        "demographicPressure": "PRESIÓN DEMOGRÁFICA",
+        "needsAttention": "REQUIERE ATENCIÓN",
+        "stable": "ESTABLE"
+      },
+      "factor": {
+        "pangan": "La crisis alimentaria",
+        "hunian": "La crisis habitacional",
+        "overpopulasi": "La sobrepoblación",
+        "kesehatan": "La crisis sanitaria"
+      }
+    },
+    "cabinet": {
+      "sender": "Secretaría del Gabinete y Consejo Nacional de Ministerios",
+      "upgradeTitle": " MEJORA DE GABINETE: {department} (Nivel {oldLevel} → Nivel {newLevel})",
+      "upgradeMessage": "El Presidente y el Gabinete aprobaron un aumento de presupuesto y capacidad operativa para {department} del Nivel {oldLevel} al Nivel {newLevel}. Esta mejora fortalece {effect}.",
+      "restructureTitle": "REESTRUCTURACIÓN DE GABINETE: {department} (Nivel {oldLevel} → Nivel {newLevel})",
+      "restructureMessage": "El gobierno ajustó la eficiencia de la cartera ministerial {department} del Nivel {oldLevel} al Nivel {newLevel}."
+    },
+    "organization": {
+      "names": {
+        "interpol": "Interpol",
+        "who": "Organización Mundial de la Salud (OMS)",
+        "unesco": "Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO)",
+        "wto": "Organización Mundial del Comercio (OMC)",
+        "ilo": "Organización Internacional del Trabajo (OIT)",
+        "fao": "Organización de las Naciones Unidas para la Alimentación y la Agricultura (FAO)",
+        "imo": "Organización Marítima Internacional (OMI)",
+        "itu": "Unión Internacional de Telecomunicaciones (UIT)",
+        "wmo": "Organización Meteorológica Mundial (OMM)",
+        "asean": "Asociación de Naciones del Sudeste Asiático (ASEAN)",
+        "eu": "Unión Europea (UE)",
+        "arabLeague": "Liga Árabe",
+        "africanUnion": "Unión Africana (UA)",
+        "oic": "Organización para la Cooperación Islámica (OCI)",
+        "brics": "BRICS (Brasil, Rusia, India, China, Sudáfrica)",
+        "nato": "Organización del Tratado del Atlántico Norte (OTAN)",
+        "opec": "Organización de Países Exportadores de Petróleo (OPEP)",
+        "g20": "Grupo de los Veinte (G20)"
+      },
+      "unCategory": "Organización de la ONU",
+      "regionalCategory": "Organización Regional",
+      "acceptedTitle": "Membresía en {organization} Aceptada",
+      "rejectedTitle": "Membresía en {organization} Rechazada",
+      "sender": "Secretaría de {organization}",
+      "acceptedMessage": "La solicitud de {country} para unirse a {organization} fue aceptada tras 30 días de deliberaciones. La membresía y los beneficios de la organización ya están activos.",
+      "rejectedMessage": "La solicitud de {country} para unirse a {organization} fue rechazada tras 30 días de deliberaciones. El país podrá volver a presentar una solicitud más adelante."
+    },
+    "security": {
+      "category": "Incidente Policial",
+      "title": "INCIDENTE POLICIAL: {eventName}",
+      "sender": "POLICÍA NACIONAL ({country})",
+      "message": "Se reportó un incidente de {eventName} en {country}. La policía está protegiendo a los ciudadanos afectados, investigando el suceso y tomando medidas para restablecer la seguridad.",
+      "risk": "Riesgo de seguridad procedente de los sectores de salud y aplicación de la ley: {percent}%",
+      "people": "Personas",
+      "events": {
+        "armedRobbery": "Robo a Mano Armada",
+        "financialRobbery": "Asalto a Centro Financiero",
+        "burglary": "Allanamiento y Hurto",
+        "organizedCrime": "Red de Crimen Organizado",
+        "unrest": "Disturbios y Alteración del Orden",
+        "pickpocketing": "Carterismo en Áreas Públicas",
+        "vehicleTheft": "Robo de Vehículos",
+        "digitalFraud": "Fraude Digital",
+        "vandalism": "Vandalismo contra Instalaciones Públicas",
+        "kidnapping": "Secuestro",
+        "extortion": "Extorsión a Comerciantes y Empresarios",
+        "humanTrafficking": "Trata de Personas"
+      }
+    },
+    "tradeModal": {
+      "recommendation1": "Cambia el sistema económico en el menú de Política Económica.",
+      "recommendation2": "Reduce la puntuación de centralización económica por debajo de 85.",
+      "recommendation3": "Considera una ideología y regulaciones comerciales más abiertas.",
+      "reason1": "Centralización económica extrema (puntuación superior a 85).",
+      "reason2": "Una ideología cerrada incrementa el control estatal.",
+      "reason3": "Fricciones proteccionistas con bloques comerciales internacionales.",
+      "customReason": "El comercio con {partner} no cumple los requisitos diplomáticos ni las regulaciones nacionales. Sistema económico actual: {economy}."
+    },
+    "alliedAid": {
+      "title": " SOLICITUD DE ASISTENCIA MILITAR: {target}",
+      "sender": "MINISTERIO DE DEFENSA DE {target}",
+      "allyStrength": "Fuerza Aliada",
+      "attackerStrength": "Fuerza Atacante"
+    }
+  },
+  "dynamicEventTranslations": {
+    "disaster": {
+      "message": "El evento {eventName} azotó a {country}, afectando a {victims} personas y causando pérdidas de {loss} NEO. Envía ayuda y realiza evacuaciones de inmediato.",
+      "messageWithScale": "El evento {eventName} azotó a {country}, afectando a {victims} personas y causando pérdidas de {loss} NEO. {severityNote} Envía ayuda y realiza evacuaciones de inmediato.",
+      "sender": "AGENCIA NACIONAL DE GESTIÓN DE DESASTRES ({country})",
+      "isolatedScale": "El análisis de campo confirma un desastre de escala aislada.",
+      "catastrophicScale": "El análisis de campo confirma un desastre catastrófico.",
+      "categories": {
+        "geological": "Desastre Geológico",
+        "hydrometeorological": "Desastre Hidrometeorológico",
+        "fire": "Desastre por Incendio",
+        "coastal": "Desastre Marítimo y Costero",
+        "environmentalHealth": "Crisis de Salud Ambiental"
+      },
+      "eventNames": {
+        "earthquakeLight": "Terremoto Leve",
+        "earthquakeMajor": "Terremoto Mayor",
+        "volcanicEruption": "Erupción Volcánica",
+        "tsunami": "Tsunami",
+        "landslide": "Deslizamiento de Tierra",
+        "majorFlood": "Gran Inundación",
+        "flashFlood": "Inundación Repentina",
+        "drought": "Sequía Prolongada",
+        "tropicalStorm": "Tormenta Tropical",
+        "cyclone": "Ciclón Tropical",
+        "tornado": "Tornado",
+        "hailstorm": "Tormenta de Granizo Extrema",
+        "forestFire": "Incendio Forestal",
+        "peatFire": "Incendio de Turberas",
+        "industrialFire": "Incendio Industrial",
+        "settlementFire": "Incendio en Asentamiento Denso",
+        "coastalErosion": "Erosión Costera",
+        "waterspout": "Tromba Marina",
+        "seaLevelRise": "Subida del Nivel del Mar",
+        "foodPoisoning": "Intoxicación Alimentaria Masiva",
+        "waterContamination": "Contaminación de Agua Potable",
+        "airPollution": "Contaminación del Aire Extrema",
+        "hazardousWaste": "Crisis de Residuos Peligrosos",
+        "heatwave": "Ola de Calor Mortal",
+        "snowstorm": "Tormenta de Nieve y Congelación Extrema",
+        "sinkhole": "Socavón Gigante Repentino",
+        "refineryFire": "Incendio en Refinería y Depósito Petrolero"
+      }
+    },
+    "outbreak": {
+      "title": "{outbreakType}: {eventName}",
+      "titleWithVariant": "{outbreakType}: {eventName} {variant}",
+      "message": "Se detectó {eventName} en {country}. Se registran {infected} personas infectadas y una estimación de {deaths} víctimas mortales durante {duration} días. Aplica medidas de salud pública de inmediato.",
+      "messageWithVariant": "Se detectó {eventName} en {country}. Se registran {infected} personas infectadas y una estimación de {deaths} víctimas mortales durante {duration} días. Estado médico: {variant}. Aplica medidas de salud pública de inmediato.",
+      "sender": "MINISTERIO DE SALUD Y OMS ({country})",
+      "epidemic": "BROTE DE ENFERMEDAD",
+      "pandemic": "PANDEMIA GLOBAL",
+      "localizedCluster": "Brote Localizado",
+      "superSpreader": "Mutación de Cepa Superpropagadora",
+      "categories": {
+        "infectious": "Brote de Enfermedad Infecciosa (Epidemia)",
+        "animalAndPlant": "Enfermedad Animal y Vegetal (Epidemia)",
+        "mutations": "Mutación Genética y Superbacteria",
+        "pandemic": "Pandemia Global"
+      },
+      "eventNames": {
+        "dengue": "Brote de Dengue",
+        "malaria": "Brote de Malaria",
+        "cholera": "Brote de Cólera",
+        "typhoid": "Brote de Fiebre Tifoidea",
+        "tuberculosis": "Brote de Tuberculosis",
+        "hepatitisA": "Brote de Hepatitis A",
+        "measles": "Brote de Sarampión",
+        "polio": "Brote de Poliomielitis",
+        "diphtheria": "Brote de Difteria",
+        "rabies": "Brote de Rabia",
+        "avianFlu": "Gripe Aviar H5N1",
+        "footAndMouth": "Fiebre Aftosa",
+        "ricePlanthopper": "Plaga del Saltahojas del Arroz",
+        "ganoderma": "Hongo Ganoderma",
+        "tungro": "Virus Tungro",
+        "ratInfestation": "Plaga Masiva de Roedores",
+        "bananaWilt": "Marchitez Bacteriana del Plátano",
+        "africanSwineFever": "Peste Porcina Africana (PPA)",
+        "superbug": "Brote de Superbacteria Resistente",
+        "candidaAuris": "Brote de Hongo Mortal (Candida Auris)",
+        "autoimmune": "Enfermedad Autoinmune Masiva",
+        "globalInfluenza": "Pandemia Global de Influenza",
+        "coronavirusVariant": "Pandemia de Variante Mutada de Coronavirus",
+        "pathogenX": "Pandemia de Nuevo Virus (Patógeno X)",
+        "mpox": "Pandemia de Viruela Símica (Mpox)",
+        "hivVariant": "Pandemia de Nueva Variante de VIH/SIDA",
+        "zombieVirus": "Virus Zombi (Fuga de Biolaboratorio)",
+        "engineeredSpanishFlu": "Mutación de Gripe Española Modificada",
+        "mysteriousEncephalitis": "Brote de Encefalitis Misteriosa",
+        "congoHemorrhagicFever": "Brote de Fiebre Hemorrágica de Crimea-Congo (FHCC)",
+        "marburgVariant": "Pandemia de Nuevo Subtipo del Virus de Marburgo",
+        "redTide": "Anomalía de Biotoxinas Marinas (Marea Roja)"
+      }
+    },
+    "electricity": {
+      "title": "CRISIS ELÉCTRICA: {eventName} [{severity}]",
+      "message": "El incidente {eventName} en {country} provocó un déficit de {deficit} MW y afectó a {areaCount} áreas durante aproximadamente {duration} días.",
+      "sender": "EMPRESA ELÉCTRICA NACIONAL (PLN) - {country}",
+      "ratingImpact": "La aprobación bajó {impact} puntos",
+      "severities": {
+        "ringan": "LEVE",
+        "sedang": "MODERADA",
+        "berat": "GRAVE",
+        "kritis": "CRÍTICA"
+      },
+      "eventNames": {
+        "mildShortage": "Déficit Eléctrico Leve",
+        "substationMaintenance": "Mantenimiento de Subestación Principal",
+        "gasShortage": "Crisis de Suministro de Gas para PLTG",
+        "transmissionFault": "Falla en Línea Principal de Transmisión",
+        "hydropowerDrought": "Sequía Severa Reduce la Capacidad Hidroeléctrica",
+        "turbineFailure": "Avería de Turbina en Central de Vapor",
+        "nationalEnergyCrisis": "Crisis Energética Nacional",
+        "systemicBlackout": "Apagón Sistémico a Gran Escala"
+      },
+      "areas": {
+        "mediumHousing": "Viviendas medias",
+        "commercialArea": "Área comercial",
+        "lightIndustry": "Industria ligera",
+        "cityCenterDistrict": "Distrito céntrico",
+        "industrialZone": "Zona industrial",
+        "primaryGasPlant": "Central de gas principal",
+        "manufacturingIndustry": "Industria manufacturera",
+        "tradeDistrict": "Distrito comercial",
+        "metropolitanArea": "Área metropolitana",
+        "heavyIndustryZone": "Zona de industria pesada",
+        "dataCenter": "Centro de datos",
+        "primaryHydroSystem": "Sistema hidroeléctrico principal",
+        "energyIntensiveIndustry": "Industria de alto consumo energético",
+        "hospital": "Hospitales",
+        "governmentCenter": "Centro gubernamental",
+        "mainCoalPlant": "Central térmica principal",
+        "strategicIndustrialZone": "Zona industrial estratégica",
+        "internationalAirport": "Aeropuerto internacional",
+        "mainPort": "Puerto principal",
+        "nationalGrid": "Todo el sistema eléctrico nacional",
+        "vitalIndustry": "Industria vital",
+        "healthFacilities": "Instalaciones de salud",
+        "transportSystem": "Sistema de transporte",
+        "nationalCommunications": "Comunicaciones nacionales",
+        "nationwideGrid": "Todo el territorio nacional",
+        "interconnectionGrid": "Red de interconexión",
+        "criticalInfrastructure": "Infraestructura crítica",
+        "financialSector": "Sector financiero",
+        "emergencyServices": "Servicios de emergencia"
+      }
+    }
+  },
+  "tradeAccess": {
+    "reasons": {
+      "centralizationMonitored": "Alta centralización; el comercio es monitoreado por la comunidad internacional.",
+      "centralizationLimitsImports": "La alta centralización limita las importaciones.",
+      "ideologyCentralizes": "La ideología vigente incrementa la centralización.",
+      "religionRestrictsTrade": "Las políticas basadas en la religión restringen el comercio global.",
+      "extremeCentralization": "Centralización extrema (puntuación superior a 85)."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "advisorAlt": "Conselheiro de Estado",
+    "message": "Bem-vindo, {playerName}. Hoje é o seu primeiro dia como chefe de Estado.",
+    "skip": "ENCERRAR",
+    "continue": "CONTINUAR"
+  },
+  "overlay": {
+    "stepCount": "Etapa {current} de {total}",
+    "skip": "Pular",
+    "previous": "Voltar",
+    "next": "Avançar",
+    "finish": "Concluir"
+  },
+  "steps": {
+    "tampilanUtama": {
+      "title": "Visão Principal",
+      "body": "O mapa mostra o território do país; a data da simulação indica o tempo dentro do jogo. O orçamento exibe o tesouro e o saldo líquido, a população mostra o número de habitantes, enquanto a satisfação reflete a avaliação do povo."
+    },
+    "aturWaktu": {
+      "title": "Controle de Tempo",
+      "body": "Use os botões iniciar/pausar e o seletor de velocidade para controlar a simulação; a situação do país muda conforme o tempo passa. Experimente iniciar e pausar, ou continue após ler."
+    },
+    "kondisiEkonomi": {
+      "title": "Condição Econômica",
+      "body": "Abra o menu Economia para verificar as receitas e despesas do país. Compare ambos para ver se o saldo líquido do seu orçamento está positivo ou negativo."
+    },
+    "pembangunanSederhana": {
+      "title": "Construção Simples",
+      "body": "Abra o menu Construção e escolha a instalação ou unidade de produção que deseja construir. Confira o custo e os materiais necessários antes de construir uma unidade. Esta etapa é opcional; nenhuma compra é obrigatória."
+    },
+    "simpanPermainan": {
+      "title": "Salvar Jogo",
+      "body": "Salve o jogo pelo Menu do Jogo ou pelo botão Salvar para escolher um espaço de salvamento. O progresso poderá ser retomado depois; após isso, você estará pronto para governar o país por conta própria."
+    }
+  }
+}

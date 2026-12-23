@@ -1,0 +1,34 @@
+{
+  "title": "Tetapan",
+  "backToPausedMenu": "Kembali ke menu jeda",
+  "audio": {
+    "musicVolume": "Kelantangan Muzik ({value}%)",
+    "sfxVolume": "Kesan Bunyi ({value}%)"
+  },
+  "display": {
+    "resolution": "Resolusi Skrin"
+  },
+  "theme": {
+    "title": "Tema Paparan",
+    "dark": "Gelap",
+    "light": "Cerah",
+    "storageError": "Keutamaan tema tidak dapat dibaca atau disimpan pada peranti ini."
+  },
+  "map": {
+    "title": "Paparan Garisan & Bandar Peta",
+    "subtitle": "PAPARAN PETA",
+    "bordersOnly": "Sempadan Negara Sahaja",
+    "all": "Semua Butiran",
+    "showProvinceBorders": "Garis Sempadan Wilayah",
+    "showMajorCities": "Bandar-Bandar Utama",
+    "showCapitals": "Ibu Negara"
+  },
+  "language": {
+    "title": "Tetapan Bahasa",
+    "subtitle": "PEMILIH BAHASA",
+    "selectDesc": "Pilih bahasa paparan antara muka dan teks permainan.",
+    "current": "Bahasa Aktif",
+    "saved": "Pilihan bahasa disimpan"
+  },
+  "themeStorageError": "Keutamaan tema tidak dapat dibaca atau disimpan pada peranti ini."
+}

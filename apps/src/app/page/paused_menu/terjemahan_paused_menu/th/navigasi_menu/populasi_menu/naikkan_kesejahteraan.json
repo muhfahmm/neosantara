@@ -1,0 +1,19 @@
+{
+  "initiatives": {
+    "cashTransfer": "เงินช่วยเหลือโดยตรง",
+    "foodSubsidy": "อุดหนุนอาหารหลัก",
+    "studentAid": "ทุนช่วยเหลือนักเรียน",
+    "healthCoverage": "หลักประกันสุขภาพถ้วนหน้า",
+    "housingUpgrade": "ปรับปรุงที่อยู่อาศัยประชาชน",
+    "nationalMarket": "ตลาดสินค้าราคาประหยัดแห่งชาติ"
+  },
+  "success": "เปิดตัวโครงการ \"{title}\" สำเร็จ! กำหนดแล้วเสร็จ: {date}",
+  "running": "กำลังดำเนินการ",
+  "welfareBoost": "เพิ่มสวัสดิการ: +{value}%",
+  "cost": "ค่าใช้จ่าย:",
+  "duration": "ระยะเวลา:",
+  "days": "{value} วัน",
+  "active": "กำลังใช้งาน",
+  "launch": "เปิดตัว",
+  "sponsor": "สนับสนุนงบ {title}"
+}

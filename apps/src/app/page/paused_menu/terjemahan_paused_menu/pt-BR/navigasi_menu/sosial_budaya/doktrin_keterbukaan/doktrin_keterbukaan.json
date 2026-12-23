@@ -1,0 +1,94 @@
+{
+  "title": "Doutrina de Abertura do Estado",
+  "subtitle": "Configurações de liberdades civis, controle de mídia e informação e fronteiras geopolíticas.",
+  "ariaLabel": "Seção de doutrina e abertura",
+  "scoreLabel": "Índice de Abertura Nacional",
+  "tabCivil": "Liberdades Civis e Direitos Humanos",
+  "tabMedia": "Mídia e Informação",
+  "tabGlobal": "Fronteiras e Geopolítica",
+  "thresholdLowLabel": "Efeito de Política Restritiva (<30%)",
+  "thresholdHighLabel": "Efeito de Política Aberta (>70%)",
+  "regimes": {
+    "autarki": {
+      "label": "Estado Totalmente Isolado (Autarquia)",
+      "badge": "Isolacionista Extremo",
+      "desc": "O Estado se fecha completamente do mundo exterior, impõe censura rigorosa à imprensa e à internet, proíbe manifestações e adota uma autarquia econômica."
+    },
+    "proteksionis": {
+      "label": "Estado Protecionista e Autoritário",
+      "badge": "Tipo Restrito",
+      "desc": "O governo restringe a circulação de cidadãos e a imigração, filtra rigorosamente os canais de mídia pública e limita o direito de protesto para manter a estabilidade do poder."
+    },
+    "moderat": {
+      "label": "Estado Moderado e Misto",
+      "badge": "Tipo Moderado",
+      "desc": "O Estado equilibra a proteção das liberdades civis, a regulação da ordem pública e a abertura econômica para o comércio exterior."
+    },
+    "demokratis": {
+      "label": "Estado Aberto e Democrático",
+      "badge": "Tipo Democrático",
+      "desc": "As liberdades de expressão e de imprensa são garantidas, as fronteiras são relativamente abertas, o acesso à internet é livre e há alta transparência no orçamento público."
+    },
+    "globalis": {
+      "label": "Estado Globalista e de Livre Mercado",
+      "badge": "Hegemonia de Livre Mercado",
+      "desc": "Plena aplicação dos direitos humanos, liberdade total de jornalismo e manifestação, política universal de isenção de visto e livre mercado sem barreiras."
+    }
+  },
+  "indicators": {
+    "speechScore": {
+      "title": "Liberdade de Opinião e Expressão",
+      "desc": "Nível de liberdade dos cidadãos para expressar opiniões, criticar o governo e debater ideias políticas sem ameaça de punição criminal.",
+      "lowNotice": "Censura rigorosa aplicada a qualquer crítica ao regime vigente; ameaças legais contra dissidentes políticos.",
+      "highNotice": "Os cidadãos têm plena liberdade de expressão sem censura; garantia total à diversidade da opinião pública."
+    },
+    "religionScore": {
+      "title": "Liberdade Religiosa e de Crença",
+      "desc": "Garantia constitucional para que cada cidadão professe, pratique ou mude de crença sem discriminação do Estado.",
+      "lowNotice": "A religião é rigidamente controlada por órgãos estatais; correntes não oficiais são vigiadas ou proibidas de operar.",
+      "highNotice": "Proteção integral à liberdade religiosa e ao direito de culto das minorias em todo o país."
+    },
+    "demoScore": {
+      "title": "Direito de Manifestação e Protesto",
+      "desc": "Facilidade com que os cidadãos podem se reunir pacificamente e realizar manifestações para expressar aspirações públicas.",
+      "lowNotice": "Protestos são estritamente proibidos e dispersados à força pelas forças de segurança; sanções severas para os organizadores.",
+      "highNotice": "Manifestações pacíficas são protegidas por lei sem necessidade de autorizações burocráticas das forças policiais."
+    },
+    "transparencyScore": {
+      "title": "Transparência e Prestação de Contas Governamental",
+      "desc": "Abertura do orçamento público, transparência nas licitações de compras governamentais e facilidade de acesso a dados de investigação de corrupção.",
+      "lowNotice": "O orçamento de gastos e as transações públicas são mantidos em sigilo absoluto sob status de segredo de Estado.",
+      "highNotice": "Todas as auditorias financeiras e os gastos públicos são divulgados abertamente à população."
+    },
+    "mediaScore": {
+      "title": "Liberdade de Imprensa e Mídia",
+      "desc": "Independência da imprensa escrita, televisão e jornalistas na realização de reportagens investigativas sem censura ou interferência das autoridades.",
+      "lowNotice": "Todas as emissoras de televisão e agências de notícias operam sob mandato e censura do ministério da informação.",
+      "highNotice": "O jornalismo investigativo opera livremente e fiscaliza todas as políticas públicas sem interferência."
+    },
+    "internetScore": {
+      "title": "Abertura de Acesso à Internet e Informação Digital",
+      "desc": "Nível de abertura das redes de telecomunicações e internet para portais de notícias mundiais, redes sociais e tráfego web global.",
+      "lowNotice": "O Estado implementa um firewall nacional e intranet fechada; o acesso à web global é rigorosamente filtrado.",
+      "highNotice": "Acesso livre à internet sem censura de firewall; velocidade de rede digital de padrão global."
+    },
+    "borderScore": {
+      "title": "Abertura de Fronteiras e Política de Vistos",
+      "desc": "Política nacional de imigração para a entrada de turistas internacionais, expatriados, trabalhadores estrangeiros e refugiados.",
+      "lowNotice": "Fronteiras hermeticamente fechadas com vigilância militar de fronteira; vistos estrangeiros são quase impossíveis de aprovar.",
+      "highNotice": "Isenção de visto de visita para dezenas de países parceiros visando atrair turistas e investidores."
+    },
+    "tradeScore": {
+      "title": "Política Tarifária e Comércio Internacional",
+      "desc": "Nível de abertura das regulamentações de importação e exportação de mercadorias, tarifas alfandegárias, tarifas de proteção industrial e cotas comerciais.",
+      "lowNotice": "Aplicação de protecionismo tarifário extremo e cotas rígidas para forçar a substituição de importações.",
+      "highNotice": "Eliminação de barreiras tarifárias comerciais e abertura mais ampla possível de zonas de livre comércio."
+    },
+    "diplomacyScore": {
+      "title": "Engajamento em Cooperação Global e Diplomacia",
+      "desc": "Compromisso diplomático do Estado em organizações internacionais, tratados multilaterais, pactos de defesa e missões de paz da ONU.",
+      "lowNotice": "Doutrina isolacionista não alinhada rígida; recusa em se vincular a tratados e convenções internacionais.",
+      "highNotice": "O Estado atua ativamente como um dos principais motores de iniciativas multilaterais e missões de paz mundial."
+    }
+  }
+}

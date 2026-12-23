@@ -1,0 +1,109 @@
+{
+  "title": "Krediler ve Borçlar",
+  "infoButton": "Kredi ve borç bilgileri",
+  "dayUnit": "gün",
+  "monthUnit": "ay",
+  "tabs": { "bilateral": "Diğer Ülkeler", "multilateral": "Küresel Kurumlar", "history": "Geçmiş" },
+  "search": { "placeholder": "Kredi veren ülke adını ara...", "ariaLabel": "Kredi veren ülke adını ara" },
+  "summary": {
+    "debtRatio": "Borcun GSYİH'ye Oranı",
+    "safeLimit": "Güvenli Sınır:",
+    "totalDebt": "Toplam Borç Yükü"
+  },
+  "institutions": { "imf": "Uluslararası Para Fonu (IMF)", "worldBank": "Dünya Bankası" },
+  "bilateral": {
+    "noResults": "Aramanızla eşleşen ülke bulunamadı.",
+    "maximum": "Üst Sınır",
+    "gracePeriod": "Ödemesiz Dönem",
+    "borrow": "Borç Al"
+  },
+  "institution": {
+    "restrictedBanner": "IMF ve Dünya Bankası kredileri engellendi: Komünist ideoloji ve ortalama sektör kamulaştırması %50'nin üzerinde.",
+    "blocked": "Başvuru engellendi",
+    "available": "Şimdi borç alabilirsiniz",
+    "cooldownRemaining": "{date} tarihinde tekrar kullanılabilir",
+    "interest": "Faiz %{percent}",
+    "amount": "Kredi Tutarı",
+    "decreaseAmount": "1 milyon azalt",
+    "setMaximumAmount": "15 milyona ayarla",
+    "repaymentTerm": "Geri Ödeme Vadesi",
+    "submit": "Krediye Başvur",
+    "errors": {
+      "restricted": "IMF ve Dünya Bankası kredileri, ortalama kamulaştırması %50'nin üzerinde olan Komünist ülkeler için kullanılamaz.",
+      "cooldown": "{date} tarihinden sonra tekrar kredi başvurusunda bulunabilirsiniz.",
+      "invalidAmount": "Geçerli bir kredi tutarı girin.",
+      "maximum": "{institution} için maksimum kredi tutarı {amount} NEO'dur.",
+      "termRange": "180 ile 1825 gün arasında bir vade seçin."
+    }
+  },
+  "terms": {
+    "title": "Vade Seç",
+    "selected": "Seçili",
+    "shortDefault": "6 ay",
+    "options": {
+      "sixMonths": "6 Ay",
+      "nineMonths": "9 Ay",
+      "oneYear": "1 Yıl",
+      "twoYears": "2 Yıl",
+      "threeYears": "3 Yıl",
+      "fourYears": "4 Yıl",
+      "fiveYears": "5 Yıl"
+    }
+  },
+  "history": {
+    "active": "Aktif Borçlar ({count})",
+    "paid": "Ödenmiş ({count})",
+    "emptyActive": "Aktif borç bulunmuyor.",
+    "emptyPaid": "Henüz ödenmiş kredi yok.",
+    "paymentAria": "{source} kredi ödemesini onayla",
+    "headers": {
+      "source": "Ülke",
+      "principal": "Ana Para",
+      "interest": "Başlangıç Faizi",
+      "paid": "Ödenen",
+      "penalty": "Gecikme Cezası",
+      "currentTotal": "Güncel Toplam",
+      "dueDate": "Vade Tarihi"
+    }
+  },
+  "confirmation": {
+    "title": "Krediyi Onayla",
+    "source": "Kredi Kaynağı",
+    "amount": "Kredi Tutarı",
+    "interest": "Faiz",
+    "term": "Ödemesiz Dönem",
+    "totalPayment": "Toplam Ödeme",
+    "summary": "Kredi Özeti",
+    "cashBalance": "Ulusal Hazine Bakiyesi",
+    "outstanding": "Toplam Borç",
+    "ready": "Kredi onaylanmaya hazır",
+    "approvalNote": "Kredi onaylandığında doğrudan ulusal hazineye eklenecektir.",
+    "cancel": "İptal",
+    "confirm": "Krediyi Onayla"
+  },
+  "payment": {
+    "title": "Ödemeyi Onayla",
+    "amountDue": "{amount} ödeyeceksiniz",
+    "sourceLabel": "kredi kaynağı:",
+    "insufficientAlert": "Bu ödemeyi yapmak için ulusal hazine yetersiz.",
+    "insufficient": "Bu krediyi tamamen ödemek için yeterli para yok",
+    "payNow": "Şimdi Öde"
+  },
+  "penalties": {
+    "generalTitle": "Gecikme Cezası Açıklaması",
+    "detailTitle": "Gecikme Cezası Detayları",
+    "loanData": "Kredi Verileri",
+    "accumulated": "Biriken ceza",
+    "missed": "Gecikmiş",
+    "general": {
+      "paragraphOne": "Bir kredinin vadesi dolduğunda ve tamamı ödenemediğinde sistem ulusal hazineden mümkün olan en yüksek tutarı öder.",
+      "paragraphTwo": "Bakiye kalırsa kredi gecikmiş olarak işaretlenir ve her ay gecikme cezası eklenir.",
+      "paragraphThree": "Bu hesaplama hem ikili hem de çok taraflı krediler için geçerlidir."
+    }
+  },
+  "info": {
+    "title": "Kredi ve Borç Bilgileri",
+    "paragraphOne": "Diğer ülkelerden veya küresel kurumlardan alınan krediler hem nakit bakiyenizi hem de toplam ulusal borcunuzu artırır. Her kredinin faizi ve vade tarihi vardır; onaylamadan önce koşulları inceleyin.",
+    "paragraphTwo": "Borcun GSYİH'ye oranı, toplam borcu ülkenin ekonomik büyüklüğüyle karşılaştırır. Temel güvenli sınır %60'tır ve aktif bonuslara göre değişebilir. Cezalardan kaçınmak için kredi geçmişinizi takip edin ve ödemelerinizi vadesinden önce yapın."
+  }
+}

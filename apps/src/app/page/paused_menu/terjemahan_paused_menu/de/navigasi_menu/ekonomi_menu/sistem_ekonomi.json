@@ -1,0 +1,180 @@
+{
+  "title": "Wirtschaftspolitik & -system",
+  "infoButton": "Informationen zu Wirtschaftspolitik und -system",
+  "ariaLabel": "Bereich Wirtschaftspolitik und -system",
+  "monthUnit": "Monate",
+  "yearUnit": "Jahre",
+  "tabs": {
+    "spectrum": "Systemspektrum",
+    "policies": "Politik-Karten",
+    "ownership": "Produktionsbesitz"
+  },
+  "satisfaction": "Volkszufriedenheitsindex (Wirtschaftspolitik)",
+  "info": {
+    "title": "Informationen zu Wirtschaftspolitik & -system",
+    "description": "Steuern Sie das Wirtschaftssystem-Spektrum, wählen Sie sektorale Politiken und passen Sie die Eigentumsverhältnisse bzw. den Verstaatlichungsgrad der Produktionssektoren an. Politische Entscheidungen prägen die wirtschaftliche Ausrichtung und den Gewinnanteil des Staates."
+  },
+  "spectrum": {
+    "populationImpact": "Auswirkung auf Bevölkerung",
+    "policyScore": "Politikwert: {score}/100",
+    "category": "Kategorie: {category}",
+    "centralizedScale": "0% ZENTRALISIERT (PLANWIRTSCHAFT)",
+    "freeMarketScale": "100% FREIER MARKT",
+    "netPopulationImpact": "Netto-Auswirkung auf Bevölkerung",
+    "gdpGrowthBonus": "BIP-Wachstumsbonus",
+    "categories": {
+      "centralized": "Zentralisiert",
+      "mixed": "Gemischt",
+      "freeMarket": "Freier Markt"
+    },
+    "presets": {
+      "command": "Absolute Planwirtschaft",
+      "socialism": "Sozialismus",
+      "mixed": "Gemischt",
+      "regulatedMarket": "Regulierter Markt",
+      "laissezFaire": "Laissez-faire"
+    },
+    "systems": {
+      "command": {
+        "title": "Zentralverwaltungswirtschaft (Planwirtschaft)",
+        "description": "Die Regierung hält die absolute Kontrolle über Preisfestsetzung, Produktionsquoten und Ressourcenallokation. Staatsunternehmen dominieren alle Wirtschaftssektoren."
+      },
+      "marketSocialism": {
+        "title": "Marktsozialismus",
+        "description": "Schlüsselsektoren stehen unter strenger staatlicher Kontrolle, während kleine und mittlere Unternehmen mit begrenzten Gewinnregeln tätig sein dürfen."
+      },
+      "mixed": {
+        "title": "Gemischte Wirtschaft",
+        "description": "Ein ausgewogenes Gleichgewicht zwischen staatlicher Regulierung und der Freiheit privater Marktmechanismen. Der Staat verwaltet grundlegende öffentliche Dienste."
+      },
+      "regulatedMarket": {
+        "title": "Regulierter freier Markt",
+        "description": "Der Privatmarkt ist der Hauptmotor des Wirtschaftswachstums. Die Regierung konzentriert sich auf Wettbewerbsaufsicht und makroökonomische Stabilität."
+      },
+      "laissezFaire": {
+        "title": "Laissez-faire / Freier Kapitalismus",
+        "description": "Vollständige Deregulierung und grenzenlose Marktfreiheit. Der geschäftliche Wettbewerb folgt ausschließlich dem Gesetz von Angebot und Nachfrage."
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "Kontrolle der Grundpreise",
+      "optionA": {
+        "label": "Staatliche Preisobergrenzen",
+        "effect": "Die Preisstabilität bleibt gewahrt, aber das Risiko von Warenengpässen steigt."
+      },
+      "optionB": {
+        "label": "Reiner Marktmechanismus",
+        "effect": "Reichliches Warenangebot, jedoch anfällig für plötzliche Inflationsschübe."
+      }
+    },
+    "strategic_ownership": {
+      "name": "Eigentum an strategischen Industrien",
+      "optionA": {
+        "label": "Staatsmonopol / Verstaatlichung",
+        "effect": "Die Staatseinnahmen steigen, aber die betriebliche Effizienz ist geringer."
+      },
+      "optionB": {
+        "label": "Privatisierung & private Investoren",
+        "effect": "Innovation und Effizienz steigen stark, aber staatliche Lizenzabgaben fallen geringer aus."
+      }
+    },
+    "trade_policy": {
+      "name": "Außenhandelsregulierung",
+      "optionA": {
+        "label": "Strenger Protektionismus",
+        "effect": "Die heimische Industrie ist geschützt, aber die Auswahl für Verbraucher ist begrenzt."
+      },
+      "optionB": {
+        "label": "Freihandel",
+        "effect": "Exporte und Importe steigen stark, aber der Wettbewerbsdruck auf lokale Betriebe nimmt zu."
+      }
+    },
+    "labor_regulation": {
+      "name": "Arbeitspolitik & Mindestlohn",
+      "optionA": {
+        "label": "Hoher Mindestlohn & strenger Schutz",
+        "effect": "Das Wohl der Arbeitnehmer steigt, aber die Attraktivität für ausländische Investitionen sinkt."
+      },
+      "optionB": {
+        "label": "Arbeitsflexibilität & freie Verträge",
+        "effect": "Hohe Beschäftigungsaufnahme, aber das Potenzial für soziale Ungleichheit steigt."
+      }
+    },
+    "land_property_rights": {
+      "name": "Boden- & Eigentumsrechte",
+      "optionA": {
+        "label": "Staatseigentum & kommunale Nutzungsrechte",
+        "effect": "Land und Wohnraum werden vom Staat kontrolliert; Bürger erhalten kommunale Nutzungsrechte."
+      },
+      "optionB": {
+        "label": "Absolutes Privateigentum",
+        "effect": "Der Kauf und Verkauf von Land und Immobilien erfolgt frei."
+      }
+    },
+    "labor_unions_rights": {
+      "name": "Gewerkschafts- vs. Managementrechte",
+      "optionA": {
+        "label": "Staatsgewerkschaften & Arbeiterräte",
+        "effect": "Gewerkschaften werden zu Staatsorganen; die Betriebsführung bindet kollektive Arbeiterräte ein."
+      },
+      "optionB": {
+        "label": "Freiheit des Arbeitsmarktes",
+        "effect": "Das private Management führt; Streiks können zum Schutz der Lieferketten eingeschränkt werden."
+      }
+    },
+    "monetary_banking": {
+      "name": "Geld- & Bankenpolitik",
+      "optionA": {
+        "label": "Einheitliche Zentralbank & Devisenkontrolle",
+        "effect": "Banken stehen unter staatlicher Kontrolle; Devisen werden überwacht und Kapitalflucht ins Ausland begrenzt."
+      },
+      "optionB": {
+        "label": "Privatbanken & freier Kapitalverkehr",
+        "effect": "Wettbewerbsfähiges Bankwesen; Kapitalzu- und -abflüsse ohne Hindernisse."
+      }
+    }
+  },
+  "ownership": {
+    "level": "Stufe",
+    "stateShare": "Staatsanteil: {percent}%",
+    "calculatingElectricity": "Geschätzter Stromüberschuss wird berechnet...",
+    "electricityEstimate": "Geschätzter Staatsanteil aus Überschuss: {surplus} MW × {price} NEO × {percent}% = {amount} NEO. Dieser Schätzwert wird noch nicht dem Staatshaushalt gutgeschrieben, da Strom noch über keine Handelstransaktionen verfügt.",
+    "errors": {
+      "noMetadata": "Kraftwerks-Metadaten sind nicht verfügbar; der Überschuss kann noch nicht geschätzt werden.",
+      "loadFailed": "Kraftwerks-Metadaten konnten nicht geladen werden."
+    },
+    "sectors": {
+      "electricity": "Elektrizität",
+      "mineralsEnergy": "Minerale & Energie",
+      "manufacturing": "Industrie & Fertigung",
+      "livestock": "Viehzucht",
+      "agriculture": "Landwirtschaft",
+      "fisheries": "Fischerei",
+      "foodProcessing": "Lebensmittelverarbeitung"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "Freier Markt",
+        "description": "Der Sektor wird privat geführt; der Staat erhält Steuern und Basisabgaben."
+      },
+      "strictRegulation": {
+        "name": "Strenge Regulierung",
+        "description": "Der Staat legt Preise und Quoten fest, während private Akteure dominant bleiben."
+      },
+      "mixed": {
+        "name": "Gemischte Wirtschaft",
+        "description": "Der Staat hält eine Mehrheitsbeteiligung und beaufsichtigt private Betreiber."
+      },
+      "stateDominance": {
+        "name": "Staatliche Dominanz",
+        "description": "Der Staat kontrolliert nahezu alle produktiven Vermögenswerte."
+      },
+      "fullNationalization": {
+        "name": "Vollständige Verstaatlichung",
+        "description": "Alle produktiven Vermögenswerte werden vom Staat verwaltet."
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "title": "Tôn giáo & Tín ngưỡng Quốc gia",
+  "tabCountry": "Tôn giáo Quốc gia",
+  "tabWorld": "Thế giới",
+  "searchPlaceholder": "Tìm tôn giáo hoặc quốc gia...",
+  "sortDefault": "Mặc định",
+  "sortAvailableFirst": "Khả dụng trước",
+  "sortAZ": "Tên A-Z",
+  "sortZA": "Tên Z-A",
+  "currentReligionBadge": "Đang theo",
+  "scheduledBadge": "Đã lên lịch Thay đổi",
+  "scheduledFinishNotice": "Hoàn tất sau {days} ngày ({date})",
+  "instantCostNotice": "Chi phí Tức thì: {cost} NEO",
+  "colCountry": "Quốc gia",
+  "colReligion": "Tôn giáo Đa số",
+  "noData": "Không có dữ liệu tôn giáo.",
+  "religions": {
+    "islam": "Hồi giáo",
+    "katolik": "Công giáo",
+    "protestan": "Tin Lành",
+    "kristen_ortodoks": "Chính thống giáo",
+    "hindu": "Ấn Độ giáo",
+    "buddha": "Phật giáo",
+    "yahudi": "Do Thái giáo",
+    "shinto": "Thần đạo",
+    "ateisme": "Vô thần"
+  },
+  "bonuses": {
+    "islam": "Sản lượng lương thực và tài nguyên: +10%",
+    "katolik": "Ảnh hưởng Phiếu bầu Quốc gia tại LHQ: +10",
+    "protestan": "Giá bán: +5%, Giá mua: -5%",
+    "kristen_ortodoks": "Thu Thuế Thu nhập Cá nhân: +5%",
+    "hindu": "Tốc độ Tăng trưởng Dân số: +8%",
+    "buddha": "Thu Thuế Môi trường: +10%",
+    "yahudi": "Thời gian xây dựng nhà máy và mỏ: -10%",
+    "shinto": "Sản lượng Điện lực: +10%",
+    "ateisme": "Tốc độ Nghiên cứu Khoa học: +15%"
+  },
+  "confirmModal": {
+    "titleInfo": "Hiệu quả Tôn giáo",
+    "titleConfirm": "Xác nhận Thay đổi Tôn giáo",
+    "activeEffects": "Hiệu ứng tôn giáo đang kích hoạt",
+    "warningText": "Việc thay đổi tín ngưỡng chính thức của quốc gia cần 7 ngày thích nghi xã hội hoặc chi phí tức thì để chuyển đổi nhanh.",
+    "btnGradual": "Áp dụng Dần dần (7 Ngày)",
+    "btnInstant": "Áp dụng Tức thì ({cost} NEO)",
+    "btnCancel": "Hủy"
+  },
+  "fundsModal": {
+    "title": "Không đủ Ngân quỹ!",
+    "desc": "Bạn cần {cost} NEO để thực hiện thay đổi tức thì này.",
+    "currentTreasury": "Ngân khố hiện tại của bạn: {money} NEO",
+    "btnTakeLoan": "Vay nợ",
+    "btnClose": "Đóng"
+  },
+  "noSpecificBonus": "Không có phần thưởng cụ thể",
+  "feedback": {
+    "pendingChange": "Một thay đổi tôn giáo khác vẫn đang chờ hoàn tất. Vui lòng đợi đến khi hoàn thành trước khi lên lịch thay đổi mới.",
+    "invalidDate": "Ngày thay đổi tôn giáo không hợp lệ."
+  },
+  "changeMessages": {
+    "instant": "Tôn giáo quốc gia đã được chuyển ngay sang {religion}. Chi phí thay đổi {cost} NEO.",
+    "instantCanceled": "Tôn giáo quốc gia đã được chuyển ngay sang {religion}. Lịch thay đổi trước đó đã bị hủy. Chi phí thay đổi {cost} NEO.",
+    "scheduled": "Thay đổi tôn giáo sang {religion} đã được lên lịch sau {days} ngày. Chi phí {cost} NEO đã được khấu trừ."
+  },
+  "ariaLabel": "Mục tôn giáo và tín ngưỡng"
+}

@@ -1,0 +1,97 @@
+{
+  "menu": {
+    "title": "Sabotaj",
+    "targetFallback": "Sasaran",
+    "infoTitle": "Perisikan",
+    "infoDescription": "Gunakan Sabotaj untuk menjalankan operasi sulit terhadap negara lain. Setiap operasi memerlukan belanjawan dan boleh menimbulkan akibat diplomatik; pilih sasaran dengan mengambil kira risiko serta hasil yang dijangkakan.",
+    "searchPlaceholder": "Cari negara sasaran...",
+    "searchAriaLabel": "Cari negara sasaran",
+    "spionageTab": "Pengintipan",
+    "sabotageTab": "Sabotaj"
+  },
+  "table": {
+    "number": "No",
+    "country": "Negara",
+    "land": "Darat",
+    "sea": "Laut",
+    "air": "Udara",
+    "totalPower": "Jumlah Kekuatan",
+    "actions": "Tindakan",
+    "actionTitle": "Lancarkan operasi sabotaj",
+    "actionAria": "Lancarkan operasi sabotaj di {country}"
+  },
+  "confirmation": {
+    "title": "Pengesahan Sabotaj {target}",
+    "operationTarget": "Sasaran Kemudahan Sabotaj",
+    "personnelTitle": "Anggota Sabotaj",
+    "personnelCount": "Pensabotaj: {count}",
+    "recruit": "Rekrut",
+    "sendPersonnel": "Anggota untuk dihantar:",
+    "maximum": "Maksimum ({count})",
+    "decrease": "Kurangkan anggota sabotaj",
+    "increase": "Tambah anggota sabotaj",
+    "countAria": "Bilangan anggota sabotaj",
+    "cancel": "Batal",
+    "launch": "Lancarkan Sabotaj",
+    "depleted": "Pensabotaj Habis",
+    "insufficientPersonnel": "Pensabotaj tersedia {available}, tetapi operasi memerlukan {required} anggota.",
+    "targets": {
+      "pabrik_militer": {
+        "label": "Kemudahan & Kilang Ketenteraan",
+        "legacyLabel": "Kemudahan Ketenteraan",
+        "description": "Meletupkan gudang peluru, kilang kereta kebal, hangar pesawat, atau limbungan kapal perang musuh."
+      },
+      "infrastruktur_energi": {
+        "label": "Infrastruktur Elektrik & Tenaga",
+        "description": "Melumpuhkan pencawang loji janakuasa elektrik, loji penapisan minyak, atau pemasangan reaktor kuasa elektrik."
+      },
+      "rantai_pasok": {
+        "label": "Sabotaj Pengeluaran Makanan",
+        "description": "Memusnahkan 5% bangunan pengeluaran Penternakan, Pertanian, Perikanan, dan Pemprosesan Makanan (minimum 1 setiap jenis)."
+      },
+      "manufaktur": {
+        "label": "Sabotaj Pembuatan",
+        "description": "Memusnahkan 5% bangunan kilang semikonduktor, jentera, besi, simen, dan kayu (minimum 1 setiap jenis)."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Kos perjalanan",
+    "calculating": "Sedang mengira...",
+    "barrels": "tong minyak",
+    "stock": "Stok",
+    "remaining": "Baki",
+    "fallback": "Kadar pangkalan data tidak tersedia; kos menggunakan anggaran sementara.",
+    "insufficient": "Stok minyak mentah tidak mencukupi",
+    "warning": "Amaran: baki minyak di bawah keperluan harian Loji Janakuasa Stim ({amount} tong)."
+  },
+  "recruit": {
+    "title": "Rekrut Pensabotaj",
+    "personnelNow": "Pensabotaj Semasa:",
+    "person": "anggota",
+    "costPerPerson": "Kos Seorang:",
+    "count": "Bilangan Rekrut:",
+    "maximum": "Maksimum ({count})",
+    "totalCost": "Jumlah Kos Rekrut:",
+    "availableBalance": "Dana / Baki Tersedia:",
+    "confirm": "Rekrut ({count})",
+    "insufficientFunds": "NEO Tidak Mencukupi"
+  },
+  "result": {
+    "title": "Keputusan Operasi Sabotaj",
+    "success": "Tindakan Sabotaj Berjaya",
+    "failure": "Tindakan Sabotaj Gagal",
+    "successMessage": "Operasi sabotaj{operationTarget} berjaya dilaksanakan di {target}. Kemudahan sasaran telah berjaya diletupkan atau dilumpuhkan.",
+    "failureMessage": "Operasi sabotaj{operationTarget} gagal dilaksanakan di {target}. Pasukan pensabotaj dipatahkan oleh sistem keselamatan pihak lawan.",
+    "lossTitleMilitary": "Kerugian Aset Kemudahan Ketenteraan Musuh",
+    "lossTitleEnergy": "Kerugian Infrastruktur Tenaga Musuh",
+    "lossTitleFood": "Kerugian Bangunan Pengeluaran Makanan Musuh",
+    "lossTitleManufacturing": "Kerugian Bangunan Pembuatan Musuh",
+    "lossDescriptionMilitary": "Sabotaj berjaya melumpuhkan 5% kemudahan aset ketenteraan sasaran. Butiran unit yang dimusnahkan:",
+    "lossDescriptionEnergy": "Sabotaj memusnahkan 5% bangunan elektrik dan mineral tenaga sasaran (minimum 1 setiap jenis). Butiran kerugian:",
+    "lossDescriptionFood": "Sabotaj memusnahkan 5% bangunan pada empat tab pengeluaran makanan sasaran (minimum 1 setiap jenis). Butiran bangunan yang dimusnahkan:",
+    "lossDescriptionManufacturing": "Sabotaj memusnahkan 5% bangunan dalam kategori Pembuatan (minimum 1 setiap jenis). Butiran bangunan yang dimusnahkan:",
+    "successChance": "Peluang kejayaan semasa operasi dilancarkan:",
+    "close": "Tutup"
+  }
+}

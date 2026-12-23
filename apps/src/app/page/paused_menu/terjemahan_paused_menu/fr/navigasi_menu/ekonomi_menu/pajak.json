@@ -1,0 +1,40 @@
+{
+  "title": "Impôts",
+  "infoButton": "Informations sur la politique fiscale",
+  "confirm": "Confirmer",
+  "taxes": {
+    "policyTitle": "Politique fiscale",
+    "vat": "Taxe sur la valeur ajoutée (TVA)",
+    "corporate": "Impôt sur les sociétés",
+    "personalIncome": "Impôt sur le revenu des personnes",
+    "excise": "Droits d'accise",
+    "environmental": "Taxe environnementale"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Bonus chrétien orthodoxe : recettes de l'impôt sur le revenu +{percent}%",
+    "buddhaEnvironmental": "Bonus bouddhiste : recettes de la taxe environnementale +{percent}%",
+    "ministry": "Bonus du Ministère des Finances : ensemble des recettes fiscales +{percent}% (+{amount} NEO)",
+    "democracy": "Bonus Démocratie : ensemble des recettes fiscales +{percent}%",
+    "capitalism": "Bonus Capitalisme : ensemble des recettes fiscales +{percent}%",
+    "liberalism": "Bonus Libéralisme : ensemble des recettes fiscales +{percent}%",
+    "conservatism": "Bonus Conservatisme : ensemble des recettes fiscales +{percent}%",
+    "fiscalHarmony": "Bonus d'harmonisation fiscale mondiale : ensemble des recettes fiscales +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "Recettes fiscales totales",
+    "bonus": "+ bonus ({percent}%) =",
+    "populationImpact": "Impact démographique des impôts : {percent}% / mois"
+  },
+  "info": {
+    "title": "Informations sur la politique fiscale",
+    "description": "Ajustez les taux d'imposition nationaux pour financer les dépenses militaires et les infrastructures publiques. Attention, des impôts élevés peuvent provoquer des manifestations populaires !",
+    "satisfaction": "Indice de satisfaction populaire (Impôts)"
+  },
+  "confirmation": {
+    "title": "Confirmation des mesures fiscales",
+    "changesApply": "Les modifications des taux d'imposition seront appliquées selon vos choix. Continuer ?",
+    "noChanges": "Aucune modification de taux effectuée. Confirmez pour revenir à la boîte de dialogue.",
+    "back": "Retour",
+    "yes": "Oui, confirmer"
+  }
+}

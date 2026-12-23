@@ -1,0 +1,17 @@
+{
+  "title": "Detalles del Crecimiento Demográfico",
+  "dailyNetGrowth": "Crecimiento Neto Diario",
+  "perHour": "/h",
+  "births": "Nacimientos",
+  "deaths": "Fallecimientos",
+  "factors": "Factores Influyentes",
+  "basePopulation": "Población Base",
+  "people": "habitantes",
+  "welfare": "Bienestar",
+  "healthFacilities": "Instalaciones de Salud",
+  "educationLevel": "Nivel Educativo",
+  "open": "Abrir",
+  "points": "PTS",
+  "index": "ÍND",
+  "ratio": "(proporción {value})"
+}

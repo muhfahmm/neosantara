@@ -1,0 +1,94 @@
+{
+  "title": "Doctrina de Apertura Nacional",
+  "subtitle": "Regulación de las libertades civiles, control de medios e información y fronteras geopolíticas.",
+  "ariaLabel": "Sección de doctrina y apertura",
+  "scoreLabel": "Puntuación de Apertura Nacional",
+  "tabCivil": "Libertades Civiles y DD. HH.",
+  "tabMedia": "Medios e Información",
+  "tabGlobal": "Fronteras y Geopolítica",
+  "thresholdLowLabel": "Efecto de Política Estricta (<30%)",
+  "thresholdHighLabel": "Efecto de Política Abierta (>70%)",
+  "regimes": {
+    "autarki": {
+      "label": "Estado Totalmente Aislado (Autarquía)",
+      "badge": "Aislacionista Extremo",
+      "desc": "El Estado se cierra por completo del mundo exterior, aplica una estricta censura de prensa e internet, prohíbe las manifestaciones e impone una autarquía económica."
+    },
+    "proteksionis": {
+      "label": "Estado Proteccionista y Autoritario",
+      "badge": "Tipo Restringido",
+      "desc": "El gobierno restringe el movimiento ciudadano y la inmigración, filtra rigurosamente los medios públicos y limita el derecho a la protesta para mantener la estabilidad del poder."
+    },
+    "moderat": {
+      "label": "Estado Moderado y Mixto",
+      "badge": "Tipo Moderado",
+      "desc": "El Estado equilibra la protección de las libertades civiles, la regulación del orden público y la apertura económica al comercio exterior."
+    },
+    "demokratis": {
+      "label": "Estado Abierto y Democrático",
+      "badge": "Tipo Democrático",
+      "desc": "Se garantizan la libertad de expresión y de prensa, las fronteras son relativamente abiertas, el acceso a internet es libre y hay alta transparencia en el presupuesto público."
+    },
+    "globalis": {
+      "label": "Estado Globalista y de Libre Mercado",
+      "badge": "Hegemón de Libre Mercado",
+      "desc": "Pleno respeto de los derechos humanos, libertad total de periodismo y manifestación, política universal de exención de visados y libre mercado sin barreras."
+    }
+  },
+  "indicators": {
+    "speechScore": {
+      "title": "Libertad de Opinión y Expresión",
+      "desc": "Grado de libertad de los ciudadanos para expresar opiniones, criticar al gobierno y debatir ideas políticas sin amenazas penales.",
+      "lowNotice": "Se aplica censura estricta contra toda crítica al régimen gobernante; amenazas legales para los disidentes políticos.",
+      "highNotice": "Los ciudadanos pueden expresarse libremente sin censura; garantía plena a la diversidad de opinión pública."
+    },
+    "religionScore": {
+      "title": "Libertad de Religión y Creencias",
+      "desc": "Garantía constitucional para que cada ciudadano profese, practique o cambie de creencia sin discriminación estatal.",
+      "lowNotice": "La religión está estrictamente controlada por organismos estatales; las corrientes no oficiales son vigiladas o prohibidas.",
+      "highNotice": "Protección total de la libertad religiosa y del derecho de las minorías a practicar su culto en todo el país."
+    },
+    "demoScore": {
+      "title": "Derecho de Manifestación y Protesta",
+      "desc": "Facilidad de los ciudadanos para reunirse pacíficamente y realizar manifestaciones con el fin de expresar sus demandas públicas.",
+      "lowNotice": "Las protestas están estrictamente prohibidas y son dispersadas por la fuerza por las autoridades; sanciones severas para los organizadores.",
+      "highNotice": "Las manifestaciones pacíficas están protegidas por la ley sin necesidad de permisos complejos de las autoridades policiales."
+    },
+    "transparencyScore": {
+      "title": "Transparencia y Rendición de Cuentas",
+      "desc": "Apertura del presupuesto estatal, transparencia en las licitaciones de contratación pública y facilidad de acceso a datos de investigaciones contra la corrupción.",
+      "lowNotice": "El presupuesto de gastos y las transacciones públicas se mantienen en estricto secreto bajo condición de secreto de Estado.",
+      "highNotice": "Todas las auditorías financieras y el gasto público se publican abiertamente ante la ciudadanía."
+    },
+    "mediaScore": {
+      "title": "Libertad de Prensa y Medios de Comunicación",
+      "desc": "Independencia de los medios impresos, la televisión y los periodistas para realizar reportajes de investigación sin censura ni intervención de las autoridades.",
+      "lowNotice": "Todas las cadenas de televisión y agencias de noticias operan bajo mandato y censura del ministerio de información.",
+      "highNotice": "El periodismo de investigación opera libremente y fiscaliza cada política pública sin interferencias."
+    },
+    "internetScore": {
+      "title": "Apertura de Internet e Información Digital",
+      "desc": "Grado de apertura de la red de telecomunicaciones e internet hacia portales de noticias mundiales, redes sociales y tráfico web global.",
+      "lowNotice": "El Estado implementa un cortafuegos nacional y una intranet cerrada; el acceso a la web global está estrictamente filtrado.",
+      "highNotice": "Acceso libre a internet sin censura ni cortafuegos; velocidad de red digital con estándares globales."
+    },
+    "borderScore": {
+      "title": "Apertura de Fronteras y Política de Visados",
+      "desc": "Política nacional de inmigración para la llegada de turistas internacionales, expatriados, trabajadores extranjeros y refugiados.",
+      "lowNotice": "Las fronteras están herméticamente cerradas con vigilancia militar; los visados extranjeros son casi imposibles de aprobar.",
+      "highNotice": "Exención de visado de visita para decenas de países amigos con el fin de atraer turistas e inversores."
+    },
+    "tradeScore": {
+      "title": "Política Arancelaria y Comercio Internacional",
+      "desc": "Grado de apertura en la regulación de importación y exportación de bienes, aranceles aduaneros, tarifas de protección industrial y cuotas comerciales.",
+      "lowNotice": "Aplicación de proteccionismo arancelario extremo y cuotas estrictas para forzar la sustitución de importaciones.",
+      "highNotice": "Eliminación de barreras arancelarias y apertura de zonas de libre comercio lo más amplias posible."
+    },
+    "diplomacyScore": {
+      "title": "Cooperación Global y Diplomacia",
+      "desc": "Compromiso diplomático del país en organizaciones internacionales, tratados multilaterales, pactos de defensa y misiones de paz de la ONU.",
+      "lowNotice": "Doctrina aislacionista rígida y no alineada; rechaza comprometerse con tratados y convenciones internacionales.",
+      "highNotice": "El país desempeña un papel activo como motor principal de iniciativas multilaterales y misiones de paz mundial."
+    }
+  }
+}

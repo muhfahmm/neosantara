@@ -1,0 +1,1691 @@
+{
+  "notificationMessages": {
+    "securityCouncilElection": {
+      "sender": "联合国大会秘书处",
+      "nominationTitle": " 联合国安理会非常任理事国提名已开启",
+      "nominationMessage": "{year} 年度联合国安理会 10 个非常任理事国中 5 个席位的改选提名已正式开启。提名将于 6 月 1 日至 14 日在纽约联合国总部举行。",
+      "campaignTitle": "联合国安理会竞选活动开始",
+      "campaignMessage": "{year} 年度选举候选国的外交竞选活动将于 6 月 15 日至 24 日举行。投票将于 6 月 25 日开始。",
+      "votingTitle": " 联合国安理会非常任理事国投票开始",
+      "votingMessage": "联合国大会开始选举 {year} 年度的 5 个安理会非常任理事国。投票将于 6 月 25 日至 29 日进行。",
+      "resultsTitle": " 联合国安理会非常任理事国选举结果",
+      "resultsMessage": "{year} 年度联合国安理会选举结果：{winners}。当选成员国任期为 {startYear} 年 1 月 1 日至 {endYear} 年 12 月 31 日。",
+      "noResults": "暂无可用结果"
+    },
+    "ratings": {
+      "satisfaction": "报告总统！民众满意度指数已跌至 {value}/100。不满情绪正在各省蔓延。如果继续放任跌破 10，大规模抗议浪潮将不可避免，国家稳定也将受到威胁！请立即举办文化节或下调基本商品税率。",
+      "ranking": "总统阁下，民众信任度（您的支持率排名）已跌至 {value}/100。议会已开始关注这一负面趋势，反对派弹劾传闻也已传出。若排名继续跌破 10，您将面临被罢免的风险！请尽快回应民众诉求、稳定物价并保障民生福利。",
+      "welfare": "报告总统，国民福利指数已降至 {value}/100。教育、医疗服务和公共基础设施等基础配套的匮乏正引发生活质量大幅下滑。如果继续恶化至 10 以下，国家将爆发严重的人道主义危机！请立即兴建学校、医院、公共设施或发放直接现金补贴计划。"
+    },
+    "rebellion": "报告总统！{country} 爆发激进示威浪潮和武装分裂运动。叛乱组织要求中央政府改变政治地位！",
+    "alliedAidRequest": "{target} 遭到 {attacker} 军队的突然袭击。根据《共同防御同盟条约》，盟友请求军事援助以捍卫其领土主权。",
+    "diserang": {
+      "threat": "报告司令官！侦测到邻国 {enemy} 正在边境地带附近集结装甲师。尚未开火，但这已是公然挑衅行为。",
+      "borderAttack": "军事警报！{enemy} 军队袭击了我们的主要边境哨所！前线正激烈交火与炮击。",
+      "warDeclaration": "重大冲突！{enemy} 政府正式向我国全面宣战！其作战部队正在迅速推进。",
+      "invasion": "大规模军事入侵！{enemy} 联军发起了陆空联合入侵行动，企图夺取并吞并我国省份领土！",
+      "invasionWithoutTerritories": "大规模军事入侵！{enemy} 联军发起了陆空联合入侵行动，企图突破我国防线。目前我国尚无可供夺取的吞并领土。"
+    },
+    "icbm": {
+      "incomingAlert": "最高级别紧急警报！防空雷达侦测到 {launcher} 发射了一枚搭载核弹头的洲际弹道导弹 (ICBM)，正直接飞向 {target}！预计将在几分钟内命中！",
+      "programStarted": "报告总统！国家核计划绝密建设项目（{country}）已于 {startDate} 正式启动。铀浓缩设施、研究反应堆及战略配套设施正在兴建中。预计于 {endDate} 完工。",
+      "programCompleted": "国家战略喜讯！国家核计划设施建设已全面竣工！{country} 现已正式成为拥核国家。洲际弹道导弹 (ICBM) 武器组装与核战争行动权限已全面解锁！",
+      "testReport": "全球情报报告：{tester} 刚刚向 {target} 进行了一次搭载核弹头的洲际弹道导弹 (ICBM) 试射。地震传感器与侦察卫星在试验区记录到高当量爆炸震动！"
+    },
+    "resolution": {
+      "cardTitle": " 联合国决议：{resolutionType} {proposer}",
+      "worldWarBan": "联合国最新外交消息！{proposer} 正式提交了为期 {duration} 的全球“战争禁令”提案。提案内容：在选定期间内禁止攻击指定国家。联合国大会将很快进行投票！",
+      "worldProductionBan": "联合国最新外交消息！{proposer} 正式提交了为期 {duration} 的全球“生产禁令”提案。提案内容：在选定期间内停止生产 {product}。联合国大会将很快进行投票！",
+      "targeted": {
+        "arms_embargo": "联合国最新外交消息！由于双边关系严重恶化（评分：{score}/100），{proposer} 正式提交了针对 {target} 为期 {duration} 的“武器销售禁运”提案。提案内容：在选定期间内禁止武器贸易。联合国大会将很快进行投票！",
+        "economic_embargo": "联合国最新外交消息！由于双边关系严重恶化（评分：{score}/100），{proposer} 正式提交了针对 {target} 为期 {duration} 的“经济禁运”提案。提案内容：在选定期间内工厂、矿山产量及国家收入下降 60%。联合国大会将很快进行投票！",
+        "military_invasion": "联合国最新外交消息！由于双边关系严重恶化（评分：{score}/100），{proposer} 正式提交了针对 {target} 为期 {duration} 的“入侵授权决议”提案。提案内容：该决议允许对该国实施入侵而不受他国谴责。联合国大会将很快进行投票！",
+        "production_ban": "联合国最新外交消息！由于双边关系严重恶化（评分：{score}/100），{proposer} 正式提交了针对 {target} 为期 {duration} 的“生产禁令”提案。提案内容：在选定期间内停止生产 {product}。联合国大会将很快进行投票！"
+      }
+    }
+  },
+  "title": "收件箱与通知",
+  "menuButtonLabel": "收件箱 — 消息与通知",
+  "empty": "暂无消息",
+  "tabAll": "全部",
+  "tabUnread": "未读",
+  "tabImportant": "重要",
+  "markRead": "标为已读",
+  "deleteAll": "全部删除",
+  "messageStatus": "共 {total} 条消息（{unread} 条未读）",
+  "clearAll": "清空全部消息",
+  "selectToView": "选择左侧消息以查看详情。",
+  "senderLabel": "发件方",
+  "timeLabel": "时间",
+  "government": "政府",
+  "types": {
+    "kepuasan": "民众满意度",
+    "peringkat": "排名与安全",
+    "kesejahteraan": "社会福利",
+    "spionase": "情报与间谍行动",
+    "sabotase": "设施破坏",
+    "diserang": "军事袭击",
+    "pemberontakan": "分裂叛乱",
+    "icbm": "弹道导弹发射",
+    "perdagangan": "双边贸易",
+    "geopolitik": "地缘政治与外交",
+    "bencana": "灾害与紧急事件",
+    "ekonomi": "经济与货币",
+    "kebutuhan_pokok": "国民基本需求"
+  },
+  "offerMessages": {
+    "embassy": "致以诚挚问候，{user} 总统。{partner} 政府正式申请在贵国首都设立大使馆，以增进外交关系与双边合作。您是否接受此项申请？",
+    "embassySender": "{partner} 外交部",
+    "defenseAlliance": "{user} 总统，{partner} 政府提议签署共同防御同盟协议。若发生外来入侵或袭击，双方承诺提供军事支持并共享战略情报。您是否愿意批准该协议？",
+    "defenseAllianceSender": "{partner} 安全与国防委员会",
+    "researchContract": "{user} 总统，{partner} 国家研究联合体提议签署联合研发合同。双方将共享知识，并使战略技术领域的研究速度提高 25%。您是否接受此合同？",
+    "researchContractSender": "{partner} 研究、技术与科学部",
+    "tradeRelation": "{user} 总统，{partner} 政府有意扩大战略伙伴关系并开通双边贸易通道。该协议将提供专属进出口商品准入和特别关税优惠。您是否同意批准该协议？",
+    "tradeRelationSender": "{partner} 外交与贸易部"
+  },
+  "ratingWarning": {
+    "title": " 早期预警：民众满意度下滑！",
+    "sender": "内政部",
+    "launchFestival": "举办社会文化节",
+    "increaseSatisfaction": "提升满意度",
+    "rankingTitle": " 早期预警：公众信任度下滑！",
+    "rankingSender": "总统办公厅主任",
+    "welfareTitle": " 早期预警：国民福利危机！",
+    "welfareSender": "人类发展与文化统筹部",
+    "demonstratorsDispersed": "人群已被驱散",
+    "disperseDemonstration": "驱散人群"
+  },
+  "actions": {
+    "accept": "接受",
+    "reject": "拒绝",
+    "confirm": "确认",
+    "review": "审查",
+    "crackdown": "强硬镇压",
+    "dismiss": "关闭通知"
+  },
+  "toastTitle": "收到新消息",
+  "openInbox": "打开收件箱 ({count})",
+  "defaultSender": "政府",
+  "fallbacks": {
+    "partner": "伙伴国",
+    "target": "目标",
+    "region": "地区",
+    "disaster": "灾害",
+    "epidemic": "流行病"
+  },
+  "nonAggressionOfferTitle": "互不侵犯条约提议：{partner}",
+  "nonAggressionRecipient": "总统",
+  "nonAggressionSender": "{partner} 外交与外事部",
+  "nonAggressionMessage": "{partner} 政府正式提议签署双边互不侵犯条约。双方承诺维护和平、不发动军事侵略，并保持边境稳定。您是否愿意签署该协议？",
+  "diplomacyPeaceBadge": "外交与和平",
+  "senderPrefix": "发件方：{sender} | 日期：{date}",
+  "economicChangeLabels": {
+    "taxIncrease": "税率上调",
+    "taxDecrease": "税率下调",
+    "priceIncrease": "价格上涨",
+    "priceDecrease": "价格下跌",
+    "taxLabel": "税种",
+    "commodityLabel": "商品",
+    "changeLabel": "变动"
+  },
+  "relation": "关系评分",
+  "rejectPact": "拒绝条约",
+  "acceptPact": "批准互不侵犯条约",
+  "pactRejected": "与 {partner} 的互不侵犯条约已被拒绝",
+  "pactAccepted": "与 {partner} 的互不侵犯条约正式生效",
+  "pbbSecurityCouncilTitle": "联合国安理会：{proposer} → {target}",
+  "pbbSecurityCouncilSender": "联合国安全理事会",
+  "pbbSecurityCouncilEmergency": "联合国安理会紧急事态！由于外交关系极度恶化（评分：{score}/100），{proposer} 正式提交针对 {target} 为期 {duration} 的关键行动草案“{actionTitle}”。该行动效果：{actionDesc}。安理会投票即将举行！",
+  "pbbActions": {
+    "military": {
+      "title": "军事入侵",
+      "desc": "所有国家的联合部队共同进攻选定国家。"
+    },
+    "economic": {
+      "title": "经济封锁",
+      "desc": "在选定期间内，工厂与矿山产量减少 50%。"
+    },
+    "naval": {
+      "title": "海上封锁",
+      "desc": "在选定期间内，工厂与矿山产量减少 25%。"
+    },
+    "full": {
+      "title": "全面封锁",
+      "desc": "在选定期间内，该国无法签署任何合同或开展贸易。"
+    },
+    "treasure": {
+      "title": "后勤援助",
+      "desc": "向选定国家提供资源和后勤援助。"
+    }
+  },
+  "items": {
+    "emas": "黄金",
+    "uranium": "铀",
+    "batu_bara": "煤炭",
+    "minyak_bumi": "石油",
+    "gas_alam": "天然气",
+    "garam": "盐",
+    "litium": "锂",
+    "logam_tanah_jarang": "稀土金属",
+    "bijih_besi": "铁矿石",
+    "pabrik_semikonduktor": "半导体",
+    "pabrik_mesin": "工业机械",
+    "pabrik_besi": "钢铁",
+    "semen_beton": "水泥混凝土",
+    "kayu": "加工木材",
+    "ayam_unggas": "家禽肉",
+    "sapi_perah": "奶牛",
+    "sapi_potong": "肉牛",
+    "domba_kambing": "绵羊与山羊",
+    "padi": "稻谷",
+    "gandum": "小麦",
+    "jagung": "玉米",
+    "sayur": "蔬菜",
+    "umbi": "块茎作物",
+    "kedelai": "大豆",
+    "kelapa_sawit": "油棕",
+    "kopi": "咖啡",
+    "teh": "茶叶",
+    "kakao": "可可",
+    "tebu": "甘蔗",
+    "karet": "橡胶",
+    "udang": "虾",
+    "mutiara": "珍珠",
+    "ikan": "海鱼",
+    "air_mineral": "矿泉水",
+    "gula": "砂糖",
+    "roti": "加工面包",
+    "pengolahan_daging": "加工肉类",
+    "mie_instan": "方便面",
+    "minyak_goreng": "食用油",
+    "susu": "鲜奶",
+    "beras": "大米"
+  },
+  "listTitles": {
+    "tradeJual": "市场需求：{partner} 欲购买 {product}",
+    "tradeBeli": "贸易报价：从 {partner} 购买 {product}",
+    "tradeRelation": "双边贸易关系协定提议：{partner}",
+    "spionase": "间谍行动报告：{partner}",
+    "sabotase": "基础设施破坏：{partner}",
+    "diserang": "领土遭受军事袭击！",
+    "pemberontakan": "{country} 爆发武装叛乱",
+    "icbm": "洲际弹道导弹 (ICBM) 发射警报！",
+    "embassy": "大使馆：与 {partner} 的关系",
+    "defenseAlliance": "防御同盟条约：{partner}",
+    "researchContract": "科研合同提议：{partner}",
+    "hubunganPanas": "外交紧张局势升级：{partner}",
+    "resolusiPBB": "联合国决议：{title}",
+    "keamananPBB": "联合国安理会：{proposer} → {target}",
+    "bencana": "自然灾害：{province} 发生 {name}",
+    "wabah": "疾病疫情：{province} 暴发 {name}",
+    "listrik": "能源危机：电力短缺",
+    "hunian": "住房危机：住宅短缺",
+    "pangan": "国家粮食安全危机",
+    "tempatUmum": "公共设施与场所短缺",
+    "populasi": "人口与人口结构危机",
+    "pajak": "国家税率调整",
+    "harga": "基本商品价格调整",
+    "subsidi": "国家补贴政策变更",
+    "sistemEkonomi": "经济体制改革",
+    "demo": "民众抗议与示威行动",
+    "ideologi": "国家意识形态变更",
+    "agama": "国家官方宗教政策确定",
+    "doktrin": "国家开放主义纲领变更",
+    "penelitian": "技术研究进展",
+    "kabinet": "内阁结构改组",
+    "keamanan": "国家安全状况报告",
+    "bantuanSekutu": "来自盟友的军事援助",
+    "organisasi": "国际组织成员资格",
+    "kepuasan": "公众满意度水平",
+    "peringkat": "全球影响力排名",
+    "kesejahteraan": "社会福利指数"
+  },
+  "trade": {
+    "defaultPartner": "伙伴国",
+    "unit": "单位",
+    "jualTitle": "市场需求：{partner} 欲购买 {product}",
+    "jualBadge": "外国伙伴",
+    "jualSender": "{partner} 经济代表团",
+    "jualMessage": "报告总统！我们的伙伴国 {partner} 正面临 {product} 商品短缺，有意从我国进口。他们开出了以每单位 {price} NEO 的价格购买 {quantity} 单位 {product} 的合同（出口总值：{total} NEO）。这是增加国家外汇储备的绝佳机会！",
+    "exportQty": "出口数量",
+    "offerPrice": "报价",
+    "totalRevenue": "总收入",
+    "beliTitle": "贸易报价：从 {partner} 购买 {product}",
+    "beliBadge": "外国伙伴",
+    "beliSender": "{partner} 贸易部",
+    "beliMessage": "向您致敬，总统阁下。我们的贸易伙伴 {partner} 向我国提交了特别出口报价。他们愿以极具竞争力的每单位 {price} NEO 的价格向我们出售 {quantity} 单位 {product}（总计：{total} NEO）。这项报价对我国工业需求十分有利。您是否同意批准此笔采购交易？",
+    "buyQty": "采购数量",
+    "unitPrice": "单价",
+    "totalCost": "总费用",
+    "reject": "拒绝",
+    "acceptSell": "同意并出售",
+    "acceptBuy": "同意并购买",
+    "tradeRelationTitle": "双边贸易关系协定提议",
+    "tradeRelationBadge": "贸易关系",
+    "tradeRelationSuccess": "与 {partner} 的贸易协定已正式签署",
+    "signPact": "签署协定"
+  },
+  "defense": {
+    "sabotaseTitle": "基础设施破坏：{partner}",
+    "sabotaseBadge": "破坏行动",
+    "sabotaseSuccess": "破坏成功",
+    "sabotaseFailed": "破坏被挫败",
+    "damageImpact": "破坏损失：{effect}",
+    "facility": "设施：{target}",
+    "evacuated": "破坏小队已撤离",
+    "completed": "破坏行动已完成",
+    "spionaseTitle": " 间谍行动报告：{partner}",
+    "spionaseBadge": "情报与间谍",
+    "spionaseSuccess": "任务成功",
+    "spionaseFailed": "特工被捕",
+    "spionaseArchived": "情报报告已归档",
+    "agentUpdated": "特工状态已更新",
+    "pemberontakanTitle": "{country} 爆发武装叛乱",
+    "pemberontakanSender": "{country} 安全当局",
+    "pemberontakanBadge": "地方叛乱",
+    "pemberontakanEffect": "分裂风险（年 / 月 / 日）：{risk} | 国家动荡风险",
+    "independenceDeclarationRisk": "宣布独立风险",
+    "affectedRegion": "受影响国家/地区：{province}",
+    "risk": "风险：{risk}",
+    "recoveryCost": "平叛行动费用：{cost} NEO",
+    "stabilized": "局势已成功恢复稳定",
+    "quellRebellion": "果断镇压叛乱",
+    "diserangTitle": " 领土遭受军事袭击！",
+    "diserangBadge": "军事入侵",
+    "icbmTitle": "洲际弹道导弹 (ICBM) 发射警报！",
+    "icbmBadge": "核威胁与弹道威胁",
+    "attackSender": "武装部队总司令部",
+    "attackTitles": {
+      "threat": "边境威胁：敌军正在集结",
+      "borderAttack": " 边境袭击：敌军营级部队已开火！",
+      "warDeclaration": "敌国正式宣战！",
+      "invasion": "全面入侵：领土争夺！",
+      "invasionWithoutTerritories": "全面入侵：国家领土防卫！"
+    },
+    "attackEffects": {
+      "threat": "外交斡旋 / 紧急动员",
+      "borderAttack": "军事实力 -5%，伤亡 50+ 人",
+      "warDeclaration": "战争爆发，经济 -15%，支持率 -10%",
+      "invasion": "若未设防将有失去 1 个省份的风险",
+      "invasionWithoutTerritories": "暂无可失去的吞并领土"
+    },
+    "icbmTitles": {
+      "incoming": " 侦测到核导弹 (ICBM) 发射！",
+      "programStarted": " 绝密项目：核计划建设已启动！",
+      "programCompleted": " 核能力激活：国家核计划正式投入运行！",
+      "testReport": "核试验与 ICBM 试射：{tester}"
+    },
+    "icbmSenders": {
+      "incoming": "国家防空与航天防御司令部",
+      "program": "战略核司令部与国防部",
+      "testReport": "战略情报与全球地震监测局"
+    },
+    "icbmEffects": {
+      "incoming": "若拦截失败将导致城市彻底毁灭及数百万人伤亡",
+      "programStarted": "预计完工：{endDate}",
+      "programCompleted": "核浓缩设施已激活，ICBM 组装权限已开放",
+      "testReport": "{tester} 导弹库存状态：{count} 枚处于战备状态"
+    },
+    "targetLocation": "目标地区",
+    "defaultTargetLocation": "首都",
+    "deployDefense": "部署防御部队",
+    "defenseDeployed": "军事防御已部署",
+    "impact": "影响",
+    "mobilizationCost": "防御动员费用",
+    "estimatedImpact": "预计影响：全面摧毁",
+    "allyAid": {
+      "requestHelp": "请求盟友援助",
+      "requested": "盟友部队正在调动中",
+      "noAllies": "暂无现役防御同盟国",
+      "sender": "武装部队总司令部",
+      "requestSentTitle": " 已请求盟友援助",
+      "requestSentMessage": "在 {attacker} 袭击 {target} 之际，协防请求已发送至 {count} 个盟友。其部队正在向首都集结。",
+      "arrivalTitle": " 盟友部队已抵达",
+      "arrivalMessage": "来自 {ally} 的部队已抵达 {target}，协助抵御 {attacker} 的进攻。"
+    }
+  },
+  "disaster": {
+    "naturalTitle": "自然灾害：{province} 发生 {name}",
+    "naturalBadge": "自然灾害",
+    "victims": "受灾人数",
+    "financialLoss": "经济损失",
+    "infrastructureDamage": "基础设施损毁",
+    "aidCost": "救援与撤离费用",
+    "sendAid": "派遣紧急救援",
+    "emergencyAidSuccessTitle": "紧急救援已发放",
+    "emergencyAidSuccessMessage": "已成功拨付 {cost} NEO 救援资金！{populationText} 总统支持率排名上升 +5 点，民众满意度与福利同步提升。",
+    "populationSaved": "成功挽救 {count} 名民众生命。",
+    "policeOperationSuccessTitle": "警务行动成功",
+    "policeOperationSuccessMessage": "警务行动已获拨款 {cost} NEO 并顺利完成。总统支持率排名上升 +2 点，安全水平、民众满意度与福利同步提升。",
+    "handled": "救援已全面落实",
+    "wabahTitle": " 疾病疫情：{province} 暴发 {name}",
+    "wabahBadge": "疾病疫情",
+    "infected": "感染人数",
+    "quarantineCost": "隔离处置费用",
+    "quarantine": "实施区域隔离",
+    "quarantineSuccess": "区域隔离已正式实施"
+  },
+  "outbreak": {
+    "distribution": {
+      "pandemicNone": "平安无事的一年，0 次大流行 ({chancePercent}%)",
+      "pandemicOne": "本年度发生 1 次大流行 ({chancePercent}%)",
+      "epidemicNone": "平安无事的一年，0 次流行病 ({chancePercent}%)",
+      "epidemicOne": "本年度发生 1 次流行病 ({chancePercent}%)",
+      "epidemicTwo": "本年度发生 2 次流行病 ({chancePercent}%)"
+    },
+    "medicalAssistance": {
+      "alreadyHandled": "该疫情已得到处理。",
+      "populationRestored": "成功从 {eventName} 中救治 {count} 人。"
+    }
+  },
+  "geopolitics": {
+    "allianceTitle": " 防御同盟提议：{partner}",
+    "allianceBadge": "军事同盟",
+    "allianceSigned": "与 {partner} 的防御同盟正式生效",
+    "acceptAlliance": "建立防御同盟",
+    "researchContractTitle": "科研合同提议：{partner}",
+    "researchContractBadge": "科学与创新",
+    "researchContractSigned": "与 {partner} 的科研合同正在履行",
+    "acceptResearch": "开启科研合作",
+    "hotRelationTitle": " 外交紧张局势升级：{partner}",
+    "hotRelationSender": "外交部与外交情报局",
+    "hotRelationTitle20": "关系恶化：{partner} ({score}/100)",
+    "hotRelationMessage20": "外交警报！与 {partner} 的双边关系已跌至危急水平 ({score}/100)。地缘政治紧张局势可能引发经济制裁、驱逐外交官乃至军事冲突。",
+    "hotRelationTitle15": " 紧张局势加剧：{partner} 关系跌至 {score}/100",
+    "hotRelationMessage15": "与 {partner} 的外交关系跌至 {score}/100，已低于 20 的安全警戒线。请考虑派遣和平代表团或提供外交援助。",
+    "hotRelationTitle10": "冲突威胁：与 {partner} 关系极度恶劣 ({score}/100)",
+    "hotRelationMessage10": "与 {partner} 的紧张局势升级（评分 {score}/100）。大使馆报告称合作大幅减少，两国民众间的敌对情绪日益高涨。",
+    "hotRelationTitle5": "边境受威胁：与 {partner} 关系处于危急状态 ({score}/100)",
+    "hotRelationMessage5": "与 {partner} 的外交关系急剧跌至 {score}/100。对方反对派与军方已开始在边境部署武器装备。",
+    "hotRelationTitle1": " 战争边缘：与 {partner} 关系彻底破裂 ({score}/100)",
+    "hotRelationMessage1": "国家紧急状态！与 {partner} 的外交关系已降至最低点 ({score}/100)。外交联系几乎中断，敌对军力处于最高战备状态。请立即开展紧急外交！",
+    "hotRelationBadge": "外交危机",
+    "embassyTitle": " 大使馆外交代表机构：{partner}",
+    "embassyBadge": "大使馆",
+    "unResolutionTitle": " 联合国决议：{title}",
+    "resolutionSender": "联合国大会总秘书处",
+    "proposalLabel": "提案",
+    "targetLabel": "目标",
+    "globalTarget": "全世界（全球）",
+    "globalSector": "全球大宗商品领域",
+    "resolutionTypes": {
+      "war_ban": "战争禁令",
+      "arms_embargo": "武器销售禁运",
+      "economic_embargo": "经济禁运",
+      "military_invasion": "入侵授权决议",
+      "production_ban": "生产禁令"
+    },
+    "unResolutionBadge": "联合国大会决议",
+    "openResolution": "查看联合国决议详情",
+    "openEmbassy": "打开大使馆",
+    "openBilateralDiplomacy": "打开双边外交",
+    "openCountryDetails": "查看国家详情"
+  },
+  "basicNeeds": {
+    "electricTitle": "能源危机：国家电力短缺",
+    "electricBadge": "能源需求",
+    "housingTitle": "住房危机：居民住宅短缺",
+    "housingBadge": "住房治理",
+    "foodTitle": "国家粮食安全危机",
+    "foodBadge": "粮食安全",
+    "publicTitle": "公共设施与场所短缺",
+    "publicBadge": "公共设施",
+    "populationTitle": "人口与人口结构危机",
+    "populationBadge": "国民人口",
+    "solveNow": "立即解决",
+    "resolved": "危机已解决",
+    "buildPowerPlant": "建造发电厂",
+    "buildHousing": "建造住房设施",
+    "boostFood": "提高粮食产量",
+    "buildPublicFacilities": "建造公共设施",
+    "manageDemographics": "管理人口政策"
+  },
+  "tradeValidation": {
+    "closedSystem": {
+      "title": "封闭经济体制",
+      "message": "贵国实行的“{economyName}”经济体制过于集中，无法开展全球贸易。",
+      "reasons": {
+        "1": "经济体制过于集中（评分 < 60）",
+        "2": "政府对经济部门的控制过强",
+        "3": "保护主义政策阻碍了进入国际市场"
+      },
+      "solutions": {
+        "1": "将经济体制变更为混合经济或更开放的体制",
+        "2": "通过将部分战略部门私有化来降低集中度",
+        "3": "实施自由贸易政策以开放国际市场"
+      }
+    },
+    "highCentralization": {
+      "title": "经济集中度过高",
+      "message": "尽管当前经济体制为“{economyName}”，但部门平均集中度仍然过高（> 85），无法参与全球贸易。",
+      "reasons": {
+        "1": "经济部门集中度超过阈值（85）",
+        "2": "过多部门由政府直接控制",
+        "3": "经济政策仍偏向高度集中"
+      },
+      "solutions": {
+        "1": "降低制造业、贸易和银行业的集中度",
+        "2": "向私人投资开放资产所有权",
+        "3": "推进货币与银行政策自由化"
+      }
+    }
+  },
+  "tradeModals": {
+    "closedTitle": "贸易准入被拒绝",
+    "closedSub": "封闭市场监管",
+    "closedAlertTitle": "封闭经济 / 高度集中社会主义体制",
+    "closedAlertDesc": "由于贵国国内市场实行绝对国家控制，伙伴国（{partner}）拒绝或取消了贸易报价。",
+    "highCentralizationDesc": "贵国经济部门的平均集中度超过了国际贸易允许的上限。",
+    "indicatorsTitle": "市场集中度指标",
+    "scoreCentralization": "集中度评分",
+    "nationalization": "国有化程度",
+    "ideologyFactor": "意识形态因素",
+    "religionFactor": "宗教因素",
+    "blockingReasonsTitle": "导致封锁的原因：",
+    "reasons": [
+      "极端经济集中度（评分高于 85）。",
+      "封闭的共产主义/社会主义意识形态强化了国家控制。",
+      "与国际贸易集团之间的保护主义摩擦。"
+    ],
+    "dismiss": "了解并关闭",
+    "dismissInfo": "关闭信息",
+    "stepResolutionTitle": "需要采取的解决步骤：",
+    "recommendations": [
+      "在经济政策菜单中变更经济体制",
+      "将经济集中度评分降至 85 以下",
+      "考虑采用更开放的意识形态和贸易法规"
+    ]
+  },
+  "social": {
+    "religionOfficialPolicy": "国家官方宗教政策确定",
+    "ideologyShift": "国家意识形态变更",
+    "opennessDoctrine": "国家开放主义纲领变更",
+    "scheduled": "已计划",
+    "inProcess": "处理中",
+    "officialInForce": "正式生效",
+    "policyImpact": "政策影响：",
+    "approval": "支持率",
+    "religionLabel": "宗教",
+    "ideologyLabel": "意识形态"
+  },
+  "governance": {
+    "cabinetTitle": "内阁结构改组",
+    "ministry": "部委",
+    "level": "等级",
+    "impact": "影响",
+    "researchTitle": "技术研究进展",
+    "activeResearch": "进行中的研究",
+    "strategicSector": "战略领域"
+  },
+  "researchNotification": {
+    "sender": "国家研究与创新局 (BRIN)",
+    "focusTitle": "研究方向变更",
+    "focusMessage": "政府已指示国家实验室和预算优先支持 {name}（{scope}）。{description}",
+    "startTitle": "新研究已启动",
+    "upgradeTitle": "研究升级已启动",
+    "startMessage": "政府已开始进行“{research}”研究。预计完成时间：{duration} 天。",
+    "upgradeMessage": "政府已开始将“{research}”研究升级至 {level} 级。预计完成时间：{duration} 天。",
+    "activeBadge": "进行中的研究",
+    "strategicSector": "战略领域",
+    "newScope": "新研究",
+    "upgradeScope": "升级至 {level} 级",
+    "fallbackName": "国家战略研究",
+    "fallbackScope": "技术创新与发展",
+    "fallbackDescription": "政府确立了新的战略研究重点，以加速国家进步。",
+    "categories": {
+      "ekonomi": {
+        "name": "经济与工业研究",
+        "scope": "生产、制造、采矿与物流",
+        "description": "发展制造技术、提升采矿供应链效率、推进生产自动化并增加国家外汇收入。"
+      },
+      "militer": {
+        "name": "军事与防务研究",
+        "scope": "武器装备、网络战与核防御",
+        "description": "推进陆海空作战力量现代化、强化网络防御、研发弹道导弹拦截系统及军用核能。"
+      },
+      "diplomasi": {
+        "name": "外交与情报研究",
+        "scope": "地缘政治、密码学与全球情报",
+        "description": "加强国际情报网络、高级加密技术以及在联合国的外交谈判筹码。"
+      }
+    }
+  },
+  "security": {
+    "nationalSecurityReport": "国家安全状况报告",
+    "affectedCitizens": "受影响民众",
+    "totalLoss": "总损失",
+    "responseCost": "处置费用",
+    "securityOperationsComplete": "安保与治安整顿行动已完成",
+    "deploySecurity": "部署安保行动",
+    "alliedAid": "盟友军事援助",
+    "allyLabel": "盟友",
+    "attackerLabel": "进攻方",
+    "allianceStatus": "同盟状态",
+    "activeStatus": "有效",
+    "deadlineLabel": "回复期限",
+    "rejectionPenaltyLabel": "拒绝惩罚",
+    "rejectionPenalty": "关系 {value}",
+    "aidApproved": "军事援助已获批准",
+    "requestRejected": "请求已拒绝",
+    "requestExpired": "请求已结束 / 过期",
+    "requestPending": "请求待处理",
+    "aidAccepted": "军事援助已正式接收",
+    "offerExpired": "提议已过期",
+    "aidRejected": "援助已拒绝",
+    "infantry": "步兵部队",
+    "armored": "装甲战车",
+    "jets": "战斗机",
+    "warships": "战舰",
+    "orgMembership": "国际组织成员资格",
+    "accepted": "已接受",
+    "rejected": "已拒绝",
+    "securityRisk": "安全与秩序紊乱风险",
+    "operationsComplete": "安保行动已完成",
+    "ignore": "忽略"
+  },
+  "electricityCrisis": {
+    "hideDetail": "隐藏详情",
+    "viewDetail": "查看完整详情",
+    "crisisDetail": "危机详情",
+    "deficit": "电力缺口",
+    "severity": "严重程度",
+    "duration": "预计持续时间",
+    "remainingDays": "剩余天数",
+    "startDate": "开始时间",
+    "affectedAreas": "受影响区域",
+    "govImpactTitle": " 对政府的影响",
+    "govImpactDesc": "此次电力危机将直接影响公众信任度。每次缺电通知都会降低民众满意度排名。",
+    "resolveButton": "处理并应用影响",
+    "days": "天"
+  },
+  "demo": {
+    "policyMenuUnavailable": "该诉求对应的政策菜单暂不可用。",
+    "currentlyInStreets": "目前正聚集在街头。",
+    "economyUnavailableTitle": "经济菜单不可用",
+    "economyUnavailableMessage": "请在活跃的游戏会话中打开此对话以更改政策。",
+    "generated": {
+      "subsidyTitle": "大规模示威：抗议取消 {subsidyName} 补贴",
+      "subsidySender": "劳工、学生与公民社会联盟",
+      "subsidyMessage": "在政府取消 {subsidyName} 补贴后，各地爆发了抗议示威。约 {demonstratorCount} 名民众走上街头，要求恢复援助与社会保障。",
+      "priceSender": "消费者工会、商贩协会与市民团体",
+      "priceextremeTitle": "紧急骚乱与示威：{itemName} 价格暴涨",
+      "priceextremeMessage": "在 {itemName} 价格连跳 {levelJump} 级、从 Rp {oldPrice} 涨至 Rp {newPrice} 后，约 {demonstratorCount} 名民众封锁了物流配送中心。示威者要求撤销该价格政策。",
+      "pricestandardTitle": "民众示威：抗议 {itemName} 涨价",
+      "pricestandardMessage": "约 {demonstratorCount} 名居民举行示威，抗议 {itemName} 价格从 Rp {oldPrice} 涨至 Rp {newPrice}。消费者团体呼吁稳定物价。",
+      "taxTitle": "全国罢工与示威：反对上调 {taxName}",
+      "taxSender": "全国总工会与全国工业从业者协会",
+      "taxMessage": "在 {taxName} 税率上调 {rateDifference} 个百分点（从 {oldRate}% 升至 {newRate}%）后，约 {demonstratorCount} 名工人发起罢工。示威者要求取消该政策。"
+    },
+    "cause": "起因",
+    "actions": {
+      "ignored": "政府未对示威作出回应。该行动已标记为忽略，抗议仍在持续。",
+      "fulfilled": {
+        "subsidi": "政府接受了补贴诉求。示威者散去，总统支持率排名上升 {bonus} 点。",
+        "harga": "政府接受了价格调整诉求。示威者散去，总统支持率排名上升 {bonus} 点。",
+        "pajak": "政府接受了税收重审诉求。示威者散去，总统支持率排名上升 {bonus} 点。"
+      },
+      "dialogStarted": "政府已与示威者代表开启对话论坛。"
+    },
+    "options": {
+      "water_cannon": {
+        "title": "高压水炮车",
+        "subtitle": "高压水流喷射",
+        "description": "喷射高压水流以驱散人群，避免造成致命伤害。",
+        "effectiveness": "较低（40% 驱散概率）",
+        "casualties": "0% 人员死亡",
+        "impact": "满意度 -5，排名 -2。若失败，人群将更具攻击性并嘲讽执法人员。"
+      },
+      "gas_air_mata": {
+        "title": "催泪瓦斯",
+        "subtitle": "使用 CS 瓦斯驱散集会",
+        "description": "向人群发射 CS 催泪瓦斯，刺激眼部和呼吸道。",
+        "effectiveness": "中等（70% 驱散概率）",
+        "casualties": "1%–3% 受伤或呼吸困难",
+        "impact": "满意度 -10，排名 -5。可能招致联合国的轻度谴责。"
+      },
+      "jam_malam": {
+        "title": "宵禁与封锁",
+        "subtitle": "民事紧急状态、断网与封路",
+        "description": "宣布进入民事紧急状态，封锁首都道路并切断互联网连接。",
+        "effectiveness": "中等（需耗时 2 天）",
+        "casualties": "0% 人员死亡",
+        "impact": "满意度 -8，排名 -5。因商业活动受扰，每日现金流暂时放缓。"
+      },
+      "brimob": {
+        "title": "特警 / 防暴警察",
+        "subtitle": "配备盾牌的防暴部队",
+        "description": "部署配备防暴盾牌和警棍的防暴部队，逮捕或逼退示威者。",
+        "effectiveness": "较高（85% 驱散概率）",
+        "casualties": "5%–12% 重伤或危重伤员",
+        "impact": "满意度 -15，排名 -10。将引发联合国人权谴责，并导致外交关系下降 20 点。"
+      },
+      "militer": {
+        "title": "军队（全副武装）",
+        "subtitle": "装甲车、坦克与武装士兵",
+        "description": "出动装甲车、坦克和实弹武器强行驱散人群。",
+        "effectiveness": "极高（95% 驱散概率）",
+        "casualties": "20%–35% 人员死亡",
+        "impact": "满意度 -25，排名 -20。联合国几乎肯定会召开紧急会议实施禁运制裁。"
+      }
+    },
+    "causes": {
+      "subsidi": "补贴",
+      "harga": "物价",
+      "pajak": "税收"
+    },
+    "statuses": {
+      "active": "进行中",
+      "inDialogue": "对话中",
+      "ignored": "已忽略",
+      "completed": "已完成",
+      "riot": "骚乱",
+      "ongoing": "进行中"
+    },
+    "tooltips": {
+      "hardPower": "动用安全部队强行驱散人群",
+      "dialog": "开展公开对话并倾听示威者诉求",
+      "fulfill": "满足示威者的经济诉求以平息公众怒火",
+      "ignore": "不予政府干预，放任示威继续"
+    },
+    "mass": "人数",
+    "people": "人",
+    "status": "状态",
+    "ongoing": "进行中",
+    "hardPower": "强硬镇压",
+    "dialog": "公开对话",
+    "fulfill": "满足诉求",
+    "ignore": "忽略行动",
+    "disperseModalTitle": "国家安全行动",
+    "disperseModalSub": "安全行动选项",
+    "operationCost": "行动费用",
+    "cancel": "取消",
+    "confirmDisperse": "确认驱散！",
+    "understood": "明白了",
+    "securityUnit": "国内安全部队",
+    "treasuryBalance": "国库余额",
+    "operationOptions": "安全行动选项",
+    "effectiveness": "有效性",
+    "successChance": "成功概率",
+    "casualties": "伤亡情况",
+    "consequences": "影响与后果",
+    "highUNReviewRisk": "引发联合国国际人权审议的风险极高。",
+    "sanctionsLikely": "极有可能招致联合国禁运制裁决议！",
+    "executeOperation": "执行行动",
+    "insufficientFunds": "国库资金不足",
+    "crowdImpact": "对示威人群的影响",
+    "injuryImpact": "瓦斯刺激、踩踏及身体受伤",
+    "populationImpact": "减少国家官方统计人口",
+    "dispersed": "人群已被成功驱散",
+    "stillAtSite": "仍留在现场",
+    "confirmTitle": "确认执法行动",
+    "confirmSubtitle": "驱散人群措施",
+    "confirmWarning": "此行动将动用国家强制力。物理冲突、人员伤亡、民众满意度指数下降以及总统排名下滑将不可避免！",
+    "confirmQuestion": "确定要部署此次驱散行动吗？",
+    "reportTitleSuccess": "驱散人群行动报告",
+    "reportTitleClash": "冲突 / 骚乱报告",
+    "injured": "受伤人数",
+    "killed": "死亡 / 危重人数",
+    "remainingProtesters": "现场剩余示威者",
+    "dialogForumTitle": "公开对话论坛",
+    "warningLabel": "警告",
+    "backToGame": "返回游戏",
+    "laborLeader": "工会领袖",
+    "protesterRep": "示威群众代表",
+    "anger": "民众怒火",
+    "trust": "公众信任",
+    "demandsTitle": "民众诉求清单",
+    "refreshChoices": "更换备选回应",
+    "disperseWithPolice": "出动安全部队驱散",
+    "sessionStarted": "公开对话已开启。请选择最佳回应以缓和紧张局势。",
+    "negotiationFailed": "无法联系到谈判服务。",
+    "policyNegotiationFailed": "无法联系到政策谈判服务。",
+    "policyChangesConfirmed": "政府确认了诉求：{demand}。变更内容：{changes}。",
+    "policyFollowUpCommitted": "政府承诺跟进落实诉求：{demand}。",
+    "operation": {
+      "notFoundTitle": "未找到示威活动",
+      "notFoundMessage": "当前没有可驱散的活跃示威活动。",
+      "budgetTitle": "预算不足",
+      "insufficientBudget": "国库预算不足以开展 {operationName} 行动（需要 {requiredBudget} NEO，当前可用 {currentBudget} NEO）。",
+      "clashTitle": "🔥 冲突 / 骚乱报告",
+      "reportTitle": "🚨 驱散人群行动报告",
+      "sender": "国内安全部队",
+      "clashMessage": "{operationName} 行动未能平息抗议。局势升级为骚乱；{injuredCount} 名民众受伤，现场仍剩 {remainingMassa} 人。",
+      "reportMessage": "{operationName} 行动已结束。现场剩余 {remainingMassa} 人；据报有 {injuredCount} 名民众受伤。",
+      "infrastructureTitle": "⚠️ 警告：示威骚乱导致基础设施受损",
+      "infrastructureSender": "公共工程与国家安全部",
+      "infrastructureMessage": "使用 {operationName} 驱散人群未能平息抗议，反而引发了无政府破坏行为。多处公共设施受损。请立即恢复国家稳定！",
+      "unSanctionsTitle": "🚨 联合国召开紧急会议：经济禁运制裁",
+      "unCondemnationTitle": "🌐 国际谴责：侵犯人权",
+      "unSender": "联合国安理会与人权理事会",
+      "unSanctionsMessage": "联合国安理会召开紧急会议，谴责 {country} 动用重装军事力量造成高达 {casualties} 人伤亡。经济禁运制裁决议草案已立即列入投票议程！",
+      "unCondemnationMessage": "联合国人权理事会谴责 {country} 部署 {operationName}（记录伤亡 {casualties} 人）。与 {affectedCountryCount} 个人权倡导国的双边关系急剧恶化！",
+      "resultRiotTitle": "🔥 行动失败 / 发生骚乱！",
+      "resultWaterCannonFailure": "高压水炮未能逼退示威者！人群嘲讽执法人员，示威规模进一步扩大。满意度 -{kepuasanPenalty} 点，总统排名 -{ratingPenalty} 点。",
+      "resultOperationFailure": "执法部队寡不敌众！部署 {operationName} 引发激烈冲突（{casualties} 人伤亡）。满意度 -{kepuasanPenalty} 点，总统排名 -{ratingPenalty} 点！",
+      "resultSuccessTitle": "🚨 驱散行动完成",
+      "resultSuccessWithCasualties": "已通过 {operationName} 成功驱散示威人群。共记录 {casualties} 人死亡或受伤。民众满意度 -{kepuasanPenalty} 点，总统排名 -{ratingPenalty} 点。",
+      "resultSuccessNoCasualties": "已通过 {operationName} 成功驱散示威人群，未造成人员伤亡。民众满意度 -{kepuasanPenalty} 点，总统排名 -{ratingPenalty} 点。"
+    },
+    "negotiationLines": {
+      "sentence": "{opener}{subject}。",
+      "userOpeners": {
+        "0": "重申",
+        "1": "传达",
+        "2": "宣布",
+        "3": "确立",
+        "4": "提供",
+        "5": "声明",
+        "6": "提议",
+        "7": "开启",
+        "8": "推动",
+        "9": "确保"
+      },
+      "userSubjects": {
+        "HARD_POWER": {
+          "0": "政府预算的严格上限",
+          "1": "拒绝接受全部诉求的立场",
+          "2": "论坛关闭前的最后警告",
+          "3": "禁止封锁道路的规定",
+          "4": "对扰乱公共服务行为的整顿措施",
+          "5": "财政政策的底线"
+        },
+        "SOFT_POWER": {
+          "0": "食品价格专项工作组",
+          "1": "为期三天的谈判时间表",
+          "2": "大米分配联合审计",
+          "3": "劳工与政府代表对话论坛",
+          "4": "关于增值税 (PPN) 的公开报告",
+          "5": "与社区领袖的调解机制"
+        },
+        "CONCESSION": {
+          "0": "面向脆弱家庭的大米补贴",
+          "1": "紧急现金援助",
+          "2": "对基本商品增值税率的重新评估",
+          "3": "市场物价稳定基金",
+          "4": "小微企业税收减免",
+          "5": "本周推出的平价食品计划"
+        }
+      },
+      "npcOpeners": {
+        "0": "民众认为",
+        "1": "我们听说",
+        "2": "工人们感到",
+        "3": "市民要求",
+        "4": "现场代表看到",
+        "5": "受影响的家庭正在等待",
+        "6": "劳工联盟强调",
+        "7": "一线民众切身感受到",
+        "8": "我们需要确认",
+        "9": "人民希望看到"
+      },
+      "npcSubjects": {
+        "HARD_POWER": {
+          "0": "施压并不能降低食品价格",
+          "1": "威胁解决不了生活负担",
+          "2": "没有解决方案的整顿只会加剧紧张",
+          "3": "全盘拒绝会让信任所剩无几",
+          "4": "政府在采取强硬措施前应当先倾听民意",
+          "5": "本次论坛不应变成恐吓的场所"
+        },
+        "SOFT_POWER": {
+          "0": "明确的时间表将让我们有理由安抚群众",
+          "1": "对话需要配套可监督的目标",
+          "2": "透明度是恢复信任的第一步",
+          "3": "只要有明确的负责人，我们愿意合作",
+          "4": "只要紧迫需求得到解决，我们可以给予时间",
+          "5": "这些措施需要尽快在基层得到落实"
+        },
+        "CONCESSION": {
+          "0": "这一切实举措给困境中的家庭带来了希望",
+          "1": "及时援助能够缓和现场局势",
+          "2": "这项承诺需要全程监督直至真正惠及民众",
+          "3": "我们赞赏政府勇于采取行动的担当",
+          "4": "当政策倾向基本民生时，信任就会开始恢复",
+          "5": "民众看重的是实际兑现，而不仅仅是口头宣布"
+        }
+      },
+      "successSubjects": {
+        "0": "该协议已被接受；我们将共同监督其落实",
+        "1": "和平之路已经开启，群众将有序散去"
+      },
+      "riotResponse": "这一拒绝引发了骚乱。谈判破裂。",
+      "walkoutResponse": "我们的耐心已耗尽。群众代表退出论坛。",
+      "events": {
+        "blockade": "人群封锁了通往政府中心的通道。",
+        "clashes": "示威地点周边开始发生零星冲突。",
+        "riot": "骚乱蔓延；公共设施面临被毁风险。"
+      },
+      "policySubjects": {
+        "tax": "税收政策",
+        "price": "基本商品价格",
+        "subsidy": "补贴分配"
+      },
+      "noDetailedChanges": "尚未记录具体调整明细",
+      "policyResponses": {
+        "riot": "我们听到了政府对“{demand}”诉求的确认，包括 {actionSummary}。但民众的愤怒仍处于顶点；仅靠这项宣布不足以平息骚乱。",
+        "walkout": "我们已记录政府就 {subject} 对“{demand}”作出的确认（{actionSummary}），但代表们的耐心已经耗尽。我们将退出论坛，静待基层实际执行结果。",
+        "success": "我们接受政府对“{demand}”诉求的确认。就 {subject} 而言，已记录的调整为 {actionSummary}。我们将向群众传达该协议并监督落实。",
+        "ongoing": "我们注意到政府确认了“{demand}”诉求。关于 {subject}，通报的调整为 {actionSummary}。这是切实的一步；我们将等待落实，并要求民众代表参与监督。"
+      }
+    }
+  },
+  "economicChange": {
+    "tax": {
+      "sender": "税务总局与联合商业协会",
+      "increaseTitle": "公众抗议：{taxName} 税率上调（{oldRate}% → {newRate}%）",
+      "increaseMessage": "工会与企业界对 {taxName} 税率从 {oldRate}% 上调至 {newRate}% 表示失望。该政策被认为削弱了购买力并加重了产业资本负担。",
+      "decreaseTitle": "公众赞赏：{taxName} 税率下调（{oldRate}% → {newRate}%）",
+      "decreaseMessage": "民众与产业界欢迎将 {taxName} 税率从 {oldRate}% 下调至 {newRate}% 的政策。此举有望刺激国内消费并提升投资竞争力。"
+    },
+    "price": {
+      "sender": "市场商贩与消费者协会",
+      "increaseTitle": "物价上涨：{itemName} 飙升（Rp {oldPrice} → Rp {newPrice}）",
+      "increaseMessage": "家庭与小商贩抱怨 {itemName} 价格从 Rp {oldPrice} 涨至 Rp {newPrice}。此次涨价压缩了低收入群体的购买力。",
+      "decreaseTitle": "价格亲民：{itemName} 降价（Rp {oldPrice} → Rp {newPrice}）",
+      "decreaseMessage": "民众欢迎 {itemName} 价格从 Rp {oldPrice} 降至 Rp {newPrice}。更实惠的食品价格有助于稳定通胀并提升公众满意度。"
+    },
+    "subsidy": {
+      "sender": "财政部与民间社会组织",
+      "grantedTitle": "补贴发放：{subsidyName} 已正式批准",
+      "grantedMessage": "政府决定拨付 {subsidyName} 补贴受到广泛欢迎。该援助被认为有助于增强民众购买力并改善社会福利。",
+      "withdrawnTitle": " 不满情绪动荡：取消 {subsidyName}",
+      "withdrawnMessage": "政府取消 {subsidyName} 补贴后引发了不满与抗议。预算调整恐将推高民众的生活成本。"
+    },
+    "system": {
+      "sender": "经济事务统筹部与国家经济委员会",
+      "title": "经济体制改革：{systemName} ({sliderValue}%)",
+      "message": "政府将国家经济政策导向和体制更新为 {systemName}（光谱评分：{sliderValue}%）。此项变革将影响物价、战略资产所有权、就业及对外贸易。",
+      "label": "体制",
+      "spectrum": "光谱",
+      "applied": "政策卡已生效"
+    }
+  },
+  "policyNotice": {
+    "policyImpact": "政策影响",
+    "ministry": "部委",
+    "activeResearch": "进行中的研究",
+    "strategicSector": "战略领域"
+  },
+  "durationUnits": {
+    "monthOne": "{count} 个月",
+    "monthMany": "{count} 个月",
+    "yearOne": "{count} 年",
+    "yearMany": "{count} 年"
+  },
+  "resultModals": {
+    "provinceReferendumInactiveTitle": "公投已不再进行中",
+    "provinceReferendumInactiveMessage": "{target} 的公投已结束或不再有效。未采取任何行动。",
+    "provinceCrackdownTitle": "人群已被武力驱散",
+    "provinceCrackdownMessage": "{baseMessage} 部队武力驱散了人群：记录 {casualties} 人伤亡，紧张度上升 {increase} 点至 {tension}/100。{referendumNote}",
+    "provinceCrackdownPendingReferendumNote": " 此次镇压增强了正在进行的公投中对独立的支持率。",
+    "provinceCrackdownStartedReferendumNote": " 紧张度达到 100；独立公投已开启，将持续至 {votingEndsAt}。",
+    "diplomaticActionBlockedTitle": "外交行动受阻",
+    "diplomaticActionBlockedMessage": "在双边战争或联合国经济禁运仍有效期间，无法处理与 {country} 的提议。",
+    "embassyOfferIneligibleTitle": "大使馆提议不再符合条件",
+    "embassyOfferIneligibleMessage": "与 {country} 的关系必须至少达到 {minimumRelation} 才能接受设立大使馆的提议。",
+    "embassyAlreadyAvailableTitle": "大使馆已存在",
+    "embassyAlreadyAvailableMessage": "与 {country} 的大使馆已启用或正在建设中，因此不再需要待处理的提议。",
+    "tradeEmbargoTitle": "交易被联合国禁运封锁",
+    "tradeEmbargoMessage": "在联合国经济禁运生效期间，无法与 {country} 开展贸易。",
+    "unknownPartner": "相关国家",
+    "exportSuccessTitle": "出口交易成功",
+    "exportSuccessMessage": "成功向 {country} 出口 {quantity} 单位 {product}，价值 +{totalPrice} NEO！双边关系提升 +5 点。",
+    "importSuccessTitle": "进口交易成功",
+    "importSuccessMessage": "成功从 {country} 进口 {quantity} 单位 {product}，花费 -{totalPrice} NEO！双边关系提升 +5 点。",
+    "rebellionSuppressedTitle": "叛乱已成功平息！",
+    "rebellionSuppressedMessage": "安全部队已成功派驻并平息了叛乱。预算扣除 {cost} NEO，您的总统排名上升 +2 点！",
+    "covertInsufficientFundsTitle": "国库资金不足",
+    "covertInsufficientFundsMessage": "处理“{notificationTitle}”需要 {cost} NEO，而可用资金仅为 {budget} NEO。操作未执行；通知将继续等待响应。",
+    "covertInsufficientFundsResultTitle": "国库资金不足",
+    "covertInsufficientFundsResultMessage": "需要 {cost} NEO，可用 {budget} NEO。特工尚未被捕，资金充足后仍可处理该通知。",
+    "covertSpyHandledTitle": "间谍特工已被逮捕",
+    "covertSpyHandledMessage": "特工已被成功逮捕。行动费用 {cost} NEO 已支付；间谍影响未生效。",
+    "covertSabotageHandledTitle": "破坏事件已成功处理",
+    "covertSabotageHandledMessage": "损毁已成功修复处理。行动费用 {cost} NEO 已支付；破坏影响未生效。",
+    "defenseAttackHandledTitle": "正在应对军事袭击",
+    "defenseOperationHandledTitle": "防御行动成功",
+    "defenseHandledMessage": "国家防务与情报部门已成功执行针对“{notificationTitle}”的应对行动！",
+    "allyHelpRejectedTitle": "援助请求已拒绝",
+    "allyHelpRejectedMessage": "政府拒绝了 {country} 的军事援助请求。防御同盟依然有效，但双边关系下降了 {penalty} 点。",
+    "disasterAidRejectedTitle": "灾害援助已拒绝",
+    "disasterAidRejectedMessage": "您拒绝为“{notificationTitle}”提供援助。由于公众反应负面，总统支持率排名下降 4 点。",
+    "diplomacyBlockedGenericTitle": "外交行动受阻",
+    "diplomacyBlockedGenericMessage": "在双边战争或联合国经济禁运生效期间，无法执行外交行动。",
+    "covertInsufficientFundsSender": "财政部"
+  },
+  "dynamicNotifications": {
+    "economicCrisis": {
+      "title": "经济危机：国库资金转为负值",
+      "sender": "财政部",
+      "message": "{country} 爆发财政危机：国库资金转为负值（{cash} NEO）。政府需要恢复财政状况。",
+      "unknownCountry": "该国"
+    },
+    "diplomacyActions": {
+      "sender": "{country} 外交部",
+      "rejectedOfferSender": "{country} 政府",
+      "ratificationStartedTitle": "{agreement} 批准程序已启动",
+      "ratificationStartedMessage": "与 {country} 的 {agreement} 批准程序已启动。外交代表团预计将于 {arrivalDate} 抵达。",
+      "agreements": {
+        "defenseAlliance": "防御同盟",
+        "tradeAgreement": "贸易协定",
+        "researchContract": "科研合同"
+      },
+      "sanctionsRemovedTitle": "经济制裁已解除",
+      "sanctionsRemovedMessage": "针对 {country} 的经济制裁已解除。",
+      "embassyDestroyedTitle": "大使馆已被摧毁",
+      "embassyDestroyedMessage": "驻 {country} 大使馆已被摧毁。外交关系下降 {relationLoss} 点（惩罚 {relationPenalty} 点）。",
+      "tradeAgreementEndedTitle": "贸易协定已终止",
+      "tradeAgreementEndedMessage": "与 {country} 的双边贸易协定已终止。",
+      "nonAggressionRatificationStartedTitle": "互不侵犯条约批准程序已启动",
+      "nonAggressionRatificationStartedMessage": "与 {country} 的互不侵犯条约正在批准中。外交代表团预计将于 {arrivalDate} 抵达。",
+      "nonAggressionPactEndedTitle": "互不侵犯条约已终止",
+      "nonAggressionPactEndedMessage": "与 {country} 的互不侵犯条约已终止。",
+      "defenseAllianceEndedTitle": "防御同盟已终止",
+      "defenseAllianceEndedMessage": "与 {country} 的防御同盟已终止。",
+      "researchContractEndedTitle": "科研合同已终止",
+      "researchContractEndedMessage": "与 {country} 的联合科研合同已终止。",
+      "allyCalledTitle": "已召集盟友",
+      "allyCalledMessage": "涉及 {country} 的盟友援助请求已发出。",
+      "sanctionsAppliedTitle": "已实施经济制裁",
+      "sanctionsAppliedMessage": "已对 {country} 实施经济制裁。双边关系减少 {relationPenalty} 点。",
+      "tradeOfferRejectedTitle": "贸易协定提议被拒绝",
+      "tradeOfferRejectedMessage": "{country} 拒绝了贸易协定提议。提交提议时的接受概率为 {chance}%。",
+      "nonAggressionOfferRejectedTitle": "互不侵犯条约提议被拒绝",
+      "nonAggressionOfferRejectedMessage": "{country} 拒绝了互不侵犯条约提议。提交提议时的接受概率为 {chance}%。"
+    },
+    "diplomacyCompletion": {
+      "sender": "外交部",
+      "pactTitle": "互不侵犯条约正式生效",
+      "pactMessage": "批准期已结束。与 {country} 的互不侵犯条约现已正式生效。",
+      "agreementTitle": "{agreement} 正式生效",
+      "agreementMessage": "批准期已结束。与 {country} 的 {agreement} 现已正式生效。",
+      "agreements": {
+        "defenseAlliance": "防御同盟",
+        "tradeAgreement": "贸易协定",
+        "researchContract": "科研合同"
+      }
+    },
+    "provinceActions": {
+      "sender": "{country} 政府",
+      "defaultCountryName": "玩家国家",
+      "referendumStartedTitle": "独立公投已开启",
+      "referendumRejectedTitle": "公投否决独立",
+      "actionFailedTitle": "❌ {action} 失败",
+      "actionSucceededTitle": "🏛️ {action} 完成",
+      "actionRecordedTitle": "🏛️ {action} 已记录",
+      "actionNames": {
+        "beri_kemerdekaan": "独立公投",
+        "referendum_ditolak": "公投结果",
+        "demonstrasi": "示威游行",
+        "pemberontakan": "武装叛乱",
+        "intimidasi": "威慑施压",
+        "jarah_provinsi": "掠夺省份",
+        "kirim_bantuan": "派遣援助",
+        "tanamkan_ideologi": "灌输意识形态",
+        "tugaskan_misionaris": "派遣传教士",
+        "wajibkan_pajak": "征收税款"
+      },
+      "genericSucceededMessage": "在 {target} 的行动已确认并记录。",
+      "genericFailedMessage": "在 {target} 的行动处理失败。",
+      "demonstrationMessage": "{target} 民众举行了示威游行。当前紧张度为 {tension}，在此水平下发生示威的概率为 {chance}%。",
+      "referendumStartedMessage": "{target} 紧张度达到 100。独立公投已开启，投票将持续至 {votingEndsAt}。",
+      "referendumCrackdownMessage": "{target} 紧张度达到 100。独立公投已开启，投票将持续至 {votingEndsAt}。部队武力驱散人群：记录 {casualties} 人伤亡，紧张度上升 {increase} 点至 {tension}/100。",
+      "referendumApprovedMessage": "公投结束：{target} 有 {voteShare}% 的民众投票支持独立。",
+      "referendumRejectedMessage": "公投结束：{target} 仅 {voteShare}% 的民众投票支持独立，因此提案未获通过。该地区仍作为省份保留，紧张度降至 70。",
+      "referendumAfterCrackdownMessage": "在造成人员伤亡的清场行动后，{target} 紧张度达到 100。独立公投开启，持续至 {votingEndsAt}。",
+      "rebellionMessage": "{target} 民众发动了叛乱。紧张度上升 {increase} 点，现已达到 {tension}。",
+      "intimidationIncreased": "对 {target} 的威慑成功。紧张度上升 {increase} 点。",
+      "intimidationAtMaximum": "已记录对 {target} 的威慑，但紧张度已达上限。",
+      "lootingIncreased": "对 {target} 的掠夺成功。紧张度上升 {increase} 点。",
+      "lootingAtMaximum": "已记录对 {target} 的掠夺，但紧张度已达上限。",
+      "aidSent": "已成功向 {target} 运送 {category} 援助（{item}）。紧张度下降 {reduction} 点。",
+      "aidAtMinimum": "已成功向 {target} 运送 {category} 援助（{item}）。由于紧张度已达最低值，仍保持为 0。",
+      "ideologyFailed": "在 {target} 灌输意识形态失败，因遭到当地民众抵制。紧张度上升 {increase} 点。此任务成功率为 {chance}%。",
+      "ideologyFailedAtMaximum": "在 {target} 灌输意识形态失败，因遭到当地民众抵制。紧张度已达上限。此任务成功率为 {chance}%。",
+      "ideologySucceeded": "意识形态灌输成功。{target} 的意识形态现已遵循贵国意识形态：{ideology}。",
+      "missionaryFailed": "向 {target} 派遣传教士失败，因遭到当地民众抵制。紧张度上升 {increase} 点。此任务成功率为 {chance}%。",
+      "missionaryFailedAtMaximum": "向 {target} 派遣传教士失败，因遭到当地民众抵制。紧张度已达上限。此任务成功率为 {chance}%。",
+      "missionarySucceeded": "派遣传教士成功。{target} 的宗教现已遵循贵国宗教：{religion}。",
+      "taxSucceeded": "已在 {target} 成功征税。预算增加 {taxRevenue}（该省预算的 3%），国家净财政余额增加 {netBalanceIncrease}（该省正净余额的 3%）。"
+    },
+    "provinceIndependence": {
+      "pbbTitle": "联合国托管结束",
+      "referendumTitle": "独立公投已通过",
+      "restoredTitle": "省份独立已恢复",
+      "pbbSender": "联合国联合部队",
+      "pbbMessage": "{target} 已解除联合国占领并恢复主权。",
+      "referendumMessage": "{target} 有 {voteShare}% 的民众投票支持独立，公投已获批准。吞并状态已解除，地区数据已恢复，地图颜色已更新。",
+      "restoredMessage": "{target} 已获得独立。吞并状态已解除，地区数据已恢复，地图颜色已更新。"
+    },
+    "provinceIndependenceFailure": {
+      "title": "恢复独立失败",
+      "sender": "{country} 政府",
+      "message": "{target} 的独立尚未处理：{error}",
+      "unknownError": "恢复地区数据时发生错误。"
+    },
+    "invasionDecision": {
+      "approvedTitle": "入侵决议已批准，进攻已取消",
+      "rejectedTitle": "成员国尊重联合国决定",
+      "approvedMessage": "{proposer} 针对 {target} 的入侵决议虽已获批，但该国未继续发动进攻。",
+      "rejectedMessage": "{proposer} 针对 {target} 的入侵决议被否决。在 25% 无授权违规进攻概率未触发后，该国放弃了进攻意图。",
+      "sender": "联合国秘书处"
+    },
+    "icbmAssembly": {
+      "title": "组装完成：{count} 枚 ICBM 导弹已进入战备状态！",
+      "sender": "国家战略核司令部",
+      "message": "国家战略喜讯！{country} 的 {count} 枚洲际弹道导弹 (ICBM) 已组装完毕，在军事基地严阵以待！当前现役 ICBM 总库存：{total} 枚。",
+      "effect": "武器库新增 {count} 枚战备洲际弹道导弹"
+    },
+    "espionageRecovery": {
+      "title": "间谍影响已结束",
+      "sender": "国家情报局",
+      "message": "间谍行动影响已恢复。军事力量与生命值恢复正常水平；部队人数与武器装备数量保持不变。"
+    },
+    "peacekeeperArrival": {
+      "title": "维和部队已抵达",
+      "sender": "联合国维和部队司令部"
+    },
+    "requestedInvasion": {
+      "defenseSender": "国防部",
+      "foreignAffairsSender": "外交部 — {attackerCountry}",
+      "alliedDefenseSender": "国防部与盟友 ({attackerCountry})",
+      "sameCountryTitle": "盟友进攻已取消",
+      "sameCountryMessage": "由于 {attackerCountry} 与 {targetCountry} 为同一国家，进攻已取消。",
+      "noCityTitle": "📍 尚未选择目标城市",
+      "noCityMessage": "由于尚未选择目标城市，{attackerCountry} 对 {targetCountry} 的进攻请求已取消。",
+      "invalidCityTitle": "📍 目标城市无效",
+      "invalidCityMessage": "由于 {city} 已不再归目标国所有或在地图数据中不可用，{attackerCountry} 对 {targetCountry} 的进攻已取消。请选择仍然有效的目标城市。",
+      "targetCapturedTitle": "⚔️ 进攻请求已取消",
+      "targetCapturedMessage": "由于 {city} 已被其他国家占领，对 {targetCountry} 的进攻请求已取消。",
+      "attackerGoneTitle": "⚔️ 进攻请求已取消",
+      "attackerGoneMessage": "由于 {attackerCountry} 已不再拥有可发起行动的领土，进攻请求已取消。",
+      "declinedTitle": "📩 进攻请求被拒绝",
+      "declinedMessage": "{attackerCountry} 拒绝了对 {targetCountry} 的进攻请求。报价 {amount} NEO 的同意概率为 {chance}%。",
+      "warBanTitle": "🕊️ 进攻被联合国决议取消",
+      "warBanMessage": "由于全球战争禁令仍在生效，{attackerCountry} 进攻 {targetCountry} 的计划已被阻止。",
+      "selfAttackTitle": "进攻已取消",
+      "selfAttackMessage": "由于 {targetCountry} 是您自己的国家，进攻已取消。",
+      "acceptedTitle": "⚔️ 盟友进攻行动已启动",
+      "acceptedMessage": "进攻请求已接受！{attackerCountry} 在接受 {amount} NEO 报价后，武装部队正开赴 {targetCountry}。同意概率：{chance}%。"
+    },
+    "militaryOperations": {
+      "retreatTitle": "🏳️ 部队已撤回",
+      "retreatSender": "武装部队总司令部 ({attacker})",
+      "retreatMessage": "针对 {target} 的进攻行动已结束。部队已撤回主基地，未吞并任何领土。"
+    },
+    "coup": {
+      "sender": "秘密行动司令部",
+      "failedTitle": "政变行动失败",
+      "failedMessages": {
+        "missingData": "国家或意识形态数据不完整；未执行政变。",
+        "selfTarget": "无法对本国发动政变。",
+        "updateUnavailable": "国家数据更新不可用；未执行政变。",
+        "intercepted": "在 {target} 的政变行动被当地安全部队与反情报机构挫败（成功率：{chance}%）。外交关系急剧恶化。",
+        "saveFailed": "无法将目标国状态保存至模拟中。"
+      },
+      "successTitle": "政变行动成功",
+      "successMessage": "在 {target} 的政变行动成功。目标国成为傀儡国，外交关系提升 {relationIncrease} 点。"
+    },
+    "icbmImpact": {
+      "attackerTitle": "💥 ICBM 核打击命中效果！",
+      "attackerSender": "战略核指挥中心",
+      "attackerMessage": "我方 ICBM 核弹头成功摧毁了防御设施，使 {country} 的军事实力削减 30%！",
+      "defenderTitle": "☢️ 遭遇 ICBM 打击导致军事受损！",
+      "defenderSender": "武装部队总司令部",
+      "defenderMessage": "紧急警报！敌方（{country}）的 ICBM 核弹头爆炸摧毁了我方军事基地。国家损失了 15% 的国防军事实力！",
+      "retaliationTitle": "🚨 敌方已发射 ICBM 反击！",
+      "retaliationSender": "国防部与国家预警雷达中心",
+      "retaliationMessage": "核紧急警报！{attacker} 遭到袭击后并未坐以待毙。他们侦测到发射并立即向 {target} 首都发射了战略洲际弹道导弹 (ICBM) 进行报复！",
+      "conventionalRetaliationTitle": "⚔️ 反击行动：大规模入侵已启动！",
+      "conventionalRetaliationSender": "军事情报总司令部",
+      "conventionalRetaliationMessage": "战争紧急状态！为回应我方的 ICBM 导弹袭击，{attacker} 武装部队动员了全部陆、海、空军力，对 {target} 发起反击军事入侵！"
+    },
+    "unapprovedInvasion": {
+      "organizationTitle": "🚫 国际组织成员资格已被撤销",
+      "sender": "联合国秘书处与国际社会",
+      "organizationMessage": "由于在未经联合国入侵决议授权的情况下对 {target} 发动军事入侵，{attacker} 已被逐出国际组织。",
+      "councilTitle": "🏛️ 联合国安理会非常任理事国席位已被撤销",
+      "councilSender": "联合国安理会轮值主席国",
+      "councilMessage": "由于在未经联合国决议授权的情况下对 {target} 发动非法军事侵略，{attacker} 的联合国安理会非常任理事国地位已被撤销。其在安理会的特权投票权与影响力已被取消！",
+      "sanctionsTitle": "💥 国际社会谴责与接连制裁",
+      "sanctionsSender": "外交部与国际社会",
+      "sanctionsMessage": "由于在未经联合国授权的情况下强行对 {target} 发动军事侵略，{attacker} 遭到国际社会的制裁与谴责。其与其他 {affectedCountries} 个国家的外交关系恶化。",
+      "sanctionNoticeTitle": "⚠️ 未经联合国安理会决议授权的入侵",
+      "sanctionNoticeSender": "联合国秘书处",
+      "sanctionNoticeMessage": "{attacker} 在未获得针对该目标且仍有效的联合国入侵决议授权的情况下袭击了 {target}。已向 {group} 提交“{sanction}”；制裁仅在决议获批后生效。",
+      "sanctionTypes": {
+        "arms_embargo": "武器销售禁运",
+        "economic_embargo": "经济禁运",
+        "economic": "经济封锁",
+        "naval": "海上封锁",
+        "full": "全面封锁",
+        "military": "军事入侵"
+      },
+      "sanctionGroups": {
+        "generalAssembly": "联合国大会",
+        "securityCouncil": "联合国安理会"
+      }
+    },
+    "securityCouncilElection": {
+      "sender": "联合国大会秘书处",
+      "dataTitle": "⚠️ 联合国安理会选举数据尚不完整",
+      "dataMessage": "年度选举议程需要全部 193 个成员国的档案数据。当前仅匹配到 {profiledVoters} 份档案；暂无法处理投票。",
+      "delayedTitle": "⚠️ 联合国安理会选举议程推迟",
+      "delayedMessage": "联合国安理会选举议程阶段暂无法处理。",
+      "loadFailedTitle": "⚠️ 联合国安理会选举日程加载失败",
+      "loadFailedMessage": "国家数据加载失败，导致六月选举议程暂无法处理。"
+    },
+    "embassyCompletion": {
+      "title": "大使馆建设完成",
+      "sender": "外交部",
+      "message": "驻 {target} 大使馆已竣工，现已正式启用。"
+    },
+    "militaryAidLate": {
+      "title": "军事援助未能及时参战",
+      "sender": "国防部",
+      "unknownAlly": "盟友国家",
+      "message": "援军未能在 {allyCountry} 的战斗开始前抵达。部队已撤回，未参与此次战斗。"
+    },
+    "peacekeeperDeparture": {
+      "title": " 维和部队已启程",
+      "sender": "联合国维和部队司令部",
+      "message": "维和部队车队正开往 {target} 首都。预计于 {arrivalDate} 抵达（行程 {arrivalDays} 天）。"
+    },
+    "npcWar": {
+      "title": " 国家间战争",
+      "sender": "{attacker} 外交部",
+      "message": "{attacker} 对 {target} 发起了进攻。地图上可见部队调动，冲突进展将持续播报。"
+    },
+    "aiWar": {
+      "annexTitle": "{attacker} 与 {target} 之间的国家间战争",
+      "lootTitle": "国际冲突：国家遭掠夺",
+      "sender": "{attacker} 战报",
+      "annexMessage": "{attacker} 赢得了战争并吞并了 {target} 全境。",
+      "lootMessage": "{attacker} 赢得了战争，掠夺了 {target} 的国库资金（{cash} NEO）与资源。该国领土归属未发生变化。",
+      "annexModalTitle": "国家已被吞并",
+      "lootModalTitle": "国家已遭掠夺",
+      "annexModalMessage": "{attacker} 赢得了战争。{target} 的全部领土现已归属 {attacker}。",
+      "lootModalMessage": "{attacker} 赢得了战争并掠夺了 {target} 的资源。被攻击国的领土归属没有变化。"
+    },
+    "embassyConstruction": {
+      "title": "大使馆建设已启动",
+      "sender": "{country} 外交部",
+      "message": "驻 {target} 大使馆建设已开工，计划于 {date} 竣工。"
+    },
+    "aidDelivery": {
+      "title": "盟友援助已抵达",
+      "sender": "{country} 外交部",
+      "message": "来自 {country} 的援助物资车队已抵达：{amount} {resource} 已入库至国家库存。",
+      "defaultCountryName": "盟友"
+    },
+    "playerLoot": {
+      "title": "掠夺行动成功",
+      "sender": "武装部队总司令部 ({attacker})",
+      "message": "针对 {target} 的掠夺行动已成功执行！已夺取 {cash} NEO 国库资金及自然资源。{lossNote}",
+      "lossNote": "您部队的战斗损耗 ({percent}%)：{losses}。"
+    },
+    "conquest": {
+      "title": "城市攻占成功",
+      "pbbTitle": " 领土由联合国接管",
+      "noCityTitle": "城市吞并已取消",
+      "sender": "武装部队总司令部 ({attacker})",
+      "pbbSender": "联合国联合部队",
+      "noCitySender": "武装部队总司令部",
+      "cityMessage": "{attacker} 部队成功攻占了 {target} 的 {city}。{outcome}{lossNote} 被征服地区已在地图上标为亮绿色。",
+      "pbbMessage": "联合国联合部队成功接管了 {target} 的 {city}。该地区归属联合国托管，而非参战国。{lossNote}",
+      "noCityMessage": "在地图数据中未找到 {target} 的目标城市。未变更任何领土。",
+      "fullCollapse": "首都或所有记录在案的城市均已陷落；{target} 现已崩溃并被完全吞并。",
+      "remainingCities": "{target} 的其余城市仍由原所有方控制。",
+      "lossNote": "您部队的战斗损耗 ({percent}%)：{losses}。"
+    },
+    "pbb": {
+      "sender": "联合国秘书处",
+      "securityCouncilSender": "联合国最高安全理事会",
+      "unauthorizedAttackCancelledTitle": "无授权进攻计划已取消",
+      "unauthorizedAttackCancelledMessage": "{attacker} 对 {target} 的进攻未能发起。无授权进攻仅有 {chance}% 的成功率；该企图在冲突爆发前已被取消。",
+      "unauthorizedAttacksCancelledTitle": "无授权进攻已取消",
+      "unauthorizedAttacksCancelledMessage": "{count} 项未经授权的国际冲突计划已被取消。无决议进攻概率为 {chance}%；通过授权检查的进攻仍可在不受制裁的情况下进行。",
+      "warBanCancelledTitle": "联合国战争禁令已阻止进攻",
+      "warBanCancelledMessage": "{count} 项军事侵略计划已被取消。战争禁令生效中；仅 {chance}% 通过授权检查或违规概率的计划可以执行。"
+    },
+    "espionage": {
+      "incomingSender": "国家情报局 ({partner})",
+      "incomingEffect": "若不处理，军事力量与生命值将在 30–60 天内降低 5%。",
+      "incomingTitles": {
+        "ringan": " 轻度间谍事件：{partner} 边境渗透",
+        "sedang": " 中度间谍事件：{partner} 潜入军事基地",
+        "berat": "重度间谍事件：{partner} 间谍网络"
+      },
+      "incomingMessages": {
+        "ringan": "报告司令官！侦测到来自 {partner} 的外国情报特工企图未经官方许可越过边境哨所。边防人员已成功拦截其初期行动。",
+        "sedang": "安全警报！{partner} 间谍特工潜入了东部军事设施。部分武器效能绝密文件面临泄露风险！",
+        "berat": "情报紧急事件！来自 {partner} 的高级间谍网络泄露了我国国家战略研究数据及军事部队部署位置！"
+      },
+      "activeTitle": " 间谍影响生效中",
+      "activeSender": "国家情报局",
+      "activeMessage": "间谍影响使军事力量与生命值在 {remainingDays} 个游戏日内降为 ×0.95。部队人数与武器装备数量不变。",
+      "extendedMessage": "新的间谍影响延长或维持了当前生效效果。军事力量与生命值保持 ×0.95（不叠加），剩余 {remainingDays} 天。",
+      "targets": {
+        "default": "国家情报信息",
+        "military": "军事与防务情报",
+        "economy": "经济与预算情报"
+      },
+      "offensiveSuccessTitle": " 间谍任务成功：{country}",
+      "offensiveFailureTitle": "间谍任务失败：{country}",
+      "offensiveMilitaryMessage": "情报行动报告：特工已成功从 {country} 提取军事数据（{target}）。总计 {totalUnits} 个单位：陆军 {landUnits}、空军 {airUnits}、海军 {navalUnits}。",
+      "offensiveEconomyMessage": "情报行动报告：特工已成功获取 {country} 的财政数据（{target}）。预算 {budget} NEO；预计每日税收收入 {dailyTax} NEO。",
+      "offensiveGenericMessage": "情报行动报告：特工已成功潜入并从 {country} 提取战略数据（{target}）。敌方绝密文件已加密并传回总部。",
+      "offensiveFailureMessage": "紧急情报报告：针对 {country}（{target}）的间谍任务失败。特工被敌方反情报网发现，被迫撤离。",
+      "offensiveSuccessEffect": "已成功获取来自 {country} 的情报数据（{target}）。",
+      "offensiveMilitaryEffect": "已成功获取军事数据（{target}）：总计 {totalUnits} 个单位。",
+      "offensiveEconomyEffect": "已成功获取财政数据（{target}）：预算 {budget} NEO，预计每日税收 {dailyTax} NEO。",
+      "offensiveFailureEffect": "任务失败。特工未能获取 {target} 数据。",
+      "offensiveSender": "国家情报局（特别行动处）"
+    },
+    "sabotage": {
+      "incomingMessage": "侦测到与 {partner} 相关的{eventName}。请保护重要设施并立即修复损毁。",
+      "incomingSender": "国防与安全部",
+      "defaultTarget": "军事设施",
+      "targetOptions": {
+        "militaryFacility": "军事设施与兵工厂",
+        "energyInfrastructure": "电力与能源基础设施",
+        "foodProduction": "粮食生产",
+        "manufacturing": "制造业"
+      },
+      "eventNames": {
+        "infrastruktur": "国家基础设施破坏",
+        "militer": "军事设施爆炸",
+        "siber": "针对防御网络的网络攻击",
+        "nuklir": "核设施破坏"
+      },
+      "effects": {
+        "infrastruktur": "若置之不理，电力与能源矿产建筑将减少 5%",
+        "militer": "若置之不理，武器装备将永久减少 5%",
+        "siber": "若置之不理，武器装备将永久减少 5%",
+        "nuklir": "若置之不理，武器装备将永久减少 5%"
+      },
+      "impactTitle": "破坏损失已发生",
+      "impactSender": "国防与安全部",
+      "infrastructureResultMessage": "破坏行动使每类电力和能源矿产建筑减少了 5%（至少 1 座）。损失情况：{losses}。",
+      "militaryResultMessage": "破坏行动使各类别武器装备永久减少了 5%。损失情况：{losses}。人员/步兵未减少。",
+      "lossEntry": "{unit}：-{lost}（剩余 {remaining}）",
+      "noInfrastructureLosses": "没有可减少的电力或能源矿产建筑。",
+      "noMilitaryLosses": "没有可减少的武器装备。",
+      "infrastructureItems": {
+        "litium": "锂矿",
+        "logam_tanah_jarang": "稀土金属矿",
+        "bijih_besi": "铁矿"
+      },
+      "offensiveSuccessTitle": "破坏任务成功：{country}",
+      "offensiveFailureTitle": "破坏任务失败：{country}",
+      "offensiveSuccessMessage": "秘密行动成功摧毁了 {country} 境内的 {target}。已确认敌方设施受损。",
+      "offensiveFailureMessage": "针对 {country} 境内 {target} 的行动被敌方防御系统挫败。",
+      "offensiveSuccessEffect": "{target} 设施已被成功破坏，目标军事实力有所下降。",
+      "offensiveFailureEffect": "任务失败。{target} 设施完好无损。",
+      "offensiveSender": "特种部队与作战情报司令部"
+    },
+    "socialCultural": {
+      "religionValues": {
+        "Islam": "伊斯兰教",
+        "Katolik": "天主教",
+        "Protestan": "新教",
+        "Hindu": "印度教",
+        "Buddha": "佛教",
+        "Shinto": "神道教",
+        "Yahudi": "犹太教",
+        "Ateisme": "无神论"
+      },
+      "ideologyValues": {
+        "Demokrasi": "民主主义",
+        "Monarki": "君主制",
+        "Kapitalisme": "资本主义",
+        "Sosialisme": "社会主义",
+        "Komunisme": "共产主义",
+        "Nasionalisme": "民族主义",
+        "Konservatisme": "保守主义",
+        "Liberalisme": "自由主义",
+        "Otoritarianisme": "威权主义"
+      },
+      "religion": {
+        "title": " 国家官方宗教变更：{from} → {to}",
+        "scheduledTitle": "已计划宗教变更：{from} → {to}",
+        "message": "政府将国家官方宗教地位从 {from} 变更为 {to}。该决定在社会上引发了反响。",
+        "scheduledMessage": "宗教从 {from} 变更为 {to} 的进程预计于 {completionDate} 完成。变更将在该日期后生效。",
+        "sender": "宗教与国家文化部",
+        "eventChains": {
+          "atheism_1_msg": "主要清真寺和教堂前爆发大规模示威游行。",
+          "atheism_1_eff": "稳定性 -10%",
+          "atheism_2_msg": "国家宗教领袖要求举行宗教公投。",
+          "atheism_2_eff": "支持率 -5%",
+          "atheism_3_msg": "与宗教国家的外交关系恶化。",
+          "atheism_3_eff": "外交 -15",
+          "atheism_islam_1_msg": "全国各地宗教与社会活动复兴。",
+          "atheism_islam_1_eff": "满意度 +10%",
+          "atheism_islam_2_msg": "大规模兴建研究中心和新的宗教礼拜场所。",
+          "atheism_islam_2_eff": "建设效率 +5%",
+          "atheism_islam_3_msg": "来自中东国家的投资与赠款纷纷涌入。",
+          "atheism_islam_3_eff": "资本 +15%",
+          "atheism_catholic_1_msg": "精神复兴与宗教人道主义行动兴起。",
+          "atheism_catholic_1_eff": "满意度 +10%",
+          "atheism_catholic_2_msg": "大规模兴建礼拜场所和宗教教育设施。",
+          "atheism_catholic_2_eff": "建设效率 +5%",
+          "atheism_catholic_3_msg": "与梵蒂冈及欧洲捐赠机构开展密切合作。",
+          "atheism_catholic_3_eff": "外交 +10"
+        }
+      },
+      "ideology": {
+        "title": " 国家意识形态变更：{from} → {to}",
+        "scheduledTitle": "已计划意识形态变更：{from} → {to}",
+        "message": "政府将国家意识形态方向从 {from} 变更为 {to}。此项变更将影响国家社会和经济政策。",
+        "scheduledMessage": "意识形态从 {from} 变更为 {to} 的进程预计于 {completionDate} 完成。变更将在该日期后生效。",
+        "sender": "国家意识形态变更审议委员会"
+      },
+      "doctrine": {
+        "title": "新纲领政策：{sliderLabel}",
+        "message": "政府将 {sliderLabel} 指标从 {fromValue}% 更新为 {toValue}%。",
+        "sender": "法律、人权与国家政策部",
+        "stats": {
+          "approval": "支持率",
+          "stability": "稳定性",
+          "diplomacy": "外交",
+          "economy": "经济",
+          "gdp": "GDP",
+          "population": "人口",
+          "satisfaction": "满意度",
+          "humanRights": "人权",
+          "tourism": "旅游业",
+          "foreignInvestment": "外商投资",
+          "localIndustry": "本土工业"
+        },
+        "sliders": {
+          "speechScore": "言论与新闻自由",
+          "religionScore": "宗教自由",
+          "demoScore": "游行与示威权利",
+          "transparencyScore": "预算与公共透明度",
+          "mediaScore": "媒体与广播",
+          "internetScore": "互联网与数字访问",
+          "borderScore": "边境与移民",
+          "tradeScore": "贸易与市场",
+          "diplomacyScore": "外交与多边合作"
+        }
+      }
+    },
+    "basicNeeds": {
+      "electricity": {
+        "title": "电力危机警告：电力缺口 {step}%",
+        "sender": "国家电力公司 (PT PLN) 与国家电网",
+        "message": "国家电网出现 {deficit} MW 的供电缺口（占总负荷的 {step}%）。当前发电量为 {production} MW，而预计消耗量达到 {consumption} MW。请立即启用更多发电厂以避免轮流停电。此次危机导致民众满意度排名下降 {ratingPenalty} 点。"
+      },
+      "housing": {
+        "title": "定居点短缺警告：民众住房需求",
+        "criticalTitle": "严重住房危机：满意度指数 {satisfaction}/100！",
+        "sender": "住房与定居点区部",
+        "message": "住房满意度指数为 {satisfaction}/100。共有 {shortage} 名居民缺乏体面住房（在总人口 {population} 中仅 {percentage}% 得到满足）。请建造补贴住房、公寓或其他住宅以化解危机。"
+      },
+      "food": {
+        "title": " 粮食短缺：{total} 个类别中有 {count} 个需要关注",
+        "sender": "农业部与国家粮食局",
+        "message": "{total} 个核心类别中有 {count} 个的粮食覆盖率低于目标。类别涵盖主食、动植物蛋白、蔬菜和基本物资。请增加短缺类别的生产、进口或分配。"
+      },
+      "publicServices": {
+        "title": " 公共服务危机：服务指数 {score}/100！",
+        "sender": "国家发展与公共服务部",
+        "message": "公共服务满意度指数为 {score}/100，低于 20/100 的最低门槛。基础设施、教育、医疗、执法、体育和商业服务尚不足以满足 {population} 名居民的需求。请立即建造公共设施。"
+      },
+      "population": {
+        "title": " 人口负增长警告",
+        "sender": "内政部",
+        "message": "{country} 人口每天净减少 {dailyLoss} 人。若此状况持续，预计 30 天内将减少 {monthlyLoss} 人。请审视粮食、住房和医疗服务政策。"
+      }
+    },
+    "populationCrisis": {
+      "title": "{status}",
+      "sender": "人口部",
+      "message": "{factor} 恶化至 Tier {tier}。净增长：{netGrowth} 人/天。",
+      "status": {
+        "nationalCrisis": "国家危机",
+        "foodCrisis": "粮食危机",
+        "demographicPressure": "人口压力",
+        "needsAttention": "需要关注",
+        "stable": "稳定"
+      },
+      "factor": {
+        "pangan": "粮食危机",
+        "hunian": "住房危机",
+        "overpopulasi": "人口过剩",
+        "kesehatan": "卫生危机"
+      }
+    },
+    "cabinet": {
+      "sender": "内阁秘书处与国家部委委员会",
+      "upgradeTitle": " 内阁升级：{department}（{oldLevel} 级 → {newLevel} 级）",
+      "upgradeMessage": "总统与内阁批准增加预算，并将 {department} 的运行能力从 {oldLevel} 级提升至 {newLevel} 级。此次升级强化了 {effect}。",
+      "restructureTitle": "内阁重组：{department}（{oldLevel} 级 → {newLevel} 级）",
+      "restructureMessage": "政府将部委岗位 {department} 的效能等级从 {oldLevel} 级调整为 {newLevel} 级。"
+    },
+    "organization": {
+      "names": {
+        "interpol": "国际刑警组织 (Interpol)",
+        "who": "世界卫生组织 (WHO)",
+        "unesco": "联合国教育、科学及文化组织 (UNESCO)",
+        "wto": "世界贸易组织 (WTO)",
+        "ilo": "国际劳工组织 (ILO)",
+        "fao": "联合国粮食及农业组织 (FAO)",
+        "imo": "国际海事组织 (IMO)",
+        "itu": "国际电信联盟 (ITU)",
+        "wmo": "世界气象组织 (WMO)",
+        "asean": "东南亚国家联盟 (ASEAN)",
+        "eu": "欧洲联盟 (EU)",
+        "arabLeague": "阿拉伯国家联盟",
+        "africanUnion": "非洲联盟 (AU)",
+        "oic": "伊斯兰合作组织 (OIC)",
+        "brics": "金砖国家 (BRICS：巴西、俄罗斯、印度、中国、南非)",
+        "nato": "北大西洋公约组织 (NATO)",
+        "opec": "石油输出国组织 (OPEC)",
+        "g20": "二十国集团 (G20)"
+      },
+      "unCategory": "联合国组织",
+      "regionalCategory": "区域组织",
+      "acceptedTitle": "已获准加入 {organization}",
+      "rejectedTitle": "加入 {organization} 的申请被拒",
+      "sender": "{organization} 秘书处",
+      "acceptedMessage": "经过 30 天的磋商，{country} 加入 {organization} 的申请已获批准。成员资格及组织权益现已生效。",
+      "rejectedMessage": "经过 30 天的磋商，{country} 加入 {organization} 的申请遭到拒绝。国家可在日后重新提交申请。"
+    },
+    "security": {
+      "category": "治安事件",
+      "title": "治安事件：{eventName}",
+      "sender": "国家警察总署 ({country})",
+      "message": "{country} 报告发生 {eventName} 事件。警方正在保护受影响民众、展开调查并采取措施恢复治安。",
+      "risk": "来自卫生与执法部门的安全风险：{percent}%",
+      "people": "人",
+      "events": {
+        "armedRobbery": "武装抢劫",
+        "financialRobbery": "金融中心抢劫",
+        "burglary": "入室盗窃",
+        "organizedCrime": "有组织犯罪网络",
+        "unrest": "骚乱与秩序紊乱",
+        "pickpocketing": "公共场所扒窃",
+        "vehicleTheft": "车辆盗窃",
+        "digitalFraud": "网络数字诈骗",
+        "vandalism": "公共设施蓄意破坏",
+        "kidnapping": "绑架案",
+        "extortion": "向商户敲诈勒索",
+        "humanTrafficking": "人口贩运"
+      }
+    },
+    "tradeModal": {
+      "recommendation1": "在经济政策菜单中变更经济体制。",
+      "recommendation2": "将经济集中度评分降至 85 以下。",
+      "recommendation3": "考虑采用更开放的意识形态和贸易法规。",
+      "reason1": "极端经济集中度（评分高于 85）。",
+      "reason2": "封闭的意识形态强化了国家控制。",
+      "reason3": "与国际贸易集团之间的保护主义摩擦。",
+      "customReason": "与 {partner} 的贸易不符合外交及国家监管条件。当前经济体制：{economy}。"
+    },
+    "alliedAid": {
+      "title": " 军事援助请求：{target}",
+      "sender": "{target} 国防部",
+      "allyStrength": "盟友实力",
+      "attackerStrength": "进攻方实力"
+    }
+  },
+  "dynamicEventTranslations": {
+    "disaster": {
+      "message": "{eventName} 袭击了 {country}，波及 {victims} 名民众并造成 {loss} NEO 损失。请立即发放援助并开展撤离工作。",
+      "messageWithScale": "{eventName} 袭击了 {country}，波及 {victims} 名民众并造成 {loss} NEO 损失。{severityNote} 请立即发放援助并开展撤离工作。",
+      "sender": "国家灾害管理局 ({country})",
+      "isolatedScale": "实地分析确认此次为局部小规模灾害。",
+      "catastrophicScale": "实地分析确认此次为灾难性特大灾害。",
+      "categories": {
+        "geological": "地质灾害",
+        "hydrometeorological": "水文气象灾害",
+        "fire": "火灾灾害",
+        "coastal": "海洋与海岸灾害",
+        "environmentalHealth": "环境卫生危机"
+      },
+      "eventNames": {
+        "earthquakeLight": "轻微地震",
+        "earthquakeMajor": "强烈地震",
+        "volcanicEruption": "火山喷发",
+        "tsunami": "海啸",
+        "landslide": "山体滑坡",
+        "majorFlood": "特大洪水",
+        "flashFlood": "山洪暴发",
+        "drought": "长期干旱",
+        "tropicalStorm": "热带风暴",
+        "cyclone": "热带气旋",
+        "tornado": "龙卷风",
+        "hailstorm": "极端冰雹",
+        "forestFire": "森林火灾",
+        "peatFire": "泥炭地火灾",
+        "industrialFire": "工业火灾",
+        "settlementFire": "密集居民区火灾",
+        "coastalErosion": "海岸侵蚀",
+        "waterspout": "海上龙卷风",
+        "seaLevelRise": "海平面上升",
+        "foodPoisoning": "大规模食物中毒",
+        "waterContamination": "洁净水源污染",
+        "airPollution": "极端空气污染",
+        "hazardousWaste": "危险废物危机",
+        "heatwave": "致命热浪",
+        "snowstorm": "暴风雪与极端冻伤",
+        "sinkhole": "突发巨型天坑",
+        "refineryFire": "炼油厂与油库火灾"
+      }
+    },
+    "outbreak": {
+      "title": "{outbreakType}：{eventName}",
+      "titleWithVariant": "{outbreakType}：{eventName} {variant}",
+      "message": "{country} 侦测到 {eventName}。已记录 {infected} 人感染，预计在 {duration} 天内造成 {deaths} 人死亡。请立即采取公共卫生措施。",
+      "messageWithVariant": "{country} 侦测到 {eventName}。已记录 {infected} 人感染，预计在 {duration} 天内造成 {deaths} 人死亡。医疗状态：{variant}。请立即采取公共卫生措施。",
+      "sender": "卫生部与世界卫生组织 ({country})",
+      "epidemic": "疾病疫情",
+      "pandemic": "全球大流行",
+      "localizedCluster": "局部聚集性疫情",
+      "superSpreader": "超级传播毒株变异",
+      "categories": {
+        "infectious": "传染病疫情（流行病）",
+        "animalAndPlant": "动植物疫病（流行病）",
+        "mutations": "基因变异与超级细菌",
+        "pandemic": "全球大流行"
+      },
+      "eventNames": {
+        "dengue": "登革热疫情",
+        "malaria": "疟疾疫情",
+        "cholera": "霍乱疫情",
+        "typhoid": "伤寒疫情",
+        "tuberculosis": "肺结核疫情",
+        "hepatitisA": "甲型肝炎疫情",
+        "measles": "麻疹疫情",
+        "polio": "脊髓灰质炎疫情",
+        "diphtheria": "白喉疫情",
+        "rabies": "狂犬病疫情",
+        "avianFlu": "H5N1 禽流感",
+        "footAndMouth": "口蹄疫 (FMD)",
+        "ricePlanthopper": "稻飞虱虫害",
+        "ganoderma": "灵芝菌病害",
+        "tungro": "水稻东格鲁病毒",
+        "ratInfestation": "大规模鼠患",
+        "bananaWilt": "香蕉细菌性枯萎病",
+        "africanSwineFever": "非洲猪瘟 (ASF)",
+        "superbug": "耐药超级细菌疫情",
+        "candidaAuris": "致命真菌疫情（耳念珠菌）",
+        "autoimmune": "大规模自身免疫疾病",
+        "globalInfluenza": "全球流感大流行",
+        "coronavirusVariant": "变异冠状病毒大流行",
+        "pathogenX": "新型病毒大流行（X 病原体）",
+        "mpox": "猴痘 (Mpox) 大流行",
+        "hivVariant": "新变种 HIV/AIDS 大流行",
+        "zombieVirus": "僵尸病毒（生物实验室泄漏）",
+        "engineeredSpanishFlu": "人工改造西班牙流感变异株",
+        "mysteriousEncephalitis": "神秘脑炎疫情",
+        "congoHemorrhagicFever": "克里米亚-刚果出血热 (CCHF) 疫情",
+        "marburgVariant": "马尔堡病毒新亚型大流行",
+        "redTide": "海洋生物毒素异常（赤潮）"
+      }
+    },
+    "electricity": {
+      "title": "电力危机：{eventName} [{severity}]",
+      "message": "{country} 发生的 {eventName} 造成了 {deficit} MW 的供电缺口，并影响 {areaCount} 个区域约 {duration} 天。",
+      "sender": "国家电力公司 (PLN) - {country}",
+      "ratingImpact": "排名下降 {impact} 点",
+      "severities": {
+        "ringan": "轻度",
+        "sedang": "中度",
+        "berat": "严重",
+        "kritis": "危急"
+      },
+      "eventNames": {
+        "mildShortage": "轻度电力短缺",
+        "substationMaintenance": "变电站维护",
+        "gasShortage": "燃气电厂天然气供应危机",
+        "transmissionFault": "主干输电线路故障",
+        "hydropowerDrought": "严重干旱导致水电减产",
+        "turbineFailure": "燃煤电厂涡轮机损坏",
+        "nationalEnergyCrisis": "国家能源危机",
+        "systemicBlackout": "大规模系统性大停电"
+      },
+      "areas": {
+        "mediumHousing": "中等住宅区",
+        "commercialArea": "商业区",
+        "lightIndustry": "轻工业区",
+        "cityCenterDistrict": "市中心区",
+        "industrialZone": "工业区",
+        "primaryGasPlant": "主力燃气电厂",
+        "manufacturingIndustry": "制造业",
+        "tradeDistrict": "贸易区",
+        "metropolitanArea": "大都市区",
+        "heavyIndustryZone": "重工业区",
+        "dataCenter": "数据中心",
+        "primaryHydroSystem": "主力水电系统",
+        "energyIntensiveIndustry": "高耗能产业",
+        "hospital": "医院",
+        "governmentCenter": "政府中心",
+        "mainCoalPlant": "主力燃煤电厂",
+        "strategicIndustrialZone": "战略工业区",
+        "internationalAirport": "国际机场",
+        "mainPort": "主要港口",
+        "nationalGrid": "全国电力系统",
+        "vitalIndustry": "关键产业",
+        "healthFacilities": "医疗卫生设施",
+        "transportSystem": "交通运输系统",
+        "nationalCommunications": "国家通信系统",
+        "nationwideGrid": "全国范围电网",
+        "interconnectionGrid": "互联电网",
+        "criticalInfrastructure": "关键基础设施",
+        "financialSector": "金融部门",
+        "emergencyServices": "应急服务"
+      }
+    }
+  },
+  "tradeAccess": {
+    "reasons": {
+      "centralizationMonitored": "高度集中；贸易正受到国际社会监管。",
+      "centralizationLimitsImports": "高度集中限制了进口。",
+      "ideologyCentralizes": "现行意识形态提高了集中度。",
+      "religionRestrictsTrade": "基于宗教的政策限制了全球贸易。",
+      "extremeCentralization": "极端集中（评分高于 85）。"
+    }
+  }
+}

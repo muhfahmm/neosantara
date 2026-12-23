@@ -1,0 +1,66 @@
+{
+  "title": "国家宗教与信仰",
+  "tabCountry": "本国宗教",
+  "tabWorld": "世界",
+  "searchPlaceholder": "搜索宗教或国家...",
+  "sortDefault": "默认",
+  "sortAvailableFirst": "可用优先",
+  "sortAZ": "名称 A-Z",
+  "sortZA": "名称 Z-A",
+  "currentReligionBadge": "当前信奉",
+  "scheduledBadge": "已安排变更",
+  "scheduledFinishNotice": "将于 {days} 天后完成 ({date})",
+  "instantCostNotice": "立即切换费用：{cost} NEO",
+  "colCountry": "国家",
+  "colReligion": "主要宗教",
+  "noData": "暂无宗教数据。",
+  "religions": {
+    "islam": "伊斯兰教",
+    "katolik": "天主教",
+    "protestan": "基督新教",
+    "kristen_ortodoks": "东正教",
+    "hindu": "印度教",
+    "buddha": "佛教",
+    "yahudi": "犹太教",
+    "shinto": "神道教",
+    "ateisme": "无神论"
+  },
+  "bonuses": {
+    "islam": "粮食与资源产量：+10%",
+    "katolik": "联合国国家投票影响力：+10",
+    "protestan": "出售价格：+5%，购买价格：-5%",
+    "kristen_ortodoks": "个人所得税收入：+5%",
+    "hindu": "人口增长率：+8%",
+    "buddha": "环境税收入：+10%",
+    "yahudi": "工厂与矿场建造时间：-10%",
+    "shinto": "电力产量：+10%",
+    "ateisme": "科学研究速度：+15%"
+  },
+  "confirmModal": {
+    "titleInfo": "宗教效果",
+    "titleConfirm": "确认变更宗教",
+    "activeEffects": "当前生效的宗教效果",
+    "warningText": "变更国家官方信仰需要 7 天的社会适应期，或支付立即生效费用以完成快速过渡。",
+    "btnGradual": "逐步实施（7 天）",
+    "btnInstant": "立即实施（{cost} NEO）",
+    "btnCancel": "取消"
+  },
+  "fundsModal": {
+    "title": "资金不足！",
+    "desc": "您需要 {cost} NEO 才能立即执行此次变更。",
+    "currentTreasury": "您当前的国库资金：{money} NEO",
+    "btnTakeLoan": "申请贷款",
+    "btnClose": "关闭"
+  },
+  "noSpecificBonus": "无特定加成",
+  "feedback": {
+    "pendingChange": "另一项宗教变更仍在等待完成。请等待其完成后再安排新的变更。",
+    "invalidDate": "宗教变更日期无效。"
+  },
+  "changeMessages": {
+    "instant": "国家宗教已立即变更为{religion}。变更费用：{cost} NEO。",
+    "instantCanceled": "国家宗教已立即变更为{religion}。先前的变更计划已取消。变更费用：{cost} NEO。",
+    "scheduled": "变更为{religion}的宗教变更已安排在 {days} 天后完成。已扣除 {cost} NEO。"
+  },
+  "ariaLabel": "宗教与信仰板块"
+}

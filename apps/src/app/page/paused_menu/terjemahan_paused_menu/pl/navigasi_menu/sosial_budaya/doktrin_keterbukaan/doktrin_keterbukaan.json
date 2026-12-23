@@ -1,0 +1,94 @@
+{
+  "title": "Doktryna Otwartości Państwa",
+  "subtitle": "Zarządzanie swobodami obywatelskimi, kontrolą mediów i informacji oraz granicami geopolitycznymi.",
+  "ariaLabel": "Sekcja doktryny i otwartości",
+  "scoreLabel": "Krajowy Wskaźnik Otwartości",
+  "tabCivil": "Swobody Obywatelskie i Prawa Człowieka",
+  "tabMedia": "Media i Informacja",
+  "tabGlobal": "Granice i Geopolityka",
+  "thresholdLowLabel": "Efekt Restrykcyjnej Polityki (<30%)",
+  "thresholdHighLabel": "Efekt Otwartej Polityki (>70%)",
+  "regimes": {
+    "autarki": {
+      "label": "Państwo Całkowicie Odizolowane (Autarkia)",
+      "badge": "Ekstremalny Izolacjonizm",
+      "desc": "Państwo całkowicie zamyka się przed światem zewnętrznym, wprowadza ścisłą cenzurę prasy i internetu, zakazuje demonstracji oraz narzuca autarkię gospodarczą."
+    },
+    "proteksionis": {
+      "label": "Państwo Protekcjonistyczne i Autorytarne",
+      "badge": "Typ Ograniczony",
+      "desc": "Rząd ogranicza swobodę przemieszczania się obywateli oraz imigrację, ściśle filtruje media publiczne i ogranicza prawo do protestów w imię stabilności władzy."
+    },
+    "moderat": {
+      "label": "Państwo Umiarkowane i Mieszane",
+      "badge": "Typ Umiarkowany",
+      "desc": "Państwo równoważy ochronę swobód obywatelskich, regulacje porządku publicznego oraz otwartość gospodarczą na handel zagraniczny."
+    },
+    "demokratis": {
+      "label": "Państwo Otwarte i Demokratyczne",
+      "badge": "Typ Demokratyczny",
+      "desc": "Gwarancje wolności słowa i prasy są przestrzegane, granice są względnie otwarte, dostęp do internetu jest swobodny, a przejrzystość budżetu publicznego wysoka."
+    },
+    "globalis": {
+      "label": "Państwo Globalistyczne i Wolnorynkowe",
+      "badge": "Hegemon Wolnego Rynku",
+      "desc": "Pełne poszanowanie praw człowieka, całkowita wolność dziennikarstwa i zgromadzeń, uniwersalna polityka bezwizowa oraz wolny rynek bez barier."
+    }
+  },
+  "indicators": {
+    "speechScore": {
+      "title": "Wolność Słowa i Ekspresji",
+      "desc": "Poziom swobody obywateli w wyrażaniu poglądów, krytykowaniu rządu i dyskutowaniu idei politycznych bez groźby sankcji karnych.",
+      "lowNotice": "Wprowadzono ścisłą cenzurę wobec wszelkiej krytyki rządzącego reżimu; groźby prawne wobec dysydentów politycznych.",
+      "highNotice": "Obywatele mogą swobodnie wyrażać poglądy bez cenzury; pełna gwarancja różnorodności opinii publicznej."
+    },
+    "religionScore": {
+      "title": "Wolność Religii i Przekonań",
+      "desc": "Konstytucyjna gwarancja dla każdego obywatela dotycząca wyznawania, praktykowania lub zmiany religii bez dyskryminacji ze strony państwa.",
+      "lowNotice": "Religia jest ściśle kontrolowana przez organy państwowe; nieoficjalne wyznania są nadzorowane lub zakazane.",
+      "highNotice": "Pełna ochrona wolności wyznania i praw mniejszości do praktykowania religii na terenie całego kraju."
+    },
+    "demoScore": {
+      "title": "Prawo do Demonstracji i Protestów",
+      "desc": "Łatwość, z jaką obywatele mogą gromadzić się pokojowo i organizować demonstracje w celu wyrażenia oczekiwań społecznych.",
+      "lowNotice": "Protesty są surowo zakazane i siłowo rozpędzane przez służby bezpieczeństwa; surowe sankcje dla organizatorów.",
+      "highNotice": "Pokojowe demonstracje są chronione prawem bez konieczności uzyskiwania skomplikowanych zezwoleń policyjnych."
+    },
+    "transparencyScore": {
+      "title": "Przejrzystość i Odpowiedzialność Rządu",
+      "desc": "Jawność budżetu państwa, przejrzystość przetargów publicznych oraz łatwy dostęp do danych z postępowań antykorupcyjnych.",
+      "lowNotice": "Budżet wydatków i transakcje publiczne są ściśle utajnione pod klauzulą tajemnicy państwowej.",
+      "highNotice": "Wszystkie audyty finansowe oraz wydatki państwa są publikowane w sposób otwarty dla obywateli."
+    },
+    "mediaScore": {
+      "title": "Wolność Prasy i Mediów Masowych",
+      "desc": "Niezależność prasy drukowanej, telewizji i dziennikarzy w prowadzeniu dziennikarstwa śledczego bez cenzury i ingerencji władz.",
+      "lowNotice": "Wszystkie stacje telewizyjne i agencje informacyjne działają pod nakazem i cenzurą ministerstwa informacji.",
+      "highNotice": "Dziennikarstwo śledcze działa swobodnie i kontroluje każdą politykę publiczną bez nacisków."
+    },
+    "internetScore": {
+      "title": "Otwartość Dostępu do Internetu i Informacji Cyfrowej",
+      "desc": "Poziom otwartości sieci telekomunikacyjnej na światowe portale informacyjne, media społecznościowe i globalny ruch sieciowy.",
+      "lowNotice": "Państwo stosuje krajową zaporę sieciową i zamknięty intranet; dostęp do globalnego internetu jest ściśle filtrowany.",
+      "highNotice": "Swobodny dostęp do internetu bez cenzury zapory sieciowej; przepustowość sieci cyfrowej na światowym poziomie."
+    },
+    "borderScore": {
+      "title": "Otwartość Granic i Polityka Wizowa",
+      "desc": "Krajowa polityka imigracyjna dotycząca przyjazdów turystów zagranicznych, ekspatów, pracowników z zagranicy i uchodźców.",
+      "lowNotice": "Granice są szczelnie zamknięte pod strażą wojsk ochrony pogranicza; uzyskanie wizy zagranicznej jest niemal niemożliwe.",
+      "highNotice": "Ruch bezwizowy dla dziesiątek zaprzyjaźnionych państw w celu przyciągnięcia turystów i inwestorów."
+    },
+    "tradeScore": {
+      "title": "Polityka Celna i Handel Międzynarodowy",
+      "desc": "Poziom otwartości przepisów dotyczących importu i eksportu towarów, ceł przywozowych, taryf ochronnych oraz kontyngentów handlowych.",
+      "lowNotice": "Stosowanie skrajnego protekcjonizmu celnego i restrykcyjnych kontyngentów w celu wymuszenia substytucji importu.",
+      "highNotice": "Zniesienie barier celnych i jak najszersze otwarcie stref wolnego handlu."
+    },
+    "diplomacyScore": {
+      "title": "Zaangażowanie we Współpracę Globalną i Dyplomację",
+      "desc": "Zaangażowanie dyplomatyczne państwa w organizacjach międzynarodowych, traktatach wielostronnych, paktach obronnych i misjach pokojowych ONZ.",
+      "lowNotice": "Sztywna doktryna izolacjonizmu i niezaangażowania; odmowa wiązania się traktatami i konwencjami międzynarodowymi.",
+      "highNotice": "Państwo odgrywa aktywną rolę jako główny motor inicjatyw wielostronnych i światowych misji pokojowych."
+    }
+  }
+}

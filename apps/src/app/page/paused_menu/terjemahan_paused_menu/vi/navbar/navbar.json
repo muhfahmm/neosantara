@@ -1,0 +1,101 @@
+{
+  "menu": "Menu",
+  "profile": "Hồ sơ",
+  "statusBar": {
+    "gems": "ĐÁ QUÝ",
+    "kesejahteraan": "PHÚC LỢI",
+    "peringkat": "XẾP HẠNG",
+    "kepuasan": "HÀI LÒNG",
+    "kasNegara": "NGÂN KHỐ QUỐC GIA",
+    "populasi": "DÂN SỐ",
+    "fpsMonitor": "THEO DÕI FPS"
+  },
+  "fpsDetails": {
+    "title": "Chi tiết Hiệu năng Bản đồ",
+    "copyLog": "Sao chép Nhật ký",
+    "renderTime": "Thời gian Kết xuất",
+    "longTasks": "Tác vụ Dài JavaScript",
+    "cityLabels": "Nhãn Thành phố",
+    "filledPolygons": "Đa giác Đã tô",
+    "zoomScale": "Tỉ lệ Thu phóng",
+    "canvas": "Canvas (Rộng × Cao @ DPR)",
+    "cameraEvents": "Sự kiện Camera",
+    "perSecond": "mỗi giây"
+  },
+  "tooltips": {
+    "gems": "Nhấn để mở Cửa hàng Đá quý",
+    "gemsTitle": "Số dư Đá quý của Người chơi",
+    "gemsDesc": "Nhấn để mua Đá quý tại Cửa hàng Đá quý.",
+    "kesejahteraan": "Nhấn để xem chi tiết phúc lợi",
+    "peringkat": "Nhấn để xem chi tiết xếp hạng",
+    "kepuasan": "Nhấn để xem chi tiết mức độ hài lòng",
+    "kasNegara": "Nhấn để mở Cửa hàng Ngân khố Quốc gia (NEO)",
+    "kasNegaraTitle": "Ngân sách Ngân khố Quốc gia",
+    "kasNegaraDesc": "Nhấn để nạp thêm ngân khố quốc gia tại Cửa hàng NEO.",
+    "populasi": "Nhấn để xem chi tiết dân số",
+    "populationTitle": "Chi tiết Nhân khẩu học",
+    "births": "Sinh",
+    "deaths": "Tử",
+    "netGrowth": "Tăng trưởng Ròng",
+    "fps": "Mở chi tiết theo dõi FPS"
+  },
+  "actions": {
+    "quickSave": "Lưu Nhanh",
+    "restart": "Khởi động lại",
+    "openMenu": "Mở Menu Tạm dừng",
+    "zoom": "Thu phóng"
+  },
+  "navigation": {
+    "gameMenu": "Menu Trò chơi",
+    "mainMenu": "Điều hướng menu chính",
+    "subMenu": "Điều hướng menu phụ",
+    "mainMap": "Mô phỏng Chính",
+    "globalMap": "Bản đồ Toàn cầu",
+    "top": {
+      "groupLabel": "Điều hướng chế độ xem bản đồ",
+      "map": "Bản đồ Chiến thuật",
+      "diplomacy": "Quan hệ Ngoại giao",
+      "focusHome": "Tập trung & Thu phóng về Quốc gia của Bạn"
+    },
+    "main": {
+      "kepuasan": "Mức độ Hài lòng",
+      "populasi": "Dân số",
+      "produksiKonsumsi": "Sản xuất & Tiêu thụ",
+      "ekonomi": "Kinh tế",
+      "pembangunan": "Xây dựng",
+      "pertahanan": "Quốc phòng",
+      "geopolitik": "Địa chính trị",
+      "sosialBudaya": "Xã hội & Văn hóa",
+      "kementerian": "Các Bộ"
+    },
+    "sub": {
+      "kepuasanStatistics": "Thống kê Mức độ Hài lòng",
+      "increaseSatisfaction": "Tăng Mức độ Hài lòng",
+      "populationSummary": "Tóm tắt Dân số",
+      "trade": "Thương mại",
+      "tax": "Thuế",
+      "loans": "Khoản vay",
+      "income": "Thu nhập",
+      "purchasingPower": "Sức mua",
+      "economicSystem": "Hệ thống Kinh tế",
+      "production": "Sản xuất",
+      "publicFacilities": "Công trình Công cộng",
+      "housing": "Nhà ở & Khu dân cư",
+      "nationalGrid": "Lưới điện Quốc gia",
+      "foodIndustry": "Công nghiệp Lương thực",
+      "attackCountry": "Tấn công Quốc gia",
+      "intelligence": "Tình báo",
+      "capturedTerritory": "Lãnh thổ Đã chiếm",
+      "fleet": "Lực lượng & Hạm đội",
+      "icbm": "Tên lửa Đạn đạo Liên lục địa",
+      "un": "Liên Hợp Quốc",
+      "embassy": "Đại sứ quán",
+      "internationalOrganizations": "Tổ chức Quốc tế",
+      "relationLevel": "Mức độ Quan hệ",
+      "religion": "Tôn giáo & Tín ngưỡng",
+      "nationalIdeology": "Ý thức hệ Quốc gia",
+      "opennessDoctrine": "Học thuyết & Độ mở",
+      "ministry": "Các Bộ"
+    }
+  }
+}

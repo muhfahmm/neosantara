@@ -1,0 +1,50 @@
+{
+  "title": "Satisfação Popular",
+  "infoButton": "Informações sobre aumento da satisfação popular",
+  "civilSatisfaction": "Satisfação Civil:",
+  "statisticsTab": "Estatísticas",
+  "increaseTab": "Aumentar Satisfação",
+  "events": {
+    "concert": "Show",
+    "festival": "Festival",
+    "carnival": "Carnaval",
+    "davisCup": "Copa Davis",
+    "rugbyWorldCup": "Copa do Mundo de Rugby",
+    "olympics": "Olimpíadas",
+    "fifaWorldCup": "Copa do Mundo da FIFA",
+    "f1Race": "Corrida de F1"
+  },
+  "finished": "Concluído: {date}",
+  "satisfactionBonus": "+{value}% de Satisfação",
+  "sportsBonus": "+Bônus do Ministério do Esporte ({value}%)",
+  "duration": "Duração: {days} dias",
+  "ongoing": "Em Andamento",
+  "chooseEvent": "Escolher Evento",
+  "feedback": {
+    "success": "O Presidente lançou o programa {title}! O orçamento foi reduzido em -{cost} NEO. O evento dura {duration} dias e será concluído, aumentando a satisfação, em {endDate}."
+  },
+  "info": {
+    "title": "Informações sobre Aumento da Satisfação Popular",
+    "statisticsTitle": "Aba Estatísticas",
+    "statisticsDescription": "Exibe um painel completo das condições atuais de satisfação popular. Inclui gráficos históricos, fatores que influenciam a satisfação (economia, segurança, serviços públicos) e projeções de tendência para os próximos dias.",
+    "statisticsUse": "Ideal para: análise aprofundada antes de tomar decisões estratégicas.",
+    "increaseTitle": "Aba Aumentar Satisfação",
+    "increaseDescription": "Exibe uma lista de eventos e programas públicos que o presidente pode lançar para aumentar a satisfação popular. Cada evento tem seu próprio custo, duração e aumento de satisfação.",
+    "eventCompletion": "Os eventos ocorrem conforme a duração; o aumento de satisfação é aplicado após a conclusão do evento.",
+    "singleEvent": "Apenas um evento pode ficar ativo por vez.",
+    "diplomacyBonus": "Bônus da pesquisa Diplomacia de Eventos podem ampliar significativamente o efeito do evento.",
+    "tip": "Dica: confira primeiro a aba Estatísticas para ver o estado atual da satisfação e depois escolha o evento mais adequado na aba Aumentar Satisfação.",
+    "understood": "Entendi"
+  },
+  "insufficientFunds": {
+    "title": "Fundos Insuficientes",
+    "closeLabel": "Fechar modal de fundos insuficientes",
+    "failed": "{action} falhou!",
+    "description": "O tesouro nacional não possui recursos suficientes para realizar esta ação.",
+    "required": "Fundos necessários:",
+    "available": "Caixa disponível:",
+    "shortage": "Déficit de fundos:",
+    "takeLoan": "Pegar Empréstimo",
+    "sponsor": "Patrocinar {title}"
+  }
+}

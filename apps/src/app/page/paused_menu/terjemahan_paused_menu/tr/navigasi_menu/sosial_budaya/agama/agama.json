@@ -1,0 +1,66 @@
+{
+  "title": "Ülke Dini ve İnançlar",
+  "tabCountry": "Ülke Dini",
+  "tabWorld": "Dünya",
+  "searchPlaceholder": "Din veya ülke ara...",
+  "sortDefault": "Varsayılan",
+  "sortAvailableFirst": "Önce Mevcutlar",
+  "sortAZ": "Ada Göre A-Z",
+  "sortZA": "Ada Göre Z-A",
+  "currentReligionBadge": "Şu An Benimsenen",
+  "scheduledBadge": "Değişiklik Planlandı",
+  "scheduledFinishNotice": "{days} gün içinde tamamlanacak ({date})",
+  "instantCostNotice": "Anında Maliyet: {cost} NEO",
+  "colCountry": "Ülke",
+  "colReligion": "Çoğunluk Dini",
+  "noData": "Din verisi bulunmuyor.",
+  "religions": {
+    "islam": "İslam",
+    "katolik": "Katoliklik",
+    "protestan": "Protestanlık",
+    "kristen_ortodoks": "Ortodoks Hristiyanlık",
+    "hindu": "Hinduizm",
+    "buddha": "Budizm",
+    "yahudi": "Yahudilik",
+    "shinto": "Şinto",
+    "ateisme": "Ateizm"
+  },
+  "bonuses": {
+    "islam": "Gıda ve kaynak miktarı: +%10",
+    "katolik": "BM'deki Ülke Oy Gücü: +10",
+    "protestan": "Satış fiyatları: +%5, Alış fiyatları: -%5",
+    "kristen_ortodoks": "Kişisel Gelir Vergisi Geliri: +%5",
+    "hindu": "Nüfus Artış Hızı: +%8",
+    "buddha": "Çevre Vergisi Geliri: +%10",
+    "yahudi": "Fabrika ve maden inşa süresi: -%10",
+    "shinto": "Elektrik Üretimi: +%10",
+    "ateisme": "Bilimsel Araştırma Hızı: +%15"
+  },
+  "confirmModal": {
+    "titleInfo": "Din Etkileri",
+    "titleConfirm": "Din Değişikliğini Onayla",
+    "activeEffects": "Şu anda aktif olan din etkileri",
+    "warningText": "Ülkenin resmi inancını değiştirmek 7 günlük bir toplumsal uyum süreci veya hızlı geçiş için anında ödeme gerektirir.",
+    "btnGradual": "Aşamalı Uygula (7 Gün)",
+    "btnInstant": "Anında Uygula ({cost} NEO)",
+    "btnCancel": "İptal"
+  },
+  "fundsModal": {
+    "title": "Yetersiz Bakiye!",
+    "desc": "Bu değişikliği anında gerçekleştirmek için {cost} NEO gereklidir.",
+    "currentTreasury": "Mevcut ulusal hazineniz: {money} NEO",
+    "btnTakeLoan": "Kredi Çek",
+    "btnClose": "Kapat"
+  },
+  "noSpecificBonus": "Özel bonus yok",
+  "feedback": {
+    "pendingChange": "Başka bir din değişikliği hâlâ tamamlanmayı bekliyor. Yeni bir değişiklik planlamadan önce bitmesini bekleyin.",
+    "invalidDate": "Din değişikliği tarihi geçersiz."
+  },
+  "changeMessages": {
+    "instant": "Ülke dini doğrudan {religion} olarak değiştirildi. Değişiklik maliyeti {cost} NEO.",
+    "instantCanceled": "Ülke dini doğrudan {religion} olarak değiştirildi. Önceki planlanan değişiklik iptal edildi. Değişiklik maliyeti {cost} NEO.",
+    "scheduled": "{religion} dinine geçiş {days} gün sonrası için planlandı. {cost} NEO kesildi."
+  },
+  "ariaLabel": "Din ve inançlar bölümü"
+}

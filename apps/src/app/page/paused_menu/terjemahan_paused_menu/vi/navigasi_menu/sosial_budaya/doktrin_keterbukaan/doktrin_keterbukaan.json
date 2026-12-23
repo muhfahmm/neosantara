@@ -1,0 +1,94 @@
+{
+  "title": "Học thuyết Mở cửa Quốc gia",
+  "subtitle": "Thiết lập quyền tự do dân sự, kiểm soát truyền thông & thông tin, và biên giới địa chính trị.",
+  "ariaLabel": "Mục học thuyết và mức độ mở cửa",
+  "scoreLabel": "Điểm Mở cửa Quốc gia",
+  "tabCivil": "Tự do Dân sự & Nhân quyền",
+  "tabMedia": "Truyền thông & Thông tin",
+  "tabGlobal": "Biên giới & Địa chính trị",
+  "thresholdLowLabel": "Tác động Chính sách Siết chặt (<30%)",
+  "thresholdHighLabel": "Tác động Chính sách Cởi mở (>70%)",
+  "regimes": {
+    "autarki": {
+      "label": "Quốc gia Biệt lập Hoàn toàn (Tự cấp Tự túc)",
+      "badge": "Biệt lập Cực đoan",
+      "desc": "Quốc gia đóng cửa hoàn toàn với thế giới bên ngoài, áp đặt kiểm duyệt báo chí và internet nghiêm ngặt, cấm biểu tình và thực thi kinh tế tự cấp tự túc."
+    },
+    "proteksionis": {
+      "label": "Quốc gia Bảo hộ & Độc đoán",
+      "badge": "Mô hình Hạn chế",
+      "desc": "Chính phủ hạn chế việc đi lại của công dân và nhập cư, kiểm lọc chặt chẽ các kênh truyền thông đại chúng, đồng thời giới hạn quyền biểu tình để giữ ổn định quyền lực."
+    },
+    "moderat": {
+      "label": "Quốc gia Ôn hòa & Hỗn hợp",
+      "badge": "Mô hình Ôn hòa",
+      "desc": "Quốc gia cân bằng giữa việc bảo vệ quyền tự do dân sự, quy định trật tự xã hội và mở cửa thương mại kinh tế đối ngoại."
+    },
+    "demokratis": {
+      "label": "Quốc gia Cởi mở & Dân chủ",
+      "badge": "Mô hình Dân chủ",
+      "desc": "Quyền tự do ngôn luận và báo chí được bảo đảm, biên giới tương đối cởi mở, truy cập internet tự do và minh bạch ngân sách công ở mức cao."
+    },
+    "globalis": {
+      "label": "Quốc gia Toàn cầu hóa & Thị trường Tự do",
+      "badge": "Bá chủ Thị trường Tự do",
+      "desc": "Thực thi đầy đủ nhân quyền, tự do báo chí và biểu tình hoàn toàn, chính sách miễn thị thực phổ quát và thị trường tự do không rào cản."
+    }
+  },
+  "indicators": {
+    "speechScore": {
+      "title": "Tự do Ngôn luận & Biểu đạt",
+      "desc": "Mức độ tự do của công dân trong việc bày tỏ ý kiến, chỉ trích chính phủ và thảo luận tư tưởng chính trị mà không bị đe dọa truy tố hình sự.",
+      "lowNotice": "Áp dụng kiểm duyệt gắt gao đối với mọi chỉ trích chế độ cầm quyền; đe dọa pháp lý với người bất đồng chính kiến.",
+      "highNotice": "Công dân tự do biểu đạt không giới hạn kiểm duyệt; bảo đảm toàn diện cho sự đa dạng của dư luận."
+    },
+    "religionScore": {
+      "title": "Tự do Tôn giáo & Tín ngưỡng",
+      "desc": "Bảo đảm hiến định cho mọi công dân được theo, hành lễ hoặc thay đổi tín ngưỡng mà không bị nhà nước phân biệt đối xử.",
+      "lowNotice": "Tôn giáo bị cơ quan nhà nước kiểm soát chặt chẽ; các giáo phái không chính thức bị giám sát hoặc cấm hoạt động.",
+      "highNotice": "Bảo vệ toàn diện quyền tự do tôn giáo và quyền hành lễ của các nhóm thiểu số trên khắp cả nước."
+    },
+    "demoScore": {
+      "title": "Quyền Biểu tình & Tuần hành",
+      "desc": "Mức độ thuận lợi để công dân tụ tập ôn hòa và tổ chức biểu tình nhằm lên tiếng về nguyện vọng công chúng.",
+      "lowNotice": "Biểu tình bị nghiêm cấm và bị lực lượng an ninh giải tán bằng vũ lực; xử phạt nghiêm khắc người khởi xướng.",
+      "highNotice": "Biểu tình ôn hòa được pháp luật bảo vệ mà không cần thủ tục xin phép rườm rà từ cơ quan cảnh sát."
+    },
+    "transparencyScore": {
+      "title": "Minh bạch & Trách nhiệm Giải trình của Chính phủ",
+      "desc": "Tính công khai của ngân sách nhà nước, minh bạch đấu thầu mua sắm công và khả năng tiếp cận dữ liệu điều tra tham nhũng.",
+      "lowNotice": "Ngân sách chi tiêu và các giao dịch công bị giữ bí mật tuyệt đối dưới danh nghĩa bí mật quốc gia.",
+      "highNotice": "Toàn bộ kiểm toán tài chính và chi tiêu nhà nước được công bố công khai cho người dân."
+    },
+    "mediaScore": {
+      "title": "Tự do Báo chí & Truyền thông Đại chúng",
+      "desc": "Tính độc lập của báo in, truyền hình và nhà báo trong việc thực hiện phóng sự điều tra mà không bị kiểm duyệt hay can thiệp của chính quyền.",
+      "lowNotice": "Tất cả đài truyền hình và hãng thông tấn hoạt động dưới sự chỉ đạo và kiểm duyệt của Bộ Thông tin.",
+      "highNotice": "Báo chí điều tra hoạt động tự do và giám sát mọi chính sách công mà không có sự can thiệp."
+    },
+    "internetScore": {
+      "title": "Mở cửa Truy cập Internet & Thông tin Số",
+      "desc": "Mức độ thông thoáng của mạng viễn thông internet đối với các cổng tin tức thế giới, mạng xã hội và lưu lượng web toàn cầu.",
+      "lowNotice": "Quốc gia áp dụng tường lửa quốc gia và mạng nội bộ khép kín; truy cập web toàn cầu bị lọc nghiêm ngặt.",
+      "highNotice": "Truy cập internet tự do không tường lửa kiểm duyệt; tốc độ mạng số đạt chuẩn toàn cầu."
+    },
+    "borderScore": {
+      "title": "Mở cửa Biên giới & Chính sách Thị thực",
+      "desc": "Chính sách nhập cư quốc gia đối với du khách quốc tế, chuyên gia nước ngoài, lao động nước ngoài và người tị nạn.",
+      "lowNotice": "Biên giới đóng chặt với lực lượng quân đội canh phòng biên giới; thị thực nước ngoài gần như không thể được phê duyệt.",
+      "highNotice": "Áp dụng miễn thị thực nhập cảnh cho hàng chục quốc gia hữu nghị nhằm thu hút du khách và nhà đầu tư."
+    },
+    "tradeScore": {
+      "title": "Chính sách Thuế quan & Thương mại Quốc tế",
+      "desc": "Mức độ thông thoáng của quy định xuất nhập khẩu hàng hóa, thuế nhập khẩu, thuế bảo hộ công nghiệp và hạn ngạch thương mại.",
+      "lowNotice": "Áp dụng chủ nghĩa bảo hộ thuế quan cực đoan và hạn ngạch siết chặt nhằm ép buộc thay thế hàng nhập khẩu.",
+      "highNotice": "Xóa bỏ rào cản thuế quan thương mại và mở rộng khu vực thương mại tự do tối đa."
+    },
+    "diplomacyScore": {
+      "title": "Tham gia Hợp tác Toàn cầu & Ngoại giao",
+      "desc": "Cam kết ngoại giao của quốc gia trong các tổ chức quốc tế, hiệp ước đa phương, hiệp ước phòng thủ và sứ mệnh gìn giữ hòa bình Liên Hợp Quốc.",
+      "lowNotice": "Học thuyết biệt lập không liên kết cứng nhắc; từ chối ràng buộc vào các hiệp ước và công ước quốc tế.",
+      "highNotice": "Quốc gia đóng vai trò tích cực làm đầu tàu cho các sáng kiến đa phương và sứ mệnh hòa bình thế giới."
+    }
+  }
+}

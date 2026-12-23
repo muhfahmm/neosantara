@@ -1,0 +1,15 @@
+{
+    "source": "来源",
+    "ongoingCount": "{count} 项活动进行中",
+    "subtitle": "外交与防务活动",
+    "activeSince": "开始时间",
+    "eta": "预计到达",
+    "target": "目标",
+    "intercept": "拦截 / 取消",
+    "title": "活动追踪",
+    "empty": "当前没有正在进行的活动。",
+    "actions": {
+        "open": "打开活动追踪",
+        "close": "关闭活动追踪"
+    }
+}

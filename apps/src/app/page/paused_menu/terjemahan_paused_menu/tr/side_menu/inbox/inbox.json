@@ -1,0 +1,1691 @@
+{
+  "notificationMessages": {
+    "securityCouncilElection": {
+      "sender": "Birleşmiş Milletler Genel Kurul Sekreterliği",
+      "nominationTitle": "BM GÜVENLİK KONSEYİ GEÇİCİ ÜYE ADAYLIĞI AÇILDI",
+      "nominationMessage": "{year} yılı için Birleşmiş Milletler Güvenlik Konseyinin 10 geçici üyesinden 5'ini seçmek üzere adaylıklar açıldı. Adaylık süreci 1–14 Haziran tarihleri arasında New York'taki BM Genel Merkezinde gerçekleştirilmektedir.",
+      "campaignTitle": "BM GÜVENLİK KONSEYİ SEÇİM KAMPANYASI BAŞLADI",
+      "campaignMessage": "{year} seçimleri için adayların diplomatik kampanyaları 15–24 Haziran tarihleri arasında yürütülmektedir. Oylama 25 Haziran'da başlayacaktır.",
+      "votingTitle": "BM GÜVENLİK KONSEYİ GEÇİCİ ÜYE OYLAMASI BAŞLADI",
+      "votingMessage": "BM Genel Kurulu, {year} yılı için Güvenlik Konseyinin 5 geçici üyesini seçmeye başladı. Oylama 25–29 Haziran tarihleri arasında yapılmaktadır.",
+      "resultsTitle": "BM GÜVENLİK KONSEYİ GEÇİCİ ÜYE SEÇİM SONUÇLARI",
+      "resultsMessage": "{year} yılı BM Güvenlik Konseyi seçim sonuçları: {winners}. Seçilen üyeler 1 Ocak {startYear} ile 31 Aralık {endYear} tarihleri arasında görev yapacaktır.",
+      "noResults": "sonuçlar henüz mevcut değil"
+    },
+    "ratings": {
+      "satisfaction": "Sayın Cumhurbaşkanı! Halk memnuniyeti endeksi {value}/100 düzeyine geriledi. Çeşitli illerde hoşnutsuzluk yayılmaya başlıyor. 10'un altına düşmesine izin verilirse büyük çaplı protesto dalgaları kaçınılmaz olacak ve devlet istikrarı tehlikeye girecektir! Lütfen derhâl bir kültür festivali düzenleyin veya temel ihtiyaç mallarındaki vergi oranlarını düşürün.",
+      "ranking": "Sayın Cumhurbaşkanı, halkın güven düzeyi (Sıralamanız) {value}/100 düzeyine düştü. Parlamento bu olumsuz eğilimi fark etmeye başladı ve muhalefet arasında görevden alma söylentileri duyuluyor. Sıralama 10'un altına düşerse görevden alınma tehlikesiyle karşı karşıya kalırsınız! Lütfen halkın taleplerini hızla karşılayın, fiyatları dengeleyin ve refahlarını koruyun.",
+      "welfare": "Sayın Cumhurbaşkanı, Halk Refahı Endeksi {value}/100 düzeyine geriledi. Eğitim, sağlık hizmetleri ve kamu altyapısı gibi temel imkânların yetersizliği yaşam kalitesinde kitlesel bir düşüşü tetiklemeye başladı. 10'un altına inerse ülkeyi ağır bir insani kriz saracaktır! Derhâl okul, hastane, kamusal alan inşa edin veya doğrudan nakit yardımı programı dağıtın."
+    },
+    "rebellion": "Sayın Cumhurbaşkanı! {country} ülkesinde radikal gösteri dalgaları ve silahlı ayrılıkçı hareketler patlak verdi. İsyancı gruplar merkezî hükûmetten siyasi statü değişikliği talep ediyor!",
+    "alliedAidRequest": "{target}, {attacker} askerî güçleri tarafından ani bir saldırıya uğradı. Ortak Savunma İttifakı Antlaşması uyarınca müttefikimiz, toprak egemenliğini savunmak için askerî yardım talep etmektedir.",
+    "diserang": {
+      "threat": "Sayın Komutan! Komşu ülke {enemy}, sınır bölgesi yakınlarında zırhlı tümenler seferber ederken tespit edildi. Henüz ateş açılmadı ancak bu açık bir provokasyon niteliğindedir.",
+      "borderAttack": "ASKERÎ UYARI! {enemy} askerî birlikleri ana sınır karakollarımıza saldırdı! Cephe hattında çatışma ve topçu ateşi sürüyor.",
+      "warDeclaration": "BÜYÜK ÇATIŞMA! {enemy} hükûmeti ülkemize karşı resmen tam Savaş İlanı yayımladı! Muharip filoları hızla ilerliyor.",
+      "invasion": "BÜYÜK ÇAPLI ASKERÎ İSTİLA! {enemy} müşterek kuvvetleri, il topraklarımızı ele geçirip ilhak etmek için kara ve hava istilası başlattı!",
+      "invasionWithoutTerritories": "BÜYÜK ÇAPLI ASKERÎ İSTİLA! {enemy} müşterek kuvvetleri, ulusal savunmamızı yarmak için kara ve hava istilası başlattı. Şu anda el konulabilecek ilhak edilmiş bölgemiz bulunmuyor."
+    },
+    "icbm": {
+      "incomingAlert": "EN ÜST DÜZEY ACİL DURUM UYARISI! Savunma radarları, {launcher} ülkesinden doğrudan {target} yönüne fırlatılan nükleer savaş başlıklı bir Kıtalararası Balistik Füze (ICBM) tespit etti! Çarpışma süresinin dakikalar içinde olduğu tahmin ediliyor!",
+      "programStarted": "Sayın Cumhurbaşkanı! Ulusal Nükleer Program İnşası Gizli Projesi ({country}) {startDate} tarihinde resmen başlatıldı. Uranyum zenginleştirme tesisleri, araştırma reaktörleri ve stratejik destek tesisleri inşa ediliyor. Tahminî tamamlanma tarihi: {endDate}.",
+      "programCompleted": "STRATEJİK DEVLET HABERİ! Ulusal Nükleer Program Tesislerinin inşası tamamen tamamlandı! {country} artık resmen Nükleer Güce Sahip Devlet statüsüne ulaştı. ICBM Füze Silahı montajı ve Nükleer Savaş Operasyonlarına erişim tamamen açıldı!",
+      "testReport": "KÜRESEL İSTİHBARAT RAPORU: {tester} ülkesi az önce {target} yönüne nükleer savaş başlıklı bir kıtalararası balistik füze (ICBM) deneme fırlatması gerçekleştirdi. Sismik sensörler ve keşif uyduları test bölgesinde yüksek şiddette patlama sarsıntıları kaydetti!"
+    },
+    "resolution": {
+      "cardTitle": "BM Kararı: {resolutionType} {proposer}",
+      "worldWarBan": "BM Diplomasi Haberi! {proposer} ülkesi tüm dünya için {duration} süreli \"Savaş Yasağı\" önergesini resmen sundu. Önerge kapsamı: Seçilen süre boyunca belirlenen ülkelere saldırmak yasaktır. BM Genel Kurul oylaması yakında yapılacaktır!",
+      "worldProductionBan": "BM Diplomasi Haberi! {proposer} ülkesi tüm dünya için {duration} süreli \"Üretim Yasağı\" önergesini resmen sundu. Önerge kapsamı: Seçilen süre boyunca {product} üretimi durdurulur. BM Genel Kurul oylaması yakında yapılacaktır!",
+      "targeted": {
+        "arms_embargo": "BM Diplomasi Haberi! {proposer} ülkesi, kötü ikili ilişkilerdeki gerilim nedeniyle (Puan: {score}/100) {target} ülkesini hedef alan {duration} süreli \"Silah Satışı Ambargosu\" önergesini resmen sundu. Önerge kapsamı: Seçilen süre boyunca silah ticareti yasaklanır. BM Genel Kurul oylaması yakında yapılacaktır!",
+        "economic_embargo": "BM Diplomasi Haberi! {proposer} ülkesi, kötü ikili ilişkilerdeki gerilim nedeniyle (Puan: {score}/100) {target} ülkesini hedef alan {duration} süreli \"Ekonomik Ambargo\" önergesini resmen sundu. Önerge kapsamı: Seçilen süre boyunca fabrika ve maden üretimi ile devlet geliri %60 düşer. BM Genel Kurul oylaması yakında yapılacaktır!",
+        "military_invasion": "BM Diplomasi Haberi! {proposer} ülkesi, kötü ikili ilişkilerdeki gerilim nedeniyle (Puan: {score}/100) {target} ülkesini hedef alan {duration} süreli \"İstila Kararı\" önergesini resmen sundu. Önerge kapsamı: Karar, ülkenin diğer devletlerin kınaması olmadan istila edilmesine imkân tanır. BM Genel Kurul oylaması yakında yapılacaktır!",
+        "production_ban": "BM Diplomasi Haberi! {proposer} ülkesi, kötü ikili ilişkilerdeki gerilim nedeniyle (Puan: {score}/100) {target} ülkesini hedef alan {duration} süreli \"Üretim Yasağı\" önergesini resmen sundu. Önerge kapsamı: Seçilen süre boyunca {product} üretimi durdurulur. BM Genel Kurul oylaması yakında yapılacaktır!"
+      }
+    }
+  },
+  "title": "Gelen Kutusu ve Bildirimler",
+  "menuButtonLabel": "Gelen kutusu — mesajlar ve bildirimler",
+  "empty": "Mesaj Yok",
+  "tabAll": "Tümü",
+  "tabUnread": "Okunmamış",
+  "tabImportant": "Önemli",
+  "markRead": "Okundu İşaretle",
+  "deleteAll": "Tümünü Sil",
+  "messageStatus": "{total} Mesaj ({unread} Okunmamış)",
+  "clearAll": "Tüm Mesajları Sil",
+  "selectToView": "Ayrıntıları görmek için soldan bir mesaj seçin.",
+  "senderLabel": "Gönderen",
+  "timeLabel": "Zaman",
+  "government": "Hükûmet",
+  "types": {
+    "kepuasan": "Halk Memnuniyeti",
+    "peringkat": "Sıralama ve Güvenlik",
+    "kesejahteraan": "Refah",
+    "spionase": "İstihbarat ve Casusluk Operasyonları",
+    "sabotase": "Tesis Sabotajı",
+    "diserang": "Askerî Saldırı",
+    "pemberontakan": "Ayrılıkçı İsyan",
+    "icbm": "Balistik Füze Fırlatma",
+    "perdagangan": "İkili Ticaret",
+    "geopolitik": "Jeopolitik ve Diplomasi",
+    "bencana": "Afet ve Acil Durum",
+    "ekonomi": "Ekonomi ve Para Politikası",
+    "kebutuhan_pokok": "Vatandaşların Temel İhtiyaçları"
+  },
+  "offerMessages": {
+    "embassy": "Saygılarımızla, Cumhurbaşkanı {user}. {partner} hükûmeti, diplomatik ilişkileri ve ikili iş birliğini güçlendirmek amacıyla başkentinizde büyükelçilik kurmak için resmî başvuruda bulunmaktadır. Bu başvuruyu kabul ediyor musunuz?",
+    "embassySender": "{partner} Dışişleri Bakanlığı",
+    "defenseAlliance": "Cumhurbaşkanı {user}, {partner} hükûmeti ortak savunma ittifakı anlaşması önermektedir. Her iki ülke de yabancı bir istila veya saldırı durumunda askerî destek sağlamayı ve stratejik istihbarat paylaşmayı taahhüt eder. Bu anlaşmayı onaylamaya hazır mısınız?",
+    "defenseAllianceSender": "{partner} Güvenlik ve Savunma Konseyi",
+    "researchContract": "Cumhurbaşkanı {user}, {partner} Ulusal Araştırma Konsorsiyumu ortak bir araştırma ve geliştirme sözleşmesi sunmaktadır. Her iki ülke bilgi paylaşımında bulunacak ve stratejik teknoloji alanlarında araştırmaları %25 hızlandıracaktır. Bu sözleşmeyi kabul ediyor musunuz?",
+    "researchContractSender": "{partner} Araştırma, Teknoloji ve Bilim Bakanlığı",
+    "tradeRelation": "Cumhurbaşkanı {user}, {partner} hükûmeti stratejik ortaklığı genişletmeyi ve ikili ticaret hatlarını açmayı amaçlamaktadır. Bu anlaşma ayrıcalıklı ihracat-ithalat emtia erişimi ve özel tarife teşvikleri sağlamaktadır. Anlaşmayı onaylıyor musunuz?",
+    "tradeRelationSender": "{partner} Dışişleri ve Ticaret Bakanlığı"
+  },
+  "ratingWarning": {
+    "title": "Erken Uyarı: Halk Memnuniyeti Düşüyor!",
+    "sender": "İçişleri Bakanlığı",
+    "launchFestival": "Sosyal Festival Başlat",
+    "increaseSatisfaction": "Memnuniyeti Artır",
+    "rankingTitle": "Erken Uyarı: Kamu Güveni Azalıyor!",
+    "rankingSender": "Cumhurbaşkanlığı Genel Sekreteri",
+    "welfareTitle": "Erken Uyarı: Halk Refahı Krizi!",
+    "welfareSender": "İnsani Kalkınma ve Kültür Koordinasyon Bakanlığı",
+    "demonstratorsDispersed": "Kalabalık Dağıtıldı",
+    "disperseDemonstration": "Kalabalığı Dağıt"
+  },
+  "actions": {
+    "accept": "Kabul Et",
+    "reject": "Reddet",
+    "confirm": "Onayla",
+    "review": "İncele",
+    "crackdown": "Sert Müdahale Et",
+    "dismiss": "Bildirimi Kapat"
+  },
+  "toastTitle": "Yeni Mesaj Geldi",
+  "openInbox": "Gelen Kutusunu Aç ({count})",
+  "defaultSender": "Hükûmet",
+  "fallbacks": {
+    "partner": "Ortak",
+    "target": "Hedef",
+    "region": "Bölge",
+    "disaster": "Afet",
+    "epidemic": "Salgın"
+  },
+  "nonAggressionOfferTitle": "Saldırmazlık Paktı Teklifi: {partner}",
+  "nonAggressionRecipient": "Cumhurbaşkanı",
+  "nonAggressionSender": "{partner} Dışişleri ve Diplomasi Bakanlığı",
+  "nonAggressionMessage": "{partner} hükûmeti resmen ikili bir Saldırmazlık Paktı önermektedir. Her iki ülke barışı korumayı, askerî saldırıda bulunmamayı ve sınır istikrarını gözetmeyi taahhüt eder. Bu anlaşmayı imzalamaya hazır mısınız?",
+  "diplomacyPeaceBadge": "Diplomasi ve Barış",
+  "senderPrefix": "Gönderen: {sender} | Tarih: {date}",
+  "economicChangeLabels": {
+    "taxIncrease": "Vergi Arttı",
+    "taxDecrease": "Vergi Düştü",
+    "priceIncrease": "Fiyat Arttı",
+    "priceDecrease": "Fiyat Düştü",
+    "taxLabel": "Vergi Türü",
+    "commodityLabel": "Emtia",
+    "changeLabel": "Değişim"
+  },
+  "relation": "İlişki Puanı",
+  "rejectPact": "Paktı Reddet",
+  "acceptPact": "Saldırmazlık Paktını Onayla",
+  "pactRejected": "{partner} İLE SALDIRMAZLIK PAKTI REDDEDİLDİ",
+  "pactAccepted": "{partner} İLE SALDIRMAZLIK PAKTI RESMEN YÜRÜRLÜĞE GİRDİ",
+  "pbbSecurityCouncilTitle": "BM GÜVENLİK KONSEYİ: {proposer} → {target}",
+  "pbbSecurityCouncilSender": "BM Güvenlik Konseyi",
+  "pbbSecurityCouncilEmergency": "BM GÜVENLİK KONSEYİ ACİL DURUMU! {proposer} ülkesi, son derece kötü diplomatik ilişkiler nedeniyle (Puan: {score}/100) {target} ülkesine karşı {duration} süreli \"{actionTitle}\" Kritik Operasyonu taslağını resmen sundu. Bu eylem: {actionDesc}. Güvenlik Konseyi oylaması yakında yapılacaktır!",
+  "pbbActions": {
+    "military": {
+      "title": "Askerî İstila",
+      "desc": "Tüm ülkelerin birleşik orduları seçilen ülkeye saldırır."
+    },
+    "economic": {
+      "title": "Ekonomik Abluka",
+      "desc": "Seçilen süre boyunca fabrika ve maden üretimi %50 azalır."
+    },
+    "naval": {
+      "title": "Deniz Ablukası",
+      "desc": "Seçilen süre boyunca fabrika ve maden üretimi %25 azalır."
+    },
+    "full": {
+      "title": "Tam Abluka",
+      "desc": "Seçilen süre boyunca bu ülke hiçbir sözleşme imzalayamaz veya ticaret yapamaz."
+    },
+    "treasure": {
+      "title": "Lojistik Yardım",
+      "desc": "Seçilen ülkeye kaynak ve lojistik desteği sağlar."
+    }
+  },
+  "items": {
+    "emas": "Altın",
+    "uranium": "Uranyum",
+    "batu_bara": "Kömür",
+    "minyak_bumi": "Petrol",
+    "gas_alam": "Doğal Gaz",
+    "garam": "Tuz",
+    "litium": "Lityum",
+    "logam_tanah_jarang": "Nadir Toprak Elementleri",
+    "bijih_besi": "Demir Cevheri",
+    "pabrik_semikonduktor": "Yarı İletken",
+    "pabrik_mesin": "Sanayi Makineleri",
+    "pabrik_besi": "Çelik ve Demir",
+    "semen_beton": "Çimento ve Beton",
+    "kayu": "İşlenmiş Ahşap",
+    "ayam_unggas": "Kümes Hayvanı",
+    "sapi_perah": "Süt Sığırı",
+    "sapi_potong": "Et Sığırı",
+    "domba_kambing": "Koyun ve Keçi",
+    "padi": "Çeltik",
+    "gandum": "Buğday",
+    "jagung": "Mısır",
+    "sayur": "Sebze",
+    "umbi": "Yumru Bitkiler",
+    "kedelai": "Soya Fasulyesi",
+    "kelapa_sawit": "Palmiye Yağı",
+    "kopi": "Kahve",
+    "teh": "Çay",
+    "kakao": "Kakao",
+    "tebu": "Şeker Kamışı",
+    "karet": "Kauçuk",
+    "udang": "Karides",
+    "mutiara": "İnci",
+    "ikan": "Deniz Balığı",
+    "air_mineral": "Maden Suyu",
+    "gula": "Toz Şeker",
+    "roti": "İşlenmiş Ekmek",
+    "pengolahan_daging": "İşlenmiş Et",
+    "mie_instan": "Hazır Erişte",
+    "minyak_goreng": "Yemeklik Yağ",
+    "susu": "Taze Süt",
+    "beras": "Pirinç"
+  },
+  "listTitles": {
+    "tradeJual": "Pazar Talebi: {partner}, {product} Satın Almak İstiyor",
+    "tradeBeli": "Ticaret Teklifi: {partner} Ülkesinden {product} Satın Al",
+    "tradeRelation": "İkili Ticaret İlişkisi Anlaşması Teklifi: {partner}",
+    "spionase": "Casusluk Raporu: {partner}",
+    "sabotase": "Altyapı Sabotajı: {partner}",
+    "diserang": "Topraklara Askerî Saldırı!",
+    "pemberontakan": "{country} Ülkesinde Silahlı İsyan",
+    "icbm": "Kıtalararası ICBM Fırlatma Uyarısı!",
+    "embassy": "Büyükelçilik: {partner} ile İlişkiler",
+    "defenseAlliance": "Savunma İttifakı Paktı: {partner}",
+    "researchContract": "Araştırma Sözleşmesi Teklifi: {partner}",
+    "hubunganPanas": "Diplomatik Gerilim Yükseliyor: {partner}",
+    "resolusiPBB": "BM Kararı: {title}",
+    "keamananPBB": "BM Güvenlik Konseyi: {proposer} → {target}",
+    "bencana": "Doğal Afet: {province} Bölgesinde {name}",
+    "wabah": "Hastalık Salgını: {province} Bölgesinde {name}",
+    "listrik": "Enerji Krizi: Elektrik Açığı",
+    "hunian": "Konut Krizi: Barınma Açığı",
+    "pangan": "Ulusal Gıda Güvenliği Krizi",
+    "tempatUmum": "Kamu Tesisleri ve Kamusal Alan Açığı",
+    "populasi": "Demografi ve Nüfus Krizi",
+    "pajak": "Ulusal Vergi Oranı Değişikliği",
+    "harga": "Temel Emtia Fiyat Düzenlemesi",
+    "subsidi": "Devlet Sübvansiyon Politikası Değişikliği",
+    "sistemEkonomi": "Ekonomik Sistem Reformu",
+    "demo": "Vatandaş Gösterisi ve Protesto Eylemi",
+    "ideologi": "Devlet İdeolojisi Değişikliği",
+    "agama": "Resmî Din Politikası Belirlenmesi",
+    "doktrin": "Devlet Açıklık Doktrini Değişikliği",
+    "penelitian": "Teknoloji Araştırması İlerlemesi",
+    "kabinet": "Kabine Yapısı Değişikliği",
+    "keamanan": "Ulusal Güvenlik Durum Raporu",
+    "bantuanSekutu": "Müttefiklerden Askerî Yardım",
+    "organisasi": "Uluslararası Örgüt Üyeliği",
+    "kepuasan": "Halk Memnuniyeti Düzeyi",
+    "peringkat": "Küresel Etki Sıralaması",
+    "kesejahteraan": "Toplum Refahı Endeksi"
+  },
+  "trade": {
+    "defaultPartner": "Ortak",
+    "unit": "Birim",
+    "jualTitle": "PAZAR TALEBİ: {partner}, {product} SATIN ALMAK İSTİYOR",
+    "jualBadge": "Yabancı Ortak",
+    "jualSender": "{partner} Ekonomi Heyeti",
+    "jualMessage": "Sayın Cumhurbaşkanı! Ortak ülkemiz {partner}, {product} emtiasında açık yaşamakta ve bizden ithal etmek istemektedir. Birim başına {price} NEO fiyatla {quantity} birim {product} alım sözleşmesi teklif ediyorlar (Toplam ihracat değeri: {total} NEO). Bu, devlet hazinesinin döviz gelirini artırmak için altın bir fırsattır!",
+    "exportQty": "İHRACAT MİKTARI",
+    "offerPrice": "TEKLİF FİYATI",
+    "totalRevenue": "TOPLAM GELİR",
+    "beliTitle": "TİCARET TEKLİFİ: {partner} ÜLKESİNDEN {product} SATIN AL",
+    "beliBadge": "Yabancı Ortak",
+    "beliSender": "{partner} Ticaret Bakanlığı",
+    "beliMessage": "Saygılarımızla Sayın Cumhurbaşkanı. Ticaret ortağımız {partner}, bize özel bir ihracat teklifi sunmaktadır. Birim başına {price} NEO rekabetçi fiyatla {quantity} birim {product} satmayı teklif ediyorlar (Toplam: {total} NEO). Bu teklif ulusal sanayi ihtiyaçlarımız için son derece avantajlıdır. Bu satın alma işlemini onaylıyor musunuz?",
+    "buyQty": "MİKTAR",
+    "unitPrice": "BİRİM FİYAT",
+    "totalCost": "TOPLAM MALİYET",
+    "reject": "REDDET",
+    "acceptSell": "ONAYLA VE SAT",
+    "acceptBuy": "ONAYLA VE SATIN AL",
+    "tradeRelationTitle": "İKİLİ TİCARET İLİŞKİSİ ANLAŞMASI TEKLİFİ",
+    "tradeRelationBadge": "Ticaret İlişkisi",
+    "tradeRelationSuccess": "{partner} İLE TİCARET ANLAŞMASI RESMİLEŞTİRİLDİ",
+    "signPact": "ANLAŞMAYI İMZALA"
+  },
+  "defense": {
+    "sabotaseTitle": "ALTYAPI SABOTAJI: {partner}",
+    "sabotaseBadge": "Sabotaj Operasyonu",
+    "sabotaseSuccess": "Sabotaj Başarılı",
+    "sabotaseFailed": "Sabotaj Engellendi",
+    "damageImpact": "Hasar Etkisi: {effect}",
+    "facility": "Tesis: {target}",
+    "evacuated": "SABOTAJ EKİBİ TAHLİYE EDİLDİ",
+    "completed": "SABOTAJ OPERASYONU TAMAMLANDI",
+    "spionaseTitle": "CASUSLUK OPERASYONU RAPORU: {partner}",
+    "spionaseBadge": "İstihbarat ve Casusluk",
+    "spionaseSuccess": "Görev Başarılı",
+    "spionaseFailed": "Ajan Yakalandı",
+    "spionaseArchived": "İstihbarat raporu arşivlendi",
+    "agentUpdated": "Ajan durumu güncellendi",
+    "pemberontakanTitle": "{country} ÜLKESİNDE SİLAHLI İSYAN",
+    "pemberontakanSender": "{country} Güvenlik Otoritesi",
+    "pemberontakanBadge": "Bölgesel İsyan",
+    "pemberontakanEffect": "Ayrılıkçılık Riski (yıl / ay / gün): {risk} | Ulusal İstikrarsızlık Riski",
+    "independenceDeclarationRisk": "Bağımsızlık İlanı Riski",
+    "affectedRegion": "Etkilenen Ülke/Bölge: {province}",
+    "risk": "Risk: {risk}",
+    "recoveryCost": "Toparlanma Operasyonu Maliyeti: {cost} NEO",
+    "stabilized": "İSTİKRAR BAŞARIYLA SAĞLANDI",
+    "quellRebellion": "İsyana Sert Müdahale Et",
+    "diserangTitle": "TOPRAKLARA ASKERÎ SALDIRI!",
+    "diserangBadge": "Askerî İstila",
+    "icbmTitle": "BALİSTİK FÜZE FIRLATMA UYARISI (ICBM)!",
+    "icbmBadge": "Nükleer ve Balistik Tehdit",
+    "attackSender": "Silahlı Kuvvetler Genelkurmay Başkanlığı",
+    "attackTitles": {
+      "threat": "Sınır Tehdidi: Düşman Kuvvetlerinin Seferberliği",
+      "borderAttack": "Sınır Saldırısı: Düşman Taburu Ateş Açtı!",
+      "warDeclaration": "Düşman Ülke Tarafından Resmî Savaş İlanı!",
+      "invasion": "Tam Ölçekli İstila: Toprak Ele Geçirme!",
+      "invasionWithoutTerritories": "Tam Ölçekli İstila: Ulusal Toprak Savunması!"
+    },
+    "attackEffects": {
+      "threat": "Diplomasi / Acil Seferberlik",
+      "borderAttack": "-%5 Askerî Güç, 50+ Can Kaybı",
+      "warDeclaration": "Etkin Savaş, Ekonomi -%15, Onay -%10",
+      "invasion": "Savunulmazsa 1 İl Kaybetme Riski",
+      "invasionWithoutTerritories": "Kaybedilebilecek ilhak edilmiş bölge yok"
+    },
+    "icbmTitles": {
+      "incoming": "NÜKLEER FÜZE FIRLATMA TESPİTİ (ICBM)!",
+      "programStarted": "GİZLİ PROJE: Nükleer Program İnşası Başladı!",
+      "programCompleted": "NÜKLEER ETKİN: Ulusal Nükleer Program Resmen Faaliyette!",
+      "testReport": "NÜKLEER VE ICBM FÜZE DENEMESİ: {tester}"
+    },
+    "icbmSenders": {
+      "incoming": "Ulusal Hava ve Uzay Savunma Komutanlığı",
+      "program": "Nükleer Stratejik Komutanlık ve Savunma Bakanlığı",
+      "testReport": "Stratejik İstihbarat Kurumu ve Küresel Sismik Tespit"
+    },
+    "icbmEffects": {
+      "incoming": "Önlenemezse Şehrin Tamamen Yıkımı ve Milyonlarca Kayıp",
+      "programStarted": "Tahminî Tamamlanma: {endDate}",
+      "programCompleted": "Nükleer Zenginleştirme Tesisleri Etkin ve ICBM Montaj Erişimi Açıldı",
+      "testReport": "{tester} Füze Stoku Durumu: Muharebeye Hazır {count} Birim"
+    },
+    "targetLocation": "Hedef Bölge",
+    "defaultTargetLocation": "Başkent",
+    "deployDefense": "Savunma Kuvvetlerini Konuşlandır",
+    "defenseDeployed": "ASKERÎ SAVUNMA KONUŞLANDIRILDI",
+    "impact": "Etki",
+    "mobilizationCost": "Savunma Seferberlik Maliyeti",
+    "estimatedImpact": "Tahminî Etki: Tam Ölçekli Yıkım",
+    "allyAid": {
+      "requestHelp": "Müttefiklerden Yardım İste",
+      "requested": "MÜTTEFİK KUVVETLERİ HAREKETE GEÇTİ",
+      "noAllies": "Etkin savunma müttefiki yok",
+      "sender": "Silahlı Kuvvetler Genelkurmay Başkanlığı",
+      "requestSentTitle": "MÜTTEFİK YARDIMI TALEP EDİLDİ",
+      "requestSentMessage": "{attacker} saldırısı altında {target} için savunma yardımı talebi {count} müttefike iletildi. Birlikleri başkente doğru ilerliyor.",
+      "arrivalTitle": "MÜTTEFİK KUVVETLERİ ULAŞTI",
+      "arrivalMessage": "{ally} ülkesinden gelen birlikler {attacker} güçlerine karşı savunmaya destek olmak üzere {target} bölgesine ulaştı."
+    }
+  },
+  "disaster": {
+    "naturalTitle": "DOĞAL AFET: {province} BÖLGESİNDE {name}",
+    "naturalBadge": "Doğal Afet",
+    "victims": "Etkilenen Mağdurlar",
+    "financialLoss": "Mali Kayıp",
+    "infrastructureDamage": "Altyapı Hasarı",
+    "aidCost": "Yardım ve Tahliye Maliyeti",
+    "sendAid": "Acil Yardım Gönder",
+    "emergencyAidSuccessTitle": "ACİL YARDIM DAĞITILDI",
+    "emergencyAidSuccessMessage": "{cost} NEO tutarında yardım başarıyla dağıtıldı! {populationText} Cumhurbaşkanı Sıralaması +5 puan yükseldi; toplum memnuniyeti ve refahı arttı.",
+    "populationSaved": "{count} kişi kurtarıldı.",
+    "policeOperationSuccessTitle": "Polis Operasyonu Başarılı",
+    "policeOperationSuccessMessage": "Polis operasyonu {cost} NEO ile başarıyla finanse edildi. Cumhurbaşkanı Sıralaması +2 puan yükseldi; güvenlik, memnuniyet ve refah düzeyi arttı.",
+    "handled": "YARDIM TAMAMEN DAĞITILDI",
+    "wabahTitle": "HASTALIK SALGINI: {province} BÖLGESİNDE {name}",
+    "wabahBadge": "Hastalık Salgını",
+    "infected": "Enfekte Kişi Sayısı",
+    "quarantineCost": "Karantina Müdahale Maliyeti",
+    "quarantine": "Bölgesel Karantina Uygula",
+    "quarantineSuccess": "BÖLGESEL KARANTİNA RESMEN UYGULANDI"
+  },
+  "outbreak": {
+    "distribution": {
+      "pandemicNone": "Güvenli yıl, 0 pandemi (%{chancePercent})",
+      "pandemicOne": "Bu yıl içinde 1 pandemi (%{chancePercent})",
+      "epidemicNone": "Güvenli yıl, 0 salgın (%{chancePercent})",
+      "epidemicOne": "Bu yıl içinde 1 salgın (%{chancePercent})",
+      "epidemicTwo": "Bu yıl içinde 2 salgın (%{chancePercent})"
+    },
+    "medicalAssistance": {
+      "alreadyHandled": "Bu salgın zaten kontrol altına alındı.",
+      "populationRestored": "{eventName} salgınından {count} kişi başarıyla kurtarıldı."
+    }
+  },
+  "geopolitics": {
+    "allianceTitle": "SAVUNMA İTTİFAKI TEKLİFİ: {partner}",
+    "allianceBadge": "Askerî İttifak",
+    "allianceSigned": "{partner} İLE SAVUNMA İTTİFAKI RESMEN YÜRÜRLÜĞE GİRDİ",
+    "acceptAlliance": "SAVUNMA İTTİFAKI KUR",
+    "researchContractTitle": "ARAŞTIRMA SÖZLEŞMESİ TEKLİFİ: {partner}",
+    "researchContractBadge": "Bilim ve İnovasyon",
+    "researchContractSigned": "{partner} İLE ARAŞTIRMA SÖZLEŞMESİ DEVAM EDİYOR",
+    "acceptResearch": "ARAŞTIRMA İŞ BİRLİĞİNİ BAŞLAT",
+    "hotRelationTitle": "DİPLOMATİK GERİLİM YÜKSELİYOR: {partner}",
+    "hotRelationSender": "Dışişleri ve Diplomatik İstihbarat Bakanlığı",
+    "hotRelationTitle20": "İLİŞKİLER BOZULUYOR: {partner} ({score}/100)",
+    "hotRelationMessage20": "Diplomatik uyarı! {partner} ile ikili ilişkiler kritik düzeye geriledi ({score}/100). Jeopolitik gerilim ekonomik yaptırımları, diplomatların sınır dışı edilmesini ve hatta askerî çatışmayı tetikleyebilir.",
+    "hotRelationTitle15": "GERİLİM TIRMANIYOR: {partner} {score}/100 DÜZEYİNE DÜŞTÜ",
+    "hotRelationMessage15": "{partner} ile diplomatik ilişkiler güvenli sınır olan 20'nin altına, {score}/100 düzeyine düştü. Barış heyeti veya diplomatik yardım göndermeyi değerlendirin.",
+    "hotRelationTitle10": "ÇATIŞMA TEHDİDİ: {partner} İLE İLİŞKİLER ÇOK KÖTÜ ({score}/100)",
+    "hotRelationMessage10": "{partner} ile gerilim artıyor (puan: {score}/100). Büyükelçilik iş birliğinin azaldığını ve kamuoyunda düşmanca tutumların güçlendiğini bildiriyor.",
+    "hotRelationTitle5": "SINIR TEHLİKEDE: {partner} İLE İLİŞKİLER KRİTİK ({score}/100)",
+    "hotRelationMessage5": "{partner} ile diplomatik ilişkiler keskin biçimde {score}/100 düzeyine düştü. Karşı ülkenin muhalefeti ve ordusu sınırda silah konuşlandırmaya başladı.",
+    "hotRelationTitle1": "SAVAŞ EŞİĞİNDE: {partner} İLE İLİŞKİLER ÇÖKTÜ ({score}/100)",
+    "hotRelationMessage1": "Ulusal acil durum! {partner} ile diplomatik ilişkiler en dip noktaya ulaştı ({score}/100). Diplomatik temas neredeyse tamamen koptu ve karşı ordu en yüksek alarm düzeyinde. Derhâl acil diplomasi başlatın!",
+    "hotRelationBadge": "Diplomatik Kriz",
+    "embassyTitle": "BÜYÜKELÇİLİK DİPLOMATİK TEMSİLCİLİĞİ: {partner}",
+    "embassyBadge": "Büyükelçilik",
+    "unResolutionTitle": "BM KARARI: {title}",
+    "resolutionSender": "BM Genel Kurulu Genel Sekreterliği",
+    "proposalLabel": "Önerge",
+    "targetLabel": "Hedef",
+    "globalTarget": "Tüm Dünya (Küresel)",
+    "globalSector": "Küresel Emtia Sektörü",
+    "resolutionTypes": {
+      "war_ban": "Savaş Yasağı",
+      "arms_embargo": "Silah Satışı Ambargosu",
+      "economic_embargo": "Ekonomik Ambargo",
+      "military_invasion": "İstila Kararı",
+      "production_ban": "Üretim Yasağı"
+    },
+    "unResolutionBadge": "BM Genel Kurul Kararı",
+    "openResolution": "BM KARAR AYRINTILARINI AÇ",
+    "openEmbassy": "Büyükelçiliği Aç",
+    "openBilateralDiplomacy": "İkili Diplomasiyi Aç",
+    "openCountryDetails": "Ülke Ayrıntılarını Aç"
+  },
+  "basicNeeds": {
+    "electricTitle": "ENERJİ KRİZİ: ULUSAL ELEKTRİK AÇIĞI",
+    "electricBadge": "Enerji İhtiyacı",
+    "housingTitle": "KONUT KRİZİ: VATANDAŞ BARINMA AÇIĞI",
+    "housingBadge": "Konut Yönetimi",
+    "foodTitle": "ULUSAL GIDA GÜVENLİĞİ KRİZİ",
+    "foodBadge": "Gıda Güvenliği",
+    "publicTitle": "KAMU TESİSLERİ VE KAMUSAL ALAN AÇIĞI",
+    "publicBadge": "Kamu Tesisleri",
+    "populationTitle": "DEMOGRAFİ VE NÜFUS KRİZİ",
+    "populationBadge": "Vatandaş Demografisi",
+    "solveNow": "ŞİMDİ ÇÖZ",
+    "resolved": "KRİZ ÇÖZÜLDÜ",
+    "buildPowerPlant": "Elektrik Santrali İnşa Et",
+    "buildHousing": "Konut Tesisi İnşa Et",
+    "boostFood": "Gıda Üretimini Artır",
+    "buildPublicFacilities": "Kamu Tesisleri İnşa Et",
+    "manageDemographics": "Demografi Politikasını Yönet"
+  },
+  "tradeValidation": {
+    "closedSystem": {
+      "title": "KAPALI EKONOMİK SİSTEM",
+      "message": "Ülkeniz küresel ticaret yapmak için fazla merkezîleşmiş \"{economyName}\" ekonomik sistemini uygulamaktadır.",
+      "reasons": {
+        "1": "Ekonomik sistem fazla merkezî (değer < 60)",
+        "2": "Ekonomi sektörleri üzerindeki hükûmet kontrolü fazla güçlü",
+        "3": "Korumacılık politikası uluslararası pazarlara erişimi engelliyor"
+      },
+      "solutions": {
+        "1": "Ekonomik sistemi Karma Ekonomi veya daha açık bir modele geçirin",
+        "2": "Bazı stratejik sektörleri özelleştirerek merkezîleşmeyi azaltın",
+        "3": "Uluslararası pazarları açmak için Serbest Ticaret politikasını uygulayın"
+      }
+    },
+    "highCentralization": {
+      "title": "EKONOMİK MERKEZÎLEŞME ÇOK YÜKSEK",
+      "message": "Ekonomik sistem \"{economyName}\" olsa da sektörlerin ortalama merkezîleşmesi küresel ticaret için hâlâ çok yüksek (> 85).",
+      "reasons": {
+        "1": "Ekonomik sektör merkezîleşmesi eşik değeri aşıyor (85)",
+        "2": "Çok fazla sektör doğrudan hükûmet tarafından kontrol ediliyor",
+        "3": "Ekonomi politikası hâlâ ağırlıklı olarak merkezî yönde"
+      },
+      "solutions": {
+        "1": "İmalat, ticaret ve bankacılık sektörlerindeki merkezîleşmeyi azaltın",
+        "2": "Özel yatırımlar için mülk sahipliğini açın",
+        "3": "Para ve bankacılık politikalarını serbestleştirin"
+      }
+    }
+  },
+  "tradeModals": {
+    "closedTitle": "Ticaret Erişimi Reddedildi",
+    "closedSub": "Kapalı Pazar Düzenlemesi",
+    "closedAlertTitle": "Kapalı / Merkezî Sosyalist Ekonomik Sistem",
+    "closedAlertDesc": "Ortak ülke ({partner}), iç pazarınızda mutlak devlet kontrolü uygulandığı için ticaret teklifini reddetti veya iptal etti.",
+    "highCentralizationDesc": "Ekonomi sektörlerinizin ortalama merkezîleşmesi uluslararası ticaret için izin verilen sınırı aşıyor.",
+    "indicatorsTitle": "Pazar Merkezîleşme Göstergeleri",
+    "scoreCentralization": "Merkezîleşme Puanı",
+    "nationalization": "Kamulaştırma",
+    "ideologyFactor": "İdeoloji Etkeni",
+    "religionFactor": "Din Etkeni",
+    "blockingReasonsTitle": "Engelleme Nedenleri:",
+    "reasons": [
+      "Aşırı ekonomik merkezîleşme (puan 85'in üzerinde).",
+      "Kapalı Komünizm/Sosyalizm ideolojisi devlet kontrolünü artırır.",
+      "Uluslararası ticaret bloklarıyla korumacılık sürtüşmesi."
+    ],
+    "dismiss": "Anladım ve Kapat",
+    "dismissInfo": "Bilgiyi Kapat",
+    "stepResolutionTitle": "Gerekli Çözüm Adımları:",
+    "recommendations": [
+      "Ekonomi Politikası menüsünden ekonomik sistemi değiştirin",
+      "Ekonomik merkezîleşme puanını 85'in altına düşürün",
+      "Daha açık bir ideoloji ve ticaret düzenlemelerini değerlendirin"
+    ]
+  },
+  "social": {
+    "religionOfficialPolicy": "Resmî Din Politikası Belirlenmesi",
+    "ideologyShift": "Devlet İdeolojisi Değişikliği",
+    "opennessDoctrine": "Devlet Açıklık Doktrini Değişikliği",
+    "scheduled": "Planlandı",
+    "inProcess": "İşleniyor",
+    "officialInForce": "Resmen Yürürlükte",
+    "policyImpact": "Politika Etkisi:",
+    "approval": "Onay",
+    "religionLabel": "Din",
+    "ideologyLabel": "İdeoloji"
+  },
+  "governance": {
+    "cabinetTitle": "Kabine Yapısı Değişikliği",
+    "ministry": "Bakanlık",
+    "level": "Seviye",
+    "impact": "Etki",
+    "researchTitle": "Teknoloji Araştırması İlerlemesi",
+    "activeResearch": "Etkin Araştırma",
+    "strategicSector": "Stratejik Sektör"
+  },
+  "researchNotification": {
+    "sender": "Ulusal Araştırma ve İnovasyon Kurumu (BRIN)",
+    "focusTitle": "ARAŞTIRMA ODAĞI DEĞİŞİKLİĞİ",
+    "focusMessage": "Hükûmet, {name} ({scope}) alanına öncelik vermek üzere laboratuvarları ve ulusal bütçeyi yönlendirdi. {description}",
+    "startTitle": "YENİ ARAŞTIRMA BAŞLATILDI",
+    "upgradeTitle": "ARAŞTIRMA YÜKSELTMESİ BAŞLATILDI",
+    "startMessage": "Hükûmet \"{research}\" araştırması üzerinde çalışmaya başladı. Tahminî tamamlanma: {duration} gün.",
+    "upgradeMessage": "Hükûmet \"{research}\" araştırmasını {level}. seviyeye yükseltmeye başladı. Tahminî tamamlanma: {duration} gün.",
+    "activeBadge": "Etkin Araştırma",
+    "strategicSector": "Stratejik Sektör",
+    "newScope": "Yeni Araştırma",
+    "upgradeScope": "Seviye {level} Yükseltmesi",
+    "fallbackName": "Ulusal Stratejik Araştırma",
+    "fallbackScope": "Teknolojik İnovasyon ve Kalkınma",
+    "fallbackDescription": "Hükûmet, ulusal ilerlemeyi hızlandırmak için yeni bir stratejik araştırma odağı belirledi.",
+    "categories": {
+      "ekonomi": {
+        "name": "Ekonomi ve Sanayi Araştırması",
+        "scope": "Üretim, İmalat, Madencilik ve Lojistik",
+        "description": "İmalat teknolojilerinin geliştirilmesi, madencilik tedarik zinciri verimliliği, üretim otomasyonu ve devletin döviz gelirinin artırılması."
+      },
+      "militer": {
+        "name": "Askerî ve Savunma Araştırması",
+        "scope": "Savunma Sistemleri, Siber Savaş ve Nükleer Savunma",
+        "description": "Kara, deniz ve hava muharip filolarının modernizasyonu; siber savunma; balistik füze önleme sistemleri ve askerî nükleer enerji."
+      },
+      "diplomasi": {
+        "name": "Diplomasi ve İstihbarat Araştırması",
+        "scope": "Jeopolitik, Kriptografi ve Küresel İstihbarat",
+        "description": "Uluslararası istihbarat ağının güçlendirilmesi, üst düzey şifreleme ve BM'deki diplomatik pazarlık gücü."
+      }
+    }
+  },
+  "security": {
+    "nationalSecurityReport": "Ulusal Güvenlik Durum Raporu",
+    "affectedCitizens": "Etkilenen Vatandaşlar",
+    "totalLoss": "Toplam Kayıp",
+    "responseCost": "Müdahale Maliyeti",
+    "securityOperationsComplete": "GÜVENLİK VE ASAYİŞ OPERASYONLARI TAMAMLANDI",
+    "deploySecurity": "Güvenlik Operasyonu Başlat",
+    "alliedAid": "Müttefik Askerî Yardımı",
+    "allyLabel": "Müttefik",
+    "attackerLabel": "Saldıran",
+    "allianceStatus": "İttifak Durumu",
+    "activeStatus": "ETKİN",
+    "deadlineLabel": "Yanıt Süresi",
+    "rejectionPenaltyLabel": "Ret Yaptırımı",
+    "rejectionPenalty": "İlişki {value}",
+    "aidApproved": "ASKERÎ YARDIM ONAYLANDI",
+    "requestRejected": "TALEP REDDEDİLDİ",
+    "requestExpired": "TALEBİN SÜRESİ DOLDU / GEÇERSİZ",
+    "requestPending": "TALEP BEKLEMEDE",
+    "aidAccepted": "ASKERÎ YARDIM RESMEN KABUL EDİLDİ",
+    "offerExpired": "TEKLİFİN SÜRESİ DOLDU",
+    "aidRejected": "YARDIM REDDEDİLDİ",
+    "infantry": "Piyade Birlikleri",
+    "armored": "Zırhlı Araçlar",
+    "jets": "Savaş Uçakları",
+    "warships": "Savaş Gemileri",
+    "orgMembership": "Uluslararası Örgüt Üyeliği",
+    "accepted": "Kabul Edildi",
+    "rejected": "Reddedildi",
+    "securityRisk": "Güvenlik ve Asayiş Bozulma Riski",
+    "operationsComplete": "GÜVENLİK OPERASYONLARI TAMAMLANDI",
+    "ignore": "Yoksay"
+  },
+  "electricityCrisis": {
+    "hideDetail": "Ayrıntıları Gizle",
+    "viewDetail": "Tüm Ayrıntıları Gör",
+    "crisisDetail": "Kriz Ayrıntıları",
+    "deficit": "Elektrik Açığı",
+    "severity": "Şiddet Düzeyi",
+    "duration": "Tahminî Süre",
+    "remainingDays": "Kalan Gün",
+    "startDate": "Başlangıç",
+    "affectedAreas": "Etkilenen Alanlar",
+    "govImpactTitle": "Hükûmete Etkisi",
+    "govImpactDesc": "Bu elektrik krizi kamu güveni düzeyini doğrudan etkiler. Her açık bildirimi halk memnuniyeti sıralamasını düşürür.",
+    "resolveButton": "Müdahale Et ve Etkileri Uygula",
+    "days": "gün"
+  },
+  "demo": {
+    "policyMenuUnavailable": "Bu talep için politika menüsü henüz mevcut değil.",
+    "currentlyInStreets": "şu anda sokakları dolduruyor.",
+    "economyUnavailableTitle": "Ekonomi menüsü kullanılamıyor",
+    "economyUnavailableMessage": "Politikayı değiştirmek için bu pencereyi etkin bir oyun oturumundan açın.",
+    "generated": {
+      "subsidyTitle": "Kitlesel Gösteri: {subsidyName} Sübvansiyonunun Kaldırılmasına Tepki",
+      "subsidySender": "İşçi, Öğrenci ve Sivil Toplum Koalisyonu",
+      "subsidyMessage": "Hükûmetin {subsidyName} sübvansiyonunu kaldırmasının ardından protesto dalgası patlak verdi. Yaklaşık {demonstratorCount} kişi sokaklara çıkarak yardımın ve sosyal korumanın geri getirilmesini talep ediyor.",
+      "priceSender": "Tüketici Birliği, Esnaf Derneği ve Vatandaş Toplulukları",
+      "priceextremeTitle": "Acil Kargaşa ve Gösteri: {itemName} Fiyatı Fırladı",
+      "priceextremeMessage": "{itemName} fiyatının {levelJump} kademe yükselerek Rp {oldPrice} düzeyinden Rp {newPrice} düzeyine çıkmasının ardından yaklaşık {demonstratorCount} kişi dağıtım merkezlerini ablukaya aldı. Kalabalık fiyat politikasının geri çekilmesini talep ediyor.",
+      "pricestandardTitle": "Vatandaş Gösterisi: {itemName} Fiyat Artışı Protestosu",
+      "pricestandardMessage": "Yaklaşık {demonstratorCount} vatandaş, {itemName} fiyatının Rp {oldPrice} düzeyinden Rp {newPrice} düzeyine yükselmesini protesto ediyor. Tüketici birlikleri fiyat istikrarı talep ediyor.",
+      "taxTitle": "Ulusal Grev ve Gösteri: {taxName} Artışına Tepki",
+      "taxSender": "İşçi Sendikaları Federasyonu ve Ulusal Sanayiciler Derneği",
+      "taxMessage": "{taxName} oranının {rateDifference} puan artarak %{oldRate} düzeyinden %{newRate} düzeyine çıkmasının ardından yaklaşık {demonstratorCount} işçi greve gitti. Göstericiler politikanın iptalini talep ediyor."
+    },
+    "cause": "Neden",
+    "actions": {
+      "ignored": "Hükûmet gösteriye yanıt vermedi. Eylem yoksayıldı olarak işaretlendi ve protesto devam ediyor.",
+      "fulfilled": {
+        "subsidi": "Hükûmet sübvansiyon talebini onayladı. Göstericiler dağıldı ve Cumhurbaşkanı sıralaması {bonus} puan yükseldi.",
+        "harga": "Hükûmet fiyat düzenlemesi talebini onayladı. Göstericiler dağıldı ve Cumhurbaşkanı sıralaması {bonus} puan yükseldi.",
+        "pajak": "Hükûmet vergi gözden geçirme talebini onayladı. Göstericiler dağıldı ve Cumhurbaşkanı sıralaması {bonus} puan yükseldi."
+      },
+      "dialogStarted": "Hükûmet gösterici temsilcileriyle bir diyalog forumu başlattı."
+    },
+    "options": {
+      "water_cannon": {
+        "title": "Tazyikli Su (TOMA)",
+        "subtitle": "Yüksek basınçlı su püskürtme",
+        "description": "Ölümcül yaralanmalara yol açmadan kalabalığı dağıtmak için yüksek basınçlı su sıkar.",
+        "effectiveness": "Düşük (%40 dağılma olasılığı)",
+        "casualties": "%0 can kaybı",
+        "impact": "Memnuniyet -5, sıralama -2. Başarısız olursa kalabalık daha saldırganlaşır ve güvenlik güçleriyle alay eder."
+      },
+      "gas_air_mata": {
+        "title": "Biber Gazı",
+        "subtitle": "Kalabalığı dağıtmak için CS gazı",
+        "description": "Gözlerde ve solunum yollarında tahrişe yol açan CS gazını kalabalığa sıkar.",
+        "effectiveness": "Orta (%70 dağılma olasılığı)",
+        "casualties": "%1–%3 yaralanma veya nefes darlığı",
+        "impact": "Memnuniyet -10, sıralama -5. BM'den hafif düzeyde kınamaya yol açabilir."
+      },
+      "jam_malam": {
+        "title": "Sokağa Çıkma Yasağı ve Abluka",
+        "subtitle": "Sivil olağanüstü hâl, internet kesintisi ve yol kapatma",
+        "description": "Sivil olağanüstü hâl ilan eder, başkent ulaşım yollarını kapatır ve internet ağını keser.",
+        "effectiveness": "Orta (2 gün sürer)",
+        "casualties": "%0 can kaybı",
+        "impact": "Memnuniyet -8, sıralama -5. Ticari faaliyetler aksadığı için günlük nakit akışı geçici olarak yavaşlar."
+      },
+      "brimob": {
+        "title": "Çevik Kuvvet / Toplumsal Olay Polisi",
+        "subtitle": "Kalkanlı toplumsal olay müdahale birlikleri",
+        "description": "Göstericileri gözaltına almak veya geri püskürtmek için kalkanlı ve coplu çevik kuvvet birliklerini konuşlandırır.",
+        "effectiveness": "Yüksek (%85 dağılma olasılığı)",
+        "casualties": "%5–%12 ağır veya kritik yaralanma",
+        "impact": "Memnuniyet -15, sıralama -10. BM insan hakları kınamasını ve diplomatik ilişkilerde 20 puanlık düşüşü tetikler."
+      },
+      "militer": {
+        "title": "Ordu (Tam Silahlı)",
+        "subtitle": "Zırhlı araçlar, tanklar ve silahlı personel",
+        "description": "Kalabalığı zorla dağıtmak için zırhlı araçlar, tanklar ve ateşli silahlar konuşlandırır.",
+        "effectiveness": "Çok yüksek (%95 dağılma olasılığı)",
+        "casualties": "%20–%35 can kaybı",
+        "impact": "Memnuniyet -25, sıralama -20. BM'nin ambargo yaptırımı uygulamak üzere acil oturum düzenlemesi neredeyse kesindir."
+      }
+    },
+    "causes": {
+      "subsidi": "Sübvansiyon",
+      "harga": "Fiyatlar",
+      "pajak": "Vergi"
+    },
+    "statuses": {
+      "active": "Devam Ediyor",
+      "inDialogue": "Diyalogda",
+      "ignored": "Yoksayıldı",
+      "completed": "Tamamlandı",
+      "riot": "Kargaşa",
+      "ongoing": "Devam Ediyor"
+    },
+    "tooltips": {
+      "hardPower": "Kalabalığı zorla dağıtmak için güvenlik güçlerini kullanın",
+      "dialog": "Kamu diyaloğu yürütün ve göstericilerin taleplerini dinleyin",
+      "fulfill": "Kamu öfkesini yatıştırmak için göstericilerin ekonomik taleplerini karşılayın",
+      "ignore": "Hükûmet müdahalesi olmadan gösteriyi kendi hâline bırakın"
+    },
+    "mass": "Kalabalık",
+    "people": "kişi",
+    "status": "Durum",
+    "ongoing": "DEVAM EDİYOR",
+    "hardPower": "Sert Müdahale Et",
+    "dialog": "Açık Diyalog",
+    "fulfill": "Talepleri Karşıla",
+    "ignore": "Eylemi Yoksay",
+    "disperseModalTitle": "Devlet Güvenlik Müdahalesi",
+    "disperseModalSub": "Güvenlik Operasyonu Seçenekleri",
+    "operationCost": "Operasyon Maliyeti",
+    "cancel": "İptal",
+    "confirmDisperse": "Evet, Dağıt!",
+    "understood": "Anlaşıldı",
+    "securityUnit": "İç Güvenlik Birimi",
+    "treasuryBalance": "Devlet Hazinesi",
+    "operationOptions": "Güvenlik Operasyonu Seçenekleri",
+    "effectiveness": "Etkinlik",
+    "successChance": "Başarı Olasılığı",
+    "casualties": "Can Kaybı",
+    "consequences": "Etkiler ve Sonuçlar",
+    "highUNReviewRisk": "Uluslararası BM insan hakları oturumu olasılığı çok yüksek.",
+    "sanctionsLikely": "BM ambargo yaptırımı kararı neredeyse kesin olarak çıkacak!",
+    "executeOperation": "Operasyonu Uygula",
+    "insufficientFunds": "Yetersiz Hazine",
+    "crowdImpact": "Gösterici Kalabalığa Etkisi",
+    "injuryImpact": "Gaz tahrişi, ezilme ve fiziksel yaralanma",
+    "populationImpact": "Ülkenin resmî nüfusunu azaltır",
+    "dispersed": "Kalabalık başarıyla dağıtıldı",
+    "stillAtSite": "Alanda direnmeye devam ediyor",
+    "confirmTitle": "Güvenlik Operasyonunu Onayla",
+    "confirmSubtitle": "Kalabalık Dağıtma Eylemi",
+    "confirmWarning": "Bu eylem devletin zorlayıcı gücünü kullanacaktır. Fiziksel çatışma, can kaybı/yaralanma, Halk Memnuniyeti Endeksinde düşüş ve Cumhurbaşkanı Sıralamasında gerileme kaçınılmazdır!",
+    "confirmQuestion": "Bu dağıtma operasyonunu konuşlandırmak istediğinizden emin misiniz?",
+    "reportTitleSuccess": "KALABALIK DAĞITMA OPERASYONU RAPORU",
+    "reportTitleClash": "ÇATIŞMA / KARGAŞA RAPORU",
+    "injured": "Yaralı Sayısı",
+    "killed": "Ölü / Kritik Yaralı",
+    "remainingProtesters": "Alanda Kalan Gösterici",
+    "dialogForumTitle": "Açık Diyalog Forumu",
+    "warningLabel": "Uyarı",
+    "backToGame": "Oyuna Dön",
+    "laborLeader": "Sendika Lideri",
+    "protesterRep": "Kitle Eylemi Temsilcisi",
+    "anger": "Kitle Öfkesi",
+    "trust": "Kamu Güveni",
+    "demandsTitle": "Halkın Talep Listesi",
+    "refreshChoices": "Alternatif Yanıtları Değiştir",
+    "disperseWithPolice": "Güvenlik Güçleriyle Dağıt",
+    "sessionStarted": "Açık diyalog oturumu başladı. Gerilimi düşürmek için en iyi yanıtı seçin.",
+    "negotiationFailed": "Müzakere hizmetine ulaşılamıyor.",
+    "policyNegotiationFailed": "Politika müzakere hizmetine ulaşılamıyor.",
+    "policyChangesConfirmed": "Hükûmet şu talebi onayladı: {demand}. Değişiklikler: {changes}.",
+    "policyFollowUpCommitted": "Hükûmet şu talebi takip etmeyi taahhüt etti: {demand}.",
+    "operation": {
+      "notFoundTitle": "Gösteri Bulunamadı",
+      "notFoundMessage": "Dağıtılabilecek etkin bir gösteri yok.",
+      "budgetTitle": "Yetersiz Bütçe",
+      "insufficientBudget": "Devlet hazinesi {operationName} operasyonu için yetersiz (gereken {requiredBudget} NEO'dan {currentBudget} NEO mevcut).",
+      "clashTitle": "🔥 Çatışma / Kargaşa Raporu",
+      "reportTitle": "🚨 Kalabalık Dağıtma Operasyonu Raporu",
+      "sender": "İç Güvenlik Birimi",
+      "clashMessage": "{operationName} operasyonu eylemi bastıramadı. Durum kargaşaya dönüştü; {injuredCount} vatandaş yaralandı ve alanda {remainingMassa} kişi kaldı.",
+      "reportMessage": "{operationName} operasyonu tamamlandı. Kalan kalabalık {remainingMassa} kişi; {injuredCount} vatandaşın yaralandığı kaydedildi.",
+      "infrastructureTitle": "⚠️ Uyarı: Protesto Kargaşası Nedeniyle Altyapı Hasar Gördü",
+      "infrastructureSender": "Bayındırlık ve Ulusal Güvenlik Bakanlığı",
+      "infrastructureMessage": "{operationName} ile kalabalığı dağıtma girişimi eylemi bastıramadı ve anarşik olayları tetikledi. Çeşitli kamu tesisleri hasar gördü. Derhâl ulusal istikrarı sağlayın!",
+      "unSanctionsTitle": "🚨 BM Acil Oturum Düzenledi: Ekonomik Ambargo Yaptırımı",
+      "unCondemnationTitle": "🌐 Uluslararası Kınama: İnsan Hakları İhlali",
+      "unSender": "BM Güvenlik Konseyi ve İnsan Hakları Konseyi",
+      "unSanctionsMessage": "BM Güvenlik Konseyi, {country} ülkesinde {casualties} can kaybına yol açan ağır silahlı askerî güç kullanımını kınamak üzere acil toplantı düzenledi. Ekonomik Ambargo Yaptırımı Karar Tasarısı derhâl oylama gündemine alındı!",
+      "unCondemnationMessage": "Birleşmiş Milletler İnsan Hakları Konseyi, {country} ülkesinde {operationName} konuşlandırılmasını kınadı ({casualties} kayıp kaydedildi). İnsan hakları savunucusu {affectedCountryCount} ülke ile ikili ilişkiler keskin biçimde bozuldu!",
+      "resultRiotTitle": "🔥 Operasyon Başarısız / Kargaşa!",
+      "resultWaterCannonFailure": "TOMA göstericileri geri püskürtemedi! Kalabalık güvenlik güçleriyle alay etti ve gösteri daha da büyüdü. Memnuniyet -{kepuasanPenalty} puan ve Cumhurbaşkanı Sıralaması -{ratingPenalty} puan.",
+      "resultOperationFailure": "Güvenlik güçleri bunaldı! {operationName} konuşlandırması çatışmayı tetikledi ({casualties} can kaybı). Memnuniyet -{kepuasanPenalty} puan ve Cumhurbaşkanı Sıralaması -{ratingPenalty} puan!",
+      "resultSuccessTitle": "🚨 Dağıtma Operasyonu Tamamlandı",
+      "resultSuccessWithCasualties": "Gösterici kalabalığı {operationName} ile başarıyla dağıtıldı. {casualties} can kaybı veya yaralı kaydedildi. Halk Memnuniyeti -{kepuasanPenalty} puan ve Cumhurbaşkanı Sıralaması -{ratingPenalty} puan.",
+      "resultSuccessNoCasualties": "Gösterici kalabalığı {operationName} ile başarıyla dağıtıldı. Can kaybı yaşanmadı. Halk Memnuniyeti -{kepuasanPenalty} puan ve Cumhurbaşkanı Sıralaması -{ratingPenalty} puan."
+    },
+    "negotiationLines": {
+      "sentence": "{opener} {subject}.",
+      "userOpeners": {
+        "0": "Vurgulayın:",
+        "1": "İletin:",
+        "2": "Duyurun:",
+        "3": "Belirleyin:",
+        "4": "Sunun:",
+        "5": "Beyan edin:",
+        "6": "Önerin:",
+        "7": "Açın:",
+        "8": "Teşvik edin:",
+        "9": "Garanti edin:"
+      },
+      "userSubjects": {
+        "HARD_POWER": {
+          "0": "hükûmet bütçe sınırlarını",
+          "1": "taleplerin tamamen reddini",
+          "2": "forum kapanmadan önce uyarıyı",
+          "3": "yol ablukası yasağını",
+          "4": "kamu hizmetlerini aksatan eylemlere düzen getirilmesini",
+          "5": "mali politikanın kırmızı çizgisini"
+        },
+        "SOFT_POWER": {
+          "0": "gıda fiyatları çalışma masasını",
+          "1": "üç günlük müzakere takvimini",
+          "2": "pirinç dağıtımı üzerinde ortak denetimi",
+          "3": "işçi temsilcileri ve hükûmet forumunu",
+          "4": "KDV hakkında açık raporu",
+          "5": "toplum önderleriyle arabuluculuğu"
+        },
+        "CONCESSION": {
+          "0": "kırılgan aileler için pirinç sübvansiyonunu",
+          "1": "acil nakit yardımını",
+          "2": "temel ihtiyaçlarda KDV oranının gözden geçirilmesini",
+          "3": "piyasa fiyat istikrarı fonunu",
+          "4": "küçük işletmeler için vergi indirimini",
+          "5": "bu haftaki ucuz gıda programını"
+        }
+      },
+      "npcOpeners": {
+        "0": "Kalabalık şu görüşte:",
+        "1": "Duyduğumuz kadarıyla",
+        "2": "İşçiler hissediyor ki",
+        "3": "Vatandaşlar talep ediyor:",
+        "4": "Saha temsilcileri görüyor ki",
+        "5": "Etkilenen aileler bekliyor ki",
+        "6": "İşçi ittifakı vurguluyor:",
+        "7": "Sahadaki halk yaşıyor ki",
+        "8": "Emin olmamız gerekiyor:",
+        "9": "Halk şunu görmek istiyor:"
+      },
+      "npcSubjects": {
+        "HARD_POWER": {
+          "0": "baskı gıda fiyatlarını düşürmeyecektir",
+          "1": "tehdit yaşam yüküne çözüm değildir",
+          "2": "çözümsüz müdahale gerilimi daha da büyütür",
+          "3": "tam ret güveni daha da inceltir",
+          "4": "hükûmet sert adımlar atmadan önce dinlemelidir",
+          "5": "bu forum bir yıldırma alanına dönüşmemelidir"
+        },
+        "SOFT_POWER": {
+          "0": "net bir takvim bize kalabalığı yatıştırmak için gerekçe verecektir",
+          "1": "diyaloğa denetlenebilir hedefler eşlik etmelidir",
+          "2": "şeffaflık güveni yeniden tesis etmenin başlangıcıdır",
+          "3": "belirli bir sorumlu varsa iş birliğine hazırız",
+          "4": "acil ihtiyaçlar karşılanmaya devam ederse zaman tanınabilir",
+          "5": "bu adımın sahada derhâl kanıtlanması gerekiyor"
+        },
+        "CONCESSION": {
+          "0": "bu somut adım zorluk çeken ailelere umut veriyor",
+          "1": "acil yardım sahadaki durumu yatıştırabilir",
+          "2": "bu taahhüt vatandaşlara gerçekten ulaşana kadar izlenmelidir",
+          "3": "hükûmetin harekete geçme cesaretini takdir ediyoruz",
+          "4": "politikalar temel ihtiyaçlardan yana olduğunda güven yeniden yeşerir",
+          "5": "kalabalık yalnızca duyuruları değil, gerçekleşmeyi değerlendirecektir"
+        }
+      },
+      "successSubjects": {
+        "0": "bu anlaşma kabul edildi; uygulanmasını yakından takip edeceğiz",
+        "1": "barışçıl yol açıldı ve kalabalık düzenli biçimde dağılacak"
+      },
+      "riotResponse": "Bu ret kargaşayı tetikledi. Müzakere başarısız oldu.",
+      "walkoutResponse": "Sabrımız tükendi. Kalabalık temsilcileri forumu terk etti.",
+      "events": {
+        "blockade": "Kalabalık hükûmet merkezine giden yolları ablukaya aldı.",
+        "clashes": "Eylem alanı çevresinde münferit çatışmalar çıkmaya başladı.",
+        "riot": "Kargaşa yayılıyor; kamu tesisleri zarar görme tehlikesi altında."
+      },
+      "policySubjects": {
+        "tax": "vergi politikası",
+        "price": "temel ürün fiyatları",
+        "subsidy": "sübvansiyon tahsisi"
+      },
+      "noDetailedChanges": "henüz ayrıntılı bir değişiklik kaydedilmedi",
+      "policyResponses": {
+        "riot": "Hükûmetin “{demand}” talebini ve {actionSummary} dâhil düzenlemeleri onayladığını duyduk. Ancak kalabalığın öfkesi hâlâ zirvede; bu duyuru kargaşayı durdurmaya yetmedi.",
+        "walkout": "{subject} ile ilgili “{demand}” onayını ({actionSummary}) not ettik ancak temsilcilerin sabrı tükendi. Forumu terk ediyoruz ve sahadaki uygulama kanıtlarını bekleyeceğiz.",
+        "success": "Hükûmetin “{demand}” talebine ilişkin onayını kabul ediyoruz. Kaydedilen {subject} değişikliği: {actionSummary}. Bu anlaşmayı kalabalığa iletecek ve uygulanmasını takip edeceğiz.",
+        "ongoing": "Hükûmetin “{demand}” talebini onayladığını not ediyoruz. {subject} için bildirilen değişiklik: {actionSummary}. Bu yerinde bir adım; uygulanmasını bekleyecek ve halk temsilcilerinin denetime katılmasını isteyeceğiz."
+      }
+    }
+  },
+  "economicChange": {
+    "tax": {
+      "sender": "Gelir İdaresi Başkanlığı ve Birleşik Dernekler",
+      "increaseTitle": "Kamuoyu Protestosu: {taxName} Oranı Artışı (%{oldRate} → %{newRate})",
+      "increaseMessage": "İşçi sendikaları ve iş dünyası, {taxName} oranının %{oldRate} düzeyinden %{newRate} düzeyine çıkarılmasından duydukları hayal kırıklığını dile getirdi. Politikanın alım gücünü zorladığı ve sanayi sermaye yükünü artırdığı değerlendiriliyor.",
+      "decreaseTitle": "Kamuoyu Takdiri: {taxName} Oranı Düşüşü (%{oldRate} → %{newRate})",
+      "decreaseMessage": "Vatandaşlar ve sanayi çevreleri {taxName} oranının %{oldRate} düzeyinden %{newRate} düzeyine düşürülmesini memnuniyetle karşıladı. Bu adımın iç tüketimi ve yatırım rekabetçiliğini canlandıracağına inanılıyor."
+    },
+    "price": {
+      "sender": "Pazar Esnafı ve Tüketiciler Derneği",
+      "increaseTitle": "Fiyat Artışı: {itemName} Fırladı (Rp {oldPrice} → Rp {newPrice})",
+      "increaseMessage": "Haneler ve küçük esnaf, {itemName} fiyatının Rp {oldPrice} düzeyinden Rp {newPrice} düzeyine yükselmesinden şikâyetçi. Bu artış düşük gelirli vatandaşların alım gücünü baskılıyor.",
+      "decreaseTitle": "Uygun Fiyat: {itemName} Düştü (Rp {oldPrice} → Rp {newPrice})",
+      "decreaseMessage": "Toplum, {itemName} fiyatının Rp {oldPrice} düzeyinden Rp {newPrice} düzeyine düşmesini memnuniyetle karşıladı. Daha erişilebilir gıda fiyatları enflasyonu dizginlemeye ve halk memnuniyetini artırmaya yardımcı oluyor."
+    },
+    "subsidy": {
+      "sender": "Maliye Bakanlığı ve Sivil Toplum Kuruluşları",
+      "grantedTitle": "Sübvansiyon Tahsisi: {subsidyName} Resmen Verildi",
+      "grantedMessage": "Hükûmetin {subsidyName} sübvansiyonunu tahsis etme kararı olumlu karşılandı. Bu desteğin alım gücüne ve toplum refahına katkı sağladığı değerlendiriliyor.",
+      "withdrawnTitle": "Hoşnutsuzluk Dalgası: {subsidyName} Kaldırıldı",
+      "withdrawnMessage": "Hükûmetin {subsidyName} sübvansiyonunu kaldırmasının ardından hoşnutsuzluk ve protestolar ortaya çıktı. Bütçe düzenlemesinin halkın yaşam yükünü artırmasından endişe ediliyor."
+    },
+    "system": {
+      "sender": "Ekonomi Koordinasyon Bakanlığı ve Ulusal Ekonomi Konseyi",
+      "title": "Ekonomik Sistem Reformu: {systemName} (%{sliderValue})",
+      "message": "Hükûmet ulusal ekonomi politikası yönelimini ve sistemini {systemName} olarak güncelledi (spektrum puanı: %{sliderValue}). Bu değişiklik fiyatları, stratejik varlık mülkiyetini, istihdamı ve dış ticareti etkiler.",
+      "label": "Sistem",
+      "spectrum": "Spektrum",
+      "applied": "Politika Kartı Uygulandı"
+    }
+  },
+  "policyNotice": {
+    "policyImpact": "Politika Etkisi",
+    "ministry": "Bakanlık",
+    "activeResearch": "Etkin Araştırma",
+    "strategicSector": "Stratejik Sektör"
+  },
+  "durationUnits": {
+    "monthOne": "{count} ay",
+    "monthMany": "{count} ay",
+    "yearOne": "{count} yıl",
+    "yearMany": "{count} yıl"
+  },
+  "resultModals": {
+    "provinceReferendumInactiveTitle": "Referandum Artık Devam Etmiyor",
+    "provinceReferendumInactiveMessage": "{target} bölgesindeki referandum zaten tamamlandı veya artık etkin değil. Hiçbir işlem yapılmadı.",
+    "provinceCrackdownTitle": "Kalabalık Şiddetle Dağıtıldı",
+    "provinceCrackdownMessage": "{baseMessage} Birlikler kalabalığı şiddetle dağıttı: {casualties} can kaybı kaydedildi ve gerilim {increase} puan artarak {tension}/100 düzeyine çıktı.{referendumNote}",
+    "provinceCrackdownPendingReferendumNote": " Bu sert müdahale devam eden referandumda bağımsızlık desteğini güçlendirdi.",
+    "provinceCrackdownStartedReferendumNote": " Gerilim 100'e ulaştı; bağımsızlık referandumu başladı ve {votingEndsAt} tarihine kadar sürecek.",
+    "diplomaticActionBlockedTitle": "Diplomatik Eylem Engellendi",
+    "diplomaticActionBlockedMessage": "İkili Savaş veya BM Ekonomik Ambargosu etkinken {country} ile olan teklif işleme alınamaz.",
+    "embassyOfferIneligibleTitle": "Büyükelçilik Teklifi Artık Uygun Değil",
+    "embassyOfferIneligibleMessage": "Büyükelçilik inşası teklifini kabul etmek için {country} ile ilişki puanının en az {minimumRelation} olması gerekir.",
+    "embassyAlreadyAvailableTitle": "Büyükelçilik Zaten Mevcut",
+    "embassyAlreadyAvailableMessage": "{country} ile büyükelçilik zaten etkin veya inşa hâlinde; bu nedenle bekleyen teklif artık gerekli değil.",
+    "tradeEmbargoTitle": "İşlem BM Ambargosuyla Engellendi",
+    "tradeEmbargoMessage": "BM ekonomik ambargosu yürürlükte olduğu sürece {country} ile ticaret yapılamaz.",
+    "unknownPartner": "ilgili ülke",
+    "exportSuccessTitle": "İhracat İşlemi Başarılı",
+    "exportSuccessMessage": "{country} ülkesine +{totalPrice} NEO değerinde {quantity} birim {product} başarıyla ihraç edildi! İkili ilişkiler +5 puan arttı.",
+    "importSuccessTitle": "İthalat İşlemi Başarılı",
+    "importSuccessMessage": "{country} ülkesinden -{totalPrice} NEO değerinde {quantity} birim {product} başarıyla ithal edildi! İkili ilişkiler +5 puan arttı.",
+    "rebellionSuppressedTitle": "İsyan Başarıyla Bastırıldı!",
+    "rebellionSuppressedMessage": "Güvenlik güçleri başarıyla gönderildi ve isyan bastırıldı. Bütçeden {cost} NEO kesildi ve Cumhurbaşkanı Sıralamanız +2 puan yükseldi!",
+    "covertInsufficientFundsTitle": "DEVLET HAZİNESİ YETERSİZ",
+    "covertInsufficientFundsMessage": "\"{notificationTitle}\" müdahalesi için {cost} NEO gerekiyor, ancak hazinede {budget} NEO mevcut. İşlem yapılmadı; bildirim yanıt bekliyor.",
+    "covertInsufficientFundsResultTitle": "Devlet Hazinesi Yetersiz",
+    "covertInsufficientFundsResultMessage": "{cost} NEO gerekiyor, {budget} NEO mevcut. Ajan henüz yakalanmadı ve hazine yeterli hâle geldiğinde bildirim tekrar ele alınabilir.",
+    "covertSpyHandledTitle": "Casus Ajan Yakalandı",
+    "covertSpyHandledMessage": "Ajan başarıyla yakalandı. {cost} NEO tutarındaki operasyon maliyeti ödendi; casusluk etkisi uygulanmadı.",
+    "covertSabotageHandledTitle": "Sabotaj Başarıyla Önlenip Giderildi",
+    "covertSabotageHandledMessage": "Hasar başarıyla giderildi. {cost} NEO tutarındaki operasyon maliyeti ödendi; sabotaj etkisi uygulanmadı.",
+    "defenseAttackHandledTitle": "Askerî Saldırıya Yanıt Veriliyor",
+    "defenseOperationHandledTitle": "Savunma Operasyonu Başarılı",
+    "defenseHandledMessage": "\"{notificationTitle}\" müdahale operasyonu ulusal savunma ve istihbarat birimlerince başarıyla yürütüldü!",
+    "allyHelpRejectedTitle": "Yardım Talebi Reddedildi",
+    "allyHelpRejectedMessage": "Hükûmet {country} ülkesinin askerî yardım talebini reddetti. Savunma ittifakı devam ediyor ancak ikili ilişkiler {penalty} puan düştü.",
+    "disasterAidRejectedTitle": "Afet Yardımı Reddedildi",
+    "disasterAidRejectedMessage": "\"{notificationTitle}\" müdahalesi için yardım sağlamayı reddettiniz. Olumsuz kamuoyu tepkisi nedeniyle Cumhurbaşkanı Sıralaması 4 puan düştü.",
+    "diplomacyBlockedGenericTitle": "Diplomatik Eylem Engellendi",
+    "diplomacyBlockedGenericMessage": "İkili Savaş veya BM Ekonomik Ambargosu etkinken diplomatik eylemler gerçekleştirilemez.",
+    "covertInsufficientFundsSender": "Maliye Bakanlığı"
+  },
+  "dynamicNotifications": {
+    "economicCrisis": {
+      "title": "Ekonomik Kriz: Devlet Hazinesi Eksiye Düştü",
+      "sender": "Maliye Bakanlığı",
+      "message": "{country} ülkesinde mali kriz: devlet hazinesi eksiye düştü ({cash} NEO). Hükûmetin mali durumu toparlaması gerekiyor.",
+      "unknownCountry": "bu ülke"
+    },
+    "diplomacyActions": {
+      "sender": "{country} Dışişleri Bakanlığı",
+      "rejectedOfferSender": "{country} Hükûmeti",
+      "ratificationStartedTitle": "{agreement} Onay Süreci Başladı",
+      "ratificationStartedMessage": "{country} ile {agreement} onay süreci başladı. Diplomatik heyetin {arrivalDate} tarihinde varması bekleniyor.",
+      "agreements": {
+        "defenseAlliance": "Savunma İttifakı",
+        "tradeAgreement": "Ticaret Anlaşması",
+        "researchContract": "Araştırma Sözleşmesi"
+      },
+      "sanctionsRemovedTitle": "Ekonomik Yaptırımlar Kaldırıldı",
+      "sanctionsRemovedMessage": "{country} ülkesine yönelik ekonomik yaptırımlar kaldırıldı.",
+      "embassyDestroyedTitle": "Büyükelçilik Yıkıldı",
+      "embassyDestroyedMessage": "{country} ülkesindeki Büyükelçilik yıkıldı. Diplomatik ilişkiler {relationLoss} puan düştü ({relationPenalty} puan ceza).",
+      "tradeAgreementEndedTitle": "Ticaret Anlaşması Sona Erdirildi",
+      "tradeAgreementEndedMessage": "{country} ile ikili ticaret anlaşması sona erdirildi.",
+      "nonAggressionRatificationStartedTitle": "Saldırmazlık Paktı Onay Süreci Başladı",
+      "nonAggressionRatificationStartedMessage": "{country} ile Saldırmazlık Paktı onaylanıyor. Diplomatik heyetin {arrivalDate} tarihinde varması bekleniyor.",
+      "nonAggressionPactEndedTitle": "Saldırmazlık Paktı Sona Erdirildi",
+      "nonAggressionPactEndedMessage": "{country} ile Saldırmazlık Paktı sona erdirildi.",
+      "defenseAllianceEndedTitle": "Savunma İttifakı Sona Erdirildi",
+      "defenseAllianceEndedMessage": "{country} ile Savunma İttifakı sona erdirildi.",
+      "researchContractEndedTitle": "Araştırma Sözleşmesi Sona Erdirildi",
+      "researchContractEndedMessage": "{country} ile ortak araştırma sözleşmesi sona erdirildi.",
+      "allyCalledTitle": "Müttefik Çağrıldı",
+      "allyCalledMessage": "{country} ile ilgili müttefik yardım talebi gönderildi.",
+      "sanctionsAppliedTitle": "Ekonomik Yaptırımlar Uygulandı",
+      "sanctionsAppliedMessage": "{country} ülkesine ekonomik yaptırımlar uygulandı. İkili ilişkiler {relationPenalty} puan azaldı.",
+      "tradeOfferRejectedTitle": "Ticaret Anlaşması Teklifi Reddedildi",
+      "tradeOfferRejectedMessage": "{country} ticaret anlaşması teklifini reddetti. Teklif sunulduğundaki kabul olasılığı %{chance} idi.",
+      "nonAggressionOfferRejectedTitle": "Saldırmazlık Paktı Teklifi Reddedildi",
+      "nonAggressionOfferRejectedMessage": "{country} Saldırmazlık Paktı teklifini reddetti. Teklif sunulduğundaki kabul olasılığı %{chance} idi."
+    },
+    "diplomacyCompletion": {
+      "sender": "Dışişleri Bakanlığı",
+      "pactTitle": "Saldırmazlık Paktı Resmen Yürürlükte",
+      "pactMessage": "Onay süreci tamamlandı. {country} ile Saldırmazlık Paktı artık resmen yürürlükte.",
+      "agreementTitle": "{agreement} Resmen Yürürlükte",
+      "agreementMessage": "Onay süreci tamamlandı. {country} ile {agreement} artık resmen yürürlükte.",
+      "agreements": {
+        "defenseAlliance": "Savunma İttifakı",
+        "tradeAgreement": "Ticaret Anlaşması",
+        "researchContract": "Araştırma Sözleşmesi"
+      }
+    },
+    "provinceActions": {
+      "sender": "{country} Hükûmeti",
+      "defaultCountryName": "Oyuncu Ülkesi",
+      "referendumStartedTitle": "BAĞIMSIZLIK REFERANDUMU BAŞLADI",
+      "referendumRejectedTitle": "REFERANDUM BAĞIMSIZLIĞI REDDETTİ",
+      "actionFailedTitle": "❌ {action} BAŞARISIZ",
+      "actionSucceededTitle": "🏛️ {action} TAMAMLANDI",
+      "actionRecordedTitle": "🏛️ {action} KAYDEDİLDİ",
+      "actionNames": {
+        "beri_kemerdekaan": "Bağımsızlık Referandumu",
+        "referendum_ditolak": "Referandum Sonucu",
+        "demonstrasi": "Gösteri",
+        "pemberontakan": "İsyan",
+        "intimidasi": "Gözdağı",
+        "jarah_provinsi": "Yağma",
+        "kirim_bantuan": "Yardım Gönderimi",
+        "tanamkan_ideologi": "İdeoloji Aşılama",
+        "tugaskan_misionaris": "Misyoner Görevlendirme",
+        "wajibkan_pajak": "Vergi Uygulaması"
+      },
+      "genericSucceededMessage": "{target} bölgesindeki eylem onaylandı ve kaydedildi.",
+      "genericFailedMessage": "{target} bölgesindeki eylem işlenemedi.",
+      "demonstrationMessage": "{target} halkı gösteri düzenledi. Gerilim {tension} düzeyinde ve bu düzeyde gösteri olasılığı %{chance}.",
+      "referendumStartedMessage": "{target} gerilimi 100'e ulaştı. Bağımsızlık referandumu başladı ve oylama {votingEndsAt} tarihine kadar sürecek.",
+      "referendumCrackdownMessage": "{target} gerilimi 100'e ulaştı. Bağımsızlık referandumu başladı ve oylama {votingEndsAt} tarihine kadar sürecek. Birlikler kalabalığı şiddetle dağıttı: {casualties} can kaybı kaydedildi ve gerilim {increase} puan artarak {tension}/100 düzeyine çıktı.",
+      "referendumApprovedMessage": "Referandum tamamlandı: {target} halkının %{voteShare} kadarı bağımsızlık lehine oy kullandı.",
+      "referendumRejectedMessage": "Referandum tamamlandı: {target} halkının %{voteShare} kadarı bağımsızlık lehine oy kullandığı için öneri onaylanmadı. Bölge il olarak kalmaya devam ediyor ve gerilim 70'e düştü.",
+      "referendumAfterCrackdownMessage": "Can kaybına yol açan kalabalık dağıtma müdahalesinin ardından {target} gerilimi 100'e ulaştı. Bağımsızlık referandumu {votingEndsAt} tarihine kadar başlatıldı.",
+      "rebellionMessage": "{target} halkı isyan etti. Gerilim {increase} puan arttı ve şu anda {tension} düzeyine ulaştı.",
+      "intimidationIncreased": "{target} bölgesine yönelik gözdağı başarılı oldu. Gerilim {increase} puan arttı.",
+      "intimidationAtMaximum": "{target} bölgesine yönelik gözdağı kaydedildi ancak gerilim zaten en üst düzeyde.",
+      "lootingIncreased": "{target} yağmalaması başarılı oldu. Gerilim {increase} puan arttı.",
+      "lootingAtMaximum": "{target} yağmalaması kaydedildi ancak gerilim zaten en üst düzeyde.",
+      "aidSent": "{target} bölgesine {item} içeren {category} yardımı başarıyla gönderildi. Gerilim {reduction} puan düştü.",
+      "aidAtMinimum": "{target} bölgesine {item} içeren {category} yardımı başarıyla gönderildi. Zaten en alt düzeye ulaştığı için gerilim 0 olarak kaldı.",
+      "ideologyFailed": "{target} bölgesinde ideoloji aşılama vatandaşlar tarafından reddedildiği için başarısız oldu. Gerilim {increase} puan arttı. Bu görevin başarı olasılığı %{chance}.",
+      "ideologyFailedAtMaximum": "{target} bölgesinde ideoloji aşılama vatandaşlar tarafından reddedildiği için başarısız oldu. Gerilim zaten en üst düzeyde. Bu görevin başarı olasılığı %{chance}.",
+      "ideologySucceeded": "İdeoloji aşılama başarılı oldu. {target} ideolojisi artık ülkenizin ideolojisini izliyor: {ideology}.",
+      "missionaryFailed": "{target} bölgesinde misyoner görevlendirme vatandaşlar tarafından reddedildiği için başarısız oldu. Gerilim {increase} puan arttı. Bu görevin başarı oranı %{chance}.",
+      "missionaryFailedAtMaximum": "{target} bölgesinde misyoner görevlendirme vatandaşlar tarafından reddedildiği için başarısız oldu. Gerilim zaten en üst düzeyde. Bu görevin başarı oranı %{chance}.",
+      "missionarySucceeded": "Misyoner görevlendirme başarılı oldu. {target} dini artık ülkenizin dinini izliyor: {religion}.",
+      "taxSucceeded": "{target} bölgesinde vergi başarıyla yürürlüğe kondu. Bütçe {taxRevenue} (il bütçesinin %3'ü) ve devlet net hazinesi {netBalanceIncrease} (il pozitif net hazinesinin %3'ü) arttı."
+    },
+    "provinceIndependence": {
+      "pbbTitle": "BM İŞGALİ SONA ERDİRİLDİ",
+      "referendumTitle": "BAĞIMSIZLIK REFERANDUMU ONAYLANDI",
+      "restoredTitle": "İL BAĞIMSIZLIĞI GERİ KAZANILDI",
+      "pbbSender": "BM Ortak Kuvvetleri",
+      "pbbMessage": "{target}, BM işgalinden kurtarıldı ve egemenliği geri verildi.",
+      "referendumMessage": "{target} halkının %{voteShare} kadarı bağımsızlık yönünde oy kullandı ve referandum onaylandı. İlhak statüsü kaldırıldı, bölge istatistikleri geri yüklendi ve harita rengi güncellendi.",
+      "restoredMessage": "{target} bağımsızlığını kazandı. İlhak statüsü kaldırıldı, bölge istatistikleri geri yüklendi ve harita rengi güncellendi."
+    },
+    "provinceIndependenceFailure": {
+      "title": "BAĞIMSIZLIK GERİ YÜKLEMESİ BAŞARISIZ",
+      "sender": "{country} Hükûmeti",
+      "message": "{target} bağımsızlığı henüz işlenemedi: {error}",
+      "unknownError": "Bölge verileri geri yüklenirken bir hata oluştu."
+    },
+    "invasionDecision": {
+      "approvedTitle": "İSTİLA KARARI ONAYLANDI, SALDIRI İPTAL EDİLDİ",
+      "rejectedTitle": "ÜYE DEVLET BM KARARINA SAYGI GÖSTERDİ",
+      "approvedMessage": "{proposer} ülkesinin {target} ülkesine yönelik istila kararı onaylandı, ancak ilgili ülke saldırıyı sürdürmedi.",
+      "rejectedMessage": "{proposer} ülkesinin {target} ülkesine yönelik istila kararı reddedildi. İlgili ülke, %25 yetkisiz ihlal olasılığı başarısız olunca saldırı niyetinden vazgeçti.",
+      "sender": "Birleşmiş Milletler Sekreterliği"
+    },
+    "icbmAssembly": {
+      "title": "MONTAJ TAMAMLANDI: {count} ICBM Füzesi Muharebeye Hazır!",
+      "sender": "Ulusal Nükleer Stratejik Komutanlık",
+      "message": "STRATEJİK DEVLET HABERİ! {country} ülkesine ait {count} adet Kıtalararası Balistik Füzenin (ICBM) montajı tamamlandı ve askerî üste teyakkuzda hazır bekliyor! Etkin toplam ICBM stoku: {total} birim.",
+      "effect": "Cephaneliğe Muharebeye Hazır {count} Adet ICBM Füzesi Eklendi"
+    },
+    "espionageRecovery": {
+      "title": "CASUSLUK ETKİSİ SONA ERDİ",
+      "sender": "Devlet İstihbarat Kurumu",
+      "message": "Casusluk etkisi sona erdi. Askerî güç ve can puanı normal değerine döndü; birlik ve teçhizat sayısı değişmedi."
+    },
+    "peacekeeperArrival": {
+      "title": "BARIŞ GÜCÜ BİRLİKLERİ ULAŞTI",
+      "sender": "BM Barış Gücü Karargâhı"
+    },
+    "requestedInvasion": {
+      "defenseSender": "Savunma Bakanlığı",
+      "foreignAffairsSender": "Dışişleri Bakanlığı — {attackerCountry}",
+      "alliedDefenseSender": "Savunma Bakanlığı ve Müttefikler ({attackerCountry})",
+      "sameCountryTitle": "Müttefik Saldırısı İptal Edildi",
+      "sameCountryMessage": "{attackerCountry} ve {targetCountry} aynı ülke olduğu için saldırı iptal edildi.",
+      "noCityTitle": "📍 Hedef Şehir Seçilmedi",
+      "noCityMessage": "Hedef şehir henüz seçilmediği için {attackerCountry} ülkesinin {targetCountry} ülkesine yönelik saldırı talebi iptal edildi.",
+      "invalidCityTitle": "📍 Hedef Şehir Geçersiz",
+      "invalidCityMessage": "{city} şehri artık hedef ülkeye ait olmadığı veya harita verilerinde bulunmadığı için {attackerCountry} ülkesinin {targetCountry} ülkesine saldırısı iptal edildi. Hâlâ geçerli bir hedef şehir seçin.",
+      "targetCapturedTitle": "⚔️ Saldırı Talebi İptal Edildi",
+      "targetCapturedMessage": "{city} şehri başka bir ülke tarafından ele geçirildiği için {targetCountry} ülkesine yönelik saldırı talebi iptal edildi.",
+      "attackerGoneTitle": "⚔️ Saldırı Talebi İptal Edildi",
+      "attackerGoneMessage": "{attackerCountry} ülkesinin operasyon başlatacak toprağı kalmadığı için saldırı talebi iptal edildi.",
+      "declinedTitle": "📩 Saldırı Talebi Reddedildi",
+      "declinedMessage": "{attackerCountry}, {targetCountry} ülkesine yönelik saldırı talebini reddetti. {amount} NEO teklifindeki onay olasılığı %{chance} idi.",
+      "warBanTitle": "🕊️ Saldırı BM Kararıyla İptal Edildi",
+      "warBanMessage": "Küresel savaş yasağı hâlâ yürürlükte olduğu için {attackerCountry} ülkesinin {targetCountry} ülkesine yönelik saldırı planı engellendi.",
+      "selfAttackTitle": "Saldırı İptal Edildi",
+      "selfAttackMessage": "{targetCountry} kendi ülkeniz olduğu için saldırı iptal edildi.",
+      "acceptedTitle": "⚔️ Müttefik Saldırı Operasyonu Başlatıldı",
+      "acceptedMessage": "Saldırı talebi kabul edildi! {attackerCountry} Silahlı Kuvvetleri {amount} NEO teklifini kabul ettikten sonra {targetCountry} yönüne ilerliyor. Onay olasılığı: %{chance}."
+    },
+    "militaryOperations": {
+      "retreatTitle": "🏳️ BİRLİKLER GERİ ÇEKİLDİ",
+      "retreatSender": "Silahlı Kuvvetler Genelkurmay Başkanlığı ({attacker})",
+      "retreatMessage": "{target} ülkesine yönelik saldırı operasyonu sonlandırıldı. Birlikler toprak ilhakı yapılmadan ana karargâha geri çekildi."
+    },
+    "coup": {
+      "sender": "Gizli Operasyonlar Komutanlığı",
+      "failedTitle": "Darbe Operasyonu Başarısız",
+      "failedMessages": {
+        "missingData": "Ülke veya ideoloji verileri eksik; darbe gerçekleştirilmedi.",
+        "selfTarget": "Kendi ülkenize karşı darbe yapılamaz.",
+        "updateUnavailable": "Ülke veri güncellemesi kullanılamıyor; darbe gerçekleştirilmedi.",
+        "intercepted": "{target} ülkesindeki darbe operasyonu yerel güvenlik güçleri ve karşı istihbarat tarafından engellendi (olasılık: %{chance}). Diplomatik ilişkiler keskin biçimde bozuldu.",
+        "saveFailed": "Hedef ülke durumu simülasyona kaydedilemedi."
+      },
+      "successTitle": "Darbe Operasyonu Başarılı",
+      "successMessage": "{target} ülkesindeki darbe operasyonu başarılı oldu. Hedef ülke kukla devlete dönüştü ve diplomatik ilişkiler {relationIncrease} puan arttı."
+    },
+    "icbmImpact": {
+      "attackerTitle": "💥 ICBM NÜKLEER VURUŞ ETKİSİ!",
+      "attackerSender": "Nükleer Stratejik Komuta Merkezi",
+      "attackerMessage": "ICBM savaş başlığımız savunma altyapısını başarıyla imha etti ve {country} ülkesinin askerî gücünü %30 azalttı!",
+      "defenderTitle": "☢️ ICBM VURUŞU NEDENİYLE ASKERÎ HASAR!",
+      "defenderSender": "Silahlı Kuvvetler Genelkurmay Başkanlığı",
+      "defenderMessage": "ACİL DURUM UYARISI! Düşman ({country}) ICBM savaş başlığının patlaması askerî üssümüzü yerle bir etti. Ülke ulusal savunma askerî gücünün %15'ini kaybetti!",
+      "retaliationTitle": "🚨 MİSİLLEME ICBM SALDIRISI FIRLATILDI!",
+      "retaliationSender": "Savunma Bakanlığı ve Ulusal Erken Uyarı Radarı",
+      "retaliationMessage": "NÜKLEER ACİL DURUM UYARISI! {attacker} saldırıya uğradıktan sonra sessiz kalmadı. Fırlatmayı tespit ettiler ve derhâl {target} başkentine stratejik ICBM balistik füzesiyle karşılık verdiler!",
+      "conventionalRetaliationTitle": "⚔️ MİSİLLEME SALDIRISI: İSTİLA OPERASYONU BAŞLATILDI!",
+      "conventionalRetaliationSender": "Askerî İstihbarat Genel Karargâhı",
+      "conventionalRetaliationMessage": "SAVAŞ ACİL DURUMU! ICBM füze saldırımıza yanıt olarak {attacker} silahlı kuvvetleri, {target} ülkesine karşı misilleme askerî istilası başlatmak üzere tüm kara, deniz ve hava filolarını seferber etti!"
+    },
+    "unapprovedInvasion": {
+      "organizationTitle": "🚫 ULUSLARARASI ÖRGÜT ÜYELİĞİ İPTAL EDİLDİ",
+      "sender": "Birleşmiş Milletler Sekreterliği ve Küresel Topluluk",
+      "organizationMessage": "{attacker}, BM İstila Kararı yetkisi olmadan {target} ülkesine askerî istila düzenlediği için uluslararası örgütten çıkarıldı.",
+      "councilTitle": "🏛️ BM GÜVENLİK KONSEYİ GEÇİCİ ÜYELİK KOLTUĞU İPTAL EDİLDİ",
+      "councilSender": "BM Güvenlik Konseyi Başkanlığı",
+      "councilMessage": "{attacker} ülkesinin BM Güvenlik Konseyi Geçici Üyesi statüsü, BM karar yetkisi olmadan {target} ülkesine yasa dışı askerî saldırı düzenlediği için iptal edildi. BM Güvenlik Konseyindeki özel oy hakkı ve etkisi kaldırıldı!",
+      "sanctionsTitle": "💥 ULUSLARARASI KINAMA VE PEŞ PEŞE YAPTIRIMLAR",
+      "sanctionsSender": "Dışişleri Bakanlığı ve Uluslararası Topluluk",
+      "sanctionsMessage": "{attacker}, BM yetkisi olmadan {target} ülkesine askerî saldırıyı zorladığı için küresel toplum tarafından yaptırıma ve kınamaya maruz kaldı. {affectedCountries} diğer ülkede diplomatik ilişkiler bozuldu.",
+      "sanctionNoticeTitle": "⚠️ BM GÜVENLİK KONSEYİ KARARI OLMADAN İSTİLA",
+      "sanctionNoticeSender": "Birleşmiş Milletler Sekreterliği",
+      "sanctionNoticeMessage": "{attacker}, hedef için onaylanmış ve hâlen yürürlükte olan bir BM İstila Kararı yetkisi olmadan {target} ülkesine saldırdı. {group} bünyesine {sanction} sunuldu; yaptırım yalnızca karar onaylanırsa yürürlüğe girer.",
+      "sanctionTypes": {
+        "arms_embargo": "Silah Satışı Ambargosu",
+        "economic_embargo": "Ekonomik Ambargo",
+        "economic": "Ekonomik Abluka",
+        "naval": "Deniz Ablukası",
+        "full": "Tam Abluka",
+        "military": "Askerî İstila"
+      },
+      "sanctionGroups": {
+        "generalAssembly": "BM Genel Kurulu",
+        "securityCouncil": "BM Güvenlik Konseyi"
+      }
+    },
+    "securityCouncilElection": {
+      "sender": "Birleşmiş Milletler Genel Kurul Sekreterliği",
+      "dataTitle": "⚠️ BM GÜVENLİK KONSEYİ SEÇİM VERİLERİ HENÜZ EKSİK",
+      "dataMessage": "Yıllık seçim gündemi tüm 193 üye devlet için profil gerektirir. Şu anda eşleşen {profiledVoters} profil mevcut; oylama henüz işlenemiyor.",
+      "delayedTitle": "⚠️ BM GÜVENLİK KONSEYİ SEÇİM GÜNDEMİ ERTELENDİ",
+      "delayedMessage": "BM Güvenlik Konseyi seçim gündemi aşamaları henüz işlenemedi.",
+      "loadFailedTitle": "⚠️ BM GÜVENLİK KONSEYİ SEÇİM TAKVİMİ YÜKLENEMEDİ",
+      "loadFailedMessage": "Ülke verileri yüklenemediği için Haziran ayı seçim gündemi henüz işlenemedi."
+    },
+    "embassyCompletion": {
+      "title": "Büyükelçilik İnşası Tamamlandı",
+      "sender": "Dışişleri Bakanlığı",
+      "message": "{target} ülkesindeki Büyükelçiliğin inşası tamamlandı ve artık etkin."
+    },
+    "militaryAidLate": {
+      "title": "Askerî Yardım Muharebeye Yetişemedi",
+      "sender": "Savunma Bakanlığı",
+      "unknownAlly": "müttefik ülke",
+      "message": "Yardım birlikleri {allyCountry} ülkesindeki muharebe başlamadan önce ulaşamadı. Birlikler geri gönderildi ve muharebeye katılmadı."
+    },
+    "peacekeeperDeparture": {
+      "title": "Barış Gücü Birlikleri Yola Çıkarıldı",
+      "sender": "BM Barış Gücü Karargâhı",
+      "message": "Barış gücü konvoyu {target} başkentine doğru ilerliyor. Tahminî varış tarihi: {arrivalDate} ({arrivalDays} günlük yolculuk)."
+    },
+    "npcWar": {
+      "title": "ÜLKELER ARASI SAVAŞ",
+      "sender": "{attacker} Dışişleri Bakanlığı",
+      "message": "{attacker}, {target} ülkesine karşı saldırı başlattı. Birlik hareketleri haritada görülmektedir ve çatışmanın gelişimi haberlerde bildirilecektir."
+    },
+    "aiWar": {
+      "annexTitle": "{attacker} İLE {target} ARASINDA DEVLETLER ARASI SAVAŞ",
+      "lootTitle": "ULUSLARARASI ÇATIŞMA: ÜLKE YAĞMALANDI",
+      "sender": "{attacker} Savaş Raporu",
+      "annexMessage": "{attacker} savaşı kazandı ve {target} topraklarının tamamını ilhak etti.",
+      "lootMessage": "{attacker} savaşı kazandı ve {target} ülkesinin hazinesini ({cash} NEO) ile kaynaklarını yağmaladı. İlgili ülkenin toprak sahipliği değişmedi.",
+      "annexModalTitle": "ÜLKE İLHAK EDİLDİ",
+      "lootModalTitle": "ÜLKE YAĞMALANDI",
+      "annexModalMessage": "{attacker} savaşı kazandı. {target} topraklarının tamamı artık {attacker} ülkesinin bir parçası.",
+      "lootModalMessage": "{attacker} savaşı kazandı ve {target} kaynaklarını yağmaladı. Saldırıya uğrayan ülkenin toprak sahipliğinde değişiklik olmadı."
+    },
+    "embassyConstruction": {
+      "title": "Büyükelçilik İnşası Başladı",
+      "sender": "{country} Dışişleri Bakanlığı",
+      "message": "{target} ülkesinde büyükelçilik inşası başladı ve {date} tarihinde tamamlanması planlanıyor."
+    },
+    "aidDelivery": {
+      "title": "Müttefik Yardımı Ulaştı",
+      "sender": "{country} Dışişleri Bakanlığı",
+      "message": "{country} ülkesinden gelen yardım konvoyu ulaştı: ulusal envantere {amount} {resource} eklendi.",
+      "defaultCountryName": "Müttefik"
+    },
+    "playerLoot": {
+      "title": "YAĞMA OPERASYONU BAŞARILI",
+      "sender": "Silahlı Kuvvetler Genelkurmay Başkanlığı ({attacker})",
+      "message": "{target} üzerindeki yağma operasyonu başarıyla gerçekleştirildi! {cash} NEO tutarında devlet hazinesi ve doğal kaynaklar güvence altına alındı.{lossNote}",
+      "lossNote": "Filonuzun muharebe kayıpları (%{percent}): {losses}."
+    },
+    "conquest": {
+      "title": "ŞEHİR BAŞARIYLA FETHEDİLDİ",
+      "pbbTitle": "BÖLGE BM TARAFINDAN İŞGAL EDİLDİ",
+      "noCityTitle": "Şehir İlhakı İptal Edildi",
+      "sender": "Silahlı Kuvvetler Genelkurmay Başkanlığı ({attacker})",
+      "pbbSender": "BM Ortak Kuvvetleri",
+      "noCitySender": "Silahlı Kuvvetler Genelkurmay Başkanlığı",
+      "cityMessage": "{attacker} birlikleri {target} ülkesindeki {city} şehrini başarıyla fethetti. {outcome}{lossNote} Fethedilen bölge haritada parlak yeşil renkle işaretlenir.",
+      "pbbMessage": "BM ortak kuvvetleri {target} ülkesindeki {city} şehrini başarıyla işgal etti. Bölge katılımcı bir ülkenin değil, BM yönetiminin altındadır.{lossNote}",
+      "noCityMessage": "{target} ülkesindeki hedef şehir harita verilerinde bulunamadı. Hiçbir bölge değiştirilmedi.",
+      "fullCollapse": "Başkent veya kayıtlı tüm şehirler düştü; {target} artık çöktü ve tamamen ilhak edildi.",
+      "remainingCities": "{target} ülkesindeki diğer şehirler önceki sahiplerinin elinde kalmaya devam ediyor.",
+      "lossNote": "Filonuzun muharebe kayıpları (%{percent}): {losses}."
+    },
+    "pbb": {
+      "sender": "Birleşmiş Milletler Sekreterliği",
+      "securityCouncilSender": "BM Yüksek Güvenlik Konseyi",
+      "unauthorizedAttackCancelledTitle": "Yetkisiz Saldırı Planı İptal Edildi",
+      "unauthorizedAttackCancelledMessage": "{attacker} ülkesinin {target} ülkesine yönelik saldırısı başlatılmadı. Yetkisiz saldırıların yalnızca %{chance} şansı vardır; bu girişim çatışma başlamadan iptal edildi.",
+      "unauthorizedAttacksCancelledTitle": "Yetkisiz Saldırılar İptal Edildi",
+      "unauthorizedAttacksCancelledMessage": "{count} yetkisiz uluslararası çatışma planı iptal edildi. Karar olmadan saldırı olasılığı %{chance}; yetki denetimini geçen saldırılar yaptırımsız ilerleyebilir.",
+      "warBanCancelledTitle": "BM Savaş Yasağı Saldırıyı Durdurdu",
+      "warBanCancelledMessage": "{count} askerî saldırı planı iptal edildi. Savaş yasağı etkin; yetki denetimini veya ihlal olasılığını geçen planların yalnızca %{chance} kadarı ilerleyebilir."
+    },
+    "espionage": {
+      "incomingSender": "Devlet İstihbarat Kurumu ({partner})",
+      "incomingEffect": "Müdahale edilmezse 30–60 gün boyunca -%5 askerî güç ve can puanı.",
+      "incomingTitles": {
+        "ringan": "Hafif Casusluk: {partner} Tarafından Sınır Sızması",
+        "sedang": "Orta Düzey Casusluk: {partner} Tarafından Askerî Üsse Sızma",
+        "berat": "Ağır Casusluk: {partner} Casusluk Ağı"
+      },
+      "incomingMessages": {
+        "ringan": "Sayın Komutan! {partner} kökenli yabancı bir istihbarat ajanı resmî izin olmadan sınır karakolundan geçmeye çalışırken tespit edildi. Sınır muhafızları ilk hareketlerini engelledi.",
+        "sedang": "Güvenlik Uyarısı! {partner} casusluk ajanı doğu bölgesindeki askerî tesise sızdı. Silah etkinliğine dair bazı gizli belgelerin sızma riski var!",
+        "berat": "İSTİHBARAT ACİL DURUMU! {partner} ülkesinden üst düzey bir casus ağı ulusal araştırma verilerini ve askerî filolarımızın konumlarını sızdırıyor!"
+      },
+      "activeTitle": "CASUSLUK ETKİSİ ETKİN",
+      "activeSender": "Devlet İstihbarat Kurumu",
+      "activeMessage": "Casusluk etkisi {remainingDays} oyun günü boyunca askerî gücü ve can puanını ×0,95 düzeyine düşürür. Birlik ve teçhizat sayısı değişmez.",
+      "extendedMessage": "Yeni casusluk etkisi mevcut etkiyi uzattı veya sürdürdü. Askerî güç ve can puanı ×0,95 olarak kalır (birikmez); kalan süre {remainingDays} gün.",
+      "targets": {
+        "default": "Devlet İstihbarat Bilgileri",
+        "military": "Askerî ve Savunma İstihbaratı",
+        "economy": "Ekonomi ve Bütçe İstihbaratı"
+      },
+      "offensiveSuccessTitle": "Casusluk Görevi Başarılı: {country}",
+      "offensiveFailureTitle": "Casusluk Görevi Başarısız: {country}",
+      "offensiveMilitaryMessage": "İstihbarat operasyon raporu: ajan {country} ülkesinden askerî verileri ({target}) başarıyla çıkardı. Toplam {totalUnits} birim: kara {landUnits}, hava {airUnits} ve deniz {navalUnits}.",
+      "offensiveEconomyMessage": "İstihbarat operasyon raporu: ajan {country} ülkesinden mali verileri ({target}) başarıyla elde etti. Bütçe {budget} NEO; tahminî günlük vergi geliri {dailyTax} NEO.",
+      "offensiveGenericMessage": "İstihbarat operasyon raporu: ajan {country} ülkesine sızarak stratejik verileri ({target}) başarıyla çıkardı. Karşı tarafın gizli belgeleri şifrelenip merkez karargâha gönderildi.",
+      "offensiveFailureMessage": "Acil istihbarat raporu: {country} ülkesine yönelik casusluk görevi ({target}) başarısız oldu. Ajan karşı tarafın karşı istihbarat ağı tarafından tespit edildi ve tahliye edilmek zorunda kaldı.",
+      "offensiveSuccessEffect": "{country} ülkesinden elde edilen istihbarat verileri ({target}) güvenceye alındı.",
+      "offensiveMilitaryEffect": "Askerî veriler ({target}) güvenceye alındı: toplam {totalUnits} birim.",
+      "offensiveEconomyEffect": "Mali veriler ({target}) güvenceye alındı: bütçe {budget} NEO, tahminî günlük vergi {dailyTax} NEO.",
+      "offensiveFailureEffect": "Görev başarısız. Ajan {target} verilerini elde edemedi.",
+      "offensiveSender": "Devlet İstihbarat Kurumu (Özel Operasyonlar)"
+    },
+    "sabotage": {
+      "incomingMessage": "{partner} ile bağlantılı {eventName} tespit edildi. Kritik tesisleri koruyun ve hasarı derhâl giderin.",
+      "incomingSender": "Savunma ve Güvenlik Bakanlığı",
+      "defaultTarget": "Askerî Tesisler",
+      "targetOptions": {
+        "militaryFacility": "Askerî Tesisler ve Fabrikalar",
+        "energyInfrastructure": "Elektrik ve Enerji Altyapısı",
+        "foodProduction": "Gıda Üretimi",
+        "manufacturing": "İmalat"
+      },
+      "eventNames": {
+        "infrastruktur": "ulusal altyapı sabotajı",
+        "militer": "askerî tesis patlaması",
+        "siber": "savunma ağına yönelik siber saldırı",
+        "nuklir": "nükleer tesis sabotajı"
+      },
+      "effects": {
+        "infrastruktur": "Müdahale edilmezse elektrik ve enerji madeni binalarında -%5",
+        "militer": "Müdahale edilmezse askerî teçhizatta kalıcı olarak -%5",
+        "siber": "Müdahale edilmezse askerî teçhizatta kalıcı olarak -%5",
+        "nuklir": "Müdahale edilmezse askerî teçhizatta kalıcı olarak -%5"
+      },
+      "impactTitle": "SABOTAJ HASARI MEYDANA GELDİ",
+      "impactSender": "Savunma ve Güvenlik Bakanlığı",
+      "infrastructureResultMessage": "Sabotaj, tür başına elektrik ve enerji madeni binalarını %5 azalttı (en az 1). Hasar: {losses}.",
+      "militaryResultMessage": "Sabotaj, kategori başına askerî teçhizatı kalıcı olarak %5 azalttı. Kayıplar: {losses}. Personel/piyade azaltılmadı.",
+      "lossEntry": "{unit}: -{lost} (kalan {remaining})",
+      "noInfrastructureLosses": "Azaltılabilecek elektrik veya enerji madeni binası yok.",
+      "noMilitaryLosses": "Azaltılabilecek askerî teçhizat yok.",
+      "infrastructureItems": {
+        "litium": "Lityum Madeni",
+        "logam_tanah_jarang": "Nadir Toprak Elementleri Madeni",
+        "bijih_besi": "Demir Cevheri Madeni"
+      },
+      "offensiveSuccessTitle": "Sabotaj Görevi Başarılı: {country}",
+      "offensiveFailureTitle": "Sabotaj Görevi Başarısız: {country}",
+      "offensiveSuccessMessage": "Gizli operasyon {country} topraklarındaki {target} hedefine başarıyla zarar verdi. Rakip tesisindeki hasar doğrulandı.",
+      "offensiveFailureMessage": "{country} topraklarındaki {target} hedefine yönelik operasyon rakibin savunma sistemi tarafından engellendi.",
+      "offensiveSuccessEffect": "{target} tesisi başarıyla tahrip edildi ve hedefin askerî gücü azaldı.",
+      "offensiveFailureEffect": "Görev başarısız. {target} tesisi sağlam kaldı.",
+      "offensiveSender": "Özel Kuvvetler Komutanlığı ve Muharebe İstihbaratı"
+    },
+    "socialCultural": {
+      "religionValues": {
+        "Islam": "İslam",
+        "Katolik": "Katoliklik",
+        "Protestan": "Protestanlık",
+        "Hindu": "Hinduizm",
+        "Buddha": "Budizm",
+        "Shinto": "Şintoizm",
+        "Yahudi": "Yahudilik",
+        "Ateisme": "Ateizm"
+      },
+      "ideologyValues": {
+        "Demokrasi": "Demokrasi",
+        "Monarki": "Monarşi",
+        "Kapitalisme": "Kapitalizm",
+        "Sosialisme": "Sosyalizm",
+        "Komunisme": "Komünizm",
+        "Nasionalisme": "Milliyetçilik",
+        "Konservatisme": "Muhafazakârlık",
+        "Liberalisme": "Liberalizm",
+        "Otoritarianisme": "Otoriterlik"
+      },
+      "religion": {
+        "title": "Devletin Resmî Dini Değişti: {from} → {to}",
+        "scheduledTitle": "Din Değişikliği Planlandı: {from} → {to}",
+        "message": "Hükûmet devletin resmî din statüsünü {from} iken {to} olarak değiştirdi. Bu karar toplum içinde sosyal dinamikleri tetikledi.",
+        "scheduledMessage": "{from} iken {to} olarak planlanan din değişikliğinin {completionDate} tarihinde tamamlanması öngörülüyor. Değişiklik bu tarihten sonra yürürlüğe girecektir.",
+        "sender": "Diyanet İşleri ve Ulusal Kültür Bakanlığı",
+        "eventChains": {
+          "atheism_1_msg": "Ana cami ve kiliselerin önünde büyük gösteriler düzenlendi.",
+          "atheism_1_eff": "-%10 İstikrar",
+          "atheism_2_msg": "Ulusal dinî kanaat önderleri dinî referandum talep ediyor.",
+          "atheism_2_eff": "-%5 Onay",
+          "atheism_3_msg": "Dindar ülkelerle diplomatik ilişkiler bozuldu.",
+          "atheism_3_eff": "-15 Diplomasi",
+          "atheism_islam_1_msg": "Ülke genelinde dinî ve sosyal faaliyetlerde canlanma yaşandı.",
+          "atheism_islam_1_eff": "+%10 Memnuniyet",
+          "atheism_islam_2_msg": "Yeni çalışma merkezleri ve ibadethanelerin inşası hızla sürüyor.",
+          "atheism_islam_2_eff": "+%5 İnşaat",
+          "atheism_islam_3_msg": "Orta Doğu ülkelerinden yatırım ve hibeler akmaya başladı.",
+          "atheism_islam_3_eff": "+%15 Sermaye",
+          "atheism_catholic_1_msg": "Manevi uyanış ve dinî insani yardım faaliyetleri başladı.",
+          "atheism_catholic_1_eff": "+%10 Memnuniyet",
+          "atheism_catholic_2_msg": "İbadet tesisleri ve din eğitimi kurumlarının inşası hızla sürüyor.",
+          "atheism_catholic_2_eff": "+%5 İnşaat",
+          "atheism_catholic_3_msg": "Vatikan ve Avrupa bağışçı kuruluşlarıyla yakın iş birliği kuruldu.",
+          "atheism_catholic_3_eff": "+10 Diplomasi"
+        }
+      },
+      "ideology": {
+        "title": "Devlet İdeolojisi Değişti: {from} → {to}",
+        "scheduledTitle": "İdeoloji Değişikliği Planlandı: {from} → {to}",
+        "message": "Hükûmet devlet ideolojisinin yönünü {from} iken {to} olarak değiştirdi. Bu değişiklik ulusal sosyal ve ekonomik politikaları etkilemektedir.",
+        "scheduledMessage": "{from} iken {to} olarak planlanan ideoloji değişikliğinin {completionDate} tarihinde tamamlanması öngörülüyor. Değişiklik bu tarihten sonra yürürlüğe girecektir.",
+        "sender": "Devlet İdeolojisi Değişikliği Danışma Konseyi"
+      },
+      "doctrine": {
+        "title": "Yeni Doktrin Politikası: {sliderLabel}",
+        "message": "Hükûmet {sliderLabel} göstergesini %{fromValue} düzeyinden %{toValue} düzeyine güncelledi.",
+        "sender": "Adalet, İnsan Hakları ve Devlet Politikaları Bakanlığı",
+        "stats": {
+          "approval": "Onay",
+          "stability": "İstikrar",
+          "diplomacy": "Diplomasi",
+          "economy": "Ekonomi",
+          "gdp": "GSYİH",
+          "population": "Nüfus",
+          "satisfaction": "Memnuniyet",
+          "humanRights": "İnsan Hakları",
+          "tourism": "Turizm",
+          "foreignInvestment": "Yabancı Yatırım",
+          "localIndustry": "Yerel Sanayi"
+        },
+        "sliders": {
+          "speechScore": "Konuşma ve Basın Özgürlüğü",
+          "religionScore": "Din Özgürlüğü",
+          "demoScore": "Gösteri ve Eylem Hakkı",
+          "transparencyScore": "Bütçe ve Kamu Şeffaflığı",
+          "mediaScore": "Medya ve Yayıncılık",
+          "internetScore": "İnternet ve Dijital Erişim",
+          "borderScore": "Sınır ve Göç",
+          "tradeScore": "Ticaret ve Piyasa",
+          "diplomacyScore": "Diplomasi ve Çok Taraflılık"
+        }
+      }
+    },
+    "basicNeeds": {
+      "electricity": {
+        "title": "ELEKTRİK KRİZİ UYARISI: %{step} Güç Açığı",
+        "sender": "Ulusal Elektrik Kurumu ve Elektrik Şebekesi",
+        "message": "Ulusal elektrik şebekesinde {deficit} MW düzeyinde arz açığı yaşanıyor (toplam yükün %{step}'i). Mevcut üretim {production} MW iken tahminî tüketim {consumption} MW düzeyine ulaşıyor. Dönüşümlü kesintileri önlemek için derhâl ek santraller devreye alın. Bu kriz halk memnuniyeti sıralamasını {ratingPenalty} puan düşürmektedir."
+      },
+      "housing": {
+        "title": "YERLEŞİM AÇIĞI UYARISI: Vatandaş Konut İhtiyacı",
+        "criticalTitle": "KRİTİK KONUT KRİZİ: Memnuniyet Endeksi {satisfaction}/100!",
+        "sender": "Konut ve Yerleşim Bölgeleri Bakanlığı",
+        "message": "Konut memnuniyeti endeksi {satisfaction}/100 düzeyinde. {shortage} kişi henüz insana yakışır bir konuta sahip değil (toplam {population} kişiden yalnızca %{percentage} kadarı karşılanabiliyor). Bu krizi çözmek için sosyal destekli konut, apartman veya diğer yerleşimler inşa edin."
+      },
+      "food": {
+        "title": "GIDA AÇIĞI: {total} Kategoriden {count} Tanesi Dikkat Gerektiriyor",
+        "sender": "Tarım Bakanlığı ve Ulusal Gıda Kurumu",
+        "message": "{total} temel kategoriden {count} tanesinde gıda ihtiyacı karşılama oranı hedefin altında. Kategoriler temel gıdayı, hayvansal ve bitkisel proteini, sebzeleri ve temel ihtiyaçları kapsamaktadır. Geride kalan kategorilerde üretimi, ithalatı veya dağıtımı artırın."
+      },
+      "publicServices": {
+        "title": "KAMU HİZMETLERİ KRİZİ: Hizmet Endeksi {score}/100!",
+        "sender": "Ulusal Kalkınma ve Kamu Hizmetleri Bakanlığı",
+        "message": "Kamu hizmetleri memnuniyet endeksi {score}/100 düzeyinde, yani asgari 20/100 sınırının altında. Altyapı, eğitim, sağlık, kolluk kuvvetleri, spor ve ticari hizmetler {population} kişinin ihtiyacını henüz karşılamıyor. Derhâl kamu tesisleri inşa edin."
+      },
+      "population": {
+        "title": "Nüfus Açığı Uyarısı",
+        "sender": "İçişleri Bakanlığı",
+        "message": "{country} nüfusu günde net {dailyLoss} kişi azalmaktadır. Bu durum sürerse 30 gün içinde düşüşün {monthlyLoss} kişiye ulaşması öngörülüyor. Gıda, konut ve sağlık hizmetleri politikalarını gözden geçirin."
+      }
+    },
+    "populationCrisis": {
+      "title": "{status}",
+      "sender": "Nüfus Bakanlığı",
+      "message": "{factor}, Kademe {tier} düzeyine geriledi. Net büyüme: {netGrowth} kişi/gün.",
+      "status": {
+        "nationalCrisis": "ULUSAL KRİZ",
+        "foodCrisis": "GIDA KRİZİ",
+        "demographicPressure": "DEMOGRAFİK BASKI",
+        "needsAttention": "DİKKAT GEREKTİRİYOR",
+        "stable": "İSTİKRARLI"
+      },
+      "factor": {
+        "pangan": "Gıda krizi",
+        "hunian": "Konut krizi",
+        "overpopulasi": "Aşırı nüfus",
+        "kesehatan": "Sağlık krizi"
+      }
+    },
+    "cabinet": {
+      "sender": "Kabine Sekreterliği ve Ulusal Bakanlıklar Konseyi",
+      "upgradeTitle": "KABİNE YÜKSELTMESİ: {department} (Seviye {oldLevel} → Seviye {newLevel})",
+      "upgradeMessage": "Cumhurbaşkanı ve Kabine, {department} biriminin Seviye {oldLevel} düzeyinden Seviye {newLevel} düzeyine çıkarılması için ek bütçe ve operasyonel kapasite artışını onayladı. Bu yükseltme {effect} etkisini güçlendirir.",
+      "restructureTitle": "KABİNE YENİDEN YAPILANDIRMASI: {department} (Seviye {oldLevel} → Seviye {newLevel})",
+      "restructureMessage": "Hükûmet, {department} bakanlık makamının verimliliğini Seviye {oldLevel} düzeyinden Seviye {newLevel} düzeyine ayarladı."
+    },
+    "organization": {
+      "names": {
+        "interpol": "Interpol",
+        "who": "Dünya Sağlık Örgütü (WHO)",
+        "unesco": "BM Eğitim, Bilim ve Kültür Örgütü (UNESCO)",
+        "wto": "Dünya Ticaret Örgütü (WTO)",
+        "ilo": "Uluslararası Çalışma Örgütü (ILO)",
+        "fao": "Gıda ve Tarım Örgütü (FAO)",
+        "imo": "Uluslararası Denizcilik Örgütü (IMO)",
+        "itu": "Uluslararası Telekomünikasyon Birliği (ITU)",
+        "wmo": "Dünya Meteoroloji Örgütü (WMO)",
+        "asean": "Güneydoğu Asya Uluslar Birliği (ASEAN)",
+        "eu": "Avrupa Birliği (AB)",
+        "arabLeague": "Arap Birliği",
+        "africanUnion": "Afrika Birliği (AU)",
+        "oic": "İslam İşbirliği Teşkilatı (İİT)",
+        "brics": "BRICS (Brezilya, Rusya, Hindistan, Çin, Güney Afrika)",
+        "nato": "Kuzey Atlantik Antlaşması Örgütü (NATO)",
+        "opec": "Petrol İhraç Eden Ülkeler Örgütü (OPEC)",
+        "g20": "Yirmiler Grubu (G20)"
+      },
+      "unCategory": "BM Örgütü",
+      "regionalCategory": "Bölgesel Örgüt",
+      "acceptedTitle": "{organization} Üyeliği Kabul Edildi",
+      "rejectedTitle": "{organization} Üyeliği Reddedildi",
+      "sender": "{organization} Sekreterliği",
+      "acceptedMessage": "{country} ülkesinin {organization} üyeliği başvurusu 30 günlük müzakerelerin ardından kabul edildi. Üyelik ve örgüt avantajları artık etkin.",
+      "rejectedMessage": "{country} ülkesinin {organization} üyeliği başvurusu 30 günlük müzakerelerin ardından reddedildi. Ülke ileriki bir tarihte yeniden başvuruda bulunabilir."
+    },
+    "security": {
+      "category": "Polis Olayı",
+      "title": "POLİS OLAYI: {eventName}",
+      "sender": "ULUSAL POLİS ({country})",
+      "message": "{country} ülkesinde {eventName} olayı bildirildi. Polis etkilenen vatandaşları koruma altına alıyor, olayı soruşturuyor ve güvenliği yeniden tesis etmek için önlemler alıyor.",
+      "risk": "Sağlık ve kolluk sektörlerinden kaynaklanan güvenlik riski: %{percent}",
+      "people": "Kişi",
+      "events": {
+        "armedRobbery": "Silahlı Soygun",
+        "financialRobbery": "Finans Merkezi Soygunu",
+        "burglary": "Hırsızlık ve Haneye Tecavüz",
+        "organizedCrime": "Organize Suç Şebekesi",
+        "unrest": "Kargaşa ve Kamu Düzeni Bozulması",
+        "pickpocketing": "Kamusal Alanlarda Yankesicilik",
+        "vehicleTheft": "Araç Hırsızlığı",
+        "digitalFraud": "Dijital Dolandırıcılık",
+        "vandalism": "Kamu Tesislerine Vandalizm",
+        "kidnapping": "Adam Kaçırma",
+        "extortion": "İşletmelere Yönelik Haraç",
+        "humanTrafficking": "İnsan Ticareti"
+      }
+    },
+    "tradeModal": {
+      "recommendation1": "Ekonomi Politikası menüsünden ekonomik sistemi değiştirin.",
+      "recommendation2": "Ekonomik merkezîleşme puanını 85'in altına düşürün.",
+      "recommendation3": "Daha açık bir ideoloji ve ticaret düzenlemelerini değerlendirin.",
+      "reason1": "Aşırı ekonomik merkezîleşme (puan 85'in üzerinde).",
+      "reason2": "Kapalı ideoloji devlet kontrolünü artırır.",
+      "reason3": "Uluslararası ticaret bloklarıyla korumacılık sürtüşmesi.",
+      "customReason": "{partner} ile ticaret, ulusal diplomasi ve düzenleme koşullarını karşılamıyor. Mevcut ekonomik sistem: {economy}."
+    },
+    "alliedAid": {
+      "title": "ASKERÎ YARDIM TALEBİ: {target}",
+      "sender": "{target} SAVUNMA BAKANLIĞI",
+      "allyStrength": "Müttefik Gücü",
+      "attackerStrength": "Saldıran Gücü"
+    }
+  },
+  "dynamicEventTranslations": {
+    "disaster": {
+      "message": "{eventName} olayı {country} ülkesini vurdu; {victims} kişiyi etkiledi ve {loss} NEO zarara yol açtı. Derhâl yardım dağıtın ve tahliye gerçekleştirin.",
+      "messageWithScale": "{eventName} olayı {country} ülkesini vurdu; {victims} kişiyi etkiledi ve {loss} NEO zarara yol açtı. {severityNote} Derhâl yardım dağıtın ve tahliye gerçekleştirin.",
+      "sender": "ULUSAL AFET YÖNETİM KURUMU ({country})",
+      "isolatedScale": "Saha analizi yerel ölçekli bir afeti doğruladı.",
+      "catastrophicScale": "Saha analizi felaket ölçeğinde bir afeti doğruladı.",
+      "categories": {
+        "geological": "Jeolojik Afet",
+        "hydrometeorological": "Hidrometeorolojik Afet",
+        "fire": "Yangın Afeti",
+        "coastal": "Deniz ve Kıyı Afeti",
+        "environmentalHealth": "Çevre Sağlığı Krizi"
+      },
+      "eventNames": {
+        "earthquakeLight": "Hafif Deprem",
+        "earthquakeMajor": "Büyük Deprem",
+        "volcanicEruption": "Yanardağ Patlaması",
+        "tsunami": "Tsunami",
+        "landslide": "Heyelan",
+        "majorFlood": "Büyük Sel",
+        "flashFlood": "Ani Sel",
+        "drought": "Uzun Süreli Kuraklık",
+        "tropicalStorm": "Tropikal Fırtına",
+        "cyclone": "Tropikal Siklon",
+        "tornado": "Hortum",
+        "hailstorm": "Aşırı Dolu Fırtınası",
+        "forestFire": "Orman Yangını",
+        "peatFire": "Turba Arazisi Yangını",
+        "industrialFire": "Sanayi Yangını",
+        "settlementFire": "Yoğun Yerleşim Yangını",
+        "coastalErosion": "Kıyı Erozyonu",
+        "waterspout": "Deniz Hortumu",
+        "seaLevelRise": "Deniz Seviyesi Yükselmesi",
+        "foodPoisoning": "Kitlesel Gıda Zehirlenmesi",
+        "waterContamination": "İçme Suyu Kirlenmesi",
+        "airPollution": "Aşırı Hava Kirliliği",
+        "hazardousWaste": "Tehlikeli Atık Krizi",
+        "heatwave": "Ölümcül Sıcak Hava Dalgası",
+        "snowstorm": "Aşırı Kar Fırtınası ve Donma",
+        "sinkhole": "Ani Dev Obruk",
+        "refineryFire": "Rafineri ve Petrol Deposu Yangını"
+      }
+    },
+    "outbreak": {
+      "title": "{outbreakType}: {eventName}",
+      "titleWithVariant": "{outbreakType}: {eventName} {variant}",
+      "message": "{country} ülkesinde {eventName} tespit edildi. {duration} gün boyunca {infected} enfekte kişi ve tahminen {deaths} can kaybı kaydedildi. Derhâl halk sağlığı önlemlerini uygulayın.",
+      "messageWithVariant": "{country} ülkesinde {eventName} tespit edildi. {duration} gün boyunca {infected} enfekte kişi ve tahminen {deaths} can kaybı kaydedildi. Tıbbi durum: {variant}. Derhâl halk sağlığı önlemlerini uygulayın.",
+      "sender": "SAĞLIK BAKANLIĞI VE WHO ({country})",
+      "epidemic": "HASTALIK SALGINI",
+      "pandemic": "KÜRESEL PANDEMİ",
+      "localizedCluster": "Yerelleşmiş Küme",
+      "superSpreader": "Süper Yayıcı Suş Mutasyonu",
+      "categories": {
+        "infectious": "Bulaşıcı Hastalık Salgını (Epidemi)",
+        "animalAndPlant": "Hayvan ve Bitki Hastalıkları (Epidemi)",
+        "mutations": "Genetik Mutasyon ve Süper Mikrop",
+        "pandemic": "Küresel Pandemi"
+      },
+      "eventNames": {
+        "dengue": "Dang Humması Salgını",
+        "malaria": "Sıtma Salgını",
+        "cholera": "Kolera Salgını",
+        "typhoid": "Tifo Salgını",
+        "tuberculosis": "Tüberküloz Salgını",
+        "hepatitisA": "Hepatit A Salgını",
+        "measles": "Kızamık Salgını",
+        "polio": "Çocuk Felci Salgını",
+        "diphtheria": "Difteri Salgını",
+        "rabies": "Kuduz Salgını",
+        "avianFlu": "H5N1 Kuş Gribi",
+        "footAndMouth": "Şap Hastalığı",
+        "ricePlanthopper": "Çeltik Kahverengi Bit Zararlısı",
+        "ganoderma": "Ganoderma Mantarı",
+        "tungro": "Tungro Virüsü",
+        "ratInfestation": "Kitlesel Fare İstilası",
+        "bananaWilt": "Muz Bakteriyel Solgunluğu",
+        "africanSwineFever": "Afrika Domuz Vebası (ASF)",
+        "superbug": "Dirençli Süper Mikrop Salgını",
+        "candidaAuris": "Ölümcül Mantar Salgını (Candida Auris)",
+        "autoimmune": "Kitlesel Otoimmün Hastalık",
+        "globalInfluenza": "Küresel İnfluenza Pandemisi",
+        "coronavirusVariant": "Mutant Koronavirüs Pandemisi",
+        "pathogenX": "Yeni Virüs Pandemisi (Patojen X)",
+        "mpox": "M Çiçeği (Mpox) Pandemisi",
+        "hivVariant": "Yeni Varyant HIV/AIDS Pandemisi",
+        "zombieVirus": "Zombi Virüsü (Biyo-Lab Sızıntısı)",
+        "engineeredSpanishFlu": "Mühendislik Ürünü İspanyol Gribi Mutasyonu",
+        "mysteriousEncephalitis": "Gizemli Ensefalit Salgını",
+        "congoHemorrhagicFever": "Kırım-Kongo Kanamalı Ateşi (KKKA) Salgını",
+        "marburgVariant": "Yeni Alt Tip Marburg Virüsü Pandemisi",
+        "redTide": "Deniz Biyo-Toksin Anomalisi (Kızıl Gelgit)"
+      }
+    },
+    "electricity": {
+      "title": "ELEKTRİK KRİZİ: {eventName} [{severity}]",
+      "message": "{country} ülkesindeki {eventName} olayı {deficit} MW açığa neden oldu ve yaklaşık {duration} gün boyunca {areaCount} alanı etkiledi.",
+      "sender": "DEVLET ELEKTRİK ŞİRKETİ (PLN) - {country}",
+      "ratingImpact": "Sıralama {impact} puan düştü",
+      "severities": {
+        "ringan": "HAFİF",
+        "sedang": "ORTA",
+        "berat": "AĞIR",
+        "kritis": "KRİTİK"
+      },
+      "eventNames": {
+        "mildShortage": "Hafif Elektrik Açığı",
+        "substationMaintenance": "Ana Trafo Merkezi Bakımı",
+        "gasShortage": "DGÇS için Doğal Gaz Arz Krizi",
+        "transmissionFault": "Ana Hat İletim Arızası",
+        "hydropowerDrought": "HES Kapasitesini Düşüren Şiddetli Kuraklık",
+        "turbineFailure": "Termik Santral Türbin Arızası",
+        "nationalEnergyCrisis": "Ulusal Enerji Krizi",
+        "systemicBlackout": "Büyük Çaplı Sistemik Elektrik Kesintisi"
+      },
+      "areas": {
+        "mediumHousing": "Orta ölçekli konutlar",
+        "commercialArea": "Ticari bölge",
+        "lightIndustry": "Hafif sanayi",
+        "cityCenterDistrict": "Şehir merkezi ilçesi",
+        "industrialZone": "Sanayi bölgesi",
+        "primaryGasPlant": "Ana doğal gaz santrali",
+        "manufacturingIndustry": "İmalat sanayisi",
+        "tradeDistrict": "Ticaret bölgesi",
+        "metropolitanArea": "Metropol alanı",
+        "heavyIndustryZone": "Ağır sanayi bölgesi",
+        "dataCenter": "Veri merkezi",
+        "primaryHydroSystem": "Ana HES sistemi",
+        "energyIntensiveIndustry": "Enerji yoğun sanayi",
+        "hospital": "Hastane",
+        "governmentCenter": "Hükûmet merkezi",
+        "mainCoalPlant": "Ana kömür santrali",
+        "strategicIndustrialZone": "Stratejik sanayi bölgesi",
+        "internationalAirport": "Uluslararası havalimanı",
+        "mainPort": "Ana liman",
+        "nationalGrid": "Tüm ulusal elektrik şebekesi",
+        "vitalIndustry": "Hayati sanayi",
+        "healthFacilities": "Sağlık tesisleri",
+        "transportSystem": "Ulaşım sistemi",
+        "nationalCommunications": "Ulusal iletişim",
+        "nationwideGrid": "Tüm ulusal topraklar",
+        "interconnectionGrid": "Enterkonnekte şebeke",
+        "criticalInfrastructure": "Kritik altyapı",
+        "financialSector": "Finans sektörü",
+        "emergencyServices": "Acil durum hizmetleri"
+      }
+    }
+  },
+  "tradeAccess": {
+    "reasons": {
+      "centralizationMonitored": "Yüksek merkezîleşme; ticaret uluslararası toplum tarafından izleniyor.",
+      "centralizationLimitsImports": "Yüksek merkezîleşme ithalatı kısıtlıyor.",
+      "ideologyCentralizes": "Yürürlükteki ideoloji merkezîleşmeyi artırıyor.",
+      "religionRestrictsTrade": "Din temelli politika küresel ticareti kısıtlıyor.",
+      "extremeCentralization": "Aşırı merkezîleşme (puan 85'in üzerinde)."
+    }
+  }
+}

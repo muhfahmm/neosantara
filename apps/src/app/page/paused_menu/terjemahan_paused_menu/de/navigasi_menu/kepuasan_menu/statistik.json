@@ -1,0 +1,76 @@
+{
+  "title": "Zufriedenheit der Bevölkerung",
+  "infoButton": "Informationen zur Statistik der Bevölkerungszufriedenheit",
+  "civilSatisfaction": "Zivile Zufriedenheit:",
+  "statisticsTab": "Statistik",
+  "increaseTab": "Zufriedenheit steigern",
+  "sectors": {
+    "tax": "Steuern",
+    "goodsPrices": "Preise für Grundgüter",
+    "foodProduction": "Nahrungsmittelproduktion",
+    "electricityProduction": "Stromproduktion",
+    "housing": "Wohnraum & Siedlungen",
+    "publicServices": "Öffentliche Dienste & Einrichtungen",
+    "doctrine": "Doktrin & Offenheit",
+    "economicPolicy": "Wirtschaftspolitik & -system",
+    "subsidies": "Subventionsverteilung & -politik"
+  },
+  "info": {
+    "title": "Informationen zur Statistik der Bevölkerungszufriedenheit",
+    "description": "Der Zufriedenheitswert fasst die allgemeine Lage sowie Sektorindikatoren wie Steuern, Preise, Nahrungsmittel und öffentliche Dienste zusammen. Nutze den Tab Statistik zur Überprüfung der Werte und öffne den jeweiligen Sektor, um die beeinflussenden Richtlinien einzusehen."
+  },
+  "rankingModal": {
+    "title": "Präsidenten-Ranking",
+    "subtitle": "Aufschlüsselung der Ursachen für Änderungen des Ranking-Werts",
+    "currentScore": "Aktueller Wert",
+    "calculatedDecay": "Berechneter Verfall",
+    "counterPerMonth": "{value} Zähler/Monat",
+    "normalEstimate": "Normale Schätzung: Zufriedenheit {satisfaction}, Offenheit {openness}, {lowSectors} schwache Sektoren und Kulturbonus. Noch ohne Zähler, aktive Krisen oder Defizitdruck bei öffentlichen Diensten.",
+    "allDirectSources": "Alle direkten Quellen des Rückgangs",
+    "decayFactorsTitle": "Verfallsfaktoren und Implementierungshinweise",
+    "satisfactionMultiplierLabel": "Zufriedenheitsmultiplikator:",
+    "satisfactionMultiplierText": "25: 0,10 · 40: 0,30 · 65: 0,60 · 80: 0,85 · >80: 1,00.",
+    "currentDirectionLabel": "Aktuelle Wirkung:",
+    "currentDirectionText": "Niedrige Zufriedenheit/Sektorwerte/Offenheit sowie der Kulturbonus verringern den Multiplikator und verlangsamen den Verfall. Sektorstrafen gelten weiterhin.",
+    "crisisLabel": "30-Tage-Krise:",
+    "crisisText": "Eine aktive Katastrophe/Epidemie erzwingt den Multiplikator 1,00, einschließlich bereits abgelehnter Ereignisse.",
+    "oldSaveLabel": "Alter Spielstand:",
+    "oldSaveText": "Ein älterer Schwellenwert kann als Multiplikator interpretiert werden und den Zählerfortschritt verändern.",
+    "distinguishableImpactsTitle": "Zu unterscheidende Auswirkungen",
+    "distinguishableImpactsP1": "Die 13-Punkte-Stromstrafe steht in der Benachrichtigung, aber der zugehörige Anwendungs-Helper ist noch nicht verknüpft. Indirekte Auswirkungen über Zufriedenheit/Sektoren sind weiterhin möglich.",
+    "distinguishableImpactsP2": "Diplomatische Reputation unterscheidet sich vom Ranking. Sinkende Zufriedenheit reduziert das Ranking nicht direkt.",
+    "rangeNote": "Wertebereich 0–100; Wert 1 kann einen Staatsstreich auslösen. Boni: Demonstrationsforderungen erfüllen +10, Katastrophe/Epidemie bewältigen +5, Polizeieinsatz +2.",
+    "penalties": [
+      {
+        "title": "Automatischer Verfall im Zeitverlauf",
+        "amount": "Ganzer Zähler = abgezogene Punkte",
+        "detail": "Der Zähler steigt jeden Monat gemäß dem Multiplikator. Mehrere Monate auf einmal können mehrere Punkte abziehen."
+      },
+      {
+        "title": "Sektoren mit niedriger Zufriedenheit",
+        "amount": "2 pro Sektor, alle 6 Monate (maximal 10)",
+        "detail": "Schwellenwert <25 für 9 Sektoren: Steuern, Preise, Nahrungsmittel, Strom, Wohnraum, öffentliche Dienste, Gesundheit, Recht, Offenheit. Die Startwerte für öffentliche Dienste (11), Gesundheit (12) und Recht (5) liegen bereits unter dem Schwellenwert."
+      },
+      {
+        "title": "Unbearbeitete Demonstrationen",
+        "amount": "1 pro Demonstration pro Simulationstag",
+        "detail": "Wird gezählt, solange eine Demonstration aktiv, ignoriert oder ohne Status ist; gilt nicht für abgeschlossene Demonstrationen/Ausschreitungen."
+      },
+      {
+        "title": "Auflösung von Demonstrationen mit Einsatzkräften",
+        "amount": "2 / 5 / 5 / 10 / 20; kann um 5 steigen",
+        "detail": "Reihenfolge der Methoden: Wasserwerfer, Tränengas, Ausgangssperre, Spezialeinheit, Militär. Ein Fehlschlag, der Ausschreitungen auslöst, fügt 5 hinzu."
+      },
+      {
+        "title": "Ablehnung von Katastrophen- oder Epidemiehilfe",
+        "amount": "4 pro Ablehnung",
+        "detail": "Wird verhängt, wenn Hilfe in einer Benachrichtigung über Naturkatastrophen oder Epidemien abgelehnt/ignoriert wird."
+      },
+      {
+        "title": "Abgelaufene Katastrophe oder Epidemie ohne Bearbeitung",
+        "amount": "1 pro Vorfall",
+        "detail": "Einmalig, wenn das Ereignis endet, ohne dass eine Bearbeitung oder Ablehnung verzeichnet wurde."
+      }
+    ]
+  }
+}

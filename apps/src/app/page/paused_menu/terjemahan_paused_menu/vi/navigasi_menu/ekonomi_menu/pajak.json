@@ -1,0 +1,40 @@
+{
+  "title": "Thuế",
+  "infoButton": "Thông tin chính sách thuế",
+  "confirm": "Xác nhận",
+  "taxes": {
+    "policyTitle": "Chính sách Thuế Tài khóa",
+    "vat": "Thuế Giá trị gia tăng (VAT)",
+    "corporate": "Thuế Thu nhập Doanh nghiệp",
+    "personalIncome": "Thuế Thu nhập Cá nhân",
+    "excise": "Thuế Tiêu thụ Đặc biệt",
+    "environmental": "Thuế Môi trường"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Thưởng Chính Thống giáo: nguồn thu thuế cá nhân +{percent}%",
+    "buddhaEnvironmental": "Thưởng Phật giáo: nguồn thu thuế môi trường +{percent}%",
+    "ministry": "Thưởng Bộ Tài chính: toàn bộ nguồn thu thuế +{percent}% (+{amount} NEO)",
+    "democracy": "Thưởng Dân chủ: toàn bộ nguồn thu thuế +{percent}%",
+    "capitalism": "Thưởng Tư bản: toàn bộ nguồn thu thuế +{percent}%",
+    "liberalism": "Thưởng Tự do: toàn bộ nguồn thu thuế +{percent}%",
+    "conservatism": "Thưởng Bảo thủ: toàn bộ nguồn thu thuế +{percent}%",
+    "fiscalHarmony": "Thưởng Hài hòa Tài khóa Toàn cầu: toàn bộ nguồn thu thuế +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "Tổng Thu từ Thuế",
+    "bonus": "+ thưởng ({percent}%) =",
+    "populationImpact": "Tác động dân số từ thuế: {percent}% / tháng"
+  },
+  "info": {
+    "title": "Thông tin Chính sách Thuế",
+    "description": "Điều chỉnh thuế suất quốc gia để tài trợ cho chi tiêu quân sự và hạ tầng công cộng. Hãy cẩn thận, thuế cao có thể châm ngòi cho các cuộc biểu tình của người dân!",
+    "satisfaction": "Chỉ số Hài lòng của Người dân (Thuế)"
+  },
+  "confirmation": {
+    "title": "Xác nhận điều chỉnh thuế",
+    "changesApply": "Các thay đổi về thuế suất sẽ được áp dụng theo lựa chọn của bạn. Tiếp tục?",
+    "noChanges": "Chưa có thay đổi nào về thuế suất. Xác nhận để quay lại hộp thoại.",
+    "back": "Quay lại",
+    "yes": "Có, xác nhận"
+  }
+}

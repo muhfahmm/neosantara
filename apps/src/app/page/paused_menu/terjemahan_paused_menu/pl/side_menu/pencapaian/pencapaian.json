@@ -1,0 +1,328 @@
+{
+  "title": "Osiągnięcia Prezydenta",
+  "tabMisi": "Misje",
+  "tabPencapaian": "Osiągnięcia",
+  "totalUnlocked": "Odblokowane",
+  "filterAll": "Wszystkie",
+  "filterLocked": "Zablokowane",
+  "filterUnlocked": "Odblokowane",
+  "filterCategory": "Kategoria",
+  "rewardClaimed": "Odebrano",
+  "rewardLocked": "Zablokowane",
+  "progress": "Postęp",
+  "claimedToast": "Gratulacje! Odebrano nagrodę za osiągnięcie „{title}”: {reward}!",
+  "categories": {
+    "all": "Wszystkie kategorie",
+    "kepuasan": "Zadowolenie i dobrobyt",
+    "populasi": "Populacja",
+    "produksi": "Produkcja i konsumpcja",
+    "ekonomi": "Gospodarka",
+    "pembangunan": "Rozwój i budownictwo",
+    "penelitian": "Badania",
+    "kementerian": "Ministerstwa i rząd",
+    "geopolitik": "Geopolityka i dyplomacja",
+    "sosial_budaya": "Społeczeństwo i kultura",
+    "pertahanan": "Obronność",
+    "tanggap_darurat": "Reagowanie kryzysowe"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "Państwo Dobrobytu",
+      "description": "Zwiększ krajowy wskaźnik dobrobytu o +10 względem poprzedniego celu, aż osiągniesz maksymalny poziom 100/100."
+    },
+    "kebahagiaan_merata": {
+      "title": "Powszechne Szczęście",
+      "description": "Zwiększ wskaźnik zadowolenia obywateli o +10 względem kolejnych celów, aż osiągniesz maksymalne 100% zadowolenia."
+    },
+    "rumah_untuk_semua": {
+      "title": "Dom dla Każdego",
+      "description": "Zlikwiduj deficyt mieszkaniowy lub ogranicz liczbę bezdomnych obywateli do minimum."
+    },
+    "layanan_untuk_semua": {
+      "title": "Usługi dla Wszystkich",
+      "description": "Zaspokój podstawowe potrzeby populacji, takie jak żywność, energia elektryczna, mieszkania i obiekty publiczne."
+    },
+    "penduduk_sehat": {
+      "title": "Zdrowi Obywatele",
+      "description": "Dbaj o zdrowie publiczne i zmniejsz śmiertelność spowodowaną epidemiami lub chorobami poniżej 20%."
+    },
+    "pertumbuhan_terjaga": {
+      "title": "Stabilny Wzrost",
+      "description": "Utrzymuj dodatnie tempo wzrostu populacji (+) przez 6 kolejnych miesięcy bez deficytu (-). Wskazówka: Zadbaj o stałe dostawy żywności, mieszkania i bezpieczeństwo, aby zapobiec spadkowi liczby ludności."
+    },
+    "mandiri_energi": {
+      "title": "Niezależność Energetyczna",
+      "description": "Zaspokajaj krajowe zapotrzebowanie na energię elektryczną bez deficytu przez kilka miesięcy w grze."
+    },
+    "lumbung_pangan": {
+      "title": "Spichlerz Żywności",
+      "description": "Zaspokój potrzeby żywnościowe obywateli i osiągnij nadwyżkę produkcji."
+    },
+    "anggaran_sehat": {
+      "title": "Zdrowy Budżet",
+      "description": "Odnotuj nadwyżkę budżetową i stabilne dochody Skarbu Państwa w okresie {periodText} (termin oceny: {targetDate})."
+    },
+    "bebas_utang": {
+      "title": "Bez Długów",
+      "description": "Spłać wszystkie aktywne pożyczki państwowe."
+    },
+    "mitra_dagang_dunia": {
+      "title": "Światowy Partner Handlowy",
+      "description": "Zawieraj transakcje na Globalnym Rynku Handlowym, naciskając Sprzedaj, Kup lub Sprzedaj wszystko, aby zasilić Skarb Państwa i rozwinąć handel światowy."
+    },
+    "daya_beli_terjaga": {
+      "title": "Utrzymana Siła Nabywcza",
+      "description": "Utrzymaj Wskaźnik Zadowolenia Obywateli z Cen Towarów Podstawowych powyżej kolejnych celów: 65, 75 i 80. Odbierz bieżącą nagrodę, aby odblokować kolejny cel!"
+    },
+    "pembangun_bangsa": {
+      "title": "Budowniczy Narodu",
+      "description": "Wybuduj zakłady produkcyjne, obiekty użyteczności publicznej oraz budynki mieszkalne."
+    },
+    "kota_terhubung": {
+      "title": "Skomunikowane Miasta",
+      "description": "Wybuduj różne rodzaje infrastruktury transportowej."
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "Pełne Usługi Publiczne",
+      "description": "Wybuduj placówki edukacyjne, zdrowotne oraz inne obiekty usług publicznych."
+    },
+    "penjaga_negeri": {
+      "title": "Obrońca Kraju",
+      "description": "Rozbuduj infrastrukturę obronną i zwiększ gotowość sił zbrojnych."
+    },
+    "mata_telinga_negara": {
+      "title": "Oczy i Uszy Państwa",
+      "description": "Zakończ pomyślnie operacje wywiadowcze."
+    },
+    "wilayah_terkelola": {
+      "title": "Ustabilizowane Terytoria",
+      "description": "Ustabilizuj zdobyte lub anektowane terytoria."
+    },
+    "kesiapan_strategis": {
+      "title": "Gotowość Strategiczna",
+      "description": "Zrealizuj zaawansowane cele budowlane lub badania obronne."
+    },
+    "tanggap_bencana": {
+      "title": "Reagowanie na Katastrofy",
+      "description": "Wskazówka: Przekaż pomoc i opanuj skutki 100 klęsk żywiołowych nawiedzających kraj."
+    },
+    "bangun_kelistrikan": {
+      "title": "Rozwój Energetyki",
+      "description": "Wskazówka: Wybuduj obiekty sektora Energetyka, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_mineral_energi": {
+      "title": "Rozwój Surowców i Energii",
+      "description": "Wskazówka: Wybuduj obiekty sektora Surowce i energia, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_manufaktur": {
+      "title": "Rozwój Przemysłu Wytwórczego",
+      "description": "Wskazówka: Wybuduj obiekty sektora Przemysł wytwórczy, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_peternakan": {
+      "title": "Rozwój Hodowli",
+      "description": "Wskazówka: Wybuduj obiekty sektora Hodowla, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_agrikultur": {
+      "title": "Rozwój Rolnictwa",
+      "description": "Wskazówka: Wybuduj obiekty sektora Rolnictwo, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_perikanan": {
+      "title": "Rozwój Rybołówstwa",
+      "description": "Wskazówka: Wybuduj obiekty sektora Rybołówstwo, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_olahan_pangan": {
+      "title": "Rozwój Przetwórstwa Spożywczego",
+      "description": "Wskazówka: Wybuduj obiekty sektora Przetwórstwo spożywcze, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_infrastruktur": {
+      "title": "Rozwój Infrastruktury",
+      "description": "Wskazówka: Wybuduj obiekty sektora Infrastruktura, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_pendidikan": {
+      "title": "Rozwój Edukacji",
+      "description": "Wskazówka: Wybuduj obiekty sektora Edukacja, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_kesehatan": {
+      "title": "Rozwój Ochrony Zdrowia",
+      "description": "Wskazówka: Wybuduj obiekty sektora Ochrona zdrowia, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_penegakan_hukum": {
+      "title": "Rozwój Organów Ścigania",
+      "description": "Wskazówka: Wybuduj obiekty sektora Organy ścigania, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "Rozwój Sportu i Rozrywki",
+      "description": "Wskazówka: Wybuduj obiekty sektora Sport i rozrywka, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_komersial": {
+      "title": "Rozwój Sektora Handlowego",
+      "description": "Wskazówka: Wybuduj obiekty sektora Handel i usługi, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_rumah_subsidi": {
+      "title": "Rozwój Budownictwa Subsydiowanego",
+      "description": "Wskazówka: Wybuduj obiekty typu Mieszkania subsydiowane, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_apartemen": {
+      "title": "Rozwój Apartamentowców",
+      "description": "Wskazówka: Wybuduj obiekty typu Apartamentowce, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_mansion": {
+      "title": "Rozwój Rezydencji",
+      "description": "Wskazówka: Wybuduj obiekty typu Rezydencje, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "Rozwój Infrastruktury Wojskowej",
+      "description": "Wskazówka: Wybuduj obiekty sektora Infrastruktura wojskowa, osiągając cel 100 obiektów krajowych, aby wzmocnić suwerenność państwa."
+    },
+    "riset_ekonomi_industri": {
+      "title": "Badania Gospodarcze i Przemysłowe",
+      "description": "Wskazówka: Ukończ wszystkie 12 projektów badawczych w sektorze Badania gospodarcze i przemysłowe w Narodowym Centrum Badań i Rozwoju."
+    },
+    "riset_militer_pertahanan": {
+      "title": "Badania Wojskowe i Obronne",
+      "description": "Wskazówka: Ukończ wszystkie 18 projektów badawczych w sektorze Badania wojskowe i obronne w Narodowym Centrum Badań i Rozwoju."
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "Badania Dyplomatyczne i Wywiadowcze",
+      "description": "Wskazówka: Ukończ wszystkie 25 projektów badawczych w sektorze Badania dyplomatyczne i wywiadowcze w Narodowym Centrum Badań i Rozwoju."
+    },
+    "kementerian_sempurna": {
+      "title": "Maksymalne Ministerstwa",
+      "description": "Wskazówka: Ulepsz wszystkie 15 ministerstw w zakładce Ministerstwa do poziomu 20/20 (wszystkie 20 pól zapełnione)."
+    },
+    "keamanan_sempurna": {
+      "title": "Niezawodne Bezpieczeństwo",
+      "description": "Wskazówka: Ulepsz wszystkie 4 departamenty bezpieczeństwa w zakładce Bezpieczeństwo do poziomu 20/20 (wszystkie 20 pól zapełnione)."
+    },
+    "layanan_sempurna": {
+      "title": "Doskonałe Usługi",
+      "description": "Wskazówka: Ulepsz obie instytucje usługowe w zakładce Usługi do poziomu 20/20 (wszystkie 20 pól zapełnione)."
+    },
+    "membangun_kedutaan_besar": {
+      "title": "Budowa Ambasad",
+      "description": "Wskazówka: Wybuduj oficjalne ambasady we wszystkich {target} państwach partnerskich na świecie."
+    },
+    "pakta_non_agresi": {
+      "title": "Pakt o Nieagresji",
+      "description": "Wskazówka: Wynegocjuj i podpisz pakt o nieagresji ze wszystkimi {target} państwami partnerskimi na świecie."
+    },
+    "aliansi_pertahanan": {
+      "title": "Sojusz Obronny",
+      "description": "Wskazówka: Utwórz wojskowy sojusz obronny ze wszystkimi {target} państwami partnerskimi na świecie."
+    },
+    "perjanjian_dagang": {
+      "title": "Umowa Handlowa",
+      "description": "Wskazówka: Nawiąż partnerstwo gospodarcze i ratyfikuj dwustronne umowy handlowe ze wszystkimi {target} państwami partnerskimi na świecie."
+    },
+    "kontrak_penelitian": {
+      "title": "Kontrakt Badawczy",
+      "description": "Wskazówka: Podpisz dwustronne kontrakty o współpracy naukowej i badawczej ze wszystkimi {target} państwami partnerskimi na świecie."
+    },
+    "beri_tentara": {
+      "title": "Wsparcie Wojskowe",
+      "description": "Wskazówka: Wyślij kontyngenty wsparcia wojskowego do wszystkich {target} państw partnerskich na świecie."
+    },
+    "beri_hadiah": {
+      "title": "Przekaż Darowiznę",
+      "description": "Wskazówka: Przekaż fundusze pomocowe i dotacje dyplomatyczne do wszystkich {target} państw partnerskich na świecie."
+    },
+    "tingkatkan_hubungan": {
+      "title": "Popraw Relacje",
+      "description": "Wskazówka: Prowadź intensywną dyplomację dwustronną, aby poprawić relacje ze wszystkimi {target} państwami partnerskimi na świecie."
+    },
+    "minta_bantuan": {
+      "title": "Prośba o Pomoc",
+      "description": "Wskazówka: Złóż i uzyskaj pomoc dyplomatyczną od wszystkich {target} państw partnerskich na świecie."
+    },
+    "berikan_wilayah": {
+      "title": "Przekaż Terytorium",
+      "description": "Wskazówka: Sfinalizuj geopolityczne porozumienia o przekazaniu terytoriów z {target} państwami partnerskimi na świecie."
+    },
+    "kesamaan_agama": {
+      "title": "Światowa Solidarność Religijna",
+      "description": "Zbuduj harmonijne relacje z państwami na świecie wyznającymi tę samą religię co Twój kraj."
+    },
+    "kesamaan_ideologi": {
+      "title": "Światowe Partnerstwo Ideologiczne",
+      "description": "Zbuduj jedność doktrynalną z państwami na świecie wyznającymi tę samą ideologię co Twój kraj."
+    },
+    "tanggap_pandemi": {
+      "title": "Zwalczanie Pandemii",
+      "description": "Wskazówka: Reaguj, wprowadzaj kwarantanny i przywracaj zdrowie publiczne podczas 100 globalnych kryzysów pandemicznych."
+    },
+    "tanggap_epidemi": {
+      "title": "Kontrola Epidemii",
+      "description": "Wskazówka: Dostarczaj pilną pomoc medyczną i opanuj 100 lokalnych ognisk epidemii do czasu zatrzymania ich rozprzestrzeniania."
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "Cel dobrobytu: {target}/100",
+    "satisfactionTarget": "Cel zadowolenia: {target}%",
+    "diseaseMortality": "Śmiertelność chorób: {rate}%",
+    "estimatedLivesAtRisk": "Szacowane zagrożenie życia: {count} osób",
+    "currentSurplusMonths": "Bieżąca nadwyżka: {current} / 6 mies.",
+    "targetDuration": "Czas trwania celu: 1 rok (do {date})",
+    "recordedSurplusMonths": "Odnotowana nadwyżka: {current} / 12 mies.",
+    "marketComplete": "Transakcja na rynku globalnym: ukończono",
+    "marketPending": "Brak transakcji globalnych",
+    "priceTierTarget": "Cel etapu {stage}: {target}/100",
+    "priceSatisfactionIndex": "Wskaźnik zadowolenia z cen podstawowych: {value}/100",
+    "totalFacilities": "Łącznie obiektów: {count}",
+    "researchComplete": "Sektor ukończony ({current}/{target})",
+    "researchTarget": "Cel: ukończ {target} badań",
+    "researchProgress": "Postęp badań: {current} / {target} ukończonych",
+    "allSlotsComplete": "Wszystkie 20 pól zapełnione ({current}/{target})",
+    "managementTarget": "Cel: {count} {unit} na poziomie 20/20",
+    "departmentsMaxed": "Maks. poziom 20/20: {current} / {total} departamentów",
+    "goalComplete": "Ukończono ({current}/{target})",
+    "transferComplete": "Przekazanie ukończone ({current}/{target})",
+    "targetCountries": "Cel: {target} państw",
+    "countryProgress": "Postęp: {current} / {target} państw",
+    "religion": "Religia: {name}",
+    "sameReligion": "Ta sama religia: {current} / {target} państw",
+    "ideology": "Ideologia: {name}",
+    "sameIdeology": "Ta sama ideologia: {current} / {target} państw",
+    "disasterComplete": "Opanowane katastrofy ({current}/{target})",
+    "disasterTarget": "Cel: {target} katastrof",
+    "pandemicComplete": "Opanowane pandemie ({current}/{target})",
+    "pandemicTarget": "Cel: {target} pandemii",
+    "epidemicComplete": "Opanowane epidemie ({current}/{target})",
+    "epidemicTarget": "Cel: {target} epidemii",
+    "progress": "Postęp: {current} / {target}",
+    "managementUnits": {
+      "ministries": "ministerstw",
+      "security": "departamentów bezpieczeństwa",
+      "services": "instytucji usługowych"
+    }
+  },
+  "building_achievements": {
+    "title_template": "Rozwój: {name}",
+    "desc_template": "Wskazówka: Wybuduj +{target} nowych obiektów krajowych z kategorii {name} (postęp liczony od nowo wybudowanych obiektów).",
+    "badge_template": "Cel etapu {stage}: +{target} nowych budynków",
+    "progress_badge": "Nowe budynki: {current} / {target}",
+    "finished_desc": "Gratulacje! Ukończono wszystkie etapy krajowej rozbudowy kategorii {name} (+{target} nowych budynków).",
+    "finished_badge": "Rozbudowa ukończona (+5 000 budynków)",
+    "names": {
+      "kelistrikan": "Energetyka",
+      "mineral_energi": "Surowce i energia",
+      "manufaktur": "Przemysł wytwórczy",
+      "peternakan": "Hodowla",
+      "agrikultur": "Rolnictwo",
+      "perikanan": "Rybołówstwo",
+      "olahan_pangan": "Przetwórstwo spożywcze",
+      "infrastruktur": "Infrastruktura",
+      "pendidikan": "Edukacja",
+      "kesehatan": "Ochrona zdrowia",
+      "penegakan_hukum": "Organy ścigania",
+      "olahraga_hiburan": "Sport i rozrywka",
+      "komersial": "Handel i usługi",
+      "rumah_subsidi": "Mieszkania subsydiowane",
+      "apartemen": "Apartamentowce",
+      "mansion": "Rezydencje",
+      "infrastruktur_militer": "Infrastruktura wojskowa"
+    },
+    "total_facilities": "Łącznie obiektów krajowych: {total}"
+  },
+  "noAchievements": "Brak osiągnięć spełniających kryteria filtra.",
+  "oneYear": "1 rok"
+}

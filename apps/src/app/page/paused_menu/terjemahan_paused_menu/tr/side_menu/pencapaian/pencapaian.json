@@ -1,0 +1,328 @@
+{
+  "title": "Başkanlık Başarımları",
+  "tabMisi": "Görevler",
+  "tabPencapaian": "Başarımlar",
+  "totalUnlocked": "Açıldı",
+  "filterAll": "Tümü",
+  "filterLocked": "Kilitli",
+  "filterUnlocked": "Açık",
+  "filterCategory": "Kategori",
+  "rewardClaimed": "Alındı",
+  "rewardLocked": "Kilitli",
+  "progress": "İlerleme",
+  "claimedToast": "Tebrikler! \"{title}\" başarım ödülü başarıyla alındı: {reward}!",
+  "categories": {
+    "all": "Tüm Kategoriler",
+    "kepuasan": "Memnuniyet ve Refah",
+    "populasi": "Nüfus",
+    "produksi": "Üretim ve Tüketim",
+    "ekonomi": "Ekonomi",
+    "pembangunan": "İnşaat ve Kalkınma",
+    "penelitian": "Araştırma",
+    "kementerian": "Bakanlıklar ve Kabine",
+    "geopolitik": "Jeopolitik ve Diplomasi",
+    "sosial_budaya": "Sosyal ve Kültürel",
+    "pertahanan": "Savunma",
+    "tanggap_darurat": "Acil Durum Müdahalesi"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "Müreffeh Devlet",
+      "description": "Ulusal refah endeksini önceki hedeften +10 artırarak en yüksek hedef olan 100/100 seviyesine ulaşın."
+    },
+    "kebahagiaan_merata": {
+      "title": "Yaygın Mutluluk",
+      "description": "Halk memnuniyeti endeksini kademeli hedeften +10 artırarak azami %100 memnuniyete ulaşın."
+    },
+    "rumah_untuk_semua": {
+      "title": "Herkese Konut",
+      "description": "Konut açığını giderin veya evsiz vatandaş sayısını en düşük seviyeye indirin."
+    },
+    "layanan_untuk_semua": {
+      "title": "Herkese Hizmet",
+      "description": "Nüfusun gıda, elektrik, konut ve kamusal alanlar gibi temel ihtiyaçlarını karşılayın."
+    },
+    "penduduk_sehat": {
+      "title": "Sağlıklı Nüfus",
+      "description": "Halk sağlığını koruyun ve salgın veya hastalık kaynaklı ölüm oranını %20'nin altına düşürün."
+    },
+    "pertumbuhan_terjaga": {
+      "title": "Sürdürülebilir Büyüme",
+      "description": "Nüfus artış hızını art arda 6 ay boyunca eksi (-) olmadan artı (+) fazlada tutun. İpucu: Nüfus düşüşünü önlemek için gıda arzını, konut tesislerini ve güvenlik istikrarını her zaman yeterli düzeyde sağlayın."
+    },
+    "mandiri_energi": {
+      "title": "Enerji Bağımsızlığı",
+      "description": "Oyun içinde birkaç ay boyunca açık vermeden ulusal elektrik ihtiyacını karşılayın."
+    },
+    "lumbung_pangan": {
+      "title": "Gıda Ambarı",
+      "description": "Vatandaşların gıda ihtiyacını karşılayın ve üretim fazlasına ulaşın."
+    },
+    "anggaran_sehat": {
+      "title": "Sağlıklı Bütçe",
+      "description": "{periodText} dönemi boyunca bütçe fazlası ve istikrarlı devlet hazinesi geliri elde edin (değerlendirme hedefi: {targetDate})."
+    },
+    "bebas_utang": {
+      "title": "Borçsuz Devlet",
+      "description": "Devam eden tüm devlet kredilerini tamamen ödeyin."
+    },
+    "mitra_dagang_dunia": {
+      "title": "Küresel Ticaret Ortağı",
+      "description": "Devlet hazinesini artırmak ve küresel ticareti genişletmek için Küresel Ticaret Pazarı'nda Sat, Al veya Tümünü Sat işlemlerini gerçekleştirin."
+    },
+    "daya_beli_terjaga": {
+      "title": "Korunan Alım Gücü",
+      "description": "Temel Ürün Fiyatları Halk Memnuniyeti Endeksi'ni kademeli hedeflerin üzerinde tutun: 65, 75 ve 80. Bir sonraki hedefi etkinleştirmek için mevcut ödülü alın!"
+    },
+    "pembangun_bangsa": {
+      "title": "Ulusun Mimarı",
+      "description": "Üretim tesisleri, kamu hizmetleri ve konutlar inşa edin."
+    },
+    "kota_terhubung": {
+      "title": "Bağlantılı Şehirler",
+      "description": "Çeşitli ulaşım altyapısı türleri inşa edin."
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "Eksiksiz Kamu Hizmeti",
+      "description": "Eğitim, sağlık ve diğer kamu hizmeti tesislerini inşa edin."
+    },
+    "penjaga_negeri": {
+      "title": "Vatan Muhafızı",
+      "description": "Savunma altyapısı inşa edin ve birlik hazırlık seviyesini artırın."
+    },
+    "mata_telinga_negara": {
+      "title": "Devletin Gözü ve Kulağı",
+      "description": "İstihbarat operasyonlarını başarıyla tamamlayın."
+    },
+    "wilayah_terkelola": {
+      "title": "Yönetilen Topraklar",
+      "description": "Ele geçirilen veya ilhak edilen bölgelerde istikrarı sağlayın."
+    },
+    "kesiapan_strategis": {
+      "title": "Stratejik Hazırlık",
+      "description": "İleri düzey savunma inşaatı veya araştırma hedeflerini tamamlayın."
+    },
+    "tanggap_bencana": {
+      "title": "Afet Müdahalesi",
+      "description": "İpucu: Ülkeyi vuran 100 doğal afet olayına yardım ulaştırın ve müdahale süreçlerini tamamlayın."
+    },
+    "bangun_kelistrikan": {
+      "title": "Elektrik Altyapısı İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Elektrik tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_mineral_energi": {
+      "title": "Maden ve Enerji İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Maden ve Enerji tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_manufaktur": {
+      "title": "İmalat Sanayi İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 İmalat tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_peternakan": {
+      "title": "Hayvancılık Tesisleri İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Hayvancılık tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_agrikultur": {
+      "title": "Tarım Tesisleri İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Tarım tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_perikanan": {
+      "title": "Balıkçılık Tesisleri İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Balıkçılık tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_olahan_pangan": {
+      "title": "İşlenmiş Gıda Tesisleri İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 İşlenmiş Gıda tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_infrastruktur": {
+      "title": "Altyapı İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Altyapı tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_pendidikan": {
+      "title": "Eğitim Tesisleri İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Eğitim tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_kesehatan": {
+      "title": "Sağlık Tesisleri İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Sağlık tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_penegakan_hukum": {
+      "title": "Kolluk Kuvvetleri İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Kolluk Kuvvetleri tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "Spor ve Eğlence İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Spor ve Eğlence tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_komersial": {
+      "title": "Ticari Tesis İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Ticari tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_rumah_subsidi": {
+      "title": "Sosyal Konut İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Sosyal Konut tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_apartemen": {
+      "title": "Apartman İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Apartman tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_mansion": {
+      "title": "Malikane İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Malikane tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "Askeri Altyapı İnşası",
+      "description": "İpucu: Ülke egemenliğini güçlendirmek için ulusal düzeyde 100 Askeri Altyapı tesisi hedefine ulaşana kadar inşaat yapın."
+    },
+    "riset_ekonomi_industri": {
+      "title": "Ekonomi ve Sanayi Araştırmaları",
+      "description": "İpucu: Ulusal Araştırma ve Geliştirme Merkezi'nde Ekonomi ve Sanayi Araştırmaları sektöründeki 12 araştırma projesinin tamamını bitirin."
+    },
+    "riset_militer_pertahanan": {
+      "title": "Askeri ve Savunma Araştırmaları",
+      "description": "İpucu: Ulusal Araştırma ve Geliştirme Merkezi'nde Askeri ve Savunma Araştırmaları sektöründeki 18 araştırma projesinin tamamını bitirin."
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "Diplomasi ve İstihbarat Araştırmaları",
+      "description": "İpucu: Ulusal Araştırma ve Geliştirme Merkezi'nde Diplomasi ve İstihbarat Araştırmaları sektöründeki 25 araştırma projesinin tamamını bitirin."
+    },
+    "kementerian_sempurna": {
+      "title": "Azami Bakanlıklar",
+      "description": "İpucu: Bakanlıklar sekmesindeki 15 bakanlığın tamamını Seviye 20/20'ye yükseltin (20 kutunun tamamı dolu)."
+    },
+    "keamanan_sempurna": {
+      "title": "Güçlü Güvenlik",
+      "description": "İpucu: Güvenlik sekmesindeki 4 güvenlik biriminin tamamını Seviye 20/20'ye yükseltin (20 kutunun tamamı dolu)."
+    },
+    "layanan_sempurna": {
+      "title": "Üstün Hizmetler",
+      "description": "İpucu: Hizmetler sekmesindeki 2 hizmet kurumunun tamamını Seviye 20/20'ye yükseltin (20 kutunun tamamı dolu)."
+    },
+    "membangun_kedutaan_besar": {
+      "title": "Büyükelçilik İnşası",
+      "description": "İpucu: Dünyadaki {target} ortak ülkenin tamamında resmi büyükelçilikler inşa edin."
+    },
+    "pakta_non_agresi": {
+      "title": "Saldırmazlık Paktı",
+      "description": "İpucu: Dünyadaki {target} ortak ülkenin tamamıyla saldırmazlık paktı anlaşması üzerinde uzlaşın ve imzalayın."
+    },
+    "aliansi_pertahanan": {
+      "title": "Savunma İttifakı",
+      "description": "İpucu: Dünyadaki {target} ortak ülkenin tamamıyla askeri savunma ittifakı paktı kurun."
+    },
+    "perjanjian_dagang": {
+      "title": "Ticaret Anlaşması",
+      "description": "İpucu: Dünyadaki {target} ortak ülkenin tamamıyla ekonomik ortaklık kurun ve ikili ticaret anlaşmalarını onaylayın."
+    },
+    "kontrak_penelitian": {
+      "title": "Araştırma Sözleşmesi",
+      "description": "İpucu: Dünyadaki {target} ortak ülkenin tamamıyla ikili araştırma ve bilim iş birliği sözleşmeleri imzalayın."
+    },
+    "beri_tentara": {
+      "title": "Asker Gönder",
+      "description": "İpucu: Dünyadaki {target} ortak ülkenin tamamına askeri birlik desteği sağlayın."
+    },
+    "beri_hadiah": {
+      "title": "Hediye Gönder",
+      "description": "İpucu: Dünyadaki {target} ortak ülkenin tamamına yardım fonu ve diplomatik hibe gönderin."
+    },
+    "tingkatkan_hubungan": {
+      "title": "İlişkileri Geliştir",
+      "description": "İpucu: Dünyadaki {target} ortak ülkenin tamamıyla ilişkileri güçlendirmek için yoğun ikili diplomasi yürütün."
+    },
+    "minta_bantuan": {
+      "title": "Yardım Talep Et",
+      "description": "İpucu: Dünyadaki {target} ortak ülkenin tamamından diplomatik yardım talebinde bulunun ve yardım alın."
+    },
+    "berikan_wilayah": {
+      "title": "Toprak Devret",
+      "description": "İpucu: Dünyadaki {target} ortak ülkeyle jeopolitik toprak devri anlaşmalarını tamamlayın."
+    },
+    "kesamaan_agama": {
+      "title": "Küresel Din Dayanışması",
+      "description": "Ülkenizle aynı dini paylaşan dünya ülkeleriyle uyum ve dayanışma kurun."
+    },
+    "kesamaan_ideologi": {
+      "title": "Küresel İdeoloji Ortaklığı",
+      "description": "Ülkenizle aynı ideolojiyi paylaşan dünya ülkeleriyle doktrin birliği oluşturun."
+    },
+    "tanggap_pandemi": {
+      "title": "Pandemi Müdahalesi",
+      "description": "İpucu: 100 küresel pandemi krizine müdahale edin, karantina önlemleri uygulayın ve ulusal sağlık durumunu iyileştirin."
+    },
+    "tanggap_epidemi": {
+      "title": "Epidemi Kontrolü",
+      "description": "İpucu: Acil tıbbi yardım ulaştırın ve yayılımı kontrol altına alınana kadar 100 yerel epidemi salgınını yönetin."
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "Refah hedefi: {target}/100",
+    "satisfactionTarget": "Memnuniyet hedefi: %{target}",
+    "diseaseMortality": "Hastalık ölüm oranı: %{rate}",
+    "estimatedLivesAtRisk": "Risk altındaki tahmini can: {count} kişi",
+    "currentSurplusMonths": "Mevcut fazla: {current} / 6 ay",
+    "targetDuration": "Hedef süresi: 1 yıl ({date} tarihine kadar)",
+    "recordedSurplusMonths": "Kayıtlı fazla: {current} / 12 ay",
+    "marketComplete": "Küresel pazar işlemi: tamamlandı",
+    "marketPending": "Henüz küresel işlem yok",
+    "priceTierTarget": "Aşama {stage} hedefi: {target}/100",
+    "priceSatisfactionIndex": "Temel ürün fiyat memnuniyeti: {value}/100",
+    "totalFacilities": "Toplam tesis: {count}",
+    "researchComplete": "Sektör tamamlandı ({current}/{target})",
+    "researchTarget": "Hedef: {target} araştırma tamamla",
+    "researchProgress": "Araştırma ilerlemesi: {current} / {target} tamamlandı",
+    "allSlotsComplete": "20 kutunun tamamı dolu ({current}/{target})",
+    "managementTarget": "Hedef: {count} {unit} seviye 20/20",
+    "departmentsMaxed": "Azami 20/20: {current} / {total} birim",
+    "goalComplete": "Tamamlandı ({current}/{target})",
+    "transferComplete": "Devir tamamlandı ({current}/{target})",
+    "targetCountries": "Hedef: {target} ülke",
+    "countryProgress": "İlerleme: {current} / {target} ülke",
+    "religion": "Din: {name}",
+    "sameReligion": "Aynı din: {current} / {target} ülke",
+    "ideology": "İdeoloji: {name}",
+    "sameIdeology": "Aynı ideoloji: {current} / {target} ülke",
+    "disasterComplete": "Afet yönetildi ({current}/{target})",
+    "disasterTarget": "Hedef: {target} afet",
+    "pandemicComplete": "Pandemi yönetildi ({current}/{target})",
+    "pandemicTarget": "Hedef: {target} pandemi",
+    "epidemicComplete": "Epidemi yönetildi ({current}/{target})",
+    "epidemicTarget": "Hedef: {target} epidemi",
+    "progress": "İlerleme: {current} / {target}",
+    "managementUnits": {
+      "ministries": "bakanlık",
+      "security": "güvenlik birimi",
+      "services": "hizmet kurumu"
+    }
+  },
+  "building_achievements": {
+    "title_template": "{name} İnşası",
+    "desc_template": "İpucu: Ulusal düzeyde +{target} yeni {name} tesisi inşa edin (ilerleme yeni inşa edilen yapılardan sayılır).",
+    "badge_template": "Aşama {stage} Hedefi: +{target} Yeni Yapı",
+    "progress_badge": "Yeni Yapı: {current} / {target}",
+    "finished_desc": "Tebrikler! Ulusal {name} geliştirme genişlemesinin tüm aşamalarını tamamladınız (+{target} yeni yapı).",
+    "finished_badge": "İnşaat Tamamlandı (+5.000 Yapı)",
+    "names": {
+      "kelistrikan": "Elektrik",
+      "mineral_energi": "Maden ve Enerji",
+      "manufaktur": "İmalat",
+      "peternakan": "Hayvancılık",
+      "agrikultur": "Tarım",
+      "perikanan": "Balıkçılık",
+      "olahan_pangan": "İşlenmiş Gıda",
+      "infrastruktur": "Altyapı",
+      "pendidikan": "Eğitim",
+      "kesehatan": "Sağlık",
+      "penegakan_hukum": "Kolluk Kuvvetleri",
+      "olahraga_hiburan": "Spor ve Eğlence",
+      "komersial": "Ticari",
+      "rumah_subsidi": "Sosyal Konut",
+      "apartemen": "Apartman",
+      "mansion": "Malikane",
+      "infrastruktur_militer": "Askeri Altyapı"
+    },
+    "total_facilities": "Toplam Ulusal Tesis: {total}"
+  },
+  "noAchievements": "Filtreyle eşleşen başarım yok.",
+  "oneYear": "1 Yıl"
+}

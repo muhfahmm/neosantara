@@ -1,0 +1,1335 @@
+{
+  "unavailable": "Veri mevcut değil",
+  "city": "Şehir",
+  "capital": "Başkent",
+  "annexedProvinceName": "{name} Eyaleti",
+  "originalTerritory": "Asıl toprak: {country}",
+  "ideology": "İdeoloji",
+  "religion": "Din",
+  "relation": "İlişki",
+  "tension": "Gerilim",
+  "demonstrationChance": "Gösteri %{value}",
+  "rebellionChance": "İsyan %{value}",
+  "referendumPending": "Referandum {date} tarihine kadar sürüyor",
+  "referendumFailed": "Referandum sonucu işlenemedi",
+  "tabs": {
+    "general": "Genel Bilgiler",
+    "geopolitics": "Jeopolitik",
+    "military": "Askerî Operasyonlar",
+    "constructionProgress": "İnşaat İlerlemesi"
+  },
+  "tensionLevels": {
+    "veryStable": "Çok İstikrarlı",
+    "stable": "İstikrarlı",
+    "neutral": "Tarafsız",
+    "hot": "Gergin",
+    "veryHot": "Çok Gergin"
+  },
+  "actions": {
+    "embassyBuilding": "İnşa Halinde",
+    "destroyEmbassy": "Büyükelçiliği Yık",
+    "buildEmbassy": "Büyükelçilik İnşa Et",
+    "ratifying": "Onay Sürecinde",
+    "nonAggressionPact": "Saldırmazlık Paktı",
+    "endNonAggressionPact": "Saldırmazlık Paktını Feshet",
+    "defenseAlliance": "Savunma İttifakı",
+    "endDefenseAlliance": "Savunma İttifakını Feshet",
+    "trade": "Ticaret Anlaşması",
+    "endTrade": "Ticaret İlişkisini Kes",
+    "researchContract": "Araştırma Sözleşmesi",
+    "endResearchContract": "Araştırma Sözleşmesini Feshet",
+    "sendTroops": "Birlik Gönder",
+    "callAlly": "Müttefik Çağır",
+    "imposeSanction": "Yaptırım Uygula",
+    "removeSanction": "Yaptırımı Kaldır",
+    "giveTroops": "Asker Ver",
+    "giveGift": "Hediye Ver",
+    "improveRelation": "İlişkileri Geliştir",
+    "requestHelp": "Yardım İste",
+    "transferTerritory": "Toprak Devret",
+    "attack": "Ülkeye Saldır",
+    "espionage": "Casusluk",
+    "sabotage": "Sabotaj",
+    "nuclearWar": "Nükleer Savaş",
+    "coup": "Darbe Yap",
+    "requestAttack": "Ülkeye Saldırı Talep Et",
+    "insult": "Hakaret Et"
+  },
+  "tooltips": {
+    "diplomacyBlocked": "İkili savaş veya BM ambargosu sırasında diplomatik eylemler engellenir.",
+    "tradeIdeologyRestricted": "Komünizm veya Sosyalizm ideolojileri için ticaret anlaşması mevcut değildir.",
+    "attackInProgress": "{country} ülkesine yönelik saldırı hâlâ devam ediyor"
+  },
+  "common": {
+    "cancel": "İptal",
+    "confirm": "Onayla",
+    "close": "Kapat"
+  },
+  "embassy": {
+    "otherContinent": "Diğer",
+    "buildTitle": "Büyükelçilik İnşasını Onayla",
+    "buildConfirm": "Büyükelçilik İnşa Et",
+    "insufficientBudget": "Hazine Yetersiz",
+    "buildPromptPrefix": "{country} ülkesinde büyükelçilik inşa etmek istiyor musunuz?",
+    "buildCostIn": "İnşaat maliyeti:",
+    "is": "şudur:",
+    "withBuildTime": "inşaat süresi:",
+    "days": "gün",
+    "currentBudget": "Mevcut devlet hazinesi:",
+    "afterBuildBudget": "İnşaattan sonra hazine şu kadar olacak:",
+    "destroyTitle": "Büyükelçiliği Yıkmayı Onayla",
+    "destroyConfirm": "Büyükelçiliği Yık",
+    "destroyPrompt": "{country} ülkesindeki büyükelçiliği yıkmak istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+    "destroyPromptPrefix": "{country} ülkesindeki büyükelçiliği yıkmak istediğinizden emin misiniz?",
+    "cannotUndo": "Bu işlem geri alınamaz.",
+    "relationReqTitle": "Büyükelçilik Henüz İnşa Edilemiyor",
+    "understood": "Anladım",
+    "relationReqPrefix": "{country} ile ilişkilerin",
+    "relationReqMid": "büyükelçilik inşa etmek için en az",
+    "relationReqSuffix": "düzeyine ulaşması gerekir. Mevcut ilişki"
+  },
+  "pact": {
+    "destroyTitle": "Saldırmazlık Paktını Feshetmeyi Onayla",
+    "destroyPromptPrefix": "{country} ile saldırmazlık paktını feshetmek istediğinizden emin misiniz?",
+    "destroyPromptSuffix": "Bu işlem diplomatik ilişkileri etkileyebilir.",
+    "destroyConfirm": "Paktı Feshet",
+    "buildTitle": "Saldırmazlık Paktını Onayla",
+    "buildPromptPrefix": "{country} ülkesine Saldırmazlık Paktı teklif etmek istiyor musunuz?",
+    "buildDescription": "Bu pakt kabul edilirse yürürlüğe girecek ve iki ülkenin kararlaştırılan süre boyunca birbirine saldırmayacağını teyit edecektir.",
+    "buildConfirm": "Pakt Kur"
+  },
+  "alliance": {
+    "buildTitle": "Savunma İttifakını Onayla",
+    "buildPromptPrefix": "{country} ile Savunma İttifakı teklif etmek istiyor musunuz?",
+    "buildPromptSuffix": "Onaylanırsa iki ülke saldırıya uğradığında birbirine yardım edecektir.",
+    "buildConfirm": "İttifak Teklif Et",
+    "destroyTitle": "Savunma İttifakını Feshetmeyi Onayla",
+    "destroyPromptPrefix": "{country} ile savunma ittifakını feshetmek istediğinizden emin misiniz?",
+    "destroyPromptSuffix": "Bu durum gelecekteki askerî desteği etkileyebilir.",
+    "destroyConfirm": "İttifakı Feshet"
+  },
+  "trade": {
+    "buildTitle": "Ticaret Anlaşmasını Onayla",
+    "buildPromptPrefix": "{country} ülkesine ticaret anlaşması teklif etmek istiyor musunuz?",
+    "buildPromptSuffix": "Kabul edilirse iki ülke arasında ticaret yolları açılacaktır.",
+    "buildConfirm": "Anlaşma Yap",
+    "destroyTitle": "Ticaret İlişkisini Kesmeyi Onayla",
+    "destroyPromptPrefix": "{country} ile ticaret ilişkisini kesmek istediğinizden emin misiniz?",
+    "destroyPromptSuffix": "Ortaklar menüsü üzerinden yeniden ilişki kurabilirsiniz.",
+    "destroyConfirm": "İlişkiyi Kes"
+  },
+  "research": {
+    "destroyTitle": "Araştırma Sözleşmesini Durdurmayı Onayla",
+    "destroyPromptPrefix": "{country} ile araştırma sözleşmesini durdurmak istediğinizden emin misiniz?",
+    "destroyPromptSuffix": "Sözleşmeyi durdurmak araştırma iş birliğini sonlandıracaktır.",
+    "destroyConfirm": "Sözleşmeyi Durdur",
+    "buildTitle": "Araştırma Sözleşmesini Onayla",
+    "buildPromptPrefix": "{country} ile araştırma sözleşmesi başlatılsın mı?",
+    "buildBonusDescription": "Bu iş birliği ortak ülke başına tüm ulusal araştırmaların süresini {percent} azaltır.",
+    "buildConfirm": "Sözleşmeyi Başlat"
+  },
+  "sendTroops": {
+    "title": "Birlik Göndermeyi Onayla",
+    "promptPrefix": "{country} ülkesine birlik gönderilsin mi?",
+    "promptSuffix": "Bu işlem diplomatik ilişkileri etkileyebilir ve askerî tepkiyi tetikleyebilir.",
+    "confirm": "Birlik Gönder"
+  },
+  "callAlly": {
+    "title": "Müttefik Çağırmayı Onayla",
+    "promptPrefix": "{country} ülkesine karşı yardım etmesi için müttefik çağırmak istiyor musunuz?",
+    "promptSuffix": "Müttefikler askerî destek veya başka yardımlar gönderebilir.",
+    "confirm": "Müttefik Çağır"
+  },
+  "sanction": {
+    "title": "Yaptırım Uygulamayı Onayla",
+    "promptPrefix": "{country} ülkesine yaptırım uygulansın mı?",
+    "promptMid": "Yaptırım uygulamak bu ülkeyle olan diplomatik ilişkileri düşürecektir",
+    "currentNetBalance": "Mevcut net hazine",
+    "impactPerSanction": "Yaptırım başına etki",
+    "afterSanctionNetBalance": "Yaptırım sonrası net hazine",
+    "confirm": "Yaptırım Uygula"
+  },
+  "province": {
+    "actionOptions": {
+      "beri_kemerdekaan": {
+        "label": "Bağımsızlık Ver",
+        "description": "İlhakı sona erdirir ve bu bölgeyi bağımsız bir ülkeye dönüştürür."
+      },
+      "tugaskan_misionaris": {
+        "label": "Misyoner Görevlendir",
+        "description": "Bu bölgenin çoğunluk dinini ülkenizin diniyle aynı olacak şekilde değiştirir. Uluslararası Dinî Misyon araştırması başarı şansını artırır."
+      },
+      "wajibkan_pajak": {
+        "label": "Vergi Zorunluluğu Getir",
+        "description": "Ülkeniz için eyalet bütçesine %3 ek vergi ve eyaletin pozitif net hazinesinde %3 artış uygular."
+      },
+      "kirim_bantuan": {
+        "label": "Yardım Gönder",
+        "description": "Eyaletin üretim sektöründen yardım seçin. Yardım gerilimi 25 puana kadar azaltır ve gerilim 0 iken de gönderilebilir."
+      },
+      "tanamkan_ideologi": {
+        "label": "İdeoloji Aşıla",
+        "description": "Bu eyalete ülkenizin ideolojisini aşılar. İdeoloji Yayılımı araştırması başarı şansını artırır."
+      },
+      "jarah_provinsi": {
+        "label": "Eyaleti Yağmala",
+        "description": "{province} bölgesinde kaynak çıkarma operasyonu gerçekleştirir. Bu yağma varlıklarını ele geçirir ve bölgesel gerilimi tetikler."
+      },
+      "intimidasi": {
+        "label": "Gözdağı Ver",
+        "description": "{province} bölgesinde sindirme operasyonu gerçekleştirir. Bu eylem çalkantıyı tetikler ve bölgesel gerilimi sert biçimde artırır."
+      }
+    },
+    "liberateLabel": "Ülkeyi Özgürleştir",
+    "liberateDescription": "BM işgalini sona erdirir ve bu ülkenin egemenliğini geri kazandırır.",
+    "resultPrefix": "Sonuç",
+    "succeeded": "Başarılı",
+    "failed": "Başarısız",
+    "succeededLower": "başarılı oldu",
+    "failedLower": "başarısız oldu",
+    "actionResultFor": "Eylem sonucu:",
+    "actionResultSummary": "{country} için {action} sonucu.",
+    "actionCompletionMessage": "{action} eylemi {status}.",
+    "for": "için",
+    "successChance": "Başarı şansı",
+    "validation": {
+      "missingReligion": "Oyuncu ülkesinin dini henüz mevcut değil.",
+      "religionUpdateUnavailable": "Eyalet din verileri güncellenemiyor.",
+      "missingIdeology": "Oyuncu ülkesinin ideolojisi henüz mevcut değil.",
+      "ideologyUpdateUnavailable": "Eyalet ideoloji verileri güncellenemiyor.",
+      "tensionUnavailable": "Eyalet gerilim verileri mevcut değil."
+    },
+    "ideologyResultTitle": "İdeoloji Aşılama Sonucu",
+    "ideologyLabel": "İdeoloji",
+    "missionaryLabel": "Misyoner",
+    "ideologyResultFor": "İdeoloji aşılama sonucu:",
+    "actionFailedProcess": "Eyalet eylemi işlenemedi.",
+    "sameReligion": "Din Zaten Aynı",
+    "sameIdeology": "İdeoloji Zaten Aynı",
+    "taxEnforced": "Vergi Yürürlükte",
+    "sameReligionTitle": "Eyaletin dini ülkenizin diniyle zaten aynı",
+    "sameIdeologyTitle": "Eyaletin ideolojisi ülkenizin ideolojisiyle zaten aynı",
+    "taxEnforcedTitle": "Bu eyalette vergi zaten uygulanıyor",
+    "confirmPrefix": "Onayla",
+    "targetLabel": "Hedef",
+    "aidTitle": "Yardım Seç",
+    "chooseAidItem": "Yardım ürünü seç",
+    "production": "Üretim",
+    "chooseAidSector": "Bu eyalet için kullanılabilir yardım sektörünü seçin.",
+    "sendAid": "Yardım Gönder"
+  },
+  "geopolitics": {
+    "requestHelpTitle": "Yardım İstemeyi Onayla",
+    "requestHelpConfirm": "İste",
+    "requestHelpPromptPrefix": "{country} ülkesinden yardım istemek istiyor musunuz?",
+    "requestHelpPromptSuffix": "Yardım; askerî, ekonomik veya insani destek şeklinde olabilir.",
+    "aidRequestInProgressTitle": "Yardım Talebi Devam Ediyor",
+    "aidRequestInProgressMessage": "{country} ülkesine yönelik yardım talebiniz şu anda işleniyor veya yardım yolda. Bu ülkeden tekrar istemeden önce yardımın ulaşmasını bekleyin.",
+    "aidRelationTooLowTitle": "İlişkiler Henüz Yeterince İyi Değil",
+    "aidRelationTooLowMessage": "{country} ile mevcut ilişki {relation}/100. Yardım istemek için ilişkinin en az 41 düzeyine ulaşması gerekir.",
+    "giveTerritoryTitle": "Toprak Devrini Onayla",
+    "recipient": "Alıcı",
+    "noAnnexedTerritories": "İlhak edilmiş toprak yok",
+    "territoryTransferError": "Toprak devredilemiyor. Toprağın hâlâ kontrolünüz altında olduğundan emin olun.",
+    "give": "Devret",
+    "improveRelationTitle": "Diplomatik İlişkileri Geliştir",
+    "targetCountry": "Hedef Ülke",
+    "giveAidPrefix": "Yardım ver:",
+    "to": "şuraya:",
+    "every10kNeo": "Her",
+    "level": "Düzey",
+    "relationLower": "ilişki",
+    "yourNeoBudget": "NEO Bütçeniz",
+    "inputAidNominal": "Yardım Tutarını Girin (NEO)",
+    "inputAidPlaceholder": "NEO tutarını girin (10.000 katları)",
+    "quickPreset": "+{amount}",
+    "max": "Maksimum",
+    "relationCalcTitle": "İlişki Artışı Hesaplaması",
+    "current": "Mevcut",
+    "afterGiving": "Verildikten Sonra",
+    "insufficientNeoBudget": "NEO bütçeniz yetersiz",
+    "available": "Mevcut",
+    "minAidWarning": "1 ilişki düzeyi için minimum yardım tutarı 10.000 NEO'dur.",
+    "maxRelationReached": "Bu ülkeyle ilişki düzeyi zaten maksimum değere (100) ulaşmış durumda.",
+    "improve": "Geliştir",
+    "giveGiftTitle": "Emtia Hediyesi Ver",
+    "recipientCountry": "Alıcı Ülke",
+    "sendCommodityAidPrefix": "Emtia yardımı gönder:",
+    "every10kValue": "Her karşılığı",
+    "commodityValue": "Emtia Değeri",
+    "willIncrease": "artıracaktır:",
+    "relationLevel": "İlişki Düzeyi",
+    "availableCommodityStock": "Mevcut Emtia Stoğu",
+    "unit": "Birim",
+    "unitLower": "birim",
+    "selectCommodityProduct": "Emtia Ürünü Seç",
+    "commodityAmount": "Emtia Miktarı (Birim)",
+    "insufficientCommodityStock": "Emtia stoğunuz yetersiz",
+    "giveGift": "Hediye Ver",
+    "giveTroopsTitle": "Askerî Birlik Yardımı Ver",
+    "ally": "Müttefik",
+    "militaryPower": "Askerî Güç",
+    "you": "Siz",
+    "transferAid": "Yardımı Aktar",
+    "army": "Kara Kuvvetleri",
+    "navy": "Deniz Kuvvetleri",
+    "airForce": "Hava Kuvvetleri",
+    "totalUnitsToSend": "Gönderilecek toplam birim",
+    "processing": "İşleniyor...",
+    "resetAll": "Tümünü Sıfırla",
+    "stock": "Stok",
+    "commodityGiftSummary": "{country} için emtia yardımı, emtia değeri her {threshold} tutarına ulaştığında ilişkiyi 1 düzey artırır.",
+    "estimatedDiplomaticValue": "Tahmini diplomatik değer ({quantity} x {unitValue})",
+    "giftBelowThreshold": "Mevcut emtia değeri ({value}), ilişkiyi 1 düzey artırmak için gereken {threshold} minimum sınırına henüz ulaşmadı.",
+    "globalEffectAllCountries": "Tüm ülkelere küresel etki:",
+    "relationIncreasePerCountry": "Her ülke için +{levels} ilişki düzeyi",
+    "relationAmountRemainder": "{amount} NEO tutarı +{levels} düzey kazandırır (kalan {remainder} NEO sayılmaz).",
+    "improveRelationSummary": "{country} ülkesine {amount} NEO vermek ilişkiyi +1 düzey artırır.",
+    "transferSuccessToast": "{country} ülkesine {units} birim askerî güç başarıyla aktarıldı. İlişki +{bonus} arttı.",
+    "yourStock": "Stoğunuz",
+    "currentAllyForces": "Mevcut Müttefik Kuvvetleri",
+    "remainingAllySlots": "Müttefikin kalan {infrastructure} kapasitesi",
+    "slotsRemaining": "{count} yuva kaldı",
+    "usedCapacity": "Kullanılan",
+    "decreaseUnits": "{count} birim azalt",
+    "increaseUnits": "{count} birim artır",
+    "infrastructureFull": "{country} ülkesindeki {infrastructure} kapasitesi dolu. Yeni birimleri barındırmak için müttefikin ek altyapı inşa etmesi gerekiyor.",
+    "relationTiers": {
+      "sangat_buruk": "Çok Kötü",
+      "buruk": "Kötü",
+      "netral": "Tarafsız",
+      "baik": "İyi",
+      "sangat_baik": "Çok İyi"
+    }
+  },
+  "military": {
+    "attackInProgressTitle": "Saldırı Hâlâ Devam Ediyor",
+    "attackInProgressPrefix": "Ülkeniz şu anda şu ülkeye karşı askerî operasyon yürütüyor:",
+    "attackInProgressMid": "Bu operasyon tamamlanmadan aynı ülkeye ikinci bir saldırı başlatamazsınız.",
+    "attackInProgressSub": "Savaş sonucu belirlenene kadar bekleyin ve devam eden operasyonu sonlandırmak için bir eylem seçin.",
+    "attackBlockedTitle": "Saldırı Gerçekleştirilemiyor",
+    "selfAttackPrefix": "Hedef",
+    "selfAttackSuffix": "kendi ülkenizdir. Bir ülke kendisine karşı saldırı başlatamaz.",
+    "pactAttackPrefix": "Saldırmazlık Paktı hâlâ geçerli olduğu için {country} ülkesine saldıramazsınız.",
+    "pactAttackMid": "çünkü bu ülke hâlâ bağlı durumda:",
+    "pactAttackSuffix": "ülkenizle.",
+    "pactAttackNote": "Saldırı başlatmadan önce Ülke Detayı menüsünden saldırmazlık paktını feshedin.",
+    "coupTitle": "Darbe Yapmayı Onayla",
+    "coupPromptPrefix": "Şu ülkede darbe yap:",
+    "coupPromptSuffix": "Bu, hükûmet istikrarına yönelik yüksek riskli gizli bir operasyondur.",
+    "coupConfirm": "Gerçekleştir",
+    "coupSuccessChance": "Başarı Şansı",
+    "coupFactorBase": "Temel Şans",
+    "coupFactorStability": "Hedef İstikrarsızlığı",
+    "coupFactorIntel": "İstihbarat ve Araştırma",
+    "coupFactorMilitary": "Askeriye ve Savunma",
+    "coupFactorIdeology": "İdeoloji ve Diplomasi Faktörü",
+    "coupRiskWarning": "* Darbe başarısız olursa diplomatik ilişkiler sert şekilde bozulur (-30) ve hedef karşı istihbaratı sıkılaştırır.",
+    "attackMandateActiveTitle": "Saldırı Yetkisi Devam Ediyor",
+    "attackMandatePrefix": "Askerî komutanlığa şu talimatı verdiniz:",
+    "thisCountry": "bu ülke",
+    "attackMandateSuffix": "askerî operasyon başlatması için. Operasyon şu anda sahada aktif olarak devam ediyor.",
+    "estimatedArrival": "Tahmini varış / operasyon tamamlanma süresi",
+    "attackMandateNote": "Devam eden askerî operasyon tamamlanana veya geri çekilene kadar bu ülke yeni saldırı yetkisi alamaz.",
+    "insultTitle": "Hakareti Onayla",
+    "insultPromptPrefix": "Halka veya lidere hakaret et:",
+    "insultPromptSuffix": "Küçük düşürücü diplomatik eylemler uluslararası ilişkileri kötüleştirebilir.",
+    "selectCountry": "Ülke Seç",
+    "paymentAmount": "Ödeme Tutarı (NEO)",
+    "targetCity": "Saldırılacak Şehir",
+    "noCityData": "Bu ülke için şehir verisi yok",
+    "paymentChanceNote": "Ödeme miktarı arttıkça başarı şansı yükselir. Etkili minimum tutar: anlamlı sonuçlar için 20.000 NEO.",
+    "suggest": "Öner",
+    "requestAttackPromptPrefix": "İste:",
+    "requestAttackPromptSuffix": "seçtiğiniz hedefe saldırı başlatmasını isteyin. Bu talep için ödemeye hazır olduğunuz tutarı belirleyin.",
+    "requestAttackTitle": "Askerî Saldırı Talep Et",
+    "militaryDiplomacyTarget": "Askerî Diplomasi - Hedef: {country}",
+    "requestAttackPrompt": "{country} ülkesinden seçtiğiniz hedefe saldırı başlatmasını isteyin. Bu talep için ödemeye hazır olduğunuz tutarı belirleyin.",
+    "addOneThousand": "1.000 Ekle",
+    "insufficientPersonnel": "Mevcut personel {available}, ancak operasyon {required} personel gerektiriyor.",
+    "icbmFailureTitle": "ICBM Fırlatılamadı",
+    "icbmLaunchTitle": "ICBM Füze Saldırısı Başlatıldı",
+    "icbmCommandCenter": "Stratejik Nükleer Komuta Merkezi",
+    "icbmFailureMessage": "Saldırı başlatılamadı. Saldırgan ve hedef ülke verilerinin geçerli ve farklı olduğundan emin olun.",
+    "icbmLaunchMessage": "Nükleer başlıklı bir adet Kıtalararası Balistik Füze (ICBM) {country} yönüne başarıyla fırlatıldı. Tüm 210 ülke, bu kitle imha silahının kullanımı nedeniyle 5 puan diplomatik ilişki cezası uyguladı."
+  },
+  "building": {
+    "tabs": {
+      "satisfaction": "Halk Memnuniyeti",
+      "doctrine": "Doktrin ve Açıklık",
+      "electricity": "Elektrik İstatistikleri",
+      "tax": "Vergi",
+      "prices": "Temel İhtiyaç Fiyatları",
+      "economy": "Ekonomi Politikası ve Sistemi",
+      "subsidy": "Sübvansiyon",
+      "construction": "İnşaat",
+      "ariaLabel": "Ülke detayı kategorileri"
+    },
+    "countryFallback": "Ülke",
+    "subtabs": {
+      "militaryFacilities": "Tesisler ve Askeriye",
+      "foodProduction": "Gıda Üretimi",
+      "housing": "Konut"
+    },
+    "hargaBarang": {
+      "title": "Temel İhtiyaç Fiyatları ve Halkın Alım Gücü",
+      "desc": "İç piyasada halkın temel ihtiyaç fiyat endeksinin izlenmesi",
+      "foodSubsidyActive": "Gıda Sübvansiyonu Aktif (+5 Puan)",
+      "average": "Ortalama:",
+      "avgMarketPrice": "Ortalama Piyasa Fiyatı",
+      "basedOnCommodities": "{count} temel gıda ürününe göre",
+      "affordabilityStatus": "Erişilebilirlik Durumu",
+      "consumerPurchasingPower": "Tüketici halkın alım gücü",
+      "priceSatisfactionIndex": "Fiyat Memnuniyeti Endeksi",
+      "statusVeryAffordable": "Çok Erişilebilir",
+      "statusModerate": "Orta / Yeterli",
+      "statusHighInflation": "Yüksek Enflasyon",
+      "statusCheap": "Ucuz",
+      "statusFair": "Makul",
+      "statusExpensive": "Yüksek",
+      "statusLabel": "Durum:",
+      "commodities": {
+        "harga_beras": "Pirinç",
+        "harga_daging_sapi": "Sığır Eti",
+        "harga_ayam": "Tavuk Eti",
+        "harga_minyak_goreng": "Yemeklik Yağ",
+        "harga_gula": "Toz Şeker",
+        "harga_telur": "Tavuk Yumurtası",
+        "harga_listrik": "Elektrik Tarifesi",
+        "harga_air": "Temiz Su Tarifesi"
+      }
+    },
+    "subsidi": {
+      "title": "Hükûmet Sübvansiyon Politikası",
+      "desc": "Sosyal koruma kalkanı, temel gıda fiyat müdahalesi, enerji ve halk yardımları",
+      "totalBudgetBurden": "Toplam Ulusal Bütçe Yükü:",
+      "activePrograms": "Aktif Program",
+      "open": "Açık",
+      "subsidiesActive": "{count} aktif sübvansiyon programı alım gücünü koruyor",
+      "dailyBudgetCost": "Günlük Hazine Yükü",
+      "dailyBudgetExpense": "Ulusal Bütçenin günlük nakit harcaması",
+      "publicSatisfactionBonus": "Halk Memnuniyeti Bonusu",
+      "positiveImpact": "Kamuoyu onayı üzerindeki olumlu etki",
+      "searchPlaceholder": "Sübvansiyon programı ara...",
+      "all": "Tümü",
+      "active": "Aktif",
+      "inactive": "Pasif",
+      "costAllocation": "Maliyet Tahsisi:",
+      "perDay": "NEO/gün",
+      "points": "Puan"
+    },
+    "sistemEkonomi": {
+      "title": "Ekonomik Sistem ve Politika Yelpazesi",
+      "desc": "Serbest piyasa karşısında devlet müdahalesi ve yapısal politikaların dengesi",
+      "spectrumPosition": "Yelpaze Konumu:",
+      "categoryCentralized": "Merkeziyetçi",
+      "categoryFreeMarket": "Serbest Piyasa",
+      "categoryMixed": "Karma",
+      "labelCommand": "Kumanda",
+      "labelMixed": "Karma",
+      "labelFreeMarket": "Serbest Piyasa",
+      "economicGrowth": "Ekonomik Büyüme",
+      "inflation": "Enflasyon",
+      "workerSatisfaction": "İşçi Memnuniyeti",
+      "investorSatisfaction": "Yatırımcı Memnuniyeti",
+      "structuralPoliciesTitle": "Yapısal Ekonomi Politikaları (7 Politika)",
+      "nationalizationTitle": "Stratejik Sektörlerin Kontrol ve Kamulaştırma Düzeyi",
+      "stateShare": "Devlet: %{percent}"
+    },
+    "pajak": {
+      "title": "Mali Vergilendirme Politikası Yapısı",
+      "desc": "5 yerel vergi aracından Ulusal Bütçeye giren vergi oranları",
+      "totalRevenue": "Toplam Gelir:",
+      "perDaySuffix": "NEO / gün",
+      "avgTaxRate": "Ortalama Vergi Oranı",
+      "fiscalBurden5Sectors": "5 sektörün birleşik mali yükü",
+      "estDailyCash": "Tahmini Günlük Nakit",
+      "nationalBudgetIncome": "Ulusal Bütçe nakit girişi",
+      "taxSatisfactionIndex": "Vergi Memnuniyeti Endeksi",
+      "rateRangeLimit": "Oran aralığı sınırı: %{min} - %{max} (Standart %{base})",
+      "estimatedRevenue": "Tahmini Gelir:",
+      "taxes": {
+        "income_tax": "Gelir Vergisi",
+        "corporate_tax": "Kurumlar / Şirket Vergisi",
+        "vat": "Katma Değer Vergisi (KDV)",
+        "cigarette_tax": "Tütün ve Lüks Tüketim Vergisi",
+        "environment_tax": "Karbon ve Çevre Vergisi"
+      }
+    },
+    "doktrin": {
+      "badge": "Devlet Doktrini ve Açıklığı",
+      "regimes": {
+        "autarki": {
+          "label": "Tam İzole Devlet (Otarşi)",
+          "badge": "Otoriter Otarşi",
+          "desc": "Devlet dış dünyayla bağlarını keser; basını, dini, gösterileri, interneti ve ticareti sıkı biçimde kontrol eder."
+        },
+        "proteksionis": {
+          "label": "Korumacı ve Kısıtlı Devlet",
+          "badge": "Kısıtlı Korumacı",
+          "desc": "Hükûmet göç akışını kısıtlar, kamu medyasını filtreler ve gösteri ile örgütlenme izinlerini sıkılaştırır."
+        },
+        "moderat": {
+          "label": "Ilımlı ve Karma Devlet",
+          "badge": "Ilımlı Karma",
+          "desc": "Sivil özgürlükler, kamu hukuk düzeni ve uluslararası ilişkilerdeki ekonomik açıklık arasında denge kurar."
+        },
+        "terbuka": {
+          "label": "Açık ve Demokratik Devlet",
+          "badge": "Açık Demokratik",
+          "desc": "Basın ve din özgürlüğü güvence altındadır; sınırlar açık, internet özgür ve yönetim şeffaflığı yüksektir."
+        },
+        "globalis": {
+          "label": "Küreselci ve Tam Açık Devlet",
+          "badge": "Tam Özgür Küreselci",
+          "desc": "Basın özgürlüğü, serbest sınırlar, mutlak açık internet ve eksiksiz küresel piyasa entegrasyonu için tam güvence."
+        }
+      },
+      "indexTitle": "Açıklık Endeksi",
+      "categories": {
+        "all": "Tüm Göstergeler (9)",
+        "civil": "Sivil Özgürlükler ve İnsan Hakları (4)",
+        "media": "Medya ve Bilgi (2)",
+        "global": "Sınırlar ve Jeopolitik (3)"
+      },
+      "categoryTags": {
+        "civil": "Sivil ve İnsan Hakları",
+        "media": "Medya ve Dijital",
+        "global": "Jeopolitik ve Sınırlar"
+      },
+      "regulationStatus": "Düzenleme Durumu",
+      "statusOpenFree": "Açık ve Özgür",
+      "statusModerate": "Dengeli Ilımlı",
+      "statusRestricted": "Düzenlemeyle Kısıtlı",
+      "indicators": {
+        "speechScore": {
+          "name": "Düşünce ve İfade Özgürlüğü",
+          "desc": "Eleştiri, konuşma özgürlüğü ve kamuoyu görüşü bildirmeye yönelik yasal koruma düzeyi",
+          "lowLabel": "Sert Sansür (Otoriter)",
+          "highLabel": "Tam Özgür (Demokratik)"
+        },
+        "religionScore": {
+          "name": "Din Hoşgörüsü ve İnanç Özgürlüğü",
+          "desc": "İbadet özgürlüğü ile azınlık din ve inanç mensuplarının hak eşitliği güvencesi",
+          "lowLabel": "Zorunlu Tek Din",
+          "highLabel": "Çoğulculuk ve Açık Laiklik"
+        },
+        "demoScore": {
+          "name": "Gösteri ve Örgütlenme Hakkı",
+          "desc": "Barışçıl yürüyüş yapma, sendika ve sivil toplum kuruluşları kurma izni",
+          "lowLabel": "Tamamen Yasak",
+          "highLabel": "Anayasal Güvence Altında"
+        },
+        "transparencyScore": {
+          "name": "Şeffaflık ve Kamu Hesap Verebilirliği",
+          "desc": "Devlet harcama bütçesinin, kamu politikası belgelerinin ve yetkili mal varlığı denetimlerinin açıklığı",
+          "lowLabel": "Mutlak Devlet Sırrı",
+          "highLabel": "Açık Hükûmet Verisi"
+        },
+        "mediaScore": {
+          "name": "Basın ve Yayın Özgürlüğü",
+          "desc": "Gazetecilerin, televizyon kanallarının ve bağımsız yazılı basının tek taraflı sansür olmadan özgürlüğü",
+          "lowLabel": "Devlet Tekeli Medya",
+          "highLabel": "Özgür Bağımsız Basın"
+        },
+        "internetScore": {
+          "name": "İnternet ve Dijital Açıklık",
+          "desc": "Keyfî engelleme olmadan internet ağına erişim ve dijital platform özgürlüğü",
+          "lowLabel": "Kapalı İntranet (Güvenlik Duvarı)",
+          "highLabel": "Tarafsız ve Açık İnternet"
+        },
+        "borderScore": {
+          "name": "Göç ve Sınır Politikası",
+          "desc": "Yabancıların, uluslararası turistlerin giriş kolaylığı ve ziyaret vizesi kabulü",
+          "lowLabel": "Sıkı Kapalı Sınırlar",
+          "highLabel": "Küresel Vizesiz Geçiş"
+        },
+        "tradeScore": {
+          "name": "Dış Ticaret Açıklığı",
+          "desc": "Düşük ithalat tarifeleri, ürün ihracat kolaylığı ve küresel şirketler için yatırım iklimi",
+          "lowLabel": "Otarşik Korumacılık",
+          "highLabel": "Çok Taraflı Serbest Piyasa"
+        },
+        "diplomacyScore": {
+          "name": "Diplomasi ve Uluslararası İş Birliği",
+          "desc": "Uluslararası kuruluşlara, barış paktlarına ve küresel antlaşmalara aktif katılım",
+          "lowLabel": "Bağımsız İzolasyonist",
+          "highLabel": "Aktif Küresel Entegrasyon"
+        }
+      }
+    },
+    "hunian": {
+      "badge": "Konut ve Yerleşim Altyapısı Sektörü",
+      "title": "Ulusal Konut Yerleşimi",
+      "desc": "Ülkenin tüm nüfusunun barınma ihtiyacını karşılamak üzere devlet destekli konutların, yüksek apartmanların ve malikâne bölgelerinin durumunun izlenmesi.",
+      "housingCapacity": "Barındırma Kapasitesi",
+      "people": "Kişi",
+      "unit": "Birim",
+      "perUnit": "Kişi/Birim",
+      "surplus": "Fazla +{count} Kişi",
+      "deficit": "Açık {count} Kişi",
+      "searchPlaceholder": "Konut türü ara...",
+      "all": "Tüm Konutlar",
+      "portion": "%{percent} Pay",
+      "buildingCount": "Yapı Sayısı",
+      "capacityPerUnit": "Birim Başına Kapasite",
+      "totalCapacity": "Toplam Kapasite",
+      "availabilityStatus": "Mevcutluk Durumu",
+      "statusActive": "Aktif Kullanımda",
+      "statusUnbuilt": "Henüz İnşa Edilmedi",
+      "items": {
+        "rumah_subsidi": {
+          "label": "Devlet Destekli Konut",
+          "categoryLabel": "Uygun Fiyatlı Konut",
+          "desc": "Düşük gelirli vatandaşlar için devlet destekli müstakil konutlar",
+          "detailDesc": "Tüm ailelerin yaşanabilir bir eve sahip olması için hükûmet tarafından fiyat teşviki ve faiz sübvansiyonu ile sağlanır."
+        },
+        "apartemen": {
+          "label": "Dikey Apartman",
+          "categoryLabel": "Dikey Konut",
+          "desc": "Yoğun kent alanına entegre dikey konut kompleksi",
+          "detailDesc": "Kentsel arazi verimliliğini en üst düzeye çıkarmak ve büyük nüfusu barındırmak için çok katlı apartman kulelerinin inşası."
+        },
+        "mansion": {
+          "label": "Malikâne ve Lüks Konutlar",
+          "categoryLabel": "Premium Konut",
+          "desc": "Üst orta ve yüksek gelir grubuna yönelik özel yerleşim bölgesi",
+          "detailDesc": "Üst ekonomik segment için özel bahçeli ve ayrıcalıklı tesislere sahip geniş tabanlı konutlar."
+        }
+      }
+    },
+    "kelistrikan": {
+      "title": "Ulusal Elektrik Şebekesi İstatistikleri",
+      "desc": "Ulusal sektörlerin tüketim yüküne karşılık güç üretim kapasitesi dengesi",
+      "production": "Üretim:",
+      "load": "Yük:",
+      "totalSupply": "Toplam Santral Arzı",
+      "plantVarietyCount": "{count} enerji santrali türünden",
+      "estimatedConsumption": "Tahmini Tüketim",
+      "viewDetails": "Detayları Gör",
+      "estimatedConsumptionDescription": "Sivil, sanayi, konut ve askerî sektörlerin toplam yükü",
+      "satisfactionTitle": "Halk Memnuniyeti Endeksi (Elektrik Sektörü)",
+      "satisfactionDesc": "Kamu tesisleri, yerleşim yerleri ve devlet sanayi hatları için elektrik arzı yeterliliği",
+      "activeUnits": "{count} Aktif Birim",
+      "operatingAtCapacity": "Santraller kurulu kapasiteye uygun çalışıyor",
+      "totalNationalLoad": "Toplam Tüketim Yükü",
+      "servedPopulation": "Hizmet verilen nüfus: ~{population} Milyon Kişi",
+      "electricityBalance": "Elektrik Gücü Dengesi",
+      "surplusCapacity": "Güvenli Güç Fazlası",
+      "deficitRisk": "Açık / Kesinti Riski",
+      "surplusNote": "Elektrik gücü rezervi ihtiyacı karşılıyor",
+      "deficitNote": "İhtiyaç, santral arz kapasitesini aşıyor",
+      "electricitySatisfaction": "Elektrik Memnuniyeti",
+      "publicAccessLevel": "Güç güvenilirliği ve kamu erişim düzeyi",
+      "consumptionBreakdown": "Ulusal Sektör Tüketim Yükü Dökümü",
+      "sectorHousing": "Konut / Yerleşim Sektörü",
+      "sectorHousingDesc": "Sosyal konutlar, apartmanlar, malikâneler",
+      "sectorPublic": "Kamu Alanları ve Kamu Hizmetleri",
+      "sectorPublicDesc": "Okullar, hastaneler, ofisler, eğlence",
+      "sectorProduction": "Fabrikalar ve Üretim Merkezleri",
+      "sectorProductionDesc": "İmalat fabrikaları, madenler, işleme tesisleri",
+      "sectorMilitary": "Askerî Altyapı ve Üsler",
+      "sectorMilitaryDesc": "Kışlalar, hangarlar, deniz ve hava üsleri",
+      "detailLoadAnalysis": "Tüketim Yükü Detaylı Analizi",
+      "activePowerPlants": "Aktif Elektrik Santralleri ({count} Tesis)",
+      "unitProductionLabel": "{prod} MW / birim",
+      "unitsActiveCount": "{count} Aktif Birim",
+      "fuelShortageWarning": "Yakıt eksikliği"
+    },
+    "spektrumKepuasan": {
+      "title": "Halk Memnuniyeti Yelpazesi",
+      "desc": "Tüm hayati ulusal sektörlerde genel kamuoyu onayı ve memnuniyet göstergeleri",
+      "socialStatus": "Toplumsal Durum:",
+      "statusVeryStable": "Çok İstikrarlı",
+      "statusStable": "Oldukça İstikrarlı",
+      "statusCritical": "Kritik / Çalkantılı",
+      "publicApproval": "Genel Halk Onayı",
+      "publicApprovalDesc": "Liderlik performansına ve devlet hizmetlerine yönelik toplu kamuoyu duyarlılığı",
+      "stable": "İstikrarlı",
+      "highestSector": "En Yüksek Sektör",
+      "lowestSector": "Geliştirilmesi Gereken",
+      "mainSectors": "Ana Sektörler",
+      "spectrumLegend": "Memnuniyet Yelpazesi:",
+      "severity": {
+        "critical": "Kritik",
+        "high": "Yüksek",
+        "medium": "Orta"
+      },
+      "alertReasons": {
+        "taxBurden": "Vergi oranı yükü halk ve işletmeler için çok ağır (puan %{score}).",
+        "foodPrice": "Temel ihtiyaç ürünlerinin fiyatları erişilebilir değil (puan %{score}).",
+        "foodScore": "Gıda üretim puanı düştü (puan %{score}).",
+        "electricityScore": "Santral gücü tüketim yükünü karşılamıyor (puan %{score}).",
+        "housingCapacity": "Konut kapasitesi tüm nüfusu barındırmıyor (puan %{score}).",
+        "publicFacilities": "Kamu tesisleri henüz nüfusun ihtiyacını karşılamıyor (puan %{score}).",
+        "opennessIndex": "Doktrin ve açıklık endeksi düşük (puan %{score}).",
+        "economicPolicy": "Ekonomi politikası halkın tercihlerine göre dengesiz (puan %{score}).",
+        "subsidyAllocation": "Sübvansiyon tahsisi halkı korumak için yetersiz (puan %{score}).",
+        "powerProductionVsDemand": "{consumption} MW tüketime karşılık {production} MW üretim (%{ratio}, güvenli sınır %{threshold}).",
+        "fuelShortage": "Santral yakıtı açığı: {materials}",
+        "foodResourceMismatch": "Üretim, kaynak bayrağıyla uyuşmuyor: {items}",
+        "foodBelowSafetyThreshold": "Gıda %{threshold} güvenli sınırının altında: {items}",
+        "constructionMaterialShortage": "{building} inşaatı için {materials} malzemesi eksik.",
+        "subsidyBudgetDeficit": "Devlet bütçesi açık veriyor ({budget}), toplam sübvansiyon yükü çok yüksek ({subsidyCost} M/gün)",
+        "legacy": "Bu uyarı detayı eski verilerden gelmektedir ve henüz çeviri metnine sahip değildir."
+      },
+      "grades": {
+        "veryPoor": "Çok Kötü",
+        "poor": "Kötü",
+        "neutral": "Tarafsız",
+        "good": "İyi",
+        "veryGood": "Çok İyi"
+      },
+      "sectors": {
+        "pajak": {
+          "name": "VERGİ",
+          "desc": "Vatandaşlar ve iş dünyası için mali tarife yükünün karşılanabilirliği"
+        },
+        "harga": {
+          "name": "TEMEL İHTİYAÇ FİYATLARI",
+          "desc": "Günlük ihtiyaç duyulan 8 temel gıda maddesinin istikrarı ve erişilebilirliği"
+        },
+        "pangan": {
+          "name": "GIDA ÜRETİMİ",
+          "desc": "Tarım, hayvancılık, balıkçılık ve işlenmiş gıda hasadının yeterliliği"
+        },
+        "listrik": {
+          "name": "ELEKTRİK ÜRETİMİ",
+          "desc": "Zirve tüketim yüküne karşılık santral güç kapasitesinin güvenilirliği"
+        },
+        "hunian": {
+          "name": "KONUT YERLEŞİMİ",
+          "desc": "Tüm vatandaşlar için sosyal konut, apartman ve konut mevcudiyeti"
+        },
+        "layananPublik": {
+          "name": "KAMU HİZMETLERİ VE KAMU ALANLARI",
+          "desc": "Eğitim, sağlık, hukuk tesisleri ve halk rekreasyon alanlarına erişim"
+        },
+        "keterbukaan": {
+          "name": "DOKTRİN VE AÇIKLIK",
+          "desc": "İfade özgürlüğü, basın, dinî hoşgörü ve yönetim şeffaflığı"
+        },
+        "sistem_ekonomi": {
+          "name": "EKONOMİ POLİTİKASI VE SİSTEMİ",
+          "desc": "Serbest piyasa düzenlemesi, iş gücü koruması ve yatırım dengesi"
+        },
+        "subsidi": {
+          "name": "SÜBVANSİYON TAHSİSİ VE POLİTİKASI",
+          "desc": "Sosyal koruma, gıda yardımı, enerji tarifeleri ve güvenlik ağı kapsamı"
+        }
+      }
+    },
+    "produksiPangan": {
+      "badge": "Entegre Ulusal Gıda Sektörü",
+      "title": "Gıda Üretim Kapasitesi",
+      "desc": "Tarım ürünleri veriminin, hayvancılık merkezlerinin, deniz ve kültür balıkçılığının ve ulusal gıda işleme sanayisinin izlenmesi.",
+      "totalCapacity": "Toplam Kurulu Kapasite",
+      "unitFacility": "Birim / Tesis",
+      "facilitiesActive": "Aktif çalışan tesisler",
+      "allSubsectors": "Tüm Alt Sektörler ({count})",
+      "searchPlaceholder": "Gıda ürünü ara...",
+      "activeFacilitiesCount": "{count} Aktif Tesis",
+      "totalProductionUnits": "Toplam {count} adet gıda üretim tesisi birimi",
+      "statusActive": "Aktif",
+      "statusUnbuilt": "Henüz İnşa Edilmedi",
+      "unit": "birim",
+      "unitSuffixes": {
+        "livestock": "çiftlik",
+        "field": "arazi",
+        "farm": "bahçe",
+        "fleet": "filo",
+        "pond": "havuz",
+        "factory": "fabrika"
+      },
+      "subcategories": {
+        "peternakan": {
+          "title": "Hayvancılık",
+          "desc": "Ulusal büyükbaş, küçükbaş ve kümes hayvanı yetiştirme merkezleri"
+        },
+        "agrikultur": {
+          "title": "Tarım",
+          "desc": "Temel gıda ürünleri, ikincil mahsuller ve plantasyon arazileri"
+        },
+        "perikanan": {
+          "title": "Balıkçılık",
+          "desc": "Deniz ve tatlı su balıkçılığı yetiştirme havuzu merkezleri"
+        },
+        "olahan_pangan": {
+          "title": "İşlenmiş Gıda",
+          "desc": "Ham gıda malzemelerini tüketime hazır temel ürünlere dönüştüren işleme fabrikaları"
+        }
+      }
+    },
+    "pembangunanSipilMiliter": {
+      "tabCivil": "Sivil Tesisler",
+      "categoryTitle": "Sektör Kategorisi",
+      "tabMilitary": "Askeriye ve Altyapı",
+      "searchPlaceholder": "İnşaat öğesi ara...",
+      "civilianCategories": "Sivil Kategoriler",
+      "activeFleetUnits": "Aktif Filo Birimleri ({count} Birim Türü)",
+      "militaryInfraBases": "Askerî Altyapı ve Üsler ({count} Tesis)",
+      "basesSuffix": "Üs",
+      "underConstruction": "İnşa hâlinde · bitiş {date}",
+      "underConstructionDays": "· {days} gün",
+      "inProduction": "Üretimde · bitiş {date}",
+      "inProductionCount": "+{count} üretimde",
+      "inConstructionCount": "+{count} inşa hâlinde",
+      "infantryCapacity": "Birlik / Kapasite",
+      "infantryUnitLabel": "Birlik / Kapasite",
+      "unit": "birim",
+      "catalog": {
+        "civilCategories": {
+          "kelistrikan_infra": {
+            "title": "Elektrik (Santraller)",
+            "description": "Ulusal elektrik üretim şebekesi altyapısı"
+          },
+          "mineral_energi": {
+            "title": "Maden ve Enerji",
+            "description": "Maden ocakları, sondaj ve kritik enerji mineralleri çıkarımı"
+          },
+          "manufaktur": {
+            "title": "İmalat",
+            "description": "Demir ergitme, yarı iletken, makine ve temel malzeme fabrikaları"
+          },
+          "peternakan": {
+            "title": "Hayvancılık",
+            "description": "Ulusal büyükbaş, küçükbaş ve kümes hayvanı yetiştirme merkezleri"
+          },
+          "agrikultur": {
+            "title": "Tarım",
+            "description": "Gıda plantasyonları, bahçecilik ve tarım ürünleri"
+          },
+          "perikanan": {
+            "title": "Balıkçılık",
+            "description": "Deniz ve tatlı su kaynakları yetiştirme ve avcılık merkezleri"
+          },
+          "olahan_pangan": {
+            "title": "İşlenmiş Gıda",
+            "description": "Ham gıda malzemelerini tüketime hazır ürünlere dönüştüren işleme fabrikaları"
+          },
+          "infrastruktur": {
+            "title": "Altyapı",
+            "description": "Toplu taşıma ağı, kara, deniz ve hava lojistiği (8 Tesis Türü)"
+          },
+          "pendidikan": {
+            "title": "Eğitim",
+            "description": "Kademeli eğitim kurumları ve inovasyon araştırma merkezleri (10 Tesis Türü)"
+          },
+          "kesehatan": {
+            "title": "Sağlık",
+            "description": "Tıbbi hizmet merkezleri ve sağlık tanı tesisleri (3 Tesis Türü)"
+          },
+          "penegakan_hukum": {
+            "title": "Kolluk ve Adalet",
+            "description": "Yargı sistemi, polislik ve hukuk güvencesi (5 Tesis Türü)"
+          },
+          "olahraga_hiburan": {
+            "title": "Spor ve Eğlence",
+            "description": "Müsabaka arenaları, rekreasyon alanları ve kültür sanat tesisleri (10 Tesis Türü)"
+          },
+          "komersial": {
+            "title": "Ticari",
+            "description": "Entegre perakende ticaret merkezleri ve otelcilik (3 Tesis Türü)"
+          },
+          "perumahan": {
+            "title": "Konut",
+            "description": "Yerleşim alanları, dikey apartmanlar ve lüks konutlar"
+          }
+        },
+        "civilItems": {
+          "pembangkit_listrik_tenaga_nuklir": {
+            "label": "Nükleer Santral (NGS)",
+            "unitSuffix": "birim"
+          },
+          "pembangkit_listrik_tenaga_air": {
+            "label": "Hidroelektrik Santrali (HES)",
+            "unitSuffix": "birim"
+          },
+          "pembangkit_listrik_tenaga_surya": {
+            "label": "Güneş Enerjisi Santrali (GES)",
+            "unitSuffix": "birim"
+          },
+          "pembangkit_listrik_tenaga_uap": {
+            "label": "Buharlı Termik Santral",
+            "unitSuffix": "birim"
+          },
+          "pembangkit_listrik_tenaga_gas": {
+            "label": "Doğal Gaz Santrali",
+            "unitSuffix": "birim"
+          },
+          "pembangkit_listrik_tenaga_angin": {
+            "label": "Rüzgâr Enerjisi Santrali (RES)",
+            "unitSuffix": "birim"
+          },
+          "pembangkit_listrik_tenaga_panas_bumi": {
+            "label": "Jeotermal Santral (JES)",
+            "unitSuffix": "birim"
+          },
+          "pembangkit_listrik_tenaga_hidrogen": {
+            "label": "Hidrojen Santrali",
+            "unitSuffix": "birim"
+          },
+          "pembangkit_listrik_tenaga_gelombang_laut": {
+            "label": "Dalga Enerjisi Santrali",
+            "unitSuffix": "birim"
+          },
+          "pembangkit_listrik_tenaga_fusi_nuklir": {
+            "label": "Nükleer Füzyon Santrali",
+            "unitSuffix": "birim"
+          },
+          "emas": {
+            "label": "Altın Madeni",
+            "unitSuffix": "birim"
+          },
+          "uranium": {
+            "label": "Uranyum Madeni",
+            "unitSuffix": "birim"
+          },
+          "batu_bara": {
+            "label": "Kömür Madeni",
+            "unitSuffix": "birim"
+          },
+          "minyak_bumi": {
+            "label": "Petrol Rafinerisi",
+            "unitSuffix": "birim"
+          },
+          "gas_alam": {
+            "label": "Doğal Gaz İşleme Tesisi",
+            "unitSuffix": "birim"
+          },
+          "garam": {
+            "label": "Tuz Madeni",
+            "unitSuffix": "birim"
+          },
+          "litium": {
+            "label": "Lityum Madeni",
+            "unitSuffix": "birim"
+          },
+          "logam_tanah_jarang": {
+            "label": "Nadir Toprak Elementleri",
+            "unitSuffix": "birim"
+          },
+          "bijih_besi": {
+            "label": "Demir Cevheri Madeni",
+            "unitSuffix": "birim"
+          },
+          "pabrik_semikonduktor": {
+            "label": "Yarı İletken Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "pabrik_mesin": {
+            "label": "Makine Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "pabrik_besi": {
+            "label": "Çelik / Demir Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "semen_beton": {
+            "label": "Çimento ve Beton Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "kayu": {
+            "label": "Kereste Sanayii",
+            "unitSuffix": "birim"
+          },
+          "ayam_unggas": {
+            "label": "Kümes Hayvanları Çiftliği",
+            "unitSuffix": "birim"
+          },
+          "sapi_perah": {
+            "label": "Süt Sığırcılığı Çiftliği",
+            "unitSuffix": "birim"
+          },
+          "sapi_potong": {
+            "label": "Besi Sığırcılığı Çiftliği",
+            "unitSuffix": "birim"
+          },
+          "domba_kambing": {
+            "label": "Koyun ve Keçi Çiftliği",
+            "unitSuffix": "birim"
+          },
+          "padi": {
+            "label": "Çeltik Arazisi",
+            "unitSuffix": "birim"
+          },
+          "gandum": {
+            "label": "Buğday Arazisi",
+            "unitSuffix": "birim"
+          },
+          "jagung": {
+            "label": "Mısır Arazisi",
+            "unitSuffix": "birim"
+          },
+          "sayur": {
+            "label": "Sebze Bahçesi",
+            "unitSuffix": "birim"
+          },
+          "umbi": {
+            "label": "Kök Bitki Bahçesi",
+            "unitSuffix": "birim"
+          },
+          "kedelai": {
+            "label": "Soya Fasulyesi Arazisi",
+            "unitSuffix": "birim"
+          },
+          "kelapa_sawit": {
+            "label": "Palmiye Yağı Plantasyonu",
+            "unitSuffix": "birim"
+          },
+          "kopi": {
+            "label": "Kahve Plantasyonu",
+            "unitSuffix": "birim"
+          },
+          "teh": {
+            "label": "Çay Plantasyonu",
+            "unitSuffix": "birim"
+          },
+          "kakao": {
+            "label": "Kakao Plantasyonu",
+            "unitSuffix": "birim"
+          },
+          "tebu": {
+            "label": "Şeker Kamışı Plantasyonu",
+            "unitSuffix": "birim"
+          },
+          "karet": {
+            "label": "Kauçuk Plantasyonu",
+            "unitSuffix": "birim"
+          },
+          "ikan": {
+            "label": "Deniz Balıkçılığı",
+            "unitSuffix": "birim"
+          },
+          "udang": {
+            "label": "Karides Yetiştirme Havuzu",
+            "unitSuffix": "birim"
+          },
+          "mutiara": {
+            "label": "İnci Yetiştiriciliği",
+            "unitSuffix": "birim"
+          },
+          "beras": {
+            "label": "Pirinç İşleme Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "gula": {
+            "label": "Şeker Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "roti": {
+            "label": "Ekmek Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "mie_instan": {
+            "label": "Hazır Erişte Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "minyak_goreng": {
+            "label": "Yemeklik Yağ Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "susu": {
+            "label": "Süt İşleme Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "pengolahan_daging": {
+            "label": "Et İşleme Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "air_mineral": {
+            "label": "Maden Suyu Fabrikası",
+            "unitSuffix": "birim"
+          },
+          "jalur_sepeda": {
+            "label": "Bisiklet Yolu",
+            "unitSuffix": "tesis"
+          },
+          "jalan_raya": {
+            "label": "Ulusal Kara Yolu",
+            "unitSuffix": "tesis"
+          },
+          "terminal_bus": {
+            "label": "Otobüs Terminali",
+            "unitSuffix": "tesis"
+          },
+          "stasiun_kereta_api": {
+            "label": "Tren İstasyonu",
+            "unitSuffix": "tesis"
+          },
+          "kereta_bawah_tanah": {
+            "label": "Metro",
+            "unitSuffix": "tesis"
+          },
+          "pelabuhan": {
+            "label": "Uluslararası Liman",
+            "unitSuffix": "tesis"
+          },
+          "bandara": {
+            "label": "Uluslararası Havalimanı",
+            "unitSuffix": "tesis"
+          },
+          "helipad": {
+            "label": "Taktik Helikopter Pisti",
+            "unitSuffix": "tesis"
+          },
+          "prasekolah": {
+            "label": "Okul Öncesi / Anaokulu",
+            "unitSuffix": "bina"
+          },
+          "dasar": {
+            "label": "İlkokul",
+            "unitSuffix": "bina"
+          },
+          "menengah": {
+            "label": "Ortaokul",
+            "unitSuffix": "bina"
+          },
+          "lanjutan": {
+            "label": "Lise",
+            "unitSuffix": "bina"
+          },
+          "universitas": {
+            "label": "Üniversite",
+            "unitSuffix": "kampüs"
+          },
+          "lembaga_pendidikan": {
+            "label": "Meslek Eğitim Kurumu",
+            "unitSuffix": "bina"
+          },
+          "laboratorium": {
+            "label": "Bilim Laboratuvarı",
+            "unitSuffix": "tesis"
+          },
+          "observatorium": {
+            "label": "Astronomi Gözlemevi",
+            "unitSuffix": "tesis"
+          },
+          "pusat_penelitian": {
+            "label": "Ulusal Araştırma Merkezi",
+            "unitSuffix": "tesis"
+          },
+          "pusat_pengembangan": {
+            "label": "Araştırma ve Geliştirme Merkezi",
+            "unitSuffix": "tesis"
+          },
+          "rumah_sakit_besar": {
+            "label": "Büyük Hastane (Merkez)",
+            "unitSuffix": "bina"
+          },
+          "rumah_sakit_kecil": {
+            "label": "Bölge Hastanesi / Klinik",
+            "unitSuffix": "bina"
+          },
+          "pusat_diagnostik": {
+            "label": "Tıbbi Tanı Merkezi",
+            "unitSuffix": "tesis"
+          },
+          "pusat_bantuan_hukum": {
+            "label": "Adli Yardım Merkezi",
+            "unitSuffix": "ofis"
+          },
+          "pengadilan": {
+            "label": "Adliye Binası",
+            "unitSuffix": "ofis"
+          },
+          "kejaksaan": {
+            "label": "Savcılık Binası",
+            "unitSuffix": "ofis"
+          },
+          "pos_polisi": {
+            "label": "Polis Karakolu ve Merkezi",
+            "unitSuffix": "karakol"
+          },
+          "akademi_polisi": {
+            "label": "Polis Akademisi",
+            "unitSuffix": "kampüs"
+          },
+          "kolam_renang": {
+            "label": "Su Sporları Havuzu",
+            "unitSuffix": "kompleks"
+          },
+          "sirkuit_balap": {
+            "label": "Uluslararası Yarış Pisti",
+            "unitSuffix": "pist"
+          },
+          "stadion": {
+            "label": "Spor Stadyumu",
+            "unitSuffix": "stadyum"
+          },
+          "stadion_internasional": {
+            "label": "Uluslararası Stadyum",
+            "unitSuffix": "stadyum"
+          },
+          "gym": {
+            "label": "Spor Salonu",
+            "unitSuffix": "merkez"
+          },
+          "golf": {
+            "label": "Özel Golf Sahası",
+            "unitSuffix": "saha"
+          },
+          "esports": {
+            "label": "Espor Arenası",
+            "unitSuffix": "arena"
+          },
+          "gokart": {
+            "label": "Go-kart Pisti",
+            "unitSuffix": "arena"
+          },
+          "bioskop": {
+            "label": "Modern Sinema Binası",
+            "unitSuffix": "bina"
+          },
+          "teater": {
+            "label": "Tiyatro ve Sanat Binası",
+            "unitSuffix": "bina"
+          },
+          "mall": {
+            "label": "Alışveriş Merkezi (AVM)",
+            "unitSuffix": "AVM"
+          },
+          "hotel": {
+            "label": "Ticari Otel ve Tatil Köyü",
+            "unitSuffix": "otel"
+          },
+          "pusat_grosir_tekstil": {
+            "label": "Tekstil Toptancı Merkezi",
+            "unitSuffix": "kompleks"
+          },
+          "rumah_subsidi": {
+            "label": "Devlet Destekli Konut",
+            "unitSuffix": "birim",
+            "defaultUnit": "Kapasite: 5 kişi/birim"
+          },
+          "apartemen": {
+            "label": "Dikey Apartman",
+            "unitSuffix": "bina",
+            "defaultUnit": "Kapasite: 6.000 kişi/kule"
+          },
+          "mansion": {
+            "label": "Lüks Malikâne Bölgesi",
+            "unitSuffix": "birim",
+            "defaultUnit": "Kapasite: 10 kişi/malikâne"
+          }
+        },
+        "militaryUnits": {
+          "barak": {
+            "label": "Piyade Birliği",
+            "unitLabel": "Birlik / Kapasite"
+          },
+          "tank_tempur_utama": {
+            "label": "Ana Muharebe Tankı",
+            "unitLabel": "birim"
+          },
+          "apc_ifv": {
+            "label": "Zırhlı Personel Taşıyıcı ve Piyade Muharebe Aracı",
+            "unitLabel": "birim"
+          },
+          "artileri_berat": {
+            "label": "Ağır Topçu",
+            "unitLabel": "birim"
+          },
+          "sistem_peluncur_roket": {
+            "label": "Roket Fırlatma Sistemi",
+            "unitLabel": "birim"
+          },
+          "pertahanan_udara_mobile": {
+            "label": "Mobil Hava Savunma",
+            "unitLabel": "birim"
+          },
+          "kendaraan_taktis": {
+            "label": "Taktik Araç",
+            "unitLabel": "birim"
+          },
+          "kapal_induk": {
+            "label": "Uçak Gemisi",
+            "unitLabel": "birim"
+          },
+          "kapal_induk_nuklir": {
+            "label": "Nükleer Uçak Gemisi",
+            "unitLabel": "birim"
+          },
+          "kapal_destroyer": {
+            "label": "Muhrip Gemi",
+            "unitLabel": "birim"
+          },
+          "kapal_korvet": {
+            "label": "Korvet Gemisi",
+            "unitLabel": "birim"
+          },
+          "kapal_selam_nuklir": {
+            "label": "Nükleer Denizaltı",
+            "unitLabel": "birim"
+          },
+          "kapal_selam_regular": {
+            "label": "Konvansiyonel Denizaltı",
+            "unitLabel": "birim"
+          },
+          "kapal_ranjau": {
+            "label": "Mayın Gemisi",
+            "unitLabel": "birim"
+          },
+          "kapal_logistik": {
+            "label": "Lojistik Gemisi",
+            "unitLabel": "birim"
+          },
+          "jet_tempur_siluman": {
+            "label": "Hayalet Savaş Uçağı",
+            "unitLabel": "birim"
+          },
+          "jet_tempur_interceptor": {
+            "label": "Önleme Savaş Uçağı",
+            "unitLabel": "birim"
+          },
+          "pesawat_pengebom": {
+            "label": "Bombardıman Uçağı",
+            "unitLabel": "birim"
+          },
+          "helikopter_serang": {
+            "label": "Taarruz Helikopteri",
+            "unitLabel": "birim"
+          },
+          "pesawat_pengintai": {
+            "label": "Keşif Uçağı",
+            "unitLabel": "birim"
+          },
+          "drone_intai_uav": {
+            "label": "Keşif İHA",
+            "unitLabel": "birim"
+          },
+          "drone_kamikaze": {
+            "label": "Kamikaze İHA",
+            "unitLabel": "birim"
+          },
+          "pesawat_angkut": {
+            "label": "Nakliye Uçağı",
+            "unitLabel": "birim"
+          }
+        },
+        "militaryInfrastructures": {
+          "barak": {
+            "label": "Askerî Kışla",
+            "supportedUnitsLabel": "Piyade Birliği"
+          },
+          "gudang_senjata": {
+            "label": "Silah Deposu",
+            "supportedUnitsLabel": "Silah Birimleri"
+          },
+          "hangar_tank": {
+            "label": "Tank Hangarı",
+            "supportedUnitsLabel": "Zırhlı Muharebe Aracı Birimleri"
+          },
+          "pangkalan_udara": {
+            "label": "Hava Üssü",
+            "supportedUnitsLabel": "Hava Filosu Birimleri"
+          },
+          "pangkalan_laut": {
+            "label": "Deniz Üssü",
+            "supportedUnitsLabel": "Savaş Gemisi Birimleri"
+          }
+        }
+      }
+    }
+  }
+}

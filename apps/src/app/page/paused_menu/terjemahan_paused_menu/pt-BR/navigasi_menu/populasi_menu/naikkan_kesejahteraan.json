@@ -1,0 +1,19 @@
+{
+  "initiatives": {
+    "cashTransfer": "Transferência Direta de Renda",
+    "foodSubsidy": "Subsídio de Alimentos Básicos",
+    "studentAid": "Auxílio Estudantil",
+    "healthCoverage": "Cobertura Universal de Saúde",
+    "housingUpgrade": "Melhoria da Habitação Popular",
+    "nationalMarket": "Mercado Popular Nacional"
+  },
+  "success": "Iniciativa \"{title}\" lançada com sucesso! Previsão de conclusão: {date}.",
+  "running": "Em andamento",
+  "welfareBoost": "Bônus de Bem-Estar: +{value}%",
+  "cost": "Custo:",
+  "duration": "Duração:",
+  "days": "{value} dias",
+  "active": "Ativa",
+  "launch": "Lançar",
+  "sponsor": "Financiar {title}"
+}

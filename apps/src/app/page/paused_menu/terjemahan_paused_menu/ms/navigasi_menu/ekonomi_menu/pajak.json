@@ -1,0 +1,40 @@
+{
+  "title": "Cukai",
+  "infoButton": "Maklumat dasar cukai",
+  "confirm": "Sahkan",
+  "taxes": {
+    "policyTitle": "Dasar Percukaian Fiskal",
+    "vat": "Cukai Nilai Tambah (VAT)",
+    "corporate": "Cukai Korporat",
+    "personalIncome": "Cukai Pendapatan Individu",
+    "excise": "Cukai Eksais",
+    "environmental": "Cukai Alam Sekitar"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Bonus Kristian Ortodoks: kutipan cukai individu +{percent}%",
+    "buddhaEnvironmental": "Bonus Buddha: kutipan cukai alam sekitar +{percent}%",
+    "ministry": "Bonus Kementerian Kewangan: semua kutipan cukai +{percent}% (+{amount} NEO)",
+    "democracy": "Bonus Demokrasi: semua kutipan cukai +{percent}%",
+    "capitalism": "Bonus Kapitalisme: semua kutipan cukai +{percent}%",
+    "liberalism": "Bonus Liberalisme: semua kutipan cukai +{percent}%",
+    "conservatism": "Bonus Konservatisme: semua kutipan cukai +{percent}%",
+    "fiscalHarmony": "Bonus Penyelarasan Fiskal Global: semua kutipan cukai +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "Jumlah Hasil Cukai",
+    "bonus": "+ bonus ({percent}%) =",
+    "populationImpact": "Kesan populasi cukai: {percent}% / bulan"
+  },
+  "info": {
+    "title": "Maklumat Dasar Cukai",
+    "description": "Laraskan kadar cukai negara untuk membiayai perbelanjaan ketenteraan dan infrastruktur awam. Berhati-hati, cukai yang tinggi boleh mencetuskan protes rakyat!",
+    "satisfaction": "Indeks Kepuasan Rakyat (Cukai)"
+  },
+  "confirmation": {
+    "title": "Pengesahan tuntutan cukai",
+    "changesApply": "Perubahan kadar cukai akan dilaksanakan mengikut pilihan anda. Teruskan?",
+    "noChanges": "Belum ada perubahan kadar. Sahkan untuk kembali ke dialog.",
+    "back": "Kembali",
+    "yes": "Ya, sahkan"
+  }
+}

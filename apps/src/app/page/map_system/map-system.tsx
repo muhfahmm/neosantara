@@ -9302,8 +9302,12 @@ export default function MapPage() {
                                 ? await readActiveGameSessionSnapshot<ReturnType<typeof JSON.parse>>()
                                 : await readPendingGameSave<ReturnType<typeof JSON.parse>>();
                         }
+                        if (!savedState && !isActiveSessionSnapshotLoad) {
+                            savedState = await readActiveGameSessionSnapshot<ReturnType<typeof JSON.parse>>();
+                        }
                         if (!savedState) {
-                            throw new Error('Data save yang dipilih tidak ditemukan.');
+                            console.warn('Data save yang dipilih tidak ditemukan di penyimpanan sementara.');
+                            return;
                         }
                         const savedCountryName = String(savedState.country_name || '');
                         const chosen = COUNTRIES_DATA.find(

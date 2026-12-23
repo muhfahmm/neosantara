@@ -1,0 +1,271 @@
+{
+  "header": {
+    "title": "Majlis Kabinet Menteri",
+    "close": "Tutup menu majlis kabinet menteri",
+    "info": "Maklumat & Panduan Majlis Kabinet",
+    "sections": "Bahagian majlis kabinet menteri"
+  },
+  "capital": {
+    "change": "Pindah / Tukar Ibu Negara",
+    "changeShort": "Tukar",
+    "relocationTitle": "Pemindahan & Pertukaran Ibu Negara",
+    "search": "Cari bandar",
+    "searchPlaceholder": "Cari bandar...",
+    "noCityMatch": "Tiada bandar yang sepadan dengan carian \"{query}\".",
+    "current": "Ibu Negara Semasa",
+    "select": "Pilih Ibu Negara",
+    "confirmClose": "Tutup pengesahan pemindahan ibu negara",
+    "confirmTitle": "Pengesahan Pemindahan Ibu Negara",
+    "old": "Ibu Negara Lama",
+    "new": "Ibu Negara Baharu",
+    "relocationCost": "Kos Pemindahan Rasmi:",
+    "currentTreasury": "Perbendaharaan Negara Semasa:",
+    "estimatedTreasury": "Anggaran Baki Dana:",
+    "cooldownPolicy": "Syarat tempoh bertenang {years} tahun.",
+    "cooldownNotice": "Selepas ibu negara baharu ditetapkan, anda tidak boleh memindahkan ibu negara lagi sehingga",
+    "insufficientFunds": "Perbendaharaan negara tidak mencukupi untuk kos pemindahan sebanyak {cost} NEO.",
+    "set": "Tetapkan Ibu Negara"
+  },
+  "tabs": {
+    "kementerian": "Kementerian",
+    "keamanan": "Keselamatan",
+    "layanan": "Perkhidmatan"
+  },
+  "level": "Tahap {level}/{max}",
+  "dailyCost": "{cost} NEO sehari",
+  "tooltips": {
+    "currentLevel": "Tahap semasa",
+    "downgrade": "Klik untuk turun ke tahap {level} (turun taraf)",
+    "jump": "Lompat ke tahap {level}: {cost} NEO",
+    "negativeDaily": "Naik taraf ini akan menjadikan pendapatan harian negatif",
+    "insufficientCash": "Dana semasa tidak mencukupi untuk tahap {level} (perlu {cost} NEO)",
+    "unsupported": "Naik taraf ini tidak disokong oleh dana dan pendapatan harian semasa"
+  },
+  "candidate": {
+    "select": "Pilih calon menteri",
+    "upgradeNext": "Pilih calon menteri Naik Taraf 1 tahap: {cost} NEO",
+    "selectFor": "Pilih calon menteri untuk {name}",
+    "title": "Calon Menteri",
+    "close": "Tutup calon menteri",
+    "insufficientIncome": "Pendapatan bersih harian negara tidak mencukupi. Calon ini memerlukan {cost} NEO daripada pendapatan bersih.",
+    "active": "Calon {tier} sudah berkhidmat dengan peningkatan {effect}%.",
+    "tier": "Menteri {tier}",
+    "serving": "Berkhidmat",
+    "recruitmentCost": "Kos pelantikan",
+    "replace": "Tukar Menteri",
+    "netInsufficient": "Pendapatan Bersih Tidak Cukup",
+    "hire": "Lantik Menteri"
+  },
+  "guide": {
+    "title": "Panduan Majlis Kabinet",
+    "description": "Uruskan kementerian, keselamatan, dan perkhidmatan negara melalui pelantikan menteri serta peningkatan tahap jabatan. Susunan kabinet mempengaruhi belanjawan harian, bonus, dan perkhidmatan negara. Tekan mana-mana kotak tahap untuk melompat terus ke tahap tersebut; kos akan dijumlahkan daripada semua tahap yang dilangkau. Tekan kotak yang sudah diisi untuk menurunkan tahap dan mengurangkan kos operasi harian.",
+    "understand": "Faham"
+  },
+  "department": {
+    "info": "Maklumat {name}",
+    "closeInfo": "Tutup maklumat {name}",
+    "levelInfo": "Maklumat Tahap",
+    "currentEffect": "Kesan semasa",
+    "nextLevel": "Tahap seterusnya",
+    "upgradeToLevel": "Naik taraf ke tahap {level}",
+    "levelShortcut": "Tekan mana-mana kotak tahap untuk terus ke tahap tersebut.",
+    "maxLevel": "Jabatan telah mencapai tahap maksimum ({max}).",
+    "effects": "Kesan"
+  },
+  "confirm": {
+    "upgrade": "Naik Taraf",
+    "cancel": "Batal",
+    "costFromTo": "Kos dari tahap {from} ke {to}:",
+    "totalCost": "Jumlah Kos:",
+    "currentTreasury": "Perbendaharaan Negara Semasa:",
+    "treasuryAfterUpgrade": "Dana Selepas Naik Taraf:",
+    "levelTransition": "Tahap {from} → {to}",
+    "downgradeDescription": "Anda akan menurunkan tahap jabatan ini daripada {from} ke {to}. Kos operasi harian akan berkurang mengikut tahap baharu.",
+    "dailyCostCurrent": "Kos harian semasa (tahap {level}):",
+    "dailyCostNew": "Kos harian baharu (tahap {level}):",
+    "downgrade": "Turunkan Tahap"
+  },
+  "common": {
+    "close": "Tutup",
+    "cancel": "Batal",
+    "active": "Aktif"
+  },
+  "effects": {
+    "none": "Tiada kesan khusus",
+    "level": "{value} {label}",
+    "trade": "Harga Jualan +{sell}% & Harga Belian -{buy}%"
+  },
+  "effectLabels": {
+    "infrastruktur": "Kelajuan Pembangunan",
+    "pendidikan": "Pengeluaran Makanan & Sumber Asli",
+    "sains": "Masa Penyelidikan (Lebih Pantas)",
+    "kesehatan": "Kematian Akibat Pandemik & Epidemik",
+    "olahraga": "Keberkesanan Peningkatan Kepuasan Acara",
+    "kehakiman": "Kadar Jenayah",
+    "pertahanan": "Kekuatan Ketenteraan (Darat/Laut/Udara)",
+    "luar-negeri": "Peluang Perjanjian dengan Negara Lain",
+    "kebudayaan": "Penurunan Penarafan Presiden",
+    "pariwisata": "Pendapatan daripada Tempat Pelancongan",
+    "lingkungan": "Peluang & Kesan Kerosakan Bencana Alam",
+    "perumahan": "Kapasiti Perumahan",
+    "pembangunan": "Kelajuan Pembangunan",
+    "perdagangan": "Harga Jualan dan Harga Belian",
+    "keuangan": "Kutipan Cukai",
+    "polisi": "Kadar Jenayah",
+    "garda-nasional": "Pemisahan di Wilayah Berpenduduk",
+    "komandan-angkatan-darat": "Kekuatan Darat",
+    "komandan-armada": "Kekuatan Laut",
+    "layanan-darurat": "Jumlah Kematian Akibat Bencana Alam",
+    "bank-sentral": "Had Selamat Pinjaman"
+  },
+  "departments": {
+    "infrastruktur": {
+      "name": "Kementerian Infrastruktur",
+      "description": "Menguruskan pembinaan jalan raya, jambatan, dan projek infrastruktur negara.",
+      "effects": [
+        "Kelajuan Pembangunan: +1% setiap tahap"
+      ]
+    },
+    "pendidikan": {
+      "name": "Kementerian Pendidikan",
+      "description": "Mengawal selia kurikulum, sekolah, serta peningkatan produktiviti makanan dan sumber asli.",
+      "effects": [
+        "Meningkatkan Pengeluaran Makanan dan Sumber Asli: +1% setiap tahap"
+      ]
+    },
+    "sains": {
+      "name": "Sains dan Penyelidikan",
+      "description": "Membiayai penyelidikan teknologi, inovasi negara, dan kecekapan masa penyelidikan.",
+      "effects": [
+        "Mengurangkan Kelajuan/Masa Penyelidikan: -1% setiap tahap"
+      ]
+    },
+    "kesehatan": {
+      "name": "Kementerian Kesihatan",
+      "description": "Menguruskan hospital, pemvaksinan, serta pembendungan wabak dan pandemik.",
+      "effects": [
+        "Mengurangkan Kematian Akibat Pandemik dan Epidemik: -1% setiap tahap"
+      ]
+    },
+    "olahraga": {
+      "name": "Kementerian Sukan",
+      "description": "Membangunkan kemudahan sukan negara dan meningkatkan peratusan kesan program peningkatan kepuasan.",
+      "effects": [
+        "Keberkesanan Peningkatan Kepuasan Acara: +1% setiap tahap"
+      ]
+    },
+    "kehakiman": {
+      "name": "Kementerian Kehakiman",
+      "description": "Menjaga penguatkuasaan undang-undang dan sistem kehakiman negara.",
+      "effects": [
+        "Kadar Jenayah: -1% setiap tahap"
+      ]
+    },
+    "pertahanan": {
+      "name": "Kementerian Pertahanan",
+      "description": "Mengatur kekuatan ketenteraan dan pertahanan negara.",
+      "effects": [
+        "Kekuatan Ketenteraan: +1% setiap tahap (darat/laut/udara)"
+      ]
+    },
+    "luar-negeri": {
+      "name": "Kementerian Luar Negeri",
+      "description": "Mengatur hubungan diplomatik dan kerjasama antara negara.",
+      "effects": [
+        "Meningkatkan Peluang Perjanjian dengan Negara Lain: +1% setiap tahap"
+      ]
+    },
+    "kebudayaan": {
+      "name": "Kementerian Kebudayaan",
+      "description": "Memelihara budaya, identiti negara, dan reputasi kepimpinan.",
+      "effects": [
+        "Mengurangkan Penurunan Penarafan Presiden: -1% setiap tahap"
+      ]
+    },
+    "pariwisata": {
+      "name": "Kementerian Pelancongan",
+      "description": "Membangunkan sektor pelancongan dan mengoptimumkan hasil destinasi.",
+      "effects": [
+        "Pendapatan daripada Tempat Pelancongan: +1% setiap tahap"
+      ]
+    },
+    "lingkungan": {
+      "name": "Kementerian Alam Sekitar",
+      "description": "Menguruskan kelestarian alam dan mitigasi risiko bencana hidrometeorologi serta geologi.",
+      "effects": [
+        "Mengurangkan Peluang dan Kesan Kerosakan Bencana Alam: -1% setiap tahap"
+      ]
+    },
+    "perumahan": {
+      "name": "Kementerian Perumahan",
+      "description": "Mengatur penyediaan tempat tinggal dan peluasan kapasiti kediaman petempatan.",
+      "effects": [
+        "Kapasiti Perumahan: +1% setiap tahap"
+      ]
+    },
+    "pembangunan": {
+      "name": "Kementerian Pembangunan",
+      "description": "Menyelia projek pembangunan negara berskala besar dan perancangan guna tanah wilayah.",
+      "effects": [
+        "Kelajuan Pembangunan: +1% setiap tahap"
+      ]
+    },
+    "perdagangan": {
+      "name": "Kementerian Perdagangan",
+      "description": "Mengatur dasar eksport-import dan hubungan dagang antara negara.",
+      "effects": [
+        "Harga Jualan: +1% setiap tahap",
+        "Harga Belian: -1% setiap tahap"
+      ]
+    },
+    "keuangan": {
+      "name": "Kementerian Kewangan",
+      "description": "Menguruskan belanjawan negara, cukai, dan dasar fiskal negara.",
+      "effects": [
+        "Kutipan Cukai: +1% setiap tahap"
+      ]
+    },
+    "polisi": {
+      "name": "Polis",
+      "description": "Menjaga ketenteraman awam dan penguatkuasaan undang-undang harian.",
+      "effects": [
+        "Kadar Jenayah: -1% setiap tahap"
+      ]
+    },
+    "garda-nasional": {
+      "name": "Pengawal Kebangsaan",
+      "description": "Menjaga kestabilan dalam negara dan menangani gerakan pemisahan di wilayah berpenduduk.",
+      "effects": [
+        "Mengurangkan Pemisahan di Wilayah Berpenduduk: -1% setiap tahap"
+      ]
+    },
+    "komandan-angkatan-darat": {
+      "name": "Panglima Tentera Darat",
+      "description": "Memimpin kekuatan ketenteraan darat negara dalam pertahanan wilayah.",
+      "effects": [
+        "Kekuatan Ketenteraan Darat: +1% setiap tahap"
+      ]
+    },
+    "komandan-armada": {
+      "name": "Panglima Armada",
+      "description": "Memimpin angkatan laut dan menjaga perairan negara.",
+      "effects": [
+        "Kekuatan Ketenteraan Laut: +1% setiap tahap"
+      ]
+    },
+    "layanan-darurat": {
+      "name": "Perkhidmatan Kecemasan",
+      "description": "Mengendalikan tindak balas pantas pemindahan perubatan dan mitigasi korban nyawa bencana alam.",
+      "effects": [
+        "Mengurangkan Jumlah Kematian Akibat Bencana Alam: -1% setiap tahap"
+      ]
+    },
+    "bank-sentral": {
+      "name": "Gabenor Bank Pusat",
+      "description": "Mengawal dasar monetari, kapasiti pinjaman negara, dan had selamat hutang negara.",
+      "effects": [
+        "Meningkatkan Had Selamat Pinjaman: +1% setiap tahap"
+      ]
+    }
+  }
+}

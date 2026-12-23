@@ -1,0 +1,40 @@
+{
+  "title": "Impuestos",
+  "infoButton": "Información de política fiscal",
+  "confirm": "Confirmar",
+  "taxes": {
+    "policyTitle": "Política tributaria fiscal",
+    "vat": "Impuesto al Valor Agregado (IVA)",
+    "corporate": "Impuesto de Sociedades",
+    "personalIncome": "Impuesto sobre la Renta Personal",
+    "excise": "Impuestos Especiales",
+    "environmental": "Impuesto Ambiental"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Bonificación Cristiana Ortodoxa: recaudación del impuesto personal +{percent}%",
+    "buddhaEnvironmental": "Bonificación Budista: recaudación del impuesto ambiental +{percent}%",
+    "ministry": "Bonificación del Ministerio de Finanzas: toda la recaudación fiscal +{percent}% (+{amount} NEO)",
+    "democracy": "Bonificación de Democracia: toda la recaudación fiscal +{percent}%",
+    "capitalism": "Bonificación de Capitalismo: toda la recaudación fiscal +{percent}%",
+    "liberalism": "Bonificación de Liberalismo: toda la recaudación fiscal +{percent}%",
+    "conservatism": "Bonificación de Conservadurismo: toda la recaudación fiscal +{percent}%",
+    "fiscalHarmony": "Bonificación de Armonización Fiscal Global: toda la recaudación fiscal +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "Recaudación fiscal total",
+    "bonus": "+ bonificación ({percent}%) =",
+    "populationImpact": "Impacto demográfico fiscal: {percent}% / mes"
+  },
+  "info": {
+    "title": "Información de política fiscal",
+    "description": "Ajusta las tasas impositivas nacionales para financiar el gasto militar y la infraestructura pública. ¡Ten cuidado, los impuestos altos pueden provocar protestas populares!",
+    "satisfaction": "Índice de satisfacción popular (Impuestos)"
+  },
+  "confirmation": {
+    "title": "Confirmar ajustes fiscales",
+    "changesApply": "Los cambios en las tasas impositivas se aplicarán según tu selección. ¿Continuar?",
+    "noChanges": "Aún no hay cambios en las tasas. Confirma para volver al foro de diálogo.",
+    "back": "Volver",
+    "yes": "Sí, confirmar"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "间谍行动",
+    "targetFallback": "目标",
+    "infoTitle": "情报",
+    "infoDescription": "使用间谍行动搜集其他国家的情报。每次行动都需要预算，并可能引发外交后果；请权衡风险与预期收益后再选择目标。",
+    "searchPlaceholder": "搜索目标国家...",
+    "searchAriaLabel": "搜索目标国家",
+    "spionageTab": "间谍",
+    "sabotageTab": "破坏"
+  },
+  "table": {
+    "number": "序号",
+    "country": "国家",
+    "land": "陆军",
+    "sea": "海军",
+    "air": "空军",
+    "totalPower": "总战力",
+    "actions": "操作",
+    "actionTitle": "发起间谍任务",
+    "actionAria": "对{country}发起间谍任务"
+  },
+  "confirmation": {
+    "title": "确认对{target}实施间谍行动",
+    "operationTarget": "间谍行动目标",
+    "personnelTitle": "情报人员",
+    "personnelCount": "间谍：{count}",
+    "recruit": "招募",
+    "sendPersonnel": "派遣人员数量：",
+    "maximum": "最大（{count}）",
+    "decrease": "减少间谍人员",
+    "increase": "增加间谍人员",
+    "countAria": "间谍人员数量",
+    "cancel": "取消",
+    "launch": "发起任务",
+    "depleted": "间谍已耗尽",
+    "insufficientPersonnel": "可用间谍为 {available} 名，但行动需要 {required} 名人员。",
+    "targets": {
+      "militer": {
+        "label": "军事与国防情报",
+        "description": "潜入军事总部，揭示敌方部队数量、作战科技和部队战备情况。"
+      },
+      "ekonomi": {
+        "label": "经济与预算情报",
+        "description": "揭示国家预算余额、税率以及每日预估税收收入。"
+      }
+    }
+  },
+  "fuel": {
+    "label": "出行消耗",
+    "calculating": "计算中...",
+    "barrels": "桶石油",
+    "stock": "库存",
+    "remaining": "剩余",
+    "fallback": "数据库费率不可用；费用采用临时估算。",
+    "insufficient": "石油库存不足",
+    "warning": "警告：剩余石油低于蒸汽发电厂每日需求（{amount} 桶）。"
+  },
+  "recruit": {
+    "title": "招募间谍",
+    "personnelNow": "当前间谍：",
+    "person": "名人员",
+    "costPerPerson": "每人费用：",
+    "count": "招募数量：",
+    "maximum": "最大（{count}）",
+    "totalCost": "招募总费用：",
+    "availableBalance": "可用国库 / 余额：",
+    "confirm": "招募（{count}）",
+    "insufficientFunds": "NEO 不足"
+  },
+  "result": {
+    "title": "间谍行动结果",
+    "success": "间谍任务成功",
+    "failure": "间谍任务失败",
+    "successMessage": "在{target}的间谍行动{operationTarget}已成功执行。我方情报特工成功搜集到目标的机密情报。",
+    "failureMessage": "在{target}的间谍行动{operationTarget}执行失败。情报特工被当地安全部门发现。",
+    "successChance": "行动发起时的成功概率：",
+    "close": "关闭"
+  },
+  "report": {
+    "fiscalTitle": "{country}财政报告",
+    "budget": "国家预算",
+    "dailyTax": "预估税收收入",
+    "daily": "天",
+    "militaryTitle": "{country}军事实力报告",
+    "land": "陆军",
+    "air": "空军",
+    "sea": "海军",
+    "unitsAndPower": "{units} 单位 · 战力 {power}",
+    "total": "总计：{units} 单位 · 战力 {power} · 生命值 {health}",
+    "noUnits": "未检测到任何单位。",
+    "unit": "单位",
+    "power": "战力",
+    "health": "生命值",
+    "taxLabels": {
+      "income_tax": "个人所得税",
+      "corporate_tax": "企业所得税",
+      "vat": "增值税（VAT）",
+      "cigarette_tax": "消费税",
+      "environment_tax": "环境税"
+    }
+  }
+}

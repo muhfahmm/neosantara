@@ -1,0 +1,148 @@
+{
+  "title": "Devlet Felsefesi ve İdeolojisi",
+  "tabCountry": "Devlet İdeolojisi",
+  "tabWorld": "Dünya",
+  "searchPlaceholder": "İdeoloji veya ülke ara...",
+  "sortDefault": "Varsayılan",
+  "sortAvailableFirst": "Önce Mevcut Olanlar",
+  "sortAZ": "Ad A-Z",
+  "sortZA": "Ad Z-A",
+  "currentIdeologyBadge": "Benimsenen",
+  "scheduledBadge": "Değişiklik Planlandı",
+  "scheduledFinishNotice": "{days} gün içinde tamamlanır ({date})",
+  "instantCostNotice": "Anlık Maliyet: {cost} NEO",
+  "colCountry": "Ülke",
+  "colIdeology": "Resmî İdeoloji",
+  "noData": "İdeoloji verisi yok.",
+  "ideologies": {
+    "demokrasi": "Demokrasi",
+    "monarki": "Monarşi",
+    "kapitalisme": "Kapitalizm",
+    "sosialisme": "Sosyalizm",
+    "komunisme": "Komünizm",
+    "nasionalisme": "Milliyetçilik",
+    "konservatisme": "Muhafazakârlık",
+    "liberalisme": "Liberalizm",
+    "otoritarianisme": "Otoriterlik"
+  },
+  "bonuses": {
+    "demokrasi": "Vergi Geliri: +%10",
+    "monarki": "Askerî Güç: +%15",
+    "kapitalisme": "Vergi Geliri: +%50",
+    "sosialisme": "Doğum Oranı Bonusu: +%10",
+    "komunisme": "Tüm Hatlarda Üretim: +%10",
+    "nasionalisme": "Gıda Üretimi: +%10",
+    "konservatisme": "Vergi Geliri: +%5",
+    "liberalisme": "Vergi Geliri: +%25",
+    "otoritarianisme": "Askerî Güç: +%25"
+  },
+  "infoModal": {
+    "title": "İdeoloji Bilgisi",
+    "buttonTitle": "{ideology} Bilgisi",
+    "sectionCharacteristics": "Temel Özellikler",
+    "sectionPros": "Avantajlar ve Faydalar",
+    "sectionCons": "Zayıf Yönler ve Riskler",
+    "sectionBonuses": "Ana Devlet Etki Bonusları",
+    "btnClose": "Kapat",
+    "details": {
+      "demokrasi": {
+        "description": "En yüksek yetkiyi halkın eline veren ve düzenli genel seçimler aracılığıyla yürütülen yönetim sistemi.",
+        "characteristics": {
+          "first": "Çok partili sistem ve sivil özgürlükler",
+          "second": "Yüksek kamu hesap verebilirliği",
+          "third": "İnsan haklarının korunması"
+        }
+      },
+      "monarki": {
+        "description": "Kral, kraliçe veya iktidarı miras yoluyla devralan devlet başkanı tarafından yönetilen geleneksel yönetim sistemi.",
+        "characteristics": {
+          "first": "Soy çizgisine dayalı liderlik",
+          "second": "Uzun vadeli yönetim istikrarı",
+          "third": "Güçlü kültürel gelenekler"
+        }
+      },
+      "kapitalisme": {
+        "description": "Özel mülkiyet sahiplerine kâr elde etmek amacıyla ticaret ve sanayi üzerinde kontrol tanıyan ekonomik ve siyasi sistem.",
+        "characteristics": {
+          "first": "Serbest piyasa ve yüksek rekabet",
+          "second": "Varlıkların özel mülkiyeti",
+          "third": "Finansal teşviklerle yönlendirilen inovasyon"
+        }
+      },
+      "sosialisme": {
+        "description": "Üretim ve dağıtım araçlarını kamu refahı için ortaklaşa yöneten toplumsal ve ekonomik sistem.",
+        "characteristics": {
+          "first": "Geniş kapsamlı sosyal güvence",
+          "second": "Ekonomik eşitlikçi dağılım",
+          "third": "Düşük maliyetli veya ücretsiz kamu hizmetleri"
+        }
+      },
+      "komunisme": {
+        "description": "Üretim araçlarının ortak mülkiyeti yoluyla sınıfsız bir toplum oluşturmayı amaçlayan ideoloji.",
+        "characteristics": {
+          "first": "Tamamen devlet tarafından planlanan ekonomi",
+          "second": "Tek partili yönetim",
+          "third": "Malların kolektif dağıtımı"
+        }
+      },
+      "nasionalisme": {
+        "description": "Egemenliği, birliği, kültürü ve ulusal çıkarları ön planda tutan ideoloji.",
+        "characteristics": {
+          "first": "Ekonomik ve gıda bağımsızlığı",
+          "second": "Ulusal kimlikle gurur duyma",
+          "third": "Dış etkilere karşı koruma"
+        }
+      },
+      "konservatisme": {
+        "description": "Geleneksel değerlerin, hukukun, düzenin ve yerleşik kurumların korunmasını önceleyen anlayış.",
+        "characteristics": {
+          "first": "Kültürel ve dinî değerlerin istikrarı",
+          "second": "Güçlü toplumsal düzen",
+          "third": "Değişimin kademeli olarak gerçekleşmesi"
+        }
+      },
+      "liberalisme": {
+        "description": "Bireysel özgürlük, sivil haklar, dostane uluslararası ilişkiler ve serbest piyasaya odaklanan ideoloji.",
+        "characteristics": {
+          "first": "Bireysel ve piyasa özgürlüğü",
+          "second": "Küreselleşmeye destek",
+          "third": "Sınırlı ekonomik düzenlemeler"
+        }
+      },
+      "otoritarianisme": {
+        "description": "Etkili bir muhalefet denetimi olmaksızın iktidarı yöneticide merkezîleştiren siyasi sistem.",
+        "characteristics": {
+          "first": "Merkezî ve kararlı liderlik",
+          "second": "Kaynakların hızlı seferber edilmesi",
+          "third": "Sıkı ulusal disiplin"
+        }
+      }
+    }
+  },
+  "confirmModal": {
+    "titleInfo": "İdeoloji Etkinliği",
+    "titleConfirm": "İdeoloji Değişikliğini Onayla",
+    "activeEffects": "Şu anda etkin ideoloji etkileri",
+    "warningText": "Devlet ideolojisi yöneliminin değiştirilmesi 7 günlük siyasi uyum süresi veya rejim istikrarını hızla sağlamak için anlık maliyet gerektirir.",
+    "btnGradual": "Kademeli Uygula (7 Gün)",
+    "btnInstant": "Anında Uygula ({cost} NEO)",
+    "btnCancel": "İptal"
+  },
+  "fundsModal": {
+    "title": "Yetersiz Bütçe!",
+    "desc": "Bu anlık değişikliği gerçekleştirmek için {cost} NEO gereklidir.",
+    "currentTreasury": "Mevcut devlet hazineniz: {money} NEO",
+    "btnTakeLoan": "Borç Al",
+    "btnClose": "Kapat"
+  },
+  "noSpecificBonus": "Özel bonus yok",
+  "feedback": {
+    "pendingChange": "Başka bir ideoloji değişikliği hâlâ tamamlanmayı bekliyor. Yeni bir değişiklik planlamadan önce tamamlanmasını bekleyin.",
+    "invalidDate": "İdeoloji değişikliği tarihi geçersiz."
+  },
+  "changeMessages": {
+    "instant": "Devlet ideolojisi anında {ideology} olarak değiştirildi. Değişiklik maliyeti: {cost} NEO.",
+    "instantCanceled": "Devlet ideolojisi anında {ideology} olarak değiştirildi. Önceki değişiklik takvimi iptal edildi. Değişiklik maliyeti: {cost} NEO.",
+    "scheduled": "{ideology} ideolojisine geçiş {days} gün içinde tamamlanacak şekilde planlandı. {cost} NEO tutarındaki maliyet kesildi."
+  }
+}

@@ -1,0 +1,813 @@
+{
+  "title": "总统任务",
+  "mainMissions": "当前任务",
+  "claimReward": "领取奖励",
+  "completed": "已完成",
+  "dailyMissions": "每日任务",
+  "progress": "进度",
+  "noActiveMissions": "当前暂无进行中的任务。",
+  "expTotal": "总经验值",
+  "xpUnit": "XP",
+  "suggestedReward": "推荐奖励",
+  "start": "开始",
+  "previousRewards": "往期任务奖励",
+  "unclaimed": "未领取",
+  "instructions": {
+    "kepuasan_target": "通过举办活动或公共政策将民众满意度指数提升至至少 80%。",
+    "event": "打开民众满意度菜单，选择并举办“{title}”活动以提升民众幸福感。",
+    "kesejahteraan": "打开人口与福利菜单，启动“{title}”计划以提升民众生活水平。",
+    "pinjam_negara": "打开财政与债务菜单，向伙伴国申请双边资本贷款。",
+    "pinjam_bank": "打开财政与债务菜单，向国际银行申请紧急资金贷款。",
+    "hutang_lunas": "打开财政与债务菜单，偿还并结清正在进行的国家贷款分期款项。",
+    "pajak": "打开国家税收菜单，按照指引调整国家税率。",
+    "ekonomi_default": "打开经济与国家预算菜单，实施“{title}”政策措施。",
+    "plt_target": "打开电力生产菜单，建造至少 {target} 座 {title} 发电设施。",
+    "sda_target": "打开自然资源生产菜单，建造至少 {target} 座 {title} 设施。",
+    "pabrik_target": "打开工业与制造菜单，建立至少 {target} 座 {title}。",
+    "peternakan_target": "打开畜牧业部门，扩建至少 {target} 座 {title} 设施。",
+    "agrikultur_target": "打开农业部门，建造至少 {target} 座 {title}。",
+    "perikanan_target": "打开渔业部门，扩建至少 {target} 座 {title} 设施。",
+    "pangan_target": "打开食品生产菜单，建立至少 {target} 座 {title}。",
+    "plt": "打开电力生产菜单，建造 {title} 发电设施。",
+    "produksi_default": "打开国家生产菜单，建造 {title} 设施。",
+    "infra": "打开公共设施菜单，建造并提供{targetText} {title} 交通基础设施。",
+    "hukum": "打开执法与安全菜单，建立{targetText} {title} 设施以维护秩序。",
+    "sport": "打开体育与娱乐菜单，为民众建造{targetText} {title} 休闲设施。",
+    "komersial": "打开公共商业部门，开发{targetText} {title} 商业中心。",
+    "layanan_default": "打开公共场所菜单，建造{targetText} {title} 设施。",
+    "hunian": "打开住房与定居点菜单，建造至少 {target} 套 {title} 住房项目。",
+    "penelitian": "打开科研与技术实验室菜单，开发 {title} 创新项目。",
+    "pertahanan": "打开国防与军事菜单，执行 {title} 战略行动。",
+    "geopolitik": "打开外交与大使馆菜单，开展 {title} 双边合作。",
+    "pbb": "打开联合国大会论坛，针对“{title}”议程发起或参与投票。",
+    "organisasi_pbb": "打开国际关系菜单，与 {title} 机构建立合作或成员关系。",
+    "organisasi_regional": "打开区域组织菜单，激活与 {title} 集团的外交关系或合作。",
+    "ideologi": "打开国家价值观与意识形态菜单，采取行动巩固或更新立国哲学。",
+    "agama": "打开宗教生活菜单，管理宗教和谐与国家信仰政策。",
+    "sosial_default": "打开社会文化菜单，实施 {title} 政策。",
+    "kementerian": "打开内阁与部委菜单，对 {title} 进行任命或能力升级。",
+    "krisis": "打开应急响应面板，执行“{title}”危机处理行动。",
+    "populasi": "打开人口指标面板，为 {title} 制定政策方案。",
+    "default": "通过相关菜单执行“{title}”操作以完成此任务。",
+    "unitMin": "至少 {target} 个"
+  },
+  "missions": {
+    "aliansi_pertahanan": {
+      "title": "建立军事防御同盟"
+    },
+    "angka_kelahiran": {
+      "title": "提高国家出生率"
+    },
+    "bangun_barak": {
+      "title": "军事兵营"
+    },
+    "bangun_gudang_senjata": {
+      "title": "军火库"
+    },
+    "bangun_hangar_tank": {
+      "title": "坦克机库"
+    },
+    "bangun_kedubes": {
+      "title": "建造双边大使馆"
+    },
+    "bangun_pangkalan_laut": {
+      "title": "海军基地"
+    },
+    "bangun_pangkalan_udara": {
+      "title": "空军基地"
+    },
+    "bangun_plta": {
+      "title": "水力发电厂 (PLTA)"
+    },
+    "bangun_pltb": {
+      "title": "风力发电厂 (PLTB)"
+    },
+    "bangun_pltfn": {
+      "title": "核聚变发电厂 (PLTFN)"
+    },
+    "bangun_pltg": {
+      "title": "燃气发电厂 (PLTG)"
+    },
+    "bangun_pltgl": {
+      "title": "波浪能发电厂 (PLTGL)"
+    },
+    "bangun_plth": {
+      "title": "氢能发电厂 (PLTH)"
+    },
+    "bangun_pltn": {
+      "title": "核能发电厂 (PLTN)"
+    },
+    "bangun_pltp": {
+      "title": "地热发电厂 (PLTP)"
+    },
+    "bangun_plts": {
+      "title": "太阳能发电厂 (PLTS)"
+    },
+    "bangun_pltu": {
+      "title": "燃煤蒸汽发电厂 (PLTU)"
+    },
+    "budidaya_mutiara": {
+      "title": "珍珠养殖场"
+    },
+    "dk_bantuan_logistik": {
+      "title": "后勤援助"
+    },
+    "dk_blokade_ekonomi": {
+      "title": "经济封锁"
+    },
+    "dk_blokade_laut": {
+      "title": "海上封锁"
+    },
+    "dk_blokade_penuh": {
+      "title": "全面封锁"
+    },
+    "dk_dukung_negara": {
+      "title": "支持国家"
+    },
+    "dk_invasi_militer": {
+      "title": "军事入侵"
+    },
+    "doktrin_keterbukaan": {
+      "title": "变更国家开放主义纲领"
+    },
+    "edukasi_dasar": {
+      "title": "小学"
+    },
+    "edukasi_laboratorium": {
+      "title": "研究实验室"
+    },
+    "edukasi_lanjutan": {
+      "title": "高级中学"
+    },
+    "edukasi_lembaga": {
+      "title": "特殊教育机构"
+    },
+    "edukasi_menengah": {
+      "title": "初级中学"
+    },
+    "edukasi_observatorium": {
+      "title": "天文观测台"
+    },
+    "edukasi_prasekolah": {
+      "title": "学前班与幼儿教育中心"
+    },
+    "edukasi_pusat_kembang": {
+      "title": "技术开发中心"
+    },
+    "edukasi_pusat_riset": {
+      "title": "国家研究中心"
+    },
+    "edukasi_universitas": {
+      "title": "国立大学"
+    },
+    "ekspor_perdagangan": {
+      "title": "出口贸易商品"
+    },
+    "event_balap_f1": {
+      "title": "F1 赛车大奖赛"
+    },
+    "event_festival": {
+      "title": "文化节"
+    },
+    "event_karnaval": {
+      "title": "嘉年华"
+    },
+    "event_konser": {
+      "title": "大型演唱会"
+    },
+    "event_olimpiade": {
+      "title": "奥林匹克运动会"
+    },
+    "event_piala_davis": {
+      "title": "戴维斯杯"
+    },
+    "event_piala_fifa": {
+      "title": "FIFA 世界杯"
+    },
+    "event_piala_rugbi": {
+      "title": "橄榄球世界杯"
+    },
+    "ganti_agama": {
+      "title": "变更国家官方宗教 / 信仰"
+    },
+    "ganti_ideologi": {
+      "title": "变更国家意识形态"
+    },
+    "hapus_tunawisma": {
+      "title": "将无家可归者安置到体面住房"
+    },
+    "harga_pokok": {
+      "title": "调整基本商品价格"
+    },
+    "hukum_akademi_polisi": {
+      "title": "警察学院"
+    },
+    "hukum_bantuan": {
+      "title": "法律援助中心"
+    },
+    "hukum_kejaksaan": {
+      "title": "最高检察院"
+    },
+    "hukum_pengadilan": {
+      "title": "地方法院"
+    },
+    "hukum_pos_polisi": {
+      "title": "警察局"
+    },
+    "hunian_apartemen": {
+      "title": "现代高层公寓"
+    },
+    "hunian_mansion": {
+      "title": "豪华宅邸社区"
+    },
+    "hunian_subsidi": {
+      "title": "国民补贴住房"
+    },
+    "hutang_lunas": {
+      "title": "结清贷款与债务分期"
+    },
+    "ideologi_negara": {
+      "title": "巩固国家意识形态基础"
+    },
+    "impor_perdagangan": {
+      "title": "进口基本商品需求"
+    },
+    "indeks_kesejahteraan": {
+      "title": "达到 75% 民众福利指数"
+    },
+    "infra_bandara": {
+      "title": "国际机场"
+    },
+    "infra_helipad": {
+      "title": "直升机坪与民用航空基地"
+    },
+    "infra_jalan_raya": {
+      "title": "国家级公路"
+    },
+    "infra_jalur_sepeda": {
+      "title": "自行车专用道"
+    },
+    "infra_kereta_bawah": {
+      "title": "地铁系统"
+    },
+    "infra_pelabuhan": {
+      "title": "国际港口"
+    },
+    "infra_stasiun_kereta": {
+      "title": "火车站"
+    },
+    "infra_terminal_bus": {
+      "title": "公交客运总站"
+    },
+    "kebijakan_bank_sentral": {
+      "title": "优化央行安全准备金上限"
+    },
+    "kebun_kakao": {
+      "title": "可可种植园"
+    },
+    "kebun_karet": {
+      "title": "橡胶种植园"
+    },
+    "kebun_kopi": {
+      "title": "咖啡种植园"
+    },
+    "kebun_sawit": {
+      "title": "油棕种植园"
+    },
+    "kebun_sayur": {
+      "title": "蔬菜种植园"
+    },
+    "kebun_tebu": {
+      "title": "甘蔗种植园"
+    },
+    "kebun_teh": {
+      "title": "茶园"
+    },
+    "kepuasan_target": {
+      "title": "达到 80% 民众满意度指数"
+    },
+    "kes_bantuan_pendidikan": {
+      "title": "学生教育补助"
+    },
+    "kes_bantuan_tunai": {
+      "title": "直接现金补贴"
+    },
+    "kes_jaminan_kesehatan": {
+      "title": "全民医疗保障"
+    },
+    "kes_pasar_murah": {
+      "title": "全国平价市场"
+    },
+    "kes_perbaikan_rumah": {
+      "title": "国民住房修缮"
+    },
+    "kes_subsidi_pangan": {
+      "title": "基本粮食补贴"
+    },
+    "kilang_gas_alam": {
+      "title": "天然气精炼厂"
+    },
+    "kilang_minyak_bumi": {
+      "title": "石油炼油厂"
+    },
+    "komersial_grosir": {
+      "title": "纺织品批发中心"
+    },
+    "komersial_hotel": {
+      "title": "星级酒店"
+    },
+    "komersial_mall": {
+      "title": "购物中心与商场"
+    },
+    "komersial_restoran": {
+      "title": "餐饮与美食中心"
+    },
+    "kontrak_penelitian": {
+      "title": "国际科研合同合作"
+    },
+    "krisis_bencana_alam": {
+      "title": "发放自然灾害紧急援助"
+    },
+    "krisis_klaim_hadiah": {
+      "title": "领取每日自然资源援助奖励"
+    },
+    "krisis_operasi_polisi": {
+      "title": "资助打击犯罪警务行动"
+    },
+    "krisis_separatisme": {
+      "title": "平息省级分裂主义紧张局势"
+    },
+    "krisis_wabah_penyakit": {
+      "title": "应对疫情并分发疫苗"
+    },
+    "ladang_gandum": {
+      "title": "小麦农场"
+    },
+    "ladang_jagung": {
+      "title": "玉米农场"
+    },
+    "ladang_kedelai": {
+      "title": "大豆农场"
+    },
+    "ladang_umbi": {
+      "title": "块茎作物农场"
+    },
+    "layanan_darurat": {
+      "title": "医疗急救单位战备"
+    },
+    "medis_pusat_diagnostik": {
+      "title": "诊断中心"
+    },
+    "medis_rs_besar": {
+      "title": "大型综合医院"
+    },
+    "medis_rs_kecil": {
+      "title": "小型医院"
+    },
+    "menteri_rekrut_kesehatan": {
+      "title": "任命专家型卫生部长"
+    },
+    "menteri_rekrut_keuangan": {
+      "title": "任命专业型财政部长"
+    },
+    "menteri_rekrut_pendidikan": {
+      "title": "任命学者型教育部长"
+    },
+    "menteri_rekrut_pertahanan": {
+      "title": "任命资深国防部长"
+    },
+    "menteri_rekrut_polisi": {
+      "title": "任命廉洁警察总长"
+    },
+    "menteri_rekrut_tier_tinggi": {
+      "title": "招募杰出部长人才（Tier IV / V）"
+    },
+    "naikkan_hubungan": {
+      "title": "增进积极双边关系"
+    },
+    "operasi_sabotase": {
+      "title": "敌方基础设施破坏行动"
+    },
+    "operasi_serang_negara": {
+      "title": "宣布军事入侵"
+    },
+    "operasi_spionase": {
+      "title": "秘密间谍行动"
+    },
+    "pabrik_air_mineral": {
+      "title": "矿泉水厂"
+    },
+    "pabrik_beras": {
+      "title": "大米碾米厂"
+    },
+    "pabrik_besi": {
+      "title": "钢铁厂"
+    },
+    "pabrik_daging": {
+      "title": "肉类加工厂"
+    },
+    "pabrik_gula": {
+      "title": "制糖厂"
+    },
+    "pabrik_kayu": {
+      "title": "木材加工厂"
+    },
+    "pabrik_mesin": {
+      "title": "汽车与摩托车发动机厂"
+    },
+    "pabrik_mie_instan": {
+      "title": "方便面厂"
+    },
+    "pabrik_minyak_goreng": {
+      "title": "食用油厂"
+    },
+    "pabrik_roti": {
+      "title": "面包厂"
+    },
+    "pabrik_semen_beton": {
+      "title": "水泥混凝土厂"
+    },
+    "pabrik_semikonduktor": {
+      "title": "半导体工厂"
+    },
+    "pabrik_susu": {
+      "title": "乳制品加工厂"
+    },
+    "pajak_kelola": {
+      "title": "税收政策管理"
+    },
+    "pajak_naik": {
+      "title": "提高税率"
+    },
+    "pajak_turun": {
+      "title": "降低税率"
+    },
+    "pakta_non_agresi": {
+      "title": "批准互不侵犯条约"
+    },
+    "pbb_fao": {
+      "title": "FAO - 联合国粮农组织"
+    },
+    "pbb_ilo": {
+      "title": "ILO - 国际劳工组织"
+    },
+    "pbb_imf": {
+      "title": "IMF - 国际货币基金组织"
+    },
+    "pbb_imo": {
+      "title": "IMO - 国际海事组织"
+    },
+    "pbb_interpol": {
+      "title": "国际刑警组织 (Interpol)"
+    },
+    "pbb_itu": {
+      "title": "ITU - 国际电信联盟"
+    },
+    "pbb_unesco": {
+      "title": "UNESCO - 联合国教科文组织"
+    },
+    "pbb_unhcr": {
+      "title": "UNHCR - 联合国难民署"
+    },
+    "pbb_unicef": {
+      "title": "UNICEF - 联合国儿童基金会"
+    },
+    "pbb_who": {
+      "title": "WHO - 世界卫生组织"
+    },
+    "pbb_wmo": {
+      "title": "WMO - 世界气象组织"
+    },
+    "pbb_world_bank": {
+      "title": "世界银行 - 全球金融机构"
+    },
+    "pbb_wto": {
+      "title": "WTO - 世界贸易组织"
+    },
+    "pdb_ranking": {
+      "title": "提升国家 GDP 排名"
+    },
+    "perikanan_ikan": {
+      "title": "渔场与捕捞船队"
+    },
+    "pertahankan_wilayah": {
+      "title": "管理占领 / 吞并领土"
+    },
+    "peternakan_ayam": {
+      "title": "家禽养殖场"
+    },
+    "peternakan_domba": {
+      "title": "绵羊与山羊养殖场"
+    },
+    "peternakan_sapi_perah": {
+      "title": "奶牛养殖场"
+    },
+    "peternakan_sapi_potong": {
+      "title": "肉牛养殖场"
+    },
+    "pinjam_bank": {
+      "title": "向国际银行贷款"
+    },
+    "pinjam_negara": {
+      "title": "向其他国家贷款"
+    },
+    "program_icbm": {
+      "title": "洲际弹道导弹 (ICBM) 设施研发"
+    },
+    "reg_arab_league": {
+      "title": "阿拉伯国家联盟 - 阿拉伯地区联盟"
+    },
+    "reg_asean": {
+      "title": "ASEAN - 东南亚国家联盟"
+    },
+    "reg_au": {
+      "title": "非洲联盟 - 非洲大陆一体化"
+    },
+    "reg_brics": {
+      "title": "BRICS - 金砖国家新兴经济集团"
+    },
+    "reg_eu": {
+      "title": "欧盟 - 欧洲单一市场"
+    },
+    "reg_g20": {
+      "title": "G20 - 二十国集团"
+    },
+    "reg_liga_arab": {
+      "title": "阿拉伯国家联盟"
+    },
+    "reg_nato": {
+      "title": "NATO - 北大西洋公约组织"
+    },
+    "reg_oas": {
+      "title": "OAS - 美洲国家组织"
+    },
+    "reg_oki": {
+      "title": "OIC - 伊斯兰合作组织"
+    },
+    "reg_opec": {
+      "title": "OPEC - 石油输出国组织"
+    },
+    "reg_uni_afrika": {
+      "title": "非洲联盟 (AU)"
+    },
+    "resolusi_embargo_ekonomi": {
+      "title": "经济禁运"
+    },
+    "resolusi_embargo_senjata": {
+      "title": "武器禁运"
+    },
+    "resolusi_invasi": {
+      "title": "入侵授权决议"
+    },
+    "resolusi_larangan_perang": {
+      "title": "战争禁令"
+    },
+    "resolusi_larangan_produksi": {
+      "title": "生产禁令"
+    },
+    "riset_agrikultur_cerdas": {
+      "title": "多作物智慧农业研究"
+    },
+    "riset_aliansi_tahan": {
+      "title": "防御同盟协议研究"
+    },
+    "riset_diplomasi_kedubes": {
+      "title": "大使馆效益优化研究"
+    },
+    "riset_drone_otonom": {
+      "title": "战术侦察无人机研究"
+    },
+    "riset_eksplorasi_sda": {
+      "title": "矿产与能源勘探研究"
+    },
+    "riset_harmonisasi_fiskal": {
+      "title": "全球财政协调研究"
+    },
+    "riset_jet_tempur": {
+      "title": "制空权战斗机研究"
+    },
+    "riset_mitigasi_bencana": {
+      "title": "全球自然灾害减灾研究"
+    },
+    "riset_otomasi": {
+      "title": "制造与半导体自动化研究"
+    },
+    "riset_pangan_dasar": {
+      "title": "基础食品加工研究"
+    },
+    "riset_perikanan_terpadu": {
+      "title": "综合水产养殖研究"
+    },
+    "riset_peternakan_presisi": {
+      "title": "现代精准畜牧业研究"
+    },
+    "riset_pos_perbatasan": {
+      "title": "边境防御哨所研究"
+    },
+    "riset_radar_pesisir": {
+      "title": "海岸防空雷达研究"
+    },
+    "riset_rekayasa_material": {
+      "title": "制造材料工程研究"
+    },
+    "riset_senjata_presisi": {
+      "title": "高精度突击步枪研究"
+    },
+    "riset_tank_gen5": {
+      "title": "第五代主战坦克研究"
+    },
+    "riset_tank_komposit": {
+      "title": "复合装甲主战坦克研究"
+    },
+    "riset_upgrade_card": {
+      "title": "将科研卡片升级至 II / III 级"
+    },
+    "sawah_padi": {
+      "title": "水稻田"
+    },
+    "silo_nuklir": {
+      "title": "核弹头发射战备"
+    },
+    "sistem_ekonomi": {
+      "title": "经济体制变更"
+    },
+    "sport_bioskop": {
+      "title": "电影院"
+    },
+    "sport_esports": {
+      "title": "电竞馆"
+    },
+    "sport_gokart": {
+      "title": "卡丁车赛道"
+    },
+    "sport_golf": {
+      "title": "高尔夫球场"
+    },
+    "sport_gym": {
+      "title": "健身房与健身中心"
+    },
+    "sport_kolam_renang": {
+      "title": "公共游泳池"
+    },
+    "sport_sirkuit_balap": {
+      "title": "赛车场"
+    },
+    "sport_stadion": {
+      "title": "国家体育场"
+    },
+    "sport_stadion_intl": {
+      "title": "国际体育场"
+    },
+    "sport_teater": {
+      "title": "大剧院"
+    },
+    "subsidi": {
+      "title": "补贴分配与政策"
+    },
+    "surplus_apbn": {
+      "title": "实现国家预算盈余"
+    },
+    "tambak_udang": {
+      "title": "养虾场"
+    },
+    "tambang_batu_bara": {
+      "title": "煤矿"
+    },
+    "tambang_bijih_besi": {
+      "title": "铁矿"
+    },
+    "tambang_emas": {
+      "title": "金矿"
+    },
+    "tambang_garam": {
+      "title": "盐矿"
+    },
+    "tambang_litium": {
+      "title": "锂矿"
+    },
+    "tambang_ltj": {
+      "title": "稀土金属矿"
+    },
+    "tambang_uranium": {
+      "title": "铀矿"
+    },
+    "tekan_kematian": {
+      "title": "降低死亡率与遏制疫情"
+    },
+    "toleransi_agama": {
+      "title": "宗教和谐与信仰生活"
+    },
+    "upgrade_darat": {
+      "title": "陆军实力提升"
+    },
+    "upgrade_garda_nasional": {
+      "title": "国民警卫队强化"
+    },
+    "upgrade_kemendag": {
+      "title": "升级贸易部"
+    },
+    "upgrade_kemendikbud": {
+      "title": "升级教育部"
+    },
+    "upgrade_kemenhan": {
+      "title": "升级国防部"
+    },
+    "upgrade_kemenkes": {
+      "title": "升级卫生部"
+    },
+    "upgrade_kemenkeu": {
+      "title": "升级财政部"
+    },
+    "upgrade_kemenkumham": {
+      "title": "升级司法部"
+    },
+    "upgrade_kemenlh": {
+      "title": "升级环境部"
+    },
+    "upgrade_kemenpar": {
+      "title": "升级旅游部"
+    },
+    "upgrade_kemensains": {
+      "title": "升级科研与创新部"
+    },
+    "upgrade_laut": {
+      "title": "海军实力提升"
+    },
+    "upgrade_polisi": {
+      "title": "警察执法效能提升"
+    },
+    "upgrade_udara": {
+      "title": "空军实力提升"
+    }
+  },
+  "categories": {
+    "ekonomi": "经济与税收",
+    "event": "举办活动",
+    "geopolitik": "地缘政治与外交",
+    "hunian": "住房与定居点",
+    "kabinet": "内阁与部长",
+    "kementerian": "部委与安全",
+    "kesejahteraan": "社会援助与福利",
+    "krisis": "危机与应急管理",
+    "layanan_publik": "公共服务与设施",
+    "organisasi_pbb": "联合国机构与组织",
+    "organisasi_regional": "国际区域组织",
+    "pangan": "粮食与农业",
+    "penelitian": "科研与实验室",
+    "pertahanan": "国防与军事",
+    "populasi": "人口与人口结构",
+    "produksi": "自然资源与能源生产",
+    "resolusi_dk_pbb": "联合国安理会",
+    "resolusi_pbb": "联合国大会",
+    "sosial_budaya": "社会文化与意识形态"
+  },
+  "labels": {
+    "Agama": "宗教",
+    "Agrikultur": "农业",
+    "Armada Aktif": "现役部队",
+    "Badan PBB": "联合国机构",
+    "Bank Sentral": "中央银行",
+    "Bantuan Sosial": "社会援助",
+    "Dewan Keamanan": "安全理事会",
+    "Diplomasi": "外交",
+    "Gelar Acara": "举办活动",
+    "Hunian": "住房",
+    "Ideologi": "意识形态",
+    "Infrastruktur": "基础设施",
+    "Infrastruktur Militer": "军事基础设施",
+    "Intelijen": "情报",
+    "Keamanan": "安全",
+    "Keamanan Nasional": "国家安全",
+    "Kedutaan Besar": "大使馆",
+    "Kelistrikan": "电力",
+    "Kementerian": "部委",
+    "Kesehatan": "卫生",
+    "Keterbukaan": "开放度",
+    "Komersial": "商业",
+    "Layanan Darurat": "应急服务",
+    "Logistik": "后勤",
+    "Manufaktur": "制造业",
+    "Mineral & Energi": "矿产与能源",
+    "Olahan Pangan": "食品加工",
+    "Olahraga & Hiburan": "体育与娱乐",
+    "Operasi Militer": "军事行动",
+    "Pendidikan": "教育",
+    "Penegakan Hukum": "执法",
+    "Perikanan": "渔业",
+    "Peternakan": "畜牧业",
+    "Populasi": "人口",
+    "Regional": "区域组织",
+    "Rekrutmen Menteri": "部长招募",
+    "Resolusi PBB": "联合国决议",
+    "Riset Diplomasi": "外交研究",
+    "Riset Ekonomi": "经济研究",
+    "Riset Militer": "军事研究",
+    "Riset Umum": "综合研究",
+    "Senjata Strategis": "战略武器",
+    "Sistem Ekonomi": "经济体制",
+    "Tanggap Darurat": "应急响应",
+    "Tingkat Hubungan": "关系等级",
+    "Wilayah Kependudukan": "人口区域"
+  },
+  "claimSuccess": "恭喜！任务“{title}”奖励已成功领取：{reward}！"
+}

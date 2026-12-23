@@ -1,0 +1,813 @@
+{
+  "title": "Nhiệm vụ Tổng thống",
+  "mainMissions": "Nhiệm vụ Hiện tại",
+  "claimReward": "Nhận Thưởng",
+  "completed": "Hoàn thành",
+  "dailyMissions": "Nhiệm vụ Hàng ngày",
+  "progress": "Tiến độ",
+  "noActiveMissions": "Hiện không có nhiệm vụ nào đang hoạt động.",
+  "expTotal": "Tổng Kinh nghiệm",
+  "xpUnit": "XP",
+  "suggestedReward": "Phần thưởng đề xuất",
+  "start": "Bắt đầu",
+  "previousRewards": "Phần thưởng Nhiệm vụ Trước",
+  "unclaimed": "chưa nhận",
+  "instructions": {
+    "kepuasan_target": "Nâng chỉ số hài lòng của người dân lên tối thiểu 80% thông qua tổ chức sự kiện hoặc chính sách công.",
+    "event": "Mở menu Mức độ Hài lòng của Người dân rồi chọn và tổ chức sự kiện \"{title}\" để làm hài lòng công dân.",
+    "kesejahteraan": "Mở menu Dân số & Phúc lợi rồi triển khai chương trình \"{title}\" nhằm nâng cao mức sống của nhân dân.",
+    "pinjam_negara": "Mở menu Tài chính & Nợ công rồi gửi đề nghị vay vốn song phương từ quốc gia đối tác.",
+    "pinjam_bank": "Mở menu Tài chính & Nợ công rồi gửi đề nghị vay vốn khẩn cấp từ Ngân hàng Quốc tế.",
+    "hutang_lunas": "Mở menu Tài chính & Nợ công rồi thanh toán và tất toán các kỳ trả nợ quốc gia đang lưu hành.",
+    "pajak": "Mở menu Thuế Quốc gia rồi điều chỉnh mức thuế suất quốc gia theo chỉ dẫn.",
+    "ekonomi_default": "Mở menu Kinh tế & Ngân sách Quốc gia rồi áp dụng biện pháp chính sách \"{title}\".",
+    "plt_target": "Mở menu Sản xuất Điện năng rồi xây dựng tối thiểu {target} đơn vị nhà máy điện {title}.",
+    "sda_target": "Mở menu Sản xuất Tài nguyên Thiên nhiên rồi xây dựng tối thiểu {target} đơn vị cơ sở {title}.",
+    "pabrik_target": "Mở menu Công nghiệp & Chế tạo rồi thành lập tối thiểu {target} đơn vị {title}.",
+    "peternakan_target": "Mở lĩnh vực Chăn nuôi rồi phát triển tối thiểu {target} đơn vị cơ sở {title}.",
+    "agrikultur_target": "Mở lĩnh vực Nông nghiệp rồi xây dựng tối thiểu {target} đơn vị {title}.",
+    "perikanan_target": "Mở lĩnh vực Thủy sản rồi phát triển tối thiểu {target} đơn vị cơ sở {title}.",
+    "pangan_target": "Mở menu Sản xuất Lương thực rồi thành lập tối thiểu {target} đơn vị {title}.",
+    "plt": "Mở menu Sản xuất Điện năng rồi xây dựng đơn vị nhà máy điện {title}.",
+    "produksi_default": "Mở menu Sản xuất Quốc gia rồi xây dựng cơ sở {title}.",
+    "infra": "Mở menu Tiện ích Công cộng rồi xây dựng và cung cấp {targetText}hạ tầng giao thông {title}.",
+    "hukum": "Mở menu Thực thi Pháp luật & An ninh rồi thành lập {targetText}cơ sở {title} để giữ gìn trật tự.",
+    "sport": "Mở menu Thể thao & Giải trí rồi xây dựng {targetText}cơ sở giải trí {title} cho cộng đồng.",
+    "komersial": "Mở lĩnh vực Thương mại Công cộng rồi phát triển {targetText}trung tâm kinh doanh {title}.",
+    "layanan_default": "Mở menu Không gian Công cộng rồi xây dựng {targetText}cơ sở {title}.",
+    "hunian": "Mở menu Nhà ở & Khu dân cư rồi xây dựng tối thiểu {target} đơn vị dự án nhà ở {title}.",
+    "penelitian": "Mở menu Phòng thí nghiệm Nghiên cứu & Công nghệ rồi phát triển dự án đổi mới {title}.",
+    "pertahanan": "Mở menu Quốc phòng & Quân sự rồi thực hiện hành động chiến lược {title}.",
+    "geopolitik": "Mở menu Ngoại giao & Đại sứ quán rồi thiết lập hợp tác song phương dưới hình thức {title}.",
+    "pbb": "Mở diễn đàn Đại hội đồng Liên Hợp Quốc rồi đề xuất hoặc tham gia bỏ phiếu cho chương trình nghị sự \"{title}\".",
+    "organisasi_pbb": "Mở menu Quan hệ Quốc tế rồi thiết lập hợp tác hoặc tư cách thành viên với cơ quan {title}.",
+    "organisasi_regional": "Mở menu Tổ chức Khu vực rồi kích hoạt quan hệ ngoại giao hoặc hợp tác với khối {title}.",
+    "ideologi": "Mở menu Giá trị & Hệ tư tưởng Quốc gia rồi thực hiện hành động củng cố hoặc đổi mới triết lý quốc gia.",
+    "agama": "Mở menu Đời sống Tôn giáo rồi quản lý sự hòa hợp và chính sách tín ngưỡng quốc gia.",
+    "sosial_default": "Mở menu Văn hóa Xã hội rồi áp dụng chính sách {title}.",
+    "kementerian": "Mở menu Nội các & Bộ ngành rồi bổ nhiệm hoặc nâng cao năng lực tại {title}.",
+    "krisis": "Mở bảng Ứng phó Khẩn cấp rồi triển khai biện pháp xử lý khủng hoảng \"{title}\".",
+    "populasi": "Mở chỉ số Dân số rồi xây dựng chương trình chính sách cho {title}.",
+    "default": "Thực hiện hành động \"{title}\" thông qua menu tương ứng để hoàn thành nhiệm vụ này.",
+    "unitMin": "tối thiểu {target} đơn vị"
+  },
+  "missions": {
+    "aliansi_pertahanan": {
+      "title": "Thành lập Liên minh Phòng thủ Quân sự"
+    },
+    "angka_kelahiran": {
+      "title": "Tăng Tỷ lệ Sinh Quốc gia"
+    },
+    "bangun_barak": {
+      "title": "Doanh trại Quân đội"
+    },
+    "bangun_gudang_senjata": {
+      "title": "Kho Vũ khí"
+    },
+    "bangun_hangar_tank": {
+      "title": "Nhà chứa Xe tăng"
+    },
+    "bangun_kedubes": {
+      "title": "Xây dựng Đại sứ quán Song phương"
+    },
+    "bangun_pangkalan_laut": {
+      "title": "Căn cứ Hải quân"
+    },
+    "bangun_pangkalan_udara": {
+      "title": "Căn cứ Không quân"
+    },
+    "bangun_plta": {
+      "title": "Nhà máy Thủy điện (PLTA)"
+    },
+    "bangun_pltb": {
+      "title": "Nhà máy Điện gió (PLTB)"
+    },
+    "bangun_pltfn": {
+      "title": "Nhà máy Điện Nhiệt hạch (PLTFN)"
+    },
+    "bangun_pltg": {
+      "title": "Nhà máy Điện Khí (PLTG)"
+    },
+    "bangun_pltgl": {
+      "title": "Nhà máy Điện Sóng biển (PLTGL)"
+    },
+    "bangun_plth": {
+      "title": "Nhà máy Điện Hydro (PLTH)"
+    },
+    "bangun_pltn": {
+      "title": "Nhà máy Điện Hạt nhân (PLTN)"
+    },
+    "bangun_pltp": {
+      "title": "Nhà máy Điện Địa nhiệt (PLTP)"
+    },
+    "bangun_plts": {
+      "title": "Nhà máy Điện Mặt trời (PLTS)"
+    },
+    "bangun_pltu": {
+      "title": "Nhà máy Nhiệt điện Hơi nước (PLTU)"
+    },
+    "budidaya_mutiara": {
+      "title": "Nuôi cấy Ngọc trai"
+    },
+    "dk_bantuan_logistik": {
+      "title": "Viện trợ Hậu cần"
+    },
+    "dk_blokade_ekonomi": {
+      "title": "Phong tỏa Kinh tế"
+    },
+    "dk_blokade_laut": {
+      "title": "Phong tỏa Đường biển"
+    },
+    "dk_blokade_penuh": {
+      "title": "Phong tỏa Toàn diện"
+    },
+    "dk_dukung_negara": {
+      "title": "Hỗ trợ Quốc gia"
+    },
+    "dk_invasi_militer": {
+      "title": "Xâm lược Quân sự"
+    },
+    "doktrin_keterbukaan": {
+      "title": "Thay đổi Học thuyết & Mức độ Mở cửa Quốc gia"
+    },
+    "edukasi_dasar": {
+      "title": "Trường Tiểu học"
+    },
+    "edukasi_laboratorium": {
+      "title": "Phòng thí nghiệm Nghiên cứu"
+    },
+    "edukasi_lanjutan": {
+      "title": "Trường Trung học Phổ thông"
+    },
+    "edukasi_lembaga": {
+      "title": "Cơ sở Giáo dục Chuyên biệt"
+    },
+    "edukasi_menengah": {
+      "title": "Trường Trung học Cơ sở"
+    },
+    "edukasi_observatorium": {
+      "title": "Đài Thiên văn"
+    },
+    "edukasi_prasekolah": {
+      "title": "Nhà trẻ & Giáo dục Mầm non"
+    },
+    "edukasi_pusat_kembang": {
+      "title": "Trung tâm Phát triển Công nghệ"
+    },
+    "edukasi_pusat_riset": {
+      "title": "Trung tâm Nghiên cứu Quốc gia"
+    },
+    "edukasi_universitas": {
+      "title": "Đại học Công lập"
+    },
+    "ekspor_perdagangan": {
+      "title": "Xuất khẩu Hàng hóa Thương mại"
+    },
+    "event_balap_f1": {
+      "title": "Giải đua Công thức 1 (F1)"
+    },
+    "event_festival": {
+      "title": "Lễ hội"
+    },
+    "event_karnaval": {
+      "title": "Lễ hội Hóa trang"
+    },
+    "event_konser": {
+      "title": "Buổi hòa nhạc"
+    },
+    "event_olimpiade": {
+      "title": "Thế vận hội Olympic"
+    },
+    "event_piala_davis": {
+      "title": "Cúp Davis"
+    },
+    "event_piala_fifa": {
+      "title": "Giải Vô địch Bóng đá Thế giới FIFA"
+    },
+    "event_piala_rugbi": {
+      "title": "Giải Vô địch Bóng bầu dục Thế giới"
+    },
+    "ganti_agama": {
+      "title": "Thay đổi Tôn giáo / Tín ngưỡng Chính thức của Quốc gia"
+    },
+    "ganti_ideologi": {
+      "title": "Thay đổi Hệ tư tưởng Quốc gia"
+    },
+    "hapus_tunawisma": {
+      "title": "Đưa Người vô gia cư vào Nhà ở Đạt chuẩn"
+    },
+    "harga_pokok": {
+      "title": "Điều chỉnh Giá Hàng hóa Thiết yếu"
+    },
+    "hukum_akademi_polisi": {
+      "title": "Học viện Cảnh sát"
+    },
+    "hukum_bantuan": {
+      "title": "Trung tâm Trợ giúp Pháp lý"
+    },
+    "hukum_kejaksaan": {
+      "title": "Viện Kiểm sát Tối cao"
+    },
+    "hukum_pengadilan": {
+      "title": "Tòa án Nhân dân"
+    },
+    "hukum_pos_polisi": {
+      "title": "Đồn Cảnh sát"
+    },
+    "hunian_apartemen": {
+      "title": "Chung cư Hiện đại & Cao tầng"
+    },
+    "hunian_mansion": {
+      "title": "Khu Biệt thự Sang trọng"
+    },
+    "hunian_subsidi": {
+      "title": "Nhà ở Xã hội Trợ giá"
+    },
+    "hutang_lunas": {
+      "title": "Tất toán Khoản vay & Nợ công"
+    },
+    "ideologi_negara": {
+      "title": "Củng cố Nền tảng Hệ tư tưởng Quốc gia"
+    },
+    "impor_perdagangan": {
+      "title": "Nhập khẩu Nhu yếu phẩm Thiết yếu"
+    },
+    "indeks_kesejahteraan": {
+      "title": "Đạt Chỉ số Phúc lợi Nhân dân 75%"
+    },
+    "infra_bandara": {
+      "title": "Sân bay Quốc tế"
+    },
+    "infra_helipad": {
+      "title": "Bãi đáp Trực thăng & Sân bay Dân dụng"
+    },
+    "infra_jalan_raya": {
+      "title": "Quốc lộ"
+    },
+    "infra_jalur_sepeda": {
+      "title": "Làn đường Xe đạp"
+    },
+    "infra_kereta_bawah": {
+      "title": "Tàu điện ngầm"
+    },
+    "infra_pelabuhan": {
+      "title": "Cảng Quốc tế"
+    },
+    "infra_stasiun_kereta": {
+      "title": "Nhà ga Đường sắt"
+    },
+    "infra_terminal_bus": {
+      "title": "Bến xe buýt"
+    },
+    "kebijakan_bank_sentral": {
+      "title": "Tối ưu hóa Ngưỡng An toàn Ngân hàng Trung ương"
+    },
+    "kebun_kakao": {
+      "title": "Đồn điền Ca cao"
+    },
+    "kebun_karet": {
+      "title": "Đồn điền Cao su"
+    },
+    "kebun_kopi": {
+      "title": "Đồn điền Cà phê"
+    },
+    "kebun_sawit": {
+      "title": "Đồn điền Cọ dầu"
+    },
+    "kebun_sayur": {
+      "title": "Vườn Rau màu"
+    },
+    "kebun_tebu": {
+      "title": "Đồn điền Mía"
+    },
+    "kebun_teh": {
+      "title": "Đồn điền Chè"
+    },
+    "kepuasan_target": {
+      "title": "Đạt Chỉ số Hài lòng của Người dân 80%"
+    },
+    "kes_bantuan_pendidikan": {
+      "title": "Trợ cấp Giáo dục Học sinh"
+    },
+    "kes_bantuan_tunai": {
+      "title": "Trợ cấp Tiền mặt Trực tiếp"
+    },
+    "kes_jaminan_kesehatan": {
+      "title": "Bảo hiểm Y tế Toàn dân"
+    },
+    "kes_pasar_murah": {
+      "title": "Chợ Bình ổn Giá Quốc gia"
+    },
+    "kes_perbaikan_rumah": {
+      "title": "Cải tạo Nhà ở cho Người dân"
+    },
+    "kes_subsidi_pangan": {
+      "title": "Trợ cấp Lương thực Thiết yếu"
+    },
+    "kilang_gas_alam": {
+      "title": "Nhà máy Lọc Khí tự nhiên"
+    },
+    "kilang_minyak_bumi": {
+      "title": "Nhà máy Lọc dầu"
+    },
+    "komersial_grosir": {
+      "title": "Trung tâm Bán buôn Dệt may"
+    },
+    "komersial_hotel": {
+      "title": "Khách sạn Cao cấp"
+    },
+    "komersial_mall": {
+      "title": "Trung tâm Thương mại & Mua sắm"
+    },
+    "komersial_restoran": {
+      "title": "Trung tâm Nhà hàng & Ẩm thực"
+    },
+    "kontrak_penelitian": {
+      "title": "Hợp tác Hợp đồng Nghiên cứu Quốc tế"
+    },
+    "krisis_bencana_alam": {
+      "title": "Phân bổ Cứu trợ Khẩn cấp Thiên tai"
+    },
+    "krisis_klaim_hadiah": {
+      "title": "Nhận Quà Hỗ trợ Tài nguyên Hàng ngày"
+    },
+    "krisis_operasi_polisi": {
+      "title": "Tài trợ Chiến dịch Trấn áp Tội phạm"
+    },
+    "krisis_separatisme": {
+      "title": "Hạ nhiệt Căng thẳng Ly khai cấp Tỉnh"
+    },
+    "krisis_wabah_penyakit": {
+      "title": "Xử lý Dịch bệnh & Phân phối Vắc-xin"
+    },
+    "ladang_gandum": {
+      "title": "Cánh đồng Lúa mì"
+    },
+    "ladang_jagung": {
+      "title": "Cánh đồng Ngô"
+    },
+    "ladang_kedelai": {
+      "title": "Cánh đồng Đậu nành"
+    },
+    "ladang_umbi": {
+      "title": "Cánh đồng Cây lấy củ"
+    },
+    "layanan_darurat": {
+      "title": "Sẵn sàng Đơn vị Cấp cứu Y tế"
+    },
+    "medis_pusat_diagnostik": {
+      "title": "Trung tâm Chẩn đoán Y khoa"
+    },
+    "medis_rs_besar": {
+      "title": "Bệnh viện Đa khoa Lớn"
+    },
+    "medis_rs_kecil": {
+      "title": "Bệnh viện Nhỏ"
+    },
+    "menteri_rekrut_kesehatan": {
+      "title": "Bổ nhiệm Bộ trưởng Y tế Chuyên khoa"
+    },
+    "menteri_rekrut_keuangan": {
+      "title": "Bổ nhiệm Bộ trưởng Tài chính Chuyên nghiệp"
+    },
+    "menteri_rekrut_pendidikan": {
+      "title": "Bổ nhiệm Bộ trưởng Giáo dục Học giả"
+    },
+    "menteri_rekrut_pertahanan": {
+      "title": "Bổ nhiệm Bộ trưởng Quốc phòng Cựu chiến binh"
+    },
+    "menteri_rekrut_polisi": {
+      "title": "Bổ nhiệm Tổng cục trưởng Cảnh sát Liêm chính"
+    },
+    "menteri_rekrut_tier_tinggi": {
+      "title": "Tuyển dụng Nhân vật Bộ trưởng Tài năng (Bậc IV / V)"
+    },
+    "naikkan_hubungan": {
+      "title": "Nâng cao Quan hệ Song phương Tích cực"
+    },
+    "operasi_sabotase": {
+      "title": "Chiến dịch Phá hoại Hạ tầng Đối phương"
+    },
+    "operasi_serang_negara": {
+      "title": "Tuyên bố Xâm lược Quân sự"
+    },
+    "operasi_spionase": {
+      "title": "Chiến dịch Gián điệp Bí mật"
+    },
+    "pabrik_air_mineral": {
+      "title": "Nhà máy Nước khoáng"
+    },
+    "pabrik_beras": {
+      "title": "Nhà máy Xay xát Gạo"
+    },
+    "pabrik_besi": {
+      "title": "Nhà máy Gang Thép"
+    },
+    "pabrik_daging": {
+      "title": "Nhà máy Chế biến Thịt"
+    },
+    "pabrik_gula": {
+      "title": "Nhà máy Đường"
+    },
+    "pabrik_kayu": {
+      "title": "Nhà máy Chế biến Gỗ"
+    },
+    "pabrik_mesin": {
+      "title": "Nhà máy Động cơ Ô tô & Xe máy"
+    },
+    "pabrik_mie_instan": {
+      "title": "Nhà máy Mì ăn liền"
+    },
+    "pabrik_minyak_goreng": {
+      "title": "Nhà máy Dầu ăn"
+    },
+    "pabrik_roti": {
+      "title": "Nhà máy Bánh mì"
+    },
+    "pabrik_semen_beton": {
+      "title": "Nhà máy Xi măng Bê tông"
+    },
+    "pabrik_semikonduktor": {
+      "title": "Nhà máy Bán dẫn"
+    },
+    "pabrik_susu": {
+      "title": "Nhà máy Sữa & Chế phẩm"
+    },
+    "pajak_kelola": {
+      "title": "Quản lý Chính sách Thuế"
+    },
+    "pajak_naik": {
+      "title": "Tăng Thuế suất"
+    },
+    "pajak_turun": {
+      "title": "Giảm Thuế suất"
+    },
+    "pakta_non_agresi": {
+      "title": "Phê chuẩn Hiệp ước Không Xâm lược"
+    },
+    "pbb_fao": {
+      "title": "FAO - Tổ chức Lương thực & Nông nghiệp LHQ"
+    },
+    "pbb_ilo": {
+      "title": "ILO - Tổ chức Lao động Quốc tế"
+    },
+    "pbb_imf": {
+      "title": "IMF - Quỹ Tiền tệ Quốc tế"
+    },
+    "pbb_imo": {
+      "title": "IMO - Tổ chức Hàng hải Quốc tế"
+    },
+    "pbb_interpol": {
+      "title": "Interpol"
+    },
+    "pbb_itu": {
+      "title": "ITU - Liên minh Viễn thông Quốc tế"
+    },
+    "pbb_unesco": {
+      "title": "UNESCO - Giáo dục & Văn hóa LHQ"
+    },
+    "pbb_unhcr": {
+      "title": "UNHCR - Cao ủy Tị nạn LHQ"
+    },
+    "pbb_unicef": {
+      "title": "UNICEF - Quỹ Nhi đồng LHQ"
+    },
+    "pbb_who": {
+      "title": "WHO - Tổ chức Y tế Thế giới"
+    },
+    "pbb_wmo": {
+      "title": "WMO - Tổ chức Khí tượng Thế giới"
+    },
+    "pbb_world_bank": {
+      "title": "Ngân hàng Thế giới - Định chế Tài chính Toàn cầu"
+    },
+    "pbb_wto": {
+      "title": "WTO - Tổ chức Thương mại Thế giới"
+    },
+    "pdb_ranking": {
+      "title": "Nâng Thứ hạng GDP Quốc gia"
+    },
+    "perikanan_ikan": {
+      "title": "Ao nuôi & Đội tàu Đánh cá"
+    },
+    "pertahankan_wilayah": {
+      "title": "Quản lý Lãnh thổ Chiếm đóng / Sáp nhập"
+    },
+    "peternakan_ayam": {
+      "title": "Trang trại Gia cầm"
+    },
+    "peternakan_domba": {
+      "title": "Trang trại Cừu & Dê"
+    },
+    "peternakan_sapi_perah": {
+      "title": "Trang trại Bò sữa"
+    },
+    "peternakan_sapi_potong": {
+      "title": "Trang trại Bò thịt"
+    },
+    "pinjam_bank": {
+      "title": "Vay từ Ngân hàng Quốc tế"
+    },
+    "pinjam_negara": {
+      "title": "Vay từ Quốc gia Khác"
+    },
+    "program_icbm": {
+      "title": "Phát triển Cơ sở Tên lửa ICBM"
+    },
+    "reg_arab_league": {
+      "title": "Liên đoàn Ả Rập - Liên minh Khu vực Ả Rập"
+    },
+    "reg_asean": {
+      "title": "ASEAN - Hiệp hội các Quốc gia Đông Nam Á"
+    },
+    "reg_au": {
+      "title": "Liên minh Châu Phi - Hội nhập Lục địa Phi"
+    },
+    "reg_brics": {
+      "title": "BRICS - Khối Kinh tế Mới nổi"
+    },
+    "reg_eu": {
+      "title": "Liên minh Châu Âu - Thị trường Chung Châu Âu"
+    },
+    "reg_g20": {
+      "title": "G20 - Nhóm Hai mươi nền Kinh tế lớn"
+    },
+    "reg_liga_arab": {
+      "title": "Liên đoàn Ả Rập"
+    },
+    "reg_nato": {
+      "title": "NATO - Tổ chức Hiệp ước Bắc Đại Tây Dương"
+    },
+    "reg_oas": {
+      "title": "OAS - Tổ chức các Quốc gia Châu Mỹ"
+    },
+    "reg_oki": {
+      "title": "OIC - Tổ chức Hợp tác Hồi giáo"
+    },
+    "reg_opec": {
+      "title": "OPEC - Tổ chức Các nước Xuất khẩu Dầu mỏ"
+    },
+    "reg_uni_afrika": {
+      "title": "Liên minh Châu Phi (AU)"
+    },
+    "resolusi_embargo_ekonomi": {
+      "title": "Cấm vận Kinh tế"
+    },
+    "resolusi_embargo_senjata": {
+      "title": "Cấm vận Bán Vũ khí"
+    },
+    "resolusi_invasi": {
+      "title": "Nghị quyết Xâm lược"
+    },
+    "resolusi_larangan_perang": {
+      "title": "Lệnh Cấm Chiến tranh"
+    },
+    "resolusi_larangan_produksi": {
+      "title": "Lệnh Cấm Sản xuất"
+    },
+    "riset_agrikultur_cerdas": {
+      "title": "Nghiên cứu Nông nghiệp Thông minh Đa cây trồng"
+    },
+    "riset_aliansi_tahan": {
+      "title": "Nghiên cứu Giao thức Liên minh Phòng thủ"
+    },
+    "riset_diplomasi_kedubes": {
+      "title": "Nghiên cứu Tối ưu hóa Lợi ích Đại sứ quán"
+    },
+    "riset_drone_otonom": {
+      "title": "Nghiên cứu UAV Trinh sát Chiến thuật"
+    },
+    "riset_eksplorasi_sda": {
+      "title": "Nghiên cứu Thăm dò Khoáng sản & Năng lượng"
+    },
+    "riset_harmonisasi_fiskal": {
+      "title": "Nghiên cứu Hài hòa Tài khóa Toàn cầu"
+    },
+    "riset_jet_tempur": {
+      "title": "Nghiên cứu Tiêm kích Chiếm ưu thế Trên không"
+    },
+    "riset_mitigasi_bencana": {
+      "title": "Nghiên cứu Giảm nhẹ Thiên tai Toàn cầu"
+    },
+    "riset_otomasi": {
+      "title": "Nghiên cứu Tự động hóa Chế tạo & Bán dẫn"
+    },
+    "riset_pangan_dasar": {
+      "title": "Nghiên cứu Chế biến Lương thực Cơ bản"
+    },
+    "riset_perikanan_terpadu": {
+      "title": "Nghiên cứu Nuôi trồng Thủy sản Tổng hợp"
+    },
+    "riset_peternakan_presisi": {
+      "title": "Nghiên cứu Chăn nuôi Chính xác Hiện đại"
+    },
+    "riset_pos_perbatasan": {
+      "title": "Nghiên cứu Đồn Phòng thủ Biên giới"
+    },
+    "riset_radar_pesisir": {
+      "title": "Nghiên cứu Radar Bờ biển"
+    },
+    "riset_rekayasa_material": {
+      "title": "Nghiên cứu Kỹ thuật Vật liệu Chế tạo"
+    },
+    "riset_senjata_presisi": {
+      "title": "Nghiên cứu Súng trường Tấn công Chính xác"
+    },
+    "riset_tank_gen5": {
+      "title": "Nghiên cứu Xe tăng Chiến đấu Thế hệ 5"
+    },
+    "riset_tank_komposit": {
+      "title": "Nghiên cứu Xe tăng Chiến đấu Giáp Tổng hợp"
+    },
+    "riset_upgrade_card": {
+      "title": "Nâng cấp Thẻ Nghiên cứu lên Cấp II / III"
+    },
+    "sawah_padi": {
+      "title": "Ruộng Lúa nước"
+    },
+    "silo_nuklir": {
+      "title": "Sẵn sàng Phóng Đầu đạn Hạt nhân"
+    },
+    "sistem_ekonomi": {
+      "title": "Thay đổi Hệ thống Kinh tế"
+    },
+    "sport_bioskop": {
+      "title": "Rạp Chiếu phim"
+    },
+    "sport_esports": {
+      "title": "Đấu trường Thể thao Điện tử (Esports)"
+    },
+    "sport_gokart": {
+      "title": "Trường đua Xe Go-kart"
+    },
+    "sport_golf": {
+      "title": "Sân Gôn"
+    },
+    "sport_gym": {
+      "title": "Phòng tập & Trung tâm Thể hình"
+    },
+    "sport_kolam_renang": {
+      "title": "Bể bơi Công cộng"
+    },
+    "sport_sirkuit_balap": {
+      "title": "Trường đua Tốc độ"
+    },
+    "sport_stadion": {
+      "title": "Sân vận động Quốc gia"
+    },
+    "sport_stadion_intl": {
+      "title": "Sân vận động Quốc tế"
+    },
+    "sport_teater": {
+      "title": "Nhà hát"
+    },
+    "subsidi": {
+      "title": "Phân bổ & Chính sách Trợ cấp"
+    },
+    "surplus_apbn": {
+      "title": "Đạt Thặng dư Ngân sách Quốc gia"
+    },
+    "tambak_udang": {
+      "title": "Đầm nuôi Tôm"
+    },
+    "tambang_batu_bara": {
+      "title": "Mỏ Than đá"
+    },
+    "tambang_bijih_besi": {
+      "title": "Mỏ Quặng sắt"
+    },
+    "tambang_emas": {
+      "title": "Mỏ Vàng"
+    },
+    "tambang_garam": {
+      "title": "Mỏ Muối"
+    },
+    "tambang_litium": {
+      "title": "Mỏ Liti"
+    },
+    "tambang_ltj": {
+      "title": "Mỏ Kim loại Đất hiếm"
+    },
+    "tambang_uranium": {
+      "title": "Mỏ Urani"
+    },
+    "tekan_kematian": {
+      "title": "Kiểm soát Tỷ lệ Tử vong & Dịch bệnh"
+    },
+    "toleransi_agama": {
+      "title": "Hòa hợp & Đời sống Tôn giáo"
+    },
+    "upgrade_darat": {
+      "title": "Nâng cấp Lực lượng Lục quân"
+    },
+    "upgrade_garda_nasional": {
+      "title": "Tăng cường Vệ binh Quốc gia"
+    },
+    "upgrade_kemendag": {
+      "title": "Nâng cấp Bộ Thương mại"
+    },
+    "upgrade_kemendikbud": {
+      "title": "Nâng cấp Bộ Giáo dục"
+    },
+    "upgrade_kemenhan": {
+      "title": "Nâng cấp Bộ Quốc phòng"
+    },
+    "upgrade_kemenkes": {
+      "title": "Nâng cấp Bộ Y tế"
+    },
+    "upgrade_kemenkeu": {
+      "title": "Nâng cấp Bộ Tài chính"
+    },
+    "upgrade_kemenkumham": {
+      "title": "Nâng cấp Bộ Tư pháp"
+    },
+    "upgrade_kemenlh": {
+      "title": "Nâng cấp Bộ Môi trường"
+    },
+    "upgrade_kemenpar": {
+      "title": "Nâng cấp Bộ Du lịch"
+    },
+    "upgrade_kemensains": {
+      "title": "Nâng cấp Bộ Khoa học & Nghiên cứu"
+    },
+    "upgrade_laut": {
+      "title": "Nâng cấp Lực lượng Hải quân"
+    },
+    "upgrade_polisi": {
+      "title": "Nâng cao Hiệu quả Cảnh sát"
+    },
+    "upgrade_udara": {
+      "title": "Nâng cấp Lực lượng Không quân"
+    }
+  },
+  "categories": {
+    "ekonomi": "Kinh tế & Thuế",
+    "event": "Tổ chức Sự kiện",
+    "geopolitik": "Địa chính trị & Ngoại giao",
+    "hunian": "Nhà ở & Khu dân cư",
+    "kabinet": "Nội các & Bộ trưởng",
+    "kementerian": "Bộ ngành & An ninh",
+    "kesejahteraan": "Trợ giúp Xã hội & Phúc lợi",
+    "krisis": "Quản lý Khủng hoảng & Khẩn cấp",
+    "layanan_publik": "Dịch vụ Công & Tiện ích",
+    "organisasi_pbb": "Cơ quan & Tổ chức LHQ",
+    "organisasi_regional": "Tổ chức Khu vực Quốc tế",
+    "pangan": "Lương thực & Nông nghiệp",
+    "penelitian": "Nghiên cứu & Phòng thí nghiệm",
+    "pertahanan": "Quốc phòng & Quân sự",
+    "populasi": "Dân số & Nhân khẩu học",
+    "produksi": "Sản xuất Tài nguyên & Năng lượng",
+    "resolusi_dk_pbb": "Hội đồng Bảo an LHQ",
+    "resolusi_pbb": "Đại hội đồng LHQ",
+    "sosial_budaya": "Văn hóa Xã hội & Hệ tư tưởng"
+  },
+  "labels": {
+    "Agama": "Tôn giáo",
+    "Agrikultur": "Nông nghiệp",
+    "Armada Aktif": "Hạm đội Đang hoạt động",
+    "Badan PBB": "Cơ quan LHQ",
+    "Bank Sentral": "Ngân hàng Trung ương",
+    "Bantuan Sosial": "Trợ giúp Xã hội",
+    "Dewan Keamanan": "Hội đồng Bảo an",
+    "Diplomasi": "Ngoại giao",
+    "Gelar Acara": "Tổ chức Sự kiện",
+    "Hunian": "Nhà ở",
+    "Ideologi": "Hệ tư tưởng",
+    "Infrastruktur": "Cơ sở hạ tầng",
+    "Infrastruktur Militer": "Hạ tầng Quân sự",
+    "Intelijen": "Tình báo",
+    "Keamanan": "An ninh",
+    "Keamanan Nasional": "An ninh Quốc gia",
+    "Kedutaan Besar": "Đại sứ quán",
+    "Kelistrikan": "Điện năng",
+    "Kementerian": "Bộ ngành",
+    "Kesehatan": "Y tế",
+    "Keterbukaan": "Mức độ Mở cửa",
+    "Komersial": "Thương mại",
+    "Layanan Darurat": "Dịch vụ Khẩn cấp",
+    "Logistik": "Hậu cần",
+    "Manufaktur": "Chế tạo",
+    "Mineral & Energi": "Khoáng sản & Năng lượng",
+    "Olahan Pangan": "Thực phẩm Chế biến",
+    "Olahraga & Hiburan": "Thể thao & Giải trí",
+    "Operasi Militer": "Chiến dịch Quân sự",
+    "Pendidikan": "Giáo dục",
+    "Penegakan Hukum": "Thực thi Pháp luật",
+    "Perikanan": "Thủy sản",
+    "Peternakan": "Chăn nuôi",
+    "Populasi": "Dân số",
+    "Regional": "Khu vực",
+    "Rekrutmen Menteri": "Tuyển dụng Bộ trưởng",
+    "Resolusi PBB": "Nghị quyết LHQ",
+    "Riset Diplomasi": "Nghiên cứu Ngoại giao",
+    "Riset Ekonomi": "Nghiên cứu Kinh tế",
+    "Riset Militer": "Nghiên cứu Quân sự",
+    "Riset Umum": "Nghiên cứu Chung",
+    "Senjata Strategis": "Vũ khí Chiến lược",
+    "Sistem Ekonomi": "Hệ thống Kinh tế",
+    "Tanggap Darurat": "Ứng phó Khẩn cấp",
+    "Tingkat Hubungan": "Mức độ Quan hệ",
+    "Wilayah Kependudukan": "Vùng Dân cư"
+  },
+  "claimSuccess": "Chúc mừng! Đã nhận thưởng nhiệm vụ \"{title}\" thành công: {reward}!"
+}

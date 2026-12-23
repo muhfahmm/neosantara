@@ -1,0 +1,289 @@
+{
+  "common": {
+    "close": "Kapat",
+    "cancel": "İptal",
+    "understand": "Anladım"
+  },
+  "menu": {
+    "title": "Uluslararası Blok Üyelikleri",
+    "infoTitle": "Uluslararası Örgütler",
+    "infoDescription": "BM örgütlerini, uzmanlık kuruluşlarını ve bölgesel örgütleri keşfedin. Üyelikleri, bilgileri ve ülkeniz için mevcut iş birliği fırsatlarını görmek için her örgütü açın."
+  },
+  "tabs": {
+    "un": "BM Örgütleri ve Uzmanlık Kuruluşları",
+    "regional": "Bölgesel Örgütler ve Ekonomik Bloklar"
+  },
+  "cards": {
+    "viewMembership": "{organization} üyeliğini görüntüle",
+    "information": "{organization} bilgileri"
+  },
+  "organizationNames": {
+    "default": "Uluslararası Örgüt",
+    "interpol": "Interpol",
+    "who": "Dünya Sağlık Örgütü",
+    "unesco": "Birleşmiş Milletler Eğitim, Bilim ve Kültür Örgütü",
+    "wto": "Dünya Ticaret Örgütü",
+    "ilo": "Uluslararası Çalışma Örgütü",
+    "fao": "Birleşmiş Milletler Gıda ve Tarım Örgütü",
+    "imo": "Uluslararası Denizcilik Örgütü",
+    "itu": "Uluslararası Telekomünikasyon Birliği",
+    "wmo": "Dünya Meteoroloji Örgütü",
+    "asean": "Güneydoğu Asya Ülkeleri Birliği",
+    "eu": "Avrupa Birliği",
+    "arabLeague": "Arap Birliği",
+    "africanUnion": "Afrika Birliği",
+    "oic": "İslam İşbirliği Teşkilatı",
+    "brics": "Brezilya, Rusya, Hindistan, Çin ve Güney Afrika İşbirliği Forumu",
+    "nato": "Kuzey Atlantik Antlaşması Örgütü",
+    "opec": "Petrol İhraç Eden Ülkeler Örgütü",
+    "g20": "Yirmiler Grubu",
+    "apec": "Asya-Pasifik Ekonomik İşbirliği",
+    "sco": "Şanghay İşbirliği Örgütü",
+    "oas": "Amerikan Devletleri Örgütü",
+    "gcc": "Körfez İşbirliği Konseyi",
+    "mercosur": "Güney Ortak Pazarı",
+    "commonwealth": "İngiliz Milletler Topluluğu",
+    "g7": "Yediler Grubu",
+    "quad": "Dörtlü Güvenlik Diyaloğu",
+    "oecd": "Ekonomik Kalkınma ve İşbirliği Örgütü"
+  },
+  "organizationInfo": {
+    "default": {
+      "description": "Üye ülkeler için uluslararası iş birliği forumu.",
+      "focus": "Üyeler arası diyalog ve politika koordinasyonu."
+    },
+    "interpol": {
+      "description": "Üye ülkelerin polis teşkilatlarının sınır ötesi suçlarla mücadelede iş birliği yapmasına yardımcı olan örgüt.",
+      "focus": "Polis bilgi paylaşımı, uluslararası yardım koordinasyonu ve sınır ötesi suçlarla mücadele."
+    },
+    "who": {
+      "description": "Sağlık alanında uluslararası iş birliğini yönlendiren ve koordine eden BM kuruluşu.",
+      "focus": "Halk sağlığı, salgın yönetimi ve küresel sağlık rehberlerinin hazırlanması."
+    },
+    "unesco": {
+      "description": "Eğitim, bilim ve kültür alanlarında ülkeler arası iş birliğini teşvik eden BM kuruluşu.",
+      "focus": "Eğitim, mirasın korunması, bilim ve ifade özgürlüğü."
+    },
+    "wto": {
+      "description": "Uluslararası ticaret kuralları çerçevesini ve ticari uyuşmazlık çözüm forumunu sağlayan örgüt.",
+      "focus": "Ticaret kuralları, müzakereler ve üyeler arası uyuşmazlıkların çözümü."
+    },
+    "ilo": {
+      "description": "İşçi haklarını ve insana yakışır çalışma standartlarını geliştiren BM kuruluşu.",
+      "focus": "Çalışma standartları, işçi koruması ve hükümet, işveren ve işçiler arasında diyalog."
+    },
+    "fao": {
+      "description": "Açlıkla mücadele etmek ve gıda güvenliğini artırmak için uluslararası çabalara öncülük eden BM kuruluşu.",
+      "focus": "Tarım, gıda, beslenme ve doğal kaynakların sürdürülebilir yönetimi."
+    },
+    "imo": {
+      "description": "Uluslararası deniz taşımacılığı için güvenlik ve çevre koruma kuralları geliştiren BM kuruluşu.",
+      "focus": "Gemi güvenliği, deniz emniyeti ve deniz kirliliğinin önlenmesi."
+    },
+    "itu": {
+      "description": "Radyo spektrumu kullanımını, uydu yörüngelerini ve telekomünikasyon standartlarını koordine eden BM kuruluşu.",
+      "focus": "Küresel bağlantı ve bilgi-iletişim teknolojilerinin geliştirilmesi."
+    },
+    "wmo": {
+      "description": "Hava durumu, iklim ve su gözleminde küresel iş birliğini kolaylaştıran BM kuruluşu.",
+      "focus": "Meteorolojik veriler, erken uyarı, iklim ve hidroloji."
+    },
+    "asean": {
+      "description": "Güneydoğu Asya ülkeleri arasında iş birliğini ve entegrasyonu teşvik eden bölgesel örgüt.",
+      "focus": "Bölgesel siyasi-güvenlik, ekonomik ve sosyo-kültürel iş birliği.",
+      "requirement": "Ülkenin Güneydoğu Asya bölgesinde bulunması gerekir."
+    },
+    "eu": {
+      "description": "Çeşitli alanlarda ortak kurumlara ve politikalara sahip Avrupa ülkelerinin siyasi ve ekonomik birliği.",
+      "focus": "Ortak pazar, sınır ötesi politikalar ve bölgesel iş birliği.",
+      "requirement": "Ülkenin Avrupa bölgesinde bulunması gerekir."
+    },
+    "arabLeague": {
+      "description": "Arap üye devletler arasındaki koordinasyonu ve ilişkileri geliştiren bölgesel örgüt.",
+      "focus": "Siyasi, ekonomik, kültürel ve sosyal istişare ve iş birliği.",
+      "requirement": "Ülkenin Orta Doğu veya Kuzey Afrika bölgesinde bulunması gerekir."
+    },
+    "africanUnion": {
+      "description": "Afrika'da birliği, barışı ve kalkınmayı teşvik eden kıtasal örgüt.",
+      "focus": "Afrika entegrasyonu, çatışma çözümü ve sürdürülebilir kalkınma.",
+      "requirement": "Ülkenin Afrika kıtasında bulunması gerekir."
+    },
+    "oic": {
+      "description": "Üye devletler arasındaki iş birliğini ve dayanışmayı güçlendiren hükümetler arası örgüt.",
+      "focus": "Siyasi istişare, kalkınma, insani yardım ve İslam dünyası meseleleri.",
+      "requirement": "Ülkenin ana dini İslam olmalıdır."
+    },
+    "brics": {
+      "description": "Çeşitli küresel meselelerde diyaloğu ve koordinasyonu güçlendirmek amacıyla kurulan BRICS ülkeleri iş birliği forumu.",
+      "focus": "Ekonomik iş birliği, kalkınma ve küresel yönetişimde koordinasyon.",
+      "requirement": "Hem Çin hem de Rusya ile ilişki puanı 50'nin üzerinde olmalıdır."
+    },
+    "nato": {
+      "description": "Kuzey Atlantik ve Avrupa bölgesindeki üye ülkelerin kolektif savunma ittifakı.",
+      "focus": "İttifak antlaşmasına dayalı güvenlik istişaresi ve kolektif savunma.",
+      "requirement": "Ülkenin Kuzey Amerika veya Avrupa'da bulunması gerekir."
+    },
+    "opec": {
+      "description": "Üyelerinin petrol politikalarını koordine eden petrol ihraç eden ülkeler örgütü.",
+      "focus": "Petrol politikası koordinasyonu ve enerji piyasası istikrarı.",
+      "requirement": "Ülkenin ham petrol üretimine sahip olması gerekir."
+    },
+    "g20": {
+      "description": "Büyük ekonomiler, Avrupa Birliği ve Afrika Birliği için uluslararası ekonomik iş birliği forumu.",
+      "focus": "Küresel ekonomik koordinasyon, finansal istikrar ve kalkınma.",
+      "requirement": "Ülkenin dünya GSYİH sıralamasında ilk 20 içinde yer alması gerekir."
+    }
+  },
+  "info": {
+    "title": "Örgüt Bilgileri",
+    "about": "Örgüt hakkında",
+    "focus": "Çalışma odağı",
+    "membershipBenefit": "Üyelik Etkisi / Bonuslar:",
+    "researchBonus": "Uluslararası Örgüt İş Birliği Araştırması: faydalara +%{percent}",
+    "benefitInactive": "Faydalar ülke üye olduktan sonra aktif hale gelir."
+  },
+  "benefits": {
+    "interpol": "Suç oranı %{value}",
+    "who": "Salgın ve pandemi riski %{value}",
+    "unesco": "Bilim araştırma hızı %{value}",
+    "wto": "Satış fiyatı %{sell}, alış fiyatı %{buy}",
+    "ilo": "İmalat üretimi %{value}",
+    "fao": "Gıda üretimi %{value}",
+    "imo": "Balıkçılık getirisi %{value}",
+    "itu": "Araştırma hızı %{value}",
+    "wmo": "Doğal afet riski %{value}",
+    "asean": "İnşaat hızı %{value}",
+    "eu": "Vergi geliri %{value}",
+    "arabLeague": "Diplomatik etki +{value} BM Oyu",
+    "africanUnion": "İnşaat hızı %{value}",
+    "oic": "Gıda üretimi %{value}",
+    "brics": "Devlet geliri %{value}",
+    "nato": "Askeri güç %{value}",
+    "opec": "Petrol fiyatı %{value}",
+    "g20": "Devlet geliri %{value}"
+  },
+  "eligibility": {
+    "title": "Üyelik Şartları",
+    "loading": "Şartları doğrulamak için ülke verileri yükleniyor...",
+    "error": "Şart doğrulama verileri yüklenemedi. Daha sonra tekrar deneyin.",
+    "requirements": {
+      "geography": {
+        "asean": "Yalnızca Güneydoğu Asya bölgesindeki ülkeler katılabilir.",
+        "eu": "Yalnızca Avrupa bölgesindeki ülkeler katılabilir.",
+        "nato": "Yalnızca Kuzey Amerika veya Avrupa'daki ülkeler katılabilir.",
+        "arabLeague": "Yalnızca Orta Doğu veya Kuzey Afrika'daki ülkeler katılabilir.",
+        "africanUnion": "Yalnızca Afrika Kıtasındaki ülkeler katılabilir."
+      },
+      "oil-production": {
+        "opec": "Ülkenin ham petrol üretimine sahip olması gerekir."
+      },
+      "diplomacy": {
+        "brics": "Hem Çin hem de Rusya ile ilişki puanı 50'nin üzerinde olmalıdır."
+      },
+      "gdp-ranking": {
+        "g20": "Ülke dünya GSYİH sıralamasında ilk 20'ye girmelidir."
+      },
+      "religion": {
+        "oic": "Ülkenin ana dini İslam olmalıdır."
+      }
+    },
+    "reasons": {
+      "geography": {
+        "asean": {
+          "eligible": "Ülkeniz ({country}) Güneydoğu Asya'da bulunuyor.",
+          "ineligible": "Ülkeniz ({country}) Güneydoğu Asya'da bulunmuyor.",
+          "unknown": "Ülke ISO kodu mevcut değil; bölge henüz doğrulanamıyor."
+        },
+        "eu": {
+          "eligible": "Ülkeniz ({country}) Avrupa'da bulunuyor.",
+          "ineligible": "Ülkeniz ({country}) Avrupa'da bulunmuyor.",
+          "unknown": "Bu ülkenin kıta verisi henüz mevcut değil."
+        },
+        "nato": {
+          "eligible": "Ülkeniz ({country}) Kuzey Amerika veya Avrupa'da bulunuyor.",
+          "ineligible": "Ülkeniz ({country}) Kuzey Amerika veya Avrupa'da bulunmuyor.",
+          "unknown": "Bu ülkenin kıta verisi henüz mevcut değil."
+        },
+        "arabLeague": {
+          "eligible": "Ülkeniz ({country}) Orta Doğu veya Kuzey Afrika'da bulunuyor.",
+          "ineligible": "Ülkeniz ({country}) Orta Doğu veya Kuzey Afrika'da bulunmuyor.",
+          "unknown": "Ülke ISO kodu mevcut değil; bölge henüz doğrulanamıyor."
+        },
+        "africanUnion": {
+          "eligible": "Ülkeniz ({country}) Afrika Kıtasında bulunuyor.",
+          "ineligible": "Ülkeniz ({country}) Afrika Kıtasında bulunmuyor.",
+          "unknown": "Bu ülkenin kıta verisi henüz mevcut değil."
+        }
+      },
+      "oil": {
+        "eligible": "Ülkeniz ({country}) {value} düzeyinde ham petrol üretimine sahip.",
+        "ineligible": "Ülkenizin ({country}) ham petrol üretimi yok (üretim değeri: {value}).",
+        "unknown": "Bu ülkenin ham petrol üretim verisi henüz mevcut değil."
+      },
+      "diplomacy": {
+        "eligible": "Çin ({china}) ve Rusya ({russia}) ile ilişki puanları şartı karşılıyor.",
+        "ineligible": "Çin ({china}) ve Rusya ({russia}) ile ilişki puanları 50'nin üzerinde olmalıdır.",
+        "unknown": "Diplomatik ilişki verileri henüz mevcut değil; uygunluk kesinleştirilemiyor.",
+        "loading": "Diplomatik ilişki puanları alınıyor.",
+        "details": "Çin ile ilişki: {china}; Rusya ile ilişki: {russia}."
+      },
+      "gdp": {
+        "eligible": "Ülkeniz ({country}) Net GSYİH bakımından dünyanın ilk 20 ülkesi arasında.",
+        "ineligible": "Ülkeniz ({country}) {rank}. sırada; şart ilk 20 içinde yer almaktır.",
+        "unknown": "Tüm ülke verilerinden ülkenin GSYİH sıralaması henüz hesaplanamıyor.",
+        "details": "Net GSYİH sıralaması: {total} ülke arasından {rank}."
+      },
+      "religion": {
+        "eligible": "Ülkenizin ({country}) ana dini İslam.",
+        "ineligible": "Ülkenizin ({country}) ana dini İslam değil, {religion}.",
+        "unknown": "Bu ülkenin ana din verisi henüz mevcut değil."
+      },
+      "default": "Üyelik şartı durumu henüz doğrulanamıyor."
+    }
+  },
+  "members": {
+    "benefitTitle": "Üyelik Etkileri / Avantajları",
+    "alreadyMember": "Zaten Üye",
+    "activeMember": "Aktif Üye",
+    "reviewing": "İncelemede ({days} Gün)",
+    "requirementsUnmet": "Üyelik şartları karşılanmadı veya henüz doğrulanamıyor.",
+    "apply": "Başvuru Gönder",
+    "listTitle": "Üye Ülkeler Listesi ({count} Ülke)",
+    "loading": "Üye verileri yükleniyor...",
+    "empty": "Bu örgüt için henüz üye verisi bulunamadı.",
+    "you": "SİZ",
+    "permanent": "Daimi Üye",
+    "regular": "Üye"
+  },
+  "application": {
+    "defaultCountry": "Endonezya",
+    "title": "Üyelik Başvurusu",
+    "pendingTitle": "Başvuru İnceleniyor (30 Gün)",
+    "pendingDescription": "{country} ülkesinin üyelik başvurusu {organization} Üye Konseyi tarafından işleniyor.",
+    "reviewPeriod": "İnceleme Süresi",
+    "daysRemaining": "{days} Gün Kaldı",
+    "approvalChance": "Kabul Olasılığı",
+    "acceptedTitle": "Başvuru Kabul Edildi!",
+    "acceptedDescription": "Tebrikler! {country} ülkesinin {organization} üyelik başvurusu resmen onaylandı (Kabul Olasılığı: %{rate}). Tüm üyelik bonusları artık aktif.",
+    "rejectedTitle": "Başvuru Reddedildi",
+    "rejectedDescription": "{country} ülkesinin önceki üyelik başvurusu üye konseyi tarafından reddedildi. Tekrar başvurmayı deneyebilirsiniz.",
+    "summaryTitle": "Başvuru Özeti",
+    "applicantCountry": "Başvuran Ülke:",
+    "targetOrganization": "Hedef Örgüt:",
+    "processingTime": "İşlem Süresi:",
+    "simulationDays": "{days} Simülasyon Günü",
+    "estimatedAcceptance": "Tahmini Kabul:",
+    "highChance": "Yüksek (%65–%90)",
+    "fee": "Başvuru Ücreti:",
+    "sending": "Gönderiliyor...",
+    "submit": "Başvuru Gönder"
+  },
+  "insufficientFunds": {
+    "title": "Yetersiz Bakiye",
+    "close": "Yetersiz bakiye bilgisini kapat",
+    "description": "Ulusal hazine üyelik başvuru ücretini ödemek için yeterli değil.",
+    "fee": "Başvuru ücreti:",
+    "available": "Mevcut hazine:",
+    "shortage": "Eksik:"
+  }
+}

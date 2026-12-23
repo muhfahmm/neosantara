@@ -1,0 +1,18 @@
+{
+  "subtitle": "Detalhes do Seu Próprio País",
+  "badge": "SEU PAÍS",
+  "capital": "Capital",
+  "population": "População",
+  "treasury": "Tesouro Nacional",
+  "ideology": "Ideologia",
+  "religion": "Religião Principal",
+  "dailyGdp": "PIB Diário",
+  "faithVictory": "Vitória Religiosa",
+  "ideologyVictory": "Vitória Ideológica",
+  "militaryPower": "Poder Militar Total (Power)",
+  "land": "Terrestre",
+  "sea": "Marítimo",
+  "air": "Aéreo",
+  "footer": "Este é o país que você está liderando no momento",
+  "loadError": "Falha ao carregar os dados do país: {error}"
+}

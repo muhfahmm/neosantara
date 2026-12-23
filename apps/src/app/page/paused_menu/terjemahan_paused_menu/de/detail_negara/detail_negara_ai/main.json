@@ -1,0 +1,1335 @@
+{
+  "unavailable": "Daten nicht verfügbar",
+  "city": "Stadt",
+  "capital": "Hauptstadt",
+  "annexedProvinceName": "Provinz {name}",
+  "originalTerritory": "Ursprungsgebiet: {country}",
+  "ideology": "Ideologie",
+  "religion": "Religion",
+  "relation": "Beziehungen",
+  "tension": "Spannung",
+  "demonstrationChance": "Demo {value}%",
+  "rebellionChance": "Rebellion {value}%",
+  "referendumPending": "Referendum läuft bis {date}",
+  "referendumFailed": "Referendumsergebnis konnte nicht verarbeitet werden",
+  "tabs": {
+    "general": "Allgemeine Informationen",
+    "geopolitics": "Geopolitik",
+    "military": "Militäroperationen",
+    "constructionProgress": "Baufortschritt"
+  },
+  "tensionLevels": {
+    "veryStable": "Sehr stabil",
+    "stable": "Stabil",
+    "neutral": "Neutral",
+    "hot": "Angespannt",
+    "veryHot": "Sehr angespannt"
+  },
+  "actions": {
+    "embassyBuilding": "Im Bau",
+    "destroyEmbassy": "Botschaft zerstören",
+    "buildEmbassy": "Botschaft bauen",
+    "ratifying": "In Ratifizierung",
+    "nonAggressionPact": "Nichtangriffspakt",
+    "endNonAggressionPact": "Nichtangriffspakt kündigen",
+    "defenseAlliance": "Verteidigungsbündnis",
+    "endDefenseAlliance": "Verteidigungsbündnis kündigen",
+    "trade": "Handelsabkommen",
+    "endTrade": "Handelsbeziehungen beenden",
+    "researchContract": "Forschungsvertrag",
+    "endResearchContract": "Forschungsvertrag kündigen",
+    "sendTroops": "Truppen entsenden",
+    "callAlly": "Verbündeten rufen",
+    "imposeSanction": "Sanktion verhängen",
+    "removeSanction": "Sanktion aufheben",
+    "giveTroops": "Truppen übergeben",
+    "giveGift": "Geschenk machen",
+    "improveRelation": "Beziehungen verbessern",
+    "requestHelp": "Hilfe anfordern",
+    "transferTerritory": "Gebiet abtreten",
+    "attack": "Land angreifen",
+    "espionage": "Spionage",
+    "sabotage": "Sabotage",
+    "nuclearWar": "Atomkrieg",
+    "coup": "Putsch durchführen",
+    "requestAttack": "Angriff auf Land anfordern",
+    "insult": "Beleidigen"
+  },
+  "tooltips": {
+    "diplomacyBlocked": "Diplomatische Aktionen sind während eines bilateralen Krieges oder eines UN-Embargos blockiert.",
+    "tradeIdeologyRestricted": "Handelsabkommen sind für die Ideologien Kommunismus oder Sozialismus nicht verfügbar.",
+    "attackInProgress": "Angriff auf {country} läuft noch"
+  },
+  "common": {
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "close": "Schließen"
+  },
+  "embassy": {
+    "otherContinent": "Sonstige",
+    "buildTitle": "Botschaftsbau bestätigen",
+    "buildConfirm": "Botschaft bauen",
+    "insufficientBudget": "Unzureichende Haushaltsmittel",
+    "buildPromptPrefix": "Möchten Sie eine Botschaft in {country} bauen?",
+    "buildCostIn": "Die Baukosten in",
+    "is": "betragen",
+    "withBuildTime": "bei einer Bauzeit von",
+    "days": "Tagen",
+    "currentBudget": "Aktuelle Staatskasse:",
+    "afterBuildBudget": "Nach dem Bau beträgt die Staatskasse",
+    "destroyTitle": "Zerstörung der Botschaft bestätigen",
+    "destroyConfirm": "Botschaft zerstören",
+    "destroyPrompt": "Sind Sie sicher, dass Sie die Botschaft in {country} zerstören möchten? Diese Aktion kann nicht rückgängig gemacht werden.",
+    "destroyPromptPrefix": "Sind Sie sicher, dass Sie die Botschaft in {country} zerstören möchten?",
+    "cannotUndo": "Diese Aktion kann nicht rückgängig gemacht werden.",
+    "relationReqTitle": "Botschaft kann noch nicht gebaut werden",
+    "understood": "Verstanden",
+    "relationReqPrefix": "Die Beziehungen zu {country}",
+    "relationReqMid": "müssen mindestens",
+    "relationReqSuffix": "erreichen, um eine Botschaft zu bauen. Aktuelle Beziehungen"
+  },
+  "pact": {
+    "destroyTitle": "Kündigung des Nichtangriffspakts bestätigen",
+    "destroyPromptPrefix": "Sind Sie sicher, dass Sie den Nichtangriffspakt mit {country} kündigen möchten?",
+    "destroyPromptSuffix": "Diese Aktion kann die diplomatischen Beziehungen beeinträchtigen.",
+    "destroyConfirm": "Pakt kündigen",
+    "buildTitle": "Nichtangriffspakt bestätigen",
+    "buildPromptPrefix": "Möchten Sie {country} einen Nichtangriffspakt vorschlagen?",
+    "buildDescription": "Dieser Pakt tritt bei Annahme in Kraft und bekräftigt, dass sich beide Länder innerhalb des vereinbarten Zeitraums nicht gegenseitig angreifen.",
+    "buildConfirm": "Pakt schließen"
+  },
+  "alliance": {
+    "buildTitle": "Verteidigungsbündnis bestätigen",
+    "buildPromptPrefix": "Möchten Sie ein Verteidigungsbündnis mit {country} vorschlagen?",
+    "buildPromptSuffix": "Bei Zustimmung stehen sich beide Länder im Angriffsfall gegenseitig bei.",
+    "buildConfirm": "Bündnis vorschlagen",
+    "destroyTitle": "Kündigung des Verteidigungsbündnisses bestätigen",
+    "destroyPromptPrefix": "Sind Sie sicher, dass Sie das Verteidigungsbündnis mit {country} kündigen möchten?",
+    "destroyPromptSuffix": "Dies kann sich auf zukünftige militärische Unterstützung auswirken.",
+    "destroyConfirm": "Bündnis kündigen"
+  },
+  "trade": {
+    "buildTitle": "Handelsabkommen bestätigen",
+    "buildPromptPrefix": "Möchten Sie {country} ein Handelsabkommen vorschlagen?",
+    "buildPromptSuffix": "Dies eröffnet bei Annahme Handelsrouten zwischen beiden Ländern.",
+    "buildConfirm": "Abkommen schließen",
+    "destroyTitle": "Beendigung der Handelsbeziehungen bestätigen",
+    "destroyPromptPrefix": "Sind Sie sicher, dass Sie die Handelsbeziehungen zu {country} beenden möchten?",
+    "destroyPromptSuffix": "Sie können sie über das Partner-Menü wieder aufnehmen.",
+    "destroyConfirm": "Beziehungen beenden"
+  },
+  "research": {
+    "destroyTitle": "Kündigung des Forschungsvertrags bestätigen",
+    "destroyPromptPrefix": "Sind Sie sicher, dass Sie den Forschungsvertrag mit {country} kündigen möchten?",
+    "destroyPromptSuffix": "Die Kündigung des Vertrags beendet die Forschungszusammenarbeit.",
+    "destroyConfirm": "Vertrag kündigen",
+    "buildTitle": "Forschungsvertrag bestätigen",
+    "buildPromptPrefix": "Forschungsvertrag mit {country} starten?",
+    "buildBonusDescription": "Diese Zusammenarbeit verkürzt die Dauer aller nationalen Forschungen um {percent} pro Partnerland.",
+    "buildConfirm": "Vertrag starten"
+  },
+  "sendTroops": {
+    "title": "Truppenentsendung bestätigen",
+    "promptPrefix": "Truppen nach {country} entsenden?",
+    "promptSuffix": "Diese Aktion kann die diplomatischen Beziehungen beeinflussen und eine militärische Reaktion auslösen.",
+    "confirm": "Truppen entsenden"
+  },
+  "callAlly": {
+    "title": "Verbündeten rufen bestätigen",
+    "promptPrefix": "Möchten Sie Ihren Verbündeten zur Unterstützung gegen {country} rufen?",
+    "promptSuffix": "Der Verbündete könnte militärische Unterstützung oder andere Hilfe entsenden.",
+    "confirm": "Verbündeten rufen"
+  },
+  "sanction": {
+    "title": "Sanktion verhängen bestätigen",
+    "promptPrefix": "Sanktionen gegen {country} verhängen?",
+    "promptMid": "Die Verhängung von Sanktionen verschlechtert die diplomatischen Beziehungen zu diesem Land",
+    "currentNetBalance": "Aktueller Netto-Haushalt",
+    "impactPerSanction": "Auswirkung pro Sanktion",
+    "afterSanctionNetBalance": "Netto-Haushalt nach Sanktion",
+    "confirm": "Sanktion verhängen"
+  },
+  "province": {
+    "actionOptions": {
+      "beri_kemerdekaan": {
+        "label": "Unabhängigkeit gewähren",
+        "description": "Beendet die Annexion und stellt dieses Gebiet als unabhängiges Land wieder her."
+      },
+      "tugaskan_misionaris": {
+        "label": "Missionare entsenden",
+        "description": "Ändert die Mehrheitsreligion dieses Gebiets an die Religion Ihres Landes. Die Forschung Internationale Religiöse Missionen erhöht die Erfolgschance."
+      },
+      "wajibkan_pajak": {
+        "label": "Steuerpflicht auferlegen",
+        "description": "Erhebt Steuern mit zusätzlichen 3 % Provinzbudget und einem Anstieg des positiven Netto-Haushalts der Provinz um 3 % für Ihr Land."
+      },
+      "kirim_bantuan": {
+        "label": "Hilfe senden",
+        "description": "Wählen Sie Hilfe aus dem Produktionssektor der Provinz. Hilfe senkt die Spannung um bis zu 25 Punkte und kann auch bei Spannung 0 gesendet werden."
+      },
+      "tanamkan_ideologi": {
+        "label": "Ideologie verankern",
+        "description": "Verankert die Ideologie Ihres Landes in dieser Provinz. Die Forschung Ideologieverbreitung erhöht die Erfolgschance."
+      },
+      "jarah_provinsi": {
+        "label": "Provinz plündern",
+        "description": "Führen Sie eine Ressourcenextraktionsoperation in {province} durch. Diese Plünderung beschlagnahmt deren Vermögenswerte und schürt regionale Spannungen."
+      },
+      "intimidasi": {
+        "label": "Einschüchtern",
+        "description": "Führen Sie eine Einschüchterungsoperation in {province} durch. Diese Maßnahme löst Unruhen aus und erhöht die regionalen Spannungen drastisch."
+      }
+    },
+    "liberateLabel": "Land befreien",
+    "liberateDescription": "Beendet die UN-Besatzung und stellt die Souveränität dieses Landes wieder her.",
+    "resultPrefix": "Ergebnis",
+    "succeeded": "Erfolgreich",
+    "failed": "Fehlgeschlagen",
+    "succeededLower": "erfolgreich",
+    "failedLower": "fehlgeschlagen",
+    "actionResultFor": "Aktionsergebnis",
+    "actionResultSummary": "Ergebnis von {action} für {country}.",
+    "actionCompletionMessage": "Aktion {action} {status}.",
+    "for": "für",
+    "successChance": "Erfolgschance",
+    "validation": {
+      "missingReligion": "Religion des Spielerlandes ist noch nicht verfügbar.",
+      "religionUpdateUnavailable": "Religionsdaten der Provinz können nicht aktualisiert werden.",
+      "missingIdeology": "Ideologie des Spielerlandes ist noch nicht verfügbar.",
+      "ideologyUpdateUnavailable": "Ideologiedaten der Provinz können nicht aktualisiert werden.",
+      "tensionUnavailable": "Spannungsdaten der Provinz sind nicht verfügbar."
+    },
+    "ideologyResultTitle": "Ergebnis der Ideologieverankerung",
+    "ideologyLabel": "Ideologie",
+    "missionaryLabel": "Missionare",
+    "ideologyResultFor": "Ergebnis der Ideologieverankerung für",
+    "actionFailedProcess": "Provinzaktion konnte nicht verarbeitet werden.",
+    "sameReligion": "Religion bereits identisch",
+    "sameIdeology": "Ideologie bereits identisch",
+    "taxEnforced": "Steuer erhoben",
+    "sameReligionTitle": "Die Religion der Provinz stimmt bereits mit der Religion Ihres Landes überein",
+    "sameIdeologyTitle": "Die Ideologie der Provinz stimmt bereits mit der Ideologie Ihres Landes überein",
+    "taxEnforcedTitle": "In dieser Provinz wird bereits eine Steuer erhoben",
+    "confirmPrefix": "Bestätigen",
+    "targetLabel": "Ziel",
+    "aidTitle": "Hilfe auswählen",
+    "chooseAidItem": "Hilfsgut auswählen",
+    "production": "Produktion",
+    "chooseAidSector": "Wählen Sie einen verfügbaren Hilfssektor für diese Provinz.",
+    "sendAid": "Hilfe senden"
+  },
+  "geopolitics": {
+    "requestHelpTitle": "Hilfeanfrage bestätigen",
+    "requestHelpConfirm": "Anfordern",
+    "requestHelpPromptPrefix": "Möchten Sie {country} um Hilfe bitten?",
+    "requestHelpPromptSuffix": "Die Hilfe kann aus militärischer, wirtschaftlicher oder humanitärer Unterstützung bestehen.",
+    "aidRequestInProgressTitle": "Hilfeanfrage läuft bereits",
+    "aidRequestInProgressMessage": "Eine Hilfeanfrage an {country} wird bereits bearbeitet oder die Hilfe ist unterwegs. Warten Sie, bis die Hilfe eintrifft, bevor Sie erneut bei diesem Land anfragen.",
+    "aidRelationTooLowTitle": "Beziehungen noch nicht gut genug",
+    "aidRelationTooLowMessage": "Die Beziehungen zu {country} liegen derzeit bei {relation}/100. Die Beziehungen müssen mindestens 41 erreichen, um Hilfe anzufordern.",
+    "giveTerritoryTitle": "Gebietsabtretung bestätigen",
+    "recipient": "Empfänger",
+    "noAnnexedTerritories": "Keine annektierten Gebiete",
+    "territoryTransferError": "Gebiet kann nicht abgetreten werden. Stellen Sie sicher, dass es noch unter Ihrer Kontrolle steht.",
+    "give": "Abtreten",
+    "improveRelationTitle": "Diplomatische Beziehungen verbessern",
+    "targetCountry": "Zielland",
+    "giveAidPrefix": "Hilfe leisten",
+    "to": "an",
+    "every10kNeo": "Jeweils",
+    "level": "Stufe",
+    "relationLower": "Beziehung",
+    "yourNeoBudget": "Ihr NEO-Budget",
+    "inputAidNominal": "Hilfsbetrag eingeben (NEO)",
+    "inputAidPlaceholder": "NEO-Betrag eingeben (Vielfaches von 10.000)",
+    "quickPreset": "+{amount}",
+    "max": "Maximum",
+    "relationCalcTitle": "Berechnung der Beziehungsverbesserung",
+    "current": "Aktuell",
+    "afterGiving": "Nach Vergabe",
+    "insufficientNeoBudget": "Ihr NEO-Budget reicht nicht aus",
+    "available": "Verfügbar",
+    "minAidWarning": "Die Mindesthilfe beträgt 10.000 NEO für 1 Beziehungsstufe.",
+    "maxRelationReached": "Die Beziehungsstufe zu diesem Land hat bereits den Höchstwert (100) erreicht.",
+    "improve": "Verbessern",
+    "giveGiftTitle": "Rohstoffgeschenk machen",
+    "recipientCountry": "Empfängerland",
+    "sendCommodityAidPrefix": "Rohstoffhilfe senden an",
+    "every10kValue": "Jeder Gegenwert von",
+    "commodityValue": "Rohstoffwert",
+    "willIncrease": "erhöht um",
+    "relationLevel": "Beziehungsstufe",
+    "availableCommodityStock": "Verfügbarer Rohstoffbestand",
+    "unit": "Einheit",
+    "unitLower": "Einheit(en)",
+    "selectCommodityProduct": "Rohstoffprodukt auswählen",
+    "commodityAmount": "Rohstoffmenge (Einheiten)",
+    "insufficientCommodityStock": "Ihr Rohstoffbestand reicht nicht aus",
+    "giveGift": "Geschenk überreichen",
+    "giveTroopsTitle": "Militärische Truppenhilfe leisten",
+    "ally": "Verbündeter",
+    "militaryPower": "Militärstärke",
+    "you": "Sie",
+    "transferAid": "Hilfe übertragen",
+    "army": "Heer",
+    "navy": "Marine",
+    "airForce": "Luftwaffe",
+    "totalUnitsToSend": "Gesamtzahl der zu sendenden Einheiten",
+    "processing": "Wird verarbeitet...",
+    "resetAll": "Alle zurücksetzen",
+    "stock": "Bestand",
+    "commodityGiftSummary": "Rohstoffhilfe für {country} erhöht die Beziehungen um 1 Stufe pro erreichtem Rohstoffwert von {threshold}.",
+    "estimatedDiplomaticValue": "Geschätzter diplomatischer Wert ({quantity} x {unitValue})",
+    "giftBelowThreshold": "Der aktuelle Rohstoffwert ({value}) erreicht noch nicht den Mindestschwellenwert von {threshold} für +1 Beziehungsstufe.",
+    "globalEffectAllCountries": "Globaler Effekt auf alle Länder:",
+    "relationIncreasePerCountry": "+{levels} Beziehungsstufen für jedes Land",
+    "relationAmountRemainder": "Der Betrag von {amount} NEO ergibt +{levels} Stufen (Rest von {remainder} NEO wird nicht angerechnet).",
+    "improveRelationSummary": "Die Vergabe von {amount} NEO an {country} verbessert die Beziehungen um +1 Stufe.",
+    "transferSuccessToast": "{units} Truppeneinheiten erfolgreich an {country} übertragen. Beziehungen um +{bonus} gestiegen.",
+    "yourStock": "Ihr Bestand",
+    "currentAllyForces": "Aktuelle Streitkräfte des Verbündeten",
+    "remainingAllySlots": "Verbleibende {infrastructure}-Kapazität des Verbündeten",
+    "slotsRemaining": "{count} Plätze verbleibend",
+    "usedCapacity": "Belegt",
+    "decreaseUnits": "{count} Einheiten verringern",
+    "increaseUnits": "{count} Einheiten hinzufügen",
+    "infrastructureFull": "Die {infrastructure}-Kapazität in {country} ist voll. Der Verbündete muss zusätzliche Infrastruktur bauen, um neue Einheiten aufzunehmen.",
+    "relationTiers": {
+      "sangat_buruk": "Sehr schlecht",
+      "buruk": "Schlecht",
+      "netral": "Neutral",
+      "baik": "Gut",
+      "sangat_baik": "Sehr gut"
+    }
+  },
+  "military": {
+    "attackInProgressTitle": "Angriff läuft noch",
+    "attackInProgressPrefix": "Ihr Land führt derzeit eine Militäroperation gegen",
+    "attackInProgressMid": "Sie können keinen zweiten Angriff auf dasselbe Land starten, bevor diese Operation abgeschlossen ist.",
+    "attackInProgressSub": "Warten Sie, bis das Kriegsergebnis feststeht, und wählen Sie eine Aktion zum Beenden der laufenden Operation.",
+    "attackBlockedTitle": "Angriff nicht möglich",
+    "selfAttackPrefix": "Das Ziel",
+    "selfAttackSuffix": "ist Ihr eigenes Land. Ein Land kann keinen Angriff gegen sich selbst starten.",
+    "pactAttackPrefix": "Sie können {country} nicht angreifen, da noch ein Nichtangriffspakt in Kraft ist.",
+    "pactAttackMid": "da dieses Land noch durch einen",
+    "pactAttackSuffix": "mit Ihrem Land gebunden ist.",
+    "pactAttackNote": "Kündigen Sie zuerst den Nichtangriffspakt über das Länderdetail-Menü, bevor Sie einen Angriff starten.",
+    "coupTitle": "Putsch bestätigen",
+    "coupPromptPrefix": "Putsch durchführen in",
+    "coupPromptSuffix": "Dies ist eine Geheimoperation mit hohem Risiko für die Regierungsstabilität.",
+    "coupConfirm": "Durchführen",
+    "coupSuccessChance": "Erfolgschance",
+    "coupFactorBase": "Grundchance",
+    "coupFactorStability": "Instabilität des Ziels",
+    "coupFactorIntel": "Geheimdienst & Forschung",
+    "coupFactorMilitary": "Militär & Verteidigung",
+    "coupFactorIdeology": "Ideologie- & Diplomatie-Faktor",
+    "coupRiskWarning": "* Schlägt der Putsch fehl, verschlechtern sich die diplomatischen Beziehungen drastisch (-30) und das Ziel verschärft seine Spionageabwehr.",
+    "attackMandateActiveTitle": "Angriffsmandat läuft",
+    "attackMandatePrefix": "Sie haben das Militärkommando von",
+    "thisCountry": "dieses Land",
+    "attackMandateSuffix": "angewiesen, eine Militäroperation zu starten. Die Operation läuft derzeit aktiv im Feld.",
+    "estimatedArrival": "Geschätzte Ankunfts- / Abschlusszeit der Operation",
+    "attackMandateNote": "Dieses Land kann kein neues Angriffsmandat erhalten, bis die laufende Militäroperation abgeschlossen oder abgebrochen wird.",
+    "insultTitle": "Beleidigung bestätigen",
+    "insultPromptPrefix": "Öffentlichkeit oder Führung beleidigen von",
+    "insultPromptSuffix": "Beschämende diplomatische Handlungen können die internationalen Beziehungen verschlechtern.",
+    "selectCountry": "Land auswählen",
+    "paymentAmount": "Zahlungsbetrag (NEO)",
+    "targetCity": "Anzugreifende Stadt",
+    "noCityData": "Keine Stadtdaten für dieses Land vorhanden",
+    "paymentChanceNote": "Die Erfolgschance steigt mit der Höhe der Zahlung. Effektives Minimum: 20.000 NEO für spürbare Ergebnisse.",
+    "suggest": "Vorschlagen",
+    "requestAttackPromptPrefix": "Fordern Sie",
+    "requestAttackPromptSuffix": "auf, einen Angriff auf Ihr gewähltes Ziel zu starten. Legen Sie den Betrag fest, den Sie für diese Anfrage zu zahlen bereit sind.",
+    "requestAttackTitle": "Militärangriff anfordern",
+    "militaryDiplomacyTarget": "Militärdiplomatie - Ziel: {country}",
+    "requestAttackPrompt": "Fordern Sie {country} auf, einen Angriff auf Ihr gewähltes Ziel zu starten. Legen Sie den Betrag fest, den Sie für diese Anfrage zu zahlen bereit sind.",
+    "addOneThousand": "1.000 hinzufügen",
+    "insufficientPersonnel": "Verfügbares Personal {available}, aber die Operation erfordert {required} Personal.",
+    "icbmFailureTitle": "ICBM-Start fehlgeschlagen",
+    "icbmLaunchTitle": "ICBM-Raketenangriff gestartet",
+    "icbmCommandCenter": "Strategisches Nuklearkommandozentrum",
+    "icbmFailureMessage": "Der Angriff konnte nicht gestartet werden. Stellen Sie sicher, dass die Daten des angreifenden Landes und des Ziels gültig und unterschiedlich sind.",
+    "icbmLaunchMessage": "Eine Interkontinentalrakete (ICBM) mit Atomsprengkopf wurde erfolgreich auf {country} abgefeuert. Alle 210 Länder verhängen für den Einsatz dieser Massenvernichtungswaffe eine diplomatische Beziehungsstrafe von 5 Punkten."
+  },
+  "building": {
+    "tabs": {
+      "satisfaction": "Volkszufriedenheit",
+      "doctrine": "Doktrin & Offenheit",
+      "electricity": "Stromstatistik",
+      "tax": "Steuern",
+      "prices": "Grundbedarfspreise",
+      "economy": "Wirtschaftspolitik & -system",
+      "subsidy": "Subventionen",
+      "construction": "Aufbau",
+      "ariaLabel": "Länderdetail-Kategorien"
+    },
+    "countryFallback": "Land",
+    "subtabs": {
+      "militaryFacilities": "Einrichtungen & Militär",
+      "foodProduction": "Nahrungsmittelproduktion",
+      "housing": "Wohnen"
+    },
+    "hargaBarang": {
+      "title": "Grundbedarfspreise & Erschwinglichkeit für das Volk",
+      "desc": "Überwachung des Preisindex für Grundbedürfnisse der Bevölkerung auf dem Binnenmarkt",
+      "foodSubsidyActive": "Nahrungsmittelsubvention aktiv (+5 Punkte)",
+      "average": "Durchschnitt:",
+      "avgMarketPrice": "Durchschnittlicher Marktpreis",
+      "basedOnCommodities": "Basierend auf {count} Grundnahrungsmitteln",
+      "affordabilityStatus": "Erschwinglichkeitsstatus",
+      "consumerPurchasingPower": "Kaufkraft der Verbraucher",
+      "priceSatisfactionIndex": "Preiszufriedenheitsindex",
+      "statusVeryAffordable": "Sehr erschwinglich",
+      "statusModerate": "Moderat / Ausreichend",
+      "statusHighInflation": "Hohe Inflation",
+      "statusCheap": "Günstig",
+      "statusFair": "Angemessen",
+      "statusExpensive": "Hoch",
+      "statusLabel": "Status:",
+      "commodities": {
+        "harga_beras": "Reis",
+        "harga_daging_sapi": "Rindfleisch",
+        "harga_ayam": "Hähnchenfleisch",
+        "harga_minyak_goreng": "Speiseöl",
+        "harga_gula": "Kristallzucker",
+        "harga_telur": "Hühnereier",
+        "harga_listrik": "Stromtarif",
+        "harga_air": "Trinkwassertarif"
+      }
+    },
+    "subsidi": {
+      "title": "Staatliche Subventionspolitik",
+      "desc": "Soziale Abfederung, Preisintervention bei Grundgütern, Energie und Bürgerhilfe",
+      "totalBudgetBurden": "Gesamte Belastung des Staatshaushalts:",
+      "activePrograms": "Aktive Programme",
+      "open": "Offen",
+      "subsidiesActive": "{count} aktive Subventionsprogramme schützen die Kaufkraft",
+      "dailyBudgetCost": "Tägliche Kassenbelastung",
+      "dailyBudgetExpense": "Ausgaben des Staatshaushalts pro Tag",
+      "publicSatisfactionBonus": "Volkszufriedenheitsbonus",
+      "positiveImpact": "Positive Auswirkung auf die öffentliche Zustimmung",
+      "searchPlaceholder": "Subventionsprogramm suchen...",
+      "all": "Alle",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "costAllocation": "Kostenzuweisung:",
+      "perDay": "NEO/Tag",
+      "points": "Punkte"
+    },
+    "sistemEkonomi": {
+      "title": "Wirtschaftssystem & Politikspektrum",
+      "desc": "Gleichgewicht zwischen staatlicher Intervention, freiem Markt und Strukturpolitik",
+      "spectrumPosition": "Spektrumsposition:",
+      "categoryCentralized": "Zentralisiert",
+      "categoryFreeMarket": "Freier Markt",
+      "categoryMixed": "Gemischt",
+      "labelCommand": "Planwirtschaft",
+      "labelMixed": "Gemischt",
+      "labelFreeMarket": "Freier Markt",
+      "economicGrowth": "Wirtschaftswachstum",
+      "inflation": "Inflation",
+      "workerSatisfaction": "Arbeiterzufriedenheit",
+      "investorSatisfaction": "Investorenzufriedenheit",
+      "structuralPoliciesTitle": "Wirtschaftliche Strukturpolitik (7 Maßnahmen)",
+      "nationalizationTitle": "Kontrollgrad & Verstaatlichung strategischer Sektoren",
+      "stateShare": "Staat: {percent}%"
+    },
+    "pajak": {
+      "title": "Struktur der fiskalischen Steuerpolitik",
+      "desc": "Einnahmesätze des Staatshaushalts aus 5 inländischen Steuerinstrumenten",
+      "totalRevenue": "Gesamteinnahmen:",
+      "perDaySuffix": "NEO / Tag",
+      "avgTaxRate": "Durchschnittlicher Steuersatz",
+      "fiscalBurden5Sectors": "Kombinierte Steuerlast aus 5 Sektoren",
+      "estDailyCash": "Geschätzte Tageseinnahmen",
+      "nationalBudgetIncome": "Einnahmen des Staatshaushalts",
+      "taxSatisfactionIndex": "Steuerzufriedenheitsindex",
+      "rateRangeLimit": "Tarifbereichsgrenze: {min}% - {max}% (Standard {base}%)",
+      "estimatedRevenue": "Geschätzte Einnahmen:",
+      "taxes": {
+        "income_tax": "Einkommensteuer (ESt)",
+        "corporate_tax": "Körperschafts- / Unternehmenssteuer",
+        "vat": "Mehrwertsteuer (MwSt.)",
+        "cigarette_tax": "Tabak- & Luxussteuer",
+        "environment_tax": "CO2- & Umweltsteuer"
+      }
+    },
+    "doktrin": {
+      "badge": "Staatsdoktrin & Offenheit",
+      "regimes": {
+        "autarki": {
+          "label": "Total isolierter Staat (Autarkie)",
+          "badge": "Autoritäre Autarkie",
+          "desc": "Der Staat bricht Kontakte zur Außenwelt ab und kontrolliert Presse, Religion, Demonstrationen, Internet und Handel streng."
+        },
+        "proteksionis": {
+          "label": "Protektionistischer & eingeschränkter Staat",
+          "badge": "Eingeschränkt Protektionistisch",
+          "desc": "Die Regierung begrenzt Einwanderungsströme, filtert öffentliche Medien und verschärft Genehmigungen für Demonstrationen und Organisationen."
+        },
+        "moderat": {
+          "label": "Moderater & gemischter Staat",
+          "badge": "Moderat Gemischt",
+          "desc": "Hält ein Gleichgewicht zwischen bürgerlichen Freiheiten, öffentlicher Rechtsordnung und wirtschaftlicher Offenheit in den internationalen Beziehungen."
+        },
+        "terbuka": {
+          "label": "Offener & demokratischer Staat",
+          "badge": "Offen Demokratisch",
+          "desc": "Presse- und Religionsfreiheit sind garantiert, Grenzen offen, das Internet frei und die Regierungstransparenz hoch."
+        },
+        "globalis": {
+          "label": "Globalistischer & vollständig offener Staat",
+          "badge": "Vollständig Freier Globalist",
+          "desc": "Vollständige Garantie der Pressefreiheit, offene Grenzen, uneingeschränkt freies Internet und umfassende globale Marktintegration."
+        }
+      },
+      "indexTitle": "Offenheitsindex",
+      "categories": {
+        "all": "Alle Indikatoren (9)",
+        "civil": "Bürgerrechte & Menschenrechte (4)",
+        "media": "Medien & Information (2)",
+        "global": "Grenzen & Geopolitik (3)"
+      },
+      "categoryTags": {
+        "civil": "Bürger- & Menschenrechte",
+        "media": "Medien & Digitales",
+        "global": "Geopolitik & Grenzen"
+      },
+      "regulationStatus": "Regulierungsstatus",
+      "statusOpenFree": "Offen & Frei",
+      "statusModerate": "Moderat Ausgewogen",
+      "statusRestricted": "Regulatorisch Eingeschränkt",
+      "indicators": {
+        "speechScore": {
+          "name": "Meinungs- & Ausdrucksfreiheit",
+          "desc": "Umfang des gesetzlichen Schutzes für Kritik, freie Rede und öffentliche Meinungsäußerung",
+          "lowLabel": "Strenge Zensur (Autoritär)",
+          "highLabel": "Völlig Frei (Demokratisch)"
+        },
+        "religionScore": {
+          "name": "Religiöse Toleranz & Glaubensfreiheit",
+          "desc": "Garantie der Religionsausübung sowie Gleichberechtigung religiöser Minderheiten und Weltanschauungen",
+          "lowLabel": "Vorgeschriebene Staatsreligion",
+          "highLabel": "Pluralismus & Offener Säkularismus"
+        },
+        "demoScore": {
+          "name": "Demonstrations- & Vereinigungsrecht",
+          "desc": "Erlaubnis zu friedlichen Kundgebungen sowie Gründung von Gewerkschaften und zivilgesellschaftlichen Organisationen",
+          "lowLabel": "Vollständig Verboten",
+          "highLabel": "Verfassungsrechtlich Geschützt"
+        },
+        "transparencyScore": {
+          "name": "Öffentliche Transparenz & Rechenschaftspflicht",
+          "desc": "Offenlegung von Staatshaushalten, öffentlichen Politikdokumenten und Vermögensprüfungen von Amtsträgern",
+          "lowLabel": "Absolutes Staatsgeheimnis",
+          "highLabel": "Offene Regierungsdaten"
+        },
+        "mediaScore": {
+          "name": "Presse- & Rundfunkfreiheit",
+          "desc": "Unabhängigkeit von Journalisten, Fernsehsendern und Printmedien ohne einseitige Zensur",
+          "lowLabel": "Staatliches Medienmonopol",
+          "highLabel": "Freie Unabhängige Presse"
+        },
+        "internetScore": {
+          "name": "Internet- & digitale Offenheit",
+          "desc": "Zugang zum Internet ohne willkürliche Sperren sowie Freiheit digitaler Plattformen",
+          "lowLabel": "Geschlossenes Intranet (Firewall)",
+          "highLabel": "Neutrales & Offenes Internet"
+        },
+        "borderScore": {
+          "name": "Einwanderungs- & Grenzpolitik",
+          "desc": "Einfache Einreise für ausländische Staatsbürger, internationale Touristen und Vergabe von Besuchervisa",
+          "lowLabel": "Streng Geschlossene Grenzen",
+          "highLabel": "Globale Visafreiheit"
+        },
+        "tradeScore": {
+          "name": "Offenheit im Außenhandel",
+          "desc": "Niedrige Einfuhrzölle, einfacher Produktexport sowie attraktives Investitionsklima für globale Unternehmen",
+          "lowLabel": "Autarker Protektionismus",
+          "highLabel": "Multilateraler Freier Markt"
+        },
+        "diplomacyScore": {
+          "name": "Diplomatie & Internationale Zusammenarbeit",
+          "desc": "Aktive Teilnahme an internationalen Organisationen, Friedenspakten und globalen Verträgen",
+          "lowLabel": "Eigenständiger Isolationismus",
+          "highLabel": "Aktive Globale Integration"
+        }
+      }
+    },
+    "hunian": {
+      "badge": "Wohnungsbau & Siedlungsinfrastruktur",
+      "title": "Nationale Wohnraumversorgung",
+      "desc": "Überwachung der Verfügbarkeit von Sozialwohnungen, Hochhaus-Apartments und Villenvierteln zur Deckung des Wohnbedarfs der gesamten Bevölkerung.",
+      "housingCapacity": "Aufnahmekapazität",
+      "people": "Einwohner",
+      "unit": "Einheiten",
+      "perUnit": "Einw./Einheit",
+      "surplus": "Überschuss +{count} Einwohner",
+      "deficit": "Defizit {count} Einwohner",
+      "searchPlaceholder": "Wohntyp suchen...",
+      "all": "Alle Wohnformen",
+      "portion": "{percent}% Anteil",
+      "buildingCount": "Gebäudeanzahl",
+      "capacityPerUnit": "Kapazität / Einheit",
+      "totalCapacity": "Gesamtkapazität",
+      "availabilityStatus": "Verfügbarkeitsstatus",
+      "statusActive": "Aktiv verfügbar",
+      "statusUnbuilt": "Noch nicht gebaut",
+      "items": {
+        "rumah_subsidi": {
+          "label": "Sozialer Wohnungsbau",
+          "categoryLabel": "Erschwingliches Wohnen",
+          "desc": "Geförderte Einfamilienhäuser für einkommensschwache Bevölkerungsgruppen",
+          "detailDesc": "Vom Staat mit Preisanreizen und Zinssubventionen bereitgestellt, damit jede Familie angemessenen Wohnraum erhält."
+        },
+        "apartemen": {
+          "label": "Hochhaus-Apartments",
+          "categoryLabel": "Vertikales Wohnen",
+          "desc": "In dichte Stadträume integrierte Hochhaus-Wohnkomplexe",
+          "detailDesc": "Bau mehrstöckiger Apartmenttürme zur Maximierung der städtischen Flächeneffizienz und Unterbringung großer Bevölkerungsgruppen."
+        },
+        "mansion": {
+          "label": "Villen & Luxusresidenzen",
+          "categoryLabel": "Premium-Wohnen",
+          "desc": "Exklusive Wohnviertel für die obere Mittel- und Oberschicht",
+          "detailDesc": "Großzügige Grundstücke mit privaten Gärten und exklusiven Einrichtungen für das gehobene Wirtschaftssegment."
+        }
+      }
+    },
+    "kelistrikan": {
+      "title": "Statistik des nationalen Stromnetzes",
+      "desc": "Gleichgewicht zwischen Stromerzeugungskapazität und Verbrauchsbelastung der nationalen Sektoren",
+      "production": "Erzeugung:",
+      "load": "Last:",
+      "totalSupply": "Gesamte Kraftwerksversorgung",
+      "plantVarietyCount": "Aus {count} Energiekraftwerkstypen",
+      "estimatedConsumption": "Geschätzter Verbrauch",
+      "viewDetails": "Details anzeigen",
+      "estimatedConsumptionDescription": "Gesamtlast aus Zivil-, Industrie-, Wohn- und Militärsektor",
+      "satisfactionTitle": "Volkszufriedenheitsindex (Stromsektor)",
+      "satisfactionDesc": "Verfügbarkeit der Stromversorgung für öffentliche Einrichtungen, Wohngebiete und nationale Industrien",
+      "activeUnits": "{count} Aktive Einheiten",
+      "operatingAtCapacity": "Kraftwerke arbeiten entsprechend der installierten Leistung",
+      "totalNationalLoad": "Gesamte Verbrauchslast",
+      "servedPopulation": "Versorgte Bevölkerung: ~{population} Mio. Einwohner",
+      "electricityBalance": "Stromleistungsbilanz",
+      "surplusCapacity": "Sicherer Leistungsüberschuss",
+      "deficitRisk": "Defizit / Stromausfallrisiko",
+      "surplusNote": "Stromreserven decken den Bedarf ab",
+      "deficitNote": "Der Bedarf übersteigt die Erzeugungskapazität der Kraftwerke",
+      "electricitySatisfaction": "Stromzufriedenheit",
+      "publicAccessLevel": "Zuverlässigkeit der Stromversorgung und öffentlicher Zugang",
+      "consumptionBreakdown": "Aufschlüsselung der Verbrauchslast nach nationalen Sektoren",
+      "sectorHousing": "Wohn- / Siedlungssektor",
+      "sectorHousingDesc": "Sozialwohnungen, Apartments, Villen",
+      "sectorPublic": "Öffentliche Plätze & Dienste",
+      "sectorPublicDesc": "Schulen, Krankenhäuser, Büros, Unterhaltung",
+      "sectorProduction": "Fabriken & Produktionszentren",
+      "sectorProductionDesc": "Fertigungswerke, Bergwerke, Verarbeitung",
+      "sectorMilitary": "Militärinfrastruktur & Stützpunkte",
+      "sectorMilitaryDesc": "Kasernen, Hangars, Marine- & Luftwaffenbasen",
+      "detailLoadAnalysis": "Detaillierte Verbrauchslastanalyse",
+      "activePowerPlants": "Aktive Kraftwerke ({count} Anlagen)",
+      "unitProductionLabel": "{prod} MW / Einheit",
+      "unitsActiveCount": "{count} Aktive Einheiten",
+      "fuelShortageWarning": "Brennstoffmangel"
+    },
+    "spektrumKepuasan": {
+      "title": "Spektrum der Volkszufriedenheit",
+      "desc": "Indikator für die allgemeine öffentliche Zustimmung und Zufriedenheit in allen lebenswichtigen nationalen Sektoren",
+      "socialStatus": "Sozialer Status:",
+      "statusVeryStable": "Sehr stabil",
+      "statusStable": "Ziemlich stabil",
+      "statusCritical": "Kritisch / Unruhen",
+      "publicApproval": "Allgemeine Volkszustimmung",
+      "publicApprovalDesc": "Aggregierte öffentliche Stimmung zur Regierungsführung und staatlichen Versorgung",
+      "stable": "Stabil",
+      "highestSector": "Höchster Sektor",
+      "lowestSector": "Verbesserungsbedarf",
+      "mainSectors": "Hauptsektoren",
+      "spectrumLegend": "Zufriedenheitsspektrum:",
+      "severity": {
+        "critical": "Kritisch",
+        "high": "Hoch",
+        "medium": "Mittel"
+      },
+      "alertReasons": {
+        "taxBurden": "Steuerbelastung ist für Bürger und Unternehmen zu hoch (Wert {score}%).",
+        "foodPrice": "Preise für Grundbedarfsgüter sind unerschwinglich (Wert {score}%).",
+        "foodScore": "Wert der Nahrungsmittelproduktion gesunken (Wert {score}%).",
+        "electricityScore": "Kraftwerksleistung deckt Verbrauchslast nicht (Wert {score}%).",
+        "housingCapacity": "Wohnraumkapazität reicht nicht für die gesamte Bevölkerung (Wert {score}%).",
+        "publicFacilities": "Öffentliche Einrichtungen decken den Bedarf der Bevölkerung noch nicht (Wert {score}%).",
+        "opennessIndex": "Doktrin- und Offenheitsindex ist niedrig (Wert {score}%).",
+        "economicPolicy": "Wirtschaftspolitik entspricht nach Präferenz des Volkes keinem Gleichgewicht (Wert {score}%).",
+        "subsidyAllocation": "Subventionszuweisung zum Schutz der Bevölkerung unzureichend (Wert {score}%).",
+        "powerProductionVsDemand": "Erzeugung {production} MW gegenüber Verbrauch {consumption} MW ({ratio}%, Sicherheitsgrenze {threshold}%).",
+        "fuelShortage": "Kraftwerksbrennstoff-Defizit: {materials}",
+        "foodResourceMismatch": "Produktion stimmt nicht mit Ressourcen-Flag überein: {items}",
+        "foodBelowSafetyThreshold": "Nahrung unter Sicherheitsgrenze {threshold}%: {items}",
+        "constructionMaterialShortage": "Mangel an Material {materials} für den Bau von {building}.",
+        "subsidyBudgetDeficit": "Staatshaushalt im Defizit ({budget}), Gesamtkosten der Subventionen zu hoch ({subsidyCost} Mrd./Tag)",
+        "legacy": "Dieses Warnungsdetail stammt aus alten Daten und hat noch keinen Übersetzungstext."
+      },
+      "grades": {
+        "veryPoor": "Sehr schlecht",
+        "poor": "Schlecht",
+        "neutral": "Neutral",
+        "good": "Gut",
+        "veryGood": "Sehr gut"
+      },
+      "sectors": {
+        "pajak": {
+          "name": "STEUERN",
+          "desc": "Tragbarkeit der steuerlichen Belastung für Bürger und Wirtschaftsakteure"
+        },
+        "harga": {
+          "name": "GRUNDBEDARFSPREISE",
+          "desc": "Stabilität und Erschwinglichkeit von 8 Grundnahrungsmitteln des täglichen Bedarfs"
+        },
+        "pangan": {
+          "name": "NAHRUNGSMITTELPRODUKTION",
+          "desc": "Ausreichende Erträge aus Landwirtschaft, Viehzucht, Fischerei und Verarbeitung"
+        },
+        "listrik": {
+          "name": "STROMERZEUGUNG",
+          "desc": "Zuverlässigkeit der Kraftwerksleistung gegenüber Spitzenverbrauchslasten"
+        },
+        "hunian": {
+          "name": "WOHNUNGSVERSORGUNG",
+          "desc": "Verfügbarkeit von Sozialwohnungen, Apartments und Wohnraum für alle Bürger"
+        },
+        "layananPublik": {
+          "name": "ÖFFENTLICHE DIENSTE & EINRICHTUNGEN",
+          "desc": "Zugang zu Bildungs-, Gesundheits-, Justizeinrichtungen und öffentlicher Erholung"
+        },
+        "keterbukaan": {
+          "name": "DOKTRIN & OFFENHEIT",
+          "desc": "Meinungsfreiheit, Pressefreiheit, religiöse Toleranz und Regierungstransparenz"
+        },
+        "sistem_ekonomi": {
+          "name": "WIRTSCHAFTSPOLITIK & -SYSTEM",
+          "desc": "Gleichgewicht zwischen Regulierung freier Märkte, Arbeitnehmerschutz und Investitionen"
+        },
+        "subsidi": {
+          "name": "SUBVENTIONSZUWEISUNG & -POLITIK",
+          "desc": "Abdeckung von sozialer Sicherung, Nahrungsmittelhilfe, Energietarifen und Sicherheitsnetzen"
+        }
+      }
+    },
+    "produksiPangan": {
+      "badge": "Integrierter Nationaler Nahrungsmittelsektor",
+      "title": "Nahrungsmittelproduktionskapazität",
+      "desc": "Überwachung von Agrarerträgen, Viehzuchtzentren, Hochsee- und Aquakulturfischerei sowie der nationalen Lebensmittelverarbeitungsindustrie.",
+      "totalCapacity": "Installierte Gesamtkapazität",
+      "unitFacility": "Einheiten / Anlagen",
+      "facilitiesActive": "Aktiv betriebene Anlagen",
+      "allSubsectors": "Alle Teilsektoren ({count})",
+      "searchPlaceholder": "Lebensmittelrohstoff suchen...",
+      "activeFacilitiesCount": "{count} Aktive Anlagen",
+      "totalProductionUnits": "Insgesamt {count} Einheiten von Nahrungsmittelproduktionsanlagen",
+      "statusActive": "Aktiv",
+      "statusUnbuilt": "Noch nicht gebaut",
+      "unit": "Einheiten",
+      "unitSuffixes": {
+        "livestock": "Betriebe",
+        "field": "Felder",
+        "farm": "Plantagen",
+        "fleet": "Flotten",
+        "pond": "Teiche",
+        "factory": "Fabriken"
+      },
+      "subcategories": {
+        "peternakan": {
+          "title": "Viehzucht",
+          "desc": "Nationale Zuchtzentren für Wiederkäuer und Geflügel"
+        },
+        "agrikultur": {
+          "title": "Landwirtschaft",
+          "desc": "Anbauflächen für Grundnahrungsmittel, Zweitfrüchte und Plantagen"
+        },
+        "perikanan": {
+          "title": "Fischerei",
+          "desc": "Zuchtzentren für Meeres- und Süßwasseraquakultur"
+        },
+        "olahan_pangan": {
+          "title": "Verarbeitete Lebensmittel",
+          "desc": "Fabriken zur Verarbeitung von Rohstoffen zu verzehrfertigen Grundnahrungsmitteln"
+        }
+      }
+    },
+    "pembangunanSipilMiliter": {
+      "tabCivil": "Zivile Einrichtungen",
+      "categoryTitle": "Sektorkategorie",
+      "tabMilitary": "Militär & Infrastruktur",
+      "searchPlaceholder": "Bauobjekt suchen...",
+      "civilianCategories": "Zivile Kategorien",
+      "activeFleetUnits": "Aktive Flotteneinheiten ({count} Einheitstypen)",
+      "militaryInfraBases": "Militärinfrastruktur & Stützpunkte ({count} Anlagen)",
+      "basesSuffix": "Stützpunkte",
+      "underConstruction": "Im Bau · Fertigstellung {date}",
+      "underConstructionDays": "· {days} Tage",
+      "inProduction": "In Fertigung · Fertigstellung {date}",
+      "inProductionCount": "+{count} in Fertigung",
+      "inConstructionCount": "+{count} im Bau",
+      "infantryCapacity": "Truppen / Kapazität",
+      "infantryUnitLabel": "Truppen / Kapazität",
+      "unit": "Einheiten",
+      "catalog": {
+        "civilCategories": {
+          "kelistrikan_infra": {
+            "title": "Elektrizität (Kraftwerke)",
+            "description": "Infrastruktur des nationalen Stromerzeugungsnetzes"
+          },
+          "mineral_energi": {
+            "title": "Minerale & Energie",
+            "description": "Bergwerke, Bohrungen und Gewinnung kritischer Energieminerale"
+          },
+          "manufaktur": {
+            "title": "Fertigung",
+            "description": "Eisenschmelzen, Halbleiter-, Maschinen- und Grundstofffabriken"
+          },
+          "peternakan": {
+            "title": "Viehzucht",
+            "description": "Nationale Zuchtzentren für Wiederkäuer und Geflügel"
+          },
+          "agrikultur": {
+            "title": "Landwirtschaft",
+            "description": "Nahrungsmittel-, Gartenbau- und Plantagenkulturen"
+          },
+          "perikanan": {
+            "title": "Fischerei",
+            "description": "Zucht- und Fangzentren für Meeres- & Süßwasserressourcen"
+          },
+          "olahan_pangan": {
+            "title": "Verarbeitete Lebensmittel",
+            "description": "Fabriken zur Verarbeitung von Lebensmittelrohstoffen zu verzehrfertigen Gütern"
+          },
+          "infrastruktur": {
+            "title": "Infrastruktur",
+            "description": "Öffentliche Verkehrsnetze sowie Land-, See- und Luftlogistik (8 Einrichtungstypen)"
+          },
+          "pendidikan": {
+            "title": "Bildung",
+            "description": "Abgestufte Bildungseinrichtungen und Innovationsforschungszentren (10 Einrichtungstypen)"
+          },
+          "kesehatan": {
+            "title": "Gesundheit",
+            "description": "Medizinische Versorgungszentren und gesundheitliche Diagnostikanlagen (3 Einrichtungstypen)"
+          },
+          "penegakan_hukum": {
+            "title": "Strafverfolgung",
+            "description": "Justizsystem, Polizei und Rechtsschutz (5 Einrichtungstypen)"
+          },
+          "olahraga_hiburan": {
+            "title": "Sport & Unterhaltung",
+            "description": "Sportarenen, Freizeitzentren sowie Kunst- und Kultureinrichtungen (10 Einrichtungstypen)"
+          },
+          "komersial": {
+            "title": "Gewerbe",
+            "description": "Integrierte Einzelhandelszentren und Gastgewerbe (3 Einrichtungstypen)"
+          },
+          "perumahan": {
+            "title": "Wohnungsbau",
+            "description": "Wohngebiete, Hochhaus-Apartments und Luxuswohnanlagen"
+          }
+        },
+        "civilItems": {
+          "pembangkit_listrik_tenaga_nuklir": {
+            "label": "Kernkraftwerk (KKW)",
+            "unitSuffix": "Einheiten"
+          },
+          "pembangkit_listrik_tenaga_air": {
+            "label": "Wasserkraftwerk (WKW)",
+            "unitSuffix": "Einheiten"
+          },
+          "pembangkit_listrik_tenaga_surya": {
+            "label": "Solarkraftwerk (SKW)",
+            "unitSuffix": "Einheiten"
+          },
+          "pembangkit_listrik_tenaga_uap": {
+            "label": "Dampfkraftwerk (DKW)",
+            "unitSuffix": "Einheiten"
+          },
+          "pembangkit_listrik_tenaga_gas": {
+            "label": "Gaskraftwerk (GKW)",
+            "unitSuffix": "Einheiten"
+          },
+          "pembangkit_listrik_tenaga_angin": {
+            "label": "Windkraftwerk (Windpark)",
+            "unitSuffix": "Einheiten"
+          },
+          "pembangkit_listrik_tenaga_panas_bumi": {
+            "label": "Geothermiekraftwerk",
+            "unitSuffix": "Einheiten"
+          },
+          "pembangkit_listrik_tenaga_hidrogen": {
+            "label": "Wasserstoffkraftwerk",
+            "unitSuffix": "Einheiten"
+          },
+          "pembangkit_listrik_tenaga_gelombang_laut": {
+            "label": "Wellenkraftwerk",
+            "unitSuffix": "Einheiten"
+          },
+          "pembangkit_listrik_tenaga_fusi_nuklir": {
+            "label": "Kernfusionskraftwerk",
+            "unitSuffix": "Einheiten"
+          },
+          "emas": {
+            "label": "Goldmine",
+            "unitSuffix": "Einheiten"
+          },
+          "uranium": {
+            "label": "Uranmine",
+            "unitSuffix": "Einheiten"
+          },
+          "batu_bara": {
+            "label": "Kohlebergwerk",
+            "unitSuffix": "Einheiten"
+          },
+          "minyak_bumi": {
+            "label": "Erdölraffinerie",
+            "unitSuffix": "Einheiten"
+          },
+          "gas_alam": {
+            "label": "Erdgasraffinerie",
+            "unitSuffix": "Einheiten"
+          },
+          "garam": {
+            "label": "Salzbergwerk",
+            "unitSuffix": "Einheiten"
+          },
+          "litium": {
+            "label": "Lithiummine",
+            "unitSuffix": "Einheiten"
+          },
+          "logam_tanah_jarang": {
+            "label": "Seltene Erden",
+            "unitSuffix": "Einheiten"
+          },
+          "bijih_besi": {
+            "label": "Eisenerzmine",
+            "unitSuffix": "Einheiten"
+          },
+          "pabrik_semikonduktor": {
+            "label": "Halbleiterfabrik",
+            "unitSuffix": "Einheiten"
+          },
+          "pabrik_mesin": {
+            "label": "Maschinenfabrik",
+            "unitSuffix": "Einheiten"
+          },
+          "pabrik_besi": {
+            "label": "Stahl- / Eisenwerk",
+            "unitSuffix": "Einheiten"
+          },
+          "semen_beton": {
+            "label": "Zement- & Betonwerk",
+            "unitSuffix": "Einheiten"
+          },
+          "kayu": {
+            "label": "Holzindustrie",
+            "unitSuffix": "Einheiten"
+          },
+          "ayam_unggas": {
+            "label": "Geflügelfarm",
+            "unitSuffix": "Einheiten"
+          },
+          "sapi_perah": {
+            "label": "Milchviehbetrieb",
+            "unitSuffix": "Einheiten"
+          },
+          "sapi_potong": {
+            "label": "Rindermastbetrieb",
+            "unitSuffix": "Einheiten"
+          },
+          "domba_kambing": {
+            "label": "Schaf- & Ziegenzucht",
+            "unitSuffix": "Einheiten"
+          },
+          "padi": {
+            "label": "Reisfeld",
+            "unitSuffix": "Einheiten"
+          },
+          "gandum": {
+            "label": "Weizenfeld",
+            "unitSuffix": "Einheiten"
+          },
+          "jagung": {
+            "label": "Maisfeld",
+            "unitSuffix": "Einheiten"
+          },
+          "sayur": {
+            "label": "Gemüsefarm",
+            "unitSuffix": "Einheiten"
+          },
+          "umbi": {
+            "label": "Knollenfruchtfarm",
+            "unitSuffix": "Einheiten"
+          },
+          "kedelai": {
+            "label": "Sojabohnenfeld",
+            "unitSuffix": "Einheiten"
+          },
+          "kelapa_sawit": {
+            "label": "Ölpalmplantage",
+            "unitSuffix": "Einheiten"
+          },
+          "kopi": {
+            "label": "Kaffeeplantage",
+            "unitSuffix": "Einheiten"
+          },
+          "teh": {
+            "label": "Teeplantage",
+            "unitSuffix": "Einheiten"
+          },
+          "kakao": {
+            "label": "Kakaoplantage",
+            "unitSuffix": "Einheiten"
+          },
+          "tebu": {
+            "label": "Zuckerrohrplantage",
+            "unitSuffix": "Einheiten"
+          },
+          "karet": {
+            "label": "Kautschukplantage",
+            "unitSuffix": "Einheiten"
+          },
+          "ikan": {
+            "label": "Hochseefischerei",
+            "unitSuffix": "Einheiten"
+          },
+          "udang": {
+            "label": "Garnelenzucht",
+            "unitSuffix": "Einheiten"
+          },
+          "mutiara": {
+            "label": "Perlenzucht",
+            "unitSuffix": "Einheiten"
+          },
+          "beras": {
+            "label": "Reisverarbeitungsfabrik",
+            "unitSuffix": "Einheiten"
+          },
+          "gula": {
+            "label": "Zuckerfabrik",
+            "unitSuffix": "Einheiten"
+          },
+          "roti": {
+            "label": "Bäckereifabrik",
+            "unitSuffix": "Einheiten"
+          },
+          "mie_instan": {
+            "label": "Instantnudelfabrik",
+            "unitSuffix": "Einheiten"
+          },
+          "minyak_goreng": {
+            "label": "Speiseölfabrik",
+            "unitSuffix": "Einheiten"
+          },
+          "susu": {
+            "label": "Molkereibetrieb",
+            "unitSuffix": "Einheiten"
+          },
+          "pengolahan_daging": {
+            "label": "Fleischverarbeitungsfabrik",
+            "unitSuffix": "Einheiten"
+          },
+          "air_mineral": {
+            "label": "Mineralwasserfabrik",
+            "unitSuffix": "Einheiten"
+          },
+          "jalur_sepeda": {
+            "label": "Radweg",
+            "unitSuffix": "Anlagen"
+          },
+          "jalan_raya": {
+            "label": "Nationalstraße",
+            "unitSuffix": "Anlagen"
+          },
+          "terminal_bus": {
+            "label": "Busbahnhof",
+            "unitSuffix": "Anlagen"
+          },
+          "stasiun_kereta_api": {
+            "label": "Bahnhof",
+            "unitSuffix": "Anlagen"
+          },
+          "kereta_bawah_tanah": {
+            "label": "U-Bahn (MRT)",
+            "unitSuffix": "Anlagen"
+          },
+          "pelabuhan": {
+            "label": "Internationaler Hafen",
+            "unitSuffix": "Anlagen"
+          },
+          "bandara": {
+            "label": "Internationaler Flughafen",
+            "unitSuffix": "Anlagen"
+          },
+          "helipad": {
+            "label": "Taktischer Hubschrauberlandeplatz",
+            "unitSuffix": "Anlagen"
+          },
+          "prasekolah": {
+            "label": "Vorschule / Kindergarten",
+            "unitSuffix": "Gebäude"
+          },
+          "dasar": {
+            "label": "Grundschule",
+            "unitSuffix": "Gebäude"
+          },
+          "menengah": {
+            "label": "Mittelschule",
+            "unitSuffix": "Gebäude"
+          },
+          "lanjutan": {
+            "label": "Gymnasium / Oberschule",
+            "unitSuffix": "Gebäude"
+          },
+          "universitas": {
+            "label": "Universität",
+            "unitSuffix": "Campus"
+          },
+          "lembaga_pendidikan": {
+            "label": "Berufsbildungseinrichtung",
+            "unitSuffix": "Gebäude"
+          },
+          "laboratorium": {
+            "label": "Wissenschaftslabor",
+            "unitSuffix": "Anlagen"
+          },
+          "observatorium": {
+            "label": "Astronomisches Observatorium",
+            "unitSuffix": "Anlagen"
+          },
+          "pusat_penelitian": {
+            "label": "Nationales Forschungszentrum",
+            "unitSuffix": "Anlagen"
+          },
+          "pusat_pengembangan": {
+            "label": "Forschungs- & Entwicklungszentrum",
+            "unitSuffix": "Anlagen"
+          },
+          "rumah_sakit_besar": {
+            "label": "Großkrankenhaus (Zentral)",
+            "unitSuffix": "Gebäude"
+          },
+          "rumah_sakit_kecil": {
+            "label": "Regionalkrankenhaus / Klinik",
+            "unitSuffix": "Gebäude"
+          },
+          "pusat_diagnostik": {
+            "label": "Medizinisches Diagnostikzentrum",
+            "unitSuffix": "Anlagen"
+          },
+          "pusat_bantuan_hukum": {
+            "label": "Rechtshilfezentrum",
+            "unitSuffix": "Büros"
+          },
+          "pengadilan": {
+            "label": "Gerichtsgebäude",
+            "unitSuffix": "Büros"
+          },
+          "kejaksaan": {
+            "label": "Staatsanwaltschaftsgebäude",
+            "unitSuffix": "Büros"
+          },
+          "pos_polisi": {
+            "label": "Polizeiposten & -revier",
+            "unitSuffix": "Posten"
+          },
+          "akademi_polisi": {
+            "label": "Polizeiakademie",
+            "unitSuffix": "Campus"
+          },
+          "kolam_renang": {
+            "label": "Schwimmzentrum",
+            "unitSuffix": "Komplexe"
+          },
+          "sirkuit_balap": {
+            "label": "Internationale Rennstrecke",
+            "unitSuffix": "Rennstrecken"
+          },
+          "stadion": {
+            "label": "Sportstadion",
+            "unitSuffix": "Stadien"
+          },
+          "stadion_internasional": {
+            "label": "Internationales Stadion",
+            "unitSuffix": "Stadien"
+          },
+          "gym": {
+            "label": "Fitnesszentrum / Fitnessstudio",
+            "unitSuffix": "Zentren"
+          },
+          "golf": {
+            "label": "Exklusiver Golfplatz",
+            "unitSuffix": "Plätze"
+          },
+          "esports": {
+            "label": "Esports-Arena",
+            "unitSuffix": "Arenen"
+          },
+          "gokart": {
+            "label": "Kartbahn",
+            "unitSuffix": "Arenen"
+          },
+          "bioskop": {
+            "label": "Modernes Kino",
+            "unitSuffix": "Gebäude"
+          },
+          "teater": {
+            "label": "Theater- & Kunstgebäude",
+            "unitSuffix": "Gebäude"
+          },
+          "mall": {
+            "label": "Einkaufszentrum (Mall)",
+            "unitSuffix": "Einkaufszentren"
+          },
+          "hotel": {
+            "label": "Kommerzielles Hotel & Resort",
+            "unitSuffix": "Hotels"
+          },
+          "pusat_grosir_tekstil": {
+            "label": "Textilgroßhandelszentrum",
+            "unitSuffix": "Komplexe"
+          },
+          "rumah_subsidi": {
+            "label": "Sozialer Wohnungsbau",
+            "unitSuffix": "Einheiten",
+            "defaultUnit": "Kapazität 5 Einwohner/Einheit"
+          },
+          "apartemen": {
+            "label": "Hochhaus-Apartments",
+            "unitSuffix": "Gebäude",
+            "defaultUnit": "Kapazität 6.000 Einwohner/Turm"
+          },
+          "mansion": {
+            "label": "Luxus-Villenviertel",
+            "unitSuffix": "Einheiten",
+            "defaultUnit": "Kapazität 10 Einwohner/Villa"
+          }
+        },
+        "militaryUnits": {
+          "barak": {
+            "label": "Infanterietruppen",
+            "unitLabel": "Truppen / Kapazität"
+          },
+          "tank_tempur_utama": {
+            "label": "Kampfpanzer",
+            "unitLabel": "Einheiten"
+          },
+          "apc_ifv": {
+            "label": "Gepanzerter Mannschaftstransporter und Schützenpanzer",
+            "unitLabel": "Einheiten"
+          },
+          "artileri_berat": {
+            "label": "Schwere Artillerie",
+            "unitLabel": "Einheiten"
+          },
+          "sistem_peluncur_roket": {
+            "label": "Raketenwerfersystem",
+            "unitLabel": "Einheiten"
+          },
+          "pertahanan_udara_mobile": {
+            "label": "Mobile Luftverteidigung",
+            "unitLabel": "Einheiten"
+          },
+          "kendaraan_taktis": {
+            "label": "Taktisches Fahrzeug",
+            "unitLabel": "Einheiten"
+          },
+          "kapal_induk": {
+            "label": "Flugzeugträger",
+            "unitLabel": "Einheiten"
+          },
+          "kapal_induk_nuklir": {
+            "label": "Atomflugzeugträger",
+            "unitLabel": "Einheiten"
+          },
+          "kapal_destroyer": {
+            "label": "Zerstörer",
+            "unitLabel": "Einheiten"
+          },
+          "kapal_korvet": {
+            "label": "Korvette",
+            "unitLabel": "Einheiten"
+          },
+          "kapal_selam_nuklir": {
+            "label": "Atom-U-Boot",
+            "unitLabel": "Einheiten"
+          },
+          "kapal_selam_regular": {
+            "label": "Konventionelles U-Boot",
+            "unitLabel": "Einheiten"
+          },
+          "kapal_ranjau": {
+            "label": "Minenleger / Minensuchboot",
+            "unitLabel": "Einheiten"
+          },
+          "kapal_logistik": {
+            "label": "Logistikschiff",
+            "unitLabel": "Einheiten"
+          },
+          "jet_tempur_siluman": {
+            "label": "Tarnkappen-Kampfjet",
+            "unitLabel": "Einheiten"
+          },
+          "jet_tempur_interceptor": {
+            "label": "Abfangjäger",
+            "unitLabel": "Einheiten"
+          },
+          "pesawat_pengebom": {
+            "label": "Bomber",
+            "unitLabel": "Einheiten"
+          },
+          "helikopter_serang": {
+            "label": "Kampfhubschrauber",
+            "unitLabel": "Einheiten"
+          },
+          "pesawat_pengintai": {
+            "label": "Aufklärungsflugzeug",
+            "unitLabel": "Einheiten"
+          },
+          "drone_intai_uav": {
+            "label": "Aufklärungsdrohne",
+            "unitLabel": "Einheiten"
+          },
+          "drone_kamikaze": {
+            "label": "Kamikaze-Drohne",
+            "unitLabel": "Einheiten"
+          },
+          "pesawat_angkut": {
+            "label": "Transportflugzeug",
+            "unitLabel": "Einheiten"
+          }
+        },
+        "militaryInfrastructures": {
+          "barak": {
+            "label": "Militärkaserne",
+            "supportedUnitsLabel": "Infanterietruppen"
+          },
+          "gudang_senjata": {
+            "label": "Waffenarsenal",
+            "supportedUnitsLabel": "Waffeneinheiten"
+          },
+          "hangar_tank": {
+            "label": "Panzerhangar",
+            "supportedUnitsLabel": "Gepanzerte Kampffahrzeuge"
+          },
+          "pangkalan_udara": {
+            "label": "Luftwaffenstützpunkt",
+            "supportedUnitsLabel": "Luftflotteneinheiten"
+          },
+          "pangkalan_laut": {
+            "label": "Marinestützpunkt",
+            "supportedUnitsLabel": "Kriegsschiffeinheiten"
+          }
+        }
+      }
+    }
+  }
+}

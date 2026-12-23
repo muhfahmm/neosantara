@@ -1,0 +1,50 @@
+{
+  "title": "Satisfaction publique",
+  "infoButton": "Informations sur l'amélioration de la satisfaction publique",
+  "civilSatisfaction": "Satisfaction civile :",
+  "statisticsTab": "Statistiques",
+  "increaseTab": "Augmenter la satisfaction",
+  "events": {
+    "concert": "Concert",
+    "festival": "Festival",
+    "carnival": "Carnaval",
+    "davisCup": "Coupe Davis",
+    "rugbyWorldCup": "Coupe du monde de rugby",
+    "olympics": "Jeux olympiques",
+    "fifaWorldCup": "Coupe du monde de la FIFA",
+    "f1Race": "Course de F1"
+  },
+  "finished": "Terminé : {date}",
+  "satisfactionBonus": "+{value}% Satisfaction",
+  "sportsBonus": "+Bonus du ministère des Sports ({value}%)",
+  "duration": "Durée : {days} jours",
+  "ongoing": "En cours",
+  "chooseEvent": "Choisir un événement",
+  "feedback": {
+    "success": "Le président a lancé le programme {title} ! Le budget diminue de -{cost} NEO. L'événement dure {duration} jours et se terminera en augmentant la satisfaction le {endDate}."
+  },
+  "info": {
+    "title": "Informations sur l'amélioration de la satisfaction publique",
+    "statisticsTitle": "Onglet Statistiques",
+    "statisticsDescription": "Affiche un tableau de bord complet de l'état actuel de la satisfaction publique. Contient des graphiques historiques, les facteurs influençant la satisfaction (économie, sécurité, services publics) ainsi que des projections de tendance pour les jours à venir.",
+    "statisticsUse": "Idéal pour : une analyse approfondie avant de prendre des décisions stratégiques.",
+    "increaseTitle": "Onglet Augmenter la satisfaction",
+    "increaseDescription": "Affiche la liste des événements et programmes publics que le président peut lancer pour augmenter la satisfaction de la population. Chaque événement possède son propre coût, sa durée et son gain de satisfaction.",
+    "eventCompletion": "L'événement se déroule selon sa durée ; l'augmentation de la satisfaction s'applique une fois l'événement terminé.",
+    "singleEvent": "Un seul événement peut être actif à la fois.",
+    "diplomacyBonus": "Le bonus de recherche Diplomatie événementielle peut amplifier considérablement les effets des événements.",
+    "tip": "Astuce : consultez d'abord l'onglet Statistiques pour évaluer l'état actuel de la satisfaction, puis choisissez l'événement le plus adapté dans l'onglet Augmenter la satisfaction.",
+    "understood": "Compris"
+  },
+  "insufficientFunds": {
+    "title": "Fonds insuffisants",
+    "closeLabel": "Fermer la fenêtre de fonds insuffisants",
+    "failed": "{action} a échoué !",
+    "description": "Le trésor public ne dispose pas de fonds suffisants pour exécuter cette action.",
+    "required": "Fonds requis :",
+    "available": "Fonds disponibles :",
+    "shortage": "Fonds manquants :",
+    "takeLoan": "Contracter un emprunt",
+    "sponsor": "Sponsoriser {title}"
+  }
+}

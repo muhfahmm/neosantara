@@ -1,0 +1,180 @@
+{
+  "title": "Dasar & Sistem Ekonomi",
+  "infoButton": "Maklumat dasar dan sistem ekonomi",
+  "ariaLabel": "Bahagian dasar dan sistem ekonomi",
+  "monthUnit": "bulan",
+  "yearUnit": "tahun",
+  "tabs": {
+    "spectrum": "Spektrum Sistem",
+    "policies": "Kad Dasar",
+    "ownership": "Pemilikan Pengeluaran"
+  },
+  "satisfaction": "Indeks Kepuasan Rakyat (Dasar Ekonomi)",
+  "info": {
+    "title": "Maklumat Dasar & Sistem Ekonomi",
+    "description": "Laraskan spektrum sistem ekonomi, pilih dasar sektoral, dan sesuaikan pemilikan atau tahap nasionalisasi sektor pengeluaran. Perubahan dasar membentuk hala tuju ekonomi serta bahagian keuntungan negara."
+  },
+  "spectrum": {
+    "populationImpact": "Kesan populasi",
+    "policyScore": "Skor Dasar: {score}/100",
+    "category": "Kategori: {category}",
+    "centralizedScale": "0% TERPUSAT (KOMANDO)",
+    "freeMarketScale": "100% PASARAN BEBAS",
+    "netPopulationImpact": "Kesan Bersih Populasi",
+    "gdpGrowthBonus": "Bonus Pertumbuhan KDNK",
+    "categories": {
+      "centralized": "Terpusat",
+      "mixed": "Campuran",
+      "freeMarket": "Pasaran Bebas"
+    },
+    "presets": {
+      "command": "Komando Mutlak",
+      "socialism": "Sosialisme",
+      "mixed": "Campuran",
+      "regulatedMarket": "Pasaran Terkawal",
+      "laissezFaire": "Laissez-Faire"
+    },
+    "systems": {
+      "command": {
+        "title": "Ekonomi Komando (Ekonomi Terancang)",
+        "description": "Kerajaan memegang kawalan mutlak ke atas penetapan harga, kuota pengeluaran, dan pengagihan sumber. Syarikat milik negara mendominasi seluruh sektor ekonomi."
+      },
+      "marketSocialism": {
+        "title": "Sosialisme Pasaran",
+        "description": "Sektor penting dikuasai oleh negara dengan kawal selia ketat, manakala perusahaan kecil dan sederhana dibenarkan beroperasi dengan had pulangan yang ditetapkan."
+      },
+      "mixed": {
+        "title": "Ekonomi Campuran",
+        "description": "Keseimbangan ideal antara peranan kawal selia kerajaan dengan kebebasan mekanisme pasaran swasta. Negara menguruskan perkhidmatan awam asas."
+      },
+      "regulatedMarket": {
+        "title": "Pasaran Bebas Terkawal",
+        "description": "Pasaran swasta menjadi pemacu utama pertumbuhan ekonomi. Kerajaan menumpukan kepada pengawasan persaingan perniagaan dan kestabilan makro."
+      },
+      "laissezFaire": {
+        "title": "Laissez-Faire / Kapitalisme Bebas",
+        "description": "Penyahkawalseliaan penuh dan kebebasan pasaran tanpa had. Persaingan perniagaan berjalan mengikut hukum penawaran dan permintaan."
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "Kawalan Harga Asas",
+      "optionA": {
+        "label": "Harga Siling / Had Harga Kerajaan",
+        "effect": "Kestabilan harga terpelihara, tetapi risiko kekurangan stok barangan meningkat."
+      },
+      "optionB": {
+        "label": "Mekanisme Pasaran Tulen",
+        "effect": "Stok barangan melimpah, tetapi terdedah kepada lonjakan inflasi mendadak."
+      }
+    },
+    "strategic_ownership": {
+      "name": "Pemilikan Industri Strategik",
+      "optionA": {
+        "label": "Monopoli Syarikat Negara / Nasionalisasi",
+        "effect": "Hasil perbendaharaan negara meningkat, tetapi kecekapan operasi lebih rendah."
+      },
+      "optionB": {
+        "label": "Penswastaan & Pelabur Swasta",
+        "effect": "Inovasi dan kecekapan meningkat pesat, tetapi royalti negara lebih kecil."
+      }
+    },
+    "trade_policy": {
+      "name": "Kawal Selia Perdagangan Luar Negara",
+      "optionA": {
+        "label": "Dasar Perlindungan Ketat",
+        "effect": "Industri dalam negara dilindungi, tetapi pilihan pengguna terhad."
+      },
+      "optionB": {
+        "label": "Perdagangan Bebas",
+        "effect": "Eksport-import meningkat pesat, tetapi persaingan industri tempatan lebih sengit."
+      }
+    },
+    "labor_regulation": {
+      "name": "Dasar Tenaga Kerja & Gaji Minimum",
+      "optionA": {
+        "label": "Gaji Minimum Tinggi & Perlindungan Ketat",
+        "effect": "Kebajikan pekerja meningkat, tetapi daya tarikan pelaburan asing menurun."
+      },
+      "optionB": {
+        "label": "Fleksibiliti Kerja & Kontrak Bebas",
+        "effect": "Penyerapan tenaga kerja tinggi, tetapi potensi ketidaksamaan sosial meningkat."
+      }
+    },
+    "land_property_rights": {
+      "name": "Hak Pemilikan Tanah & Harta",
+      "optionA": {
+        "label": "Pemilikan Negara & Hak Guna Komunal",
+        "effect": "Tanah dan perumahan dikuasai negara; masyarakat memperoleh hak guna komunal."
+      },
+      "optionB": {
+        "label": "Hak Milik Persendirian Mutlak",
+        "effect": "Jual beli tanah dan harta berlangsung secara bebas."
+      }
+    },
+    "labor_unions_rights": {
+      "name": "Hak Kesatuan vs Hak Pengurusan",
+      "optionA": {
+        "label": "Kesatuan Negara & Majlis Pekerja",
+        "effect": "Kesatuan menjadi badan negara; pengurusan kilang melibatkan majlis pekerja kolektif."
+      },
+      "optionB": {
+        "label": "Kebebasan Pasaran Tenaga Kerja",
+        "effect": "Pengurusan swasta menerajui operasi; mogok kerja boleh dihadkan demi kelancaran rantai bekalan."
+      }
+    },
+    "monetary_banking": {
+      "name": "Dasar Monetari & Perbankan",
+      "optionA": {
+        "label": "Bank Pusat Tunggal & Kawalan Pertukaran Asing",
+        "effect": "Bank dikuasai negara; pertukaran asing dikawal dan aliran keluar modal ke luar negara dihadkan."
+      },
+      "optionB": {
+        "label": "Perbankan Swasta & Aliran Modal Bebas",
+        "effect": "Perbankan berdaya saing; aliran masuk dan keluar modal tanpa halangan."
+      }
+    }
+  },
+  "ownership": {
+    "level": "Tahap",
+    "stateShare": "Bahagian negara: {percent}%",
+    "calculatingElectricity": "Mengira anggaran lebihan tenaga elektrik...",
+    "electricityEstimate": "Anggaran bahagian negara daripada lebihan: {surplus} MW × {price} NEO × {percent}% = {amount} NEO. Anggaran ini belum dimasukkan ke Belanjawan Negara kerana tenaga elektrik belum mempunyai transaksi jual beli.",
+    "errors": {
+      "noMetadata": "Metadata loji jana kuasa tidak tersedia; anggaran lebihan belum dapat dikira.",
+      "loadFailed": "Gagal memuatkan metadata loji jana kuasa."
+    },
+    "sectors": {
+      "electricity": "Tenaga Elektrik",
+      "mineralsEnergy": "Mineral & Tenaga",
+      "manufacturing": "Pembuatan",
+      "livestock": "Penternakan",
+      "agriculture": "Pertanian",
+      "fisheries": "Perikanan",
+      "foodProcessing": "Makanan Terproses"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "Pasaran Bebas",
+        "description": "Sektor diuruskan oleh pihak swasta; negara menerima cukai dan royalti asas."
+      },
+      "strictRegulation": {
+        "name": "Kawal Selia Ketat",
+        "description": "Negara mengawal harga dan kuota, manakala pihak swasta masih dominan."
+      },
+      "mixed": {
+        "name": "Ekonomi Campuran",
+        "description": "Negara memegang saham majoriti dan mengawasi pengendali swasta."
+      },
+      "stateDominance": {
+        "name": "Dominasi Negara",
+        "description": "Negara menguasai hampir seluruh aset produktif."
+      },
+      "fullNationalization": {
+        "name": "Nasionalisasi Penuh",
+        "description": "Seluruh aset produktif diuruskan oleh negara."
+      }
+    }
+  }
+}

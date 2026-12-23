@@ -1,0 +1,240 @@
+{
+  "title": "Cửa Hàng Trò Chơi",
+  "coins": "Vật phẩm NEO (Xu)",
+  "gems": "Vật phẩm GEMS",
+  "premium": "Danh mục Mở rộng",
+  "buy": "Mua",
+  "insufficientFunds": "Số dư không đủ",
+  "discounts": "Ưu đãi Có hạn",
+  "inDevelopment": "Đang phát triển",
+  "neoBalance": "Ngân khố Quốc gia",
+  "gemBalance": "Tiền tệ Cao cấp",
+  "gemUnit": "Đá quý",
+  "badges": {
+    "popular": "Phổ biến",
+    "bestValue": "Giá trị nhất"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "Quỹ Chiến Thuật",
+    "coin_pkg_2": "Trợ Cấp Dự Án",
+    "coin_pkg_3": "Ngân Sách Phát Triển",
+    "coin_pkg_4": "Quỹ Dự Trữ Quốc Gia",
+    "coin_pkg_5": "Trái Phiếu Chính Phủ",
+    "coin_pkg_6": "Ngân Hàng Trung Ương Khẩn Cấp"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "Túi Đá Quý",
+    "gem_pkg_2": "Chồng Đá Quý",
+    "gem_pkg_3": "Hộp Đá Quý",
+    "gem_pkg_4": "Rương Báu Đá Quý",
+    "gem_pkg_5": "Kho Đá Quý",
+    "gem_pkg_6": "Két Sắt Quốc Gia"
+  },
+  "premiumItems": {
+    "title": "Vật phẩm Cao cấp",
+    "description": "Mở khóa gói độc quyền & tính năng đặc biệt"
+  },
+  "discountItems": {
+    "title": "Vật phẩm Giảm giá",
+    "description": "Ưu đãi giới hạn & mức giá đặc biệt"
+  },
+  "adItems": {
+    "title": "Quảng cáo Có thưởng",
+    "description": "Xem quảng cáo để nhận thưởng NEO hoặc Đá quý miễn phí"
+  },
+  "ui": {
+    "accountWallet": "Ví Tài khoản",
+    "stateTreasury": "Ngân khố Quốc gia",
+    "buyNow": "Mua Ngay",
+    "oneTimePayment": "Thanh toán Một lần",
+    "alreadyOwned": "Đã sở hữu",
+    "activeBadge": "ĐANG BẬT",
+    "pbbSectionTitle": "Đặc quyền LHQ & Ngoại giao",
+    "eventRemovalSectionTitle": "Loại bỏ Sự kiện Ngẫu nhiên",
+    "otherSectionTitle": "Tính năng Khác",
+    "packagesCount": "{count} Gói",
+    "flashSaleActive": "Ưu đãi Chớp nhoáng Hàng ngày Đang diễn ra",
+    "autoDiscountSchedule": "Lịch Giảm giá Tự động (WIB)"
+  },
+  "promos": {
+    "matchingDate": "Ưu đãi Ngày Đôi {day}.{month}",
+    "megaSale": "Siêu Giảm Giá Ngày Đôi {day}.{month}",
+    "payday": "Ưu đãi Ngày Lương Hàng Tháng",
+    "nextMatchingDate": "Ngày Đôi {month}.{month} (Giảm {percent}%)",
+    "discount": "GIẢM {percent}%",
+    "activeLine": "{label} đang diễn ra!",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "Ưu đãi Tiếp theo: {label}",
+    "extra": "TẶNG THÊM {badge}",
+    "flashSale": "GIẢM GIÁ CHỚP NHOÁNG"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "Không thể sao chép vào bộ nhớ tạm.",
+      "checkoutFailed": "Không thể tạo giao dịch thanh toán.",
+      "loginRequired": "Vui lòng đăng nhập Google trước để thực hiện nạp tiền."
+    },
+    "playStoreMessage": "Giao dịch mua trên ứng dụng Google Play sử dụng hệ thống thanh toán Google Play Billing.",
+    "backToShop": "Quay lại Cửa hàng",
+    "confirmTopUp": "XÁC NHẬN NẠP TIỀN",
+    "successTitle": "Thanh toán Thành công!",
+    "expiredTitle": "Thanh toán Đã hết hạn",
+    "failedTitle": "Thanh toán Thất bại / Đã hủy",
+    "successMessage": "Số dư {amount} {unit} đã được cộng vào ví tài khoản của bạn.",
+    "failedMessage": "Giao dịch chưa hoàn tất. Bạn có thể tạo đơn thanh toán mới bất cứ lúc nào.",
+    "createNewOrder": "Tạo Đơn Hàng Mới",
+    "back": "Quay lại",
+    "timeRemaining": "Thời gian còn lại {countdown}",
+    "scanQris": "Quét Mã QRIS",
+    "qrisAlt": "Mã QRIS Thanh toán",
+    "qrPreviewUnavailable": "Chưa tải được bản xem trước QR. Nhấn nút Mở QR bên dưới.",
+    "copied": "Đã sao chép",
+    "copyQr": "Sao chép QR",
+    "openOrSaveQr": "Mở / Lưu QR",
+    "virtualAccount": "Tài khoản Ảo {bank}",
+    "copy": "Sao chép",
+    "transferInstructions": "Chuyển khoản chính xác số tiền {amount} qua Ngân hàng Di động hoặc ATM {bank}.",
+    "ewalletQrAlt": "Mã QR ví điện tử",
+    "openPaymentApp": "Mở Ứng dụng {app}",
+    "totalUnits": "Tổng {amount} {unit}",
+    "totalPayment": "Tổng Thanh toán",
+    "orderId": "Mã Đơn hàng",
+    "copyOrderId": "Sao chép Mã Đơn hàng",
+    "paymentInstructionsTitle": "Hướng dẫn thanh toán:",
+    "paymentInstructionSteps": {
+      "amount": "Hoàn tất thanh toán theo đúng số tiền nêu trên.",
+      "confirmation": "Số dư sẽ tự động cộng vào sau khi Midtrans xác nhận.",
+      "checkStatus": "Nhấn {action} nếu bạn đã thanh toán."
+    },
+    "checkPaymentStatus": "Kiểm tra Trạng thái Thanh toán",
+    "checkingStatus": "Đang kiểm tra Trạng thái...",
+    "statusAutoRefresh": "Trạng thái tự động cập nhật sau mỗi {seconds} giây",
+    "chooseAnotherPackage": "Chọn Gói Khác",
+    "step": "Bước {current} / {total}",
+    "bonusAmount": "+{amount} Thưởng",
+    "total": "Tổng cộng",
+    "choosePaymentMethod": "Chọn Phương thức Thanh toán",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "Mọi Ví điện tử & Ngân hàng Di động"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "Thanh toán qua ứng dụng GoPay"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "Thanh toán qua ShopeePay"
+      },
+      "bankTransfer": {
+        "label": "Tài khoản Ảo",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "Chọn Ngân hàng Tài khoản Ảo",
+    "processingPayment": "Đang xử lý Thanh toán...",
+    "payNow": "Thanh toán Ngay • {amount}",
+    "secureProcessing": "Xử lý an toàn qua Midtrans Core API"
+  },
+  "walletClaim": {
+    "invalidAmount": "Vui lòng nhập số lượng NEO hợp lệ.",
+    "exceedsBalance": "Số lượng vượt quá số dư NEO trong Ví Tài khoản.",
+    "success": "Đã rút thành công {amount} NEO vào Ngân khố Quốc gia. Đừng quên lưu phiên chơi của bạn.",
+    "failed": "Không thể rút NEO.",
+    "cancel": "Hủy",
+    "open": "Rút về Ngân khố Quốc gia",
+    "warning": "Cảnh báo: Số NEO được rút sẽ chuyển vào Ngân khố Quốc gia của phiên chơi này và sẽ bị mất nếu bạn bắt đầu Trò chơi Mới mà chưa lưu phiên.",
+    "amountPlaceholder": "Số lượng NEO",
+    "all": "Tất cả",
+    "processing": "Đang rút...",
+    "confirm": "Xác nhận Rút"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "Nắm Giữ Ghế Thường Trực HĐBA LHQ",
+      "subtitle": "Quyền Phủ Quyết & Ghế Vĩnh Viễn",
+      "description": "Đưa quốc gia của bạn trở thành Thành viên Thường trực Hội đồng Bảo an Liên Hợp Quốc ngay lập tức cùng quyền phủ quyết đối với các nghị quyết chiến lược.",
+      "badge": "ĐỘC QUYỀN"
+    },
+    "un_vote_boost_50": {
+      "title": "+50% Phiếu Bầu Bổ Sung Tại LHQ",
+      "subtitle": "Tầm Ảnh Hưởng Đại Hội Đồng",
+      "description": "Tăng vĩnh viễn +50% tổng trọng số phiếu bầu của quốc gia bạn tại Đại hội đồng Liên Hợp Quốc.",
+      "badge": "PHỔ BIẾN"
+    },
+    "disable_event_disaster": {
+      "title": "Xóa Sự Kiện Thiên Tai",
+      "subtitle": "Bảo Vệ Địa Lý Toàn Diện",
+      "description": "Loại bỏ hoàn toàn mọi sự kiện thiên tai ngẫu nhiên (động đất, lũ lụt, bão, núi lửa phun trào) tại quốc gia của bạn.",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "Xóa Sự Kiện Đại Dịch & Dịch Bệnh",
+      "subtitle": "Miễn Dịch Y Tế Quốc Gia",
+      "description": "Vô hiệu hóa hoàn toàn cơ chế kích hoạt các đợt bùng phát dịch bệnh địa phương và đại dịch toàn cầu đối với dân số của bạn.",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "Xóa Sự Kiện Nổi Loạn",
+      "subtitle": "Ổn Định Nội Bộ Tuyệt Đối",
+      "description": "Loại bỏ nguy cơ xảy ra các sự kiện ly khai và nổi loạn vũ trang trên toàn lãnh thổ quốc gia của bạn.",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "Mở Khóa Nút Tốc Độ 3x",
+      "subtitle": "Tăng Tốc Mô Phỏng Tối Đa",
+      "description": "Mở khóa tùy chọn tốc độ mô phỏng 3x trên bộ điều khiển thời gian lịch để tiến độ xây dựng và ngoại giao diễn ra nhanh hơn nhiều.",
+      "badge": "ĐỀ XUẤT"
+    },
+    "fast_construction_50": {
+      "title": "Tăng Tốc Xây Dựng Toàn Diện",
+      "subtitle": "Công Trình, Sản Xuất & Quân Sự Nhanh Gấp 2 Lần",
+      "description": "Rút ngắn một nửa thời gian xây dựng toàn bộ công trình công cộng, cơ sở sản xuất cũng như hạ tầng & đơn vị quân sự nhanh gấp 2 lần (-50% thời lượng).",
+      "badge": "YÊU THÍCH"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "ƯU ĐÃI ĐẶC BIỆT CÓ HẠN",
+      "confirmTitle": "XÁC NHẬN ƯU ĐÃI ĐẶC BIỆT",
+      "gemsBadge": "Ưu đãi Đặc biệt Đá quý",
+      "neoBadge": "Ưu đãi Đặc biệt Xu NEO",
+      "description": "Ưu đãi độc quyền này chỉ thỉnh thoảng xuất hiện khi bạn tiếp tục phiên chơi.",
+      "later": "Để Sau",
+      "accept": "Nhận Ưu Đãi"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "Ưu đãi Đặc biệt 10.000 Đá quý", "subtitle": "Gói Siêu Tốc Độc quyền Tải Trò chơi", "saveBadge": "TIẾT KIỆM 33%"},
+    "offer_gem_15k": {"title": "Ưu đãi Đặc biệt 15.000 Đá quý", "subtitle": "Gói Chiến Lược Độc quyền Tải Trò chơi", "saveBadge": "TIẾT KIỆM 35%"},
+    "offer_gem_20k": {"title": "Ưu đãi Đặc biệt 20.000 Đá quý", "subtitle": "Gói Đế Vương Độc quyền Tải Trò chơi", "saveBadge": "TIẾT KIỆM 37%"},
+    "offer_neo_50m": {"title": "Ưu đãi Đặc biệt 50 Triệu NEO", "subtitle": "Bơm Quỹ Khẩn Cấp Ngân Khố Quốc Gia", "saveBadge": "TIẾT KIỆM 38%"},
+    "offer_neo_75m": {"title": "Ưu đãi Đặc biệt 75 Triệu NEO", "subtitle": "Mở Rộng Kinh Tế & Hạ Tầng Quy Mô Lớn", "saveBadge": "TIẾT KIỆM 39%"},
+    "offer_neo_100m": {"title": "Ưu đãi Đặc biệt 100 Triệu NEO", "subtitle": "Dự Trữ Ngoại Hối Siêu Cường Quốc Gia", "saveBadge": "TIẾT KIỆM 42%"}
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "Ưu đãi Chớp nhoáng 250.000 NEO",
+      "subtitle": "Gói Tiết Kiệm Ngân Khố Quốc Gia",
+      "saveBadge": "TIẾT KIỆM 46%"
+    },
+    "discount_neo_mega": {
+      "title": "Ưu đãi Chớp nhoáng 1.500.000 NEO",
+      "subtitle": "Gói Mở Rộng Kinh Tế Nhanh",
+      "saveBadge": "TIẾT KIỆM 50%"
+    },
+    "discount_gem_starter": {
+      "title": "Ưu đãi Chớp nhoáng 500 Đá quý",
+      "subtitle": "Gói Đá Quý Phổ Biến Giảm Giá",
+      "saveBadge": "TIẾT KIỆM 48%"
+    },
+    "discount_gem_mega": {
+      "title": "Ưu đãi Chớp nhoáng 3.000 Đá quý",
+      "subtitle": "Gói Đá Quý Đế Vương Giảm Nửa Giá",
+      "saveBadge": "TIẾT KIỆM 50%"
+    },
+    "bannerDefault": "Ưu đãi Chớp nhoáng Hàng ngày Đang diễn ra — Giảm giá Đặc biệt Có hạn",
+    "scheduleLine": "Lịch Giảm giá Tự động (WIB): Ngày Đôi 1.1 – 10.10 (20%) • Siêu Giảm Giá 11.11 & 12.12 (30%) • Ưu đãi Ngày Lương 25–28 (10%)"
+  }
+}

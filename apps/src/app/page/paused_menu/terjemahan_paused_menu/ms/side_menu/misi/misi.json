@@ -1,0 +1,813 @@
+{
+  "title": "Misi Presiden",
+  "mainMissions": "Misi Aktif",
+  "claimReward": "Tuntut Hadiah",
+  "completed": "Selesai",
+  "dailyMissions": "Misi Harian",
+  "progress": "Kemajuan",
+  "noActiveMissions": "Tiada misi aktif buat masa ini.",
+  "expTotal": "Jumlah Pengalaman",
+  "xpUnit": "XP",
+  "suggestedReward": "Hadiah cadangan",
+  "start": "Mula",
+  "previousRewards": "Hadiah Misi Terdahulu",
+  "unclaimed": "belum dituntut",
+  "instructions": {
+    "kepuasan_target": "Tingkatkan indeks kepuasan rakyat sehingga mencapai sekurang-kurangnya 80% melalui penganjuran acara atau dasar awam.",
+    "event": "Buka menu Kepuasan Rakyat kemudian pilih dan anjurkan acara \"{title}\" untuk menggembirakan warga.",
+    "kesejahteraan": "Buka menu Populasi & Kesejahteraan kemudian lancarkan program \"{title}\" untuk meningkatkan taraf hidup rakyat.",
+    "pinjam_negara": "Buka menu Kewangan & Hutang kemudian buat permohonan pinjaman modal dua hala daripada negara rakan.",
+    "pinjam_bank": "Buka menu Kewangan & Hutang kemudian mohon pinjaman dana kecemasan daripada Bank Antarabangsa.",
+    "hutang_lunas": "Buka menu Kewangan & Hutang kemudian bayar dan langsaikan ansuran pinjaman negara yang sedang berjalan.",
+    "pajak": "Buka menu Cukai Negara kemudian laraskan pelarasan kadar cukai negara mengikut arahan.",
+    "ekonomi_default": "Buka menu Ekonomi & Belanjawan Negara kemudian laksanakan langkah dasar \"{title}\".",
+    "plt_target": "Buka menu Pengeluaran Elektrik kemudian bina sekurang-kurangnya {target} unit stesen janakuasa {title}.",
+    "sda_target": "Buka menu Pengeluaran Sumber Asli kemudian bina sekurang-kurangnya {target} unit kemudahan {title}.",
+    "pabrik_target": "Buka menu Industri & Pembuatan kemudian dirikan sekurang-kurangnya {target} unit {title}.",
+    "peternakan_target": "Buka sektor Penternakan kemudian bangunkan sekurang-kurangnya {target} unit kemudahan {title}.",
+    "agrikultur_target": "Buka sektor Pertanian kemudian bina sekurang-kurangnya {target} unit {title}.",
+    "perikanan_target": "Buka sektor Perikanan kemudian bangunkan sekurang-kurangnya {target} unit kemudahan {title}.",
+    "pangan_target": "Buka menu Pengeluaran Makanan kemudian dirikan sekurang-kurangnya {target} unit {title}.",
+    "plt": "Buka menu Pengeluaran Elektrik kemudian bina unit stesen janakuasa {title}.",
+    "produksi_default": "Buka menu Pengeluaran Negara kemudian bina kemudahan {title}.",
+    "infra": "Buka menu Kemudahan Awam kemudian bina dan sediakan {targetText}infrastruktur pengangkutan {title}.",
+    "hukum": "Buka menu Penguatkuasaan Undang-Undang & Keselamatan kemudian dirikan {targetText}kemudahan {title} demi ketenteraman.",
+    "sport": "Buka menu Sukan & Hiburan kemudian bina {targetText}kemudahan rekreasi {title} untuk masyarakat.",
+    "komersial": "Buka sektor Komersial Awam kemudian bangunkan {targetText}pusat perniagaan {title}.",
+    "layanan_default": "Buka menu Tempat Awam kemudian bina {targetText}kemudahan {title}.",
+    "hunian": "Buka menu Perumahan & Penempatan kemudian bina sekurang-kurangnya {target} unit projek perumahan {title}.",
+    "penelitian": "Buka menu Makmal Penyelidikan & Teknologi kemudian bangunkan projek inovasi {title}.",
+    "pertahanan": "Buka menu Pertahanan & Tentera kemudian laksanakan tindakan strategik {title}.",
+    "geopolitik": "Buka menu Diplomasi & Kedutaan kemudian jalinkan kerjasama dua hala berupa {title}.",
+    "pbb": "Buka forum Sidang PBB kemudian kemukakan atau sertai pengundian bagi agenda \"{title}\".",
+    "organisasi_pbb": "Buka menu Hubungan Antarabangsa kemudian jalinkan kerjasama atau keahlian dengan badan {title}.",
+    "organisasi_regional": "Buka menu Pertubuhan Serantau kemudian aktifkan hubungan diplomasi atau kerjasama dengan blok {title}.",
+    "ideologi": "Buka menu Nilai & Ideologi Negara kemudian ambil tindakan pengukuhan atau pembaharuan falsafah kenegaraan.",
+    "agama": "Buka menu Kehidupan Beragama kemudian uruskan keharmonian dan dasar kepercayaan negara.",
+    "sosial_default": "Buka menu Sosial Budaya kemudian laksanakan dasar {title}.",
+    "kementerian": "Buka menu Jemaah Menteri & Kementerian kemudian lakukan pelantikan atau peningkatan kapasiti pada {title}.",
+    "krisis": "Buka panel Tindak Balas Kecemasan kemudian salurkan tindakan pengendalian krisis \"{title}\".",
+    "populasi": "Buka penunjuk Kependudukan kemudian cipta program dasar untuk {title}.",
+    "default": "Lakukan tindakan \"{title}\" melalui menu berkaitan untuk menyelesaikan misi ini.",
+    "unitMin": "sekurang-kurangnya {target} unit"
+  },
+  "missions": {
+    "aliansi_pertahanan": {
+      "title": "Bentuk Pakatan Pertahanan Tentera"
+    },
+    "angka_kelahiran": {
+      "title": "Tingkatkan Kadar Kelahiran Negara"
+    },
+    "bangun_barak": {
+      "title": "Berek Tentera"
+    },
+    "bangun_gudang_senjata": {
+      "title": "Gudang Senjata"
+    },
+    "bangun_hangar_tank": {
+      "title": "Hangar Kereta Kebal"
+    },
+    "bangun_kedubes": {
+      "title": "Bina Kedutaan Besar Dua Hala"
+    },
+    "bangun_pangkalan_laut": {
+      "title": "Pangkalan Tentera Laut"
+    },
+    "bangun_pangkalan_udara": {
+      "title": "Pangkalan Tentera Udara"
+    },
+    "bangun_plta": {
+      "title": "Janakuasa Air (PLTA)"
+    },
+    "bangun_pltb": {
+      "title": "Janakuasa Angin (PLTB)"
+    },
+    "bangun_pltfn": {
+      "title": "Janakuasa Pelakuran Nuklear (PLTFN)"
+    },
+    "bangun_pltg": {
+      "title": "Janakuasa Gas (PLTG)"
+    },
+    "bangun_pltgl": {
+      "title": "Janakuasa Ombak Laut (PLTGL)"
+    },
+    "bangun_plth": {
+      "title": "Janakuasa Hidrogen (PLTH)"
+    },
+    "bangun_pltn": {
+      "title": "Janakuasa Nuklear (PLTN)"
+    },
+    "bangun_pltp": {
+      "title": "Janakuasa Geoterma (PLTP)"
+    },
+    "bangun_plts": {
+      "title": "Janakuasa Suria (PLTS)"
+    },
+    "bangun_pltu": {
+      "title": "Janakuasa Stim (PLTU)"
+    },
+    "budidaya_mutiara": {
+      "title": "Penternakan Mutiara"
+    },
+    "dk_bantuan_logistik": {
+      "title": "Bantuan Logistik"
+    },
+    "dk_blokade_ekonomi": {
+      "title": "Sekatan Ekonomi"
+    },
+    "dk_blokade_laut": {
+      "title": "Sekatan Laut"
+    },
+    "dk_blokade_penuh": {
+      "title": "Sekatan Penuh"
+    },
+    "dk_dukung_negara": {
+      "title": "Sokong Negara"
+    },
+    "dk_invasi_militer": {
+      "title": "Pencerobohan Tentera"
+    },
+    "doktrin_keterbukaan": {
+      "title": "Ubah Doktrin & Keterbukaan Negara"
+    },
+    "edukasi_dasar": {
+      "title": "Sekolah Rendah"
+    },
+    "edukasi_laboratorium": {
+      "title": "Makmal Penyelidikan"
+    },
+    "edukasi_lanjutan": {
+      "title": "Sekolah Menengah Atas"
+    },
+    "edukasi_lembaga": {
+      "title": "Institusi Pendidikan Khas"
+    },
+    "edukasi_menengah": {
+      "title": "Sekolah Menengah"
+    },
+    "edukasi_observatorium": {
+      "title": "Balai Cerap Astronomi"
+    },
+    "edukasi_prasekolah": {
+      "title": "Prasekolah & Pendidikan Awal"
+    },
+    "edukasi_pusat_kembang": {
+      "title": "Pusat Pembangunan Teknologi"
+    },
+    "edukasi_pusat_riset": {
+      "title": "Pusat Penyelidikan Negara"
+    },
+    "edukasi_universitas": {
+      "title": "Universiti Awam"
+    },
+    "ekspor_perdagangan": {
+      "title": "Eksport Komoditi Perdagangan"
+    },
+    "event_balap_f1": {
+      "title": "Perlumbaan F1"
+    },
+    "event_festival": {
+      "title": "Festival"
+    },
+    "event_karnaval": {
+      "title": "Karnival"
+    },
+    "event_konser": {
+      "title": "Konsert"
+    },
+    "event_olimpiade": {
+      "title": "Sukan Olimpik"
+    },
+    "event_piala_davis": {
+      "title": "Piala Davis"
+    },
+    "event_piala_fifa": {
+      "title": "Piala Dunia FIFA"
+    },
+    "event_piala_rugbi": {
+      "title": "Piala Dunia Ragbi"
+    },
+    "ganti_agama": {
+      "title": "Tukar Agama / Kepercayaan Rasmi Negara"
+    },
+    "ganti_ideologi": {
+      "title": "Tukar Ideologi Negara"
+    },
+    "hapus_tunawisma": {
+      "title": "Bantu Warga Gelandangan ke Kediaman Layak"
+    },
+    "harga_pokok": {
+      "title": "Laraskan Harga Barangan Asas"
+    },
+    "hukum_akademi_polisi": {
+      "title": "Akademi Polis"
+    },
+    "hukum_bantuan": {
+      "title": "Pusat Bantuan Guaman"
+    },
+    "hukum_kejaksaan": {
+      "title": "Jabatan Peguam Negara"
+    },
+    "hukum_pengadilan": {
+      "title": "Mahkamah Negeri"
+    },
+    "hukum_pos_polisi": {
+      "title": "Balai Polis"
+    },
+    "hunian_apartemen": {
+      "title": "Pangsapuri Moden & Bertingkat Tinggi"
+    },
+    "hunian_mansion": {
+      "title": "Kompleks Agam Mewah"
+    },
+    "hunian_subsidi": {
+      "title": "Perumahan Subsidi Rakyat"
+    },
+    "hutang_lunas": {
+      "title": "Langsaikan Ansuran Pinjaman & Hutang"
+    },
+    "ideologi_negara": {
+      "title": "Pengukuhan Asas Ideologi Negara"
+    },
+    "impor_perdagangan": {
+      "title": "Import Keperluan Barangan Asas"
+    },
+    "indeks_kesejahteraan": {
+      "title": "Capai Indeks Kesejahteraan Rakyat 75%"
+    },
+    "infra_bandara": {
+      "title": "Lapangan Terbang Antarabangsa"
+    },
+    "infra_helipad": {
+      "title": "Helipad & Pangkalan Udara Awam"
+    },
+    "infra_jalan_raya": {
+      "title": "Lebuh Raya Negara"
+    },
+    "infra_jalur_sepeda": {
+      "title": "Laluan Basikal"
+    },
+    "infra_kereta_bawah": {
+      "title": "Kereta Api Bawah Tanah"
+    },
+    "infra_pelabuhan": {
+      "title": "Pelabuhan Antarabangsa"
+    },
+    "infra_stasiun_kereta": {
+      "title": "Stesen Kereta Api"
+    },
+    "infra_terminal_bus": {
+      "title": "Terminal Bas"
+    },
+    "kebijakan_bank_sentral": {
+      "title": "Pengoptimuman Had Selamat Bank Pusat"
+    },
+    "kebun_kakao": {
+      "title": "Ladang Koko"
+    },
+    "kebun_karet": {
+      "title": "Ladang Getah"
+    },
+    "kebun_kopi": {
+      "title": "Ladang Kopi"
+    },
+    "kebun_sawit": {
+      "title": "Ladang Kelapa Sawit"
+    },
+    "kebun_sayur": {
+      "title": "Ladang Sayur-sayuran"
+    },
+    "kebun_tebu": {
+      "title": "Ladang Tebu"
+    },
+    "kebun_teh": {
+      "title": "Ladang Teh"
+    },
+    "kepuasan_target": {
+      "title": "Capai Indeks Kepuasan Rakyat 80%"
+    },
+    "kes_bantuan_pendidikan": {
+      "title": "Bantuan Pendidikan Pelajar"
+    },
+    "kes_bantuan_tunai": {
+      "title": "Bantuan Tunai Langsung"
+    },
+    "kes_jaminan_kesehatan": {
+      "title": "Jaminan Kesihatan Sejagat"
+    },
+    "kes_pasar_murah": {
+      "title": "Pasar Murah Negara"
+    },
+    "kes_perbaikan_rumah": {
+      "title": "Pembaikan Perumahan Rakyat"
+    },
+    "kes_subsidi_pangan": {
+      "title": "Subsidi Makanan Asas"
+    },
+    "kilang_gas_alam": {
+      "title": "Loji Pemprosesan Gas Asli"
+    },
+    "kilang_minyak_bumi": {
+      "title": "Loji Penapisan Minyak Mentah"
+    },
+    "komersial_grosir": {
+      "title": "Pusat Borong Tekstil"
+    },
+    "komersial_hotel": {
+      "title": "Hotel Bertaraf Bintang"
+    },
+    "komersial_mall": {
+      "title": "Pusat Beli-Belah"
+    },
+    "komersial_restoran": {
+      "title": "Pusat Restoran & Kulinari"
+    },
+    "kontrak_penelitian": {
+      "title": "Kerjasama Kontrak Penyelidikan Antarabangsa"
+    },
+    "krisis_bencana_alam": {
+      "title": "Salurkan Bantuan Kecemasan Bencana Alam"
+    },
+    "krisis_klaim_hadiah": {
+      "title": "Tuntut Ganjaran Bantuan Sumber Asli Harian"
+    },
+    "krisis_operasi_polisi": {
+      "title": "Danai Operasi Pembanterasan Jenayah"
+    },
+    "krisis_separatisme": {
+      "title": "Redakan Ketegangan Pemisahan Wilayah"
+    },
+    "krisis_wabah_penyakit": {
+      "title": "Tangani Wabak Penyakit & Salurkan Vaksin"
+    },
+    "ladang_gandum": {
+      "title": "Ladang Gandum"
+    },
+    "ladang_jagung": {
+      "title": "Ladang Jagung"
+    },
+    "ladang_kedelai": {
+      "title": "Ladang Kacang Soya"
+    },
+    "ladang_umbi": {
+      "title": "Ladang Tanaman Berubi"
+    },
+    "layanan_darurat": {
+      "title": "Kesiapsiagaan Unit Perkhidmatan Kecemasan Perubatan"
+    },
+    "medis_pusat_diagnostik": {
+      "title": "Pusat Diagnostik"
+    },
+    "medis_rs_besar": {
+      "title": "Hospital Besar"
+    },
+    "medis_rs_kecil": {
+      "title": "Hospital Kecil"
+    },
+    "menteri_rekrut_kesehatan": {
+      "title": "Lantik Menteri Kesihatan Pakar"
+    },
+    "menteri_rekrut_keuangan": {
+      "title": "Lantik Menteri Kewangan Profesional"
+    },
+    "menteri_rekrut_pendidikan": {
+      "title": "Lantik Menteri Pendidikan Cendekiawan"
+    },
+    "menteri_rekrut_pertahanan": {
+      "title": "Lantik Menteri Pertahanan Veteran"
+    },
+    "menteri_rekrut_polisi": {
+      "title": "Lantik Ketua Polis Berintegriti"
+    },
+    "menteri_rekrut_tier_tinggi": {
+      "title": "Rekrut Tokoh Menteri Berbakat (Tahap IV / V)"
+    },
+    "naikkan_hubungan": {
+      "title": "Tingkatkan Hubungan Dua Hala Positif"
+    },
+    "operasi_sabotase": {
+      "title": "Operasi Sabotaj Infrastruktur Musuh"
+    },
+    "operasi_serang_negara": {
+      "title": "Perisytiharan Pencerobohan Tentera"
+    },
+    "operasi_spionase": {
+      "title": "Operasi Pengintipan Rahsia"
+    },
+    "pabrik_air_mineral": {
+      "title": "Kilang Air Mineral"
+    },
+    "pabrik_beras": {
+      "title": "Kilang Pengisaran Beras"
+    },
+    "pabrik_besi": {
+      "title": "Kilang Besi & Keluli"
+    },
+    "pabrik_daging": {
+      "title": "Pemprosesan Daging"
+    },
+    "pabrik_gula": {
+      "title": "Kilang Gula"
+    },
+    "pabrik_kayu": {
+      "title": "Kilang Pemprosesan Kayu"
+    },
+    "pabrik_mesin": {
+      "title": "Kilang Jentera Kereta & Motosikal"
+    },
+    "pabrik_mie_instan": {
+      "title": "Kilang Mi Segera"
+    },
+    "pabrik_minyak_goreng": {
+      "title": "Kilang Minyak Masak"
+    },
+    "pabrik_roti": {
+      "title": "Kilang Roti"
+    },
+    "pabrik_semen_beton": {
+      "title": "Kilang Simen & Konkrit"
+    },
+    "pabrik_semikonduktor": {
+      "title": "Kilang Semikonduktor"
+    },
+    "pabrik_susu": {
+      "title": "Kilang Susu & Tenusu"
+    },
+    "pajak_kelola": {
+      "title": "Pengurusan Dasar Cukai"
+    },
+    "pajak_naik": {
+      "title": "Naikkan Kadar Cukai"
+    },
+    "pajak_turun": {
+      "title": "Turunkan Kadar Cukai"
+    },
+    "pakta_non_agresi": {
+      "title": "Ratifikasi Pakatan Tanpa Pencerobohan"
+    },
+    "pbb_fao": {
+      "title": "FAO - Makanan & Pertanian PBB"
+    },
+    "pbb_ilo": {
+      "title": "ILO - Pertubuhan Buruh Antarabangsa"
+    },
+    "pbb_imf": {
+      "title": "IMF - Tabung Kewangan Antarabangsa"
+    },
+    "pbb_imo": {
+      "title": "IMO - Pertubuhan Maritim Antarabangsa"
+    },
+    "pbb_interpol": {
+      "title": "Interpol"
+    },
+    "pbb_itu": {
+      "title": "ITU - Kesatuan Telekomunikasi Antarabangsa"
+    },
+    "pbb_unesco": {
+      "title": "UNESCO - Pendidikan & Kebudayaan PBB"
+    },
+    "pbb_unhcr": {
+      "title": "UNHCR - Pesuruhjaya Tinggi Pelarian PBB"
+    },
+    "pbb_unicef": {
+      "title": "UNICEF - Tabung Kanak-kanak PBB"
+    },
+    "pbb_who": {
+      "title": "WHO - Pertubuhan Kesihatan Sedunia"
+    },
+    "pbb_wmo": {
+      "title": "WMO - Pertubuhan Meteorologi Sedunia"
+    },
+    "pbb_world_bank": {
+      "title": "Bank Dunia - Institusi Kewangan Global"
+    },
+    "pbb_wto": {
+      "title": "WTO - Pertubuhan Perdagangan Sedunia"
+    },
+    "pdb_ranking": {
+      "title": "Tingkatkan Kedudukan KDNK Negara"
+    },
+    "perikanan_ikan": {
+      "title": "Kolam Ternakan & Armada Ikan"
+    },
+    "pertahankan_wilayah": {
+      "title": "Urus Wilayah yang Dirampas / Pengilhakan"
+    },
+    "peternakan_ayam": {
+      "title": "Ternakan Ayam & Unggas"
+    },
+    "peternakan_domba": {
+      "title": "Ternakan Biri-biri & Kambing"
+    },
+    "peternakan_sapi_perah": {
+      "title": "Ternakan Lembu Tenusu"
+    },
+    "peternakan_sapi_potong": {
+      "title": "Ternakan Lembu Pedaging"
+    },
+    "pinjam_bank": {
+      "title": "Pinjam daripada Bank Antarabangsa"
+    },
+    "pinjam_negara": {
+      "title": "Pinjam daripada Negara Lain"
+    },
+    "program_icbm": {
+      "title": "Pembangunan Kemudahan Peluru Berpandu ICBM"
+    },
+    "reg_arab_league": {
+      "title": "Liga Arab - Pakatan Rantau Arab"
+    },
+    "reg_asean": {
+      "title": "ASEAN - Asia Tenggara"
+    },
+    "reg_au": {
+      "title": "Kesatuan Afrika - Integrasi Benua Afrika"
+    },
+    "reg_brics": {
+      "title": "BRICS - Blok Ekonomi Membangun"
+    },
+    "reg_eu": {
+      "title": "Kesatuan Eropah - Pasaran Tunggal Eropah"
+    },
+    "reg_g20": {
+      "title": "G20 - Kumpulan Dua Puluh"
+    },
+    "reg_liga_arab": {
+      "title": "Liga Arab"
+    },
+    "reg_nato": {
+      "title": "NATO - Pertubuhan Perjanjian Atlantik Utara"
+    },
+    "reg_oas": {
+      "title": "OAS - Pertubuhan Negara-negara Amerika"
+    },
+    "reg_oki": {
+      "title": "OIC - Pertubuhan Kerjasama Islam"
+    },
+    "reg_opec": {
+      "title": "OPEC - Negara Pengeksport Petroleum"
+    },
+    "reg_uni_afrika": {
+      "title": "Kesatuan Afrika (AU)"
+    },
+    "resolusi_embargo_ekonomi": {
+      "title": "Embargo Ekonomi"
+    },
+    "resolusi_embargo_senjata": {
+      "title": "Embargo Jualan Senjata"
+    },
+    "resolusi_invasi": {
+      "title": "Resolusi Pencerobohan"
+    },
+    "resolusi_larangan_perang": {
+      "title": "Larangan Perang"
+    },
+    "resolusi_larangan_produksi": {
+      "title": "Larangan Pengeluaran"
+    },
+    "riset_agrikultur_cerdas": {
+      "title": "Penyelidikan Pertanian Pintar Pelbagai Komoditi"
+    },
+    "riset_aliansi_tahan": {
+      "title": "Penyelidikan Protokol Pakatan Pertahanan"
+    },
+    "riset_diplomasi_kedubes": {
+      "title": "Penyelidikan Pengoptimuman Manfaat Kedutaan"
+    },
+    "riset_drone_otonom": {
+      "title": "Penyelidikan Dron Peninjau Taktikal"
+    },
+    "riset_eksplorasi_sda": {
+      "title": "Penyelidikan Penerokaan Mineral & Tenaga"
+    },
+    "riset_harmonisasi_fiskal": {
+      "title": "Penyelidikan Penyelarasan Fiskal Global"
+    },
+    "riset_jet_tempur": {
+      "title": "Penyelidikan Jet Pejuang Keunggulan"
+    },
+    "riset_mitigasi_bencana": {
+      "title": "Penyelidikan Mitigasi Bencana Alam Global"
+    },
+    "riset_otomasi": {
+      "title": "Penyelidikan Automasi Fabrikasi & Semikonduktor"
+    },
+    "riset_pangan_dasar": {
+      "title": "Penyelidikan Pemprosesan Makanan Asas"
+    },
+    "riset_perikanan_terpadu": {
+      "title": "Penyelidikan Akuakultur Perikanan Bersepadu"
+    },
+    "riset_peternakan_presisi": {
+      "title": "Penyelidikan Penternakan Tepat Moden"
+    },
+    "riset_pos_perbatasan": {
+      "title": "Penyelidikan Pos Pertahanan Sempadan"
+    },
+    "riset_radar_pesisir": {
+      "title": "Penyelidikan Radar Pesisir Pantai"
+    },
+    "riset_rekayasa_material": {
+      "title": "Penyelidikan Kejuruteraan Bahan Pembuatan"
+    },
+    "riset_senjata_presisi": {
+      "title": "Penyelidikan Raifal Tempur Tepat"
+    },
+    "riset_tank_gen5": {
+      "title": "Penyelidikan Kereta Kebal Tempur Generasi 5"
+    },
+    "riset_tank_komposit": {
+      "title": "Penyelidikan Kereta Kebal Tempur Komposit"
+    },
+    "riset_upgrade_card": {
+      "title": "Naik Taraf Kad Penyelidikan ke Tahap II / III"
+    },
+    "sawah_padi": {
+      "title": "Sawah Padi"
+    },
+    "silo_nuklir": {
+      "title": "Kesiapsiagaan Pelancaran Kepala Peledak Nuklear"
+    },
+    "sistem_ekonomi": {
+      "title": "Perubahan Sistem Ekonomi"
+    },
+    "sport_bioskop": {
+      "title": "Pawagam & Sinema"
+    },
+    "sport_esports": {
+      "title": "Arena Esukan"
+    },
+    "sport_gokart": {
+      "title": "Litar Gokart"
+    },
+    "sport_golf": {
+      "title": "Padang Golf"
+    },
+    "sport_gym": {
+      "title": "Gimnasium & Pusat Kecergasan"
+    },
+    "sport_kolam_renang": {
+      "title": "Kolam Renang Awam"
+    },
+    "sport_sirkuit_balap": {
+      "title": "Litar Lumba"
+    },
+    "sport_stadion": {
+      "title": "Stadium Negara"
+    },
+    "sport_stadion_intl": {
+      "title": "Stadium Antarabangsa"
+    },
+    "sport_teater": {
+      "title": "Dewan Teater"
+    },
+    "subsidi": {
+      "title": "Peruntukan & Dasar Subsidi"
+    },
+    "surplus_apbn": {
+      "title": "Capai Lebihan Belanjawan Negara"
+    },
+    "tambak_udang": {
+      "title": "Kolam Ternakan Udang"
+    },
+    "tambang_batu_bara": {
+      "title": "Lombong Arang Batu"
+    },
+    "tambang_bijih_besi": {
+      "title": "Lombong Bijih Besi"
+    },
+    "tambang_emas": {
+      "title": "Lombong Emas"
+    },
+    "tambang_garam": {
+      "title": "Lombong Garam"
+    },
+    "tambang_litium": {
+      "title": "Lombong Litium"
+    },
+    "tambang_ltj": {
+      "title": "Lombong Unsur Nadir Bumi"
+    },
+    "tambang_uranium": {
+      "title": "Lombong Uranium"
+    },
+    "tekan_kematian": {
+      "title": "Kurangkan Kadar Kematian & Wabak"
+    },
+    "toleransi_agama": {
+      "title": "Harmoni & Kehidupan Beragama"
+    },
+    "upgrade_darat": {
+      "title": "Peningkatan Kekuatan Darat"
+    },
+    "upgrade_garda_nasional": {
+      "title": "Pemerkasaan Pengawal Kebangsaan"
+    },
+    "upgrade_kemendag": {
+      "title": "Naik Taraf Kementerian Perdagangan"
+    },
+    "upgrade_kemendikbud": {
+      "title": "Naik Taraf Kementerian Pendidikan"
+    },
+    "upgrade_kemenhan": {
+      "title": "Naik Taraf Kementerian Pertahanan"
+    },
+    "upgrade_kemenkes": {
+      "title": "Naik Taraf Kementerian Kesihatan"
+    },
+    "upgrade_kemenkeu": {
+      "title": "Naik Taraf Kementerian Kewangan"
+    },
+    "upgrade_kemenkumham": {
+      "title": "Naik Taraf Kementerian Kehakiman"
+    },
+    "upgrade_kemenlh": {
+      "title": "Naik Taraf Kementerian Alam Sekitar"
+    },
+    "upgrade_kemenpar": {
+      "title": "Naik Taraf Kementerian Pelancongan"
+    },
+    "upgrade_kemensains": {
+      "title": "Naik Taraf Kementerian Sains & Penyelidikan"
+    },
+    "upgrade_laut": {
+      "title": "Peningkatan Kekuatan Laut"
+    },
+    "upgrade_polisi": {
+      "title": "Peningkatan Keberkesanan Polis"
+    },
+    "upgrade_udara": {
+      "title": "Peningkatan Kekuatan Udara"
+    }
+  },
+  "categories": {
+    "ekonomi": "Ekonomi & Cukai",
+    "event": "Anjur Acara",
+    "geopolitik": "Geopolitik & Diplomasi",
+    "hunian": "Perumahan & Penempatan",
+    "kabinet": "Jemaah Menteri & Menteri",
+    "kementerian": "Kementerian & Keselamatan",
+    "kesejahteraan": "Bantuan Sosial & Kesejahteraan",
+    "krisis": "Pengurusan Krisis & Kecemasan",
+    "layanan_publik": "Perkhidmatan Awam & Kemudahan",
+    "organisasi_pbb": "Badan & Pertubuhan PBB",
+    "organisasi_regional": "Pertubuhan Serantau Antarabangsa",
+    "pangan": "Makanan & Pertanian",
+    "penelitian": "Penyelidikan & Makmal",
+    "pertahanan": "Pertahanan & Tentera",
+    "populasi": "Populasi & Demografi",
+    "produksi": "Pengeluaran Sumber Asli & Tenaga",
+    "resolusi_dk_pbb": "Majlis Keselamatan PBB",
+    "resolusi_pbb": "Perhimpunan Agung PBB",
+    "sosial_budaya": "Sosial Budaya & Ideologi"
+  },
+  "labels": {
+    "Agama": "Agama",
+    "Agrikultur": "Pertanian",
+    "Armada Aktif": "Armada Aktif",
+    "Badan PBB": "Badan PBB",
+    "Bank Sentral": "Bank Pusat",
+    "Bantuan Sosial": "Bantuan Sosial",
+    "Dewan Keamanan": "Majlis Keselamatan",
+    "Diplomasi": "Diplomasi",
+    "Gelar Acara": "Anjur Acara",
+    "Hunian": "Perumahan",
+    "Ideologi": "Ideologi",
+    "Infrastruktur": "Infrastruktur",
+    "Infrastruktur Militer": "Infrastruktur Tentera",
+    "Intelijen": "Perisikan",
+    "Keamanan": "Keselamatan",
+    "Keamanan Nasional": "Keselamatan Negara",
+    "Kedutaan Besar": "Kedutaan Besar",
+    "Kelistrikan": "Elektrik",
+    "Kementerian": "Kementerian",
+    "Kesehatan": "Kesihatan",
+    "Keterbukaan": "Keterbukaan",
+    "Komersial": "Komersial",
+    "Layanan Darurat": "Perkhidmatan Kecemasan",
+    "Logistik": "Logistik",
+    "Manufaktur": "Pembuatan",
+    "Mineral & Energi": "Mineral & Tenaga",
+    "Olahan Pangan": "Makanan Terproses",
+    "Olahraga & Hiburan": "Sukan & Hiburan",
+    "Operasi Militer": "Operasi Tentera",
+    "Pendidikan": "Pendidikan",
+    "Penegakan Hukum": "Penguatkuasaan Undang-Undang",
+    "Perikanan": "Perikanan",
+    "Peternakan": "Penternakan",
+    "Populasi": "Populasi",
+    "Regional": "Serantau",
+    "Rekrutmen Menteri": "Pelantikan Menteri",
+    "Resolusi PBB": "Resolusi PBB",
+    "Riset Diplomasi": "Penyelidikan Diplomasi",
+    "Riset Ekonomi": "Penyelidikan Ekonomi",
+    "Riset Militer": "Penyelidikan Tentera",
+    "Riset Umum": "Penyelidikan Umum",
+    "Senjata Strategis": "Senjata Strategik",
+    "Sistem Ekonomi": "Sistem Ekonomi",
+    "Tanggap Darurat": "Tindak Balas Kecemasan",
+    "Tingkat Hubungan": "Tahap Hubungan",
+    "Wilayah Kependudukan": "Wilayah Pendudukan"
+  },
+  "claimSuccess": "Tahniah! Hadiah misi \"{title}\" berjaya dituntut: {reward}!"
+}

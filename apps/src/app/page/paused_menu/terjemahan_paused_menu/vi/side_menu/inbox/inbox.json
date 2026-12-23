@@ -1,0 +1,1691 @@
+{
+  "notificationMessages": {
+    "securityCouncilElection": {
+      "sender": "Ban Thư ký Đại hội đồng Liên Hợp Quốc",
+      "nominationTitle": "MỞ ĐỀ CỬ THÀNH VIÊN KHÔNG THƯỜNG TRỰC HĐBA LHQ",
+      "nominationMessage": "Hoạt động ứng cử để bầu 5 trong số 10 thành viên không thường trực Hội đồng Bảo an Liên Hợp Quốc năm {year} đã chính thức mở. Thời gian đề cử diễn ra từ 1–14 tháng 6 tại Trụ sở Liên Hợp Quốc, New York.",
+      "campaignTitle": "BẮT ĐẦU VẬN ĐỘNG BẦU CỬ HĐBA LHQ",
+      "campaignMessage": "Chiến dịch vận động ngoại giao của các ứng cử viên cho cuộc bầu cử năm {year} diễn ra từ 15–24 tháng 6. Cuộc bỏ phiếu bắt đầu vào ngày 25 tháng 6.",
+      "votingTitle": "BẮT ĐẦU BỎ PHIẾU BẦU THÀNH VIÊN KHÔNG THƯỜNG TRỰC HĐBA LHQ",
+      "votingMessage": "Đại hội đồng Liên Hợp Quốc bắt đầu bầu 5 thành viên không thường trực Hội đồng Bảo an năm {year}. Cuộc bỏ phiếu diễn ra từ 25–29 tháng 6.",
+      "resultsTitle": "KẾT QUẢ BẦU CỬ THÀNH VIÊN KHÔNG THƯỜNG TRỰC HĐBA LHQ",
+      "resultsMessage": "Kết quả bầu cử Hội đồng Bảo an Liên Hợp Quốc năm {year}: {winners}. Các thành viên trúng cử sẽ đảm nhiệm nhiệm kỳ từ 1 tháng 1 năm {startYear} đến 31 tháng 12 năm {endYear}.",
+      "noResults": "chưa có kết quả"
+    },
+    "ratings": {
+      "satisfaction": "Báo cáo Tổng thống! Chỉ số hài lòng của người dân đã giảm xuống còn {value}/100. Sự bất mãn đang lan rộng tại nhiều tỉnh thành. Nếu tiếp tục giảm xuống dưới mức 10, làn sóng biểu tình quy mô lớn sẽ không thể tránh khỏi và sự ổn định quốc gia sẽ bị đe dọa! Xin hãy khẩn trương tổ chức lễ hội văn hóa hoặc giảm thuế suất các mặt hàng thiết yếu.",
+      "ranking": "Thưa Tổng thống, mức độ tín nhiệm của nhân dân (Thứ hạng của ngài) đã sụt giảm xuống {value}/100. Quốc hội đang bắt đầu chú ý đến xu hướng tiêu cực này và tin đồn từ phe đối lập về việc luận tội đã bắt đầu xuất hiện. Nếu thứ hạng tiếp tục tụt xuống dưới 10, ngài có nguy cơ bị phế truất! Xin hãy sớm đáp ứng nguyện vọng của nhân dân, bình ổn giá cả và bảo vệ phúc lợi của họ.",
+      "welfare": "Báo cáo Tổng thống, Chỉ số Phúc lợi Nhân dân đã giảm xuống còn {value}/100. Việc thiếu hụt các cơ sở hạ tầng cơ bản như giáo dục, dịch vụ y tế và hạ tầng công cộng đang gây ra sự suy giảm chất lượng sống trên diện rộng. Nếu tiếp tục xấu đi xuống dưới mức 10, thảm họa nhân đạo nghiêm trọng sẽ giáng xuống đất nước này! Hãy nhanh chóng xây dựng trường học, bệnh viện, không gian công cộng hoặc triển khai chương trình trợ cấp tiền mặt trực tiếp."
+    },
+    "rebellion": "Báo cáo Tổng thống! Một làn sóng biểu tình cực đoan và phong trào ly khai vũ trang đã bùng phát tại {country}. Các nhóm nổi dậy đang đòi thay đổi quy chế chính trị từ chính quyền trung ương!",
+    "alliedAidRequest": "{target} bất ngờ bị tấn công bởi lực lượng quân sự của {attacker}. Căn cứ theo Hiệp ước Liên minh Phòng thủ Chung, đồng minh đề nghị chi viện quân sự để bảo vệ chủ quyền lãnh thổ của mình.",
+    "diserang": {
+      "threat": "Báo cáo Tư lệnh! Quốc gia láng giềng {enemy} bị phát hiện đang điều động các sư đoàn thiết giáp gần khu vực biên giới. Chưa có phát súng nào được nổ ra, nhưng đây là hành động khiêu khích công khai.",
+      "borderAttack": "CẢNH BÁO QUÂN SỰ! Lực lượng quân đội {enemy} đang tấn công đồn biên phòng trọng yếu của chúng ta! Giao tranh đấu súng và pháo binh đang ác liệt dọc tiền tuyến.",
+      "warDeclaration": "XUNG ĐỘT LỚN! Chính phủ {enemy} đã chính thức ban bố Tuyên chiến toàn diện đối với đất nước chúng ta! Hạm đội tác chiến của họ đang tiến quân thần tốc.",
+      "invasion": "XÂM LƯỢC QUÂN SỰ QUY MÔ LỚN! Liên quân {enemy} đã phát động chiến dịch đổ bộ đường bộ và đường không nhằm đánh chiếm và sáp nhập các tỉnh của chúng ta!",
+      "invasionWithoutTerritories": "XÂM LƯỢC QUÂN SỰ QUY MÔ LỚN! Liên quân {enemy} đã phát động chiến dịch đường bộ và đường không nhằm xuyên thủng hệ thống phòng thủ quốc gia của chúng ta. Hiện tại chúng ta chưa có lãnh thổ sáp nhập nào để có thể bị chiếm giữ."
+    },
+    "icbm": {
+      "incomingAlert": "CẢNH BÁO KHẨN CẤP CẤP ĐỘ CAO NHẤT! Radar phòng thủ phát hiện vụ phóng Tên lửa Đạn đạo Liên lục địa (ICBM) mang đầu đạn hạt nhân từ quốc gia {launcher} hướng thẳng tới {target}! Thời gian va chạm ước tính chỉ còn tính bằng phút!",
+      "programStarted": "Báo cáo Tổng thống! Dự án Mật Xây dựng Chương trình Hạt nhân Quốc gia ({country}) đã chính thức khởi công vào ngày {startDate}. Các cơ sở làm giàu urani, lò phản ứng nghiên cứu và hạ tầng hỗ trợ chiến lược đang được xây dựng. Dự kiến hoàn thành vào {endDate}.",
+      "programCompleted": "TIN CHIẾN LƯỢC QUỐC GIA! Việc xây dựng Cơ sở Chương trình Hạt nhân Quốc gia đã hoàn tất hoàn toàn! Quốc gia {country} nay chính thức trở thành Quốc gia Sở hữu Năng lực Hạt nhân. Quyền lắp ráp Vũ khí Tên lửa ICBM và Tác chiến Chiến tranh Hạt nhân đã được mở khóa hoàn toàn!",
+      "testReport": "BÁO CÁO TÌNH BÁO TOÀN CẦU: Quốc gia {tester} vừa tiến hành phóng thử nghiệm tên lửa đạn đạo liên lục địa (ICBM) mang đầu đạn hạt nhân hướng tới {target}. Các cảm biến địa chấn và vệ tinh trinh sát ghi nhận những rung chấn vụ nổ cường độ cực mạnh tại khu vực thử nghiệm!"
+    },
+    "resolution": {
+      "cardTitle": "Nghị quyết LHQ: {resolutionType} {proposer}",
+      "worldWarBan": "Tin Ngoại giao LHQ! Quốc gia {proposer} chính thức đệ trình đề xuất \"Lệnh Cấm Chiến tranh\" trên toàn thế giới trong thời hạn {duration}. Nội dung đề xuất: Nghiêm cấm tấn công quốc gia được chỉ định trong khoảng thời gian đã chọn. Cuộc bỏ phiếu tại Đại hội đồng Liên Hợp Quốc sẽ sớm được tiến hành!",
+      "worldProductionBan": "Tin Ngoại giao LHQ! Quốc gia {proposer} chính thức đệ trình đề xuất \"Lệnh Cấm Sản xuất\" trên toàn thế giới trong thời hạn {duration}. Nội dung đề xuất: Đình chỉ sản xuất {product} trong khoảng thời gian đã chọn. Cuộc bỏ phiếu tại Đại hội đồng Liên Hợp Quốc sẽ sớm được tiến hành!",
+      "targeted": {
+        "arms_embargo": "Tin Ngoại giao LHQ! Quốc gia {proposer} chính thức đệ trình đề xuất \"Cấm vận Bán Vũ khí\" nhắm vào {target} trong thời hạn {duration} do căng thẳng quan hệ song phương xấu đi (Điểm: {score}/100). Nội dung đề xuất: Cấm giao dịch vũ khí trong khoảng thời gian đã chọn. Cuộc bỏ phiếu tại Đại hội đồng Liên Hợp Quốc sẽ sớm được tiến hành!",
+        "economic_embargo": "Tin Ngoại giao LHQ! Quốc gia {proposer} chính thức đệ trình đề xuất \"Cấm vận Kinh tế\" nhắm vào {target} trong thời hạn {duration} do căng thẳng quan hệ song phương xấu đi (Điểm: {score}/100). Nội dung đề xuất: Sản lượng nhà máy, mỏ khai thác và thu ngân sách quốc gia giảm 60% trong khoảng thời gian đã chọn. Cuộc bỏ phiếu tại Đại hội đồng Liên Hợp Quốc sẽ sớm được tiến hành!",
+        "military_invasion": "Tin Ngoại giao LHQ! Quốc gia {proposer} chính thức đệ trình đề xuất \"Nghị quyết Xâm lược\" nhắm vào {target} trong thời hạn {duration} do căng thẳng quan hệ song phương xấu đi (Điểm: {score}/100). Nội dung đề xuất: Nghị quyết cho phép tiến hành xâm lược quốc gia mà không bị các nước khác lên án. Cuộc bỏ phiếu tại Đại hội đồng Liên Hợp Quốc sẽ sớm được tiến hành!",
+        "production_ban": "Tin Ngoại giao LHQ! Quốc gia {proposer} chính thức đệ trình đề xuất \"Lệnh Cấm Sản xuất\" nhắm vào {target} trong thời hạn {duration} do căng thẳng quan hệ song phương xấu đi (Điểm: {score}/100). Nội dung đề xuất: Đình chỉ sản xuất {product} trong khoảng thời gian đã chọn. Cuộc bỏ phiếu tại Đại hội đồng Liên Hợp Quốc sẽ sớm được tiến hành!"
+      }
+    }
+  },
+  "title": "Hộp thư đến & Thông báo",
+  "menuButtonLabel": "Hộp thư đến — tin nhắn và thông báo",
+  "empty": "Không có Tin nhắn",
+  "tabAll": "Tất cả",
+  "tabUnread": "Chưa đọc",
+  "tabImportant": "Quan trọng",
+  "markRead": "Đánh dấu Đã đọc",
+  "deleteAll": "Xóa Tất cả",
+  "messageStatus": "{total} Tin nhắn ({unread} Chưa đọc)",
+  "clearAll": "Xóa Tất cả Tin nhắn",
+  "selectToView": "Chọn một tin nhắn ở bên trái để xem chi tiết.",
+  "senderLabel": "Người gửi",
+  "timeLabel": "Thời gian",
+  "government": "Chính phủ",
+  "types": {
+    "kepuasan": "Sự hài lòng của Người dân",
+    "peringkat": "Thứ hạng & An ninh",
+    "kesejahteraan": "Phúc lợi",
+    "spionase": "Chiến dịch Tình báo & Gián điệp",
+    "sabotase": "Phá hoại Cơ sở",
+    "diserang": "Tấn công Quân sự",
+    "pemberontakan": "Nổi dậy Ly khai",
+    "icbm": "Phóng Tên lửa Đạn đạo",
+    "perdagangan": "Thương mại Song phương",
+    "geopolitik": "Địa chính trị & Ngoại giao",
+    "bencana": "Thiên tai & Khẩn cấp",
+    "ekonomi": "Kinh tế & Tiền tệ",
+    "kebutuhan_pokok": "Nhu yếu phẩm Người dân"
+  },
+  "offerMessages": {
+    "embassy": "Trân trọng kính chào, Tổng thống {user}. Chính phủ {partner} gửi đề nghị chính thức thiết lập đại sứ quán tại thủ đô quốc gia của ngài nhằm thắt chặt quan hệ ngoại giao và hợp tác song phương. Ngài có chấp thuận đề nghị này không?",
+    "embassySender": "Bộ Ngoại giao {partner}",
+    "defenseAlliance": "Thưa Tổng thống {user}, chính phủ {partner} đề xuất ký kết hiệp ước liên minh phòng thủ chung. Hai quốc gia cam kết hỗ trợ quân sự và chia sẻ tình báo chiến lược nếu xảy ra xâm lược hoặc tấn công từ nước ngoài. Ngài có sẵn sàng phê chuẩn không?",
+    "defenseAllianceSender": "Hội đồng An ninh và Quốc phòng {partner}",
+    "researchContract": "Thưa Tổng thống {user}, Liên minh Nghiên cứu Quốc gia {partner} đề nghị ký kết hợp đồng nghiên cứu và phát triển chung. Hai nước sẽ chia sẻ tri thức và tăng tốc độ nghiên cứu thêm 25% trong các lĩnh vực công nghệ chiến lược. Ngài có chấp thuận hợp đồng này không?",
+    "researchContractSender": "Bộ Nghiên cứu, Công nghệ và Khoa học {partner}",
+    "tradeRelation": "Thưa Tổng thống {user}, chính phủ {partner} mong muốn mở rộng quan hệ đối tác chiến lược và khai thông tuyến thương mại song phương. Hiệp định này mang lại quyền tiếp cận độc quyền các mặt hàng xuất nhập khẩu cùng ưu đãi thuế quan đặc biệt. Ngài có đồng ý phê chuẩn không?",
+    "tradeRelationSender": "Bộ Ngoại giao và Thương mại {partner}"
+  },
+  "ratingWarning": {
+    "title": "Cảnh báo Sớm: Sự hài lòng của Người dân Đang giảm!",
+    "sender": "Bộ Nội vụ",
+    "launchFestival": "Tổ chức Lễ hội Xã hội",
+    "increaseSatisfaction": "Tăng Độ hài lòng",
+    "rankingTitle": "Cảnh báo Sớm: Niềm tin Công chúng Đang giảm!",
+    "rankingSender": "Chánh Văn phòng Phủ Tổng thống",
+    "welfareTitle": "Cảnh báo Sớm: Khủng hoảng Phúc lợi Nhân dân!",
+    "welfareSender": "Bộ Điều phối Phát triển Con người và Văn hóa",
+    "demonstratorsDispersed": "Đám đông Đã được Giải tán",
+    "disperseDemonstration": "Giải tán Đám đông"
+  },
+  "actions": {
+    "accept": "Chấp nhận",
+    "reject": "Từ chối",
+    "confirm": "Xác nhận",
+    "review": "Xem xét",
+    "crackdown": "Trấn áp Mạnh tay",
+    "dismiss": "Đóng Thông báo"
+  },
+  "toastTitle": "Có Tin nhắn Mới",
+  "openInbox": "Mở Hộp thư đến ({count})",
+  "defaultSender": "Chính phủ",
+  "fallbacks": {
+    "partner": "Đối tác",
+    "target": "Mục tiêu",
+    "region": "Khu vực",
+    "disaster": "Thiên tai",
+    "epidemic": "Dịch bệnh"
+  },
+  "nonAggressionOfferTitle": "Đề nghị Hiệp ước Không Xâm lược: {partner}",
+  "nonAggressionRecipient": "Tổng thống",
+  "nonAggressionSender": "Bộ Ngoại giao & Quan hệ Quốc tế {partner}",
+  "nonAggressionMessage": "Chính phủ {partner} chính thức đề xuất ký kết Hiệp ước Không Xâm lược song phương. Hai quốc gia cam kết giữ gìn hòa bình, không tiến hành gây hấn quân sự và duy trì ổn định biên giới. Ngài có sẵn sàng ký kết hiệp ước này không?",
+  "diplomacyPeaceBadge": "Ngoại giao & Hòa bình",
+  "senderPrefix": "Người gửi: {sender} | Ngày: {date}",
+  "economicChangeLabels": {
+    "taxIncrease": "Tăng Thuế",
+    "taxDecrease": "Giảm Thuế",
+    "priceIncrease": "Tăng Giá",
+    "priceDecrease": "Giảm Giá",
+    "taxLabel": "Loại Thuế",
+    "commodityLabel": "Mặt hàng",
+    "changeLabel": "Thay đổi"
+  },
+  "relation": "Điểm Quan hệ",
+  "rejectPact": "Từ chối Hiệp ước",
+  "acceptPact": "Phê chuẩn Hiệp ước Không Xâm lược",
+  "pactRejected": "HIỆP ƯỚC KHÔNG XÂM LƯỢC VỚI {partner} ĐÃ BỊ TỪ CHỐI",
+  "pactAccepted": "HIỆP ƯỚC KHÔNG XÂM LƯỢC VỚI {partner} CHÍNH THỨC CÓ HIỆU LỰC",
+  "pbbSecurityCouncilTitle": "HỘI ĐỒNG BẢO AN LHQ: {proposer} → {target}",
+  "pbbSecurityCouncilSender": "Hội đồng Bảo an Liên Hợp Quốc",
+  "pbbSecurityCouncilEmergency": "KHẨN CẤP HỘI ĐỒNG BẢO AN LHQ! Quốc gia {proposer} chính thức đệ trình dự thảo Chiến dịch Trọng yếu \"{actionTitle}\" đối với {target} trong thời hạn {duration} do quan hệ ngoại giao cực kỳ tồi tệ (Điểm: {score}/100). Biện pháp này: {actionDesc}. Cuộc bỏ phiếu của Hội đồng Bảo an sẽ sớm được tổ chức!",
+  "pbbActions": {
+    "military": {
+      "title": "Xâm lược Quân sự",
+      "desc": "Toàn bộ quân đội liên minh từ tất cả các quốc gia đồng loạt tấn công quốc gia được chọn."
+    },
+    "economic": {
+      "title": "Phong tỏa Kinh tế",
+      "desc": "Trong khoảng thời gian đã chọn, sản lượng nhà máy và mỏ khai thác bị giảm 50%."
+    },
+    "naval": {
+      "title": "Phong tỏa Đường biển",
+      "desc": "Trong khoảng thời gian đã chọn, sản lượng nhà máy và mỏ khai thác bị giảm 25%."
+    },
+    "full": {
+      "title": "Phong tỏa Toàn diện",
+      "desc": "Trong khoảng thời gian đã chọn, quốc gia này không thể ký kết bất kỳ hợp đồng hay giao thương nào."
+    },
+    "treasure": {
+      "title": "Viện trợ Hậu cần",
+      "desc": "Cung cấp viện trợ tài nguyên và hậu cần cho quốc gia được chọn."
+    }
+  },
+  "items": {
+    "emas": "Vàng",
+    "uranium": "Urani",
+    "batu_bara": "Than đá",
+    "minyak_bumi": "Dầu mỏ",
+    "gas_alam": "Khí tự nhiên",
+    "garam": "Muối",
+    "litium": "Liti",
+    "logam_tanah_jarang": "Kim loại Đất hiếm",
+    "bijih_besi": "Quặng sắt",
+    "pabrik_semikonduktor": "Chất bán dẫn",
+    "pabrik_mesin": "Máy móc Công nghiệp",
+    "pabrik_besi": "Thép & Gang",
+    "semen_beton": "Xi măng Bê tông",
+    "kayu": "Gỗ Chế biến",
+    "ayam_unggas": "Thịt Gia cầm",
+    "sapi_perah": "Bò sữa",
+    "sapi_potong": "Bò thịt",
+    "domba_kambing": "Cừu & Dê",
+    "padi": "Thóc lúa",
+    "gandum": "Lúa mì",
+    "jagung": "Ngô",
+    "sayur": "Rau củ",
+    "umbi": "Cây lấy củ",
+    "kedelai": "Đậu nành",
+    "kelapa_sawit": "Cọ dầu",
+    "kopi": "Cà phê",
+    "teh": "Chè",
+    "kakao": "Ca cao",
+    "tebu": "Mía",
+    "karet": "Cao su",
+    "udang": "Tôm",
+    "mutiara": "Ngọc trai",
+    "ikan": "Cá biển",
+    "air_mineral": "Nước khoáng",
+    "gula": "Đường kính",
+    "roti": "Bánh mì Chế biến",
+    "pengolahan_daging": "Thịt Chế biến",
+    "mie_instan": "Mì ăn liền",
+    "minyak_goreng": "Dầu ăn",
+    "susu": "Sữa tươi",
+    "beras": "Gạo"
+  },
+  "listTitles": {
+    "tradeJual": "Nhu cầu Thị trường: {partner} Muốn Mua {product}",
+    "tradeBeli": "Đề nghị Giao thương: Mua {product} từ {partner}",
+    "tradeRelation": "Đề nghị Hiệp định Quan hệ Thương mại Song phương: {partner}",
+    "spionase": "Báo cáo Gián điệp: {partner}",
+    "sabotase": "Phá hoại Hạ tầng: {partner}",
+    "diserang": "Tấn công Quân sự vào Lãnh thổ!",
+    "pemberontakan": "Nổi dậy Vũ trang tại {country}",
+    "icbm": "Cảnh báo Phóng Tên lửa ICBM Liên lục địa!",
+    "embassy": "Đại sứ quán: Quan hệ với {partner}",
+    "defenseAlliance": "Hiệp ước Liên minh Phòng thủ: {partner}",
+    "researchContract": "Đề nghị Hợp đồng Nghiên cứu: {partner}",
+    "hubunganPanas": "Căng thẳng Ngoại giao Gia tăng: {partner}",
+    "resolusiPBB": "Nghị quyết LHQ: {title}",
+    "keamananPBB": "Hội đồng Bảo an LHQ: {proposer} → {target}",
+    "bencana": "Thiên tai: {name} tại {province}",
+    "wabah": "Dịch bệnh: {name} tại {province}",
+    "listrik": "Khủng hoảng Năng lượng: Thiếu hụt Điện năng",
+    "hunian": "Khủng hoảng Nhà ở: Thiếu hụt Nơi ở",
+    "pangan": "Khủng hoảng An ninh Lương thực Quốc gia",
+    "tempatUmum": "Thiếu hụt Tiện ích Công cộng & Không gian Công",
+    "populasi": "Khủng hoảng Nhân khẩu học & Dân số",
+    "pajak": "Thay đổi Thuế suất Quốc gia",
+    "harga": "Điều chỉnh Giá Hàng hóa Thiết yếu",
+    "subsidi": "Thay đổi Chính sách Trợ cấp Nhà nước",
+    "sistemEkonomi": "Cải cách Hệ thống Kinh tế",
+    "demo": "Hoạt động Tuần hành & Biểu tình của Người dân",
+    "ideologi": "Thay đổi Hệ tư tưởng Quốc gia",
+    "agama": "Thiết lập Chính sách Tôn giáo Chính thức",
+    "doktrin": "Thay đổi Học thuyết Mở cửa Quốc gia",
+    "penelitian": "Tiến độ Nghiên cứu Công nghệ",
+    "kabinet": "Cải tổ Cơ cấu Nội các",
+    "keamanan": "Báo cáo Tình hình An ninh Quốc gia",
+    "bantuanSekutu": "Chi viện Quân sự từ Đồng minh",
+    "organisasi": "Tư cách Thành viên Tổ chức Quốc tế",
+    "kepuasan": "Mức độ Hài lòng của Công chúng",
+    "peringkat": "Thứ hạng Ảnh hưởng Toàn cầu",
+    "kesejahteraan": "Chỉ số Phúc lợi Xã hội"
+  },
+  "trade": {
+    "defaultPartner": "Đối tác",
+    "unit": "Đơn vị",
+    "jualTitle": "NHU CẦU THỊ TRƯỜNG: {partner} MUỐN MUA {product}",
+    "jualBadge": "Đối tác Nước ngoài",
+    "jualSender": "Phái đoàn Kinh tế {partner}",
+    "jualMessage": "Báo cáo Tổng thống! Quốc gia đối tác {partner} đang thiếu hụt mặt hàng {product} và có ý định nhập khẩu từ chúng ta. Họ đề nghị hợp đồng mua {quantity} đơn vị {product} với giá {price} NEO/đơn vị (Tổng giá trị xuất khẩu: {total} NEO). Đây là cơ hội vàng để gia tăng ngoại tệ cho ngân khố quốc gia!",
+    "exportQty": "SỐ LƯỢNG XUẤT KHẨU",
+    "offerPrice": "GIÁ ĐỀ NGHỊ",
+    "totalRevenue": "TỔNG DOANH THU",
+    "beliTitle": "ĐỀ NGHỊ GIAO THƯƠNG: MUA {product} TỪ {partner}",
+    "beliBadge": "Đối tác Nước ngoài",
+    "beliSender": "Bộ Thương mại {partner}",
+    "beliMessage": "Kính chào Tổng thống. Đối tác thương mại {partner} gửi đề nghị xuất khẩu đặc biệt tới chúng ta. Họ dự định bán {quantity} đơn vị {product} với mức giá cạnh tranh {price} NEO/đơn vị (Tổng cộng: {total} NEO). Đề nghị này rất có lợi cho nhu cầu công nghiệp quốc gia của chúng ta. Ngài có đồng ý phê duyệt giao dịch mua này không?",
+    "buyQty": "SỐ LƯỢNG",
+    "unitPrice": "ĐƠN GIÁ",
+    "totalCost": "TỔNG CHI PHÍ",
+    "reject": "TỪ CHỐI",
+    "acceptSell": "CHẤP THUẬN & BÁN",
+    "acceptBuy": "CHẤP THUẬN & MUA",
+    "tradeRelationTitle": "ĐỀ NGHỊ HIỆP ĐỊNH QUAN HỆ THƯƠNG MẠI SONG PHƯƠNG",
+    "tradeRelationBadge": "Quan hệ Thương mại",
+    "tradeRelationSuccess": "HIỆP ĐỊNH THƯƠNG MẠI VỚI {partner} ĐÃ ĐƯỢC CHÍNH THỨC HÓA",
+    "signPact": "KÝ KẾT HIỆP ĐỊNH"
+  },
+  "defense": {
+    "sabotaseTitle": "PHÁ HOẠI HẠ TẦNG: {partner}",
+    "sabotaseBadge": "Chiến dịch Phá hoại",
+    "sabotaseSuccess": "Phá hoại Thành công",
+    "sabotaseFailed": "Phá hoại Bị ngăn chặn",
+    "damageImpact": "Thiệt hại Gây ra: {effect}",
+    "facility": "Cơ sở: {target}",
+    "evacuated": "ĐỘI PHÁ HOẠI ĐÃ ĐƯỢC SƠ TÁN",
+    "completed": "CHIẾN DỊCH PHÁ HOẠI HOÀN TẤT",
+    "spionaseTitle": "BÁO CÁO CHIẾN DỊCH GIÁN ĐIỆP: {partner}",
+    "spionaseBadge": "Tình báo & Gián điệp",
+    "spionaseSuccess": "Nhiệm vụ Thành công",
+    "spionaseFailed": "Đặc vụ Bị bắt",
+    "spionaseArchived": "Báo cáo tình báo đã được lưu trữ",
+    "agentUpdated": "Trạng thái đặc vụ đã được cập nhật",
+    "pemberontakanTitle": "NỔI DẬY VŨ TRANG TẠI {country}",
+    "pemberontakanSender": "Cơ quan An ninh {country}",
+    "pemberontakanBadge": "Nổi dậy Địa phương",
+    "pemberontakanEffect": "Nguy cơ Ly khai (năm / tháng / ngày): {risk} | Nguy cơ Bất ổn Quốc gia",
+    "independenceDeclarationRisk": "Nguy cơ Tuyên bố Độc lập",
+    "affectedRegion": "Quốc gia/Khu vực Bị ảnh hưởng: {province}",
+    "risk": "Rủi ro: {risk}",
+    "recoveryCost": "Chi phí Chiến dịch Khôi phục: {cost} NEO",
+    "stabilized": "ỔN ĐỊNH ĐÃ ĐƯỢC KHÔI PHỤC THÀNH CÔNG",
+    "quellRebellion": "Trấn áp Mạnh tay Nổi dậy",
+    "diserangTitle": "TẤN CÔNG QUÂN SỰ VÀO LÃNH THỔ!",
+    "diserangBadge": "Xâm lược Quân sự",
+    "icbmTitle": "CẢNH BÁO PHÓNG TÊN LỬA ĐẠN ĐẠO (ICBM)!",
+    "icbmBadge": "Mối đe dọa Hạt nhân & Đạn đạo",
+    "attackSender": "Bộ Tổng tham mưu Các Lực lượng Vũ trang",
+    "attackTitles": {
+      "threat": "Đe dọa Biên giới: Đối phương Đang huy động Quân đội",
+      "borderAttack": "Tấn công Biên giới: Tiểu đoàn Đối phương Nổ súng!",
+      "warDeclaration": "Quốc gia Đối phương Chính thức Tuyên chiến!",
+      "invasion": "Xâm lược Toàn diện: Đánh chiếm Lãnh thổ!",
+      "invasionWithoutTerritories": "Xâm lược Toàn diện: Phòng thủ Lãnh thổ Quốc gia!"
+    },
+    "attackEffects": {
+      "threat": "Ngoại giao / Tổng động viên Khẩn cấp",
+      "borderAttack": "-5% Sức mạnh Quân sự, Thương vong 50+ Nhân mạng",
+      "warDeclaration": "Chiến tranh Đang diễn ra, Kinh tế -15%, Tín nhiệm -10%",
+      "invasion": "Nguy cơ Mất 1 Tỉnh nếu Không Phòng thủ",
+      "invasionWithoutTerritories": "Không có lãnh thổ sáp nhập nào có thể bị mất"
+    },
+    "icbmTitles": {
+      "incoming": "PHÁT HIỆN PHÓNG TÊN LỬA HẠT NHÂN (ICBM)!",
+      "programStarted": "DỰ ÁN MẬT: Khởi công Xây dựng Chương trình Hạt nhân!",
+      "programCompleted": "HẠT NHÂN KÍCH HOẠT: Chương trình Hạt nhân Quốc gia Chính thức Vận hành!",
+      "testReport": "THỬ NGHIỆM HẠT NHÂN & TÊN LỬA ICBM: {tester}"
+    },
+    "icbmSenders": {
+      "incoming": "Bộ Tư lệnh Phòng không & Không gian Quốc gia",
+      "program": "Bộ Tư lệnh Chiến lược Hạt nhân & Bộ Quốc phòng",
+      "testReport": "Cơ quan Tình báo Chiến lược & Giám sát Địa chấn Toàn cầu"
+    },
+    "icbmEffects": {
+      "incoming": "Hủy diệt Toàn bộ Đô thị & Hàng triệu Thương vong nếu Đánh chặn Thất bại",
+      "programStarted": "Dự kiến Hoàn thành: {endDate}",
+      "programCompleted": "Cơ sở Làm giàu Hạt nhân Hoạt động & Mở khóa Lắp ráp ICBM",
+      "testReport": "Tình trạng Kho Tên lửa {tester}: {count} Đơn vị Sẵn sàng Chiến đấu"
+    },
+    "targetLocation": "Mục tiêu Lãnh thổ",
+    "defaultTargetLocation": "Thủ đô",
+    "deployDefense": "Triển khai Lực lượng Phòng thủ",
+    "defenseDeployed": "PHÒNG THỦ QUÂN SỰ ĐÃ ĐƯỢC TRIỂN KHAI",
+    "impact": "Tác động",
+    "mobilizationCost": "Chi phí Huy động Phòng thủ",
+    "estimatedImpact": "Tác động Ước tính: Hủy diệt Quy mô Toàn diện",
+    "allyAid": {
+      "requestHelp": "Yêu cầu Đồng minh Chi viện",
+      "requested": "QUÂN ĐỒNG MINH ĐANG HÀNH QUÂN",
+      "noAllies": "Không có đồng minh phòng thủ nào đang hiệu lực",
+      "sender": "Bộ Tổng tham mưu Các Lực lượng Vũ trang",
+      "requestSentTitle": "ĐÃ GỬI YÊU CẦU CHI VIỆN ĐỒNG MINH",
+      "requestSentMessage": "Yêu cầu hỗ trợ phòng thủ cho {target} khi bị {attacker} tấn công đã được chuyển tới {count} đồng minh. Lực lượng của họ đang tiến về thủ đô.",
+      "arrivalTitle": "QUÂN ĐỒNG MINH ĐÃ ĐẾN",
+      "arrivalMessage": "Lực lượng từ {ally} đã có mặt tại {target} để hỗ trợ phòng thủ chống lại {attacker}."
+    }
+  },
+  "disaster": {
+    "naturalTitle": "THIÊN TAI: {name} TẠI {province}",
+    "naturalBadge": "Thiên tai",
+    "victims": "Nạn nhân Bị ảnh hưởng",
+    "financialLoss": "Thiệt hại Tài chính",
+    "infrastructureDamage": "Hư hại Hạ tầng",
+    "aidCost": "Chi phí Cứu trợ & Sơ tán",
+    "sendAid": "Gửi Viện trợ Khẩn cấp",
+    "emergencyAidSuccessTitle": "ĐÃ PHÂN BỔ VIỆN TRỢ KHẨN CẤP",
+    "emergencyAidSuccessMessage": "Đã phân bổ thành công gói cứu trợ trị giá {cost} NEO! {populationText} Thứ hạng Tổng thống tăng +5 điểm, đồng thời sự hài lòng và phúc lợi xã hội được cải thiện.",
+    "populationSaved": "Đã cứu sống {count} người.",
+    "policeOperationSuccessTitle": "Chiến dịch Cảnh sát Thành công",
+    "policeOperationSuccessMessage": "Chiến dịch cảnh sát đã được tài trợ thành công với {cost} NEO. Thứ hạng Tổng thống tăng +2 điểm, đồng thời mức độ an ninh, sự hài lòng và phúc lợi đều tăng.",
+    "handled": "ĐÃ HOÀN TẤT PHÂN BỔ CỨU TRỢ",
+    "wabahTitle": "DỊCH BỆNH: {name} TẠI {province}",
+    "wabahBadge": "Dịch bệnh",
+    "infected": "Số ca Nhiễm",
+    "quarantineCost": "Chi phí Xử lý Cách ly",
+    "quarantine": "Áp dụng Phong tỏa Cách ly Khu vực",
+    "quarantineSuccess": "ĐÃ CHÍNH THỨC ÁP DỤNG CÁCH LY KHU VỰC"
+  },
+  "outbreak": {
+    "distribution": {
+      "pandemicNone": "Năm an toàn, 0 đại dịch ({chancePercent}%)",
+      "pandemicOne": "1 đại dịch trong năm nay ({chancePercent}%)",
+      "epidemicNone": "Năm an toàn, 0 dịch bệnh ({chancePercent}%)",
+      "epidemicOne": "1 dịch bệnh trong năm nay ({chancePercent}%)",
+      "epidemicTwo": "2 dịch bệnh trong năm nay ({chancePercent}%)"
+    },
+    "medicalAssistance": {
+      "alreadyHandled": "Dịch bệnh này đã được xử lý.",
+      "populationRestored": "Đã cứu chữa thành công {count} người khỏi {eventName}."
+    }
+  },
+  "geopolitics": {
+    "allianceTitle": "ĐỀ NGHỊ LIÊN MINH PHÒNG THỦ: {partner}",
+    "allianceBadge": "Liên minh Quân sự",
+    "allianceSigned": "LIÊN MINH PHÒNG THỦ VỚI {partner} CHÍNH THỨC CÓ HIỆU LỰC",
+    "acceptAlliance": "THÀNH LẬP LIÊN MINH PHÒNG THỦ",
+    "researchContractTitle": "ĐỀ NGHỊ HỢP ĐỒNG NGHIÊN CỨU: {partner}",
+    "researchContractBadge": "Khoa học & Đổi mới",
+    "researchContractSigned": "HỢP ĐỒNG NGHIÊN CỨU VỚI {partner} ĐANG TRIỂN KHAI",
+    "acceptResearch": "BẮT ĐẦU HỢP TÁC NGHIÊN CỨU",
+    "hotRelationTitle": "CĂNG THẲNG NGOẠI GIAO GIA TĂNG: {partner}",
+    "hotRelationSender": "Bộ Ngoại giao & Tình báo Ngoại giao",
+    "hotRelationTitle20": "QUAN HỆ XẤU ĐI: {partner} ({score}/100)",
+    "hotRelationMessage20": "Cảnh báo ngoại giao! Quan hệ song phương với {partner} đã giảm xuống mức báo động ({score}/100). Căng thẳng địa chính trị có thể dẫn đến trừng phạt kinh tế, trục xuất nhà ngoại giao và thậm chí đối đầu quân sự.",
+    "hotRelationTitle15": "CĂNG THẲNG LEO THANG: {partner} GIẢM XUỐNG {score}/100",
+    "hotRelationMessage15": "Quan hệ ngoại giao với {partner} tụt xuống mức {score}/100, dưới ngưỡng an toàn 20. Hãy cân nhắc cử phái đoàn hòa bình hoặc viện trợ ngoại giao.",
+    "hotRelationTitle10": "NGUY CƠ XUNG ĐỘT: QUAN HỆ VỚI {partner} RẤT TỆ ({score}/100)",
+    "hotRelationMessage10": "Căng thẳng với {partner} đang gia tăng (điểm {score}/100). Đại sứ quán báo cáo hợp tác suy giảm và tâm lý thù địch đang dâng cao trong công chúng.",
+    "hotRelationTitle5": "BIÊN GIỚI BỊ ĐE DỌA: QUAN HỆ VỚI {partner} NGUY KỊCH ({score}/100)",
+    "hotRelationMessage5": "Quan hệ ngoại giao với {partner} lao dốc xuống {score}/100. Phe đối lập và quân đội quốc gia đó đã bắt đầu bố trí vũ khí tại biên giới.",
+    "hotRelationTitle1": "BÊN BỜ VỰC CHIẾN TRANH: QUAN HỆ VỚI {partner} TAN VỠ ({score}/100)",
+    "hotRelationMessage1": "Khẩn cấp quốc gia! Quan hệ ngoại giao với {partner} chạm mức thấp nhất ({score}/100). Liên lạc ngoại giao gần như bị cắt đứt và quân đội đối phương đang ở trạng thái báo động cao nhất. Hãy tiến hành ngoại giao khẩn cấp ngay lập tức!",
+    "hotRelationBadge": "Khủng hoảng Ngoại giao",
+    "embassyTitle": "ĐẠI DIỆN NGOẠI GIAO ĐẠI SỨ QUÁN: {partner}",
+    "embassyBadge": "Đại sứ quán",
+    "unResolutionTitle": "NGHỊ QUYẾT LHQ: {title}",
+    "resolutionSender": "Tổng Thư ký Đại hội đồng Liên Hợp Quốc",
+    "proposalLabel": "Đề xuất",
+    "targetLabel": "Mục tiêu",
+    "globalTarget": "Toàn Thế giới (Toàn cầu)",
+    "globalSector": "Lĩnh vực Hàng hóa Toàn cầu",
+    "resolutionTypes": {
+      "war_ban": "Lệnh Cấm Chiến tranh",
+      "arms_embargo": "Cấm vận Bán Vũ khí",
+      "economic_embargo": "Cấm vận Kinh tế",
+      "military_invasion": "Nghị quyết Xâm lược",
+      "production_ban": "Lệnh Cấm Sản xuất"
+    },
+    "unResolutionBadge": "Nghị quyết Đại hội đồng LHQ",
+    "openResolution": "MỞ CHI TIẾT NGHỊ QUYẾT LHQ",
+    "openEmbassy": "Mở Đại sứ quán",
+    "openBilateralDiplomacy": "Mở Ngoại giao Song phương",
+    "openCountryDetails": "Mở Chi tiết Quốc gia"
+  },
+  "basicNeeds": {
+    "electricTitle": "KHỦNG HOẢNG NĂNG LƯỢNG: THIẾU HỤT ĐIỆN QUỐC GIA",
+    "electricBadge": "Nhu cầu Năng lượng",
+    "housingTitle": "KHỦNG HOẢNG NHÀ Ở: THIẾU HỤT NƠI Ở CÔNG DÂN",
+    "housingBadge": "Quản lý Nhà ở",
+    "foodTitle": "KHỦNG HOẢNG AN NINH LƯƠNG THỰC QUỐC GIA",
+    "foodBadge": "An ninh Lương thực",
+    "publicTitle": "THIẾU HỤT TIỆN ÍCH CÔNG CỘNG & KHÔNG GIAN CÔNG",
+    "publicBadge": "Tiện ích Công cộng",
+    "populationTitle": "KHỦNG HOẢNG NHÂN KHẨU HỌC & DÂN SỐ",
+    "populationBadge": "Nhân khẩu học Công dân",
+    "solveNow": "XỬ LÝ NGAY",
+    "resolved": "ĐÃ KHẮC PHỤC KHỦNG HOẢNG",
+    "buildPowerPlant": "Xây dựng Nhà máy Điện",
+    "buildHousing": "Xây dựng Khu Nhà ở",
+    "boostFood": "Tăng Sản lượng Lương thực",
+    "buildPublicFacilities": "Xây dựng Tiện ích Công cộng",
+    "manageDemographics": "Quản lý Chính sách Dân số"
+  },
+  "tradeValidation": {
+    "closedSystem": {
+      "title": "HỆ THỐNG KINH TẾ KHÉP KÍN",
+      "message": "Quốc gia của bạn đang theo đuổi hệ thống kinh tế \"{economyName}\" quá tập trung để có thể thực hiện thương mại toàn cầu.",
+      "reasons": {
+        "1": "Hệ thống kinh tế quá tập trung (chỉ số < 60)",
+        "2": "Sự kiểm soát của chính phủ đối với các ngành kinh tế quá chặt chẽ",
+        "3": "Chính sách bảo hộ ngăn cản tiếp cận thị trường quốc tế"
+      },
+      "solutions": {
+        "1": "Chuyển hệ thống kinh tế sang Kinh tế Hỗn hợp hoặc cởi mở hơn",
+        "2": "Giảm mức độ tập trung hóa bằng cách tư nhân hóa một số ngành chiến lược",
+        "3": "Áp dụng chính sách Thương mại Tự do để mở cửa thị trường quốc tế"
+      }
+    },
+    "highCentralization": {
+      "title": "TẬP TRUNG HÓA KINH TẾ QUÁ CAO",
+      "message": "Mặc dù hệ thống kinh tế là \"{economyName}\", mức độ tập trung trung bình của các ngành vẫn quá cao (> 85) để giao thương toàn cầu.",
+      "reasons": {
+        "1": "Mức độ tập trung hóa ngành kinh tế vượt ngưỡng cho phép (85)",
+        "2": "Quá nhiều lĩnh vực bị chính phủ kiểm soát trực tiếp",
+        "3": "Chính sách kinh tế vẫn nghiêng mạnh về hướng tập trung hóa"
+      },
+      "solutions": {
+        "1": "Giảm tập trung hóa trong các lĩnh vực chế tạo, thương mại và ngân hàng",
+        "2": "Mở quyền sở hữu tài sản cho đầu tư tư nhân",
+        "3": "Tự do hóa chính sách tiền tệ và ngân hàng"
+      }
+    }
+  },
+  "tradeModals": {
+    "closedTitle": "Quyền Tiếp cận Thương mại Bị từ chối",
+    "closedSub": "Quy định Thị trường Khép kín",
+    "closedAlertTitle": "Hệ thống Kinh tế Khép kín / Xã hội Chủ nghĩa Tập trung",
+    "closedAlertDesc": "Quốc gia đối tác ({partner}) đã từ chối hoặc hủy bỏ đề nghị giao thương vì thị trường nội địa của bạn áp đặt sự kiểm soát tuyệt đối của nhà nước.",
+    "highCentralizationDesc": "Mức độ tập trung trung bình của các ngành kinh tế trong nước bạn vượt quá giới hạn cho phép đối với thương mại quốc tế.",
+    "indicatorsTitle": "Chỉ số Tập trung hóa Thị trường",
+    "scoreCentralization": "Điểm Tập trung hóa",
+    "nationalization": "Quốc hữu hóa",
+    "ideologyFactor": "Yếu tố Hệ tư tưởng",
+    "religionFactor": "Yếu tố Tôn giáo",
+    "blockingReasonsTitle": "Các Yếu tố Gây Chặn:",
+    "reasons": [
+      "Tập trung hóa kinh tế cực đoan (điểm trên 85).",
+      "Hệ tư tưởng Cộng sản/Xã hội chủ nghĩa Khép kín làm gia tăng kiểm soát của nhà nước.",
+      "Ma sát bảo hộ với các khối thương mại quốc tế."
+    ],
+    "dismiss": "Đã hiểu & Đóng",
+    "dismissInfo": "Đóng Thông tin",
+    "stepResolutionTitle": "Các Bước Giải quyết Cần thiết:",
+    "recommendations": [
+      "Thay đổi hệ thống kinh tế trong menu Chính sách Kinh tế",
+      "Hạ điểm tập trung hóa kinh tế xuống dưới 85",
+      "Cân nhắc hệ tư tưởng và quy định thương mại cởi mở hơn"
+    ]
+  },
+  "social": {
+    "religionOfficialPolicy": "Thiết lập Chính sách Tôn giáo Chính thức",
+    "ideologyShift": "Thay đổi Hệ tư tưởng Quốc gia",
+    "opennessDoctrine": "Thay đổi Học thuyết Mở cửa Quốc gia",
+    "scheduled": "Đã lên lịch",
+    "inProcess": "Đang xử lý",
+    "officialInForce": "Chính thức Có hiệu lực",
+    "policyImpact": "Tác động Chính sách:",
+    "approval": "Sự ủng hộ",
+    "religionLabel": "Tôn giáo",
+    "ideologyLabel": "Hệ tư tưởng"
+  },
+  "governance": {
+    "cabinetTitle": "Cải tổ Cơ cấu Nội các",
+    "ministry": "Bộ ngành",
+    "level": "Cấp độ",
+    "impact": "Tác động",
+    "researchTitle": "Tiến độ Nghiên cứu Công nghệ",
+    "activeResearch": "Nghiên cứu Đang chạy",
+    "strategicSector": "Lĩnh vực Chiến lược"
+  },
+  "researchNotification": {
+    "sender": "Cơ quan Nghiên cứu và Đổi mới Quốc gia (BRIN)",
+    "focusTitle": "THAY ĐỔI TRỌNG TÂM NGHIÊN CỨU",
+    "focusMessage": "Chính phủ chỉ đạo các phòng thí nghiệm và ngân sách quốc gia ưu tiên {name} ({scope}). {description}",
+    "startTitle": "BẮT ĐẦU NGHIÊN CỨU MỚI",
+    "upgradeTitle": "BẮT ĐẦU NÂNG CẤP NGHIÊN CỨU",
+    "startMessage": "Chính phủ đã bắt đầu thực hiện nghiên cứu \"{research}\". Thời gian hoàn thành dự kiến: {duration} ngày.",
+    "upgradeMessage": "Chính phủ đã bắt đầu nâng cấp nghiên cứu \"{research}\" lên cấp {level}. Thời gian hoàn thành dự kiến: {duration} ngày.",
+    "activeBadge": "Nghiên cứu Đang chạy",
+    "strategicSector": "Lĩnh vực Chiến lược",
+    "newScope": "Nghiên cứu Mới",
+    "upgradeScope": "Nâng cấp Cấp {level}",
+    "fallbackName": "Nghiên cứu Chiến lược Quốc gia",
+    "fallbackScope": "Đổi mới Công nghệ & Phát triển",
+    "fallbackDescription": "Chính phủ thiết lập trọng tâm nghiên cứu chiến lược mới nhằm thúc đẩy nhanh tiến trình phát triển quốc gia.",
+    "categories": {
+      "ekonomi": {
+        "name": "Nghiên cứu Kinh tế & Công nghiệp",
+        "scope": "Sản xuất, Chế tạo, Khai khoáng & Hậu cần",
+        "description": "Phát triển công nghệ chế tạo, hiệu quả chuỗi cung ứng khai khoáng, tự động hóa sản xuất và gia tăng nguồn thu ngoại tệ quốc gia."
+      },
+      "militer": {
+        "name": "Nghiên cứu Quân sự & Quốc phòng",
+        "scope": "Khí tài, Tác chiến Mạng & Phòng thủ Hạt nhân",
+        "description": "Hiện đại hóa lực lượng tác chiến bộ binh, hải quân và không quân; phòng thủ không gian mạng; hệ thống đánh chặn tên lửa đạn đạo; và năng lượng hạt nhân quân sự."
+      },
+      "diplomasi": {
+        "name": "Nghiên cứu Ngoại giao & Tình báo",
+        "scope": "Địa chính trị, Mật mã học & Tình báo Toàn cầu",
+        "description": "Củng cố mạng lưới tình báo quốc tế, mã hóa cấp độ cao và vị thế đàm phán ngoại giao tại Liên Hợp Quốc."
+      }
+    }
+  },
+  "security": {
+    "nationalSecurityReport": "Báo cáo Tình hình An ninh Quốc gia",
+    "affectedCitizens": "Công dân Bị ảnh hưởng",
+    "totalLoss": "Tổng Thiệt hại",
+    "responseCost": "Chi phí Xử lý",
+    "securityOperationsComplete": "CHIẾN DỊCH AN NINH & VÃN HỒI TRẬT TỰ HOÀN TẤT",
+    "deploySecurity": "Triển khai Chiến dịch An ninh",
+    "alliedAid": "Chi viện Quân sự Đồng minh",
+    "allyLabel": "Đồng minh",
+    "attackerLabel": "Bên tấn công",
+    "allianceStatus": "Trạng thái Liên minh",
+    "activeStatus": "ĐANG HIỆU LỰC",
+    "deadlineLabel": "Hạn chót Trả lời",
+    "rejectionPenaltyLabel": "Chế tài Từ chối",
+    "rejectionPenalty": "Quan hệ {value}",
+    "aidApproved": "CHI VIỆN QUÂN SỰ ĐÃ ĐƯỢC PHÊ DUYỆT",
+    "requestRejected": "YÊU CẦU BỊ TỪ CHỐI",
+    "requestExpired": "YÊU CẦU ĐÃ KẾT THÚC / HẾT HẠN",
+    "requestPending": "YÊU CẦU ĐANG CHỜ",
+    "aidAccepted": "CHI VIỆN QUÂN SỰ ĐƯỢC CHẤP NHẬN CHÍNH THỨC",
+    "offerExpired": "ĐỀ NGHỊ ĐÃ HẾT HẠN",
+    "aidRejected": "CHI VIỆN BỊ TỪ CHỐI",
+    "infantry": "Bộ binh",
+    "armored": "Xe Thiết giáp",
+    "jets": "Tiêm kích",
+    "warships": "Tàu chiến",
+    "orgMembership": "Tư cách Thành viên Tổ chức Quốc tế",
+    "accepted": "Được chấp nhận",
+    "rejected": "Bị từ chối",
+    "securityRisk": "Rủi ro An ninh & Gây rối Trật tự",
+    "operationsComplete": "CHIẾN DỊCH AN NINH HOÀN TẤT",
+    "ignore": "Bỏ qua"
+  },
+  "electricityCrisis": {
+    "hideDetail": "Ẩn Chi tiết",
+    "viewDetail": "Xem Chi tiết Đầy đủ",
+    "crisisDetail": "Chi tiết Khủng hoảng",
+    "deficit": "Thiếu hụt Điện",
+    "severity": "Mức độ Nghiêm trọng",
+    "duration": "Thời lượng Ước tính",
+    "remainingDays": "Số ngày Còn lại",
+    "startDate": "Bắt đầu",
+    "affectedAreas": "Khu vực Bị ảnh hưởng",
+    "govImpactTitle": "Tác động đối với Chính phủ",
+    "govImpactDesc": "Cuộc khủng hoảng điện năng này tác động trực tiếp đến mức độ tín nhiệm của công chúng. Mỗi thông báo thiếu hụt sẽ làm giảm điểm hài lòng của người dân.",
+    "resolveButton": "Xử lý & Áp dụng Tác động",
+    "days": "ngày"
+  },
+  "demo": {
+    "policyMenuUnavailable": "Menu chính sách cho yêu sách này hiện chưa khả dụng.",
+    "currentlyInStreets": "hiện đang tràn xuống đường.",
+    "economyUnavailableTitle": "Menu kinh tế không khả dụng",
+    "economyUnavailableMessage": "Mở hộp thoại này từ một phiên chơi đang hoạt động để thay đổi chính sách.",
+    "generated": {
+      "subsidyTitle": "Biểu tình Quy mô Lớn: Phản đối Cắt bỏ Trợ cấp {subsidyName}",
+      "subsidySender": "Liên minh Công đoàn, Sinh viên & Tổ chức Xã hội Dân sự",
+      "subsidyMessage": "Làn sóng biểu tình bùng phát sau khi chính phủ rút bỏ trợ cấp {subsidyName}. Khoảng {demonstratorCount} người đổ xuống đường đòi khôi phục hỗ trợ và bảo trợ xã hội.",
+      "priceSender": "Hiệp hội Người tiêu dùng, Tiểu thương & Cộng đồng Dân cư",
+      "priceextremeTitle": "Bạo loạn & Biểu tình Khẩn cấp: Giá {itemName} Tăng vọt",
+      "priceextremeMessage": "Khoảng {demonstratorCount} người phong tỏa các trung tâm phân phối sau khi giá {itemName} nhảy vọt {levelJump} bậc, từ Rp {oldPrice} lên Rp {newPrice}. Đám đông đòi hủy bỏ chính sách giá.",
+      "pricestandardTitle": "Biểu tình Người dân: Phản đối Tăng giá {itemName}",
+      "pricestandardMessage": "Khoảng {demonstratorCount} người dân xuống đường phản đối việc tăng giá {itemName} từ Rp {oldPrice} lên Rp {newPrice}. Hiệp hội người tiêu dùng kêu gọi bình ổn giá.",
+      "taxTitle": "Đình công & Biểu tình Toàn quốc: Phản đối Tăng {taxName}",
+      "taxSender": "Tổng Liên đoàn Lao động & Hiệp hội Doanh nghiệp Công nghiệp Quốc gia",
+      "taxMessage": "Khoảng {demonstratorCount} lao động phát động đình công sau khi mức thuế {taxName} tăng {rateDifference} điểm, từ {oldRate}% lên {newRate}%. Người biểu tình đòi thu hồi chính sách."
+    },
+    "cause": "Nguyên nhân",
+    "actions": {
+      "ignored": "Chính phủ không phản hồi cuộc biểu tình. Hành động được đánh dấu là bỏ qua và biểu tình vẫn tiếp diễn.",
+      "fulfilled": {
+        "subsidi": "Chính phủ chấp thuận yêu sách trợ cấp. Người biểu tình tự giải tán và thứ hạng Tổng thống tăng {bonus} điểm.",
+        "harga": "Chính phủ chấp thuận yêu sách điều chỉnh giá. Người biểu tình tự giải tán và thứ hạng Tổng thống tăng {bonus} điểm.",
+        "pajak": "Chính phủ chấp thuận yêu sách rà soát thuế. Người biểu tình tự giải tán và thứ hạng Tổng thống tăng {bonus} điểm."
+      },
+      "dialogStarted": "Chính phủ đã mở diễn đàn đối thoại với đại diện người biểu tình."
+    },
+    "options": {
+      "water_cannon": {
+        "title": "Vòi rồng (Phun nước Áp suất cao)",
+        "subtitle": "Phun tia nước áp suất cao",
+        "description": "Phun dòng nước áp suất cao để giải tán đám đông mà không gây thương tích chí mạng.",
+        "effectiveness": "Thấp (40% khả năng giải tán)",
+        "casualties": "0% thương vong nhân mạng",
+        "impact": "Hài lòng -5, thứ hạng -2. Nếu thất bại, đám đông trở nên hung hăng hơn và chế giễu lực lượng chức năng."
+      },
+      "gas_air_mata": {
+        "title": "Hơi cay",
+        "subtitle": "Khí CS để giải tán đám đông",
+        "description": "Bắn đạn hơi cay CS vào đám đông khiến mắt và đường hô hấp bị kích ứng.",
+        "effectiveness": "Trung bình (70% khả năng giải tán)",
+        "casualties": "1%–3% bị thương hoặc ngạt thở",
+        "impact": "Hài lòng -10, thứ hạng -5. Có thể vấp phải chỉ trích nhẹ từ Liên Hợp Quốc."
+      },
+      "jam_malam": {
+        "title": "Giới nghiêm & Phong tỏa",
+        "subtitle": "Tình trạng khẩn cấp dân sự, cắt internet và đóng đường",
+        "description": "Ban bố tình trạng khẩn cấp dân sự, đóng các tuyến đường vào thủ đô và cắt kết nối mạng internet.",
+        "effectiveness": "Trung bình (cần 2 ngày)",
+        "casualties": "0% thương vong nhân mạng",
+        "impact": "Hài lòng -8, thứ hạng -5. Dòng tiền hàng ngày tạm thời chậm lại do hoạt động kinh doanh bị gián đoạn."
+      },
+      "brimob": {
+        "title": "Cảnh sát Cơ động / Chống bạo động",
+        "subtitle": "Lực lượng chống bạo động trang bị khiên chắn",
+        "description": "Điều động lực lượng chống bạo động mang khiên và dùi cui để bắt giữ hoặc đẩy lùi người biểu tình.",
+        "effectiveness": "Cao (85% khả năng giải tán)",
+        "casualties": "5%–12% bị thương nặng hoặc nguy kịch",
+        "impact": "Hài lòng -15, thứ hạng -10. Kích hoạt chỉ trích nhân quyền từ LHQ và giảm 20 điểm quan hệ ngoại giao."
+      },
+      "militer": {
+        "title": "Quân đội (Vũ trang Đầy đủ)",
+        "subtitle": "Xe thiết giáp, xe tăng và binh sĩ vũ trang",
+        "description": "Điều động xe thiết giáp, xe tăng và súng đạn để cưỡng chế giải tán đám đông bằng vũ lực.",
+        "effectiveness": "Rất cao (95% khả năng giải tán)",
+        "casualties": "20%–35% thương vong nhân mạng",
+        "impact": "Hài lòng -25, thứ hạng -20. LHQ gần như chắc chắn sẽ họp khẩn cấp để áp đặt lệnh cấm vận."
+      }
+    },
+    "causes": {
+      "subsidi": "Trợ cấp",
+      "harga": "Giá cả",
+      "pajak": "Thuế"
+    },
+    "statuses": {
+      "active": "Đang diễn ra",
+      "inDialogue": "Đang đối thoại",
+      "ignored": "Bị bỏ qua",
+      "completed": "Đã kết thúc",
+      "riot": "Bạo loạn",
+      "ongoing": "Đang diễn ra"
+    },
+    "tooltips": {
+      "hardPower": "Sử dụng lực lượng an ninh để cưỡng chế giải tán đám đông",
+      "dialog": "Tiến hành đối thoại công khai và lắng nghe nguyện vọng của người biểu tình",
+      "fulfill": "Đáp ứng yêu sách kinh tế của người biểu tình để xoa dịu sự phẫn nộ công chúng",
+      "ignore": "Để mặc cuộc biểu tình diễn ra mà không có sự can thiệp của chính phủ"
+    },
+    "mass": "Đám đông",
+    "people": "người",
+    "status": "Trạng thái",
+    "ongoing": "ĐANG DIỄN RA",
+    "hardPower": "Trấn áp Mạnh tay",
+    "dialog": "Đối thoại Công khai",
+    "fulfill": "Đáp ứng Yêu sách",
+    "ignore": "Bỏ qua Cuộc biểu tình",
+    "disperseModalTitle": "Biện pháp An ninh Quốc gia",
+    "disperseModalSub": "Lựa chọn Chiến dịch An ninh",
+    "operationCost": "Chi phí Chiến dịch",
+    "cancel": "Hủy",
+    "confirmDisperse": "Có, Giải tán!",
+    "understood": "Đã hiểu",
+    "securityUnit": "Đơn vị An ninh Nội địa",
+    "treasuryBalance": "Ngân khố Quốc gia",
+    "operationOptions": "Lựa chọn Chiến dịch An ninh",
+    "effectiveness": "Hiệu quả",
+    "successChance": "Tỷ lệ Thành công",
+    "casualties": "Thương vong Nhân mạng",
+    "consequences": "Tác động & Hệ quả",
+    "highUNReviewRisk": "Nguy cơ diễn ra phiên họp nhân quyền quốc tế của LHQ rất cao.",
+    "sanctionsLikely": "Nghị quyết trừng phạt cấm vận của LHQ gần như chắc chắn sẽ xuất hiện!",
+    "executeOperation": "Thực thi Chiến dịch",
+    "insufficientFunds": "Ngân khố Không đủ",
+    "crowdImpact": "Tác động lên Đám đông Biểu tình",
+    "injuryImpact": "Kích ứng hơi cay, giẫm đạp và chấn thương thể chất",
+    "populationImpact": "Làm giảm dân số chính thức của quốc gia",
+    "dispersed": "Đám đông đã được giải tán thành công",
+    "stillAtSite": "Vẫn đang bám trụ tại hiện trường",
+    "confirmTitle": "Xác nhận Chiến dịch Lực lượng Chức năng",
+    "confirmSubtitle": "Hành động Giải tán Đám đông",
+    "confirmWarning": "Hành động này sẽ sử dụng sức mạnh cưỡng chế của nhà nước. Nguy cơ đụng độ vật lý, thương vong/bị thương, sụt giảm Chỉ số Hài lòng của Người dân và sụt giảm Thứ hạng Tổng thống là điều không thể tránh khỏi!",
+    "confirmQuestion": "Bạn có chắc chắn muốn triển khai chiến dịch giải tán này không?",
+    "reportTitleSuccess": "BÁO CÁO CHIẾN DỊCH GIẢI TÁN ĐÁM ĐÔNG",
+    "reportTitleClash": "BÁO CÁO ĐỤNG ĐỘ / BẠO LOẠN",
+    "injured": "Số người Bị thương",
+    "killed": "Thiệt mạng / Nguy kịch",
+    "remainingProtesters": "Số người Biểu tình Còn lại",
+    "dialogForumTitle": "Diễn đàn Đối thoại Công khai",
+    "warningLabel": "Cảnh báo",
+    "backToGame": "Quay lại Trò chơi",
+    "laborLeader": "Lãnh đạo Công đoàn",
+    "protesterRep": "Đại diện Đám đông Biểu tình",
+    "anger": "Mức độ Phẫn nộ của Đám đông",
+    "trust": "Niềm tin Công chúng",
+    "demandsTitle": "Danh sách Yêu sách của Nhân dân",
+    "refreshChoices": "Đổi Phương án Phản hồi",
+    "disperseWithPolice": "Giải tán bằng Lực lượng An ninh",
+    "sessionStarted": "Phiên đối thoại công khai đã bắt đầu. Hãy chọn phản hồi tối ưu nhất để hạ nhiệt căng thẳng.",
+    "negotiationFailed": "Không thể kết nối tới dịch vụ đàm phán.",
+    "policyNegotiationFailed": "Không thể kết nối tới dịch vụ đàm phán chính sách.",
+    "policyChangesConfirmed": "Chính phủ đã xác nhận yêu sách: {demand}. Thay đổi: {changes}.",
+    "policyFollowUpCommitted": "Chính phủ cam kết xử lý tiếp theo đối với yêu sách: {demand}.",
+    "operation": {
+      "notFoundTitle": "Không tìm thấy Cuộc biểu tình",
+      "notFoundMessage": "Không có cuộc biểu tình nào đang diễn ra để giải tán.",
+      "budgetTitle": "Ngân sách Không đủ",
+      "insufficientBudget": "Ngân khố quốc gia không đủ cho chiến dịch {operationName} (có sẵn {currentBudget} NEO trên tổng số {requiredBudget} NEO cần thiết).",
+      "clashTitle": "🔥 Báo cáo Đụng độ / Bạo loạn",
+      "reportTitle": "🚨 Báo cáo Chiến dịch Giải tán Đám đông",
+      "sender": "Đơn vị An ninh Nội địa",
+      "clashMessage": "Chiến dịch {operationName} thất bại trong việc kiềm chế biểu tình. Tình hình leo thang thành bạo loạn; {injuredCount} người dân bị thương và đám đông còn lại {remainingMassa} người.",
+      "reportMessage": "Chiến dịch {operationName} hoàn tất. Đám đông còn lại {remainingMassa} người; ghi nhận {injuredCount} người dân bị thương.",
+      "infrastructureTitle": "⚠️ Cảnh báo: Hạ tầng Hư hại do Bạo loạn Biểu tình",
+      "infrastructureSender": "Bộ Công trình Công cộng & An ninh Quốc gia",
+      "infrastructureMessage": "Nỗ lực giải tán đám đông bằng {operationName} đã không dập tắt được biểu tình và châm ngòi cho hành vi quá khích. Nhiều công trình công cộng bị hư hại. Hãy khẩn trương khôi phục ổn định quốc gia!",
+      "unSanctionsTitle": "🚨 LHQ Họp Khẩn cấp: Trừng phạt Cấm vận Kinh tế",
+      "unCondemnationTitle": "🌐 Chỉ trích Quốc tế: Vi phạm Nhân quyền",
+      "unSender": "Hội đồng Bảo an & Hội đồng Nhân quyền LHQ",
+      "unSanctionsMessage": "Hội đồng Bảo an Liên Hợp Quốc đã triệu tập cuộc họp khẩn cấp lên án việc sử dụng lực lượng quân sự vũ trang hạng nặng tại {country} khiến tới {casualties} người thương vong. Dự thảo Nghị quyết Trừng phạt Cấm vận Kinh tế sẽ lập tức được đưa vào chương trình bỏ phiếu!",
+      "unCondemnationMessage": "Hội đồng Nhân quyền Liên Hợp Quốc lên án việc triển khai {operationName} tại {country} (ghi nhận {casualties} thương vong). Quan hệ song phương với {affectedCountryCount} quốc gia đề cao nhân quyền sụt giảm nghiêm trọng!",
+      "resultRiotTitle": "🔥 Chiến dịch Thất bại / Bạo loạn!",
+      "resultWaterCannonFailure": "Vòi rồng thất bại trong việc đẩy lùi người biểu tình! Đám đông chế giễu lực lượng chức năng và cuộc biểu tình ngày càng lan rộng. Hài lòng -{kepuasanPenalty} điểm và Thứ hạng Tổng thống -{ratingPenalty} điểm.",
+      "resultOperationFailure": "Lực lượng chức năng bị áp đảo! Việc triển khai {operationName} châm ngòi cho đụng độ ({casualties} thương vong nhân mạng). Hài lòng -{kepuasanPenalty} điểm và Thứ hạng Tổng thống -{ratingPenalty} điểm!",
+      "resultSuccessTitle": "🚨 Chiến dịch Giải tán Hoàn tất",
+      "resultSuccessWithCasualties": "Đám đông biểu tình đã được giải tán thành công bằng {operationName}. Ghi nhận {casualties} người thiệt mạng hoặc bị thương. Sự hài lòng của Người dân -{kepuasanPenalty} điểm và Thứ hạng Tổng thống -{ratingPenalty} điểm.",
+      "resultSuccessNoCasualties": "Đám đông biểu tình đã được giải tán thành công bằng {operationName}. Không có thương vong nhân mạng. Sự hài lòng của Người dân -{kepuasanPenalty} điểm và Thứ hạng Tổng thống -{ratingPenalty} điểm."
+    },
+    "negotiationLines": {
+      "sentence": "{opener} {subject}.",
+      "userOpeners": {
+        "0": "Khẳng định",
+        "1": "Truyền đạt",
+        "2": "Công bố",
+        "3": "Ấn định",
+        "4": "Đưa ra",
+        "5": "Tuyên bố",
+        "6": "Đề xuất",
+        "7": "Mở ra",
+        "8": "Thúc đẩy",
+        "9": "Bảo đảm"
+      },
+      "userSubjects": {
+        "HARD_POWER": {
+          "0": "giới hạn ngân sách của chính phủ",
+          "1": "việc bác bỏ toàn bộ yêu sách",
+          "2": "lời cảnh báo trước khi đóng diễn đàn",
+          "3": "lệnh cấm phong tỏa đường sá",
+          "4": "việc lập lại trật tự đối với các hành vi gây rối dịch vụ công",
+          "5": "lằn ranh đỏ của chính sách tài khóa"
+        },
+        "SOFT_POWER": {
+          "0": "tổ công tác về giá lương thực",
+          "1": "lịch trình đàm phán ba ngày",
+          "2": "cuộc kiểm toán chung về phân phối gạo",
+          "3": "diễn đàn đại diện người lao động và chính phủ",
+          "4": "báo cáo công khai về thuế VAT",
+          "5": "hòa giải cùng các nhân sĩ cộng đồng"
+        },
+        "CONCESSION": {
+          "0": "trợ cấp gạo cho các hộ gia đình dễ tổn thương",
+          "1": "khoản hỗ trợ tiền mặt khẩn cấp",
+          "2": "việc rà soát thuế suất VAT đối với nhu yếu phẩm",
+          "3": "quỹ bình ổn giá thị trường",
+          "4": "giảm nhẹ thuế cho doanh nghiệp nhỏ",
+          "5": "chương trình bình ổn giá lương thực trong tuần này"
+        }
+      },
+      "npcOpeners": {
+        "0": "Đám đông nhận thấy",
+        "1": "Chúng tôi nghe thấy",
+        "2": "Người lao động cảm thấy",
+        "3": "Người dân yêu cầu",
+        "4": "Đại diện tại hiện trường nhìn nhận",
+        "5": "Các gia đình bị ảnh hưởng đang chờ đợi",
+        "6": "Liên minh công đoàn khẳng định",
+        "7": "Cộng đồng tại cơ sở cảm nhận",
+        "8": "Chúng tôi cần bảo đảm rằng",
+        "9": "Nhân dân muốn thấy"
+      },
+      "npcSubjects": {
+        "HARD_POWER": {
+          "0": "gây sức ép sẽ không làm giá lương thực giảm xuống",
+          "1": "đe dọa không phải là câu trả lời cho gánh nặng sinh hoạt",
+          "2": "trấn áp mà không có giải pháp sẽ làm căng thẳng thêm sâu sắc",
+          "3": "sự bác bỏ hoàn toàn khiến niềm tin ngày càng mong manh",
+          "4": "chính phủ cần lắng nghe trước khi áp dụng biện pháp cứng rắn",
+          "5": "diễn đàn này không được biến thành nơi đe dọa"
+        },
+        "SOFT_POWER": {
+          "0": "một lộ trình rõ ràng sẽ cho chúng tôi lý do để kiềm chế đám đông",
+          "1": "đối thoại cần đi kèm những mục tiêu có thể giám sát",
+          "2": "sự minh bạch là bước đầu để khôi phục niềm tin",
+          "3": "chúng tôi sẵn sàng hợp tác nếu có đầu mối chịu trách nhiệm cụ thể",
+          "4": "có thể cho thêm thời gian nếu các nhu cầu cấp bách vẫn được giải quyết",
+          "5": "bước đi này cần sớm được chứng minh trên thực tế"
+        },
+        "CONCESSION": {
+          "0": "bước đi thiết thực này mang lại hy vọng cho những gia đình gặp khó khăn",
+          "1": "sự hỗ trợ kịp thời có thể làm dịu tình hình tại hiện trường",
+          "2": "cam kết này cần được giám sát cho tới khi thực sự đến tay người dân",
+          "3": "chúng tôi trân trọng sự dũng cảm của chính phủ khi hành động",
+          "4": "niềm tin bắt đầu nảy nở khi chính sách đứng về phía nhu yếu phẩm",
+          "5": "đám đông sẽ đánh giá qua kết quả thực thi chứ không chỉ lời tuyên bố"
+        }
+      },
+      "successSubjects": {
+        "0": "thỏa thuận này được chấp nhận; chúng tôi sẽ giám sát quá trình thực thi",
+        "1": "con đường hòa bình đã rộng mở và đám đông sẽ giải tán trong trật tự"
+      },
+      "riotResponse": "Sự từ chối này đã châm ngòi cho bạo loạn. Đàm phán thất bại.",
+      "walkoutResponse": "Sự kiên nhẫn của chúng tôi đã cạn kiệt. Đại diện đám đông rời khỏi diễn đàn.",
+      "events": {
+        "blockade": "Đám đông đang phong tỏa lối vào trung tâm chính quyền.",
+        "clashes": "Các vụ đụng độ lẻ tẻ bắt đầu nổ ra quanh địa điểm biểu tình.",
+        "riot": "Bạo loạn lan rộng; các công trình công cộng có nguy cơ bị phá hoại."
+      },
+      "policySubjects": {
+        "tax": "chính sách thuế",
+        "price": "giá hàng hóa thiết yếu",
+        "subsidy": "phân bổ trợ cấp"
+      },
+      "noDetailedChanges": "chưa có thay đổi chi tiết nào được ghi nhận",
+      "policyResponses": {
+        "riot": "Chúng tôi ghi nhận chính phủ đã xác nhận yêu sách “{demand}”, bao gồm {actionSummary}. Tuy nhiên, cơn phẫn nộ của đám đông vẫn đang dâng cao; thông báo này chưa đủ để ngăn chặn bạo loạn.",
+        "walkout": "Chúng tôi ghi nhận xác nhận đối với “{demand}” liên quan đến {subject} ({actionSummary}), nhưng sự kiên nhẫn của các đại diện đã hết. Chúng tôi rời diễn đàn và sẽ chờ bằng chứng thực thi ngoài thực tế.",
+        "success": "Chúng tôi chấp nhận xác nhận của chính phủ đối với yêu sách “{demand}”. Thay đổi về {subject} được ghi nhận là {actionSummary}. Chúng tôi sẽ truyền đạt thỏa thuận này tới đám đông và giám sát việc thực hiện.",
+        "ongoing": "Chúng tôi ghi nhận chính phủ đã xác nhận yêu sách “{demand}”. Đối với {subject}, thay đổi được thông báo là {actionSummary}. Đây là bước đi phù hợp; chúng tôi sẽ theo dõi việc triển khai và đề nghị đại diện nhân dân cùng tham gia giám sát."
+      }
+    }
+  },
+  "economicChange": {
+    "tax": {
+      "sender": "Tổng cục Thuế & Liên hiệp Các Hiệp hội",
+      "increaseTitle": "Phản đối Công chúng: Tăng Thuế suất {taxName} ({oldRate}% → {newRate}%)",
+      "increaseMessage": "Công đoàn lao động và giới doanh nghiệp bày tỏ sự thất vọng trước việc tăng thuế suất {taxName} từ {oldRate}% lên {newRate}%. Chính sách này bị đánh giá là làm suy giảm sức mua và gia tăng gánh nặng vốn cho ngành công nghiệp.",
+      "decreaseTitle": "Hoan nghênh Công chúng: Giảm Thuế suất {taxName} ({oldRate}% → {newRate}%)",
+      "decreaseMessage": "Người dân và giới công nghiệp hoan nghênh chính sách giảm thuế suất {taxName} từ {oldRate}% xuống {newRate}%. Bước đi này được kỳ vọng sẽ kích thích tiêu dùng nội địa và nâng cao năng lực cạnh tranh đầu tư."
+    },
+    "price": {
+      "sender": "Hiệp hội Tiểu thương Chợ & Người tiêu dùng",
+      "increaseTitle": "Tăng giá: {itemName} Tăng vọt (Rp {oldPrice} → Rp {newPrice})",
+      "increaseMessage": "Các hộ gia đình và tiểu thương nhỏ lẻ than phiền về việc giá {itemName} tăng từ Rp {oldPrice} lên Rp {newPrice}. Mức tăng này gây áp lực lên sức mua của người dân thu nhập thấp.",
+      "decreaseTitle": "Giá cả Phải chăng: {itemName} Giảm giá (Rp {oldPrice} → Rp {newPrice})",
+      "decreaseMessage": "Người dân hoan nghênh việc giá {itemName} giảm từ Rp {oldPrice} xuống Rp {newPrice}. Giá lương thực dễ tiếp cận hơn giúp kiềm chế lạm phát và nâng cao mức độ hài lòng của công chúng."
+    },
+    "subsidy": {
+      "sender": "Bộ Tài chính & Các Tổ chức Xã hội",
+      "grantedTitle": "Phân bổ Trợ cấp: {subsidyName} Đã được Cấp Chính thức",
+      "grantedMessage": "Quyết định của chính phủ về việc phân bổ trợ cấp {subsidyName} được đón nhận tích cực. Khoản hỗ trợ này được đánh giá là giúp cải thiện sức mua và phúc lợi cho người dân.",
+      "withdrawnTitle": "Bất mãn Dâng cao: Cắt bỏ {subsidyName}",
+      "withdrawnMessage": "Sự bất mãn và phản đối xuất hiện sau khi chính phủ rút bỏ trợ cấp {subsidyName}. Việc điều chỉnh ngân sách bị lo ngại sẽ làm tăng gánh nặng sinh hoạt cho người dân."
+    },
+    "system": {
+      "sender": "Bộ Điều phối Kinh tế & Hội đồng Kinh tế Quốc gia",
+      "title": "Cải cách Hệ thống Kinh tế: {systemName} ({sliderValue}%)",
+      "message": "Chính phủ cập nhật định hướng chính sách và hệ thống kinh tế quốc gia sang {systemName} (điểm phổ kinh tế: {sliderValue}%). Thay đổi này ảnh hưởng đến giá cả, quyền sở hữu tài sản chiến lược, việc làm và ngoại thương.",
+      "label": "Hệ thống",
+      "spectrum": "Phổ Kinh tế",
+      "applied": "Đã áp dụng Thẻ Chính sách"
+    }
+  },
+  "policyNotice": {
+    "policyImpact": "Tác động Chính sách",
+    "ministry": "Bộ ngành",
+    "activeResearch": "Nghiên cứu Đang chạy",
+    "strategicSector": "Lĩnh vực Chiến lược"
+  },
+  "durationUnits": {
+    "monthOne": "{count} tháng",
+    "monthMany": "{count} tháng",
+    "yearOne": "{count} năm",
+    "yearMany": "{count} năm"
+  },
+  "resultModals": {
+    "provinceReferendumInactiveTitle": "Trưng cầu Dân ý Không còn Diễn ra",
+    "provinceReferendumInactiveMessage": "Cuộc trưng cầu dân ý tại {target} đã kết thúc hoặc không còn hiệu lực. Không có hành động nào được thực hiện.",
+    "provinceCrackdownTitle": "Đám đông Bị giải tán bằng Vũ lực",
+    "provinceCrackdownMessage": "{baseMessage} Lực lượng đã giải tán đám đông bằng vũ lực: ghi nhận {casualties} thương vong nhân mạng và căng thẳng tăng thêm {increase} điểm lên mức {tension}/100.{referendumNote}",
+    "provinceCrackdownPendingReferendumNote": " Hành động trấn áp này làm gia tăng sự ủng hộ dành cho nền độc lập trong cuộc trưng cầu dân ý đang diễn ra.",
+    "provinceCrackdownStartedReferendumNote": " Căng thẳng đã chạm mốc 100; cuộc trưng cầu dân ý đòi độc lập bắt đầu và kéo dài đến {votingEndsAt}.",
+    "diplomaticActionBlockedTitle": "Hành động Ngoại giao Bị chặn",
+    "diplomaticActionBlockedMessage": "Đề nghị với {country} không thể được xử lý trong thời gian Chiến tranh Song phương hoặc Lệnh Cấm vận Kinh tế của LHQ vẫn đang có hiệu lực.",
+    "embassyOfferIneligibleTitle": "Đề nghị Đại sứ quán Không còn Đủ điều kiện",
+    "embassyOfferIneligibleMessage": "Quan hệ với {country} phải đạt tối thiểu {minimumRelation} để có thể chấp thuận đề nghị xây dựng Đại sứ quán.",
+    "embassyAlreadyAvailableTitle": "Đại sứ quán Đã sẵn có",
+    "embassyAlreadyAvailableMessage": "Đại sứ quán với {country} đã hoạt động hoặc đang được xây dựng, nên đề nghị đang chờ xử lý không còn cần thiết nữa.",
+    "tradeEmbargoTitle": "Giao dịch Bị chặn bởi Cấm vận LHQ",
+    "tradeEmbargoMessage": "Không thể thực hiện giao thương với {country} khi lệnh cấm vận kinh tế của LHQ vẫn đang có hiệu lực.",
+    "unknownPartner": "quốc gia liên quan",
+    "exportSuccessTitle": "Giao dịch Xuất khẩu Thành công",
+    "exportSuccessMessage": "Đã xuất khẩu thành công {quantity} đơn vị {product} sang {country} với giá trị +{totalPrice} NEO! Quan hệ song phương tăng +5 điểm.",
+    "importSuccessTitle": "Giao dịch Nhập khẩu Thành công",
+    "importSuccessMessage": "Đã nhập khẩu thành công {quantity} đơn vị {product} từ {country} với giá trị -{totalPrice} NEO! Quan hệ song phương tăng +5 điểm.",
+    "rebellionSuppressedTitle": "Đã Dập tắt Nổi dậy Thành công!",
+    "rebellionSuppressedMessage": "Lực lượng an ninh đã được điều động thành công và dập tắt cuộc nổi dậy. Ngân sách bị khấu trừ {cost} NEO, và Thứ hạng Tổng thống của ngài tăng +2 điểm!",
+    "covertInsufficientFundsTitle": "NGÂN KHỐ QUỐC GIA KHÔNG ĐỦ",
+    "covertInsufficientFundsMessage": "Việc xử lý \"{notificationTitle}\" cần {cost} NEO, trong khi ngân khố khả dụng chỉ có {budget} NEO. Hành động chưa được xử lý; thông báo vẫn đang chờ phản hồi.",
+    "covertInsufficientFundsResultTitle": "Ngân khố Quốc gia Không đủ",
+    "covertInsufficientFundsResultMessage": "Cần {cost} NEO, hiện có {budget} NEO. Đặc vụ chưa bị bắt và thông báo vẫn có thể được xử lý sau khi ngân khố đủ tiền.",
+    "covertSpyHandledTitle": "Đặc vụ Gián điệp Đã bị Bắt",
+    "covertSpyHandledMessage": "Đặc vụ đã bị bắt giữ thành công. Chi phí chiến dịch {cost} NEO đã được thanh toán; tác động gián điệp không được áp dụng.",
+    "covertSabotageHandledTitle": "Đã Xử lý Phá hoại Thành công",
+    "covertSabotageHandledMessage": "Hư hại đã được khắc phục thành công. Chi phí chiến dịch {cost} NEO đã được thanh toán; tác động phá hoại không được áp dụng.",
+    "defenseAttackHandledTitle": "Đang Phản ứng trước Tấn công Quân sự",
+    "defenseOperationHandledTitle": "Chiến dịch Phòng thủ Thành công",
+    "defenseHandledMessage": "Chiến dịch xử lý \"{notificationTitle}\" đã được sư đoàn phòng thủ và tình báo quốc gia thực hiện thành công!",
+    "allyHelpRejectedTitle": "Yêu cầu Chi viện Bị từ chối",
+    "allyHelpRejectedMessage": "Chính phủ đã từ chối yêu cầu chi viện quân sự từ {country}. Liên minh phòng thủ vẫn tiếp tục duy trì, nhưng quan hệ song phương giảm đi {penalty} điểm.",
+    "disasterAidRejectedTitle": "Viện trợ Thiên tai Bị từ chối",
+    "disasterAidRejectedMessage": "Ngài đã từ chối cung cấp cứu trợ để xử lý \"{notificationTitle}\". Thứ hạng Tổng thống giảm 4 điểm do phản ứng tiêu cực từ công chúng.",
+    "diplomacyBlockedGenericTitle": "Hành động Ngoại giao Bị chặn",
+    "diplomacyBlockedGenericMessage": "Không thể thực hiện hành động ngoại giao trong thời gian Chiến tranh Song phương hoặc Lệnh Cấm vận Kinh tế của LHQ vẫn đang có hiệu lực.",
+    "covertInsufficientFundsSender": "Bộ Tài chính"
+  },
+  "dynamicNotifications": {
+    "economicCrisis": {
+      "title": "Khủng hoảng Kinh tế: Ngân khố Quốc gia Chuyển Âm",
+      "sender": "Bộ Tài chính",
+      "message": "Khủng hoảng tài khóa tại {country}: ngân khố quốc gia đã chuyển sang số âm ({cash} NEO). Chính phủ cần khôi phục tình trạng tài khóa.",
+      "unknownCountry": "quốc gia này"
+    },
+    "diplomacyActions": {
+      "sender": "Bộ Ngoại giao {country}",
+      "rejectedOfferSender": "Chính phủ {country}",
+      "ratificationStartedTitle": "Bắt đầu Phê chuẩn {agreement}",
+      "ratificationStartedMessage": "Quá trình phê chuẩn {agreement} với {country} đã bắt đầu. Phái đoàn ngoại giao dự kiến đến nơi vào {arrivalDate}.",
+      "agreements": {
+        "defenseAlliance": "Liên minh Phòng thủ",
+        "tradeAgreement": "Hiệp định Thương mại",
+        "researchContract": "Hợp đồng Nghiên cứu"
+      },
+      "sanctionsRemovedTitle": "Đã Dỡ bỏ Trừng phạt Kinh tế",
+      "sanctionsRemovedMessage": "Lệnh trừng phạt kinh tế đối với {country} đã được dỡ bỏ.",
+      "embassyDestroyedTitle": "Đại sứ quán Bị Phá hủy",
+      "embassyDestroyedMessage": "Đại sứ quán tại {country} đã bị phá hủy. Quan hệ ngoại giao giảm {relationLoss} điểm (mức phạt {relationPenalty} điểm).",
+      "tradeAgreementEndedTitle": "Hiệp định Thương mại Đã chấm dứt",
+      "tradeAgreementEndedMessage": "Hiệp định thương mại song phương với {country} đã bị chấm dứt.",
+      "nonAggressionRatificationStartedTitle": "Bắt đầu Phê chuẩn Hiệp ước Không Xâm lược",
+      "nonAggressionRatificationStartedMessage": "Hiệp ước Không Xâm lược với {country} đang được phê chuẩn. Phái đoàn ngoại giao dự kiến đến nơi vào {arrivalDate}.",
+      "nonAggressionPactEndedTitle": "Hiệp ước Không Xâm lược Đã chấm dứt",
+      "nonAggressionPactEndedMessage": "Hiệp ước Không Xâm lược với {country} đã bị chấm dứt.",
+      "defenseAllianceEndedTitle": "Liên minh Phòng thủ Đã chấm dứt",
+      "defenseAllianceEndedMessage": "Liên minh Phòng thủ với {country} đã bị chấm dứt.",
+      "researchContractEndedTitle": "Hợp đồng Nghiên cứu Đã chấm dứt",
+      "researchContractEndedMessage": "Hợp đồng nghiên cứu chung với {country} đã bị chấm dứt.",
+      "allyCalledTitle": "Đã Triệu tập Đồng minh",
+      "allyCalledMessage": "Yêu cầu đồng minh hỗ trợ liên quan đến {country} đã được gửi đi.",
+      "sanctionsAppliedTitle": "Đã Áp dụng Trừng phạt Kinh tế",
+      "sanctionsAppliedMessage": "Lệnh trừng phạt kinh tế đối với {country} đã được áp dụng. Quan hệ song phương giảm {relationPenalty} điểm.",
+      "tradeOfferRejectedTitle": "Đề nghị Hiệp định Thương mại Bị từ chối",
+      "tradeOfferRejectedMessage": "Quốc gia {country} đã từ chối đề nghị hiệp định thương mại. Xác suất chấp thuận tại thời điểm gửi đề nghị là {chance}%.",
+      "nonAggressionOfferRejectedTitle": "Đề nghị Hiệp ước Không Xâm lược Bị từ chối",
+      "nonAggressionOfferRejectedMessage": "Quốc gia {country} đã từ chối đề nghị Hiệp ước Không Xâm lược. Xác suất chấp thuận tại thời điểm gửi đề nghị là {chance}%."
+    },
+    "diplomacyCompletion": {
+      "sender": "Bộ Ngoại giao",
+      "pactTitle": "Hiệp ước Không Xâm lược Chính thức Có hiệu lực",
+      "pactMessage": "Thời gian phê chuẩn đã hoàn tất. Hiệp ước Không Xâm lược với {country} nay chính thức có hiệu lực.",
+      "agreementTitle": "{agreement} Chính thức Có hiệu lực",
+      "agreementMessage": "Thời gian phê chuẩn đã hoàn tất. {agreement} với {country} nay chính thức có hiệu lực.",
+      "agreements": {
+        "defenseAlliance": "Liên minh Phòng thủ",
+        "tradeAgreement": "Hiệp định Thương mại",
+        "researchContract": "Hợp đồng Nghiên cứu"
+      }
+    },
+    "provinceActions": {
+      "sender": "Chính phủ {country}",
+      "defaultCountryName": "Quốc gia Người chơi",
+      "referendumStartedTitle": "BẮT ĐẦU TRƯNG CẦU DÂN Ý ĐÒI ĐỘC LẬP",
+      "referendumRejectedTitle": "TRƯNG CẦU DÂN Ý BÁC BỎ ĐỘC LẬP",
+      "actionFailedTitle": "❌ {action} THẤT BẠI",
+      "actionSucceededTitle": "🏛️ {action} HOÀN TẤT",
+      "actionRecordedTitle": "🏛️ {action} ĐÃ GHI NHẬN",
+      "actionNames": {
+        "beri_kemerdekaan": "Trưng cầu Dân ý Độc lập",
+        "referendum_ditolak": "Kết quả Trưng cầu Dân ý",
+        "demonstrasi": "Biểu tình",
+        "pemberontakan": "Nổi dậy",
+        "intimidasi": "Đe dọa / Uy hiếp",
+        "jarah_provinsi": "Cướp bóc",
+        "kirim_bantuan": "Gửi Viện trợ",
+        "tanamkan_ideologi": "Truyền bá Hệ tư tưởng",
+        "tugaskan_misionaris": "Cử Giáo sĩ Truyền giáo",
+        "wajibkan_pajak": "Áp đặt Thuế"
+      },
+      "genericSucceededMessage": "Hành động tại {target} đã được xác nhận và ghi nhận.",
+      "genericFailedMessage": "Hành động tại {target} xử lý thất bại.",
+      "demonstrationMessage": "Người dân {target} đang tổ chức biểu tình. Mức độ căng thẳng đang ở {tension} và xác suất biểu tình ở mức này là {chance}%.",
+      "referendumStartedMessage": "Căng thẳng tại {target} đã chạm mốc 100. Cuộc trưng cầu dân ý đòi độc lập đã bắt đầu và việc bỏ phiếu kéo dài đến {votingEndsAt}.",
+      "referendumCrackdownMessage": "Căng thẳng tại {target} đã chạm mốc 100. Cuộc trưng cầu dân ý đòi độc lập đã bắt đầu và việc bỏ phiếu kéo dài đến {votingEndsAt}. Lực lượng đã giải tán đám đông bằng vũ lực: ghi nhận {casualties} thương vong nhân mạng và căng thẳng tăng thêm {increase} điểm lên mức {tension}/100.",
+      "referendumApprovedMessage": "Trưng cầu dân ý hoàn tất: {voteShare}% người dân {target} bỏ phiếu ủng hộ độc lập.",
+      "referendumRejectedMessage": "Trưng cầu dân ý hoàn tất: {voteShare}% người dân {target} bỏ phiếu ủng hộ độc lập, nên đề xuất không được thông qua. Lãnh thổ vẫn là một tỉnh trực thuộc và căng thẳng giảm xuống mức 70.",
+      "referendumAfterCrackdownMessage": "Sau vụ giải tán đám đông gây thương vong nhân mạng, căng thẳng tại {target} đã chạm mốc 100. Cuộc trưng cầu dân ý đòi độc lập bắt đầu cho đến {votingEndsAt}.",
+      "rebellionMessage": "Người dân {target} đang nổi dậy. Căng thẳng tăng thêm {increase} điểm và hiện đạt {tension}.",
+      "intimidationIncreased": "Việc uy hiếp {target} đã thực hiện. Căng thẳng tăng thêm {increase} điểm.",
+      "intimidationAtMaximum": "Việc uy hiếp {target} đã được ghi nhận, nhưng căng thẳng đã ở mức tối đa.",
+      "lootingIncreased": "Việc cướp bóc {target} đã thực hiện. Căng thẳng tăng thêm {increase} điểm.",
+      "lootingAtMaximum": "Việc cướp bóc {target} đã được ghi nhận, nhưng căng thẳng đã ở mức tối đa.",
+      "aidSent": "Viện trợ {category} gồm {item} đã được gửi tới {target} thành công. Căng thẳng giảm {reduction} điểm.",
+      "aidAtMinimum": "Viện trợ {category} gồm {item} đã được gửi tới {target} thành công. Căng thẳng giữ nguyên ở mức 0 vì đã đạt mức tối thiểu.",
+      "ideologyFailed": "Việc truyền bá hệ tư tưởng tại {target} thất bại do bị người dân từ chối. Căng thẳng tăng thêm {increase} điểm. Tỷ lệ thành công của nhiệm vụ này là {chance}%.",
+      "ideologyFailedAtMaximum": "Việc truyền bá hệ tư tưởng tại {target} thất bại do bị người dân từ chối. Căng thẳng đã ở mức tối đa. Tỷ lệ thành công của nhiệm vụ này là {chance}%.",
+      "ideologySucceeded": "Truyền bá hệ tư tưởng thành công. Hệ tư tưởng của {target} hiện theo hệ tư tưởng quốc gia bạn: {ideology}.",
+      "missionaryFailed": "Việc cử giáo sĩ truyền giáo tại {target} thất bại do bị người dân từ chối. Căng thẳng tăng thêm {increase} điểm. Tỷ lệ thành công của nhiệm vụ này là {chance}%.",
+      "missionaryFailedAtMaximum": "Việc cử giáo sĩ truyền giáo tại {target} thất bại do bị người dân từ chối. Căng thẳng đã ở mức tối đa. Tỷ lệ thành công của nhiệm vụ này là {chance}%.",
+      "missionarySucceeded": "Cử giáo sĩ truyền giáo thành công. Tôn giáo của {target} hiện theo tôn giáo quốc gia bạn: {religion}.",
+      "taxSucceeded": "Đã áp đặt thuế thành công tại {target}. Ngân sách tăng thêm {taxRevenue} (3% ngân sách tỉnh) và số dư ròng ngân khố quốc gia tăng {netBalanceIncrease} (3% số dư ròng dương của tỉnh)."
+    },
+    "provinceIndependence": {
+      "pbbTitle": "CHẤM DỨT SỰ CHIẾM ĐÓNG CỦA LHQ",
+      "referendumTitle": "TRƯNG CẦU DÂN Ý ĐỘC LẬP ĐƯỢC CHẤP THUẬN",
+      "restoredTitle": "KHÔI PHỤC NỀN ĐỘC LẬP CHO TỈNH",
+      "pbbSender": "Lực lượng Hỗn hợp Liên Hợp Quốc",
+      "pbbMessage": "{target} đã được giải phóng khỏi sự chiếm đóng của LHQ và chủ quyền được khôi phục.",
+      "referendumMessage": "{voteShare}% người dân {target} bỏ phiếu ủng hộ độc lập và cuộc trưng cầu dân ý đã được chấp thuận. Quy chế sáp nhập được gỡ bỏ, các chỉ số lãnh thổ được khôi phục và màu bản đồ đã được cập nhật.",
+      "restoredMessage": "{target} đã giành được độc lập. Quy chế sáp nhập được gỡ bỏ, các chỉ số lãnh thổ được khôi phục và màu bản đồ đã được cập nhật."
+    },
+    "provinceIndependenceFailure": {
+      "title": "KHÔI PHỤC ĐỘC LẬP THẤT BẠI",
+      "sender": "Chính phủ {country}",
+      "message": "Nền độc lập của {target} chưa thể xử lý: {error}",
+      "unknownError": "Đã xảy ra lỗi khi khôi phục dữ liệu lãnh thổ."
+    },
+    "invasionDecision": {
+      "approvedTitle": "NGHỊ QUYẾT XÂM LƯỢC ĐƯỢC THÔNG QUA, CUỘC TẤN CÔNG BỊ HỦY",
+      "rejectedTitle": "QUỐC GIA THÀNH VIÊN TÔN TRỌNG QUYẾT ĐỊNH CỦA LHQ",
+      "approvedMessage": "Nghị quyết xâm lược của {proposer} đối với {target} đã được thông qua, nhưng quốc gia này không tiếp tục phát động tấn công.",
+      "rejectedMessage": "Nghị quyết xâm lược của {proposer} đối với {target} đã bị bác bỏ. Quốc gia này từ bỏ ý định tấn công sau khi xác suất vi phạm không có ủy quyền là 25% không thành công.",
+      "sender": "Ban Thư ký Liên Hợp Quốc"
+    },
+    "icbmAssembly": {
+      "title": "LẮP RÁP HOÀN TẤT: {count} Tên lửa ICBM Sẵn sàng Chiến đấu!",
+      "sender": "Bộ Tư lệnh Chiến lược Hạt nhân Quốc gia",
+      "message": "TIN CHIẾN LƯỢC QUỐC GIA! Quá trình lắp ráp {count} Tên lửa Đạn đạo Liên lục địa (ICBM) của quốc gia {country} đã hoàn tất và sẵn sàng trực chiến tại căn cứ quân sự! Tổng kho ICBM đang hoạt động: {total} đơn vị.",
+      "effect": "Đã bổ sung {count} Tên lửa ICBM Sẵn sàng Chiến đấu vào Kho vũ khí"
+    },
+    "espionageRecovery": {
+      "title": "HIỆU ỨNG GIÁN ĐIỆP ĐÃ KẾT THÚC",
+      "sender": "Cơ quan Tình báo Quốc gia",
+      "message": "Hiệu ứng gián điệp đã được khắc phục. Sức mạnh và HP quân sự trở về giá trị bình thường; quân số và khí tài giữ nguyên không đổi."
+    },
+    "peacekeeperArrival": {
+      "title": "LỰC LƯỢNG GÌN GIỮ HÒA BÌNH ĐÃ ĐẾN",
+      "sender": "Bộ Chỉ huy Lực lượng Gìn giữ Hòa bình LHQ"
+    },
+    "requestedInvasion": {
+      "defenseSender": "Bộ Quốc phòng",
+      "foreignAffairsSender": "Bộ Ngoại giao — {attackerCountry}",
+      "alliedDefenseSender": "Bộ Quốc phòng & Đồng minh ({attackerCountry})",
+      "sameCountryTitle": "Cuộc Tấn công Đồng minh Bị hủy",
+      "sameCountryMessage": "Cuộc tấn công bị hủy vì {attackerCountry} và {targetCountry} là cùng một quốc gia.",
+      "noCityTitle": "📍 Chưa chọn Thành phố Mục tiêu",
+      "noCityMessage": "Yêu cầu tấn công của {attackerCountry} nhằm vào {targetCountry} bị hủy vì chưa chọn thành phố mục tiêu.",
+      "invalidCityTitle": "📍 Thành phố Mục tiêu Không hợp lệ",
+      "invalidCityMessage": "Cuộc tấn công của {attackerCountry} nhằm vào {targetCountry} bị hủy vì {city} không còn thuộc quyền sở hữu của quốc gia mục tiêu hoặc không tồn tại trên dữ liệu bản đồ. Hãy chọn thành phố mục tiêu còn hợp lệ.",
+      "targetCapturedTitle": "⚔️ Yêu cầu Tấn công Bị hủy",
+      "targetCapturedMessage": "Yêu cầu tấn công nhằm vào {targetCountry} bị hủy vì thành phố {city} đã bị quốc gia khác kiểm soát.",
+      "attackerGoneTitle": "⚔️ Yêu cầu Tấn công Bị hủy",
+      "attackerGoneMessage": "Yêu cầu tấn công bị hủy vì {attackerCountry} không còn lãnh thổ nào để phát động chiến dịch.",
+      "declinedTitle": "📩 Yêu cầu Tấn công Bị từ chối",
+      "declinedMessage": "{attackerCountry} đã từ chối yêu cầu tấn công nhằm vào {targetCountry}. Xác suất chấp thuận từ đề nghị {amount} NEO là {chance}%.",
+      "warBanTitle": "🕊️ Cuộc Tấn công Bị hủy bởi Nghị quyết LHQ",
+      "warBanMessage": "Kế hoạch tấn công của {attackerCountry} nhằm vào {targetCountry} bị chặn do lệnh cấm chiến tranh toàn cầu vẫn đang có hiệu lực.",
+      "selfAttackTitle": "Cuộc Tấn công Bị hủy",
+      "selfAttackMessage": "Cuộc tấn công bị hủy vì {targetCountry} chính là quốc gia của bạn.",
+      "acceptedTitle": "⚔️ Chiến dịch Tấn công Đồng minh Đã phát động",
+      "acceptedMessage": "Yêu cầu tấn công đã được chấp nhận! Lực lượng Vũ trang {attackerCountry} đang tiến về {targetCountry} sau khi nhận đề nghị {amount} NEO. Xác suất chấp thuận: {chance}%."
+    },
+    "militaryOperations": {
+      "retreatTitle": "🏳️ QUÂN ĐỘI ĐÃ RÚT LUI",
+      "retreatSender": "Bộ Tổng tham mưu Các Lực lượng Vũ trang ({attacker})",
+      "retreatMessage": "Chiến dịch gây hấn nhằm vào {target} đã kết thúc. Lực lượng rút quân về căn cứ chính mà không sáp nhập lãnh thổ."
+    },
+    "coup": {
+      "sender": "Bộ Chỉ huy Chiến dịch Bí mật",
+      "failedTitle": "Chiến dịch Đảo chính Thất bại",
+      "failedMessages": {
+        "missingData": "Dữ liệu quốc gia hoặc hệ tư tưởng chưa đầy đủ; cuộc đảo chính không được thực hiện.",
+        "selfTarget": "Không thể thực hiện đảo chính đối với chính quốc gia của mình.",
+        "updateUnavailable": "Không thể cập nhật dữ liệu quốc gia; cuộc đảo chính không được thực hiện.",
+        "intercepted": "Chiến dịch đảo chính tại {target} đã bị lực lượng an ninh và phản gián sở tại phá vỡ (xác suất: {chance}%). Quan hệ ngoại giao sụt giảm nghiêm trọng.",
+        "saveFailed": "Không thể lưu trạng thái quốc gia mục tiêu vào mô phỏng."
+      },
+      "successTitle": "Chiến dịch Đảo chính Thành công",
+      "successMessage": "Chiến dịch đảo chính tại {target} đã thành công. Quốc gia mục tiêu trở thành nước chư hầu và quan hệ ngoại giao tăng thêm {relationIncrease} điểm."
+    },
+    "icbmImpact": {
+      "attackerTitle": "💥 TÁC ĐỘNG VA CHẠM HẠT NHÂN ICBM!",
+      "attackerSender": "Trung tâm Chỉ huy Chiến lược Hạt nhân",
+      "attackerMessage": "Đầu đạn ICBM của chúng ta đã phá hủy thành công hạ tầng phòng thủ và cắt giảm 30% sức mạnh quân sự của {country}!",
+      "defenderTitle": "☢️ THIỆT HẠI QUÂN SỰ DO ĐÒN ĐÁNH ICBM!",
+      "defenderSender": "Bộ Tổng tham mưu Các Lực lượng Vũ trang",
+      "defenderMessage": "CẢNH BÁO KHẨN CẤP! Vụ nổ đầu đạn ICBM của đối phương ({country}) đã san phẳng căn cứ quân sự của chúng ta. Quốc gia mất 15% sức mạnh phòng thủ quân sự quốc gia!",
+      "retaliationTitle": "🚨 ĐÒN PHẢN CÔNG ICBM ĐÃ ĐƯỢC PHÓNG!",
+      "retaliationSender": "Bộ Quốc phòng & Radar Cảnh báo Sớm Quốc gia",
+      "retaliationMessage": "CẢNH BÁO KHẨN CẤP HẠT NHÂN! {attacker} không chịu ngồi yên sau khi bị tấn công. Họ phát hiện vụ phóng và lập tức đáp trả bằng cách phóng tên lửa đạn đạo ICBM chiến lược hướng thẳng về thủ đô {target}!",
+      "conventionalRetaliationTitle": "⚔️ ĐÒN PHẢN CÔNG: CHIẾN DỊCH XÂM LƯỢC ĐÃ PHÁT ĐỘNG!",
+      "conventionalRetaliationSender": "Tổng cục Tình báo Quân sự",
+      "conventionalRetaliationMessage": "KHẨN CẤP CHIẾN TRANH! Đáp trả hành động gây hấn tên lửa ICBM của chúng ta, lực lượng vũ trang {attacker} đang tổng động viên toàn bộ lục quân, hải quân và không quân để mở chiến dịch xâm lược quân sự phản công vào {target}!"
+    },
+    "unapprovedInvasion": {
+      "organizationTitle": "🚫 TƯ CÁCH THÀNH VIÊN TỔ CHỨC QUỐC TẾ BỊ TƯỚC BỎ",
+      "sender": "Ban Thư ký Liên Hợp Quốc & Cộng đồng Toàn cầu",
+      "organizationMessage": "{attacker} đã bị khai trừ khỏi tổ chức quốc tế vì phát động cuộc xâm lược quân sự nhằm vào {target} mà không có ủy quyền từ Nghị quyết Xâm lược của LHQ.",
+      "councilTitle": "🏛️ GHẾ THÀNH VIÊN KHÔNG THƯỜNG TRỰC HĐBA LHQ BỊ TƯỚC BỎ",
+      "councilSender": "Chủ tịch Hội đồng Bảo an Liên Hợp Quốc",
+      "councilMessage": "Tư cách Thành viên Không thường trực Hội đồng Bảo an LHQ của {attacker} đã bị tước bỏ do tiến hành xâm lược quân sự bất hợp pháp nhằm vào {target} mà không có nghị quyết ủy quyền của LHQ. Quyền bỏ phiếu đặc quyền và ảnh hưởng tại HĐBA LHQ bị hủy bỏ!",
+      "sanctionsTitle": "💥 LÊN ÁN QUỐC TẾ & CÁC ĐÒN TRỪNG PHẠT DỒN DẬP",
+      "sanctionsSender": "Bộ Ngoại giao & Cộng đồng Quốc tế",
+      "sanctionsMessage": "{attacker} phải hứng chịu các biện pháp trừng phạt và sự lên án của cộng đồng toàn cầu vì cố tình phát động xâm lược quân sự đối với {target} không có ủy quyền của LHQ. Quan hệ ngoại giao xấu đi với {affectedCountries} quốc gia khác.",
+      "sanctionNoticeTitle": "⚠️ XÂM LƯỢC KHÔNG CÓ NGHỊ QUYẾT HỘI ĐỒNG BẢO AN LHQ",
+      "sanctionNoticeSender": "Ban Thư ký Liên Hợp Quốc",
+      "sanctionNoticeMessage": "{attacker} đã tấn công {target} mà không có Nghị quyết Xâm lược của LHQ được thông qua và còn hiệu lực đối với mục tiêu đó. {sanction} đã được đệ trình lên {group}; lệnh trừng phạt chỉ có hiệu lực nếu nghị quyết được thông qua.",
+      "sanctionTypes": {
+        "arms_embargo": "Cấm vận Bán Vũ khí",
+        "economic_embargo": "Cấm vận Kinh tế",
+        "economic": "Phong tỏa Kinh tế",
+        "naval": "Phong tỏa Đường biển",
+        "full": "Phong tỏa Toàn diện",
+        "military": "Xâm lược Quân sự"
+      },
+      "sanctionGroups": {
+        "generalAssembly": "Đại hội đồng LHQ",
+        "securityCouncil": "Hội đồng Bảo an LHQ"
+      }
+    },
+    "securityCouncilElection": {
+      "sender": "Ban Thư ký Đại hội đồng Liên Hợp Quốc",
+      "dataTitle": "⚠️ DỮ LIỆU BẦU CỬ HĐBA LHQ CHƯA ĐẦY ĐỦ",
+      "dataMessage": "Chương trình bầu cử thường niên yêu cầu đầy đủ hồ sơ cho toàn bộ 193 quốc gia thành viên. Hiện mới có {profiledVoters} hồ sơ phù hợp; chưa thể tiến hành bỏ phiếu.",
+      "delayedTitle": "⚠️ LỊCH TRÌNH BẦU CỬ HĐBA LHQ BỊ HOÃN",
+      "delayedMessage": "Các giai đoạn của chương trình bầu cử Hội đồng Bảo an LHQ hiện chưa thể xử lý.",
+      "loadFailedTitle": "⚠️ TẢI LỊCH BẦU CỬ HĐBA LHQ THẤT BẠI",
+      "loadFailedMessage": "Tải dữ liệu quốc gia thất bại nên chương trình bầu cử tháng Sáu chưa thể xử lý."
+    },
+    "embassyCompletion": {
+      "title": "Xây dựng Đại sứ quán Hoàn tất",
+      "sender": "Bộ Ngoại giao",
+      "message": "Đại sứ quán tại {target} đã được xây dựng xong và hiện đã đi vào hoạt động."
+    },
+    "militaryAidLate": {
+      "title": "Chi viện Quân sự Không kịp Tham chiến",
+      "sender": "Bộ Quốc phòng",
+      "unknownAlly": "quốc gia đồng minh",
+      "message": "Lực lượng chi viện đã không kịp đến trước khi trận chiến tại {allyCountry} nổ ra. Quân đội đã quay trở về và không tham gia vào giao tranh."
+    },
+    "peacekeeperDeparture": {
+      "title": "Lực lượng Gìn giữ Hòa bình Đã lên đường",
+      "sender": "Bộ Chỉ huy Lực lượng Gìn giữ Hòa bình LHQ",
+      "message": "Đoàn quân gìn giữ hòa bình đang tiến về thủ đô {target}. Dự kiến đến nơi vào {arrivalDate} ({arrivalDays} ngày hành quân)."
+    },
+    "npcWar": {
+      "title": "CHIẾN TRANH GIỮA CÁC QUỐC GIA",
+      "sender": "Bộ Ngoại giao {attacker}",
+      "message": "{attacker} đã phát động cuộc tấn công nhằm vào {target}. Di chuyển quân sự có thể quan sát trên bản đồ và diễn biến xung đột sẽ tiếp tục được đưa tin."
+    },
+    "aiWar": {
+      "annexTitle": "CHIẾN TRANH GIỮA {attacker} VÀ {target}",
+      "lootTitle": "XUNG ĐỘT QUỐC TẾ: QUỐC GIA BỊ CƯỚP BÓC",
+      "sender": "Báo cáo Chiến tranh {attacker}",
+      "annexMessage": "{attacker} đã thắng cuộc chiến và sáp nhập toàn bộ lãnh thổ của {target}.",
+      "lootMessage": "{attacker} đã thắng cuộc chiến và cướp bóc ngân khố quốc gia ({cash} NEO) cùng tài nguyên của {target}. Quyền sở hữu lãnh thổ của quốc gia đó không thay đổi.",
+      "annexModalTitle": "QUỐC GIA BỊ SÁP NHẬP",
+      "lootModalTitle": "QUỐC GIA BỊ CƯỚP BÓC",
+      "annexModalMessage": "{attacker} đã giành chiến thắng trong cuộc chiến. Toàn bộ lãnh thổ {target} nay trở thành một phần của {attacker}.",
+      "lootModalMessage": "{attacker} đã thắng cuộc chiến và cướp bóc tài nguyên của {target}. Không có sự thay đổi về quyền sở hữu lãnh thổ tại quốc gia bị tấn công."
+    },
+    "embassyConstruction": {
+      "title": "Bắt đầu Xây dựng Đại sứ quán",
+      "sender": "Bộ Ngoại giao {country}",
+      "message": "Việc xây dựng đại sứ quán tại {target} đã khởi công và dự kiến hoàn thành vào {date}."
+    },
+    "aidDelivery": {
+      "title": "Hàng Viện trợ Đồng minh Đã đến",
+      "sender": "Bộ Ngoại giao {country}",
+      "message": "Đoàn xe viện trợ từ {country} đã đến nơi: {amount} {resource} đã được bổ sung vào kho dự trữ quốc gia.",
+      "defaultCountryName": "Đồng minh"
+    },
+    "playerLoot": {
+      "title": "CHIẾN DỊCH CƯỚP BÓC THÀNH CÔNG",
+      "sender": "Bộ Tổng tham mưu Các Lực lượng Vũ trang ({attacker})",
+      "message": "Chiến dịch cướp bóc nhằm vào {target} đã được triển khai thành công! Ngân khố trị giá {cash} NEO và tài nguyên thiên nhiên đã được thu giữ.{lossNote}",
+      "lossNote": "Tổn thất tác chiến hạm đội của bạn ({percent}%): {losses}."
+    },
+    "conquest": {
+      "title": "ĐÁNH CHIẾM THÀNH PHỐ THÀNH CÔNG",
+      "pbbTitle": "LÃNH THỔ DO LHQ CHIẾM ĐÓNG",
+      "noCityTitle": "Sáp nhập Thành phố Bị hủy",
+      "sender": "Bộ Tổng tham mưu Các Lực lượng Vũ trang ({attacker})",
+      "pbbSender": "Lực lượng Hỗn hợp Liên Hợp Quốc",
+      "noCitySender": "Bộ Tổng tham mưu Các Lực lượng Vũ trang",
+      "cityMessage": "Lực lượng {attacker} đã đánh chiếm thành công Thành phố {city} tại {target}. {outcome}{lossNote} Vùng lãnh thổ bị chinh phục được đánh dấu màu xanh lá sáng trên bản đồ.",
+      "pbbMessage": "Lực lượng hỗn hợp LHQ đã chiếm đóng thành công Thành phố {city} tại {target}. Lãnh thổ đặt dưới sự quản lý của LHQ, không thuộc về quốc gia tham chiến nào.{lossNote}",
+      "noCityMessage": "Không tìm thấy thành phố mục tiêu tại {target} trên dữ liệu bản đồ. Không có lãnh thổ nào bị thay đổi.",
+      "fullCollapse": "Thủ đô hoặc toàn bộ các thành phố được ghi nhận đã thất thủ; {target} nay sụp đổ và bị sáp nhập hoàn toàn.",
+      "remainingCities": "Các thành phố khác tại {target} vẫn thuộc quyền sở hữu ban đầu.",
+      "lossNote": "Tổn thất tác chiến hạm đội của bạn ({percent}%): {losses}."
+    },
+    "pbb": {
+      "sender": "Ban Thư ký Liên Hợp Quốc",
+      "securityCouncilSender": "Hội đồng Bảo an Tối cao Liên Hợp Quốc",
+      "unauthorizedAttackCancelledTitle": "Kế hoạch Tấn công Không có Ủy quyền Bị hủy",
+      "unauthorizedAttackCancelledMessage": "Cuộc tấn công của {attacker} nhằm vào {target} đã không được phát động. Tấn công không có ủy quyền chỉ có xác suất {chance}%; nỗ lực này đã bị hủy trước khi xung đột bắt đầu.",
+      "unauthorizedAttacksCancelledTitle": "Các cuộc Tấn công Không có Ủy quyền Bị hủy",
+      "unauthorizedAttacksCancelledMessage": "{count} kế hoạch xung đột quốc tế không có ủy quyền đã bị hủy. Xác suất tấn công không có nghị quyết là {chance}%; những cuộc tấn công vượt qua bước kiểm tra ủy quyền vẫn có thể diễn ra mà không bị trừng phạt.",
+      "warBanCancelledTitle": "Lệnh Cấm Chiến tranh LHQ Đã Ngăn chặn Cuộc tấn công",
+      "warBanCancelledMessage": "{count} kế hoạch gây hấn quân sự đã bị hủy. Lệnh cấm chiến tranh đang có hiệu lực; chỉ {chance}% trong số các kế hoạch vượt qua kiểm tra ủy quyền hoặc xác suất vi phạm mới có thể tiến hành."
+    },
+    "espionage": {
+      "incomingSender": "Cơ quan Tình báo Quốc gia ({partner})",
+      "incomingEffect": "-5% sức mạnh và HP quân sự trong 30–60 ngày nếu không xử lý.",
+      "incomingTitles": {
+        "ringan": "Gián điệp Nhẹ: Xâm nhập Biên giới bởi {partner}",
+        "sedang": "Gián điệp Trung bình: Thâm nhập Căn cứ Quân sự bởi {partner}",
+        "berat": "Gián điệp Nghiêm trọng: Mạng lưới Điệp viên {partner}"
+      },
+      "incomingMessages": {
+        "ringan": "Báo cáo Tư lệnh! Đặc vụ tình báo nước ngoài từ {partner} bị phát hiện đang tìm cách vượt qua trạm biên phòng không có giấy phép hợp lệ. Lực lượng biên phòng đã kịp thời chặn đứng bước di chuyển ban đầu của chúng.",
+        "sedang": "Cảnh báo An ninh! Đặc vụ gián điệp {partner} đã thâm nhập vào cơ sở quân sự khu vực phía đông. Một số tài liệu mật về hiệu quả vũ khí có nguy cơ bị rò rỉ!",
+        "berat": "KHẨN CẤP TÌNH BÁO! Một mạng lưới điệp viên cấp cao từ {partner} đã làm rò rỉ dữ liệu chiến lược nghiên cứu quốc gia và vị trí hạm đội quân sự của chúng ta!"
+      },
+      "activeTitle": "HIỆU ỨNG GIÁN ĐIỆP ĐANG KÍCH HOẠT",
+      "activeSender": "Cơ quan Tình báo Quốc gia",
+      "activeMessage": "Hiệu ứng gián điệp làm giảm sức mạnh và HP quân sự xuống ×0,95 trong {remainingDays} ngày trong game. Quân số và khí tài không thay đổi.",
+      "extendedMessage": "Hiệu ứng gián điệp mới kéo dài hoặc duy trì hiệu ứng đang kích hoạt. Sức mạnh và HP quân sự giữ nguyên ở mức ×0,95 (không cộng dồn), còn lại {remainingDays} ngày.",
+      "targets": {
+        "default": "Thông tin Tình báo Quốc gia",
+        "military": "Tình báo Quân sự & Quốc phòng",
+        "economy": "Tình báo Kinh tế & Ngân sách"
+      },
+      "offensiveSuccessTitle": "Nhiệm vụ Gián điệp Thành công: {country}",
+      "offensiveFailureTitle": "Nhiệm vụ Gián điệp Thất bại: {country}",
+      "offensiveMilitaryMessage": "Báo cáo chiến dịch tình báo: đặc vụ đã trích xuất thành công dữ liệu quân sự ({target}) từ {country}. Tổng cộng {totalUnits} đơn vị: lục quân {landUnits}, không quân {airUnits} và hải quân {navalUnits}.",
+      "offensiveEconomyMessage": "Báo cáo chiến dịch tình báo: đặc vụ đã thu thập thành công dữ liệu tài khóa ({target}) từ {country}. Ngân sách {budget} NEO; ước tính thu thuế hàng ngày {dailyTax} NEO.",
+      "offensiveGenericMessage": "Báo cáo chiến dịch tình báo: đặc vụ đã thâm nhập và trích xuất thành công dữ liệu chiến lược ({target}) từ {country}. Tài liệu mật của đối phương đã được mã hóa và gửi về tổng hành dinh.",
+      "offensiveFailureMessage": "Báo cáo khẩn cấp tình báo: nhiệm vụ gián điệp nhằm vào {country} ({target}) đã thất bại. Đặc vụ bị mạng lưới phản gián đối phương phát hiện và buộc phải sơ tán.",
+      "offensiveSuccessEffect": "Đã bảo mật thành công dữ liệu tình báo ({target}) từ {country}.",
+      "offensiveMilitaryEffect": "Đã bảo mật thành công dữ liệu quân sự ({target}): tổng cộng {totalUnits} đơn vị.",
+      "offensiveEconomyEffect": "Đã bảo mật thành công dữ liệu tài khóa ({target}): ngân sách {budget} NEO, ước tính thuế hàng ngày {dailyTax} NEO.",
+      "offensiveFailureEffect": "Nhiệm vụ thất bại. Đặc vụ không thể thu thập dữ liệu {target}.",
+      "offensiveSender": "Cơ quan Tình báo Quốc gia (Chiến dịch Đặc biệt)"
+    },
+    "sabotage": {
+      "incomingMessage": "Đã phát hiện {eventName} có liên quan đến {partner}. Hãy bảo vệ các cơ sở trọng yếu và khẩn trương khắc phục thiệt hại.",
+      "incomingSender": "Bộ Quốc phòng & An ninh",
+      "defaultTarget": "Cơ sở Quân sự",
+      "targetOptions": {
+        "militaryFacility": "Cơ sở & Nhà máy Quân sự",
+        "energyInfrastructure": "Hạ tầng Điện & Năng lượng",
+        "foodProduction": "Sản xuất Lương thực",
+        "manufacturing": "Chế tạo Công nghiệp"
+      },
+      "eventNames": {
+        "infrastruktur": "phá hoại hạ tầng quốc gia",
+        "militer": "vụ nổ cơ sở quân sự",
+        "siber": "cuộc tấn công mạng vào mạng lưới phòng thủ",
+        "nuklir": "phá hoại cơ sở hạt nhân"
+      },
+      "effects": {
+        "infrastruktur": "-5% công trình điện lực và khoáng sản năng lượng nếu bỏ mặc",
+        "militer": "-5% khí tài quân sự vĩnh viễn nếu bỏ mặc",
+        "siber": "-5% khí tài quân sự vĩnh viễn nếu bỏ mặc",
+        "nuklir": "-5% khí tài quân sự vĩnh viễn nếu bỏ mặc"
+      },
+      "impactTitle": "ĐÃ XẢY RA THIỆT HẠI PHÁ HOẠI",
+      "impactSender": "Bộ Quốc phòng & An ninh",
+      "infrastructureResultMessage": "Hành vi phá hoại làm giảm 5% công trình điện lực và khoáng sản năng lượng theo từng loại (tối thiểu 1). Thiệt hại: {losses}.",
+      "militaryResultMessage": "Hành vi phá hoại làm giảm vĩnh viễn 5% khí tài quân sự theo từng hạng mục. Tổn thất: {losses}. Nhân lực/bộ binh không bị cắt giảm.",
+      "lossEntry": "{unit}: -{lost} (còn {remaining})",
+      "noInfrastructureLosses": "Không có công trình điện lực hoặc khoáng sản năng lượng nào có thể bị cắt giảm.",
+      "noMilitaryLosses": "Không có khí tài quân sự nào có thể bị cắt giảm.",
+      "infrastructureItems": {
+        "litium": "Mỏ Liti",
+        "logam_tanah_jarang": "Mỏ Kim loại Đất hiếm",
+        "bijih_besi": "Mỏ Quặng sắt"
+      },
+      "offensiveSuccessTitle": "Nhiệm vụ Phá hoại Thành công: {country}",
+      "offensiveFailureTitle": "Nhiệm vụ Phá hoại Thất bại: {country}",
+      "offensiveSuccessMessage": "Chiến dịch bí mật đã phá hủy thành công {target} trong lãnh thổ {country}. Thiệt hại tại cơ sở của đối phương đã được xác nhận.",
+      "offensiveFailureMessage": "Chiến dịch nhằm vào {target} trong lãnh thổ {country} đã bị hệ thống phòng thủ của đối phương ngăn chặn.",
+      "offensiveSuccessEffect": "Cơ sở {target} đã bị phá hoại thành công và sức mạnh quân sự của mục tiêu bị suy giảm.",
+      "offensiveFailureEffect": "Nhiệm vụ thất bại. Cơ sở {target} vẫn nguyên vẹn.",
+      "offensiveSender": "Bộ Tư lệnh Lực lượng Đặc biệt & Tình báo Chiến đấu"
+    },
+    "socialCultural": {
+      "religionValues": {
+        "Islam": "Hồi giáo",
+        "Katolik": "Công giáo",
+        "Protestan": "Tin Lành",
+        "Hindu": "Ấn Độ giáo",
+        "Buddha": "Phật giáo",
+        "Shinto": "Thần đạo",
+        "Yahudi": "Do Thái giáo",
+        "Ateisme": "Chủ nghĩa Vô thần"
+      },
+      "ideologyValues": {
+        "Demokrasi": "Dân chủ",
+        "Monarki": "Quân chủ",
+        "Kapitalisme": "Tư bản chủ nghĩa",
+        "Sosialisme": "Xã hội chủ nghĩa",
+        "Komunisme": "Cộng sản chủ nghĩa",
+        "Nasionalisme": "Chủ nghĩa Dân tộc",
+        "Konservatisme": "Chủ nghĩa Bảo thủ",
+        "Liberalisme": "Chủ nghĩa Tự do",
+        "Otoritarianisme": "Chủ nghĩa Độc tài"
+      },
+      "religion": {
+        "title": "Thay đổi Tôn giáo Chính thức của Quốc gia: {from} → {to}",
+        "scheduledTitle": "Đã lên lịch Thay đổi Tôn giáo: {from} → {to}",
+        "message": "Chính phủ đã thay đổi quy chế tôn giáo chính thức của quốc gia từ {from} sang {to}. Quyết định này tạo ra những biến động xã hội trong cộng đồng.",
+        "scheduledMessage": "Việc thay đổi tôn giáo từ {from} sang {to} dự kiến hoàn tất vào {completionDate}. Thay đổi sẽ có hiệu lực sau ngày đó.",
+        "sender": "Bộ Tôn giáo & Văn hóa Quốc gia",
+        "eventChains": {
+          "atheism_1_msg": "Các cuộc biểu tình lớn nổ ra trước những nhà thờ Hồi giáo & giáo đường lớn.",
+          "atheism_1_eff": "-10% Ổn định",
+          "atheism_2_msg": "Các chức sắc tôn giáo toàn quốc yêu cầu tổ chức trưng cầu dân ý về tôn giáo.",
+          "atheism_2_eff": "-5% Tín nhiệm",
+          "atheism_3_msg": "Quan hệ ngoại giao với các quốc gia tôn giáo xấu đi.",
+          "atheism_3_eff": "-15 Ngoại giao",
+          "atheism_islam_1_msg": "Sự hồi sinh của các hoạt động tôn giáo và xã hội trên khắp cả nước.",
+          "atheism_islam_1_eff": "+10% Hài lòng",
+          "atheism_islam_2_msg": "Việc xây dựng các trung tâm nghiên cứu và cơ sở thờ tự mới diễn ra rầm rộ.",
+          "atheism_islam_2_eff": "+5% Phát triển",
+          "atheism_islam_3_msg": "Dòng vốn đầu tư và viện trợ từ các quốc gia Trung Đông đổ về.",
+          "atheism_islam_3_eff": "+15% Vốn",
+          "atheism_catholic_1_msg": "Sự phục hưng tinh thần và các hoạt động nhân đạo tôn giáo.",
+          "atheism_catholic_1_eff": "+10% Hài lòng",
+          "atheism_catholic_2_msg": "Xây dựng quy mô lớn các cơ sở thờ tự và giáo dục tôn giáo.",
+          "atheism_catholic_2_eff": "+5% Phát triển",
+          "atheism_catholic_3_msg": "Hợp tác chặt chẽ với Vatican và các tổ chức tài trợ Châu Âu.",
+          "atheism_catholic_3_eff": "+10 Ngoại giao"
+        }
+      },
+      "ideology": {
+        "title": "Thay đổi Hệ tư tưởng Quốc gia: {from} → {to}",
+        "scheduledTitle": "Đã lên lịch Thay đổi Hệ tư tưởng: {from} → {to}",
+        "message": "Chính phủ đã chuyển đổi định hướng hệ tư tưởng quốc gia từ {from} sang {to}. Thay đổi này tác động đến các chính sách xã hội và kinh tế quốc gia.",
+        "scheduledMessage": "Việc thay đổi hệ tư tưởng từ {from} sang {to} dự kiến hoàn tất vào {completionDate}. Thay đổi sẽ có hiệu lực sau ngày đó.",
+        "sender": "Hội đồng Thẩm định Thay đổi Hệ tư tưởng Quốc gia"
+      },
+      "doctrine": {
+        "title": "Chính sách Học thuyết Mới: {sliderLabel}",
+        "message": "Chính phủ đã cập nhật chỉ số {sliderLabel} từ {fromValue}% lên {toValue}%.",
+        "sender": "Bộ Tư pháp, Nhân quyền & Chính sách Quốc gia",
+        "stats": {
+          "approval": "Tín nhiệm",
+          "stability": "Ổn định",
+          "diplomacy": "Ngoại giao",
+          "economy": "Kinh tế",
+          "gdp": "GDP",
+          "population": "Dân số",
+          "satisfaction": "Hài lòng",
+          "humanRights": "Nhân quyền",
+          "tourism": "Du lịch",
+          "foreignInvestment": "Đầu tư Nước ngoài",
+          "localIndustry": "Công nghiệp Nội địa"
+        },
+        "sliders": {
+          "speechScore": "Tự do Ngôn luận & Báo chí",
+          "religionScore": "Tự do Tôn giáo",
+          "demoScore": "Quyền Biểu tình & Tuần hành",
+          "transparencyScore": "Minh bạch Ngân sách & Công khai",
+          "mediaScore": "Truyền thông & Phát thanh Truyền hình",
+          "internetScore": "Truy cập Internet & Kỹ thuật số",
+          "borderScore": "Biên giới & Nhập cư",
+          "tradeScore": "Thương mại & Thị trường",
+          "diplomacyScore": "Ngoại giao & Đa phương"
+        }
+      }
+    },
+    "basicNeeds": {
+      "electricity": {
+        "title": "CẢNH BÁO KHỦNG HOẢNG ĐIỆN: Thiếu hụt Công suất {step}%",
+        "sender": "Tập đoàn Điện lực Quốc gia (PLN) & Lưới điện Quốc gia",
+        "message": "Lưới điện quốc gia đang gặp tình trạng thiếu hụt nguồn cung {deficit} MW ({step}% tổng phụ tải). Sản lượng hiện tại đạt {production} MW, trong khi mức tiêu thụ ước tính lên tới {consumption} MW. Hãy khẩn trương vận hành thêm các nhà máy điện để tránh cắt điện luân phiên. Khủng hoảng này làm giảm chỉ số hài lòng của người dân đi {ratingPenalty} điểm."
+      },
+      "housing": {
+        "title": "CẢNH BÁO THIẾU HỤT KHU DÂN CƯ: Nhu cầu Nhà ở Công dân",
+        "criticalTitle": "KHỦNG HOẢNG NHÀ Ở NGHIÊM TRỌNG: Chỉ số Hài lòng {satisfaction}/100!",
+        "sender": "Bộ Nhà ở & Khu Dân cư",
+        "message": "Chỉ số hài lòng về nhà ở đang ở mức {satisfaction}/100. Có tới {shortage} người chưa có nơi ở đạt chuẩn (mới chỉ đáp ứng được {percentage}% trên tổng số {population} dân). Hãy xây dựng nhà ở xã hội trợ giá, chung cư hoặc các loại hình nhà ở khác để giải quyết cuộc khủng hoảng này."
+      },
+      "food": {
+        "title": "THIẾU HỤT LƯƠNG THỰC: {count} trên {total} Nhóm hàng Cần chú ý",
+        "sender": "Bộ Nông nghiệp & Cơ quan Lương thực Quốc gia",
+        "message": "Mức độ bao phủ nhu cầu lương thực cho {count} trên {total} nhóm hàng cốt lõi đang dưới mục tiêu. Các nhóm hàng bao gồm lương thực thiết yếu, đạm động thực vật, rau củ và nhu yếu phẩm cơ bản. Hãy tăng cường sản xuất, nhập khẩu hoặc phân phối tại các nhóm hàng còn thiếu hụt."
+      },
+      "publicServices": {
+        "title": "KHỦNG HOẢNG DỊCH VỤ CÔNG: Chỉ số Dịch vụ {score}/100!",
+        "sender": "Bộ Phát triển & Dịch vụ Công Quốc gia",
+        "message": "Chỉ số hài lòng về dịch vụ công đang ở mức {score}/100, dưới ngưỡng tối thiểu 20/100. Cơ sở hạ tầng, giáo dục, y tế, thực thi pháp luật, thể thao và dịch vụ thương mại chưa đáp ứng đủ nhu cầu của {population} dân. Hãy nhanh chóng xây dựng các tiện ích công cộng."
+      },
+      "population": {
+        "title": "Cảnh báo Suy giảm Dân số",
+        "sender": "Bộ Nội vụ",
+        "message": "Dân số {country} đang giảm ròng {dailyLoss} người mỗi ngày. Nếu tình trạng này tiếp diễn, mức giảm dự kiến sẽ chạm mốc {monthlyLoss} người trong vòng 30 ngày. Hãy xem xét lại các chính sách lương thực, nhà ở và dịch vụ y tế."
+      }
+    },
+    "populationCrisis": {
+      "title": "{status}",
+      "sender": "Bộ Dân số",
+      "message": "{factor} đang xấu đi xuống Bậc {tier}. Tăng trưởng ròng: {netGrowth} người/ngày.",
+      "status": {
+        "nationalCrisis": "KHỦNG HOẢNG QUỐC GIA",
+        "foodCrisis": "KHỦNG HOẢNG LƯƠNG THỰC",
+        "demographicPressure": "ÁP LỰC NHÂN KHẨU HỌC",
+        "needsAttention": "CẦN CHÚ Ý",
+        "stable": "ỔN ĐỊNH"
+      },
+      "factor": {
+        "pangan": "Khủng hoảng lương thực",
+        "hunian": "Khủng hoảng nhà ở",
+        "overpopulasi": "Bùng nổ quá tải dân số",
+        "kesehatan": "Khủng hoảng y tế"
+      }
+    },
+    "cabinet": {
+      "sender": "Ban Thư ký Nội các & Hội đồng Bộ trưởng Quốc gia",
+      "upgradeTitle": "NÂNG CẤP NỘI CÁC: {department} (Cấp {oldLevel} → Cấp {newLevel})",
+      "upgradeMessage": "Tổng thống và Nội các đã phê duyệt bổ sung ngân sách cùng việc nâng cao năng lực vận hành của {department} từ Cấp {oldLevel} lên Cấp {newLevel}. Sự nâng cấp này giúp củng cố {effect}.",
+      "restructureTitle": "TÁI CƠ CẤU NỘI CÁC: {department} (Cấp {oldLevel} → Cấp {newLevel})",
+      "restructureMessage": "Chính phủ đã điều chỉnh hiệu suất vị trí bộ ngành {department} từ Cấp {oldLevel} thành Cấp {newLevel}."
+    },
+    "organization": {
+      "names": {
+        "interpol": "Interpol",
+        "who": "Tổ chức Y tế Thế giới (WHO)",
+        "unesco": "Tổ chức Giáo dục, Khoa học và Văn hóa LHQ (UNESCO)",
+        "wto": "Tổ chức Thương mại Thế giới (WTO)",
+        "ilo": "Tổ chức Lao động Quốc tế (ILO)",
+        "fao": "Tổ chức Lương thực và Nông nghiệp (FAO)",
+        "imo": "Tổ chức Hàng hải Quốc tế (IMO)",
+        "itu": "Liên minh Viễn thông Quốc tế (ITU)",
+        "wmo": "Tổ chức Khí tượng Thế giới (WMO)",
+        "asean": "Hiệp hội các Quốc gia Đông Nam Á (ASEAN)",
+        "eu": "Liên minh Châu Âu (EU)",
+        "arabLeague": "Liên đoàn Ả Rập",
+        "africanUnion": "Liên minh Châu Phi (AU)",
+        "oic": "Tổ chức Hợp tác Hồi giáo (OIC)",
+        "brics": "BRICS (Brazil, Nga, Ấn Độ, Trung Quốc, Nam Phi)",
+        "nato": "Tổ chức Hiệp ước Bắc Đại Tây Dương (NATO)",
+        "opec": "Tổ chức Các nước Xuất khẩu Dầu mỏ (OPEC)",
+        "g20": "Nhóm Hai mươi (G20)"
+      },
+      "unCategory": "Tổ chức LHQ",
+      "regionalCategory": "Tổ chức Khu vực",
+      "acceptedTitle": "Tư cách Thành viên {organization} Được chấp thuận",
+      "rejectedTitle": "Tư cách Thành viên {organization} Bị từ chối",
+      "sender": "Ban Thư ký {organization}",
+      "acceptedMessage": "Đơn xin gia nhập {organization} của {country} đã được chấp thuận sau 30 ngày đàm phán. Tư cách thành viên và các quyền lợi từ tổ chức nay chính thức có hiệu lực.",
+      "rejectedMessage": "Đơn xin gia nhập {organization} của {country} đã bị từ chối sau 30 ngày đàm phán. Quốc gia có thể nộp lại đơn đề nghị vào thời điểm khác."
+    },
+    "security": {
+      "category": "Sự cố Cảnh sát",
+      "title": "SỰ CỐ CẢNH SÁT: {eventName}",
+      "sender": "CẢNH SÁT QUỐC GIA ({country})",
+      "message": "Sự cố {eventName} được báo cáo tại {country}. Lực lượng cảnh sát đang bảo vệ người dân bị ảnh hưởng, điều tra vụ việc và thực hiện các biện pháp khôi phục an ninh.",
+      "risk": "Rủi ro an ninh từ lĩnh vực y tế và thực thi pháp luật: {percent}%",
+      "people": "Người",
+      "events": {
+        "armedRobbery": "Cướp có Vũ trang",
+        "financialRobbery": "Cướp Trung tâm Tài chính",
+        "burglary": "Đột nhập và Trộm cắp",
+        "organizedCrime": "Mạng lưới Tội phạm Có tổ chức",
+        "unrest": "Bất ổn và Gây rối Trật tự",
+        "pickpocketing": "Móc túi tại Khu vực Công cộng",
+        "vehicleTheft": "Trộm cắp Phương tiện",
+        "digitalFraud": "Lừa đảo Kỹ thuật số",
+        "vandalism": "Phá hoại Tiện ích Công cộng",
+        "kidnapping": "Bắt cóc",
+        "extortion": "Tống tiền Doanh nghiệp",
+        "humanTrafficking": "Buôn bán Người"
+      }
+    },
+    "tradeModal": {
+      "recommendation1": "Thay đổi hệ thống kinh tế trong menu Chính sách Kinh tế.",
+      "recommendation2": "Hạ điểm tập trung hóa kinh tế xuống dưới 85.",
+      "recommendation3": "Cân nhắc hệ tư tưởng và quy định thương mại cởi mở hơn.",
+      "reason1": "Tập trung hóa kinh tế cực đoan (điểm trên 85).",
+      "reason2": "Hệ tư tưởng khép kín làm gia tăng kiểm soát của nhà nước.",
+      "reason3": "Ma sát bảo hộ với các khối thương mại quốc tế.",
+      "customReason": "Giao thương với {partner} không đáp ứng điều kiện ngoại giao và quy định quốc gia. Hệ thống kinh tế hiện tại: {economy}."
+    },
+    "alliedAid": {
+      "title": "YÊU CẦU CHI VIỆN QUÂN SỰ: {target}",
+      "sender": "BỘ QUỐC PHÒNG {target}",
+      "allyStrength": "Sức mạnh Đồng minh",
+      "attackerStrength": "Sức mạnh Bên tấn công"
+    }
+  },
+  "dynamicEventTranslations": {
+    "disaster": {
+      "message": "Thảm họa {eventName} đã quét qua {country}, ảnh hưởng tới {victims} người dân và gây thiệt hại {loss} NEO. Hãy khẩn trương phân bổ cứu trợ và tổ chức sơ tán.",
+      "messageWithScale": "Thảm họa {eventName} đã quét qua {country}, ảnh hưởng tới {victims} người dân và gây thiệt hại {loss} NEO. {severityNote} Hãy khẩn trương phân bổ cứu trợ và tổ chức sơ tán.",
+      "sender": "CƠ QUAN QUỐC GIA PHÒNG CHỐNG THIÊN TAI ({country})",
+      "isolatedScale": "Phân tích thực địa xác nhận thiên tai ở quy mô cục bộ.",
+      "catastrophicScale": "Phân tích thực địa xác nhận thiên tai ở mức độ thảm khốc.",
+      "categories": {
+        "geological": "Thảm họa Địa chất",
+        "hydrometeorological": "Thảm họa Khí tượng Thủy văn",
+        "fire": "Thảm họa Hỏa hoạn",
+        "coastal": "Thảm họa Biển & Ven bờ",
+        "environmentalHealth": "Khủng hoảng Sức khỏe Môi trường"
+      },
+      "eventNames": {
+        "earthquakeLight": "Động đất Nhẹ",
+        "earthquakeMajor": "Động đất Lớn",
+        "volcanicEruption": "Núi lửa Phun trào",
+        "tsunami": "Sóng thần",
+        "landslide": "Sạt lở Đất",
+        "majorFlood": "Lũ lụt Lớn",
+        "flashFlood": "Lũ quét",
+        "drought": "Hạn hán Kéo dài",
+        "tropicalStorm": "Bão Nhiệt đới",
+        "cyclone": "Xoáy thuận Nhiệt đới",
+        "tornado": "Lốc xoáy",
+        "hailstorm": "Mưa đá Cực đoan",
+        "forestFire": "Cháy rừng",
+        "peatFire": "Cháy Đất than bùn",
+        "industrialFire": "Cháy Khu Công nghiệp",
+        "settlementFire": "Hỏa hoạn Khu Dân cư Đông đúc",
+        "coastalErosion": "Xói lở Bờ biển",
+        "waterspout": "Vòi rồng Trên biển",
+        "seaLevelRise": "Nước biển Dâng cao",
+        "foodPoisoning": "Ngộ độc Thực phẩm Hàng loạt",
+        "waterContamination": "Ô nhiễm Nguồn nước Sạch",
+        "airPollution": "Ô nhiễm Không khí Cực đoan",
+        "hazardousWaste": "Khủng hoảng Chất thải Nguy hại B3",
+        "heatwave": "Đợt Nắng nóng Chết người",
+        "snowstorm": "Bão Tuyết & Tê cóng Cực đoan",
+        "sinkhole": "Hố sụt Khổng lồ Bất ngờ",
+        "refineryFire": "Cháy Nhà máy Lọc & Kho Dầu"
+      }
+    },
+    "outbreak": {
+      "title": "{outbreakType}: {eventName}",
+      "titleWithVariant": "{outbreakType}: {eventName} {variant}",
+      "message": "Phát hiện {eventName} tại {country}. Ghi nhận {infected} người nhiễm bệnh và ước tính {deaths} trường hợp tử vong trong {duration} ngày. Hãy khẩn trương áp dụng các biện pháp y tế công cộng.",
+      "messageWithVariant": "Phát hiện {eventName} tại {country}. Ghi nhận {infected} người nhiễm bệnh và ước tính {deaths} trường hợp tử vong trong {duration} ngày. Tình trạng y tế: {variant}. Hãy khẩn trương áp dụng các biện pháp y tế công cộng.",
+      "sender": "BỘ Y TẾ & WHO ({country})",
+      "epidemic": "DỊCH BỆNH",
+      "pandemic": "ĐẠI DỊCH TOÀN CẦU",
+      "localizedCluster": "Ổ dịch Khu trú",
+      "superSpreader": "Biến chủng Siêu lây nhiễm",
+      "categories": {
+        "infectious": "Dịch Bệnh Truyền nhiễm (Dịch bệnh)",
+        "animalAndPlant": "Bệnh Động vật & Thực vật (Dịch bệnh)",
+        "mutations": "Đột biến Gen & Siêu vi khuẩn",
+        "pandemic": "Đại dịch Toàn cầu"
+      },
+      "eventNames": {
+        "dengue": "Dịch Sốt xuất huyết",
+        "malaria": "Dịch Sốt rét",
+        "cholera": "Dịch Tả",
+        "typhoid": "Dịch Thương hàn",
+        "tuberculosis": "Dịch Lao phổi",
+        "hepatitisA": "Dịch Viêm gan A",
+        "measles": "Dịch Sởi",
+        "polio": "Dịch Bại liệt",
+        "diphtheria": "Dịch Bạch hầu",
+        "rabies": "Dịch Bệnh dại",
+        "avianFlu": "Cúm Gia cầm H5N1",
+        "footAndMouth": "Bệnh Lở mồm Long móng (FMD)",
+        "ricePlanthopper": "Dịch Rầy nâu Hại lúa",
+        "ganoderma": "Nấm Ganoderma",
+        "tungro": "Vi-rút Tungro",
+        "ratInfestation": "Dịch Chuột Phá hoại Hàng loạt",
+        "bananaWilt": "Bệnh Héo rũ Vi khuẩn trên Chuối",
+        "africanSwineFever": "Dịch tả Lợn Châu Phi (ASF)",
+        "superbug": "Dịch Siêu vi khuẩn Kháng thuốc",
+        "candidaAuris": "Dịch Nấm Chết người (Candida Auris)",
+        "autoimmune": "Bệnh Tự miễn Hàng loạt",
+        "globalInfluenza": "Đại dịch Cúm Toàn cầu",
+        "coronavirusVariant": "Đại dịch Vi-rút Corona Biến thể",
+        "pathogenX": "Đại dịch Vi-rút Mới (Pathogen X)",
+        "mpox": "Đại dịch Đậu mùa Khỉ (Mpox)",
+        "hivVariant": "Đại dịch HIV/AIDS Biến thể Mới",
+        "zombieVirus": "Vi-rút Xác sống (Rò rỉ Phòng Thí nghiệm Sinh học)",
+        "engineeredSpanishFlu": "Đột biến Cúm Tây Ban Nha Nhân tạo",
+        "mysteriousEncephalitis": "Dịch Viêm não Bí ẩn",
+        "congoHemorrhagicFever": "Dịch Sốt xuất huyết Congo (CCHF)",
+        "marburgVariant": "Đại dịch Vi-rút Marburg Phân nhóm Mới",
+        "redTide": "Bất thường Độc tố Sinh học Biển (Thủy triều Đỏ)"
+      }
+    },
+    "electricity": {
+      "title": "KHỦNG HOẢNG ĐIỆN: {eventName} [{severity}]",
+      "message": "Sự cố {eventName} tại {country} gây ra mức thiếu hụt {deficit} MW và ảnh hưởng đến {areaCount} khu vực trong khoảng {duration} ngày.",
+      "sender": "TẬP ĐOÀN ĐIỆN LỰC QUỐC GIA (PLN) - {country}",
+      "ratingImpact": "Thứ hạng giảm {impact} điểm",
+      "severities": {
+        "ringan": "NHẸ",
+        "sedang": "TRUNG BÌNH",
+        "berat": "NẶNG",
+        "kritis": "NGUY KỊCH"
+      },
+      "eventNames": {
+        "mildShortage": "Thiếu hụt Điện Nhẹ",
+        "substationMaintenance": "Bảo trì Trạm Biến áp",
+        "gasShortage": "Khủng hoảng Nguồn cung Khí cho Nhà máy Điện Khí",
+        "transmissionFault": "Sự cố Đường dây Truyền tải Chính",
+        "hydropowerDrought": "Hạn hán Nghiêm trọng Làm suy giảm Thủy điện",
+        "turbineFailure": "Hỏng Tua-bin Nhà máy Nhiệt điện Hơi nước",
+        "nationalEnergyCrisis": "Khủng hoảng Năng lượng Quốc gia",
+        "systemicBlackout": "Mất điện Hệ thống Quy mô Lớn"
+      },
+      "areas": {
+        "mediumHousing": "Khu dân cư trung bình",
+        "commercialArea": "Khu thương mại",
+        "lightIndustry": "Công nghiệp nhẹ",
+        "cityCenterDistrict": "Quận trung tâm thành phố",
+        "industrialZone": "Khu công nghiệp",
+        "primaryGasPlant": "Nhà máy điện khí chính",
+        "manufacturingIndustry": "Ngành công nghiệp chế tạo",
+        "tradeDistrict": "Khu vực giao thương",
+        "metropolitanArea": "Vùng đô thị",
+        "heavyIndustryZone": "Khu công nghiệp nặng",
+        "dataCenter": "Trung tâm dữ liệu",
+        "primaryHydroSystem": "Hệ thống thủy điện chính",
+        "energyIntensiveIndustry": "Ngành công nghiệp tiêu thụ nhiều năng lượng",
+        "hospital": "Bệnh viện",
+        "governmentCenter": "Trung tâm chính quyền",
+        "mainCoalPlant": "Nhà máy nhiệt điện than chính",
+        "strategicIndustrialZone": "Khu công nghiệp chiến lược",
+        "internationalAirport": "Sân bay quốc tế",
+        "mainPort": "Cảng chính",
+        "nationalGrid": "Toàn bộ hệ thống lưới điện quốc gia",
+        "vitalIndustry": "Công nghiệp thiết yếu",
+        "healthFacilities": "Cơ sở y tế",
+        "transportSystem": "Hệ thống giao thông",
+        "nationalCommunications": "Viễn thông quốc gia",
+        "nationwideGrid": "Toàn bộ lãnh thổ quốc gia",
+        "interconnectionGrid": "Lưới điện liên kết",
+        "criticalInfrastructure": "Hạ tầng trọng yếu",
+        "financialSector": "Lĩnh vực tài chính",
+        "emergencyServices": "Dịch vụ khẩn cấp"
+      }
+    }
+  },
+  "tradeAccess": {
+    "reasons": {
+      "centralizationMonitored": "Mức độ tập trung hóa cao; hoạt động thương mại đang bị cộng đồng quốc tế giám sát.",
+      "centralizationLimitsImports": "Mức độ tập trung hóa cao đang hạn chế nhập khẩu.",
+      "ideologyCentralizes": "Hệ tư tưởng hiện hành làm gia tăng sự tập trung hóa.",
+      "religionRestrictsTrade": "Chính sách dựa trên tôn giáo hạn chế thương mại toàn cầu.",
+      "extremeCentralization": "Tập trung hóa cực đoan (điểm trên 85)."
+    }
+  }
+}

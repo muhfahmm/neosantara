@@ -1,0 +1,109 @@
+{
+  "title": "Kredite & Schulden",
+  "infoButton": "Informationen zu Krediten und Schulden",
+  "dayUnit": "Tage",
+  "monthUnit": "Monate",
+  "tabs": { "bilateral": "Andere Länder", "multilateral": "Weltinstitutionen", "history": "Verlauf" },
+  "search": { "placeholder": "Kreditgeberland suchen...", "ariaLabel": "Kreditgeberland suchen" },
+  "summary": {
+    "debtRatio": "Schuldenquote (gemessen am BIP)",
+    "safeLimit": "Sichere Grenze:",
+    "totalDebt": "Gesamtschuldenlast"
+  },
+  "institutions": { "imf": "Internationaler Währungsfonds (IWF)", "worldBank": "Weltbank" },
+  "bilateral": {
+    "noResults": "Keine Länder entsprechen Ihrer Suche.",
+    "maximum": "Kreditlimit",
+    "gracePeriod": "Tilgungsfreie Zeit",
+    "borrow": "Leihen"
+  },
+  "institution": {
+    "restrictedBanner": "IWF- und Weltbankkredite blockiert: Kommunistische Ideologie mit durchschnittlicher Sektorverstaatlichung über 50%.",
+    "blocked": "Antrag blockiert",
+    "available": "Jetzt kreditfähig",
+    "cooldownRemaining": "Wieder verfügbar am {date}",
+    "interest": "Zinssatz {percent}%",
+    "amount": "Kreditbetrag",
+    "decreaseAmount": "Um 1 Million reduzieren",
+    "setMaximumAmount": "Auf 15 Millionen festlegen",
+    "repaymentTerm": "Rückzahlungsfrist",
+    "submit": "Kredit beantragen",
+    "errors": {
+      "restricted": "Kredite von IWF und Weltbank stehen kommunistischen Ländern mit einer durchschnittlichen Verstaatlichung über 50% nicht zur Verfügung.",
+      "cooldown": "Sie können nach dem {date} erneut einen Kredit beantragen.",
+      "invalidAmount": "Bitte geben Sie einen gültigen Kreditbetrag ein.",
+      "maximum": "Der Höchstkredit bei {institution} beträgt {amount} NEO.",
+      "termRange": "Wählen Sie eine Laufzeit zwischen 180 und 1825 Tagen."
+    }
+  },
+  "terms": {
+    "title": "Laufzeit wählen",
+    "selected": "Ausgewählt",
+    "shortDefault": "6 Mon.",
+    "options": {
+      "sixMonths": "6 Monate",
+      "nineMonths": "9 Monate",
+      "oneYear": "1 Jahr",
+      "twoYears": "2 Jahre",
+      "threeYears": "3 Jahre",
+      "fourYears": "4 Jahre",
+      "fiveYears": "5 Jahre"
+    }
+  },
+  "history": {
+    "active": "Aktive Schulden ({count})",
+    "paid": "Abbezahlt ({count})",
+    "emptyActive": "Keine aktiven Schulden.",
+    "emptyPaid": "Noch keine Kredite vollständig zurückgezahlt.",
+    "paymentAria": "Kreditrückzahlung für {source} bestätigen",
+    "headers": {
+      "source": "Land",
+      "principal": "Darlehensbetrag",
+      "interest": "Anfangszinsen",
+      "paid": "Bereits bezahlt",
+      "penalty": "Verzugsstrafe",
+      "currentTotal": "Aktueller Gesamtbetrag",
+      "dueDate": "Fälligkeitsdatum"
+    }
+  },
+  "confirmation": {
+    "title": "Kredit bestätigen",
+    "source": "Kreditquelle",
+    "amount": "Kreditbetrag",
+    "interest": "Zinsen",
+    "term": "Laufzeit",
+    "totalPayment": "Gesamtrückzahlung",
+    "summary": "Kreditübersicht",
+    "cashBalance": "Stand der Staatskasse",
+    "outstanding": "Ausstehender Gesamtbetrag",
+    "ready": "Kredit bereit zur Bestätigung",
+    "approvalNote": "Der Kreditbetrag wird bei Genehmigung sofort der Staatskasse gutgeschrieben.",
+    "cancel": "Abbrechen",
+    "confirm": "Kredit bestätigen"
+  },
+  "payment": {
+    "title": "Zahlung bestätigen",
+    "amountDue": "Sie zahlen {amount}",
+    "sourceLabel": "für den Kredit von",
+    "insufficientAlert": "Die Staatskasse reicht für diese Zahlung nicht aus.",
+    "insufficient": "Nicht genügend Mittel, um diesen Kredit vollständig zu begleichen",
+    "payNow": "Jetzt bezahlen"
+  },
+  "penalties": {
+    "generalTitle": "Erklärung zu Verzugsstrafen",
+    "detailTitle": "Details zur Verzugsstrafe",
+    "loanData": "Kreditdaten",
+    "accumulated": "Aufgelaufene Strafe",
+    "missed": "Überfällig",
+    "general": {
+      "paragraphOne": "Wenn ein Kredit fällig wird und nicht vollständig bezahlt werden kann, zieht das System so viel wie möglich aus der Staatskasse ein.",
+      "paragraphTwo": "Bleibt ein Restbetrag offen, wird der Kredit als überfällig markiert und jeden Monat wird eine Verzugsstrafe hinzugefügt.",
+      "paragraphThree": "Diese Berechnung gilt sowohl für bilaterale als auch für multilaterale Kredite."
+    }
+  },
+  "info": {
+    "title": "Informationen zu Krediten & Schulden",
+    "paragraphOne": "Kredite von anderen Ländern oder Weltinstitutionen erhöhen sowohl die Staatskasse als auch die gesamten Staatsschulden. Jeder Kredit hat einen Zinssatz und ein Fälligkeitsdatum – prüfen Sie die Bedingungen vor der Annahme.",
+    "paragraphTwo": "Die Schuldenquote setzt die Gesamtverschuldung ins Verhältnis zur Wirtschaftsleistung Ihres Landes. Die sichere Basisgrenze liegt bei 60% und kann sich durch aktive Boni ändern. Überwachen Sie Ihren Kreditverlauf und leisten Sie Zahlungen vor Fälligkeit, um Strafen zu vermeiden."
+  }
+}

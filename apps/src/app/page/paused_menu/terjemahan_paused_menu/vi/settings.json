@@ -1,0 +1,34 @@
+{
+  "title": "Cài đặt",
+  "backToPausedMenu": "Quay lại menu tạm dừng",
+  "audio": {
+    "musicVolume": "Âm lượng Nhạc ({value}%)",
+    "sfxVolume": "Hiệu ứng Âm thanh ({value}%)"
+  },
+  "display": {
+    "resolution": "Độ phân giải Màn hình"
+  },
+  "theme": {
+    "title": "Giao diện Hiển thị",
+    "dark": "Tối",
+    "light": "Sáng",
+    "storageError": "Không thể đọc hoặc lưu tùy chọn giao diện trên thiết bị này."
+  },
+  "map": {
+    "title": "Hiển thị Đường ranh & Thành phố trên Bản đồ",
+    "subtitle": "HIỂN THỊ BẢN ĐỒ",
+    "bordersOnly": "Chỉ Ranh giới Quốc gia",
+    "all": "Tất cả Chi tiết",
+    "showProvinceBorders": "Đường Ranh giới Tỉnh",
+    "showMajorCities": "Các Thành phố Lớn",
+    "showCapitals": "Thủ đô"
+  },
+  "language": {
+    "title": "Cài đặt Ngôn ngữ",
+    "subtitle": "CHỌN NGÔN NGỮ",
+    "selectDesc": "Chọn ngôn ngữ hiển thị giao diện và văn bản trò chơi.",
+    "current": "Ngôn ngữ Hiện tại",
+    "saved": "Đã lưu lựa chọn ngôn ngữ"
+  },
+  "themeStorageError": "Không thể đọc hoặc lưu tùy chọn giao diện trên thiết bị này."
+}

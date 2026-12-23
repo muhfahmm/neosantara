@@ -1,0 +1,50 @@
+{
+  "title": "Zufriedenheit der Bevölkerung",
+  "infoButton": "Informationen zur Steigerung der Bevölkerungszufriedenheit",
+  "civilSatisfaction": "Zivile Zufriedenheit:",
+  "statisticsTab": "Statistik",
+  "increaseTab": "Zufriedenheit steigern",
+  "events": {
+    "concert": "Konzert",
+    "festival": "Festival",
+    "carnival": "Karneval",
+    "davisCup": "Davis Cup",
+    "rugbyWorldCup": "Rugby-Weltmeisterschaft",
+    "olympics": "Olympische Spiele",
+    "fifaWorldCup": "FIFA-Weltmeisterschaft",
+    "f1Race": "Formel-1-Rennen"
+  },
+  "finished": "Abgeschlossen: {date}",
+  "satisfactionBonus": "+{value}% Zufriedenheit",
+  "sportsBonus": "+Bonus Sportministerium ({value}%)",
+  "duration": "Dauer: {days} Tage",
+  "ongoing": "Läuft gerade",
+  "chooseEvent": "Veranstaltung wählen",
+  "feedback": {
+    "success": "Der Präsident hat das Programm {title} gestartet! Das Budget sinkt um -{cost} NEO. Die Veranstaltung dauert {duration} Tage, endet am {endDate} und steigert dann die Zufriedenheit."
+  },
+  "info": {
+    "title": "Informationen zur Steigerung der Bevölkerungszufriedenheit",
+    "statisticsTitle": "Tab Statistik",
+    "statisticsDescription": "Zeigt ein vollständiges Dashboard zum aktuellen Zustand der Bevölkerungszufriedenheit. Enthält Verlaufsdiagramme, Einflussfaktoren auf die Zufriedenheit (Wirtschaft, Sicherheit, öffentliche Dienste) sowie Trendprognosen für die nächsten Tage.",
+    "statisticsUse": "Ideal für: tiefgehende Analysen vor strategischen Entscheidungen.",
+    "increaseTitle": "Tab Zufriedenheit steigern",
+    "increaseDescription": "Zeigt eine Liste von Veranstaltungen und öffentlichen Programmen, die der Präsident zur Steigerung der Bevölkerungszufriedenheit starten kann. Jede Veranstaltung hat eigene Kosten, eine eigene Dauer und einen eigenen Zufriedenheitszuwachs.",
+    "eventCompletion": "Veranstaltungen laufen entsprechend ihrer Dauer; die Zufriedenheitssteigerung wird nach Abschluss wirksam.",
+    "singleEvent": "Es kann immer nur eine Veranstaltung gleichzeitig aktiv sein.",
+    "diplomacyBonus": "Der Forschungsbonus Veranstaltungsdiplomatie kann die Wirkung von Veranstaltungen deutlich erhöhen.",
+    "tip": "Tipp: Prüfe zuerst den Tab Statistik, um den aktuellen Zustand der Zufriedenheit zu sehen, und wähle dann im Tab Zufriedenheit steigern die passendste Veranstaltung aus.",
+    "understood": "Verstanden"
+  },
+  "insufficientFunds": {
+    "title": "Unzureichende Mittel",
+    "closeLabel": "Fenster für unzureichende Mittel schließen",
+    "failed": "{action} fehlgeschlagen!",
+    "description": "Die Staatskasse reicht nicht aus, um diese Aktion auszuführen.",
+    "required": "Benötigte Mittel:",
+    "available": "Verfügbare Staatskasse:",
+    "shortage": "Fehlbetrag:",
+    "takeLoan": "Kredit aufnehmen",
+    "sponsor": "{title} sponsern"
+  }
+}

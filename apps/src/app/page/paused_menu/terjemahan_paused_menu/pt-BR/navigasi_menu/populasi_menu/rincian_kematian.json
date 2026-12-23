@@ -1,0 +1,23 @@
+{
+  "title": "Detalhes da Taxa de Mortalidade",
+  "dailyDeaths": "Óbitos Diários",
+  "perHour": "/h",
+  "factors": "Fatores que Influenciam",
+  "lifeExpectancy": "Expectativa de Vida",
+  "years": "anos",
+  "lifeExpectancyDescription": "Quanto maior a expectativa de vida, menor a taxa de mortalidade.",
+  "security": "Nível de Segurança",
+  "securityDescription": "Um ambiente seguro reduz mortes por acidentes e crimes.",
+  "homeless": "Sem-teto",
+  "homelessCount": "{count} pessoas ({ratio}%)",
+  "homelessDescription": "A cada 1% de população sem-teto, a mortalidade aumenta em 5%.",
+  "healthFacilities": "Instalações de Saúde",
+  "open": "Abrir",
+  "points": "PONTOS",
+  "ratio": "(proporção {value})",
+  "healthDescription": "A disponibilidade de hospitais reduz mortes por doenças tratáveis.",
+  "foodSecurity": "Segurança Alimentar",
+  "foodDescription": "O fornecimento adequado de alimentos reduz o risco de desnutrição.",
+  "lawEnforcement": "Aplicação da Lei",
+  "lawDescription": "Satisfação com a justiça e o policiamento do Índice de Bem-Estar."
+}

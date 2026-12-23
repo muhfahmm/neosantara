@@ -1,0 +1,23 @@
+{
+  "title": "死亡率详情",
+  "dailyDeaths": "每日死亡人数",
+  "perHour": "/天",
+  "factors": "影响因素",
+  "lifeExpectancy": "预期寿命",
+  "years": "岁",
+  "lifeExpectancyDescription": "预期寿命越高，死亡率越低。",
+  "security": "治安水平",
+  "securityDescription": "安全的环境可减少意外事故与犯罪导致的死亡。",
+  "homeless": "无家可归者",
+  "homelessCount": "{count} 人 ({ratio}%)",
+  "homelessDescription": "无家可归率每上升 1%，死亡率将提高 5%。",
+  "healthFacilities": "医疗设施",
+  "open": "打开",
+  "points": "分",
+  "ratio": "(比例 {value})",
+  "healthDescription": "充足的医院资源可降低可治疗疾病的死亡率。",
+  "foodSecurity": "粮食安全",
+  "foodDescription": "充足的粮食供应可降低营养不良风险。",
+  "lawEnforcement": "法治执法",
+  "lawDescription": "来自社会福利指数的法治与警务满意度。"
+}

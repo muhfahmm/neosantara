@@ -1,0 +1,76 @@
+{
+  "title": "Mức Độ Hài Lòng Của Người Dân",
+  "infoButton": "Thông tin thống kê mức độ hài lòng của người dân",
+  "civilSatisfaction": "Hài lòng dân sự:",
+  "statisticsTab": "Thống kê",
+  "increaseTab": "Nâng Cao Hài Lòng",
+  "sectors": {
+    "tax": "Thuế",
+    "goodsPrices": "Giá Hàng Hóa Thiết Yếu",
+    "foodProduction": "Sản Xuất Lương Thực",
+    "electricityProduction": "Sản Xuất Điện",
+    "housing": "Nhà Ở & Khu Dân Cư",
+    "publicServices": "Dịch Vụ Công & Công Trình Công Cộng",
+    "doctrine": "Học Thuyết & Mức Độ Cởi Mở",
+    "economicPolicy": "Chính Sách & Hệ Thống Kinh Tế",
+    "subsidies": "Phân Bổ & Chính Sách Trợ Cấp"
+  },
+  "info": {
+    "title": "Thông Tin Thống Kê Mức Độ Hài Lòng Của Người Dân",
+    "description": "Điểm hài lòng tổng hợp tình hình chung và các chỉ số theo lĩnh vực như thuế, giá cả, lương thực và dịch vụ công. Hãy dùng thẻ Thống kê để xem xét điểm số và mở lĩnh vực tương ứng để xem các chính sách đang tác động đến nó."
+  },
+  "rankingModal": {
+    "title": "Tín Nhiệm Tổng Thống",
+    "subtitle": "Chi tiết các nguyên nhân làm thay đổi điểm tín nhiệm",
+    "currentScore": "Điểm hiện tại",
+    "calculatedDecay": "Mức suy giảm ước tính",
+    "counterPerMonth": "{value} bộ đếm/tháng",
+    "normalEstimate": "Ước tính thông thường: mức hài lòng {satisfaction}, mức độ cởi mở {openness}, {lowSectors} lĩnh vực thấp và thưởng Văn hóa. Chưa bao gồm bộ đếm, khủng hoảng đang diễn ra hoặc áp lực thâm hụt dịch vụ.",
+    "allDirectSources": "Tất cả nguồn sụt giảm trực tiếp",
+    "decayFactorsTitle": "Yếu tố suy giảm và ghi chú vận hành",
+    "satisfactionMultiplierLabel": "Hệ số hài lòng:",
+    "satisfactionMultiplierText": "25: 0,10 · 40: 0,30 · 65: 0,60 · 80: 0,85 · >80: 1,00.",
+    "currentDirectionLabel": "Xu hướng hiện tại:",
+    "currentDirectionText": "mức hài lòng/lĩnh vực/độ cởi mở thấp và thưởng Văn hóa làm giảm hệ số, giúp làm chậm tốc độ suy giảm. Hình phạt theo lĩnh vực vẫn được áp dụng.",
+    "crisisLabel": "Khủng hoảng 30 ngày:",
+    "crisisText": "thảm họa/dịch bệnh đang hoạt động sẽ ép hệ số lên 1,00, kể cả các sự kiện đã bị từ chối.",
+    "oldSaveLabel": "Bản lưu cũ:",
+    "oldSaveText": "ngưỡng cũ có thể bị đọc thành hệ số và làm thay đổi tiến trình bộ đếm.",
+    "distinguishableImpactsTitle": "Các tác động cần phân biệt",
+    "distinguishableImpactsP1": "Hình phạt điện 13 điểm hiển thị trong thông báo, nhưng hàm trợ giúp áp dụng vẫn chưa được kết nối. Tác động gián tiếp thông qua sự hài lòng/lĩnh vực vẫn có thể xảy ra.",
+    "distinguishableImpactsP2": "Danh tiếng ngoại giao tách biệt với điểm tín nhiệm. Sự hài lòng giảm không trực tiếp trừ điểm tín nhiệm.",
+    "rangeNote": "Thang điểm 0–100; điểm 1 có thể kích hoạt đảo chính. Điểm thưởng: đáp ứng yêu cầu biểu tình +10, xử lý thảm họa/dịch bệnh +5, phản ứng cảnh sát +2.",
+    "penalties": [
+      {
+        "title": "Tự động suy giảm theo thời gian",
+        "amount": "Mỗi bộ đếm nguyên = trừ 1 điểm",
+        "detail": "Bộ đếm tăng mỗi tháng theo hệ số. Nhiều tháng cộng dồn cùng lúc có thể làm giảm nhiều điểm."
+      },
+      {
+        "title": "Lĩnh vực có mức hài lòng thấp",
+        "amount": "2 điểm mỗi lĩnh vực, mỗi 6 tháng (tối đa 10)",
+        "detail": "Ngưỡng <25 cho 9 lĩnh vực: thuế, giá cả, lương thực, điện, nhà ở, dịch vụ công, y tế, pháp luật, độ cởi mở. Điểm khởi đầu của dịch vụ công (11), y tế (12) và pháp luật (5) vốn đã dưới ngưỡng."
+      },
+      {
+        "title": "Biểu tình chưa được giải quyết",
+        "amount": "1 điểm mỗi cuộc biểu tình mỗi ngày mô phỏng",
+        "detail": "Được tính trong thời gian biểu tình đang diễn ra, bị phớt lờ hoặc chưa có trạng thái; không áp dụng cho biểu tình đã kết thúc/bạo loạn."
+      },
+      {
+        "title": "Giải tán biểu tình bằng lực lượng chức năng",
+        "amount": "2 / 5 / 5 / 10 / 20; có thể tăng thêm 5",
+        "detail": "Thứ tự biện pháp: vòi rồng, hơi cay, giới nghiêm, cảnh sát cơ động, quân đội. Thất bại dẫn đến bạo loạn sẽ cộng thêm 5."
+      },
+      {
+        "title": "Từ chối viện trợ thảm họa hoặc dịch bệnh",
+        "amount": "4 điểm mỗi lần từ chối",
+        "detail": "Áp dụng khi từ chối hoặc phớt lờ hỗ trợ trong thông báo thiên tai hoặc dịch bệnh."
+      },
+      {
+        "title": "Thảm họa hoặc dịch bệnh hết hạn mà không xử lý",
+        "amount": "1 điểm mỗi sự kiện",
+        "detail": "Áp dụng một lần khi sự kiện kết thúc mà không có xử lý hay từ chối nào được ghi nhận."
+      }
+    ]
+  }
+}

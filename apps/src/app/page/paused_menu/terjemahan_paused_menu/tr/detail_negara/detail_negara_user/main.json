@@ -1,0 +1,18 @@
+{
+  "subtitle": "Kendi Ülkenizin Detayları",
+  "badge": "ÜLKENİZ",
+  "capital": "Başkent",
+  "population": "Nüfus",
+  "treasury": "Devlet Hazinesi",
+  "ideology": "İdeoloji",
+  "religion": "Ana Din",
+  "dailyGdp": "Günlük GSYİH",
+  "faithVictory": "Din Zaferi",
+  "ideologyVictory": "İdeoloji Zaferi",
+  "militaryPower": "Toplam Askerî Güç",
+  "land": "Kara",
+  "sea": "Deniz",
+  "air": "Hava",
+  "footer": "Şu anda yönettiğiniz ülke budur",
+  "loadError": "Ülke verileri yüklenemedi: {error}"
+}

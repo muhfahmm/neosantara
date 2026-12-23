@@ -1,0 +1,19 @@
+{
+  "initiatives": {
+    "cashTransfer": "Direkte Geldleistungen",
+    "foodSubsidy": "Grundnahrungsmittel-Subvention",
+    "studentAid": "Schüler- & Bildungsbeihilfe",
+    "healthCoverage": "Allgemeine Krankenversicherung",
+    "housingUpgrade": "Verbesserung des sozialen Wohnungsbaus",
+    "nationalMarket": "Nationaler Niedrigpreismarkt"
+  },
+  "success": "Initiative \"{title}\" erfolgreich gestartet! Geplanter Abschluss: {date}.",
+  "running": "Läuft",
+  "welfareBoost": "Wohlstandsbonus: +{value} %",
+  "cost": "Kosten:",
+  "duration": "Dauer:",
+  "days": "{value} Tage",
+  "active": "Aktiv",
+  "launch": "Starten",
+  "sponsor": "{title} finanzieren"
+}

@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "advisorAlt": "Penasihat Negara",
+    "message": "Selamat datang, {playerName}. Hari ini merupakan hari pertama anda sebagai ketua negara.",
+    "skip": "TAMATKAN",
+    "continue": "TERUSKAN"
+  },
+  "overlay": {
+    "stepCount": "Langkah {current} daripada {total}",
+    "skip": "Langkau",
+    "previous": "Kembali",
+    "next": "Seterusnya",
+    "finish": "Selesai"
+  },
+  "steps": {
+    "tampilanUtama": {
+      "title": "Paparan Utama",
+      "body": "Peta menunjukkan wilayah negara; tarikh simulasi menunjukkan masa dalam permainan. Belanjawan menunjukkan dana dan baki bersih, populasi menunjukkan jumlah penduduk, manakala kepuasan menggambarkan penilaian rakyat."
+    },
+    "aturWaktu": {
+      "title": "Laraskan Masa",
+      "body": "Gunakan butang mula/jeda dan pelaras kelajuan untuk mengawal simulasi; keadaan negara berubah apabila masa berjalan. Cuba mulakan kemudian jeda, atau teruskan selepas membaca."
+    },
+    "kondisiEkonomi": {
+      "title": "Keadaan Ekonomi",
+      "body": "Buka menu Ekonomi untuk menyemak pendapatan dan perbelanjaan negara. Bandingkan kedua-duanya untuk melihat sama ada baki bersih belanjawan anda positif atau negatif."
+    },
+    "pembangunanSederhana": {
+      "title": "Pembangunan Ringkas",
+      "body": "Buka menu Pembangunan, kemudian pilih kemudahan atau pengeluaran yang ingin anda bina. Semak kos dan keperluan bahan sebelum membina satu unit. Langkah ini adalah pilihan, tiada pembelian diwajibkan."
+    },
+    "simpanPermainan": {
+      "title": "Simpan Permainan",
+      "body": "Simpan permainan melalui Menu Permainan atau butang Simpan untuk memilih slot simpanan. Kemajuan boleh disambung semula nanti; selepas ini anda bersedia menguruskan negara sendiri."
+    }
+  }
+}

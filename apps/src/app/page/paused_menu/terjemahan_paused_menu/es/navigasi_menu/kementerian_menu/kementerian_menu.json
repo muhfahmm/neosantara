@@ -1,0 +1,271 @@
+{
+  "header": {
+    "title": "Consejo de Gabinete Ministerial",
+    "close": "Cerrar menú del consejo de gabinete ministerial",
+    "info": "Información y guía del consejo de gabinete",
+    "sections": "Secciones del consejo de gabinete ministerial"
+  },
+  "capital": {
+    "change": "Trasladar / Cambiar capital del país",
+    "changeShort": "Cambiar",
+    "relocationTitle": "Reubicación y cambio de capital",
+    "search": "Buscar ciudad",
+    "searchPlaceholder": "Buscar ciudad...",
+    "noCityMatch": "Ninguna ciudad coincide con la búsqueda \"{query}\".",
+    "current": "Capital actual",
+    "select": "Seleccionar capital",
+    "confirmClose": "Cerrar confirmación de traslado de capital",
+    "confirmTitle": "Confirmar traslado de capital",
+    "old": "Capital anterior",
+    "new": "Nueva capital",
+    "relocationCost": "Costo oficial de reubicación:",
+    "currentTreasury": "Tesoro nacional actual:",
+    "estimatedTreasury": "Tesoro restante estimado:",
+    "cooldownPolicy": "Política de enfriamiento de {years} años.",
+    "cooldownNotice": "Una vez establecida la nueva capital, no podrás volver a trasladar la capital hasta",
+    "insufficientFunds": "El tesoro nacional es insuficiente para cubrir el costo de reubicación de {cost} NEO.",
+    "set": "Establecer capital"
+  },
+  "tabs": {
+    "kementerian": "Ministerios",
+    "keamanan": "Seguridad",
+    "layanan": "Servicios"
+  },
+  "level": "Nivel {level}/{max}",
+  "dailyCost": "{cost} NEO por día",
+  "tooltips": {
+    "currentLevel": "Nivel actual",
+    "downgrade": "Haz clic para bajar al nivel {level} (degradar)",
+    "jump": "Saltar al nivel {level}: {cost} NEO",
+    "negativeDaily": "Esta mejora hará que el ingreso diario sea negativo",
+    "insufficientCash": "El tesoro actual no alcanza para el nivel {level} (requiere {cost} NEO)",
+    "unsupported": "Esta mejora no es compatible con el tesoro y los ingresos diarios actuales"
+  },
+  "candidate": {
+    "select": "Seleccionar candidato a ministro",
+    "upgradeNext": "Seleccionar candidato a ministro · Mejorar 1 nivel: {cost} NEO",
+    "selectFor": "Seleccionar candidato a ministro para {name}",
+    "title": "Candidatos a ministro",
+    "close": "Cerrar candidatos a ministro",
+    "insufficientIncome": "El ingreso neto diario nacional es insuficiente. Este candidato requiere {cost} NEO de neto.",
+    "active": "El candidato {tier} ya está en funciones con una mejora del {effect}%.",
+    "tier": "Ministro {tier}",
+    "serving": "En funciones",
+    "recruitmentCost": "Costo de reclutamiento",
+    "replace": "Reemplazar ministro",
+    "netInsufficient": "Neto insuficiente",
+    "hire": "Contratar ministro"
+  },
+  "guide": {
+    "title": "Guía del Consejo de Gabinete",
+    "description": "Gestiona ministerios, seguridad y servicios nacionales asignando ministros y mejorando el nivel de los departamentos. La composición del gabinete afecta el presupuesto diario, las bonificaciones y los servicios estatales. Pulsa cualquier casilla de nivel para saltar directamente a ese nivel; el costo sumará todos los niveles intermedios. Pulsa una casilla ya ocupada para bajar el nivel y reducir el gasto operativo diario.",
+    "understand": "Entendido"
+  },
+  "department": {
+    "info": "Información de {name}",
+    "closeInfo": "Cerrar información de {name}",
+    "levelInfo": "Información de nivel",
+    "currentEffect": "Efecto actual",
+    "nextLevel": "Siguiente nivel",
+    "upgradeToLevel": "Mejorar al nivel {level}",
+    "levelShortcut": "Pulsa cualquier casilla de nivel para ir directamente a ese nivel.",
+    "maxLevel": "El departamento ha alcanzado el nivel máximo ({max}).",
+    "effects": "Efectos"
+  },
+  "confirm": {
+    "upgrade": "Mejorar",
+    "cancel": "Cancelar",
+    "costFromTo": "Costo del nivel {from} al {to}:",
+    "totalCost": "Costo total:",
+    "currentTreasury": "Tesoro nacional actual:",
+    "treasuryAfterUpgrade": "Tesoro tras la mejora:",
+    "levelTransition": "Nivel {from} {to}",
+    "downgradeDescription": "Vas a reducir el nivel de este departamento de {from} a {to}. El costo operativo diario disminuirá según el nuevo nivel.",
+    "dailyCostCurrent": "Costo diario actual (nivel {level}):",
+    "dailyCostNew": "Nuevo costo diario (nivel {level}):",
+    "downgrade": "Bajar nivel"
+  },
+  "common": {
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "active": "Activo"
+  },
+  "effects": {
+    "none": "Sin efectos específicos",
+    "level": "{value} {label}",
+    "trade": "Precio de venta +{sell}% y precio de compra -{buy}%"
+  },
+  "effectLabels": {
+    "infrastruktur": "Velocidad de construcción",
+    "pendidikan": "Producción de alimentos y recursos naturales",
+    "sains": "Tiempo de investigación (Más rápido)",
+    "kesehatan": "Mortalidad por pandemias y epidemias",
+    "olahraga": "Efectividad de mejora de satisfacción en eventos",
+    "kehakiman": "Tasa de criminalidad",
+    "pertahanan": "Poder militar (Tierra/Mar/Aire)",
+    "luar-negeri": "Probabilidad de acuerdos con otros países",
+    "kebudayaan": "Caída de aprobación presidencial",
+    "pariwisata": "Ingresos por sitios turísticos",
+    "lingkungan": "Probabilidad e impacto de daños por desastres naturales",
+    "perumahan": "Capacidad habitacional",
+    "pembangunan": "Velocidad de construcción",
+    "perdagangan": "Precio de venta y precio de compra",
+    "keuangan": "Ingresos fiscales",
+    "polisi": "Tasa de criminalidad",
+    "garda-nasional": "Separatismo en territorios ocupados",
+    "komandan-angkatan-darat": "Poder terrestre",
+    "komandan-armada": "Poder naval",
+    "layanan-darurat": "Número de muertes por desastres naturales",
+    "bank-sentral": "Límite seguro de préstamos"
+  },
+  "departments": {
+    "infrastruktur": {
+      "name": "Ministerio de Infraestructura",
+      "description": "Gestiona la construcción de carreteras, puentes y proyectos de infraestructura nacional.",
+      "effects": [
+        "Velocidad de construcción: +1% por nivel"
+      ]
+    },
+    "pendidikan": {
+      "name": "Ministerio de Educación",
+      "description": "Regula los planes de estudio, las escuelas y el aumento de la productividad alimentaria y de recursos naturales.",
+      "effects": [
+        "Aumenta la producción de alimentos y recursos naturales: +1% por nivel"
+      ]
+    },
+    "sains": {
+      "name": "Ciencia e Investigación",
+      "description": "Financia la investigación tecnológica, la innovación nacional y la eficiencia en los tiempos de investigación.",
+      "effects": [
+        "Reduce el tiempo/velocidad de investigación: -1% por nivel"
+      ]
+    },
+    "kesehatan": {
+      "name": "Ministerio de Salud",
+      "description": "Gestiona hospitales, vacunación y el control de brotes y pandemias.",
+      "effects": [
+        "Reduce la mortalidad por pandemias y epidemias: -1% por nivel"
+      ]
+    },
+    "olahraga": {
+      "name": "Ministerio de Deportes",
+      "description": "Desarrolla instalaciones deportivas nacionales y aumenta el porcentaje de efecto de los programas de mejora de satisfacción.",
+      "effects": [
+        "Efectividad de mejora de satisfacción en eventos: +1% por nivel"
+      ]
+    },
+    "kehakiman": {
+      "name": "Ministerio de Justicia",
+      "description": "Mantiene la aplicación de la ley y el sistema judicial del país.",
+      "effects": [
+        "Tasa de criminalidad: -1% por nivel"
+      ]
+    },
+    "pertahanan": {
+      "name": "Ministerio de Defensa",
+      "description": "Administra el poder militar y la defensa nacional.",
+      "effects": [
+        "Poder militar: +1% por nivel (tierra/mar/aire)"
+      ]
+    },
+    "luar-negeri": {
+      "name": "Ministerio de Asuntos Exteriores",
+      "description": "Gestiona las relaciones diplomáticas y la cooperación entre países.",
+      "effects": [
+        "Aumenta la probabilidad de acuerdos con otros países: +1% por nivel"
+      ]
+    },
+    "kebudayaan": {
+      "name": "Ministerio de Cultura",
+      "description": "Preserva la cultura, la identidad nacional y la reputación del liderazgo.",
+      "effects": [
+        "Reduce la caída de aprobación presidencial: -1% por nivel"
+      ]
+    },
+    "pariwisata": {
+      "name": "Ministerio de Turismo",
+      "description": "Desarrolla el sector turístico y optimiza las divisas de los destinos.",
+      "effects": [
+        "Ingresos por sitios turísticos: +1% por nivel"
+      ]
+    },
+    "lingkungan": {
+      "name": "Ministerio de Medio Ambiente",
+      "description": "Gestiona la conservación natural y la mitigación de riesgos de desastres hidrometeorológicos y geológicos.",
+      "effects": [
+        "Reduce la probabilidad y el impacto de daños por desastres naturales: -1% por nivel"
+      ]
+    },
+    "perumahan": {
+      "name": "Ministerio de Vivienda",
+      "description": "Organiza la provisión de viviendas y la ampliación de la capacidad residencial en asentamientos.",
+      "effects": [
+        "Capacidad habitacional: +1% por nivel"
+      ]
+    },
+    "pembangunan": {
+      "name": "Ministerio de Desarrollo",
+      "description": "Supervisa proyectos de desarrollo nacional a gran escala y el ordenamiento territorial.",
+      "effects": [
+        "Velocidad de construcción: +1% por nivel"
+      ]
+    },
+    "perdagangan": {
+      "name": "Ministerio de Comercio",
+      "description": "Regula las políticas de exportación e importación y las relaciones comerciales entre países.",
+      "effects": [
+        "Precio de venta: +1% por nivel",
+        "Precio de compra: -1% por nivel"
+      ]
+    },
+    "keuangan": {
+      "name": "Ministerio de Finanzas",
+      "description": "Administra el presupuesto nacional, los impuestos y la política fiscal del país.",
+      "effects": [
+        "Ingresos fiscales: +1% por nivel"
+      ]
+    },
+    "polisi": {
+      "name": "Policía",
+      "description": "Mantiene el orden público y el cumplimiento cotidiano de la ley.",
+      "effects": [
+        "Tasa de criminalidad: -1% por nivel"
+      ]
+    },
+    "garda-nasional": {
+      "name": "Guardia Nacional",
+      "description": "Mantiene la estabilidad interna y combate el separatismo en territorios poblados.",
+      "effects": [
+        "Reduce el separatismo en territorios poblados: -1% por nivel"
+      ]
+    },
+    "komandan-angkatan-darat": {
+      "name": "Comandante del Ejército",
+      "description": "Lidera las fuerzas militares terrestres del país en la defensa territorial.",
+      "effects": [
+        "Poder militar terrestre: +1% por nivel"
+      ]
+    },
+    "komandan-armada": {
+      "name": "Comandante de la Armada",
+      "description": "Lidera la fuerza naval y protege las aguas nacionales.",
+      "effects": [
+        "Poder militar naval: +1% por nivel"
+      ]
+    },
+    "layanan-darurat": {
+      "name": "Servicios de Emergencia",
+      "description": "Atiende la respuesta rápida de evacuación médica y mitigación de víctimas mortales por desastres naturales.",
+      "effects": [
+        "Reduce el número de muertes por desastres naturales: -1% por nivel"
+      ]
+    },
+    "bank-sentral": {
+      "name": "Gobernador del Banco Central",
+      "description": "Controla la política monetaria, la capacidad nacional de endeudamiento y el límite seguro de deuda pública.",
+      "effects": [
+        "Aumenta el límite seguro de préstamos: +1% por nivel"
+      ]
+    }
+  }
+}

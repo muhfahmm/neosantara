@@ -1,0 +1,76 @@
+{
+  "title": "Zadowolenie obywateli",
+  "infoButton": "Informacje o statystykach zadowolenia obywateli",
+  "civilSatisfaction": "Zadowolenie cywilne:",
+  "statisticsTab": "Statystyki",
+  "increaseTab": "Podnieś zadowolenie",
+  "sectors": {
+    "tax": "Podatki",
+    "goodsPrices": "Ceny towarów podstawowych",
+    "foodProduction": "Produkcja żywności",
+    "electricityProduction": "Produkcja energii elektrycznej",
+    "housing": "Mieszkalnictwo i osiedla",
+    "publicServices": "Usługi publiczne i obiekty użyteczności",
+    "doctrine": "Doktryna i otwartość",
+    "economicPolicy": "Polityka i system gospodarczy",
+    "subsidies": "Alokacja i polityka dotacji"
+  },
+  "info": {
+    "title": "Informacje o statystykach zadowolenia obywateli",
+    "description": "Wartość zadowolenia podsumowuje ogólny stan kraju oraz wskaźniki sektorowe, takie jak podatki, ceny, żywność i usługi publiczne. Użyj karty Statystyki, aby przejrzeć wyniki, i przejdź do odpowiedniego sektora, aby zobaczyć polityki, które na niego wpływają."
+  },
+  "rankingModal": {
+    "title": "Notowania prezydenta",
+    "subtitle": "Szczegółowe przyczyny zmian wartości notowań",
+    "currentScore": "Aktualny wynik",
+    "calculatedDecay": "Wyliczony spadek",
+    "counterPerMonth": "{value} licznik/mies.",
+    "normalEstimate": "Szacunek standardowy: zadowolenie {satisfaction}, otwartość {openness}, {lowSectors} sektorów poniżej progu oraz premia Kultury. Nie obejmuje liczników, aktywnych kryzysów ani presji deficytu usług.",
+    "allDirectSources": "Wszystkie bezpośrednie źródła spadku",
+    "decayFactorsTitle": "Czynniki spadku i uwagi implementacyjne",
+    "satisfactionMultiplierLabel": "Mnożnik zadowolenia:",
+    "satisfactionMultiplierText": "25: 0,10 · 40: 0,30 · 65: 0,60 · 80: 0,85 · >80: 1,00.",
+    "currentDirectionLabel": "Obecny wpływ:",
+    "currentDirectionText": "niskie zadowolenie, niskie wyniki sektorów i otwartości oraz premia Kultury zmniejszają mnożnik, spowalniając spadek. Kary sektorowe nadal obowiązują.",
+    "crisisLabel": "Kryzys 30-dniowy:",
+    "crisisText": "aktywna klęska żywiołowa lub epidemia wymusza mnożnik 1,00, w tym dla odrzuconych wydarzeń.",
+    "oldSaveLabel": "Starszy zapis gry:",
+    "oldSaveText": "stary próg może zostać odczytany jako mnożnik i zmienić postęp licznika.",
+    "distinguishableImpactsTitle": "Skutki, które należy rozróżniać",
+    "distinguishableImpactsP1": "Kara 13 punktów za energię elektryczną pojawia się w powiadomieniu, lecz funkcja pomocnicza jej naliczania nie jest jeszcze podłączona. Nadal możliwy jest wpływ pośredni poprzez zadowolenie lub wyniki sektorów.",
+    "distinguishableImpactsP2": "Reputacja dyplomatyczna różni się od notowań prezydenta. Spadek zadowolenia nie obniża notowań bezpośrednio.",
+    "rangeNote": "Zakres wartości: 0–100; wartość 1 może wywołać zamach stanu. Premie: spełnienie żądań protestujących +10, opanowanie klęski/epidemii +5, reakcja policji +2.",
+    "penalties": [
+      {
+        "title": "Automatyczny spadek w czasie",
+        "amount": "Pełny licznik = utrata punktów",
+        "detail": "Licznik rośnie co miesiąc zgodnie z mnożnikiem. Kilka miesięcy naraz może obniżyć wynik o kilka punktów."
+      },
+      {
+        "title": "Niskie wyniki sektorów zadowolenia",
+        "amount": "2 na sektor co 6 miesięcy (maksymalnie 10)",
+        "detail": "Próg <25 dla 9 sektorów: podatki, ceny, żywność, elektryczność, mieszkalnictwo, usługi publiczne, zdrowie, prawo, otwartość. Wartości początkowe usług publicznych (11), zdrowia (12) i prawa (5) już znajdują się poniżej progu."
+      },
+      {
+        "title": "Nierozwiązane demonstracje",
+        "amount": "1 za demonstrację na dzień symulacji",
+        "detail": "Naliczane, gdy protest ma status aktywny, zignorowany lub brak statusu; nie dotyczy zakończonych protestów ani zamieszek."
+      },
+      {
+        "title": "Rozproszenie demonstracji przy użyciu służb",
+        "amount": "2 / 5 / 5 / 10 / 20; może wzrosnąć o 5",
+        "detail": "Kolejność metod: armatki wodne, gaz łzawiący, godzina policyjna, oddziały prewencji, wojsko. Niepowodzenie wywołujące zamieszki dodaje 5."
+      },
+      {
+        "title": "Odrzucenie pomocy przy klęsce lub epidemii",
+        "amount": "4 za każde odrzucenie",
+        "detail": "Nakładane po odrzuceniu lub zignorowaniu pomocy w powiadomieniu o klęsce żywiołowej lub epidemii."
+      },
+      {
+        "title": "Wygaśnięcie klęski lub epidemii bez reakcji",
+        "amount": "1 za zdarzenie",
+        "detail": "Naliczane jednorazowo, gdy wydarzenie zakończy się bez odnotowania reakcji ani odrzucenia."
+      }
+    ]
+  }
+}

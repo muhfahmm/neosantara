@@ -1,0 +1,19 @@
+{
+  "initiatives": {
+    "cashTransfer": "Hỗ trợ Tiền mặt Trực tiếp",
+    "foodSubsidy": "Trợ giá Lương thực Thiết yếu",
+    "studentAid": "Hỗ trợ Giáo dục Học sinh",
+    "healthCoverage": "Bảo hiểm Y tế Toàn dân",
+    "housingUpgrade": "Cải tạo Nhà ở Nhân dân",
+    "nationalMarket": "Phiên chợ Bình ổn Quốc gia"
+  },
+  "success": "Đã triển khai thành công sáng kiến \"{title}\"! Dự kiến hoàn thành: {date}.",
+  "running": "Đang thực hiện",
+  "welfareBoost": "Tăng Phúc lợi: +{value}%",
+  "cost": "Chi phí:",
+  "duration": "Thời hạn:",
+  "days": "{value} ngày",
+  "active": "Đang hoạt động",
+  "launch": "Triển khai",
+  "sponsor": "Tài trợ {title}"
+}

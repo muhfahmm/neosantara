@@ -1,0 +1,50 @@
+{
+  "title": "Mức Độ Hài Lòng Của Người Dân",
+  "infoButton": "Thông tin về việc nâng cao mức độ hài lòng của người dân",
+  "civilSatisfaction": "Hài lòng dân sự:",
+  "statisticsTab": "Thống kê",
+  "increaseTab": "Nâng Cao Hài Lòng",
+  "events": {
+    "concert": "Buổi Hòa Nhạc",
+    "festival": "Lễ Hội",
+    "carnival": "Lễ Hội Hóa Trang",
+    "davisCup": "Cúp Davis",
+    "rugbyWorldCup": "Giải Vô Địch Bóng Bầu Dục Thế Giới",
+    "olympics": "Thế Vận Hội Olympic",
+    "fifaWorldCup": "Giải Vô Địch Bóng Đá Thế Giới FIFA",
+    "f1Race": "Giải Đua Xe Công Thức 1 (F1)"
+  },
+  "finished": "Hoàn thành: {date}",
+  "satisfactionBonus": "+{value}% Hài lòng",
+  "sportsBonus": "+Thưởng Bộ Thể thao ({value}%)",
+  "duration": "Thời lượng: {days} ngày",
+  "ongoing": "Đang Diễn Ra",
+  "chooseEvent": "Chọn Sự Kiện",
+  "feedback": {
+    "success": "Tổng thống đã phát động chương trình {title}! Ngân sách giảm -{cost} NEO. Sự kiện kéo dài {duration} ngày, sẽ kết thúc và giúp tăng mức độ hài lòng vào ngày {endDate}."
+  },
+  "info": {
+    "title": "Thông Tin Nâng Cao Mức Độ Hài Lòng Của Người Dân",
+    "statisticsTitle": "Thẻ Thống kê",
+    "statisticsDescription": "Hiển thị bảng điều khiển đầy đủ về tình trạng hài lòng hiện tại của người dân. Bao gồm biểu đồ lịch sử, các yếu tố ảnh hưởng đến sự hài lòng (kinh tế, an ninh, dịch vụ công) và dự báo xu hướng trong vài ngày tới.",
+    "statisticsUse": "Phù hợp cho: phân tích chuyên sâu trước khi đưa ra quyết định chiến lược.",
+    "increaseTitle": "Thẻ Nâng Cao Hài Lòng",
+    "increaseDescription": "Hiển thị danh sách các sự kiện và chương trình công cộng mà tổng thống có thể phát động để nâng cao sự hài lòng của người dân. Mỗi sự kiện đều có chi phí, thời lượng và mức tăng hài lòng riêng.",
+    "eventCompletion": "Sự kiện diễn ra theo thời lượng; mức tăng hài lòng có hiệu lực sau khi sự kiện kết thúc.",
+    "singleEvent": "Tại một thời điểm chỉ có thể kích hoạt một sự kiện duy nhất.",
+    "diplomacyBonus": "Thưởng nghiên cứu Ngoại giao Sự kiện có thể tăng đáng kể hiệu quả của sự kiện.",
+    "tip": "Mẹo: Hãy kiểm tra thẻ Thống kê trước để nắm bắt tình hình hài lòng hiện tại, sau đó chọn sự kiện phù hợp nhất ở thẻ Nâng Cao Hài Lòng.",
+    "understood": "Đã hiểu"
+  },
+  "insufficientFunds": {
+    "title": "Không Đủ Ngân Sách",
+    "closeLabel": "Đóng hộp thoại không đủ ngân sách",
+    "failed": "{action} thất bại!",
+    "description": "Ngân khố quốc gia không đủ để thực hiện hành động này.",
+    "required": "Ngân sách cần thiết:",
+    "available": "Ngân khố hiện có:",
+    "shortage": "Số tiền còn thiếu:",
+    "takeLoan": "Vay Vốn",
+    "sponsor": "Tài trợ {title}"
+  }
+}

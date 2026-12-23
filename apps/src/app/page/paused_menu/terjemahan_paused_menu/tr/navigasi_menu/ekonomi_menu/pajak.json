@@ -1,0 +1,40 @@
+{
+  "title": "Vergi",
+  "infoButton": "Vergi politikası bilgisi",
+  "confirm": "Onayla",
+  "taxes": {
+    "policyTitle": "Mali Vergilendirme Politikası",
+    "vat": "Katma Değer Vergisi (KDV)",
+    "corporate": "Kurumlar Vergisi",
+    "personalIncome": "Kişisel Gelir Vergisi",
+    "excise": "Özel Tüketim Vergisi",
+    "environmental": "Çevre Vergisi"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Ortodoks Hristiyanlık Bonusu: kişisel gelir vergisi geliri +%{percent}",
+    "buddhaEnvironmental": "Budizm Bonusu: çevre vergisi geliri +%{percent}",
+    "ministry": "Maliye Bakanlığı Bonusu: tüm vergi gelirleri +%{percent} (+{amount} NEO)",
+    "democracy": "Demokrasi Bonusu: tüm vergi gelirleri +%{percent}",
+    "capitalism": "Kapitalizm Bonusu: tüm vergi gelirleri +%{percent}",
+    "liberalism": "Liberalizm Bonusu: tüm vergi gelirleri +%{percent}",
+    "conservatism": "Muhafazakârlık Bonusu: tüm vergi gelirleri +%{percent}",
+    "fiscalHarmony": "Küresel Mali Uyum Bonusu: tüm vergi gelirleri +%{percent}"
+  },
+  "summary": {
+    "totalRevenue": "Toplam Vergi Geliri",
+    "bonus": "+ bonus (%{percent}) =",
+    "populationImpact": "Verginin nüfus etkisi: %{percent} / ay"
+  },
+  "info": {
+    "title": "Vergi Politikası Bilgisi",
+    "description": "Askerî harcamaları ve kamu altyapısını finanse etmek için ulusal vergi oranlarını ayarlayın. Dikkatli olun, yüksek vergiler halk protestolarını tetikleyebilir!",
+    "satisfaction": "Halk Memnuniyeti Endeksi (Vergi)"
+  },
+  "confirmation": {
+    "title": "Vergi düzenlemesini onayla",
+    "changesApply": "Vergi oranı değişiklikleri seçiminize göre uygulanacaktır. Devam edilsin mi?",
+    "noChanges": "Henüz bir oran değişikliği yapılmadı. İletişim penceresine dönmek için onaylayın.",
+    "back": "Geri",
+    "yes": "Evet, onayla"
+  }
+}

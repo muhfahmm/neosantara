@@ -1,0 +1,240 @@
+{
+  "title": "Spiel-Shop",
+  "coins": "NEO-Artikel (Münzen)",
+  "gems": "GEMS-Artikel",
+  "premium": "Zusatzpakete",
+  "buy": "Kaufen",
+  "insufficientFunds": "Unzureichendes Guthaben",
+  "discounts": "Zeitlich begrenzte Angebote",
+  "inDevelopment": "In Entwicklung",
+  "neoBalance": "Staatskasse",
+  "gemBalance": "Premiumwährung",
+  "gemUnit": "Edelsteine",
+  "badges": {
+    "popular": "Beliebt",
+    "bestValue": "Bestes Angebot"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "Taktische Mittel",
+    "coin_pkg_2": "Projektsubvention",
+    "coin_pkg_3": "Entwicklungsbudget",
+    "coin_pkg_4": "Nationale Reserve",
+    "coin_pkg_5": "Staatsanleihen",
+    "coin_pkg_6": "Notfall-Zentralbank"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "Edelsteinbeutel",
+    "gem_pkg_2": "Edelsteinstapel",
+    "gem_pkg_3": "Edelsteinschatulle",
+    "gem_pkg_4": "Edelstein-Schatztruhe",
+    "gem_pkg_5": "Edelsteinlager",
+    "gem_pkg_6": "Nationaltresor"
+  },
+  "premiumItems": {
+    "title": "Premium-Artikel",
+    "description": "Zugriff auf exklusive Pakete & Spezialfunktionen"
+  },
+  "discountItems": {
+    "title": "Rabattierte Artikel",
+    "description": "Zeitlich begrenzte Angebote & Sonderpreise"
+  },
+  "adItems": {
+    "title": "Belohnte Werbung",
+    "description": "Werbung ansehen für kostenlose NEO-Boni oder Edelsteine"
+  },
+  "ui": {
+    "accountWallet": "Konto-Wallet",
+    "stateTreasury": "Staatskasse",
+    "buyNow": "Jetzt kaufen",
+    "oneTimePayment": "Einmalzahlung",
+    "alreadyOwned": "Bereits im Besitz",
+    "activeBadge": "AKTIV",
+    "pbbSectionTitle": "UN- & Diplomatieprivilegien",
+    "eventRemovalSectionTitle": "Zufallsereignisse entfernen",
+    "otherSectionTitle": "Weitere Funktionen",
+    "packagesCount": "{count} Pakete",
+    "flashSaleActive": "Tägliches Blitzangebot aktiv",
+    "autoDiscountSchedule": "Automatischer Rabattplan (WIB)"
+  },
+  "promos": {
+    "matchingDate": "Doppeldatum-Angebot {day}.{month}",
+    "megaSale": "Doppeldatum-Mega-Angebot {day}.{month}",
+    "payday": "Monatliches Zahltag-Angebot",
+    "nextMatchingDate": "Doppeldatum {month}.{month} ({percent} % Rabatt)",
+    "discount": "{percent} % RABATT",
+    "activeLine": "{label} läuft gerade!",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "Nächstes Angebot: {label}",
+    "extra": "EXTRA {badge}",
+    "flashSale": "BLITZANGEBOT"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "Kopieren in die Zwischenablage fehlgeschlagen.",
+      "checkoutFailed": "Zahlungstransaktion konnte nicht erstellt werden.",
+      "loginRequired": "Bitte melden Sie sich zuerst mit Google an, um aufzuladen."
+    },
+    "playStoreMessage": "Käufe in der Google Play-App erfolgen über Google Play Billing.",
+    "backToShop": "Zurück zum Shop",
+    "confirmTopUp": "AUFLADUNG BESTÄTIGEN",
+    "successTitle": "Zahlung erfolgreich!",
+    "expiredTitle": "Zahlung abgelaufen",
+    "failedTitle": "Zahlung fehlgeschlagen / abgebrochen",
+    "successMessage": "Das Guthaben von {amount} {unit} wurde Ihrem Konto-Wallet gutgeschrieben.",
+    "failedMessage": "Die Transaktion wurde nicht abgeschlossen. Sie können jederzeit eine neue Zahlungsbestellung erstellen.",
+    "createNewOrder": "Neue Bestellung erstellen",
+    "back": "Zurück",
+    "timeRemaining": "Verbleibende Zeit {countdown}",
+    "scanQris": "QRIS-Code scannen",
+    "qrisAlt": "QRIS-Zahlungscode",
+    "qrPreviewUnavailable": "QR-Vorschau noch nicht geladen. Klicken Sie unten auf QR öffnen.",
+    "copied": "Kopiert",
+    "copyQr": "QR kopieren",
+    "openOrSaveQr": "QR öffnen / speichern",
+    "virtualAccount": "Virtual Account {bank}",
+    "copy": "Kopieren",
+    "transferInstructions": "Überweisen Sie genau {amount} über Mobile Banking oder einen Geldautomaten von {bank}.",
+    "ewalletQrAlt": "QR-Code für digitale Geldbörse",
+    "openPaymentApp": "{app}-App öffnen",
+    "totalUnits": "Gesamt {amount} {unit}",
+    "totalPayment": "Gesamtbetrag",
+    "orderId": "Bestell-ID",
+    "copyOrderId": "Bestell-ID kopieren",
+    "paymentInstructionsTitle": "Zahlungshinweise:",
+    "paymentInstructionSteps": {
+      "amount": "Schließen Sie die Zahlung genau in der oben angegebenen Höhe ab.",
+      "confirmation": "Das Guthaben wird automatisch gutgeschrieben, sobald Midtrans die Zahlung bestätigt.",
+      "checkStatus": "Klicken Sie nach der Zahlung auf {action}."
+    },
+    "checkPaymentStatus": "Zahlungsstatus prüfen",
+    "checkingStatus": "Status wird geprüft...",
+    "statusAutoRefresh": "Status wird automatisch alle {seconds} Sekunden aktualisiert",
+    "chooseAnotherPackage": "Anderes Paket wählen",
+    "step": "Schritt {current} / {total}",
+    "bonusAmount": "+{amount} Bonus",
+    "total": "Gesamt",
+    "choosePaymentMethod": "Zahlungsmethode wählen",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "Alle E-Wallets & Mobile Banking"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "Mit der GoPay-App bezahlen"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "Mit ShopeePay bezahlen"
+      },
+      "bankTransfer": {
+        "label": "Virtual Account",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "Virtual-Account-Bank wählen",
+    "processingPayment": "Zahlung wird verarbeitet...",
+    "payNow": "Jetzt bezahlen • {amount}",
+    "secureProcessing": "Sicher verarbeitet über Midtrans Core API"
+  },
+  "walletClaim": {
+    "invalidAmount": "Geben Sie einen gültigen NEO-Betrag ein.",
+    "exceedsBalance": "Der Betrag übersteigt Ihr NEO-Guthaben im Konto-Wallet.",
+    "success": "{amount} NEO wurden erfolgreich in die Staatskasse ausgezahlt. Vergessen Sie nicht, Ihre Spielsitzung zu speichern.",
+    "failed": "Auszahlung von NEO fehlgeschlagen.",
+    "cancel": "Abbrechen",
+    "open": "In Staatskasse auszahlen",
+    "warning": "Warnung: Ausgezahlte NEO fließen in die Staatskasse dieser Sitzung ein und gehen verloren, wenn Sie ein neues Spiel starten, ohne die Sitzung zu speichern.",
+    "amountPlaceholder": "NEO-Betrag",
+    "all": "Alle",
+    "processing": "Wird ausgezahlt...",
+    "confirm": "Auszahlung bestätigen"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "Ständiger Sitz im UN-Sicherheitsrat",
+      "subtitle": "Vetorecht & Ständiger Sitz",
+      "description": "Macht Ihr Land sofort zum Ständigen Mitglied des UN-Sicherheitsrats samt Vetorecht bei strategischen Resolutionen.",
+      "badge": "EXKLUSIV"
+    },
+    "un_vote_boost_50": {
+      "title": "+50 % zusätzliche UN-Stimmen",
+      "subtitle": "Einfluss in der Generalversammlung",
+      "description": "Erhöht das gesamte Stimmengewicht Ihres Landes in der UN-Generalversammlung dauerhaft um +50 %.",
+      "badge": "BELIEBT"
+    },
+    "disable_event_disaster": {
+      "title": "Naturkatastrophen-Events entfernen",
+      "subtitle": "Vollständiger geografischer Schutz",
+      "description": "Entfernt sämtliche zufälligen Naturkatastrophen-Events (Erdbeben, Überschwemmungen, Stürme, Vulkanausbrüche) in Ihrem Land.",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "Pandemie- & Epidemie-Events entfernen",
+      "subtitle": "Nationale Gesundheitsimmunität",
+      "description": "Deaktiviert vollständig Auslöser für lokale Epidemie- sowie globale Pandemie-Events in Ihrer Bevölkerung.",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "Rebellions-Events entfernen",
+      "subtitle": "Absolute innere Stabilität",
+      "description": "Beseitigt das Risiko von Separatismus- und bewaffneten Rebellions-Events im gesamten Staatsgebiet.",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "3x-Geschwindigkeit freischalten",
+      "subtitle": "Maximale Simulationsbeschleunigung",
+      "description": "Schaltet die 3x-Simulationsgeschwindigkeit in der Kalender-Zeitsteuerung frei, damit Bauvorhaben und Diplomatie deutlich schneller voranschreiten.",
+      "badge": "EMPFOHLEN"
+    },
+    "fast_construction_50": {
+      "title": "Gesamte Bauzeit halbieren",
+      "subtitle": "Gebäude, Produktion & Militär 2x schneller",
+      "description": "Verdoppelt die Baugeschwindigkeit aller öffentlichen Gebäude, Produktionsanlagen sowie militärischen Infrastrukturen und Einheiten (-50 % Dauer).",
+      "badge": "FAVORIT"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "ZEITLICH BEGRENZTES SONDERANGEBOT",
+      "confirmTitle": "SONDERANGEBOT BESTÄTIGEN",
+      "gemsBadge": "Sonderangebot: Edelsteine",
+      "neoBadge": "Sonderangebot: NEO-Münzen",
+      "description": "Dieses exklusive Angebot erscheint gelegentlich, wenn Sie eine Spielsitzung fortsetzen.",
+      "later": "Vielleicht später",
+      "accept": "Angebot annehmen"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "Sonderangebot: 10.000 Edelsteine", "subtitle": "Exklusives Schnellpaket beim Laden", "saveBadge": "33 % SPAREN"},
+    "offer_gem_15k": {"title": "Sonderangebot: 15.000 Edelsteine", "subtitle": "Exklusives Strategiepaket beim Laden", "saveBadge": "35 % SPAREN"},
+    "offer_gem_20k": {"title": "Sonderangebot: 20.000 Edelsteine", "subtitle": "Exklusives Premium-Paket beim Laden", "saveBadge": "37 % SPAREN"},
+    "offer_neo_50m": {"title": "Sonderangebot: 50 Mio. NEO", "subtitle": "Notfall-Finanzspritze für die Staatskasse", "saveBadge": "38 % SPAREN"},
+    "offer_neo_75m": {"title": "Sonderangebot: 75 Mio. NEO", "subtitle": "Große Wirtschafts- & Infrastrukturexpansion", "saveBadge": "39 % SPAREN"},
+    "offer_neo_100m": {"title": "Sonderangebot: 100 Mio. NEO", "subtitle": "Nationale Supermacht-Devisenreserve", "saveBadge": "42 % SPAREN"}
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "Blitzangebot: 250.000 NEO",
+      "subtitle": "Sparpaket für die Staatskasse",
+      "saveBadge": "46 % SPAREN"
+    },
+    "discount_neo_mega": {
+      "title": "Blitzangebot: 1.500.000 NEO",
+      "subtitle": "Paket für schnelles Wirtschaftswachstum",
+      "saveBadge": "50 % SPAREN"
+    },
+    "discount_gem_starter": {
+      "title": "Blitzangebot: 500 Edelsteine",
+      "subtitle": "Beliebtes reduziertes Edelsteinpaket",
+      "saveBadge": "48 % SPAREN"
+    },
+    "discount_gem_mega": {
+      "title": "Blitzangebot: 3.000 Edelsteine",
+      "subtitle": "Premium-Edelsteinpaket zum halben Preis",
+      "saveBadge": "50 % SPAREN"
+    },
+    "bannerDefault": "Tägliches Blitzangebot aktiv — zeitlich begrenzte Sonderrabatte",
+    "scheduleLine": "Automatischer Rabattplan (WIB): Doppeldatum 1.1 – 10.10 (20 %) • Mega-Angebot 11.11 & 12.12 (30 %) • Zahltag-Angebot 25.–28. (10 %)"
+  }
+}

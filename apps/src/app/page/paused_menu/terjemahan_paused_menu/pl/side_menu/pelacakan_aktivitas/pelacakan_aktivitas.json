@@ -1,0 +1,15 @@
+{
+  "source": "Źródło",
+  "ongoingCount": "Trwające działania: {count}",
+  "subtitle": "AKTYWNOŚĆ DYPLOMATYCZNA I OBRONNA",
+  "activeSince": "Trwa od",
+  "eta": "Szacowany Czas Dotarcia",
+  "target": "Cel",
+  "intercept": "Przechwyć / Anuluj",
+  "title": "Śledzenie Aktywności",
+  "empty": "Brak trwających działań.",
+  "actions": {
+    "open": "Otwórz śledzenie aktywności",
+    "close": "Zamknij śledzenie aktywności"
+  }
+}

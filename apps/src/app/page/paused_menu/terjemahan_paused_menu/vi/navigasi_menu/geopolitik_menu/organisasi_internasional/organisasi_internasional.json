@@ -1,0 +1,289 @@
+{
+  "common": {
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "understand": "Đã hiểu"
+  },
+  "menu": {
+    "title": "Thành viên Khối Quốc tế",
+    "infoTitle": "Tổ chức Quốc tế",
+    "infoDescription": "Khám phá các tổ chức của Liên Hợp Quốc, cơ quan chuyên môn và tổ chức khu vực. Mở từng tổ chức để xem danh sách thành viên, thông tin cũng như cơ hội hợp tác dành cho quốc gia của bạn."
+  },
+  "tabs": {
+    "un": "Tổ chức LHQ & Cơ quan Chuyên môn",
+    "regional": "Tổ chức Khu vực & Khối Kinh tế"
+  },
+  "cards": {
+    "viewMembership": "Xem thành viên {organization}",
+    "information": "Thông tin {organization}"
+  },
+  "organizationNames": {
+    "default": "Tổ chức Quốc tế",
+    "interpol": "Interpol",
+    "who": "Tổ chức Y tế Thế giới",
+    "unesco": "Tổ chức Giáo dục, Khoa học và Văn hóa Liên Hợp Quốc",
+    "wto": "Tổ chức Thương mại Thế giới",
+    "ilo": "Tổ chức Lao động Quốc tế",
+    "fao": "Tổ chức Lương thực và Nông nghiệp Liên Hợp Quốc",
+    "imo": "Tổ chức Hàng hải Quốc tế",
+    "itu": "Liên minh Viễn thông Quốc tế",
+    "wmo": "Tổ chức Khí tượng Thế giới",
+    "asean": "Hiệp hội các Quốc gia Đông Nam Á",
+    "eu": "Liên minh Châu Âu",
+    "arabLeague": "Liên đoàn Ả Rập",
+    "africanUnion": "Liên minh Châu Phi",
+    "oic": "Tổ chức Hợp tác Hồi giáo",
+    "brics": "Diễn đàn Hợp tác Brazil, Nga, Ấn Độ, Trung Quốc và Nam Phi",
+    "nato": "Tổ chức Hiệp ước Bắc Đại Tây Dương",
+    "opec": "Tổ chức Các nước Xuất khẩu Dầu mỏ",
+    "g20": "Nhóm Hai mươi (G20)",
+    "apec": "Diễn đàn Hợp tác Kinh tế Châu Á - Thái Bình Dương",
+    "sco": "Tổ chức Hợp tác Thượng Hải",
+    "oas": "Tổ chức các Quốc gia Châu Mỹ",
+    "gcc": "Hội đồng Hợp tác Vùng Vịnh",
+    "mercosur": "Thị trường Chung Nam Mỹ",
+    "commonwealth": "Khối Thịnh vượng chung",
+    "g7": "Nhóm Bảy nước (G7)",
+    "quad": "Đối thoại An ninh Bộ Tứ",
+    "oecd": "Tổ chức Hợp tác và Phát triển Kinh tế"
+  },
+  "organizationInfo": {
+    "default": {
+      "description": "Diễn đàn hợp tác quốc tế dành cho các quốc gia thành viên.",
+      "focus": "Đối thoại và điều phối chính sách giữa các thành viên."
+    },
+    "interpol": {
+      "description": "Tổ chức hỗ trợ lực lượng cảnh sát các quốc gia thành viên phối hợp xử lý tội phạm xuyên quốc gia.",
+      "focus": "Trao đổi thông tin cảnh sát, điều phối hỗ trợ quốc tế và trấn áp tội phạm xuyên biên giới."
+    },
+    "who": {
+      "description": "Cơ quan của Liên Hợp Quốc chỉ đạo và điều phối hợp tác quốc tế trong lĩnh vực y tế.",
+      "focus": "Y tế công cộng, ứng phó dịch bệnh và xây dựng hướng dẫn y tế toàn cầu."
+    },
+    "unesco": {
+      "description": "Cơ quan của Liên Hợp Quốc thúc đẩy hợp tác giữa các quốc gia về giáo dục, khoa học và văn hóa.",
+      "focus": "Giáo dục, bảo tồn di sản, khoa học và tự do ngôn luận."
+    },
+    "wto": {
+      "description": "Tổ chức cung cấp khuôn khổ quy tắc thương mại quốc tế và diễn đàn giải quyết tranh chấp thương mại.",
+      "focus": "Quy tắc thương mại, đàm phán và giải quyết tranh chấp giữa các thành viên."
+    },
+    "ilo": {
+      "description": "Cơ quan của Liên Hợp Quốc thúc đẩy quyền của người lao động và các tiêu chuẩn việc làm thỏa đáng.",
+      "focus": "Tiêu chuẩn lao động, bảo vệ người lao động cũng như đối thoại giữa chính phủ, người sử dụng lao động và người lao động."
+    },
+    "fao": {
+      "description": "Cơ quan của Liên Hợp Quốc dẫn đầu các nỗ lực quốc tế nhằm xóa đói và nâng cao an ninh lương thực.",
+      "focus": "Nông nghiệp, lương thực, dinh dưỡng và quản lý tài nguyên thiên nhiên bền vững."
+    },
+    "imo": {
+      "description": "Cơ quan của Liên Hợp Quốc xây dựng các quy định về an toàn và bảo vệ môi trường cho hàng hải quốc tế.",
+      "focus": "An toàn tàu biển, an ninh hàng hải và phòng ngừa ô nhiễm biển."
+    },
+    "itu": {
+      "description": "Cơ quan của Liên Hợp Quốc điều phối việc sử dụng phổ tần vô tuyến, quỹ đạo vệ tinh và tiêu chuẩn viễn thông.",
+      "focus": "Kết nối toàn cầu và phát triển công nghệ thông tin và truyền thông."
+    },
+    "wmo": {
+      "description": "Cơ quan của Liên Hợp Quốc thúc đẩy hợp tác toàn cầu về quan trắc thời tiết, khí hậu và tài nguyên nước.",
+      "focus": "Dữ liệu khí tượng, cảnh báo sớm, khí hậu và thủy văn."
+    },
+    "asean": {
+      "description": "Tổ chức khu vực nhằm thúc đẩy hợp tác và hội nhập giữa các quốc gia Đông Nam Á.",
+      "focus": "Hợp tác chính trị - an ninh, kinh tế và văn hóa - xã hội trong khu vực.",
+      "requirement": "Quốc gia phải nằm trong khu vực Đông Nam Á."
+    },
+    "eu": {
+      "description": "Liên minh chính trị và kinh tế của các quốc gia châu Âu với các thể chế và chính sách chung trên nhiều lĩnh vực.",
+      "focus": "Thị trường chung, chính sách xuyên quốc gia và hợp tác khu vực.",
+      "requirement": "Quốc gia phải nằm trong khu vực Châu Âu."
+    },
+    "arabLeague": {
+      "description": "Tổ chức khu vực thúc đẩy phối hợp và quan hệ giữa các quốc gia thành viên Ả Rập.",
+      "focus": "Tham vấn và hợp tác chính trị, kinh tế, văn hóa cũng như xã hội.",
+      "requirement": "Quốc gia phải nằm ở khu vực Trung Đông hoặc Bắc Phi."
+    },
+    "africanUnion": {
+      "description": "Tổ chức cấp châu lục thúc đẩy đoàn kết, hòa bình và phát triển tại Châu Phi.",
+      "focus": "Hội nhập Châu Phi, giải quyết xung đột và phát triển bền vững.",
+      "requirement": "Quốc gia phải nằm trên lục địa Châu Phi."
+    },
+    "oic": {
+      "description": "Tổ chức liên chính phủ nhằm tăng cường hợp tác và đoàn kết giữa các quốc gia thành viên.",
+      "focus": "Tham vấn chính trị, phát triển, viện trợ nhân đạo và các vấn đề của thế giới Hồi giáo.",
+      "requirement": "Tôn giáo chính của quốc gia phải là Hồi giáo."
+    },
+    "brics": {
+      "description": "Diễn đàn hợp tác của các nước BRICS nhằm tăng cường đối thoại và phối hợp trong nhiều vấn đề toàn cầu.",
+      "focus": "Hợp tác kinh tế, phát triển và phối hợp trong quản trị toàn cầu.",
+      "requirement": "Điểm quan hệ với Trung Quốc và Nga đều phải trên 50."
+    },
+    "nato": {
+      "description": "Liên minh phòng thủ tập thể của các quốc gia thành viên tại khu vực Bắc Đại Tây Dương và Châu Âu.",
+      "focus": "Tham vấn an ninh và phòng thủ tập thể dựa trên hiệp ước liên minh.",
+      "requirement": "Quốc gia phải nằm ở Bắc Mỹ hoặc Châu Âu."
+    },
+    "opec": {
+      "description": "Tổ chức các nước xuất khẩu dầu mỏ nhằm điều phối chính sách dầu khí của các thành viên.",
+      "focus": "Điều phối chính sách dầu mỏ và ổn định thị trường năng lượng.",
+      "requirement": "Quốc gia phải có sản lượng khai thác dầu mỏ."
+    },
+    "g20": {
+      "description": "Diễn đàn hợp tác kinh tế quốc tế dành cho các nền kinh tế lớn, Liên minh Châu Âu và Liên minh Châu Phi.",
+      "focus": "Điều phối kinh tế toàn cầu, ổn định tài chính và phát triển.",
+      "requirement": "Quốc gia phải nằm trong nhóm 20 nền kinh tế có GDP lớn nhất thế giới."
+    }
+  },
+  "info": {
+    "title": "Thông tin Tổ chức",
+    "about": "Về tổ chức",
+    "focus": "Trọng tâm hoạt động",
+    "membershipBenefit": "Hiệu ứng Thành viên / Phần thưởng:",
+    "researchBonus": "Nghiên cứu Hợp tác Tổ chức Quốc tế: +{percent}% hiệu quả lợi ích",
+    "benefitInactive": "Lợi ích sẽ kích hoạt sau khi quốc gia trở thành thành viên."
+  },
+  "benefits": {
+    "interpol": "Tỷ lệ tội phạm {value}%",
+    "who": "Nguy cơ dịch bệnh và đại dịch {value}%",
+    "unesco": "Tốc độ nghiên cứu khoa học {value}%",
+    "wto": "Giá bán {sell}%, giá mua {buy}%",
+    "ilo": "Sản lượng chế tạo {value}%",
+    "fao": "Sản lượng lương thực {value}%",
+    "imo": "Sản lượng thủy sản {value}%",
+    "itu": "Tốc độ nghiên cứu {value}%",
+    "wmo": "Nguy cơ thiên tai {value}%",
+    "asean": "Tốc độ xây dựng {value}%",
+    "eu": "Nguồn thu thuế {value}%",
+    "arabLeague": "Ảnh hưởng ngoại giao +{value} Phiếu LHQ",
+    "africanUnion": "Tốc độ xây dựng {value}%",
+    "oic": "Sản lượng lương thực {value}%",
+    "brics": "Thu nhập quốc gia {value}%",
+    "nato": "Sức mạnh quân sự {value}%",
+    "opec": "Giá dầu {value}%",
+    "g20": "Thu nhập quốc gia {value}%"
+  },
+  "eligibility": {
+    "title": "Điều kiện Gia nhập",
+    "loading": "Đang tải dữ liệu quốc gia để xác minh điều kiện...",
+    "error": "Không thể tải dữ liệu xác minh điều kiện. Vui lòng thử lại sau.",
+    "requirements": {
+      "geography": {
+        "asean": "Chỉ các quốc gia trong khu vực Đông Nam Á mới có thể gia nhập.",
+        "eu": "Chỉ các quốc gia trong khu vực Châu Âu mới có thể gia nhập.",
+        "nato": "Chỉ các quốc gia ở Bắc Mỹ hoặc Châu Âu mới có thể gia nhập.",
+        "arabLeague": "Chỉ các quốc gia ở Trung Đông hoặc Bắc Phi mới có thể gia nhập.",
+        "africanUnion": "Chỉ các quốc gia trên Lục địa Châu Phi mới có thể gia nhập."
+      },
+      "oil-production": {
+        "opec": "Quốc gia phải có sản lượng khai thác dầu mỏ."
+      },
+      "diplomacy": {
+        "brics": "Điểm quan hệ với Trung Quốc và Nga đều phải trên 50."
+      },
+      "gdp-ranking": {
+        "g20": "Quốc gia phải lọt vào top 20 GDP thế giới."
+      },
+      "religion": {
+        "oic": "Quốc gia phải có Hồi giáo là tôn giáo chính."
+      }
+    },
+    "reasons": {
+      "geography": {
+        "asean": {
+          "eligible": "Quốc gia của bạn ({country}) nằm tại Đông Nam Á.",
+          "ineligible": "Quốc gia của bạn ({country}) không nằm tại Đông Nam Á.",
+          "unknown": "Không có mã ISO của quốc gia; chưa thể xác minh khu vực."
+        },
+        "eu": {
+          "eligible": "Quốc gia của bạn ({country}) nằm tại Châu Âu.",
+          "ineligible": "Quốc gia của bạn ({country}) không nằm tại Châu Âu.",
+          "unknown": "Chưa có dữ liệu châu lục của quốc gia này."
+        },
+        "nato": {
+          "eligible": "Quốc gia của bạn ({country}) nằm tại Bắc Mỹ hoặc Châu Âu.",
+          "ineligible": "Quốc gia của bạn ({country}) không nằm tại Bắc Mỹ hoặc Châu Âu.",
+          "unknown": "Chưa có dữ liệu châu lục của quốc gia này."
+        },
+        "arabLeague": {
+          "eligible": "Quốc gia của bạn ({country}) nằm tại Trung Đông hoặc Bắc Phi.",
+          "ineligible": "Quốc gia của bạn ({country}) không nằm tại Trung Đông hoặc Bắc Phi.",
+          "unknown": "Không có mã ISO của quốc gia; chưa thể xác minh khu vực."
+        },
+        "africanUnion": {
+          "eligible": "Quốc gia của bạn ({country}) nằm trên Lục địa Châu Phi.",
+          "ineligible": "Quốc gia của bạn ({country}) không nằm trên Lục địa Châu Phi.",
+          "unknown": "Chưa có dữ liệu châu lục của quốc gia này."
+        }
+      },
+      "oil": {
+        "eligible": "Quốc gia của bạn ({country}) có sản lượng dầu mỏ là {value}.",
+        "ineligible": "Quốc gia của bạn ({country}) không có sản lượng dầu mỏ (giá trị sản lượng: {value}).",
+        "unknown": "Chưa có dữ liệu sản lượng dầu mỏ của quốc gia này."
+      },
+      "diplomacy": {
+        "eligible": "Điểm quan hệ với Trung Quốc ({china}) và Nga ({russia}) đạt điều kiện.",
+        "ineligible": "Điểm quan hệ với Trung Quốc ({china}) và Nga ({russia}) phải trên 50.",
+        "unknown": "Chưa có dữ liệu quan hệ ngoại giao; chưa thể xác nhận tư cách hợp lệ.",
+        "loading": "Đang lấy điểm quan hệ ngoại giao.",
+        "details": "Quan hệ với Trung Quốc: {china}; Nga: {russia}."
+      },
+      "gdp": {
+        "eligible": "Quốc gia của bạn ({country}) nằm trong top 20 GDP ròng thế giới.",
+        "ineligible": "Quốc gia của bạn ({country}) đang xếp hạng {rank}; điều kiện yêu cầu là top 20.",
+        "unknown": "Chưa thể tính xếp hạng GDP của quốc gia từ dữ liệu các nước.",
+        "details": "Xếp hạng GDP ròng: {rank} trên {total} quốc gia."
+      },
+      "religion": {
+        "eligible": "Tôn giáo chính của quốc gia bạn ({country}) là Hồi giáo.",
+        "ineligible": "Tôn giáo chính của quốc gia bạn ({country}) là {religion}, không phải Hồi giáo.",
+        "unknown": "Chưa có dữ liệu tôn giáo chính của quốc gia này."
+      },
+      "default": "Chưa thể xác minh trạng thái điều kiện gia nhập."
+    }
+  },
+  "members": {
+    "benefitTitle": "Hiệu ứng / Lợi ích Thành viên",
+    "alreadyMember": "Đã là Thành viên",
+    "activeMember": "Thành viên Đang hoạt động",
+    "reviewing": "Đang xét duyệt ({days} Ngày)",
+    "requirementsUnmet": "Chưa đáp ứng điều kiện thành viên hoặc chưa thể xác minh.",
+    "apply": "Gửi Đơn đăng ký",
+    "listTitle": "Danh sách Quốc gia Thành viên ({count} Quốc gia)",
+    "loading": "Đang tải dữ liệu thành viên...",
+    "empty": "Chưa tìm thấy dữ liệu thành viên cho tổ chức này.",
+    "you": "BẠN",
+    "permanent": "Thành viên Thường trực",
+    "regular": "Thành viên"
+  },
+  "application": {
+    "defaultCountry": "Indonesia",
+    "title": "Đơn xin Gia nhập",
+    "pendingTitle": "Đơn đăng ký Đang được Xét duyệt (30 Ngày)",
+    "pendingDescription": "Đơn xin gia nhập của quốc gia {country} đang được Hội đồng Thành viên {organization} xử lý.",
+    "reviewPeriod": "Thời gian Xét duyệt",
+    "daysRemaining": "Còn {days} Ngày",
+    "approvalChance": "Cơ hội được Chấp thuận",
+    "acceptedTitle": "Đơn đăng ký được Chấp thuận!",
+    "acceptedDescription": "Chúc mừng! Đơn xin gia nhập của quốc gia {country} vào {organization} đã được phê duyệt chính thức (Tỷ lệ chấp thuận: {rate}%). Toàn bộ phần thưởng thành viên hiện đã được kích hoạt.",
+    "rejectedTitle": "Đơn đăng ký Bị từ chối",
+    "rejectedDescription": "Đơn xin gia nhập trước đó của quốc gia {country} đã bị hội đồng thành viên từ chối. Bạn có thể thử nộp lại đơn đăng ký.",
+    "summaryTitle": "Tóm tắt Hồ sơ Đăng ký",
+    "applicantCountry": "Quốc gia Nộp đơn:",
+    "targetOrganization": "Tổ chức Mục tiêu:",
+    "processingTime": "Thời gian Xử lý:",
+    "simulationDays": "{days} Ngày Mô phỏng",
+    "estimatedAcceptance": "Tỷ lệ Chấp thuận Ước tính:",
+    "highChance": "Cao (65%–90%)",
+    "fee": "Lệ phí Nộp đơn:",
+    "sending": "Đang gửi...",
+    "submit": "Gửi Đơn đăng ký"
+  },
+  "insufficientFunds": {
+    "title": "Ngân quỹ Không đủ",
+    "close": "Đóng thông tin ngân quỹ không đủ",
+    "description": "Ngân khố quốc gia không đủ để thanh toán lệ phí nộp đơn gia nhập.",
+    "fee": "Lệ phí nộp đơn:",
+    "available": "Ngân khố khả dụng:",
+    "shortage": "Thiếu hụt:"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "menu": {
+    "title": "Sabotaż",
+    "targetFallback": "Cel",
+    "infoTitle": "Wywiad",
+    "infoDescription": "Użyj sabotażu, aby przeprowadzać tajne operacje przeciwko innym państwom. Każda operacja wymaga nakładów finansowych i może wywołać konsekwencje dyplomatyczne; wybieraj cele, biorąc pod uwagę ryzyko i oczekiwane rezultaty.",
+    "searchPlaceholder": "Szukaj państwa docelowego...",
+    "searchAriaLabel": "Szukaj państwa docelowego",
+    "spionageTab": "Szpiegostwo",
+    "sabotageTab": "Sabotaż"
+  },
+  "table": {
+    "number": "Nr",
+    "country": "Państwo",
+    "land": "Lądowe",
+    "sea": "Morskie",
+    "air": "Powietrzne",
+    "totalPower": "Łączna siła",
+    "actions": "Akcje",
+    "actionTitle": "Rozpocznij operację sabotażową",
+    "actionAria": "Rozpocznij operację sabotażową w: {country}"
+  },
+  "confirmation": {
+    "title": "Potwierdzenie sabotażu: {target}",
+    "operationTarget": "Cel obiektu sabotażu",
+    "personnelTitle": "Personel sabotażowy",
+    "personnelCount": "Sabotażyści: {count}",
+    "recruit": "Rekrutuj",
+    "sendPersonnel": "Personel do wysłania:",
+    "maximum": "Maksimum ({count})",
+    "decrease": "Zmniejsz liczbę sabotażystów",
+    "increase": "Zwiększ liczbę sabotażystów",
+    "countAria": "Liczba sabotażystów",
+    "cancel": "Anuluj",
+    "launch": "Rozpocznij sabotaż",
+    "depleted": "Brak sabotażystów",
+    "insufficientPersonnel": "Dostępnych sabotażystów: {available}, ale operacja wymaga {required} osób.",
+    "targets": {
+      "pabrik_militer": {
+        "label": "Obiekty i fabryki wojskowe",
+        "legacyLabel": "Obiekty wojskowe",
+        "description": "Wysadzenie magazynów amunicji, fabryk czołgów, hangarów lotniczych lub stoczni okrętów wojennych wroga."
+      },
+      "infrastruktur_energi": {
+        "label": "Infrastruktura elektryczna i energetyczna",
+        "description": "Paraliż stacji elektroenergetycznych, rafinerii ropy naftowej lub instalacji reaktorów energetycznych."
+      },
+      "rantai_pasok": {
+        "label": "Sabotaż produkcji żywności",
+        "description": "Zniszczenie 5% budynków produkcyjnych w sektorach Hodowla, Rolnictwo, Rybołówstwo oraz Przetwórstwo spożywcze (minimum 1 każdego typu)."
+      },
+      "manufaktur": {
+        "label": "Sabotaż przemysłu przetwórczego",
+        "description": "Zniszczenie 5% fabryk półprzewodników, maszyn, żelaza, cementu i drewna (minimum 1 każdego typu)."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Koszt podróży",
+    "calculating": "Obliczanie...",
+    "barrels": "baryłek ropy",
+    "stock": "Zapasy",
+    "remaining": "Pozostało",
+    "fallback": "Stawki z bazy danych są niedostępne; koszt oszacowano tymczasowo.",
+    "insufficient": "Niewystarczające zapasy ropy naftowej",
+    "warning": "Ostrzeżenie: pozostała ropa poniżej dziennego zapotrzebowania elektrowni parowej ({amount} baryłek)."
+  },
+  "recruit": {
+    "title": "Rekrutuj sabotażystów",
+    "personnelNow": "Obecni sabotażyści:",
+    "person": "osób",
+    "costPerPerson": "Koszt na osobę:",
+    "count": "Liczba rekrutowanych:",
+    "maximum": "Maksimum ({count})",
+    "totalCost": "Łączny koszt rekrutacji:",
+    "availableBalance": "Dostępny budżet / saldo:",
+    "confirm": "Rekrutuj ({count})",
+    "insufficientFunds": "Niewystarczające środki NEO"
+  },
+  "result": {
+    "title": "Wynik operacji sabotażowej",
+    "success": "Akcja sabotażowa udana",
+    "failure": "Akcja sabotażowa nieudana",
+    "successMessage": "Operacja sabotażowa{operationTarget} w państwie {target} zakończyła się powodzeniem. Wybrana instalacja została wysadzona lub unieruchomiona.",
+    "failureMessage": "Operacja sabotażowa{operationTarget} w państwie {target} zakończyła się niepowodzeniem. Zespół sabotażowy został powstrzymany przez systemy bezpieczeństwa przeciwnika.",
+    "lossTitleMilitary": "Straty sprzętu i obiektów wojskowych wroga",
+    "lossTitleEnergy": "Straty infrastruktury energetycznej wroga",
+    "lossTitleFood": "Straty budynków produkcji żywności wroga",
+    "lossTitleManufacturing": "Straty budynków przemysłowych wroga",
+    "lossDescriptionMilitary": "Sabotaż unieruchomił 5% obiektów sprzętu wojskowego celu. Szczegóły zniszczonych jednostek:",
+    "lossDescriptionEnergy": "Sabotaż zniszczył 5% elektrowni oraz obiektów surowców energetycznych celu (minimum 1 każdego typu). Szczegóły strat:",
+    "lossDescriptionFood": "Sabotaż zniszczył 5% budynków w czterech kategoriach produkcji żywności celu (minimum 1 każdego typu). Szczegóły zniszczonych budynków:",
+    "lossDescriptionManufacturing": "Sabotaż zniszczył 5% budynków w kategorii Przemysł przetwórczy (minimum 1 każdego typu). Szczegóły zniszczonych budynków:",
+    "successChance": "Szansa powodzenia w momencie uruchomienia operacji:",
+    "close": "Zamknij"
+  }
+}

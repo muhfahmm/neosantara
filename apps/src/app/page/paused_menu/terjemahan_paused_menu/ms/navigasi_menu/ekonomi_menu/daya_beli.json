@@ -1,0 +1,156 @@
+{
+  "title": "Kawalan Harga Barangan Keperluan",
+  "monthUnit": "bulan",
+  "tabs": {
+    "essentials": "Harga Keperluan",
+    "subsidyPolicy": "Dasar Subsidi"
+  },
+  "subsidy": {
+    "title": "Peruntukan & Dasar Subsidi",
+    "infoButton": "Maklumat peruntukan dan dasar subsidi",
+    "confirm": "Sahkan",
+    "categories": {
+      "all": "Semua Sektor"
+    },
+    "summary": {
+      "totalBudget": "Jumlah Beban Belanjawan Subsidi",
+      "activeSectors": "Sektor Aktif / Jumlah",
+      "sectorCount": "{active} daripada {total} sektor",
+      "approvalSupport": "Sokongan Kepuasan Rakyat",
+      "approvalValue": "+{percent}% tahap kelulusan",
+      "populationImpact": "Kesan Bersih Populasi",
+      "saved": "Peruntukan Subsidi Berjaya Dikemas Kini!"
+    },
+    "sidebarLabel": "Kategori dasar subsidi",
+    "viewDetails": "Lihat Butiran Dasar",
+    "viewItemDetails": "Lihat butiran subsidi {item}",
+    "enableItem": "Aktifkan subsidi {item}",
+    "disableItem": "Nyahaktifkan subsidi {item}",
+    "changes": {
+      "reinstated": "{name}: subsidi dipulihkan/diaktifkan",
+      "revoked": "{name}: subsidi ditarik balik"
+    },
+    "info": {
+      "title": "Maklumat Peruntukan & Dasar Subsidi",
+      "description": "Pilih program subsidi untuk pelbagai sektor dan semak kos bulanannya sebelum mengubah peruntukan. Subsidi menggunakan belanjawan negara serta boleh mempengaruhi sokongan kepuasan rakyat dan pertumbuhan populasi.",
+      "satisfaction": "Indeks Kepuasan Rakyat (Subsidi)"
+    },
+    "confirmation": {
+      "title": "Pengesahan dasar subsidi",
+      "description": "Perubahan peruntukan subsidi akan dilaksanakan. Teruskan?",
+      "back": "Kembali",
+      "confirm": "Ya, sahkan"
+    }
+  },
+  "infoButton": "Maklumat kawalan harga barangan keperluan",
+  "confirm": "Sahkan",
+  "loading": "Memuatkan data harga negara...",
+  "noData": "Belum ada data harga yang tersedia untuk negara ini.",
+  "currentValue": "Nilai semasa",
+  "populationImpact": "Kesan populasi",
+  "subsidyActive": "Subsidi harga keperluan: aktif",
+  "errors": {
+    "loadFailed": "Gagal memuatkan data harga daripada pangkalan data."
+  },
+  "commodities": {
+    "rice": "Beras",
+    "beef": "Daging Lembu",
+    "chicken": "Ayam",
+    "cookingOil": "Minyak Masak",
+    "sugar": "Gula",
+    "eggs": "Telur",
+    "electricity": "Elektrik",
+    "water": "Air"
+  },
+  "info": {
+    "title": "Maklumat Kawalan Harga Barangan Keperluan",
+    "description": "Tetapkan harga nasional bagi setiap barangan keperluan. Harga mempengaruhi kepuasan rakyat dan kesan populasi.",
+    "satisfaction": "Indeks Kepuasan Rakyat (Harga Keperluan)",
+    "populationImpact": "Kesan populasi harga keperluan: {percent}% / bulan"
+  },
+  "confirmation": {
+    "title": "Pengesahan dasar harga",
+    "changesApply": "Perubahan harga barangan keperluan akan dilaksanakan. Teruskan?",
+    "noChanges": "Belum ada perubahan harga. Sahkan untuk kembali ke dialog.",
+    "back": "Kembali",
+    "yes": "Ya, sahkan"
+  },
+  "subsidyDetail": {
+    "title": "Butiran Dasar Subsidi",
+    "sectorBadge": "SEKTOR {category}",
+    "policyDescription": "Penerangan Dasar",
+    "budgetCost": "Beban Belanjawan",
+    "approvalBonus": "Bonus Kepuasan",
+    "approvalUnit": "Kelulusan",
+    "inflationReduction": "Pengurangan Inflasi",
+    "inflationUnit": "Inflasi",
+    "revocationRisk": "Risiko Penarikan Balik",
+    "currentAllocationStatus": "Status Peruntukan Semasa",
+    "statusActive": "Subsidi Aktif",
+    "statusInactive": "Tidak Aktif",
+    "revokeSubsidy": "Tarik Balik Subsidi",
+    "activateSubsidy": "Aktifkan Subsidi",
+    "revocationRiskLevels": {
+      "low": "Rendah",
+      "medium": "Sederhana",
+      "high": "Tinggi",
+      "critical": "Kritikal"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Mengekalkan harga bahan api pada tahap mampu milik untuk kenderaan awam, pengagihan logistik, dan orang ramai."
+      },
+      "sub_listrik": {
+        "description": "Bantuan tarif tenaga elektrik khusus untuk isi rumah berpendapatan rendah dan kemudahan perkhidmatan awam."
+      },
+      "sub_lpg": {
+        "description": "Menjamin ketersediaan tong gas bersubsidi untuk keperluan memasak keluarga kurang berkemampuan dan perniagaan mikro."
+      },
+      "sub_pdam": {
+        "description": "Kadar bekalan air minum bersubsidi untuk kawasan perumahan padat dan daerah berisiko krisis air."
+      },
+      "sub_pupuk": {
+        "description": "Peruntukan baja dan benih bersubsidi untuk mengurangkan kos pengeluaran petani dan mengekalkan bekalan makanan negara."
+      },
+      "sub_sembako": {
+        "description": "Campur tangan pasaran bagi bekalan gandum, beras, minyak masak, dan gula apabila berlaku lonjakan inflasi."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Pengagihan pakej makanan asas bulanan secara percuma untuk keluarga penerima bantuan sosial."
+      },
+      "sub_pendidikan": {
+        "description": "Pengecualian yuran sekolah awam dan biasiswa penuh bagi pelajar sekolah serta penuntut cemerlang yang kurang berkemampuan."
+      },
+      "sub_bpjs": {
+        "description": "Pembayaran caruman insurans kesihatan awam percuma bagi masyarakat kurang berkemampuan dan pekerja sektor tidak formal."
+      },
+      "sub_vaksin": {
+        "description": "Program imunisasi asas kanak-kanak dan pemvaksinan kesihatan awam tanpa bayaran di semua klinik dan hospital daerah."
+      },
+      "sub_transport_publik": {
+        "description": "Diskaun tambang komuter kereta api awam dan bas bandar untuk mengurangkan pelepasan karbon serta beban perbelanjaan rakyat."
+      },
+      "sub_perumahan": {
+        "description": "Bantuan kadar faedah rendah dan insentif kediaman bersubsidi bagi keluarga berpendapatan rendah."
+      },
+      "sub_ev": {
+        "description": "Potongan harga dan insentif cukai untuk penggunaan kenderaan bermotor berasaskan tenaga mesra alam."
+      },
+      "sub_kur": {
+        "description": "Bantuan kadar faedah ringan untuk pinjaman modal perniagaan kecil, peniaga persendirian, dan keusahawanan tempatan."
+      },
+      "sub_pajak_umkm": {
+        "description": "Pengecualian kewajipan cukai pendapatan bagi perniagaan berskala mikro yang baru berkembang."
+      },
+      "sub_blt": {
+        "description": "Pindahan bantuan tunai langsung bagi golongan berpendapatan terendah untuk mengekalkan kuasa beli."
+      },
+      "sub_pensiun": {
+        "description": "Bantuan saraan dana pencen dan jaminan sosial bulanan bagi warga emas serta veteran."
+      },
+      "sub_bencana": {
+        "description": "Dana luar jangka untuk pemulihan infrastruktur awam dan jaringan keselamatan sosial semasa krisis atau bencana."
+      }
+    }
+  }
+}

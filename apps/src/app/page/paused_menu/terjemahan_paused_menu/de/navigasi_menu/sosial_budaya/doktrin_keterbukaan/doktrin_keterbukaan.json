@@ -1,0 +1,94 @@
+{
+  "title": "Nationale Offenheitsdoktrin",
+  "subtitle": "Regulierung von Bürgerrechten, Medien- und Informationskontrolle sowie geopolitischen Grenzen.",
+  "ariaLabel": "Bereich Doktrin und Offenheit",
+  "scoreLabel": "Nationaler Offenheitswert",
+  "tabCivil": "Bürgerrechte & Menschenrechte",
+  "tabMedia": "Medien & Information",
+  "tabGlobal": "Grenzen & Geopolitik",
+  "thresholdLowLabel": "Auswirkung strenger Politik (<30 %)",
+  "thresholdHighLabel": "Auswirkung offener Politik (>70 %)",
+  "regimes": {
+    "autarki": {
+      "label": "Vollständig isolierter Staat (Autarkie)",
+      "badge": "Extremer Isolationist",
+      "desc": "Der Staat schottet sich vollständig von der Außenwelt ab, verhängt strenge Presse- und Internetzensur, verbietet Demonstrationen und setzt wirtschaftliche Autarkie durch."
+    },
+    "proteksionis": {
+      "label": "Protektionistischer & autoritärer Staat",
+      "badge": "Eingeschränkter Typ",
+      "desc": "Die Regierung schränkt die Bewegungsfreiheit und Einwanderung ein, filtert öffentliche Medienkanäle streng und begrenzt das Demonstrationsrecht zur Machtsicherung."
+    },
+    "moderat": {
+      "label": "Moderater & gemischter Staat",
+      "badge": "Moderater Typ",
+      "desc": "Der Staat hält ein Gleichgewicht zwischen dem Schutz bürgerlicher Freiheiten, der öffentlichen Ordnung und der Offenheit für den Außenhandel."
+    },
+    "demokratis": {
+      "label": "Offener & demokratischer Staat",
+      "badge": "Demokratischer Typ",
+      "desc": "Meinungs- und Pressefreiheit sind garantiert, Grenzen sind relativ offen, der Internetzugang ist frei und die Haushaltstransparenz ist hoch."
+    },
+    "globalis": {
+      "label": "Globalistischer & freier Marktstaat",
+      "badge": "Hegemon des freien Marktes",
+      "desc": "Volle Durchsetzung der Menschenrechte, uneingeschränkte Presse- und Versammlungsfreiheit, universelle Visafreiheit und ein freier Markt ohne Handelshemmnisse."
+    }
+  },
+  "indicators": {
+    "speechScore": {
+      "title": "Meinungs- & Ausdrucksfreiheit",
+      "desc": "Maß an Freiheit der Bürger, ihre Meinung zu äußern, die Regierung zu kritisieren und politische Ideen ohne strafrechtliche Verfolgung zu diskutieren.",
+      "lowNotice": "Strenge Zensur gegen jede Kritik am herrschenden Regime; rechtliche Verfolgung politischer Dissidenten.",
+      "highNotice": "Bürger können sich ohne Zensur frei äußern; voller Schutz der Meinungsvielfalt in der Öffentlichkeit."
+    },
+    "religionScore": {
+      "title": "Religions- & Glaubensfreiheit",
+      "desc": "Verfassungsmäßige Garantie für jeden Bürger, einen Glauben anzunehmen, auszuüben oder zu wechseln, ohne staatliche Diskriminierung.",
+      "lowNotice": "Religion wird streng von staatlichen Behörden kontrolliert; nicht offizielle Strömungen werden überwacht oder verboten.",
+      "highNotice": "Voller Schutz der Religionsfreiheit und der Rechte von Minderheiten auf freie Religionsausübung im ganzen Land."
+    },
+    "demoScore": {
+      "title": "Demonstrations- & Versammlungsrecht",
+      "desc": "Möglichkeit der Bürger, sich friedlich zu versammeln und Demonstrationen abzuhalten, um öffentliche Anliegen vorzubringen.",
+      "lowNotice": "Demonstrationen sind streng verboten und werden von Sicherheitskräften gewaltsam aufgelöst; harte Strafen für Organisatoren.",
+      "highNotice": "Friedliche Demonstrationen sind gesetzlich geschützt, ohne dass komplizierte polizeiliche Genehmigungen erforderlich sind."
+    },
+    "transparencyScore": {
+      "title": "Regierungstransparenz & Rechenschaftspflicht",
+      "desc": "Offenlegung des Staatshaushalts, Transparenz bei öffentlichen Ausschreibungen sowie einfacher Zugang zu Daten der Korruptionsbekämpfung.",
+      "lowNotice": "Staatsausgaben und öffentliche Transaktionen werden unter strenger Geheimhaltung verborgen.",
+      "highNotice": "Alle Finanzprüfungen und Staatsausgaben werden der Bevölkerung vollständig und transparent offengelegt."
+    },
+    "mediaScore": {
+      "title": "Presse- & Medienfreiheit",
+      "desc": "Unabhängigkeit von Printmedien, Fernsehen und Journalisten bei investigativer Berichterstattung ohne Zensur oder behördliche Eingriffe.",
+      "lowNotice": "Alle Fernsehsender und Nachrichtenagenturen unterstehen dem Mandat und der Zensur des Informationsministeriums.",
+      "highNotice": "Investigativer Journalismus arbeitet frei und kontrolliert jedes Regierungshandeln ohne Einmischung."
+    },
+    "internetScore": {
+      "title": "Offener Internetzugang & digitale Informationen",
+      "desc": "Offenheitsgrad der Telekommunikationsnetze gegenüber internationalen Nachrichtenportalen, sozialen Medien und dem globalen Webverkehr.",
+      "lowNotice": "Der Staat betreibt eine nationale Firewall und ein geschlossenes Intranet; der Zugang zum globalen Web wird streng gefiltert.",
+      "highNotice": "Freier Internetzugang ohne Firewall-Zensur; digitale Netzgeschwindigkeiten auf globalem Niveau."
+    },
+    "borderScore": {
+      "title": "Grenzoffenheit & Visapolitik",
+      "desc": "Nationale Einwanderungspolitik für internationale Touristen, Expats, ausländische Arbeitskräfte und Flüchtlinge.",
+      "lowNotice": "Die Grenzen sind unter militärischer Bewachung dicht abgeriegelt; Visa für Ausländer werden kaum genehmigt.",
+      "highNotice": "Visafreie Einreise für Dutzende Partnerländer zur Förderung von Tourismus und Auslandsinvestitionen."
+    },
+    "tradeScore": {
+      "title": "Zoll- & Außenhandelspolitik",
+      "desc": "Offenheitsgrad bei Import- und Exportvorschriften, Einfuhrzöllen, Industrieschutzzöllen und Handelsquoten.",
+      "lowNotice": "Extremer Zollprotektionismus und strenge Quoten zur Erzwingung von Importsubstitution.",
+      "highNotice": "Abbau von Handelshemmnissen und Zöllen sowie Einrichtung möglichst weitreichender Freihandelszonen."
+    },
+    "diplomacyScore": {
+      "title": "Globale Zusammenarbeit & Diplomatie",
+      "desc": "Diplomatisches Engagement des Staates in internationalen Organisationen, multilateralen Abkommen, Verteidigungspakten und UN-Friedensmissionen.",
+      "lowNotice": "Starre isolationistische und blockfreie Doktrin; Ablehnung verbindlicher internationaler Verträge und Konventionen.",
+      "highNotice": "Der Staat agiert aktiv als treibende Kraft multilateraler Initiativen und globaler Friedensmissionen."
+    }
+  }
+}

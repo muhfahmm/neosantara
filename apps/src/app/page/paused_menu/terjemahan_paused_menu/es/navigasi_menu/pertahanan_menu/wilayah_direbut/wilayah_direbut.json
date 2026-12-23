@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "Territorios Controlados",
+    "infoTitle": "Territorios Controlados",
+    "infoDescription": "Esta lista incluye los países que han sido anexados por completo y las ciudades que aún se controlan por separado. Los datos siguen los cambios de control en el mapa.",
+    "emptyTitle": "Aún no hay territorios controlados",
+    "emptyDescription": "Los territorios o ciudades controlados por {country} aparecerán aquí.",
+    "countryFallback": "País"
+  },
+  "summary": {
+    "description": "Territorios bajo el control de {country}",
+    "annexedCountries": "Países anexados: {count}",
+    "capturedCities": "Ciudades controladas: {count}"
+  },
+  "territory": {
+    "fullAnnexation": "Anexión total",
+    "capturedCityCount": "{count} ciudades controladas",
+    "showCities": "Ver ciudades ({count})"
+  }
+}

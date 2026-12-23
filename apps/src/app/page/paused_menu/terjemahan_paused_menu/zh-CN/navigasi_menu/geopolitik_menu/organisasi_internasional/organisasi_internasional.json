@@ -1,0 +1,289 @@
+{
+  "common": {
+    "close": "关闭",
+    "cancel": "取消",
+    "understand": "明白"
+  },
+  "menu": {
+    "title": "国际集团成员身份",
+    "infoTitle": "国际组织",
+    "infoDescription": "浏览联合国组织、专门机构以及区域性组织。点击各个组织可查看成员名单、详细介绍以及贵国可参与的合作机会。"
+  },
+  "tabs": {
+    "un": "联合国组织与专门机构",
+    "regional": "区域组织与经济集团"
+  },
+  "cards": {
+    "viewMembership": "查看 {organization} 成员身份",
+    "information": "{organization} 信息"
+  },
+  "organizationNames": {
+    "default": "国际组织",
+    "interpol": "国际刑警组织",
+    "who": "世界卫生组织",
+    "unesco": "联合国教育、科学及文化组织",
+    "wto": "世界贸易组织",
+    "ilo": "国际劳工组织",
+    "fao": "联合国粮食及农业组织",
+    "imo": "国际海事组织",
+    "itu": "国际电信联盟",
+    "wmo": "世界气象组织",
+    "asean": "东南亚国家联盟",
+    "eu": "欧洲联盟",
+    "arabLeague": "阿拉伯国家联盟",
+    "africanUnion": "非洲联盟",
+    "oic": "伊斯兰合作组织",
+    "brics": "金砖国家合作机制（巴西、俄罗斯、印度、中国、南非）",
+    "nato": "北大西洋公约组织",
+    "opec": "石油输出国组织",
+    "g20": "二十国集团",
+    "apec": "亚太经济合作组织",
+    "sco": "上海合作组织",
+    "oas": "美洲国家组织",
+    "gcc": "海湾阿拉伯国家合作委员会",
+    "mercosur": "南方共同市场",
+    "commonwealth": "英联邦",
+    "g7": "七国集团",
+    "quad": "四方安全对话",
+    "oecd": "经济合作与发展组织"
+  },
+  "organizationInfo": {
+    "default": {
+      "description": "成员国之间的国际合作论坛。",
+      "focus": "成员国之间的对话与政策协调。"
+    },
+    "interpol": {
+      "description": "协助成员国警方开展国际合作、共同打击跨国犯罪的组织。",
+      "focus": "警务情报交流、国际援助协调以及打击跨境犯罪。"
+    },
+    "who": {
+      "description": "负责指导和协调全球卫生领域国际合作的联合国机构。",
+      "focus": "公共卫生、疫情应对以及制定全球卫生指南。"
+    },
+    "unesco": {
+      "description": "致力于推动各国在教育、科学和文化领域开展合作的联合国机构。",
+      "focus": "教育发展、遗产保护、科学研究及表达自由。"
+    },
+    "wto": {
+      "description": "提供国际贸易规则框架及贸易争端解决机制的国际组织。",
+      "focus": "贸易规则制定、多边谈判及成员间争端解决。"
+    },
+    "ilo": {
+      "description": "致力于促进劳工权益与体面劳动标准的联合国机构。",
+      "focus": "劳工标准、工人保护以及政府、雇主与劳工三方对话。"
+    },
+    "fao": {
+      "description": "领导国际社会消除饥饿并提升粮食安全水平的联合国机构。",
+      "focus": "农业发展、粮食供应、营养改善与自然资源可持续管理。"
+    },
+    "imo": {
+      "description": "负责制定国际航运安全与环境保护规则的联合国机构。",
+      "focus": "船舶安全、海事安保与海洋污染防治。"
+    },
+    "itu": {
+      "description": "负责协调无线电频谱使用、卫星轨道及电信标准的联合国机构。",
+      "focus": "全球互联互通以及信息与通信技术发展。"
+    },
+    "wmo": {
+      "description": "促进全球在气象、气候和水文观测领域合作的联合国机构。",
+      "focus": "气象数据共享、早期预警、气候研究与水文学。"
+    },
+    "asean": {
+      "description": "推动东南亚国家之间合作与一体化的区域性组织。",
+      "focus": "区域政治安全、经济以及社会文化合作。",
+      "requirement": "国家必须位于东南亚地区。"
+    },
+    "eu": {
+      "description": "欧洲国家在多个领域拥有共同机构和政策的政治与经济联盟。",
+      "focus": "共同市场、跨国政策协调以及区域合作。",
+      "requirement": "国家必须位于欧洲地区。"
+    },
+    "arabLeague": {
+      "description": "促进阿拉伯成员国之间协调与关系发展的区域性组织。",
+      "focus": "政治、经济、文化及社会领域的磋商与合作。",
+      "requirement": "国家必须位于中东或北非地区。"
+    },
+    "africanUnion": {
+      "description": "促进非洲团结、和平与发展的大陆性组织。",
+      "focus": "非洲一体化、冲突解决与可持续发展。",
+      "requirement": "国家必须位于非洲大陆。"
+    },
+    "oic": {
+      "description": "加强成员国之间合作与团结的政府间组织。",
+      "focus": "政治磋商、发展建设、人道主义援助及伊斯兰世界事务。",
+      "requirement": "国家主要宗教必须为伊斯兰教。"
+    },
+    "brics": {
+      "description": "金砖国家合作论坛，旨在加强全球各类议题上的对话与协调。",
+      "focus": "经济合作、共同发展与全球治理协调。",
+      "requirement": "与中国和俄罗斯的关系评分均须高于 50。"
+    },
+    "nato": {
+      "description": "北大西洋与欧洲地区成员国的集体防御联盟。",
+      "focus": "基于盟约条款的安全磋商与集体防御。",
+      "requirement": "国家必须位于北美洲或欧洲。"
+    },
+    "opec": {
+      "description": "协调成员国石油政策的石油输出国组织。",
+      "focus": "石油政策协调与能源市场稳定。",
+      "requirement": "国家必须具备石油生产能力。"
+    },
+    "g20": {
+      "description": "由主要经济体、欧盟和非盟组成的国际经济合作论坛。",
+      "focus": "全球经济协调、金融稳定与发展合作。",
+      "requirement": "国家必须位列世界 GDP 前 20 名。"
+    }
+  },
+  "info": {
+    "title": "组织信息",
+    "about": "关于组织",
+    "focus": "工作重点",
+    "membershipBenefit": "成员效应 / 加成：",
+    "researchBonus": "国际组织合作科研：增益效果 +{percent}%",
+    "benefitInactive": "国家成为正式成员后即可激活相关增益。"
+  },
+  "benefits": {
+    "interpol": "犯罪率 {value}%",
+    "who": "流行病与大流行病风险 {value}%",
+    "unesco": "科研速度 {value}%",
+    "wto": "出售价格 {sell}%，购买价格 {buy}%",
+    "ilo": "制造业产量 {value}%",
+    "fao": "粮食产量 {value}%",
+    "imo": "渔业产出 {value}%",
+    "itu": "科研速度 {value}%",
+    "wmo": "自然灾害风险 {value}%",
+    "asean": "建设速度 {value}%",
+    "eu": "税收收入 {value}%",
+    "arabLeague": "外交影响力 +{value} 联合国选票",
+    "africanUnion": "建设速度 {value}%",
+    "oic": "粮食产量 {value}%",
+    "brics": "国家收入 {value}%",
+    "nato": "军事实力 {value}%",
+    "opec": "石油价格 {value}%",
+    "g20": "国家收入 {value}%"
+  },
+  "eligibility": {
+    "title": "入会条件",
+    "loading": "正在加载国家数据以验证入会条件...",
+    "error": "无法加载条件验证数据，请稍后再试。",
+    "requirements": {
+      "geography": {
+        "asean": "仅限东南亚地区的国家加入。",
+        "eu": "仅限欧洲地区的国家加入。",
+        "nato": "仅限北美洲或欧洲的国家加入。",
+        "arabLeague": "仅限中东或北非地区的国家加入。",
+        "africanUnion": "仅限非洲大陆的国家加入。"
+      },
+      "oil-production": {
+        "opec": "国家必须拥有石油生产。"
+      },
+      "diplomacy": {
+        "brics": "与中国和俄罗斯的关系评分均须高于 50。"
+      },
+      "gdp-ranking": {
+        "g20": "国家必须位列世界 GDP 前 20 名。"
+      },
+      "religion": {
+        "oic": "国家必须以伊斯兰教为主要宗教。"
+      }
+    },
+    "reasons": {
+      "geography": {
+        "asean": {
+          "eligible": "您的国家（{country}）位于东南亚。",
+          "ineligible": "您的国家（{country}）不在东南亚。",
+          "unknown": "国家 ISO 代码不可用；暂无法验证所在区域。"
+        },
+        "eu": {
+          "eligible": "您的国家（{country}）位于欧洲。",
+          "ineligible": "您的国家（{country}）不在欧洲。",
+          "unknown": "该国家的大洲数据暂不可用。"
+        },
+        "nato": {
+          "eligible": "您的国家（{country}）位于北美洲或欧洲。",
+          "ineligible": "您的国家（{country}）不在北美洲或欧洲。",
+          "unknown": "该国家的大洲数据暂不可用。"
+        },
+        "arabLeague": {
+          "eligible": "您的国家（{country}）位于中东或北非。",
+          "ineligible": "您的国家（{country}）不在中东或北非。",
+          "unknown": "国家 ISO 代码不可用；暂无法验证所在区域。"
+        },
+        "africanUnion": {
+          "eligible": "您的国家（{country}）位于非洲大陆。",
+          "ineligible": "您的国家（{country}）不在非洲大陆。",
+          "unknown": "该国家的大洲数据暂不可用。"
+        }
+      },
+      "oil": {
+        "eligible": "您的国家（{country}）拥有石油产量：{value}。",
+        "ineligible": "您的国家（{country}）没有石油生产（产量数值：{value}）。",
+        "unknown": "该国家的石油产量数据暂不可用。"
+      },
+      "diplomacy": {
+        "eligible": "与中国（{china}）和俄罗斯（{russia}）的关系评分符合要求。",
+        "ineligible": "与中国（{china}）和俄罗斯（{russia}）的关系评分必须高于 50。",
+        "unknown": "外交关系数据暂不可用；无法确认入会资格。",
+        "loading": "正在获取外交关系评分。",
+        "details": "对华关系：{china}；对俄关系：{russia}。"
+      },
+      "gdp": {
+        "eligible": "您的国家（{country}）已进入世界净 GDP 前 20 名。",
+        "ineligible": "您的国家（{country}）当前排名第 {rank}；要求排名前 20 位（1–20）。",
+        "unknown": "暂无法根据各国数据计算国家 GDP 排名。",
+        "details": "净 GDP 排名：第 {rank} 名（共 {total} 个国家）。"
+      },
+      "religion": {
+        "eligible": "您的国家（{country}）的主要宗教为伊斯兰教。",
+        "ineligible": "您的国家（{country}）的主要宗教为 {religion}，而非伊斯兰教。",
+        "unknown": "该国家的主要宗教数据暂不可用。"
+      },
+      "default": "暂无法验证入会条件状态。"
+    }
+  },
+  "members": {
+    "benefitTitle": "成员效应 / 收益",
+    "alreadyMember": "已是成员国",
+    "activeMember": "活跃成员国",
+    "reviewing": "审核中（{days} 天）",
+    "requirementsUnmet": "尚未满足入会条件或暂无法验证。",
+    "apply": "提交申请",
+    "listTitle": "成员国列表（{count} 个国家）",
+    "loading": "正在加载成员数据...",
+    "empty": "暂未找到该组织的成员数据。",
+    "you": "您",
+    "permanent": "常任理事国 / 永久成员",
+    "regular": "成员国"
+  },
+  "application": {
+    "defaultCountry": "印度尼西亚",
+    "title": "入会申请",
+    "pendingTitle": "申请审核中（30 天）",
+    "pendingDescription": "{country} 的入会申请正在由 {organization} 成员理事会审批处理。",
+    "reviewPeriod": "审核期",
+    "daysRemaining": "剩余 {days} 天",
+    "approvalChance": "通过概率",
+    "acceptedTitle": "申请已获批准！",
+    "acceptedDescription": "恭喜！{country} 加入 {organization} 的申请已正式获批（通过概率：{rate}%）。所有成员加成现已生效。",
+    "rejectedTitle": "申请被拒绝",
+    "rejectedDescription": "{country} 先前的入会申请已被成员理事会拒绝。您可以尝试重新提交申请。",
+    "summaryTitle": "申请提交摘要",
+    "applicantCountry": "申请国家：",
+    "targetOrganization": "目标组织：",
+    "processingTime": "处理时间：",
+    "simulationDays": "{days} 个模拟日",
+    "estimatedAcceptance": "预计通过率：",
+    "highChance": "高（65%–90%）",
+    "fee": "申请费用：",
+    "sending": "正在发送...",
+    "submit": "提交申请"
+  },
+  "insufficientFunds": {
+    "title": "资金不足",
+    "close": "关闭资金不足提示",
+    "description": "国库现金不足以支付入会申请费用。",
+    "fee": "申请费用：",
+    "available": "可用资金：",
+    "shortage": "差额："
+  }
+}

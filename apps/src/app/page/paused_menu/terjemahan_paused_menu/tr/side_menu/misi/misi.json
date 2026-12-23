@@ -1,0 +1,813 @@
+{
+  "title": "Cumhurbaşkanı Görevleri",
+  "mainMissions": "Etkin Görevler",
+  "claimReward": "Ödülü Al",
+  "completed": "Tamamlandı",
+  "dailyMissions": "Günlük Görevler",
+  "progress": "İlerleme",
+  "noActiveMissions": "Şu anda etkin görev yok.",
+  "expTotal": "Toplam Deneyim",
+  "xpUnit": "XP",
+  "suggestedReward": "Önerilen ödül",
+  "start": "Başlat",
+  "previousRewards": "Önceki Görev Ödülleri",
+  "unclaimed": "alınmadı",
+  "instructions": {
+    "kepuasan_target": "Etkinlik kutlamaları veya kamu politikaları aracılığıyla halk memnuniyeti endeksini en az %80 düzeyine çıkarın.",
+    "event": "Halk Memnuniyeti menüsünü açın, ardından vatandaşları mutlu etmek için \"{title}\" etkinliğini seçip düzenleyin.",
+    "kesejahteraan": "Nüfus ve Refah menüsünü açın, ardından halkın yaşam standardını yükseltmek için \"{title}\" programını başlatın.",
+    "pinjam_negara": "Finans ve Borç menüsünü açın, ardından ortak ülkeden ikili sermaye kredisi başvurusunda bulunun.",
+    "pinjam_bank": "Finans ve Borç menüsünü açın, ardından Uluslararası Banka'dan acil durum kredisi başvurusunda bulunun.",
+    "hutang_lunas": "Finans ve Borç menüsünü açın, ardından devam eden devlet kredisi taksitlerini ödeyip kapatın.",
+    "pajak": "Devlet Vergileri menüsünü açın, ardından yönergeye göre ulusal vergi oranı düzenlemesini yapın.",
+    "ekonomi_default": "Ekonomi ve Ulusal Bütçe menüsünü açın, ardından \"{title}\" politika adımını uygulayın.",
+    "plt_target": "Elektrik Üretimi menüsünü açın, ardından en az {target} birim {title} inşa edin.",
+    "sda_target": "Doğal Kaynak Üretimi menüsünü açın, ardından en az {target} birim {title} tesisi kurun.",
+    "pabrik_target": "Sanayi ve İmalat menüsünü açın, ardından en az {target} birim {title} kurun.",
+    "peternakan_target": "Hayvancılık sektörünü açın, ardından en az {target} birim {title} tesisi geliştirin.",
+    "agrikultur_target": "Tarım sektörünü açın, ardından en az {target} birim {title} kurun.",
+    "perikanan_target": "Balıkçılık sektörünü açın, ardından en az {target} birim {title} tesisi geliştirin.",
+    "pangan_target": "Gıda Üretimi menüsünü açın, ardından en az {target} birim {title} kurun.",
+    "plt": "Elektrik Üretimi menüsünü açın, ardından {title} birimi inşa edin.",
+    "produksi_default": "Ulusal Üretim menüsünü açın, ardından {title} tesisi inşa edin.",
+    "infra": "Kamu Tesisleri menüsünü açın, ardından {targetText}{title} ulaşım altyapısı inşa edip sağlayın.",
+    "hukum": "Kolluk ve Güvenlik menüsünü açın, ardından düzen için {targetText}{title} tesisi kurun.",
+    "sport": "Spor ve Eğlence menüsünü açın, ardından toplum için {targetText}{title} rekreasyon tesisi inşa edin.",
+    "komersial": "Kamu Ticaret sektörünü açın, ardından {targetText}{title} iş merkezi geliştirin.",
+    "layanan_default": "Kamusal Alanlar menüsünü açın, ardından {targetText}{title} tesisi inşa edin.",
+    "hunian": "Konut ve Yerleşim menüsünü açın, ardından en az {target} birim {title} konut projesi inşa edin.",
+    "penelitian": "Araştırma ve Teknoloji Laboratuvarı menüsünü açın, ardından {title} yenilik projesini geliştirin.",
+    "pertahanan": "Savunma ve Askeriye menüsünü açın, ardından {title} stratejik eylemini gerçekleştirin.",
+    "geopolitik": "Diplomasi ve Büyükelçilik menüsünü açın, ardından {title} biçiminde ikili iş birliği kurun.",
+    "pbb": "BM Oturumu forumunu açın, ardından \"{title}\" gündemi için önerge sunun veya oylamaya katılın.",
+    "organisasi_pbb": "Uluslararası İlişkiler menüsünü açın, ardından {title} kurumu ile iş birliği veya üyelik başlatın.",
+    "organisasi_regional": "Bölgesel Örgütler menüsünü açın, ardından {title} bloku ile diplomatik ilişki veya iş birliği etkinleştirin.",
+    "ideologi": "Devlet Değerleri ve İdeolojisi menüsünü açın, ardından devlet felsefesini güçlendirme veya yenileme eylemi gerçekleştirin.",
+    "agama": "Dinî Yaşam menüsünü açın, ardından devletin inanç uyumunu ve politikasını yönetin.",
+    "sosial_default": "Sosyal ve Kültürel menüyü açın, ardından {title} politikasını uygulayın.",
+    "kementerian": "Kabine ve Bakanlıklar menüsünü açın, ardından {title} için atama veya kapasite artırımı yapın.",
+    "krisis": "Acil Durum Müdahale panelini açın, ardından \"{title}\" kriz müdahale eylemini gerçekleştirin.",
+    "populasi": "Nüfus göstergesini açın, ardından {title} için bir politika programı oluşturun.",
+    "default": "Bu görevi tamamlamak için ilgili menüden \"{title}\" eylemini gerçekleştirin.",
+    "unitMin": "en az {target} birim "
+  },
+  "missions": {
+    "aliansi_pertahanan": {
+      "title": "Askerî Savunma İttifakı Kur"
+    },
+    "angka_kelahiran": {
+      "title": "Ulusal Doğum Oranını Artır"
+    },
+    "bangun_barak": {
+      "title": "Askerî Kışla"
+    },
+    "bangun_gudang_senjata": {
+      "title": "Silah Deposu"
+    },
+    "bangun_hangar_tank": {
+      "title": "Tank Hangarı"
+    },
+    "bangun_kedubes": {
+      "title": "İkili Büyükelçilik İnşa Et"
+    },
+    "bangun_pangkalan_laut": {
+      "title": "Deniz Üssü"
+    },
+    "bangun_pangkalan_udara": {
+      "title": "Hava Üssü"
+    },
+    "bangun_plta": {
+      "title": "Hidroelektrik Santrali (HES)"
+    },
+    "bangun_pltb": {
+      "title": "Rüzgâr Enerjisi Santrali (RES)"
+    },
+    "bangun_pltfn": {
+      "title": "Nükleer Füzyon Santrali (PLTFN)"
+    },
+    "bangun_pltg": {
+      "title": "Doğal Gaz Santrali (DGÇS)"
+    },
+    "bangun_pltgl": {
+      "title": "Dalga Enerjisi Santrali (PLTGL)"
+    },
+    "bangun_plth": {
+      "title": "Hidrojen Enerjisi Santrali (PLTH)"
+    },
+    "bangun_pltn": {
+      "title": "Nükleer Enerji Santrali (NGS)"
+    },
+    "bangun_pltp": {
+      "title": "Jeotermal Enerji Santrali (JES)"
+    },
+    "bangun_plts": {
+      "title": "Güneş Enerjisi Santrali (GES)"
+    },
+    "bangun_pltu": {
+      "title": "Buharlı Termik Santral (PLTU)"
+    },
+    "budidaya_mutiara": {
+      "title": "İnci Yetiştiriciliği"
+    },
+    "dk_bantuan_logistik": {
+      "title": "Lojistik Yardım"
+    },
+    "dk_blokade_ekonomi": {
+      "title": "Ekonomik Abluka"
+    },
+    "dk_blokade_laut": {
+      "title": "Deniz Ablukası"
+    },
+    "dk_blokade_penuh": {
+      "title": "Tam Abluka"
+    },
+    "dk_dukung_negara": {
+      "title": "Ülkeyi Destekle"
+    },
+    "dk_invasi_militer": {
+      "title": "Askerî İstila"
+    },
+    "doktrin_keterbukaan": {
+      "title": "Devlet Doktrinini ve Açıklığını Değiştir"
+    },
+    "edukasi_dasar": {
+      "title": "İlkokul"
+    },
+    "edukasi_laboratorium": {
+      "title": "Araştırma Laboratuvarı"
+    },
+    "edukasi_lanjutan": {
+      "title": "Lise"
+    },
+    "edukasi_lembaga": {
+      "title": "Özel Eğitim Kurumu"
+    },
+    "edukasi_menengah": {
+      "title": "Ortaokul"
+    },
+    "edukasi_observatorium": {
+      "title": "Astronomi Gözlemevi"
+    },
+    "edukasi_prasekolah": {
+      "title": "Anaokulu ve Okul Öncesi Eğitim"
+    },
+    "edukasi_pusat_kembang": {
+      "title": "Teknoloji Geliştirme Merkezi"
+    },
+    "edukasi_pusat_riset": {
+      "title": "Ulusal Araştırma Merkezi"
+    },
+    "edukasi_universitas": {
+      "title": "Devlet Üniversitesi"
+    },
+    "ekspor_perdagangan": {
+      "title": "Ticaret Emtiaları İhracatı"
+    },
+    "event_balap_f1": {
+      "title": "F1 Yarışı"
+    },
+    "event_festival": {
+      "title": "Festival"
+    },
+    "event_karnaval": {
+      "title": "Karnaval"
+    },
+    "event_konser": {
+      "title": "Konser"
+    },
+    "event_olimpiade": {
+      "title": "Olimpiyatlar"
+    },
+    "event_piala_davis": {
+      "title": "Davis Kupası"
+    },
+    "event_piala_fifa": {
+      "title": "FIFA Dünya Kupası"
+    },
+    "event_piala_rugbi": {
+      "title": "Ragbi Dünya Kupası"
+    },
+    "ganti_agama": {
+      "title": "Devletin Resmî Dinini / İnancını Değiştir"
+    },
+    "ganti_ideologi": {
+      "title": "Devlet İdeolojisini Değiştir"
+    },
+    "hapus_tunawisma": {
+      "title": "Evsiz Vatandaşları İnsana Yakışır Konutlara Yerleştir"
+    },
+    "harga_pokok": {
+      "title": "Temel Ürün Fiyatlarını Düzenle"
+    },
+    "hukum_akademi_polisi": {
+      "title": "Polis Akademisi"
+    },
+    "hukum_bantuan": {
+      "title": "Adli Yardım Merkezi"
+    },
+    "hukum_kejaksaan": {
+      "title": "Cumhuriyet Başsavcılığı"
+    },
+    "hukum_pengadilan": {
+      "title": "Asliye Mahkemesi"
+    },
+    "hukum_pos_polisi": {
+      "title": "Polis Karakolu"
+    },
+    "hunian_apartemen": {
+      "title": "Modern ve Yüksek Katlı Apartman"
+    },
+    "hunian_mansion": {
+      "title": "Lüks Malikhane Kompleksi"
+    },
+    "hunian_subsidi": {
+      "title": "Sosyal Destekli Halk Konutları"
+    },
+    "hutang_lunas": {
+      "title": "Kredi ve Borç Taksitlerini Öde"
+    },
+    "ideologi_negara": {
+      "title": "Devlet İdeolojisi Temelini Güçlendir"
+    },
+    "impor_perdagangan": {
+      "title": "Temel İhtiyaç Ürünleri İthalatı"
+    },
+    "indeks_kesejahteraan": {
+      "title": "%75 Halk Refahı Endeksine Ulaş"
+    },
+    "infra_bandara": {
+      "title": "Uluslararası Havalimanı"
+    },
+    "infra_helipad": {
+      "title": "Helikopter Pisti ve Sivil Havaalanı"
+    },
+    "infra_jalan_raya": {
+      "title": "Ulusal Otoyol"
+    },
+    "infra_jalur_sepeda": {
+      "title": "Bisiklet Yolu"
+    },
+    "infra_kereta_bawah": {
+      "title": "Metro"
+    },
+    "infra_pelabuhan": {
+      "title": "Uluslararası Liman"
+    },
+    "infra_stasiun_kereta": {
+      "title": "Tren İstasyonu"
+    },
+    "infra_terminal_bus": {
+      "title": "Otobüs Terminali"
+    },
+    "kebijakan_bank_sentral": {
+      "title": "Merkez Bankası Güvenli Sınır Optimizasyonu"
+    },
+    "kebun_kakao": {
+      "title": "Kakao Çiftliği"
+    },
+    "kebun_karet": {
+      "title": "Kauçuk Çiftliği"
+    },
+    "kebun_kopi": {
+      "title": "Kahve Çiftliği"
+    },
+    "kebun_sawit": {
+      "title": "Palmiye Yağı Çiftliği"
+    },
+    "kebun_sayur": {
+      "title": "Sebze Çiftliği"
+    },
+    "kebun_tebu": {
+      "title": "Şeker Kamışı Çiftliği"
+    },
+    "kebun_teh": {
+      "title": "Çay Çiftliği"
+    },
+    "kepuasan_target": {
+      "title": "%80 Halk Memnuniyeti Endeksine Ulaş"
+    },
+    "kes_bantuan_pendidikan": {
+      "title": "Öğrenci Eğitim Desteği"
+    },
+    "kes_bantuan_tunai": {
+      "title": "Doğrudan Nakit Yardımı"
+    },
+    "kes_jaminan_kesehatan": {
+      "title": "Evrensel Sağlık Güvencesi"
+    },
+    "kes_pasar_murah": {
+      "title": "Ulusal Ucuzluk Pazarı"
+    },
+    "kes_perbaikan_rumah": {
+      "title": "Halk Konutları İyileştirmesi"
+    },
+    "kes_subsidi_pangan": {
+      "title": "Temel Gıda Sübvansiyonu"
+    },
+    "kilang_gas_alam": {
+      "title": "Doğal Gaz Rafinerisi"
+    },
+    "kilang_minyak_bumi": {
+      "title": "Petrol Rafinerisi"
+    },
+    "komersial_grosir": {
+      "title": "Tekstil Toptancı Merkezi"
+    },
+    "komersial_hotel": {
+      "title": "Yıldızlı Otel"
+    },
+    "komersial_mall": {
+      "title": "Alışveriş Merkezi"
+    },
+    "komersial_restoran": {
+      "title": "Restoran ve Gastronomi Merkezi"
+    },
+    "kontrak_penelitian": {
+      "title": "Uluslararası Araştırma Sözleşmesi İş Birliği"
+    },
+    "krisis_bencana_alam": {
+      "title": "Doğal Afet Acil Yardımı Dağıt"
+    },
+    "krisis_klaim_hadiah": {
+      "title": "Günlük Doğal Kaynak Yardımı Ödülünü Al"
+    },
+    "krisis_operasi_polisi": {
+      "title": "Suçla Mücadele Operasyonunu Finanse Et"
+    },
+    "krisis_separatisme": {
+      "title": "İl Bölücülük Gerilimini Yatıştır"
+    },
+    "krisis_wabah_penyakit": {
+      "title": "Salgınla Mücadele Et ve Aşı Dağıt"
+    },
+    "ladang_gandum": {
+      "title": "Buğday Tarlası"
+    },
+    "ladang_jagung": {
+      "title": "Mısır Tarlası"
+    },
+    "ladang_kedelai": {
+      "title": "Soya Fasulyesi Tarlası"
+    },
+    "ladang_umbi": {
+      "title": "Yumru Bitki Tarlası"
+    },
+    "layanan_darurat": {
+      "title": "Acil Tıp Hizmet Birimi Hazırlığı"
+    },
+    "medis_pusat_diagnostik": {
+      "title": "Tanı Merkezi"
+    },
+    "medis_rs_besar": {
+      "title": "Büyük Hastane"
+    },
+    "medis_rs_kecil": {
+      "title": "Küçük Hastane"
+    },
+    "menteri_rekrut_kesehatan": {
+      "title": "Uzman Sağlık Bakanı Ata"
+    },
+    "menteri_rekrut_keuangan": {
+      "title": "Profesyonel Maliye Bakanı Ata"
+    },
+    "menteri_rekrut_pendidikan": {
+      "title": "Bilgin Eğitim Bakanı Ata"
+    },
+    "menteri_rekrut_pertahanan": {
+      "title": "Gazi Savunma Bakanı Ata"
+    },
+    "menteri_rekrut_polisi": {
+      "title": "Dürüst Emniyet Genel Müdürü Ata"
+    },
+    "menteri_rekrut_tier_tinggi": {
+      "title": "Yetenekli Bakan İsmi İstihdam Et (Kademe IV / V)"
+    },
+    "naikkan_hubungan": {
+      "title": "Olumlu İkili İlişkileri Güçlendir"
+    },
+    "operasi_sabotase": {
+      "title": "Düşman Altyapısı Sabotaj Operasyonu"
+    },
+    "operasi_serang_negara": {
+      "title": "Askerî İstila İlanı"
+    },
+    "operasi_spionase": {
+      "title": "Gizli Casusluk Operasyonu"
+    },
+    "pabrik_air_mineral": {
+      "title": "Maden Suyu Fabrikası"
+    },
+    "pabrik_beras": {
+      "title": "Pirinç Değirmeni Fabrikası"
+    },
+    "pabrik_besi": {
+      "title": "Demir Çelik Fabrikası"
+    },
+    "pabrik_daging": {
+      "title": "Et İşleme Tesisi"
+    },
+    "pabrik_gula": {
+      "title": "Şeker Fabrikası"
+    },
+    "pabrik_kayu": {
+      "title": "Ahşap İşleme Fabrikası"
+    },
+    "pabrik_mesin": {
+      "title": "Otomobil ve Motosiklet Motor Fabrikası"
+    },
+    "pabrik_mie_instan": {
+      "title": "Hazır Erişte Fabrikası"
+    },
+    "pabrik_minyak_goreng": {
+      "title": "Yemeklik Yağ Fabrikası"
+    },
+    "pabrik_roti": {
+      "title": "Ekmek Fabrikası"
+    },
+    "pabrik_semen_beton": {
+      "title": "Çimento ve Beton Fabrikası"
+    },
+    "pabrik_semikonduktor": {
+      "title": "Yarı İletken Fabrikası"
+    },
+    "pabrik_susu": {
+      "title": "Süt ve Süt Ürünleri Fabrikası"
+    },
+    "pajak_kelola": {
+      "title": "Vergi Politikası Yönetimi"
+    },
+    "pajak_naik": {
+      "title": "Vergi Oranını Artır"
+    },
+    "pajak_turun": {
+      "title": "Vergi Oranını Düşür"
+    },
+    "pakta_non_agresi": {
+      "title": "Saldırmazlık Paktını Onayla"
+    },
+    "pbb_fao": {
+      "title": "FAO - BM Gıda ve Tarım Örgütü"
+    },
+    "pbb_ilo": {
+      "title": "ILO - Uluslararası Çalışma Örgütü"
+    },
+    "pbb_imf": {
+      "title": "IMF - Uluslararası Para Fonu"
+    },
+    "pbb_imo": {
+      "title": "IMO - Uluslararası Denizcilik Örgütü"
+    },
+    "pbb_interpol": {
+      "title": "Interpol"
+    },
+    "pbb_itu": {
+      "title": "ITU - Uluslararası Telekomünikasyon Birliği"
+    },
+    "pbb_unesco": {
+      "title": "UNESCO - BM Eğitim, Bilim ve Kültür Örgütü"
+    },
+    "pbb_unhcr": {
+      "title": "UNHCR - BM Mülteciler Yüksek Komiserliği"
+    },
+    "pbb_unicef": {
+      "title": "UNICEF - BM Çocuklara Yardım Fonu"
+    },
+    "pbb_who": {
+      "title": "WHO - Dünya Sağlık Örgütü"
+    },
+    "pbb_wmo": {
+      "title": "WMO - Dünya Meteoroloji Örgütü"
+    },
+    "pbb_world_bank": {
+      "title": "Dünya Bankası - Küresel Finans Kuruluşu"
+    },
+    "pbb_wto": {
+      "title": "WTO - Dünya Ticaret Örgütü"
+    },
+    "pdb_ranking": {
+      "title": "Ulusal GSYİH Sıralamasını Yükselt"
+    },
+    "perikanan_ikan": {
+      "title": "Balık Çiftliği ve Balıkçı Filosu"
+    },
+    "pertahankan_wilayah": {
+      "title": "Ele Geçirilen / İlhak Edilen Bölgeleri Yönet"
+    },
+    "peternakan_ayam": {
+      "title": "Kümes Hayvancılığı Çiftliği"
+    },
+    "peternakan_domba": {
+      "title": "Koyun ve Keçi Çiftliği"
+    },
+    "peternakan_sapi_perah": {
+      "title": "Süt Sığırcılığı Çiftliği"
+    },
+    "peternakan_sapi_potong": {
+      "title": "Et Sığırcılığı Çiftliği"
+    },
+    "pinjam_bank": {
+      "title": "Uluslararası Bankadan Borç Al"
+    },
+    "pinjam_negara": {
+      "title": "Başka Ülkeden Borç Al"
+    },
+    "program_icbm": {
+      "title": "ICBM Füze Tesisleri Geliştirme"
+    },
+    "reg_arab_league": {
+      "title": "Arap Birliği - Arap Bölgesi İttifakı"
+    },
+    "reg_asean": {
+      "title": "ASEAN - Güneydoğu Asya"
+    },
+    "reg_au": {
+      "title": "Afrika Birliği - Afrika Kıtası Entegrasyonu"
+    },
+    "reg_brics": {
+      "title": "BRICS - Yükselen Ekonomi Bloku"
+    },
+    "reg_eu": {
+      "title": "Avrupa Birliği - Avrupa Tek Pazarı"
+    },
+    "reg_g20": {
+      "title": "G20 - Yirmiler Grubu"
+    },
+    "reg_liga_arab": {
+      "title": "Arap Birliği"
+    },
+    "reg_nato": {
+      "title": "NATO - Kuzey Atlantik Antlaşması Örgütü"
+    },
+    "reg_oas": {
+      "title": "OAS - Amerikan Devletleri Örgütü"
+    },
+    "reg_oki": {
+      "title": "İİT - İslam İşbirliği Teşkilatı"
+    },
+    "reg_opec": {
+      "title": "OPEC - Petrol İhraç Eden Ülkeler Örgütü"
+    },
+    "reg_uni_afrika": {
+      "title": "Afrika Birliği (AU)"
+    },
+    "resolusi_embargo_ekonomi": {
+      "title": "Ekonomik Ambargo"
+    },
+    "resolusi_embargo_senjata": {
+      "title": "Silah Satışı Ambargosu"
+    },
+    "resolusi_invasi": {
+      "title": "İstila Kararı"
+    },
+    "resolusi_larangan_perang": {
+      "title": "Savaş Yasağı"
+    },
+    "resolusi_larangan_produksi": {
+      "title": "Üretim Yasağı"
+    },
+    "riset_agrikultur_cerdas": {
+      "title": "Çoklu Emtia Akıllı Tarım Araştırması"
+    },
+    "riset_aliansi_tahan": {
+      "title": "Savunma İttifakı Protokolleri Araştırması"
+    },
+    "riset_diplomasi_kedubes": {
+      "title": "Büyükelçilik Faydalarını Optimize Etme Araştırması"
+    },
+    "riset_drone_otonom": {
+      "title": "Taktik Keşif İHA Araştırması"
+    },
+    "riset_eksplorasi_sda": {
+      "title": "Maden ve Enerji Keşfi Araştırması"
+    },
+    "riset_harmonisasi_fiskal": {
+      "title": "Küresel Mali Uyumlaştırma Araştırması"
+    },
+    "riset_jet_tempur": {
+      "title": "Üstünlük Savaş Uçağı Araştırması"
+    },
+    "riset_mitigasi_bencana": {
+      "title": "Küresel Doğal Afet Azaltma Araştırması"
+    },
+    "riset_otomasi": {
+      "title": "İmalat ve Yarı İletken Otomasyonu Araştırması"
+    },
+    "riset_pangan_dasar": {
+      "title": "Temel Gıda İşleme Araştırması"
+    },
+    "riset_perikanan_terpadu": {
+      "title": "Entegre Su Ürünleri Yetiştiriciliği Araştırması"
+    },
+    "riset_peternakan_presisi": {
+      "title": "Modern Hassas Hayvancılık Araştırması"
+    },
+    "riset_pos_perbatasan": {
+      "title": "Sınır Savunma Karakolu Araştırması"
+    },
+    "riset_radar_pesisir": {
+      "title": "Kıyı Radarı Araştırması"
+    },
+    "riset_rekayasa_material": {
+      "title": "İmalat Malzeme Mühendisliği Araştırması"
+    },
+    "riset_senjata_presisi": {
+      "title": "Hassas Piyade Tüfeği Araştırması"
+    },
+    "riset_tank_gen5": {
+      "title": "5. Nesil Muharebe Tankı Araştırması"
+    },
+    "riset_tank_komposit": {
+      "title": "Kompozit Zırhlı Muharebe Tankı Araştırması"
+    },
+    "riset_upgrade_card": {
+      "title": "Araştırma Kartını Seviye II / III'e Yükselt"
+    },
+    "sawah_padi": {
+      "title": "Çeltik Tarlası"
+    },
+    "silo_nuklir": {
+      "title": "Nükleer Savaş Başlığı Fırlatma Hazırlığı"
+    },
+    "sistem_ekonomi": {
+      "title": "Ekonomik Sistem Değişikliği"
+    },
+    "sport_bioskop": {
+      "title": "Sinema Salonu"
+    },
+    "sport_esports": {
+      "title": "Espor Arenası"
+    },
+    "sport_gokart": {
+      "title": "Go-Kart Pisti"
+    },
+    "sport_golf": {
+      "title": "Golf Sahası"
+    },
+    "sport_gym": {
+      "title": "Spor ve Fitness Merkezi"
+    },
+    "sport_kolam_renang": {
+      "title": "Halk Yüzme Havuzu"
+    },
+    "sport_sirkuit_balap": {
+      "title": "Yarış Pisti"
+    },
+    "sport_stadion": {
+      "title": "Ulusal Stadyum"
+    },
+    "sport_stadion_intl": {
+      "title": "Uluslararası Stadyum"
+    },
+    "sport_teater": {
+      "title": "Tiyatro Binası"
+    },
+    "subsidi": {
+      "title": "Sübvansiyon Tahsisi ve Politikası"
+    },
+    "surplus_apbn": {
+      "title": "Ulusal Bütçe Fazlasına Ulaş"
+    },
+    "tambak_udang": {
+      "title": "Karides Çiftliği"
+    },
+    "tambang_batu_bara": {
+      "title": "Kömür Madeni"
+    },
+    "tambang_bijih_besi": {
+      "title": "Demir Cevheri Madeni"
+    },
+    "tambang_emas": {
+      "title": "Altın Madeni"
+    },
+    "tambang_garam": {
+      "title": "Tuz Madeni"
+    },
+    "tambang_litium": {
+      "title": "Lityum Madeni"
+    },
+    "tambang_ltj": {
+      "title": "Nadir Toprak Elementleri Madeni"
+    },
+    "tambang_uranium": {
+      "title": "Uranyum Madeni"
+    },
+    "tekan_kematian": {
+      "title": "Ölüm ve Salgın Oranını Düşür"
+    },
+    "toleransi_agama": {
+      "title": "Dinî Uyum ve Yaşam"
+    },
+    "upgrade_darat": {
+      "title": "Kara Kuvvetlerini Güçlendirme"
+    },
+    "upgrade_garda_nasional": {
+      "title": "Ulusal Muhafızları Güçlendirme"
+    },
+    "upgrade_kemendag": {
+      "title": "Ticaret Bakanlığını Yükselt"
+    },
+    "upgrade_kemendikbud": {
+      "title": "Eğitim Bakanlığını Yükselt"
+    },
+    "upgrade_kemenhan": {
+      "title": "Savunma Bakanlığını Yükselt"
+    },
+    "upgrade_kemenkes": {
+      "title": "Sağlık Bakanlığını Yükselt"
+    },
+    "upgrade_kemenkeu": {
+      "title": "Maliye Bakanlığını Yükselt"
+    },
+    "upgrade_kemenkumham": {
+      "title": "Adalet Bakanlığını Yükselt"
+    },
+    "upgrade_kemenlh": {
+      "title": "Çevre Bakanlığını Yükselt"
+    },
+    "upgrade_kemenpar": {
+      "title": "Turizm Bakanlığını Yükselt"
+    },
+    "upgrade_kemensains": {
+      "title": "Bilim ve Araştırma Bakanlığını Yükselt"
+    },
+    "upgrade_laut": {
+      "title": "Deniz Kuvvetlerini Güçlendirme"
+    },
+    "upgrade_polisi": {
+      "title": "Polis Etkinliğini Artırma"
+    },
+    "upgrade_udara": {
+      "title": "Hava Kuvvetlerini Güçlendirme"
+    }
+  },
+  "categories": {
+    "ekonomi": "Ekonomi ve Vergi",
+    "event": "Etkinlik Düzenle",
+    "geopolitik": "Jeopolitik ve Diplomasi",
+    "hunian": "Konut ve Yerleşim",
+    "kabinet": "Kabine ve Bakanlar",
+    "kementerian": "Bakanlıklar ve Güvenlik",
+    "kesejahteraan": "Sosyal Yardım ve Refah",
+    "krisis": "Kriz ve Acil Durum Yönetimi",
+    "layanan_publik": "Kamu Hizmetleri ve Tesisler",
+    "organisasi_pbb": "BM Kurum ve Örgütleri",
+    "organisasi_regional": "Uluslararası Bölgesel Örgütler",
+    "pangan": "Gıda ve Tarım",
+    "penelitian": "Araştırma ve Laboratuvar",
+    "pertahanan": "Savunma ve Askeriye",
+    "populasi": "Nüfus ve Demografi",
+    "produksi": "Doğal Kaynak ve Enerji Üretimi",
+    "resolusi_dk_pbb": "BM Güvenlik Konseyi",
+    "resolusi_pbb": "BM Genel Kurulu",
+    "sosial_budaya": "Sosyal Kültür ve İdeoloji"
+  },
+  "labels": {
+    "Agama": "Din",
+    "Agrikultur": "Tarım",
+    "Armada Aktif": "Etkin Filo",
+    "Badan PBB": "BM Kurumu",
+    "Bank Sentral": "Merkez Bankası",
+    "Bantuan Sosial": "Sosyal Yardım",
+    "Dewan Keamanan": "Güvenlik Konseyi",
+    "Diplomasi": "Diplomasi",
+    "Gelar Acara": "Etkinlik Düzenle",
+    "Hunian": "Konut",
+    "Ideologi": "İdeoloji",
+    "Infrastruktur": "Altyapı",
+    "Infrastruktur Militer": "Askerî Altyapı",
+    "Intelijen": "İstihbarat",
+    "Keamanan": "Güvenlik",
+    "Keamanan Nasional": "Ulusal Güvenlik",
+    "Kedutaan Besar": "Büyükelçilik",
+    "Kelistrikan": "Elektrik",
+    "Kementerian": "Bakanlık",
+    "Kesehatan": "Sağlık",
+    "Keterbukaan": "Açıklık",
+    "Komersial": "Ticari",
+    "Layanan Darurat": "Acil Hizmetler",
+    "Logistik": "Lojistik",
+    "Manufaktur": "İmalat",
+    "Mineral & Energi": "Maden ve Enerji",
+    "Olahan Pangan": "İşlenmiş Gıda",
+    "Olahraga & Hiburan": "Spor ve Eğlence",
+    "Operasi Militer": "Askerî Operasyon",
+    "Pendidikan": "Eğitim",
+    "Penegakan Hukum": "Kolluk Kuvvetleri",
+    "Perikanan": "Balıkçılık",
+    "Peternakan": "Hayvancılık",
+    "Populasi": "Nüfus",
+    "Regional": "Bölgesel",
+    "Rekrutmen Menteri": "Bakan İstihdamı",
+    "Resolusi PBB": "BM Kararı",
+    "Riset Diplomasi": "Diplomasi Araştırması",
+    "Riset Ekonomi": "Ekonomi Araştırması",
+    "Riset Militer": "Askerî Araştırma",
+    "Riset Umum": "Genel Araştırma",
+    "Senjata Strategis": "Stratejik Silahlar",
+    "Sistem Ekonomi": "Ekonomik Sistem",
+    "Tanggap Darurat": "Acil Durum Müdahalesi",
+    "Tingkat Hubungan": "İlişki Düzeyi",
+    "Wilayah Kependudukan": "Nüfuslu Bölgeler"
+  },
+  "claimSuccess": "Tebrikler! \"{title}\" görevinin ödülü başarıyla alındı: {reward}!"
+}

@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "Casusluk",
+    "targetFallback": "Hedef",
+    "infoTitle": "İstihbarat",
+    "infoDescription": "Diğer ülkeler hakkında bilgi toplamak için Casusluk'u kullanın. Her operasyon bütçe gerektirir ve diplomatik sonuçlar doğurabilir; riskleri ve beklenen sonuçları göz önünde bulundurarak hedef seçin.",
+    "searchPlaceholder": "Hedef ülke ara...",
+    "searchAriaLabel": "Hedef ülke ara",
+    "spionageTab": "Casusluk",
+    "sabotageTab": "Sabotaj"
+  },
+  "table": {
+    "number": "No",
+    "country": "Ülke",
+    "land": "Kara",
+    "sea": "Deniz",
+    "air": "Hava",
+    "totalPower": "Toplam Güç",
+    "actions": "İşlemler",
+    "actionTitle": "Casusluk görevi başlat",
+    "actionAria": "{country} ülkesine casusluk görevi başlat"
+  },
+  "confirmation": {
+    "title": "{target} Casusluk Onayı",
+    "operationTarget": "Casusluk Operasyonu Amacı",
+    "personnelTitle": "İstihbarat Personeli",
+    "personnelCount": "Casus: {count}",
+    "recruit": "İşe Al",
+    "sendPersonnel": "Gönderilecek personel:",
+    "maximum": "En fazla ({count})",
+    "decrease": "Casusluk personelini azalt",
+    "increase": "Casusluk personelini artır",
+    "countAria": "Casusluk personeli sayısı",
+    "cancel": "İptal",
+    "launch": "Görevi Başlat",
+    "depleted": "Casus Kalmadı",
+    "insufficientPersonnel": "Mevcut casus {available}, ancak operasyon için {required} personel gerekiyor.",
+    "targets": {
+      "militer": {
+        "label": "Askeri ve Savunma İstihbaratı",
+        "description": "Filo sayısını, muharebe teknolojisini ve birlik hazırlık durumunu ortaya çıkarmak için askeri karargâha sızar."
+      },
+      "ekonomi": {
+        "label": "Ekonomi ve Bütçe İstihbaratı",
+        "description": "Devlet bütçe bakiyesini, vergi oranlarını ve günlük tahmini vergi gelirini ortaya çıkarır."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Seyahat maliyeti",
+    "calculating": "Hesaplanıyor...",
+    "barrels": "varil petrol",
+    "stock": "Stok",
+    "remaining": "Kalan",
+    "fallback": "Veritabanı tarifesi mevcut değil; maliyet geçici tahmin kullanıyor.",
+    "insufficient": "Petrol stoku yetersiz",
+    "warning": "Uyarı: kalan petrol, termik santralin günlük ihtiyacının ({amount} varil) altında."
+  },
+  "recruit": {
+    "title": "Casus Yetiştir",
+    "personnelNow": "Mevcut Casus:",
+    "person": "personel",
+    "costPerPerson": "Kişi Başına Maliyet:",
+    "count": "Alım Sayısı:",
+    "maximum": "En fazla ({count})",
+    "totalCost": "Toplam Alım Maliyeti:",
+    "availableBalance": "Mevcut Hazine / Bakiye:",
+    "confirm": "İşe Al ({count})",
+    "insufficientFunds": "Yetersiz NEO"
+  },
+  "result": {
+    "title": "Casusluk Operasyonu Sonucu",
+    "success": "Casusluk Görevi Başarılı",
+    "failure": "Casusluk Görevi Başarısız",
+    "successMessage": "Casusluk operasyonu{operationTarget}, {target} ülkesinde başarıyla gerçekleştirildi. İstihbarat ajanlarımız hedefin gizli bilgilerini toplamayı başardı.",
+    "failureMessage": "Casusluk operasyonu{operationTarget}, {target} ülkesinde başarısız oldu. İstihbarat ajanı yerel güvenlik makamları tarafından tespit edildi.",
+    "successChance": "Operasyon başlatıldığında başarı şansı:",
+    "close": "Kapat"
+  },
+  "report": {
+    "fiscalTitle": "{country} Mali Raporu",
+    "budget": "Devlet Bütçesi",
+    "dailyTax": "Tahmini Vergi Geliri",
+    "daily": "gün",
+    "militaryTitle": "{country} Askeri Güç Raporu",
+    "land": "Kara",
+    "air": "Hava",
+    "sea": "Deniz",
+    "unitsAndPower": "{units} birim · güç {power}",
+    "total": "Toplam: {units} birim · güç {power} · Can {health}",
+    "noUnits": "Tespit edilen birim yok.",
+    "unit": "birim",
+    "power": "güç",
+    "health": "Can",
+    "taxLabels": {
+      "income_tax": "Bireysel Gelir Vergisi",
+      "corporate_tax": "Kurumlar Vergisi",
+      "vat": "Katma Değer Vergisi (KDV)",
+      "cigarette_tax": "Özel Tüketim Vergisi",
+      "environment_tax": "Çevre Vergisi"
+    }
+  }
+}

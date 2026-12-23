@@ -1,0 +1,18 @@
+{
+  "subtitle": "Details Ihres eigenen Landes",
+  "badge": "IHR LAND",
+  "capital": "Hauptstadt",
+  "population": "Bevölkerung",
+  "treasury": "Staatskasse",
+  "ideology": "Ideologie",
+  "religion": "Hauptreligion",
+  "dailyGdp": "Tägliches BIP",
+  "faithVictory": "Religionssieg",
+  "ideologyVictory": "Ideologiesieg",
+  "militaryPower": "Gesamte Militärstärke (Macht)",
+  "land": "Land",
+  "sea": "See",
+  "air": "Luft",
+  "footer": "Dies ist das Land, das Sie derzeit regieren",
+  "loadError": "Länderdaten konnten nicht geladen werden: {error}"
+}

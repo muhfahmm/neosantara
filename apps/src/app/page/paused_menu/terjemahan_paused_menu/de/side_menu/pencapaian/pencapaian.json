@@ -1,0 +1,328 @@
+{
+  "title": "Präsidenten-Errungenschaften",
+  "tabMisi": "Missionen",
+  "tabPencapaian": "Errungenschaften",
+  "totalUnlocked": "Freigeschaltet",
+  "filterAll": "Alle",
+  "filterLocked": "Gesperrt",
+  "filterUnlocked": "Freigeschaltet",
+  "filterCategory": "Kategorie",
+  "rewardClaimed": "Erhalten",
+  "rewardLocked": "Gesperrt",
+  "progress": "Fortschritt",
+  "claimedToast": "Glückwunsch! Belohnung für Errungenschaft „{title}“ erfolgreich eingelöst: {reward}!",
+  "categories": {
+    "all": "Alle Kategorien",
+    "kepuasan": "Zufriedenheit & Wohlstand",
+    "populasi": "Bevölkerung",
+    "produksi": "Produktion & Konsum",
+    "ekonomi": "Wirtschaft",
+    "pembangunan": "Bauwesen",
+    "penelitian": "Forschung",
+    "kementerian": "Ministerien & Kabinett",
+    "geopolitik": "Geopolitik & Diplomatie",
+    "sosial_budaya": "Soziales & Kultur",
+    "pertahanan": "Verteidigung",
+    "tanggap_darurat": "Katastrophenschutz"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "Wohlhabende Nation",
+      "description": "Steigern Sie den nationalen Wohlstandsindex um +10 gegenüber dem vorherigen Ziel, bis Sie das Höchstziel von 100/100 erreichen."
+    },
+    "kebahagiaan_merata": {
+      "title": "Allgemeine Zufriedenheit",
+      "description": "Steigern Sie den Zufriedenheitsindex der Bevölkerung schrittweise um +10, bis Sie die maximale Zufriedenheit von 100 % erreichen."
+    },
+    "rumah_untuk_semua": {
+      "title": "Wohnraum für alle",
+      "description": "Beseitigen Sie das Wohnungsdefizit oder senken Sie die Zahl obdachloser Bürger auf ein Minimum."
+    },
+    "layanan_untuk_semua": {
+      "title": "Versorgung für alle",
+      "description": "Erfüllen Sie die Grundbedürfnisse der Bevölkerung, wie Nahrung, Strom, Wohnraum und öffentliche Einrichtungen."
+    },
+    "penduduk_sehat": {
+      "title": "Gesunde Bevölkerung",
+      "description": "Schützen Sie die öffentliche Gesundheit und senken Sie die Sterblichkeitsrate durch Seuchen oder Krankheiten auf unter 20 %."
+    },
+    "pertumbuhan_terjaga": {
+      "title": "Nachhaltiges Wachstum",
+      "description": "Halten Sie das Bevölkerungswachstum 6 Monate in Folge im Plus (+), ohne ein Defizit (-) zu verzeichnen. Hinweis: Stellen Sie sicher, dass Nahrung, Wohnraum und Sicherheitsstabilität stets gewährleistet sind, um einen Bevölkerungsrückgang zu verhindern."
+    },
+    "mandiri_energi": {
+      "title": "Energieunabhängigkeit",
+      "description": "Decken Sie den nationalen Strombedarf mehrere Spielmonate lang ohne Defizit."
+    },
+    "lumbung_pangan": {
+      "title": "Kornkammer der Nation",
+      "description": "Decken Sie den Nahrungsbedarf der Bevölkerung und erzielen Sie einen Produktionsüberschuss."
+    },
+    "anggaran_sehat": {
+      "title": "Gesunder Haushalt",
+      "description": "Verzeichnen Sie über den Zeitraum {periodText} einen Haushaltsüberschuss und stabile Staatseinnahmen (Auswertungsziel: {targetDate})."
+    },
+    "bebas_utang": {
+      "title": "Schuldenfrei",
+      "description": "Tilgen Sie sämtliche laufenden Staatskredite."
+    },
+    "mitra_dagang_dunia": {
+      "title": "Welthandelspartner",
+      "description": "Tätigen Sie Transaktionen auf dem Weltmarkt, indem Sie Verkaufen, Kaufen oder Alles verkaufen drücken, um die Staatskasse zu füllen und den globalen Handel auszubauen."
+    },
+    "daya_beli_terjaga": {
+      "title": "Gesicherte Kaufkraft",
+      "description": "Halten Sie den Zufriedenheitsindex der Bevölkerung bei den Preisen für Grundbedarfsgüter über den Stufenzielen 65, 75 und 80. Lösen Sie die aktuelle Belohnung ein, um das nächste Ziel freizuschalten!"
+    },
+    "pembangun_bangsa": {
+      "title": "Erbauer der Nation",
+      "description": "Errichten Sie Produktionsanlagen, öffentliche Dienste und Wohngebäude."
+    },
+    "kota_terhubung": {
+      "title": "Vernetzte Städte",
+      "description": "Errichten Sie verschiedene Arten von Verkehrsinfrastruktur."
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "Vollständige Daseinsvorsorge",
+      "description": "Errichten Sie Bildungs-, Gesundheits- und weitere öffentliche Einrichtungen."
+    },
+    "penjaga_negeri": {
+      "title": "Wächter des Landes",
+      "description": "Errichten Sie Verteidigungsinfrastruktur und erhöhen Sie die Einsatzbereitschaft der Streitkräfte."
+    },
+    "mata_telinga_negara": {
+      "title": "Augen und Ohren des Staates",
+      "description": "Schließen Sie erfolgreich eine Geheimdienstoperation ab."
+    },
+    "wilayah_terkelola": {
+      "title": "Stabilisiertes Territorium",
+      "description": "Stabilisieren Sie eroberte oder annektierte Gebiete."
+    },
+    "kesiapan_strategis": {
+      "title": "Strategische Bereitschaft",
+      "description": "Schließen Sie fortgeschrittene Bau- oder Forschungsziele im Bereich Verteidigung ab."
+    },
+    "tanggap_bencana": {
+      "title": "Katastrophenhilfe",
+      "description": "Hinweis: Leisten Sie Hilfe und bewältigen Sie 100 Naturkatastrophen, die das Land treffen."
+    },
+    "bangun_kelistrikan": {
+      "title": "Ausbau: Stromversorgung",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Stromversorgung bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_mineral_energi": {
+      "title": "Ausbau: Mineralien & Energie",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Mineralien & Energie bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_manufaktur": {
+      "title": "Ausbau: Fertigung",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Fertigung bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_peternakan": {
+      "title": "Ausbau: Viehzucht",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Viehzucht bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_agrikultur": {
+      "title": "Ausbau: Landwirtschaft",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Landwirtschaft bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_perikanan": {
+      "title": "Ausbau: Fischerei",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Fischerei bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_olahan_pangan": {
+      "title": "Ausbau: Lebensmittelverarbeitung",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Lebensmittelverarbeitung bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_infrastruktur": {
+      "title": "Ausbau: Infrastruktur",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Infrastruktur bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_pendidikan": {
+      "title": "Ausbau: Bildung",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Bildung bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_kesehatan": {
+      "title": "Ausbau: Gesundheitswesen",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Gesundheitswesen bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_penegakan_hukum": {
+      "title": "Ausbau: Strafverfolgung",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Strafverfolgung bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "Ausbau: Sport & Unterhaltung",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Sport & Unterhaltung bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_komersial": {
+      "title": "Ausbau: Gewerbe",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Gewerbe bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_rumah_subsidi": {
+      "title": "Ausbau: Sozialer Wohnungsbau",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Sozialer Wohnungsbau bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_apartemen": {
+      "title": "Ausbau: Apartments",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Apartments bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_mansion": {
+      "title": "Ausbau: Villen",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Villen bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "Ausbau: Militärinfrastruktur",
+      "description": "Hinweis: Errichten Sie Anlagen im Bereich Militärinfrastruktur bis zum Ziel von 100 nationalen Gebäuden, um die Souveränität des Landes zu stärken."
+    },
+    "riset_ekonomi_industri": {
+      "title": "Wirtschafts- & Industrieforschung",
+      "description": "Hinweis: Schließen Sie alle 12 Forschungsprojekte im Sektor Wirtschafts- & Industrieforschung im Nationalen Forschungszentrum ab."
+    },
+    "riset_militer_pertahanan": {
+      "title": "Militär- & Verteidigungsforschung",
+      "description": "Hinweis: Schließen Sie alle 18 Forschungsprojekte im Sektor Militär- & Verteidigungsforschung im Nationalen Forschungszentrum ab."
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "Diplomatie- & Geheimdienstforschung",
+      "description": "Hinweis: Schließen Sie alle 25 Forschungsprojekte im Sektor Diplomatie- & Geheimdienstforschung im Nationalen Forschungszentrum ab."
+    },
+    "kementerian_sempurna": {
+      "title": "Maximale Ministerien",
+      "description": "Hinweis: Steigern Sie alle 15 Ministerien im Tab Ministerien bis auf Stufe 20/20 (alle 20 Felder ausgefüllt)."
+    },
+    "keamanan_sempurna": {
+      "title": "Robuste Sicherheit",
+      "description": "Hinweis: Steigern Sie alle 4 Sicherheitsabteilungen im Tab Sicherheit bis auf Stufe 20/20 (alle 20 Felder ausgefüllt)."
+    },
+    "layanan_sempurna": {
+      "title": "Erstklassige Dienste",
+      "description": "Hinweis: Steigern Sie beide Service-Institutionen im Tab Dienste bis auf Stufe 20/20 (alle 20 Felder ausgefüllt)."
+    },
+    "membangun_kedutaan_besar": {
+      "title": "Botschaften errichten",
+      "description": "Hinweis: Errichten Sie offizielle Botschaften in allen {target} Partnerländern weltweit."
+    },
+    "pakta_non_agresi": {
+      "title": "Nichtangriffspakt",
+      "description": "Hinweis: Vereinbaren und unterzeichnen Sie Nichtangriffspakte mit allen {target} Partnerländern weltweit."
+    },
+    "aliansi_pertahanan": {
+      "title": "Verteidigungsbündnis",
+      "description": "Hinweis: Bilden Sie ein militärisches Verteidigungsbündnis mit allen {target} Partnerländern weltweit."
+    },
+    "perjanjian_dagang": {
+      "title": "Handelsabkommen",
+      "description": "Hinweis: Schließen Sie wirtschaftliche Partnerschaften und ratifizieren Sie bilaterale Handelsabkommen mit allen {target} Partnerländern weltweit."
+    },
+    "kontrak_penelitian": {
+      "title": "Forschungsverträge",
+      "description": "Hinweis: Vereinbaren Sie bilaterale Forschungs- und Wissenschaftsverträge mit allen {target} Partnerländern weltweit."
+    },
+    "beri_tentara": {
+      "title": "Truppen entsenden",
+      "description": "Hinweis: Entsenden Sie militärische Truppenhilfe an alle {target} Partnerländer weltweit."
+    },
+    "beri_hadiah": {
+      "title": "Geschenke senden",
+      "description": "Hinweis: Senden Sie Hilfsgelder und diplomatische Zuwendungen an alle {target} Partnerländer weltweit."
+    },
+    "tingkatkan_hubungan": {
+      "title": "Beziehungen verbessern",
+      "description": "Hinweis: Führen Sie intensive bilaterale Diplomatie, um die Beziehungen zu allen {target} Partnerländern weltweit zu verbessern."
+    },
+    "minta_bantuan": {
+      "title": "Hilfe anfordern",
+      "description": "Hinweis: Beantragen und erhalten Sie diplomatische Unterstützung von allen {target} Partnerländern weltweit."
+    },
+    "berikan_wilayah": {
+      "title": "Gebiet abtreten",
+      "description": "Hinweis: Schließen Sie geopolitische Vereinbarungen zur Gebietsübergabe mit {target} Partnerländern weltweit ab."
+    },
+    "kesamaan_agama": {
+      "title": "Globale Glaubenssolidarität",
+      "description": "Pflegen Sie Einvernehmen mit Ländern weltweit, die derselben Religion angehören wie Ihr Land."
+    },
+    "kesamaan_ideologi": {
+      "title": "Globale Ideologie-Partnerschaft",
+      "description": "Schließen Sie ein Bündnis gemeinsamer Prinzipien mit Ländern weltweit, die derselben Ideologie folgen wie Ihr Land."
+    },
+    "tanggap_pandemi": {
+      "title": "Pandemiebewältigung",
+      "description": "Hinweis: Reagieren Sie auf 100 globale Pandemiekrisen, verhängen Sie Quarantänemaßnahmen und stellen Sie die nationale Gesundheit wieder her."
+    },
+    "tanggap_epidemi": {
+      "title": "Epidemiekontrolle",
+      "description": "Hinweis: Leisten Sie medizinische Nothilfe und bekämpfen Sie 100 lokale Epidemieausbrüche, bis die Ausbreitung unter Kontrolle ist."
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "Wohlstandsziel: {target}/100",
+    "satisfactionTarget": "Zufriedenheitsziel: {target} %",
+    "diseaseMortality": "Krankheitssterblichkeit: {rate} %",
+    "estimatedLivesAtRisk": "Geschätzte gefährdete Leben: {count}",
+    "currentSurplusMonths": "Laufender Überschuss: {current} / 6 Monate",
+    "targetDuration": "Zieldauer: 1 Jahr (bis {date})",
+    "recordedSurplusMonths": "Erfasster Überschuss: {current} / 12 Monate",
+    "marketComplete": "Weltmarkt-Transaktion: abgeschlossen",
+    "marketPending": "Noch keine Weltmarkt-Transaktion",
+    "priceTierTarget": "Ziel Stufe {stage}: {target}/100",
+    "priceSatisfactionIndex": "Preiszufriedenheitsindex (Grundgüter): {value}/100",
+    "totalFacilities": "Anlagen gesamt: {count}",
+    "researchComplete": "Sektor abgeschlossen ({current}/{target})",
+    "researchTarget": "Ziel: {target} Forschungen abschließen",
+    "researchProgress": "Forschungsfortschritt: {current} / {target} abgeschlossen",
+    "allSlotsComplete": "Alle 20 Felder ausgefüllt ({current}/{target})",
+    "managementTarget": "Ziel: {count} {unit} auf Stufe 20/20",
+    "departmentsMaxed": "Maximum 20/20: {current} / {total} Abteilungen",
+    "goalComplete": "Abgeschlossen ({current}/{target})",
+    "transferComplete": "Übergabe abgeschlossen ({current}/{target})",
+    "targetCountries": "Ziel: {target} Länder",
+    "countryProgress": "Fortschritt: {current} / {target} Länder",
+    "religion": "Religion: {name}",
+    "sameReligion": "Gleiche Religion: {current} / {target} Länder",
+    "ideology": "Ideologie: {name}",
+    "sameIdeology": "Gleiche Ideologie: {current} / {target} Länder",
+    "disasterComplete": "Katastrophen bewältigt ({current}/{target})",
+    "disasterTarget": "Ziel: {target} Katastrophen",
+    "pandemicComplete": "Pandemien bewältigt ({current}/{target})",
+    "pandemicTarget": "Ziel: {target} Pandemien",
+    "epidemicComplete": "Epidemien bewältigt ({current}/{target})",
+    "epidemicTarget": "Ziel: {target} Epidemien",
+    "progress": "Fortschritt: {current} / {target}",
+    "managementUnits": {
+      "ministries": "Ministerien",
+      "security": "Sicherheitsabteilungen",
+      "services": "Service-Institutionen"
+    }
+  },
+  "building_achievements": {
+    "title_template": "Ausbau: {name}",
+    "desc_template": "Hinweis: Errichten Sie +{target} neue nationale Anlagen im Bereich {name} (Fortschritt durch neu errichtete Gebäude).",
+    "badge_template": "Ziel Stufe {stage}: +{target} neue Gebäude",
+    "progress_badge": "Neue Gebäude: {current} / {target}",
+    "finished_desc": "Glückwunsch! Sie haben alle Ausbaustufen im Bereich {name} auf nationaler Ebene abgeschlossen (+{target} neue Gebäude).",
+    "finished_badge": "Ausbau abgeschlossen (+5.000 Gebäude)",
+    "names": {
+      "kelistrikan": "Stromversorgung",
+      "mineral_energi": "Mineralien & Energie",
+      "manufaktur": "Fertigung",
+      "peternakan": "Viehzucht",
+      "agrikultur": "Landwirtschaft",
+      "perikanan": "Fischerei",
+      "olahan_pangan": "Lebensmittelverarbeitung",
+      "infrastruktur": "Infrastruktur",
+      "pendidikan": "Bildung",
+      "kesehatan": "Gesundheitswesen",
+      "penegakan_hukum": "Strafverfolgung",
+      "olahraga_hiburan": "Sport & Unterhaltung",
+      "komersial": "Gewerbe",
+      "rumah_subsidi": "Sozialer Wohnungsbau",
+      "apartemen": "Apartments",
+      "mansion": "Villen",
+      "infrastruktur_militer": "Militärinfrastruktur"
+    },
+    "total_facilities": "Nationale Anlagen gesamt: {total}"
+  },
+  "noAchievements": "Keine Errungenschaften entsprechen dem Filter.",
+  "oneYear": "1 Jahr"
+}

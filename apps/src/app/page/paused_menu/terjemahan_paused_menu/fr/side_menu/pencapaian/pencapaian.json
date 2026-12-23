@@ -1,0 +1,328 @@
+{
+  "title": "Succès présidentiels",
+  "tabMisi": "Missions",
+  "tabPencapaian": "Succès",
+  "totalUnlocked": "Débloqués",
+  "filterAll": "Tous",
+  "filterLocked": "Verrouillés",
+  "filterUnlocked": "Débloqués",
+  "filterCategory": "Catégorie",
+  "rewardClaimed": "Obtenu",
+  "rewardLocked": "Verrouillé",
+  "progress": "Progression",
+  "claimedToast": "Félicitations ! Récompense du succès « {title} » réclamée avec succès : {reward} !",
+  "categories": {
+    "all": "Toutes les catégories",
+    "kepuasan": "Satisfaction & Bien-être",
+    "populasi": "Population",
+    "produksi": "Production & Consommation",
+    "ekonomi": "Économie",
+    "pembangunan": "Développement",
+    "penelitian": "Recherche",
+    "kementerian": "Ministères & Cabinet",
+    "geopolitik": "Géopolitique & Diplomatie",
+    "sosial_budaya": "Social & Culture",
+    "pertahanan": "Défense",
+    "tanggap_darurat": "Intervention d'urgence"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "Nation prospère",
+      "description": "Augmentez l'indice de bien-être national de +10 par rapport à l'objectif précédent jusqu'à atteindre l'objectif ultime de 100/100."
+    },
+    "kebahagiaan_merata": {
+      "title": "Bonheur partagé",
+      "description": "Augmentez l'indice de satisfaction du peuple de +10 par palier jusqu'à atteindre la satisfaction maximale de 100 %."
+    },
+    "rumah_untuk_semua": {
+      "title": "Un toit pour tous",
+      "description": "Comblez le déficit de logements ou réduisez le nombre de citoyens sans-abri au minimum."
+    },
+    "layanan_untuk_semua": {
+      "title": "Services pour tous",
+      "description": "Répondez aux besoins fondamentaux de la population, tels que l'alimentation, l'électricité, le logement et les espaces publics."
+    },
+    "penduduk_sehat": {
+      "title": "Population en bonne santé",
+      "description": "Préservez la santé publique et maintenez le taux de mortalité dû aux épidémies ou maladies en dessous de 20 %."
+    },
+    "pertumbuhan_terjaga": {
+      "title": "Croissance maîtrisée",
+      "description": "Maintenez un taux de croissance démographique excédentaire (+) pendant 6 mois consécutifs sans subir de déficit (-). Indice : veillez à ce que l'alimentation, les logements et la sécurité restent toujours suffisants pour éviter tout déclin démographique."
+    },
+    "mandiri_energi": {
+      "title": "Autonomie énergétique",
+      "description": "Couvrez les besoins nationaux en électricité sans déficit pendant plusieurs mois dans le jeu."
+    },
+    "lumbung_pangan": {
+      "title": "Grenier alimentaire",
+      "description": "Subvenez aux besoins alimentaires des citoyens et atteignez un excédent de production."
+    },
+    "anggaran_sehat": {
+      "title": "Budget sain",
+      "description": "Enregistrez un excédent budgétaire et des recettes publiques stables pendant la période {periodText} (objectif d'évaluation : {targetDate})."
+    },
+    "bebas_utang": {
+      "title": "Sans dette",
+      "description": "Remboursez l'intégralité des emprunts d'État en cours."
+    },
+    "mitra_dagang_dunia": {
+      "title": "Partenaire commercial mondial",
+      "description": "Effectuez des transactions sur le marché commercial mondial en cliquant sur Vendre, Acheter ou Tout vendre afin d'augmenter les réserves de l'État et d'étendre le commerce international."
+    },
+    "daya_beli_terjaga": {
+      "title": "Pouvoir d'achat préservé",
+      "description": "Maintenez l'indice de satisfaction du peuple sur les prix des produits de base au-dessus des paliers cibles : 65, 75 et 80. Réclamez la récompense actuelle pour activer l'objectif suivant !"
+    },
+    "pembangun_bangsa": {
+      "title": "Bâtisseur de la nation",
+      "description": "Construisez des installations de production, des services publics et des logements."
+    },
+    "kota_terhubung": {
+      "title": "Villes connectées",
+      "description": "Construisez plusieurs types d'infrastructures de transport."
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "Services publics complets",
+      "description": "Construisez des établissements d'éducation, de santé et d'autres services publics."
+    },
+    "penjaga_negeri": {
+      "title": "Gardien de la patrie",
+      "description": "Construisez des infrastructures de défense et améliorez la préparation de vos forces armées."
+    },
+    "mata_telinga_negara": {
+      "title": "Les yeux et les oreilles de l'État",
+      "description": "Menez à bien des opérations de renseignement."
+    },
+    "wilayah_terkelola": {
+      "title": "Territoires maîtrisés",
+      "description": "Stabilisez les territoires conquis ou annexés."
+    },
+    "kesiapan_strategis": {
+      "title": "Préparation stratégique",
+      "description": "Atteignez des objectifs avancés de construction ou de recherche militaire."
+    },
+    "tanggap_bencana": {
+      "title": "Réponse aux catastrophes",
+      "description": "Indice : envoyez de l'aide et gérez 100 catastrophes naturelles frappant le pays."
+    },
+    "bangun_kelistrikan": {
+      "title": "Développement électrique",
+      "description": "Indice : construisez des installations d'électricité jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_mineral_energi": {
+      "title": "Développement minier & énergétique",
+      "description": "Indice : construisez des installations de minéraux et d'énergie jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_manufaktur": {
+      "title": "Développement manufacturier",
+      "description": "Indice : construisez des installations manufacturières jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_peternakan": {
+      "title": "Développement de l'élevage",
+      "description": "Indice : construisez des installations d'élevage jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_agrikultur": {
+      "title": "Développement agricole",
+      "description": "Indice : construisez des installations agricoles jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_perikanan": {
+      "title": "Développement halieutique",
+      "description": "Indice : construisez des installations de pêche jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_olahan_pangan": {
+      "title": "Développement agroalimentaire",
+      "description": "Indice : construisez des installations de transformation alimentaire jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_infrastruktur": {
+      "title": "Développement des infrastructures",
+      "description": "Indice : construisez des infrastructures jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_pendidikan": {
+      "title": "Développement de l'éducation",
+      "description": "Indice : construisez des établissements d'éducation jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_kesehatan": {
+      "title": "Développement de la santé",
+      "description": "Indice : construisez des établissements de santé jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_penegakan_hukum": {
+      "title": "Développement des forces de l'ordre",
+      "description": "Indice : construisez des installations des forces de l'ordre jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "Développement sports & loisirs",
+      "description": "Indice : construisez des installations de sports et de loisirs jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_komersial": {
+      "title": "Développement commercial",
+      "description": "Indice : construisez des installations commerciales jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_rumah_subsidi": {
+      "title": "Construction de logements subventionnés",
+      "description": "Indice : construisez des logements subventionnés jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_apartemen": {
+      "title": "Construction d'appartements",
+      "description": "Indice : construisez des appartements jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_mansion": {
+      "title": "Construction de manoirs",
+      "description": "Indice : construisez des manoirs jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "Développement d'infrastructures militaires",
+      "description": "Indice : construisez des infrastructures militaires jusqu'à atteindre l'objectif de 100 bâtiments nationaux pour renforcer la souveraineté du pays."
+    },
+    "riset_ekonomi_industri": {
+      "title": "Recherche économique & industrielle",
+      "description": "Indice : terminez l'ensemble des 12 projets de recherche du secteur Recherche économique & industrielle au Centre national de recherche."
+    },
+    "riset_militer_pertahanan": {
+      "title": "Recherche militaire & défense",
+      "description": "Indice : terminez l'ensemble des 18 projets de recherche du secteur Recherche militaire & défense au Centre national de recherche."
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "Recherche diplomatie & renseignement",
+      "description": "Indice : terminez l'ensemble des 25 projets de recherche du secteur Recherche diplomatie & renseignement au Centre national de recherche."
+    },
+    "kementerian_sempurna": {
+      "title": "Ministères au maximum",
+      "description": "Indice : améliorez l'ensemble des 15 ministères dans l'onglet Ministères jusqu'au niveau 20/20 (toutes les 20 cases remplies)."
+    },
+    "keamanan_sempurna": {
+      "title": "Sécurité infaillible",
+      "description": "Indice : améliorez l'ensemble des 4 départements de sécurité dans l'onglet Sécurité jusqu'au niveau 20/20 (toutes les 20 cases remplies)."
+    },
+    "layanan_sempurna": {
+      "title": "Services d'excellence",
+      "description": "Indice : améliorez l'ensemble des 2 institutions de services dans l'onglet Services jusqu'au niveau 20/20 (toutes les 20 cases remplies)."
+    },
+    "membangun_kedutaan_besar": {
+      "title": "Construire des ambassades",
+      "description": "Indice : construisez des ambassades officielles dans l'ensemble des {target} pays partenaires du monde."
+    },
+    "pakta_non_agresi": {
+      "title": "Pacte de non-agression",
+      "description": "Indice : négociez et signez des pactes de non-agression avec l'ensemble des {target} pays partenaires du monde."
+    },
+    "aliansi_pertahanan": {
+      "title": "Alliance défensive",
+      "description": "Indice : formez des alliances de défense militaire avec l'ensemble des {target} pays partenaires du monde."
+    },
+    "perjanjian_dagang": {
+      "title": "Accord commercial",
+      "description": "Indice : établissez des partenariats économiques et ratifiez des accords commerciaux bilatéraux avec l'ensemble des {target} pays partenaires du monde."
+    },
+    "kontrak_penelitian": {
+      "title": "Contrat de recherche",
+      "description": "Indice : signez des contrats bilatéraux de coopération scientifique et de recherche avec l'ensemble des {target} pays partenaires du monde."
+    },
+    "beri_tentara": {
+      "title": "Envoyer des troupes",
+      "description": "Indice : envoyez des contingents de soutien militaire à l'ensemble des {target} pays partenaires du monde."
+    },
+    "beri_hadiah": {
+      "title": "Offrir des dons",
+      "description": "Indice : envoyez des fonds d'aide et des dons diplomatiques à l'ensemble des {target} pays partenaires du monde."
+    },
+    "tingkatkan_hubungan": {
+      "title": "Améliorer les relations",
+      "description": "Indice : menez une diplomatie bilatérale intensive pour améliorer les relations avec l'ensemble des {target} pays partenaires du monde."
+    },
+    "minta_bantuan": {
+      "title": "Demander de l'aide",
+      "description": "Indice : soumettez et recevez des demandes d'aide diplomatique auprès de l'ensemble des {target} pays partenaires du monde."
+    },
+    "berikan_wilayah": {
+      "title": "Céder un territoire",
+      "description": "Indice : concluez des accords géopolitiques de transfert territorial avec {target} pays partenaires dans le monde."
+    },
+    "kesamaan_agama": {
+      "title": "Solidarité religieuse mondiale",
+      "description": "Entretenez l'harmonie avec les nations du monde partageant la même religion que votre pays."
+    },
+    "kesamaan_ideologi": {
+      "title": "Partenariat idéologique mondial",
+      "description": "Forgez une unité doctrinale avec les nations du monde partageant la même idéologie que votre pays."
+    },
+    "tanggap_pandemi": {
+      "title": "Gestion des pandémies",
+      "description": "Indice : intervenez, appliquez des mesures de quarantaine et rétablissez la santé nationale face à 100 crises pandémiques mondiales."
+    },
+    "tanggap_epidemi": {
+      "title": "Contrôle des épidémies",
+      "description": "Indice : déployez une aide médicale d'urgence et maîtrisez 100 flambées épidémiques locales jusqu'à endiguer leur propagation."
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "Objectif bien-être : {target}/100",
+    "satisfactionTarget": "Objectif satisfaction : {target} %",
+    "diseaseMortality": "Mortalité des maladies : {rate} %",
+    "estimatedLivesAtRisk": "Vies menacées estimées : {count} personnes",
+    "currentSurplusMonths": "Excédent en cours : {current} / 6 mois",
+    "targetDuration": "Durée cible : 1 an (jusqu'au {date})",
+    "recordedSurplusMonths": "Excédent enregistré : {current} / 12 mois",
+    "marketComplete": "Transaction marché mondial : terminée",
+    "marketPending": "Aucune transaction mondiale",
+    "priceTierTarget": "Objectif palier {stage} : {target}/100",
+    "priceSatisfactionIndex": "Indice satisfaction prix de base : {value}/100",
+    "totalFacilities": "Total des installations : {count}",
+    "researchComplete": "Secteur terminé ({current}/{target})",
+    "researchTarget": "Objectif : terminer {target} recherches",
+    "researchProgress": "Progression recherche : {current} / {target} terminées",
+    "allSlotsComplete": "Toutes les 20 cases remplies ({current}/{target})",
+    "managementTarget": "Objectif : {count} {unit} niveau 20/20",
+    "departmentsMaxed": "Maximum 20/20 : {current} / {total} départements",
+    "goalComplete": "Terminé ({current}/{target})",
+    "transferComplete": "Transferts terminés ({current}/{target})",
+    "targetCountries": "Objectif : {target} pays",
+    "countryProgress": "Progression : {current} / {target} pays",
+    "religion": "Religion : {name}",
+    "sameReligion": "Même religion : {current} / {target} pays",
+    "ideology": "Idéologie : {name}",
+    "sameIdeology": "Même idéologie : {current} / {target} pays",
+    "disasterComplete": "Catastrophes maîtrisées ({current}/{target})",
+    "disasterTarget": "Objectif : {target} catastrophes",
+    "pandemicComplete": "Pandémies maîtrisées ({current}/{target})",
+    "pandemicTarget": "Objectif : {target} pandémies",
+    "epidemicComplete": "Épidémies maîtrisées ({current}/{target})",
+    "epidemicTarget": "Objectif : {target} épidémies",
+    "progress": "Progression : {current} / {target}",
+    "managementUnits": {
+      "ministries": "ministères",
+      "security": "départements de sécurité",
+      "services": "institutions de services"
+    }
+  },
+  "building_achievements": {
+    "title_template": "Développement : {name}",
+    "desc_template": "Indice : construisez +{target} nouvelles installations de type {name} à l'échelle nationale (progression basée sur les nouveaux bâtiments construits).",
+    "badge_template": "Objectif palier {stage} : +{target} nouveaux bâtiments",
+    "progress_badge": "Nouveaux bâtiments : {current} / {target}",
+    "finished_desc": "Félicitations ! Vous avez terminé toutes les étapes d'expansion nationale pour {name} (+{target} nouveaux bâtiments).",
+    "finished_badge": "Développement terminé (+5 000 bâtiments)",
+    "names": {
+      "kelistrikan": "Électricité",
+      "mineral_energi": "Minéraux & Énergie",
+      "manufaktur": "Manufacture",
+      "peternakan": "Élevage",
+      "agrikultur": "Agriculture",
+      "perikanan": "Pêche",
+      "olahan_pangan": "Agroalimentaire",
+      "infrastruktur": "Infrastructures",
+      "pendidikan": "Éducation",
+      "kesehatan": "Santé",
+      "penegakan_hukum": "Forces de l'ordre",
+      "olahraga_hiburan": "Sports & Loisirs",
+      "komersial": "Commercial",
+      "rumah_subsidi": "Logements subventionnés",
+      "apartemen": "Appartements",
+      "mansion": "Manoirs",
+      "infrastruktur_militer": "Infrastructures militaires"
+    },
+    "total_facilities": "Total des installations nationales : {total}"
+  },
+  "noAchievements": "Aucun succès ne correspond au filtre.",
+  "oneYear": "1 an"
+}

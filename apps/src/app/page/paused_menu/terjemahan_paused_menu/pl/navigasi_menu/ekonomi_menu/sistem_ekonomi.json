@@ -1,0 +1,180 @@
+{
+  "title": "Polityka i system gospodarczy",
+  "infoButton": "Informacje o polityce i systemie gospodarczym",
+  "ariaLabel": "Sekcja polityki i systemu gospodarczego",
+  "monthUnit": "mies.",
+  "yearUnit": "lata",
+  "tabs": {
+    "spectrum": "Spektrum systemu",
+    "policies": "Karty polityki",
+    "ownership": "Własność produkcji"
+  },
+  "satisfaction": "Wskaźnik zadowolenia społecznego (polityka gospodarcza)",
+  "info": {
+    "title": "Informacje o polityce i systemie gospodarczym",
+    "description": "Dostosuj spektrum systemu gospodarczego, wybierz polityki sektorowe oraz określ własność lub stopień nacjonalizacji sektorów produkcyjnych. Zmiany polityki kształtują kierunek gospodarki oraz udział państwa w zyskach."
+  },
+  "spectrum": {
+    "populationImpact": "Wpływ na populację",
+    "policyScore": "Wynik polityki: {score}/100",
+    "category": "Kategoria: {category}",
+    "centralizedScale": "0% GOSPODARKA CENTRALNA (NAKAZOWA)",
+    "freeMarketScale": "100% WOLNY RYNEK",
+    "netPopulationImpact": "Wpływ netto na populację",
+    "gdpGrowthBonus": "Premia do wzrostu PKB",
+    "categories": {
+      "centralized": "Scentralizowana",
+      "mixed": "Mieszana",
+      "freeMarket": "Wolny rynek"
+    },
+    "presets": {
+      "command": "Pełna gospodarka nakazowa",
+      "socialism": "Socjalizm",
+      "mixed": "Mieszana",
+      "regulatedMarket": "Rynek regulowany",
+      "laissezFaire": "Leseferyzm"
+    },
+    "systems": {
+      "command": {
+        "title": "Gospodarka nakazowo-rozdzielcza",
+        "description": "Rząd sprawuje absolutną kontrolę nad ustalaniem cen, limitami produkcji i alokacją zasobów. Przedsiębiorstwa państwowe dominują we wszystkich sektorach gospodarki."
+      },
+      "marketSocialism": {
+        "title": "Socjalizm rynkowy",
+        "description": "Kluczowe sektory są kontrolowane przez państwo za pomocą ścisłych regulacji, podczas gdy małe i średnie przedsiębiorstwa mogą działać w ramach ograniczonych zasad zysku."
+      },
+      "mixed": {
+        "title": "Gospodarka mieszana",
+        "description": "Idealna równowaga między rolą regulacyjną rządu a swobodą prywatnego mechanizmu rynkowego. Państwo zarządza podstawowymi usługami publicznymi."
+      },
+      "regulatedMarket": {
+        "title": "Regulowany wolny rynek",
+        "description": "Rynek prywatny jest głównym motorem wzrostu gospodarczego. Rząd koncentruje się na nadzorze konkurencji i stabilności makroekonomicznej."
+      },
+      "laissezFaire": {
+        "title": "Leseferyzm / Wolny kapitalizm",
+        "description": "Pełna deregulacja i nieograniczona wolność rynku. Konkurencja biznesowa działa zgodnie z prawem podaży i popytu."
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "Kontrola cen podstawowych",
+      "optionA": {
+        "label": "Państwowe ceny maksymalne",
+        "effect": "Stabilność cen zostaje zachowana, ale rośnie ryzyko niedoborów towarów."
+      },
+      "optionB": {
+        "label": "Czysty mechanizm rynkowy",
+        "effect": "Zaopatrzenie w towary jest obfite, ale gospodarka jest podatna na nagłe skoki inflacji."
+      }
+    },
+    "strategic_ownership": {
+      "name": "Własność przemysłu strategicznego",
+      "optionA": {
+        "label": "Monopol państwowy / Nacjonalizacja",
+        "effect": "Wzrastają wpływy do skarbu państwa, ale spada efektywność operacyjna."
+      },
+      "optionB": {
+        "label": "Prywatyzacja i inwestorzy prywatni",
+        "effect": "Innowacyjność i efektywność szybko rosną, ale tantiemy dla państwa są niższe."
+      }
+    },
+    "trade_policy": {
+      "name": "Regulacje handlu zagranicznego",
+      "optionA": {
+        "label": "Ścisły protekcjonizm",
+        "effect": "Krajowy przemysł jest chroniony, ale wybór dla konsumentów jest ograniczony."
+      },
+      "optionB": {
+        "label": "Wolny handel",
+        "effect": "Eksport i import dynamicznie rosną, ale lokalny przemysł napotyka silniejszą konkurencję."
+      }
+    },
+    "labor_regulation": {
+      "name": "Polityka pracy i płaca minimalna",
+      "optionA": {
+        "label": "Wysoka płaca minimalna i ścisła ochrona",
+        "effect": "Rośnie dobrobyt pracowników, ale spada atrakcyjność dla inwestycji zagranicznych."
+      },
+      "optionB": {
+        "label": "Elastyczność pracy i wolne umowy",
+        "effect": "Wysokie wchłanianie siły roboczej, ale rośnie ryzyko nierówności społecznych."
+      }
+    },
+    "land_property_rights": {
+      "name": "Prawa własności ziemi i nieruchomości",
+      "optionA": {
+        "label": "Własność państwowa i wspólne użytkowanie",
+        "effect": "Ziemia i mieszkania należą do państwa; obywatele otrzymują prawa wspólnego użytkowania."
+      },
+      "optionB": {
+        "label": "Absolutna własność prywatna",
+        "effect": "Kupno i sprzedaż ziemi oraz nieruchomości odbywają się bez ograniczeń."
+      }
+    },
+    "labor_unions_rights": {
+      "name": "Prawa związkowe a prawa zarządu",
+      "optionA": {
+        "label": "Związki państwowe i rady pracownicze",
+        "effect": "Związki zawodowe stają się organami państwa; zarządzanie fabrykami obejmuje kolektywne rady pracownicze."
+      },
+      "optionB": {
+        "label": "Wolność rynku pracy",
+        "effect": "Dominuje zarządzanie prywatne; strajki mogą być ograniczane dla ciągłości łańcuchów dostaw."
+      }
+    },
+    "monetary_banking": {
+      "name": "Polityka pieniężna i bankowość",
+      "optionA": {
+        "label": "Jeden bank centralny i kontrola dewizowa",
+        "effect": "Banki są kontrolowane przez państwo; obrót walutowy podlega kontroli, a ucieczka kapitału jest ograniczona."
+      },
+      "optionB": {
+        "label": "Bankowość prywatna i swobodny przepływ kapitału",
+        "effect": "Konkurencyjny sektor bankowy; kapitał napływa i odpływa bez przeszkód."
+      }
+    }
+  },
+  "ownership": {
+    "level": "Poziom",
+    "stateShare": "Udział państwa: {percent}%",
+    "calculatingElectricity": "Obliczanie szacowanej nadwyżki energii elektrycznej...",
+    "electricityEstimate": "Szacowany udział państwa w nadwyżce: {surplus} MW × {price} NEO × {percent}% = {amount} NEO. Szacunek ten nie został jeszcze uwzględniony w budżecie państwa, ponieważ energia elektryczna nie podlega jeszcze transakcjom kupna-sprzedaży.",
+    "errors": {
+      "noMetadata": "Brak metadanych elektrowni; nie można jeszcze obliczyć szacowanej nadwyżki.",
+      "loadFailed": "Nie udało się wczytać metadanych elektrowni."
+    },
+    "sectors": {
+      "electricity": "Energetyka",
+      "mineralsEnergy": "Surowce i energia",
+      "manufacturing": "Przemysł przetwórczy",
+      "livestock": "Hodowla",
+      "agriculture": "Rolnictwo",
+      "fisheries": "Rybołówstwo",
+      "foodProcessing": "Przetwórstwo żywności"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "Wolny rynek",
+        "description": "Sektor zarządzany prywatnie; państwo otrzymuje podstawowe podatki i tantiemy."
+      },
+      "strictRegulation": {
+        "name": "Ścisłe regulacje",
+        "description": "Państwo reguluje ceny i limity, przy zachowaniu dominacji sektora prywatnego."
+      },
+      "mixed": {
+        "name": "Gospodarka mieszana",
+        "description": "Państwo posiada większościowy udział i nadzoruje operatorów prywatnych."
+      },
+      "stateDominance": {
+        "name": "Dominacja państwa",
+        "description": "Państwo kontroluje niemal wszystkie aktywa produkcyjne."
+      },
+      "fullNationalization": {
+        "name": "Pełna nacjonalizacja",
+        "description": "Wszystkimi aktywami produkcyjnymi zarządza państwo."
+      }
+    }
+  }
+}

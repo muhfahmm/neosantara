@@ -1,0 +1,23 @@
+{
+  "title": "Détails du taux de mortalité",
+  "dailyDeaths": "Décès quotidiens",
+  "perHour": "/h",
+  "factors": "Facteurs d'influence",
+  "lifeExpectancy": "Espérance de vie",
+  "years": "ans",
+  "lifeExpectancyDescription": "Plus l'espérance de vie est élevée, plus le taux de mortalité est bas.",
+  "security": "Niveau de sécurité",
+  "securityDescription": "Un environnement sûr réduit les décès dus aux accidents et à la criminalité.",
+  "homeless": "Sans-abri",
+  "homelessCount": "{count} habitants ({ratio}%)",
+  "homelessDescription": "Chaque 1 % de sans-abri augmente la mortalité de 5 %.",
+  "healthFacilities": "Établissements de santé",
+  "open": "Ouvrir",
+  "points": "POINTS",
+  "ratio": "(ratio {value})",
+  "healthDescription": "La disponibilité des hôpitaux réduit la mortalité due aux maladies traitables.",
+  "foodSecurity": "Sécurité alimentaire",
+  "foodDescription": "Une disponibilité alimentaire suffisante réduit les risques de malnutrition.",
+  "lawEnforcement": "Application de la loi",
+  "lawDescription": "Satisfaction envers la justice et la police issue de l'Indice de bien-être."
+}

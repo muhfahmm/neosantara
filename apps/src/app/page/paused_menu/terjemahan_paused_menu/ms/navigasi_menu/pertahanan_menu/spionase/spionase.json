@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "Pengintipan",
+    "targetFallback": "Sasaran",
+    "infoTitle": "Perisikan",
+    "infoDescription": "Gunakan Pengintipan untuk mengumpul maklumat negara lain. Setiap operasi memerlukan belanjawan dan boleh menimbulkan akibat diplomatik; pilih sasaran dengan mengambil kira risiko serta hasil yang dijangkakan.",
+    "searchPlaceholder": "Cari negara sasaran...",
+    "searchAriaLabel": "Cari negara sasaran",
+    "spionageTab": "Pengintipan",
+    "sabotageTab": "Sabotaj"
+  },
+  "table": {
+    "number": "No",
+    "country": "Negara",
+    "land": "Darat",
+    "sea": "Laut",
+    "air": "Udara",
+    "totalPower": "Jumlah Kekuatan",
+    "actions": "Tindakan",
+    "actionTitle": "Lancarkan misi pengintipan",
+    "actionAria": "Lancarkan misi pengintipan ke {country}"
+  },
+  "confirmation": {
+    "title": "Pengesahan Pengintipan {target}",
+    "operationTarget": "Tujuan Operasi Pengintipan",
+    "personnelTitle": "Anggota Perisikan",
+    "personnelCount": "Perisik: {count}",
+    "recruit": "Rekrut",
+    "sendPersonnel": "Anggota untuk dihantar:",
+    "maximum": "Maksimum ({count})",
+    "decrease": "Kurangkan anggota pengintipan",
+    "increase": "Tambah anggota pengintipan",
+    "countAria": "Bilangan anggota pengintipan",
+    "cancel": "Batal",
+    "launch": "Lancarkan Misi",
+    "depleted": "Perisik Habis",
+    "insufficientPersonnel": "Perisik tersedia {available}, tetapi operasi memerlukan {required} anggota.",
+    "targets": {
+      "militer": {
+        "label": "Perisikan Ketenteraan & Pertahanan",
+        "description": "Menyusup masuk ke markas tentera untuk mendedahkan jumlah armada, teknologi tempur, dan kesiapsiagaan pasukan."
+      },
+      "ekonomi": {
+        "label": "Perisikan Ekonomi & Belanjawan",
+        "description": "Mendedahkan baki belanjawan negara, kadar cukai, dan anggaran kutipan cukai harian."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Kos perjalanan",
+    "calculating": "Sedang mengira...",
+    "barrels": "tong minyak",
+    "stock": "Stok",
+    "remaining": "Baki",
+    "fallback": "Kadar pangkalan data tidak tersedia; kos menggunakan anggaran sementara.",
+    "insufficient": "Stok minyak mentah tidak mencukupi",
+    "warning": "Amaran: baki minyak di bawah keperluan harian Loji Janakuasa Stim ({amount} tong)."
+  },
+  "recruit": {
+    "title": "Rekrut Perisik",
+    "personnelNow": "Perisik Semasa:",
+    "person": "anggota",
+    "costPerPerson": "Kos Seorang:",
+    "count": "Bilangan Rekrut:",
+    "maximum": "Maksimum ({count})",
+    "totalCost": "Jumlah Kos Rekrut:",
+    "availableBalance": "Dana / Baki Tersedia:",
+    "confirm": "Rekrut ({count})",
+    "insufficientFunds": "NEO Tidak Mencukupi"
+  },
+  "result": {
+    "title": "Keputusan Operasi Pengintipan",
+    "success": "Misi Pengintipan Berjaya",
+    "failure": "Misi Pengintipan Gagal",
+    "successMessage": "Operasi pengintipan{operationTarget} berjaya dilaksanakan di {target}. Ejen perisikan kami berjaya mengumpul maklumat sulit sasaran.",
+    "failureMessage": "Operasi pengintipan{operationTarget} gagal dilaksanakan di {target}. Ejen perisikan dikesan oleh pihak berkuasa keselamatan tempatan.",
+    "successChance": "Peluang kejayaan semasa operasi dilancarkan:",
+    "close": "Tutup"
+  },
+  "report": {
+    "fiscalTitle": "Laporan Fiskal {country}",
+    "budget": "Belanjawan Negara",
+    "dailyTax": "Anggaran Kutipan Cukai",
+    "daily": "hari",
+    "militaryTitle": "Laporan Kekuatan Ketenteraan {country}",
+    "land": "Darat",
+    "air": "Udara",
+    "sea": "Laut",
+    "unitsAndPower": "{units} unit · kuasa {power}",
+    "total": "Jumlah: {units} unit · kuasa {power} · HP {health}",
+    "noUnits": "Tiada unit dikesan.",
+    "unit": "unit",
+    "power": "kuasa",
+    "health": "HP",
+    "taxLabels": {
+      "income_tax": "Cukai Pendapatan Individu",
+      "corporate_tax": "Cukai Korporat",
+      "vat": "Cukai Nilai Tambah (VAT)",
+      "cigarette_tax": "Duti Eksais",
+      "environment_tax": "Cukai Alam Sekitar"
+    }
+  }
+}

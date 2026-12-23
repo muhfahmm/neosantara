@@ -1,0 +1,66 @@
+{
+  "title": "Religia i wyznania państwa",
+  "tabCountry": "Religia państwa",
+  "tabWorld": "Świat",
+  "searchPlaceholder": "Szukaj religii lub państwa...",
+  "sortDefault": "Domyślne",
+  "sortAvailableFirst": "Najpierw dostępne",
+  "sortAZ": "Nazwa A-Z",
+  "sortZA": "Nazwa Z-A",
+  "currentReligionBadge": "Obecnie wyznawana",
+  "scheduledBadge": "Zmiana zaplanowana",
+  "scheduledFinishNotice": "Zakończenie za {days} dn. ({date})",
+  "instantCostNotice": "Koszt natychmiastowy: {cost} NEO",
+  "colCountry": "Państwo",
+  "colReligion": "Religia dominująca",
+  "noData": "Brak danych o religii.",
+  "religions": {
+    "islam": "Islam",
+    "katolik": "Katolicyzm",
+    "protestan": "Protestantyzm",
+    "kristen_ortodoks": "Prawosławie",
+    "hindu": "Hinduizm",
+    "buddha": "Buddyzm",
+    "yahudi": "Judaizm",
+    "shinto": "Shinto",
+    "ateisme": "Ateizm"
+  },
+  "bonuses": {
+    "islam": "Ilość żywności i zasobów: +10%",
+    "katolik": "Wpływ głosu państwa w ONZ: +10",
+    "protestan": "Cena sprzedaży: +5%, Cena zakupu: -5%",
+    "kristen_ortodoks": "Wpływy z podatku dochodowego od osób fizycznych: +5%",
+    "hindu": "Tempo wzrostu populacji: +8%",
+    "buddha": "Wpływy z podatku ekologicznego: +10%",
+    "yahudi": "Czas budowy fabryk i kopalń: -10%",
+    "shinto": "Produkcja energii elektrycznej: +10%",
+    "ateisme": "Szybkość badań naukowych: +15%"
+  },
+  "confirmModal": {
+    "titleInfo": "Efekty religii",
+    "titleConfirm": "Potwierdzenie zmiany religii",
+    "activeEffects": "Aktywne efekty obecnej religii",
+    "warningText": "Zmiana oficjalnego wyznania państwa wymaga 7 dni adaptacji społecznej lub natychmiastowej opłaty za błyskawiczne przejście.",
+    "btnGradual": "Wprowadź stopniowo (7 dni)",
+    "btnInstant": "Wprowadź natychmiast ({cost} NEO)",
+    "btnCancel": "Anuluj"
+  },
+  "fundsModal": {
+    "title": "Niewystarczające środki!",
+    "desc": "Potrzebujesz {cost} NEO, aby dokonać tej natychmiastowej zmiany.",
+    "currentTreasury": "Twój obecny skarbiec państwa: {money} NEO",
+    "btnTakeLoan": "Zaciągnij pożyczkę",
+    "btnClose": "Zamknij"
+  },
+  "noSpecificBonus": "Brak specjalnych premii",
+  "feedback": {
+    "pendingChange": "Inna zmiana religii wciąż oczekuje na zakończenie. Poczekaj na jej finalizację przed zaplanowaniem nowej.",
+    "invalidDate": "Nieprawidłowa data zmiany religii."
+  },
+  "changeMessages": {
+    "instant": "Religia państwa została natychmiast zmieniona na: {religion}. Koszt zmiany: {cost} NEO.",
+    "instantCanceled": "Religia państwa została natychmiast zmieniona na: {religion}. Poprzedni harmonogram zmiany został anulowany. Koszt zmiany: {cost} NEO.",
+    "scheduled": "Zmiana religii na: {religion} została zaplanowana za {days} dn. Pobrano opłatę w wysokości {cost} NEO."
+  },
+  "ariaLabel": "Sekcja religii i wyznań"
+}

@@ -1,0 +1,101 @@
+{
+  "menu": "เมนู",
+  "profile": "โปรไฟล์",
+  "statusBar": {
+    "gems": "อัญมณี",
+    "kesejahteraan": "สวัสดิภาพ",
+    "peringkat": "อันดับ",
+    "kepuasan": "ความพึงพอใจ",
+    "kasNegara": "คลังหลวง",
+    "populasi": "ประชากร",
+    "fpsMonitor": "ตัวตรวจสอบ FPS"
+  },
+  "fpsDetails": {
+    "title": "รายละเอียดประสิทธิภาพแผนที่",
+    "copyLog": "คัดลอกบันทึก",
+    "renderTime": "เวลาในการเรนเดอร์",
+    "longTasks": "งานที่ใช้เวลานานของ JavaScript",
+    "cityLabels": "ป้ายชื่อเมือง",
+    "filledPolygons": "รูปหลายเหลี่ยมที่ลงสี",
+    "zoomScale": "อัตราส่วนการซูม",
+    "canvas": "แคนวาส (กว้าง × สูง @ DPR)",
+    "cameraEvents": "เหตุการณ์กล้อง",
+    "perSecond": "ต่อวินาที"
+  },
+  "tooltips": {
+    "gems": "คลิกเพื่อเปิดร้านค้า Gems",
+    "gemsTitle": "ยอด Gems ของผู้เล่น",
+    "gemsDesc": "คลิกเพื่อซื้อ Gems ที่ร้านค้าอัญมณี",
+    "kesejahteraan": "คลิกเพื่อดูรายละเอียดสวัสดิภาพ",
+    "peringkat": "คลิกเพื่อดูรายละเอียดอันดับ",
+    "kepuasan": "คลิกเพื่อดูรายละเอียดความพึงพอใจ",
+    "kasNegara": "คลิกเพื่อเปิดร้านค้าคลังหลวง (NEO)",
+    "kasNegaraTitle": "งบประมาณคลังหลวง",
+    "kasNegaraDesc": "คลิกเพื่อเพิ่มเงินคลังหลวงที่ร้านค้า NEO",
+    "populasi": "คลิกเพื่อดูรายละเอียดประชากร",
+    "populationTitle": "รายละเอียดประชากรศาสตร์",
+    "births": "เกิด",
+    "deaths": "เสียชีวิต",
+    "netGrowth": "การเติบโตสุทธิ",
+    "fps": "เปิดรายละเอียดตัวตรวจสอบ FPS"
+  },
+  "actions": {
+    "quickSave": "บันทึกด่วน",
+    "restart": "เริ่มใหม่",
+    "openMenu": "เปิดเมนูหยุดชั่วคราว",
+    "zoom": "ซูม"
+  },
+  "navigation": {
+    "gameMenu": "เมนูเกม",
+    "mainMenu": "การนำทางเมนูหลัก",
+    "subMenu": "การนำทางเมนูย่อย",
+    "mainMap": "การจำลองหลัก",
+    "globalMap": "แผนที่โลก",
+    "top": {
+      "groupLabel": "การนำทางมุมมองแผนที่",
+      "map": "แผนที่ยุทธวิธี",
+      "diplomacy": "ความสัมพันธ์ทางการทูต",
+      "focusHome": "โฟกัสและซูมไปยังประเทศของตน"
+    },
+    "main": {
+      "kepuasan": "ความพึงพอใจ",
+      "populasi": "ประชากร",
+      "produksiKonsumsi": "การผลิตและการบริโภค",
+      "ekonomi": "เศรษฐกิจ",
+      "pembangunan": "การพัฒนา",
+      "pertahanan": "การป้องกันประเทศ",
+      "geopolitik": "ภูมิรัฐศาสตร์",
+      "sosialBudaya": "สังคมและวัฒนธรรม",
+      "kementerian": "กระทรวง"
+    },
+    "sub": {
+      "kepuasanStatistics": "สถิติความพึงพอใจ",
+      "increaseSatisfaction": "เพิ่มความพึงพอใจ",
+      "populationSummary": "สรุปประชากร",
+      "trade": "การค้า",
+      "tax": "ภาษี",
+      "loans": "เงินกู้",
+      "income": "รายได้",
+      "purchasingPower": "กำลังซื้อ",
+      "economicSystem": "ระบบเศรษฐกิจ",
+      "production": "การผลิต",
+      "publicFacilities": "สถานที่สาธารณะ",
+      "housing": "ที่อยู่อาศัย",
+      "nationalGrid": "โครงข่ายไฟฟ้าแห่งชาติ",
+      "foodIndustry": "อุตสาหกรรมอาหาร",
+      "attackCountry": "โจมตีประเทศ",
+      "intelligence": "ข่าวกรอง",
+      "capturedTerritory": "ดินแดนที่ยึดครอง",
+      "fleet": "กองทัพและกองเรือ",
+      "icbm": "ขีปนาวุธข้ามทวีป (ICBM)",
+      "un": "สหประชาชาติ (UN)",
+      "embassy": "สถานเอกอัครราชทูต",
+      "internationalOrganizations": "องค์การระหว่างประเทศ",
+      "relationLevel": "ระดับความสัมพันธ์",
+      "religion": "ศาสนาและความเชื่อ",
+      "nationalIdeology": "อุดมการณ์แห่งชาติ",
+      "opennessDoctrine": "หลักคำสอนและความเปิดกว้าง",
+      "ministry": "กระทรวง"
+    }
+  }
+}

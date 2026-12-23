@@ -1,0 +1,34 @@
+{
+  "title": "设置",
+  "backToPausedMenu": "返回暂停菜单",
+  "audio": {
+    "musicVolume": "音乐音量 ({value}%)",
+    "sfxVolume": "音效音量 ({value}%)"
+  },
+  "display": {
+    "resolution": "屏幕分辨率"
+  },
+  "theme": {
+    "title": "界面主题",
+    "dark": "深色",
+    "light": "浅色",
+    "storageError": "无法在此设备上读取或保存主题偏好设置。"
+  },
+  "map": {
+    "title": "地图边界与城市显示",
+    "subtitle": "地图显示",
+    "bordersOnly": "仅显示国界",
+    "all": "显示全部详情",
+    "showProvinceBorders": "省份边界线",
+    "showMajorCities": "主要城市",
+    "showCapitals": "首都"
+  },
+  "language": {
+    "title": "语言设置",
+    "subtitle": "语言选择器",
+    "selectDesc": "选择游戏界面及文本显示语言。",
+    "current": "当前语言",
+    "saved": "语言选择已保存"
+  },
+  "themeStorageError": "无法在此设备上读取或保存主题偏好设置。"
+}

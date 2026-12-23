@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "外国大使馆办事处"
+  },
+  "info": {
+    "title": "大使馆",
+    "description": "管理外交代表机构并查看贵国已登记的大使馆或合作伙伴。使馆关系支撑国与国之间的沟通；针对大使馆采取的行动可能会影响双边关系与合作。"
+  },
+  "empty": {
+    "title": "暂未登记任何外国大使馆。",
+    "description": "请通过国家详情页面建造大使馆，以开始建立外交关系。"
+  },
+  "status": {
+    "active": "活跃"
+  },
+  "types": {
+    "embassy": "大使馆",
+    "trade": "贸易"
+  },
+  "labels": {
+    "continent": "大洲"
+  },
+  "actions": {
+    "viewDetails": "查看详情",
+    "destroyEmbassy": "摧毁大使馆",
+    "close": "关闭"
+  },
+  "confirm": {
+    "title": "确认摧毁大使馆",
+    "message": "确定要摧毁位于 {country} 的大使馆吗？此操作无法撤销，并将断绝外交关系。"
+  },
+  "success": {
+    "title": "成功",
+    "message": "位于 {country} 的大使馆已被摧毁。"
+  }
+}

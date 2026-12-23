@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "Diplomatik İlişki Düzeyleri",
+    "infoTitle": "İlişki Düzeyleri",
+    "infoDescription": "Diğer ülkelerle diplomatik ilişki düzeylerini görüntüleyin, ülkelere ilişkilerine göre göz atın ve bunları iyileştirmek için mevcut diplomatik eylemleri kullanın. İlişkiler ikili iş birliğini ve diğer ülkelerin tepkilerini etkileyebilir."
+  },
+  "toolbar": {
+    "legend": "İlişki Göstergesi",
+    "improveAllAria": "Tüm ülkelerle ilişkileri iyileştir",
+    "improveAllTitle": "Tüm Ülkelerle İlişkileri İyileştir",
+    "searchAria": "Ülke veya kıta ara",
+    "searchPlaceholder": "Ülke / kıta ara..."
+  },
+  "table": {
+    "number": "No",
+    "country": "Ülke Adı",
+    "continent": "Kıta",
+    "embassies": "Büyükelçilikler",
+    "relation": "İlişki Düzeyi",
+    "sortNumber": "Numaraya göre sırala",
+    "sortCountry": "Ülke adına göre sırala",
+    "sortContinent": "Kıtaya göre sırala",
+    "sortEmbassies": "Büyükelçilik durumuna göre sırala",
+    "sortRelation": "İlişki düzeyine göre sırala",
+    "emptySearch": "\"{query}\" aramasıyla eşleşen veri bulunamadı.",
+    "embassyPresent": "Büyükelçilik Var",
+    "embassyAbsent": "Yok"
+  },
+  "legend": {
+    "title": "Diplomatik İlişki Göstergeleri",
+    "countryCount": "({count} ülke)"
+  },
+  "statuses": {
+    "veryPoor": "Çok Kötü",
+    "poor": "Kötü",
+    "neutral": "Tarafsız",
+    "good": "İyi",
+    "veryGood": "Çok İyi"
+  },
+  "continents": {
+    "asia": "Asya",
+    "africa": "Afrika",
+    "europe": "Avrupa",
+    "northAmerica": "Kuzey Amerika",
+    "southAmerica": "Güney Amerika",
+    "oceania": "Okyanusya",
+    "other": "Diğer"
+  },
+  "diplomacy": {
+    "choosePath": "Diplomasi Yolunu Seç",
+    "moneyPath": "Para Yolu (NEO)",
+    "commodityGiftPath": "Emtia Hediyesi Yolu",
+    "allCountries": "Tüm Ülkeler"
+  },
+  "humanitarianAid": {
+    "title": "İnsani Yardım Programı",
+    "inDevelopmentLine1": "Geliştirme",
+    "inDevelopmentLine2": "Aşamasında",
+    "description": "Uluslararası insani yardım gönderme sistemi şu anda yapım aşamasındadır. İtibarınızı ve insani nüfuzunuzu güçlendirmek için gelişmeleri takip edin.",
+    "comingSoon": "Yakında"
+  }
+}

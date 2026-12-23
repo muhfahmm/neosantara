@@ -1,0 +1,156 @@
+{
+  "title": "Control de precios de bienes básicos",
+  "monthUnit": "mes",
+  "tabs": {
+    "essentials": "Precios básicos",
+    "subsidyPolicy": "Política de subsidios"
+  },
+  "subsidy": {
+    "title": "Asignación y política de subsidios",
+    "infoButton": "Información de asignación y política de subsidios",
+    "confirm": "Confirmar",
+    "categories": {
+      "all": "Todos los sectores"
+    },
+    "summary": {
+      "totalBudget": "Carga presupuestaria total de subsidios",
+      "activeSectors": "Sectores activos / Total",
+      "sectorCount": "{active} de {total} sectores",
+      "approvalSupport": "Apoyo a la satisfacción popular",
+      "approvalValue": "+{percent}% de nivel de aprobación",
+      "populationImpact": "Impacto neto en población",
+      "saved": "¡Asignación de subsidios actualizada con éxito!"
+    },
+    "sidebarLabel": "Categorías de política de subsidios",
+    "viewDetails": "Ver detalles de política",
+    "viewItemDetails": "Ver detalles del subsidio {item}",
+    "enableItem": "Activar subsidio {item}",
+    "disableItem": "Desactivar subsidio {item}",
+    "changes": {
+      "reinstated": "{name}: subsidio restablecido/activado",
+      "revoked": "{name}: subsidio revocado"
+    },
+    "info": {
+      "title": "Información de asignación y política de subsidios",
+      "description": "Selecciona programas de subsidios para distintos sectores y revisa su costo mensual antes de modificar la asignación. Los subsidios utilizan el presupuesto estatal y pueden influir en el apoyo a la satisfacción popular y el crecimiento demográfico.",
+      "satisfaction": "Índice de satisfacción popular (Subsidios)"
+    },
+    "confirmation": {
+      "title": "Confirmar política de subsidios",
+      "description": "Se aplicarán los cambios en la asignación de subsidios. ¿Continuar?",
+      "back": "Volver",
+      "confirm": "Sí, confirmar"
+    }
+  },
+  "infoButton": "Información sobre el control de precios de bienes básicos",
+  "confirm": "Confirmar",
+  "loading": "Cargando datos de precios del país...",
+  "noData": "Aún no hay datos de precios disponibles para este país.",
+  "currentValue": "Valor actual",
+  "populationImpact": "Impacto en población",
+  "subsidyActive": "Subsidio de precios básicos: activo",
+  "errors": {
+    "loadFailed": "Error al cargar los datos de precios desde la base de datos."
+  },
+  "commodities": {
+    "rice": "Arroz",
+    "beef": "Carne de res",
+    "chicken": "Pollo",
+    "cookingOil": "Aceite de cocina",
+    "sugar": "Azúcar",
+    "eggs": "Huevos",
+    "electricity": "Electricidad",
+    "water": "Agua"
+  },
+  "info": {
+    "title": "Información de control de precios de bienes básicos",
+    "description": "Ajusta los precios nacionales de cada bien básico. Los precios afectan la satisfacción popular y el impacto demográfico.",
+    "satisfaction": "Índice de satisfacción popular (Precios básicos)",
+    "populationImpact": "Impacto demográfico de precios básicos: {percent}% / mes"
+  },
+  "confirmation": {
+    "title": "Confirmar política de precios",
+    "changesApply": "Se aplicarán los cambios en los precios de bienes básicos. ¿Continuar?",
+    "noChanges": "Aún no hay cambios de precio. Confirma para volver al foro de diálogo.",
+    "back": "Volver",
+    "yes": "Sí, confirmar"
+  },
+  "subsidyDetail": {
+    "title": "Detalles de la política de subsidios",
+    "sectorBadge": "SECTOR {category}",
+    "policyDescription": "Descripción de la política",
+    "budgetCost": "Carga presupuestaria",
+    "approvalBonus": "Bonificación de satisfacción",
+    "approvalUnit": "Aprobación",
+    "inflationReduction": "Reducción de inflación",
+    "inflationUnit": "Inflación",
+    "revocationRisk": "Riesgo de revocación",
+    "currentAllocationStatus": "Estado de asignación actual",
+    "statusActive": "Subsidio activo",
+    "statusInactive": "Inactivo",
+    "revokeSubsidy": "Revocar subsidio",
+    "activateSubsidy": "Activar subsidio",
+    "revocationRiskLevels": {
+      "low": "Bajo",
+      "medium": "Medio",
+      "high": "Alto",
+      "critical": "Crítico"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Mantiene el precio del combustible asequible para la flota de transporte público, la distribución logística y la población."
+      },
+      "sub_listrik": {
+        "description": "Asistencia en la tarifa eléctrica especial para hogares de bajos ingresos e instalaciones de servicios públicos."
+      },
+      "sub_lpg": {
+        "description": "Garantiza la disponibilidad de cilindros de gas subsidiados para cocinar en hogares vulnerables y microempresas."
+      },
+      "sub_pdam": {
+        "description": "Tarifas de suministro de agua potable subsidiadas para zonas densamente pobladas y regiones con riesgo de escasez hídrica."
+      },
+      "sub_pupuk": {
+        "description": "Asignación de fertilizantes y semillas subsidiadas para reducir costos agrícolas y asegurar el suministro alimentario nacional."
+      },
+      "sub_sembako": {
+        "description": "Intervención en el mercado de suministro de trigo, arroz, aceite de cocina y azúcar ante repuntes inflacionarios."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Distribución gratuita mensual de paquetes de alimentos básicos para familias beneficiarias de asistencia social."
+      },
+      "sub_pendidikan": {
+        "description": "Exención de matrículas en escuelas públicas y becas completas para estudiantes destacados de bajos recursos."
+      },
+      "sub_bpjs": {
+        "description": "Pago gratuito de cuotas del seguro de salud pública para ciudadanos de bajos recursos y trabajadores informales."
+      },
+      "sub_vaksin": {
+        "description": "Programa gratuito de inmunización infantil básica y vacunación de salud pública en todas las clínicas y hospitales regionales."
+      },
+      "sub_transport_publik": {
+        "description": "Descuentos en tarifas de trenes de cercanías y flotas de autobuses urbanos para reducir emisiones y gastos ciudadanos."
+      },
+      "sub_perumahan": {
+        "description": "Asistencia con tasas de interés bajas e incentivos de vivienda subsidiada para familias de bajos ingresos."
+      },
+      "sub_ev": {
+        "description": "Descuentos e incentivos fiscales para impulsar la adopción de vehículos motorizados de energía limpia."
+      },
+      "sub_kur": {
+        "description": "Asistencia con intereses blandos para préstamos de capital de pequeños negocios, comerciantes independientes y emprendimiento local."
+      },
+      "sub_pajak_umkm": {
+        "description": "Exención del impuesto sobre la renta para microempresas en etapa inicial de crecimiento."
+      },
+      "sub_blt": {
+        "description": "Transferencias directas en efectivo para los sectores de menores ingresos con el fin de preservar el poder adquisitivo."
+      },
+      "sub_pensiun": {
+        "description": "Asistencia en fondos de pensión y seguridad social mensual para adultos mayores y veteranos."
+      },
+      "sub_bencana": {
+        "description": "Fondo de contingencia para la recuperación de infraestructura pública y red de protección social ante crisis o desastres."
+      }
+    }
+  }
+}

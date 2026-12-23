@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "Văn phòng Đại sứ quán Nước ngoài"
+  },
+  "info": {
+    "title": "Đại sứ quán",
+    "description": "Quản lý cơ quan đại diện ngoại giao và xem các đại sứ quán hoặc đối tác đã được ghi nhận cho quốc gia của bạn. Quan hệ đại sứ quán hỗ trợ liên lạc giữa các quốc gia; hành động đối với đại sứ quán có thể ảnh hưởng đến quan hệ và hợp tác."
+  },
+  "empty": {
+    "title": "Chưa có đại sứ quán nước ngoài nào được đăng ký.",
+    "description": "Hãy xây dựng đại sứ quán thông qua trang chi tiết quốc gia để bắt đầu thiết lập quan hệ ngoại giao."
+  },
+  "status": {
+    "active": "Hoạt động"
+  },
+  "types": {
+    "embassy": "Đại sứ quán",
+    "trade": "Thương mại"
+  },
+  "labels": {
+    "continent": "Châu lục"
+  },
+  "actions": {
+    "viewDetails": "Xem Chi tiết",
+    "destroyEmbassy": "Phá hủy Đại sứ quán",
+    "close": "Đóng"
+  },
+  "confirm": {
+    "title": "Xác nhận Phá hủy Đại sứ quán",
+    "message": "Bạn có chắc chắn muốn phá hủy Đại sứ quán tại {country} không? Hành động này không thể hoàn tác và sẽ cắt đứt quan hệ ngoại giao."
+  },
+  "success": {
+    "title": "Thành công",
+    "message": "Đại sứ quán tại {country} đã bị phá hủy."
+  }
+}

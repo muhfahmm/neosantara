@@ -1,0 +1,240 @@
+{
+  "title": "Tienda del Juego",
+  "coins": "Artículos NEO (Monedas)",
+  "gems": "Artículos GEMS",
+  "premium": "Categorías Adicionales",
+  "buy": "Comprar",
+  "insufficientFunds": "Saldo Insuficiente",
+  "discounts": "Promociones Limitadas",
+  "inDevelopment": "En Desarrollo",
+  "neoBalance": "Tesoro Nacional",
+  "gemBalance": "Moneda Premium",
+  "gemUnit": "Gemas",
+  "badges": {
+    "popular": "Popular",
+    "bestValue": "Mejor Valor"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "Fondo Táctico",
+    "coin_pkg_2": "Subsidio de Proyecto",
+    "coin_pkg_3": "Presupuesto de Desarrollo",
+    "coin_pkg_4": "Reserva Nacional",
+    "coin_pkg_5": "Bonos del Estado",
+    "coin_pkg_6": "Banco Central de Emergencia"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "Bolsa de Gemas",
+    "gem_pkg_2": "Pila de Gemas",
+    "gem_pkg_3": "Caja de Gemas",
+    "gem_pkg_4": "Cofre del Tesoro de Gemas",
+    "gem_pkg_5": "Almacén de Gemas",
+    "gem_pkg_6": "Bóveda Nacional"
+  },
+  "premiumItems": {
+    "title": "Artículos Premium",
+    "description": "Accede a paquetes exclusivos y funciones especiales"
+  },
+  "discountItems": {
+    "title": "Artículos en Descuento",
+    "description": "Ofertas limitadas y precios especiales"
+  },
+  "adItems": {
+    "title": "Anuncios con Recompensa",
+    "description": "Mira anuncios para obtener NEO o Gemas gratis"
+  },
+  "ui": {
+    "accountWallet": "Billetera de Cuenta",
+    "stateTreasury": "Tesoro Nacional",
+    "buyNow": "Comprar Ahora",
+    "oneTimePayment": "Pago Único",
+    "alreadyOwned": "Ya Adquirido",
+    "activeBadge": "ACTIVO",
+    "pbbSectionTitle": "Privilegios de la ONU y Diplomacia",
+    "eventRemovalSectionTitle": "Eliminación de Eventos Aleatorios",
+    "otherSectionTitle": "Otras Funciones",
+    "packagesCount": "{count} Paquetes",
+    "flashSaleActive": "Venta Flash Diaria Activa",
+    "autoDiscountSchedule": "Horario de Descuentos Automáticos (WIB)"
+  },
+  "promos": {
+    "matchingDate": "Promo Fecha Doble {day}.{month}",
+    "megaSale": "Mega Venta Fecha Doble {day}.{month}",
+    "payday": "Promo Mensual de Día de Pago",
+    "nextMatchingDate": "Fecha Doble {month}.{month} ({percent}% de Descuento)",
+    "discount": "{percent}% DTO.",
+    "activeLine": "¡{label} está en curso!",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "Próxima Promoción: {label}",
+    "extra": "EXTRA {badge}",
+    "flashSale": "VENTA FLASH"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "Error al copiar al portapapeles.",
+      "checkoutFailed": "Error al crear la transacción de pago.",
+      "loginRequired": "Inicia sesión con Google primero para realizar una recarga."
+    },
+    "playStoreMessage": "Las compras en la app de Google Play utilizan Google Play Billing.",
+    "backToShop": "Volver a la Tienda",
+    "confirmTopUp": "CONFIRMAR RECARGA",
+    "successTitle": "¡Pago Exitoso!",
+    "expiredTitle": "Pago Expirado",
+    "failedTitle": "Pago Fallido / Cancelado",
+    "successMessage": "Se han añadido {amount} {unit} a la billetera de tu cuenta.",
+    "failedMessage": "La transacción no se completó. Puedes crear un nuevo pedido de pago en cualquier momento.",
+    "createNewOrder": "Crear Nuevo Pedido",
+    "back": "Volver",
+    "timeRemaining": "Tiempo restante {countdown}",
+    "scanQris": "Escanear Código QRIS",
+    "qrisAlt": "Código QRIS de Pago",
+    "qrPreviewUnavailable": "La vista previa del QR aún no se ha cargado. Pulsa el botón Abrir QR abajo.",
+    "copied": "Copiado",
+    "copyQr": "Copiar QR",
+    "openOrSaveQr": "Abrir / Guardar QR",
+    "virtualAccount": "Cuenta Virtual {bank}",
+    "copy": "Copiar",
+    "transferInstructions": "Transfiere exactamente {amount} mediante Banca Móvil o cajero automático de {bank}.",
+    "ewalletQrAlt": "Código QR de billetera digital",
+    "openPaymentApp": "Abrir App de {app}",
+    "totalUnits": "Total {amount} {unit}",
+    "totalPayment": "Total a Pagar",
+    "orderId": "ID de Pedido",
+    "copyOrderId": "Copiar ID de Pedido",
+    "paymentInstructionsTitle": "Cómo Pagar:",
+    "paymentInstructionSteps": {
+      "amount": "Completa el pago por el monto exacto indicado arriba.",
+      "confirmation": "El saldo se acreditará automáticamente tras la confirmación de Midtrans.",
+      "checkStatus": "Pulsa {action} si ya realizaste el pago."
+    },
+    "checkPaymentStatus": "Verificar Estado del Pago",
+    "checkingStatus": "Verificando Estado...",
+    "statusAutoRefresh": "El estado se actualiza automáticamente cada {seconds} segundos",
+    "chooseAnotherPackage": "Elegir Otro Paquete",
+    "step": "Paso {current} / {total}",
+    "bonusAmount": "+{amount} Bono",
+    "total": "Total",
+    "choosePaymentMethod": "Elegir Método de Pago",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "Todas las Billeteras Digitales y Banca Móvil"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "Pagar mediante la app GoPay"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "Pagar mediante ShopeePay"
+      },
+      "bankTransfer": {
+        "label": "Cuenta Virtual",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "Elegir Banco de Cuenta Virtual",
+    "processingPayment": "Procesando Pago...",
+    "payNow": "Pagar Ahora • {amount}",
+    "secureProcessing": "Procesado de forma segura mediante Midtrans Core API"
+  },
+  "walletClaim": {
+    "invalidAmount": "Ingresa una cantidad válida de NEO.",
+    "exceedsBalance": "La cantidad supera el saldo de NEO en la Billetera de Cuenta.",
+    "success": "Se transfirieron {amount} NEO al Tesoro Nacional con éxito. No olvides guardar tu sesión de juego.",
+    "failed": "Error al transferir NEO.",
+    "cancel": "Cancelar",
+    "open": "Transferir al Tesoro Nacional",
+    "warning": "Advertencia: Los NEO transferidos ingresarán al Tesoro Nacional de esta sesión y se perderán si inicias una Nueva Partida sin guardar la sesión.",
+    "amountPlaceholder": "Cantidad de NEO",
+    "all": "Todo",
+    "processing": "Transfiriendo...",
+    "confirm": "Confirmar Transferencia"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "Ocupar Asiento Permanente en el Consejo de Seguridad de la ONU",
+      "subtitle": "Derecho de Veto y Asiento Permanente",
+      "description": "Convierte instantáneamente a tu país en Miembro Permanente del Consejo de Seguridad de la ONU con derecho de veto sobre resoluciones estratégicas.",
+      "badge": "EXCLUSIVO"
+    },
+    "un_vote_boost_50": {
+      "title": "+50% de Votos Adicionales en la ONU",
+      "subtitle": "Influencia en la Asamblea General",
+      "description": "Aumenta de forma permanente el peso total de los votos de tu país en la Asamblea General de la ONU en un +50%.",
+      "badge": "POPULAR"
+    },
+    "disable_event_disaster": {
+      "title": "Desactivar Eventos de Desastres Naturales",
+      "subtitle": "Protección Geográfica Total",
+      "description": "Elimina por completo la aparición aleatoria de desastres naturales (terremotos, inundaciones, tormentas, erupciones volcánicas) en tu país.",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "Desactivar Eventos de Pandemia y Epidemia",
+      "subtitle": "Inmunidad Sanitaria Nacional",
+      "description": "Desactiva por completo los detonantes de brotes epidémicos locales y pandemias globales sobre tu población.",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "Desactivar Eventos de Rebelión",
+      "subtitle": "Estabilidad Interna Absoluta",
+      "description": "Elimina el riesgo de eventos de separatismo y rebeliones armadas en todo el territorio de tu país.",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "Desbloquear Botón de Velocidad 3x",
+      "subtitle": "Máxima Aceleración de Simulación",
+      "description": "Desbloquea la opción de velocidad de simulación 3x en el control del calendario para acelerar notablemente el progreso de construcción y diplomacia.",
+      "badge": "RECOMENDADO"
+    },
+    "fast_construction_50": {
+      "title": "Aceleración Total de Construcción",
+      "subtitle": "Edificios, Producción y Militar 2x Más Rápidos",
+      "description": "Acelera el tiempo de construcción de todos los edificios públicos, instalaciones de producción e infraestructura y unidades militares al doble de velocidad (-50% duración).",
+      "badge": "FAVORITO"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "OFERTA ESPECIAL LIMITADA",
+      "confirmTitle": "CONFIRMAR OFERTA ESPECIAL",
+      "gemsBadge": "Oferta Especial de Gemas",
+      "neoBadge": "Oferta Especial de Monedas NEO",
+      "description": "Esta oferta exclusiva solo aparece ocasionalmente al reanudar tu sesión de juego.",
+      "later": "Más Tarde",
+      "accept": "Aceptar Oferta"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "Oferta Especial 10.000 Gemas", "subtitle": "Paquete Relámpago Exclusivo al Cargar Partida", "saveBadge": "AHORRA 33%"},
+    "offer_gem_15k": {"title": "Oferta Especial 15.000 Gemas", "subtitle": "Paquete Estratégico Exclusivo al Cargar Partida", "saveBadge": "AHORRA 35%"},
+    "offer_gem_20k": {"title": "Oferta Especial 20.000 Gemas", "subtitle": "Paquete Sultán Exclusivo al Cargar Partida", "saveBadge": "AHORRA 37%"},
+    "offer_neo_50m": {"title": "Oferta Especial 50 Millones de NEO", "subtitle": "Inyección de Emergencia al Tesoro Nacional", "saveBadge": "AHORRA 38%"},
+    "offer_neo_75m": {"title": "Oferta Especial 75 Millones de NEO", "subtitle": "Gran Expansión Económica y de Infraestructura", "saveBadge": "AHORRA 39%"},
+    "offer_neo_100m": {"title": "Oferta Especial 100 Millones de NEO", "subtitle": "Reserva de Divisas de Superpotencia Nacional", "saveBadge": "AHORRA 42%"}
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "Venta Flash 250.000 NEO",
+      "subtitle": "Paquete Económico del Tesoro Nacional",
+      "saveBadge": "AHORRA 46%"
+    },
+    "discount_neo_mega": {
+      "title": "Venta Flash 1.500.000 NEO",
+      "subtitle": "Paquete de Expansión Económica Rápida",
+      "saveBadge": "AHORRA 50%"
+    },
+    "discount_gem_starter": {
+      "title": "Venta Flash 500 Gemas",
+      "subtitle": "Paquete Popular de Gemas en Descuento",
+      "saveBadge": "AHORRA 48%"
+    },
+    "discount_gem_mega": {
+      "title": "Venta Flash 3.000 Gemas",
+      "subtitle": "Paquete de Gemas Sultán a Mitad de Precio",
+      "saveBadge": "AHORRA 50%"
+    },
+    "bannerDefault": "Venta Flash Diaria Activa — Descuentos Especiales Limitados",
+    "scheduleLine": "Horario de Descuentos Automáticos (WIB): Fechas Dobles 1.1 – 10.10 (20%) • Mega Venta 11.11 y 12.12 (30%) • Promo Día de Pago Días 25–28 (10%)"
+  }
+}

@@ -1,0 +1,1335 @@
+{
+  "unavailable": "Data tidak tersedia",
+  "city": "Bandar",
+  "capital": "Ibu Negara",
+  "annexedProvinceName": "Wilayah {name}",
+  "originalTerritory": "Wilayah asal: {country}",
+  "ideology": "Ideologi",
+  "religion": "Agama",
+  "relation": "Hubungan",
+  "tension": "Ketegangan",
+  "demonstrationChance": "Demonstrasi {value}%",
+  "rebellionChance": "Pemberontakan {value}%",
+  "referendumPending": "Referendum berlangsung sehingga {date}",
+  "referendumFailed": "Keputusan referendum gagal diproses",
+  "tabs": {
+    "general": "Maklumat Am",
+    "geopolitics": "Geopolitik",
+    "military": "Operasi Ketenteraan",
+    "constructionProgress": "Kemajuan Pembinaan"
+  },
+  "tensionLevels": {
+    "veryStable": "Sangat Stabil",
+    "stable": "Stabil",
+    "neutral": "Neutral",
+    "hot": "Tegang",
+    "veryHot": "Sangat Tegang"
+  },
+  "actions": {
+    "embassyBuilding": "Dalam Pembinaan",
+    "destroyEmbassy": "Musnahkan Kedutaan",
+    "buildEmbassy": "Bina Kedutaan",
+    "ratifying": "Dalam Ratifikasi",
+    "nonAggressionPact": "Pakatan Tanpa Pencerobohan",
+    "endNonAggressionPact": "Putuskan Pakatan Tanpa Pencerobohan",
+    "defenseAlliance": "Perikatan Pertahanan",
+    "endDefenseAlliance": "Putuskan Perikatan Pertahanan",
+    "trade": "Perjanjian Perdagangan",
+    "endTrade": "Putuskan Hubungan Perdagangan",
+    "researchContract": "Kontrak Penyelidikan",
+    "endResearchContract": "Putuskan Kontrak Penyelidikan",
+    "sendTroops": "Hantar Pasukan",
+    "callAlly": "Panggil Sekutu",
+    "imposeSanction": "Kenakan Sekatan",
+    "removeSanction": "Tarik Balik Sekatan",
+    "giveTroops": "Beri Tentera",
+    "giveGift": "Beri Hadiah",
+    "improveRelation": "Tingkatkan Hubungan",
+    "requestHelp": "Minta Bantuan",
+    "transferTerritory": "Serahkan Wilayah",
+    "attack": "Serang Negara",
+    "espionage": "Pengintipan",
+    "sabotage": "Sabotaj",
+    "nuclearWar": "Perang Nuklear",
+    "coup": "Lancarkan Rampasan Kuasa",
+    "requestAttack": "Minta Serang Negara",
+    "insult": "Hina"
+  },
+  "tooltips": {
+    "diplomacyBlocked": "Tindakan diplomatik disekat semasa perang dua hala atau embargo PBB.",
+    "tradeIdeologyRestricted": "Perjanjian perdagangan tidak tersedia untuk ideologi Komunisme atau Sosialisme.",
+    "attackInProgress": "Serangan ke {country} masih berjalan"
+  },
+  "common": {
+    "cancel": "Batal",
+    "confirm": "Sahkan",
+    "close": "Tutup"
+  },
+  "embassy": {
+    "otherContinent": "Lain-lain",
+    "buildTitle": "Pengesahan Bina Kedutaan",
+    "buildConfirm": "Bina Kedutaan",
+    "insufficientBudget": "Perbendaharaan Tidak Mencukupi",
+    "buildPromptPrefix": "Adakah anda ingin membina kedutaan di {country}?",
+    "buildCostIn": "Kos pembinaan di",
+    "is": "ialah",
+    "withBuildTime": "dengan tempoh pembinaan",
+    "days": "hari",
+    "currentBudget": "Perbendaharaan negara semasa:",
+    "afterBuildBudget": "Selepas pembinaan, baki perbendaharaan akan menjadi",
+    "destroyTitle": "Pengesahan Musnahkan Kedutaan",
+    "destroyConfirm": "Musnahkan Kedutaan",
+    "destroyPrompt": "Adakah anda pasti mahu memusnahkan kedutaan di {country}? Tindakan ini tidak boleh dibuat asal.",
+    "destroyPromptPrefix": "Adakah anda pasti mahu memusnahkan kedutaan di {country}?",
+    "cannotUndo": "Tindakan ini tidak boleh dibuat asal.",
+    "relationReqTitle": "Kedutaan Belum Dapat Dibina",
+    "understood": "Faham",
+    "relationReqPrefix": "Hubungan dengan {country}",
+    "relationReqMid": "mesti mencapai sekurang-kurangnya",
+    "relationReqSuffix": "untuk membina kedutaan. Hubungan semasa"
+  },
+  "pact": {
+    "destroyTitle": "Pengesahan Putus Pakatan Tanpa Pencerobohan",
+    "destroyPromptPrefix": "Adakah anda pasti mahu memutuskan pakatan tanpa pencerobohan dengan {country}?",
+    "destroyPromptSuffix": "Tindakan ini boleh menjejaskan hubungan diplomatik.",
+    "destroyConfirm": "Putuskan Pakatan",
+    "buildTitle": "Pengesahan Pakatan Tanpa Pencerobohan",
+    "buildPromptPrefix": "Adakah anda ingin mencadangkan Pakatan Tanpa Pencerobohan kepada {country}?",
+    "buildDescription": "Pakatan ini akan berkuat kuasa jika diterima dan menegaskan bahawa kedua-dua negara tidak akan saling menyerang dalam tempoh yang dipersetujui.",
+    "buildConfirm": "Meterai Pakatan"
+  },
+  "alliance": {
+    "buildTitle": "Pengesahan Perikatan Pertahanan",
+    "buildPromptPrefix": "Adakah anda ingin mencadangkan Perikatan Pertahanan dengan {country}?",
+    "buildPromptSuffix": "Jika diluluskan, kedua-dua negara akan saling membantu apabila diserang.",
+    "buildConfirm": "Cadangkan Perikatan",
+    "destroyTitle": "Pengesahan Putus Perikatan Pertahanan",
+    "destroyPromptPrefix": "Adakah anda pasti mahu memutuskan perikatan pertahanan dengan {country}?",
+    "destroyPromptSuffix": "Ini boleh memberi kesan kepada sokongan ketenteraan pada masa hadapan.",
+    "destroyConfirm": "Putuskan Perikatan"
+  },
+  "trade": {
+    "buildTitle": "Pengesahan Perjanjian Perdagangan",
+    "buildPromptPrefix": "Adakah anda ingin mencadangkan perjanjian perdagangan kepada {country}?",
+    "buildPromptSuffix": "Ini akan membuka laluan perdagangan antara kedua-dua negara jika diterima.",
+    "buildConfirm": "Meterai Perjanjian",
+    "destroyTitle": "Pengesahan Putus Hubungan Perdagangan",
+    "destroyPromptPrefix": "Adakah anda pasti mahu memutuskan hubungan perdagangan dengan {country}?",
+    "destroyPromptSuffix": "Anda boleh menjalinkannya semula melalui menu Rakan Kongsi.",
+    "destroyConfirm": "Putuskan Hubungan"
+  },
+  "research": {
+    "destroyTitle": "Pengesahan Tamatkan Kontrak Penyelidikan",
+    "destroyPromptPrefix": "Adakah anda pasti mahu menamatkan kontrak penyelidikan dengan {country}?",
+    "destroyPromptSuffix": "Menamatkan kontrak akan menghentikan kerjasama penyelidikan.",
+    "destroyConfirm": "Tamatkan Kontrak",
+    "buildTitle": "Pengesahan Kontrak Penyelidikan",
+    "buildPromptPrefix": "Mulakan kontrak penyelidikan dengan {country}?",
+    "buildBonusDescription": "Kerjasama ini mengurangkan tempoh semua penyelidikan negara sebanyak {percent} bagi setiap negara rakan kongsi.",
+    "buildConfirm": "Mulakan Kontrak"
+  },
+  "sendTroops": {
+    "title": "Pengesahan Hantar Pasukan",
+    "promptPrefix": "Hantar pasukan ke {country}?",
+    "promptSuffix": "Tindakan ini boleh menjejaskan hubungan diplomatik dan mencetuskan tindak balas ketenteraan.",
+    "confirm": "Hantar Pasukan"
+  },
+  "callAlly": {
+    "title": "Pengesahan Panggil Sekutu",
+    "promptPrefix": "Adakah anda ingin memanggil sekutu untuk membantu menentang {country}?",
+    "promptSuffix": "Sekutu mungkin menghantar sokongan ketenteraan atau bantuan lain.",
+    "confirm": "Panggil Sekutu"
+  },
+  "sanction": {
+    "title": "Pengesahan Kenakan Sekatan",
+    "promptPrefix": "Kenakan sekatan terhadap {country}?",
+    "promptMid": "Pengenaan sekatan akan merosotkan hubungan diplomatik dengan negara tersebut",
+    "currentNetBalance": "Baki bersih semasa",
+    "impactPerSanction": "Kesan setiap sekatan",
+    "afterSanctionNetBalance": "Baki bersih selepas sekatan",
+    "confirm": "Kenakan Sekatan"
+  },
+  "province": {
+    "actionOptions": {
+      "beri_kemerdekaan": {
+        "label": "Beri Kemerdekaan",
+        "description": "Menamatkan pengilhakan dan mengembalikan wilayah ini menjadi negara merdeka."
+      },
+      "tugaskan_misionaris": {
+        "label": "Tugaskan Mubaligh",
+        "description": "Menukar agama majoriti wilayah ini supaya sama dengan agama negara anda. Penyelidikan Misi Keagamaan Antarabangsa meningkatkan peluang kejayaan."
+      },
+      "wajibkan_pajak": {
+        "label": "Wajibkan Bayaran Cukai",
+        "description": "Menguatkuasakan cukai dengan tambahan 3% belanjawan wilayah dan peningkatan 3% baki bersih positif wilayah untuk negara anda."
+      },
+      "kirim_bantuan": {
+        "label": "Hantar Bantuan",
+        "description": "Pilih bantuan daripada sektor pengeluaran wilayah. Bantuan mengurangkan ketegangan sehingga 25 mata dan masih boleh dihantar apabila ketegangan 0."
+      },
+      "tanamkan_ideologi": {
+        "label": "Terapkan Ideologi",
+        "description": "Menerapkan ideologi negara anda ke wilayah ini. Penyelidikan Penyebaran Ideologi meningkatkan peluang kejayaan."
+      },
+      "jarah_provinsi": {
+        "label": "Jarah Wilayah",
+        "description": "Lakukan operasi pengekstrakan sumber di {province}. Penjarahan ini akan merampas aset mereka dan mencetuskan ketegangan wilayah."
+      },
+      "intimidasi": {
+        "label": "Intimidasi",
+        "description": "Lakukan operasi intimidasi di {province}. Tindakan ini akan mencetuskan pergolakan dan meningkatkan ketegangan wilayah secara mendadak."
+      }
+    },
+    "liberateLabel": "Bebaskan Negara",
+    "liberateDescription": "Menamatkan pendudukan PBB dan memulihkan kedaulatan negara ini.",
+    "resultPrefix": "Keputusan",
+    "succeeded": "Berjaya",
+    "failed": "Gagal",
+    "succeededLower": "berjaya",
+    "failedLower": "gagal",
+    "actionResultFor": "Keputusan tindakan",
+    "actionResultSummary": "Keputusan {action} untuk {country}.",
+    "actionCompletionMessage": "Tindakan {action} {status}.",
+    "for": "untuk",
+    "successChance": "Peluang kejayaan",
+    "validation": {
+      "missingReligion": "Agama negara pemain belum tersedia.",
+      "religionUpdateUnavailable": "Data agama wilayah tidak dapat dikemas kini.",
+      "missingIdeology": "Ideologi negara pemain belum tersedia.",
+      "ideologyUpdateUnavailable": "Data ideologi wilayah tidak dapat dikemas kini.",
+      "tensionUnavailable": "Data ketegangan wilayah tidak tersedia."
+    },
+    "ideologyResultTitle": "Keputusan Penerapan Ideologi",
+    "ideologyLabel": "Ideologi",
+    "missionaryLabel": "Mubaligh",
+    "ideologyResultFor": "Keputusan penerapan ideologi untuk",
+    "actionFailedProcess": "Tindakan wilayah gagal diproses.",
+    "sameReligion": "Agama Sudah Sama",
+    "sameIdeology": "Ideologi Sudah Sama",
+    "taxEnforced": "Cukai Dikuatkuasakan",
+    "sameReligionTitle": "Agama wilayah sudah sama dengan agama negara anda",
+    "sameIdeologyTitle": "Ideologi wilayah sudah sama dengan ideologi negara anda",
+    "taxEnforcedTitle": "Cukai sudah dikuatkuasakan di wilayah ini",
+    "confirmPrefix": "Sahkan",
+    "targetLabel": "Sasaran",
+    "aidTitle": "Pilih Bantuan",
+    "chooseAidItem": "Pilih barangan bantuan",
+    "production": "Pengeluaran",
+    "chooseAidSector": "Pilih sektor bantuan yang tersedia untuk wilayah ini.",
+    "sendAid": "Hantar Bantuan"
+  },
+  "geopolitics": {
+    "requestHelpTitle": "Pengesahan Minta Bantuan",
+    "requestHelpConfirm": "Minta",
+    "requestHelpPromptPrefix": "Adakah anda ingin meminta bantuan daripada {country}?",
+    "requestHelpPromptSuffix": "Bantuan boleh berupa sokongan ketenteraan, ekonomi, atau kemanusiaan.",
+    "aidRequestInProgressTitle": "Permintaan Bantuan Sedang Diproses",
+    "aidRequestInProgressMessage": "Permintaan bantuan kepada {country} sedang diproses atau bantuannya sedang dalam perjalanan. Tunggu sehingga bantuan tiba sebelum meminta lagi daripada negara ini.",
+    "aidRelationTooLowTitle": "Hubungan Belum Cukup Baik",
+    "aidRelationTooLowMessage": "Hubungan dengan {country} pada masa ini ialah {relation}/100. Hubungan mesti mencapai sekurang-kurangnya 41 untuk meminta bantuan.",
+    "giveTerritoryTitle": "Pengesahan Serahkan Wilayah",
+    "recipient": "Penerima",
+    "noAnnexedTerritories": "Tiada wilayah yang diilhak",
+    "territoryTransferError": "Wilayah tidak dapat diserahkan. Pastikan wilayah masih dikuasai.",
+    "give": "Serahkan",
+    "improveRelationTitle": "Tingkatkan Hubungan Diplomatik",
+    "targetCountry": "Negara Sasaran",
+    "giveAidPrefix": "Berikan bantuan",
+    "to": "kepada",
+    "every10kNeo": "Setiap",
+    "level": "Tahap",
+    "relationLower": "hubungan",
+    "yourNeoBudget": "Belanjawan NEO Anda",
+    "inputAidNominal": "Masukkan Amaun Bantuan (NEO)",
+    "inputAidPlaceholder": "Masukkan amaun NEO (Gandaan 10,000)",
+    "quickPreset": "+{amount}",
+    "max": "Maksimum",
+    "relationCalcTitle": "Pengiraan Peningkatan Hubungan",
+    "current": "Semasa",
+    "afterGiving": "Selepas Pemberian",
+    "insufficientNeoBudget": "Belanjawan NEO anda tidak mencukupi",
+    "available": "Tersedia",
+    "minAidWarning": "Pemberian bantuan minimum ialah 10,000 NEO untuk 1 tahap hubungan.",
+    "maxRelationReached": "Tahap hubungan dengan negara ini telah mencapai nilai maksimum (100).",
+    "improve": "Tingkatkan",
+    "giveGiftTitle": "Beri Hadiah Komoditi",
+    "recipientCountry": "Negara Penerima",
+    "sendCommodityAidPrefix": "Hantar bantuan komoditi ke",
+    "every10kValue": "Setiap nilai setara",
+    "commodityValue": "Nilai Komoditi",
+    "willIncrease": "akan menaikkan",
+    "relationLevel": "Tahap Hubungan",
+    "availableCommodityStock": "Stok Komoditi Tersedia",
+    "unit": "Unit",
+    "unitLower": "unit",
+    "selectCommodityProduct": "Pilih Produk Komoditi",
+    "commodityAmount": "Jumlah Komoditi (Unit)",
+    "insufficientCommodityStock": "Stok komoditi anda tidak mencukupi",
+    "giveGift": "Berikan Hadiah",
+    "giveTroopsTitle": "Beri Bantuan Pasukan Tentera",
+    "ally": "Sekutu",
+    "militaryPower": "Kuasa Ketenteraan",
+    "you": "Anda",
+    "transferAid": "Pindahkan Bantuan",
+    "army": "Tentera Darat",
+    "navy": "Tentera Laut",
+    "airForce": "Tentera Udara",
+    "totalUnitsToSend": "Jumlah unit yang akan dihantar",
+    "processing": "Memproses...",
+    "resetAll": "Tetapkan Semula Semua",
+    "stock": "Stok",
+    "commodityGiftSummary": "Bantuan komoditi untuk {country} meningkatkan hubungan sebanyak 1 tahap bagi setiap nilai komoditi mencapai {threshold}.",
+    "estimatedDiplomaticValue": "Anggaran nilai diplomatik ({quantity} x {unitValue})",
+    "giftBelowThreshold": "Nilai komoditi semasa ({value}) belum mencapai had minimum {threshold} untuk menaikkan hubungan sebanyak 1 tahap.",
+    "globalEffectAllCountries": "Kesan global kepada semua negara:",
+    "relationIncreasePerCountry": "+{levels} tahap hubungan untuk setiap negara",
+    "relationAmountRemainder": "Amaun {amount} NEO memberi +{levels} tahap (baki {remainder} NEO tidak dikira).",
+    "improveRelationSummary": "Memberikan {amount} NEO kepada {country} meningkatkan hubungan +1 tahap.",
+    "transferSuccessToast": "Berjaya memindahkan {units} unit pasukan ke {country}. Hubungan meningkat +{bonus}.",
+    "yourStock": "Stok Anda",
+    "currentAllyForces": "Pasukan Sekutu Semasa",
+    "remainingAllySlots": "Baki kapasiti {infrastructure} sekutu",
+    "slotsRemaining": "{count} slot berbaki",
+    "usedCapacity": "Digunakan",
+    "decreaseUnits": "Kurangkan {count} unit",
+    "increaseUnits": "Tambah {count} unit",
+    "infrastructureFull": "Kapasiti {infrastructure} di {country} sudah penuh. Sekutu perlu membina infrastruktur tambahan untuk menampung unit baharu.",
+    "relationTiers": {
+      "sangat_buruk": "Sangat Buruk",
+      "buruk": "Buruk",
+      "netral": "Neutral",
+      "baik": "Baik",
+      "sangat_baik": "Sangat Baik"
+    }
+  },
+  "military": {
+    "attackInProgressTitle": "Serangan Masih Berlangsung",
+    "attackInProgressPrefix": "Negara anda sedang menjalankan operasi ketenteraan terhadap",
+    "attackInProgressMid": "Anda tidak boleh melancarkan serangan kedua ke negara yang sama sebelum operasi ini selesai.",
+    "attackInProgressSub": "Tunggu sehingga keputusan perang ditentukan dan pilih tindakan untuk menamatkan operasi yang sedang berlangsung.",
+    "attackBlockedTitle": "Serangan Tidak Dapat Dilaksanakan",
+    "selfAttackPrefix": "Sasaran",
+    "selfAttackSuffix": "ialah negara anda sendiri. Negara tidak boleh melancarkan serangan terhadap dirinya sendiri.",
+    "pactAttackPrefix": "Anda tidak boleh menyerang {country} kerana Pakatan Tanpa Pencerobohan masih berkuat kuasa.",
+    "pactAttackMid": "kerana negara tersebut masih terikat",
+    "pactAttackSuffix": "dengan negara anda.",
+    "pactAttackNote": "Putuskan pakatan tanpa pencerobohan terlebih dahulu melalui menu Butiran Negara sebelum melancarkan serangan.",
+    "coupTitle": "Pengesahan Lancarkan Rampasan Kuasa",
+    "coupPromptPrefix": "Lancarkan rampasan kuasa di",
+    "coupPromptSuffix": "Ini ialah operasi rahsia yang berisiko tinggi terhadap kestabilan kerajaan.",
+    "coupConfirm": "Lancarkan",
+    "coupSuccessChance": "Peluang Kejayaan",
+    "coupFactorBase": "Peluang Asas",
+    "coupFactorStability": "Ketidakstabilan Sasaran",
+    "coupFactorIntel": "Perisikan & Penyelidikan",
+    "coupFactorMilitary": "Ketenteraan & Pertahanan",
+    "coupFactorIdeology": "Faktor Ideologi & Diplomasi",
+    "coupRiskWarning": "* Jika rampasan kuasa gagal, hubungan diplomatik akan merosot teruk (-30) dan sasaran akan mengetatkan kaunter-perisikan.",
+    "attackMandateActiveTitle": "Mandat Serangan Sedang Berjalan",
+    "attackMandatePrefix": "Anda telah mengarahkan markas ketenteraan",
+    "thisCountry": "negara ini",
+    "attackMandateSuffix": "untuk melancarkan operasi ketenteraan. Operasi kini sedang aktif berlangsung di lapangan.",
+    "estimatedArrival": "Anggaran masa ketibaan / penyelesaian operasi",
+    "attackMandateNote": "Negara ini tidak boleh menerima mandat serangan baharu sehingga operasi ketenteraan yang sedang berjalan diselesaikan atau ditarik berundur.",
+    "insultTitle": "Pengesahan Hina",
+    "insultPromptPrefix": "Hina orang awam atau pemimpin",
+    "insultPromptSuffix": "Tindakan diplomatik yang memalukan boleh memburukkan hubungan antarabangsa.",
+    "selectCountry": "Pilih Negara",
+    "paymentAmount": "Jumlah Bayaran (NEO)",
+    "targetCity": "Bandar yang Diserang",
+    "noCityData": "Tiada data bandar untuk negara ini",
+    "paymentChanceNote": "Peluang meningkat seiring besarnya bayaran. Minimum berkesan: 20,000 NEO untuk hasil yang bermakna.",
+    "suggest": "Cadangkan",
+    "requestAttackPromptPrefix": "Minta",
+    "requestAttackPromptSuffix": "melancarkan serangan terhadap sasaran pilihan anda. Tetapkan jumlah yang sanggup anda bayar untuk permintaan tersebut.",
+    "requestAttackTitle": "Minta Serangan Ketenteraan",
+    "militaryDiplomacyTarget": "Diplomasi Ketenteraan - Sasaran: {country}",
+    "requestAttackPrompt": "Minta {country} melancarkan serangan terhadap sasaran pilihan anda. Tetapkan jumlah yang sanggup anda bayar untuk permintaan tersebut.",
+    "addOneThousand": "Tambah 1,000",
+    "insufficientPersonnel": "Anggota tersedia {available}, tetapi operasi memerlukan {required} anggota.",
+    "icbmFailureTitle": "Gagal Melancarkan ICBM",
+    "icbmLaunchTitle": "Serangan Peluru Berpandu ICBM Dilancarkan",
+    "icbmCommandCenter": "Pusat Pemerintahan Strategik Nuklear",
+    "icbmFailureMessage": "Serangan tidak dapat dilancarkan. Pastikan data negara penyerang dan sasaran adalah sah serta berbeza.",
+    "icbmLaunchMessage": "Satu unit Peluru Berpandu Balistik Antara Benua (ICBM) berkepala nuklear berjaya dilancarkan menuju ke {country}. Kesemua 210 negara mengenakan penalti hubungan diplomatik sebanyak 5 mata atas penggunaan senjata pemusnah besar-besaran ini."
+  },
+  "building": {
+    "tabs": {
+      "satisfaction": "Kepuasan Rakyat",
+      "doctrine": "Doktrin & Keterbukaan",
+      "electricity": "Statistik Elektrik",
+      "tax": "Cukai",
+      "prices": "Harga Barangan Asas",
+      "economy": "Dasar & Sistem Ekonomi",
+      "subsidy": "Subsidi",
+      "construction": "Pembinaan",
+      "ariaLabel": "Kategori butiran negara"
+    },
+    "countryFallback": "Negara",
+    "subtabs": {
+      "militaryFacilities": "Kemudahan & Ketenteraan",
+      "foodProduction": "Pengeluaran Makanan",
+      "housing": "Kediaman"
+    },
+    "hargaBarang": {
+      "title": "Harga Barangan Asas & Kemampuan Milik Rakyat",
+      "desc": "Pemantauan indeks harga keperluan asas masyarakat di pasaran domestik",
+      "foodSubsidyActive": "Subsidi Makanan Aktif (+5 Mata)",
+      "average": "Purata:",
+      "avgMarketPrice": "Purata Harga Pasaran",
+      "basedOnCommodities": "Berdasarkan {count} komoditi makanan asas",
+      "affordabilityStatus": "Status Kemampuan Milik",
+      "consumerPurchasingPower": "Kuasa beli pengguna masyarakat",
+      "priceSatisfactionIndex": "Indeks Kepuasan Harga",
+      "statusVeryAffordable": "Sangat Mampu Milik",
+      "statusModerate": "Sederhana / Mencukupi",
+      "statusHighInflation": "Inflasi Tinggi",
+      "statusCheap": "Murah",
+      "statusFair": "Berpatutan",
+      "statusExpensive": "Tinggi",
+      "statusLabel": "Status:",
+      "commodities": {
+        "harga_beras": "Beras",
+        "harga_daging_sapi": "Daging Lembu",
+        "harga_ayam": "Daging Ayam",
+        "harga_minyak_goreng": "Minyak Masak",
+        "harga_gula": "Gula Pasir",
+        "harga_telur": "Telur Ayam",
+        "harga_listrik": "Tarif Elektrik",
+        "harga_air": "Tarif Air Bersih"
+      }
+    },
+    "subsidi": {
+      "title": "Dasar Subsidi Kerajaan",
+      "desc": "Jaringan keselamatan sosial, campur tangan harga barangan asas, tenaga, dan bantuan masyarakat",
+      "totalBudgetBurden": "Jumlah Beban Belanjawan Negara:",
+      "activePrograms": "Program Aktif",
+      "open": "Terbuka",
+      "subsidiesActive": "{count} program subsidi aktif melindungi kuasa beli",
+      "dailyBudgetCost": "Beban Tunai Harian",
+      "dailyBudgetExpense": "Perbelanjaan tunai Belanjawan Negara sehari",
+      "publicSatisfactionBonus": "Bonus Kepuasan Rakyat",
+      "positiveImpact": "Kesan positif terhadap kelulusan awam",
+      "searchPlaceholder": "Cari program subsidi...",
+      "all": "Semua",
+      "active": "Aktif",
+      "inactive": "Tidak Aktif",
+      "costAllocation": "Peruntukan Kos:",
+      "perDay": "NEO/hari",
+      "points": "Mata"
+    },
+    "sistemEkonomi": {
+      "title": "Sistem Ekonomi & Spektrum Dasar",
+      "desc": "Keseimbangan campur tangan negara terhadap pasaran bebas dan dasar struktur",
+      "spectrumPosition": "Kedudukan Spektrum:",
+      "categoryCentralized": "Terpusat",
+      "categoryFreeMarket": "Pasaran Bebas",
+      "categoryMixed": "Campuran",
+      "labelCommand": "Perintah",
+      "labelMixed": "Campuran",
+      "labelFreeMarket": "Pasaran Bebas",
+      "economicGrowth": "Pertumbuhan Ekonomi",
+      "inflation": "Inflasi",
+      "workerSatisfaction": "Kepuasan Pekerja",
+      "investorSatisfaction": "Kepuasan Pelabur",
+      "structuralPoliciesTitle": "Dasar Struktur Ekonomi (7 Dasar)",
+      "nationalizationTitle": "Tahap Penguasaan & Nasionalisasi Sektor Strategik",
+      "stateShare": "Negara: {percent}%"
+    },
+    "pajak": {
+      "title": "Struktur Dasar Percukaian Fiskal",
+      "desc": "Kadar hasil perbendaharaan Belanjawan Negara daripada 5 instrumen percukaian domestik",
+      "totalRevenue": "Jumlah Hasil:",
+      "perDaySuffix": "NEO / hari",
+      "avgTaxRate": "Purata Kadar Cukai",
+      "fiscalBurden5Sectors": "Beban fiskal gabungan 5 sektor",
+      "estDailyCash": "Anggaran Tunai Harian",
+      "nationalBudgetIncome": "Pemasukan tunai Belanjawan Negara",
+      "taxSatisfactionIndex": "Indeks Kepuasan Cukai",
+      "rateRangeLimit": "Had julat kadar: {min}% - {max}% (Piawai {base}%)",
+      "estimatedRevenue": "Anggaran Pendapatan:",
+      "taxes": {
+        "income_tax": "Cukai Pendapatan",
+        "corporate_tax": "Cukai Korporat / Syarikat",
+        "vat": "Cukai Nilai Tambah (VAT)",
+        "cigarette_tax": "Cukai Eksais Tembakau & Barangan Mewah",
+        "environment_tax": "Cukai Karbon & Alam Sekitar"
+      }
+    },
+    "doktrin": {
+      "badge": "Doktrin & Keterbukaan Negara",
+      "regimes": {
+        "autarki": {
+          "label": "Negara Terasing Sepenuhnya (Autarki)",
+          "badge": "Autoritarian Autarki",
+          "desc": "Negara memutuskan hubungan dengan dunia luar, mengawal ketat media, agama, demonstrasi, internet, dan perdagangan."
+        },
+        "proteksionis": {
+          "label": "Negara Perlindungan & Terhad",
+          "badge": "Perlindungan Terhad",
+          "desc": "Kerajaan mengehadkan aliran imigresen dan menapis media awam serta mengetatkan permit demonstrasi dan pertubuhan."
+        },
+        "moderat": {
+          "label": "Negara Sederhana & Campuran",
+          "badge": "Sederhana Campuran",
+          "desc": "Mengimbangi antara kebebasan sivil, ketenteraman undang-undang awam, dan keterbukaan ekonomi hubungan antarabangsa."
+        },
+        "terbuka": {
+          "label": "Negara Terbuka & Demokratik",
+          "badge": "Demokratik Terbuka",
+          "desc": "Kebebasan media & beragama terjamin, sempadan terbuka, internet bebas, dan ketelusan kerajaan yang tinggi."
+        },
+        "globalis": {
+          "label": "Negara Globalis & Terbuka Penuh",
+          "badge": "Globalis Bebas Penuh",
+          "desc": "Jaminan penuh kebebasan media, sempadan bebas, internet terbuka mutlak, dan integrasi pasaran global yang menyeluruh."
+        }
+      },
+      "indexTitle": "Indeks Keterbukaan",
+      "categories": {
+        "all": "Semua Penunjuk (9)",
+        "civil": "Kebebasan Sivil & Hak Asasi (4)",
+        "media": "Media & Maklumat (2)",
+        "global": "Sempadan & Geopolitik (3)"
+      },
+      "categoryTags": {
+        "civil": "Sivil & Hak Asasi",
+        "media": "Media & Digital",
+        "global": "Geopolitik & Sempadan"
+      },
+      "regulationStatus": "Status Peraturan",
+      "statusOpenFree": "Terbuka & Bebas",
+      "statusModerate": "Sederhana Seimbang",
+      "statusRestricted": "Dihadkan Peraturan",
+      "indicators": {
+        "speechScore": {
+          "name": "Kebebasan Bersuara & Berekspresi",
+          "desc": "Tahap perlindungan undang-undang terhadap kritikan, kebebasan bersuara, dan pendapat awam",
+          "lowLabel": "Penapisan Ketat (Autoritarian)",
+          "highLabel": "Bebas Penuh (Demokratik)"
+        },
+        "religionScore": {
+          "name": "Toleransi & Kebebasan Beragama",
+          "desc": "Jaminan kebebasan beribadat, kesamarataan hak penganut agama dan kepercayaan minoriti",
+          "lowLabel": "Agama Tunggal Wajib",
+          "highLabel": "Pluralisme & Sekular Terbuka"
+        },
+        "demoScore": {
+          "name": "Hak Berhimpun & Berpersatuan",
+          "desc": "Kebenaran mengadakan perhimpunan aman, penubuhan kesatuan sekerja dan pertubuhan masyarakat",
+          "lowLabel": "Dilarang Sepenuhnya",
+          "highLabel": "Dilindungi Perlembagaan"
+        },
+        "transparencyScore": {
+          "name": "Ketelusan & Akauntabiliti Awam",
+          "desc": "Keterbukaan belanjawan perbelanjaan negara, dokumen dasar awam, dan audit harta pegawai",
+          "lowLabel": "Rahsia Negara Mutlak",
+          "highLabel": "Data Kerajaan Terbuka"
+        },
+        "mediaScore": {
+          "name": "Kebebasan Media & Penyiaran",
+          "desc": "Kebebasan wartawan, stesen televisyen, dan media cetak bebas tanpa penapisan berat sebelah",
+          "lowLabel": "Media Monopoli Negara",
+          "highLabel": "Media Bebas Independen"
+        },
+        "internetScore": {
+          "name": "Keterbukaan Internet & Digital",
+          "desc": "Akses rangkaian internet tanpa sekatan sewenang-wenangnya dan kebebasan platform digital",
+          "lowLabel": "Intranet Tertutup (Tembok Api)",
+          "highLabel": "Internet Neutral & Terbuka"
+        },
+        "borderScore": {
+          "name": "Dasar Imigresen & Sempadan",
+          "desc": "Kemudahan kemasukan warga asing, pelancong antarabangsa, dan kelulusan visa lawatan",
+          "lowLabel": "Sempadan Tertutup Ketat",
+          "highLabel": "Bebas Visa Global"
+        },
+        "tradeScore": {
+          "name": "Keterbukaan Perdagangan Luar Negeri",
+          "desc": "Tarif import rendah, kemudahan eksport produk, serta iklim pelaburan syarikat global",
+          "lowLabel": "Perlindungan Autarki",
+          "highLabel": "Pasaran Bebas Pelbagai Hala"
+        },
+        "diplomacyScore": {
+          "name": "Diplomasi & Kerjasama Antarabangsa",
+          "desc": "Penyertaan aktif dalam organisasi antarabangsa, pakatan keamanan, dan perjanjian global",
+          "lowLabel": "Pemencilan Kendiri",
+          "highLabel": "Integrasi Global Aktif"
+        }
+      }
+    },
+    "hunian": {
+      "badge": "Sektor Kediaman & Infrastruktur Penempatan",
+      "title": "Kediaman Penempatan Negara",
+      "desc": "Pemantauan ketersediaan unit rumah subsidi, bangunan pangsapuri bertingkat, serta kawasan banglo mewah dalam memenuhi keperluan tempat tinggal semua penduduk negara.",
+      "housingCapacity": "Kapasiti Daya Tampung",
+      "people": "Penduduk",
+      "unit": "Unit",
+      "perUnit": "Penduduk/Unit",
+      "surplus": "Lebihan +{count} Penduduk",
+      "deficit": "Defisit {count} Penduduk",
+      "searchPlaceholder": "Cari jenis kediaman...",
+      "all": "Semua Kediaman",
+      "portion": "{percent}% Bahagian",
+      "buildingCount": "Bilangan Bangunan",
+      "capacityPerUnit": "Daya Tampung / Unit",
+      "totalCapacity": "Jumlah Kapasiti",
+      "availabilityStatus": "Status Ketersediaan",
+      "statusActive": "Tersedia Aktif",
+      "statusUnbuilt": "Belum Dibina",
+      "items": {
+        "rumah_subsidi": {
+          "label": "Perumahan Subsidi",
+          "categoryLabel": "Kediaman Mampu Milik",
+          "desc": "Rumah bertanah bersubsidi untuk masyarakat berpendapatan rendah",
+          "detailDesc": "Disediakan oleh kerajaan dengan insentif harga dan subsidi faedah agar semua keluarga memiliki kediaman yang selesa."
+        },
+        "apartemen": {
+          "label": "Pangsapuri Bertingkat",
+          "categoryLabel": "Kediaman Bertingkat",
+          "desc": "Kompleks kediaman bertingkat bersepadu di kawasan bandar padat",
+          "detailDesc": "Pembinaan menara pangsapuri bertingkat bagi memaksimumkan kecekapan tanah bandar dan menampung populasi besar."
+        },
+        "mansion": {
+          "label": "Kediaman & Banglo Mewah",
+          "categoryLabel": "Kediaman Premium",
+          "desc": "Kawasan perumahan eksklusif golongan berpendapatan sederhana ke atas",
+          "detailDesc": "Rumah bertapak luas dengan kelengkapan taman peribadi dan kemudahan eksklusif untuk segmen ekonomi atas."
+        }
+      }
+    },
+    "kelistrikan": {
+      "title": "Statistik Grid Elektrik Negara",
+      "desc": "Keseimbangan kapasiti penjanaan kuasa terhadap beban penggunaan sektor negara",
+      "production": "Pengeluaran:",
+      "load": "Beban:",
+      "totalSupply": "Jumlah Bekalan Penjana",
+      "plantVarietyCount": "Daripada {count} variasi loji janakuasa tenaga",
+      "estimatedConsumption": "Penggunaan Dianggarkan",
+      "viewDetails": "Lihat Butiran",
+      "estimatedConsumptionDescription": "Jumlah beban daripada sektor awam, industri, kediaman, dan ketenteraan",
+      "satisfactionTitle": "Indeks Kepuasan Rakyat (Sektor Elektrik)",
+      "satisfactionDesc": "Ketersediaan bekalan elektrik bagi kemudahan awam, kawasan perumahan, dan barisan industri negara",
+      "activeUnits": "{count} Unit Aktif",
+      "operatingAtCapacity": "Loji janakuasa beroperasi mengikut kapasiti terpasang",
+      "totalNationalLoad": "Jumlah Beban Penggunaan",
+      "servedPopulation": "Populasi yang mendapat perkhidmatan: ~{population} Juta Penduduk",
+      "electricityBalance": "Imbangan Kuasa Elektrik",
+      "surplusCapacity": "Lebihan Kuasa Selamat",
+      "deficitRisk": "Defisit / Risiko Gangguan Bekalan",
+      "surplusNote": "Simpanan kuasa elektrik mencukupi keperluan",
+      "deficitNote": "Keperluan melebihi kapasiti bekalan loji janakuasa",
+      "electricitySatisfaction": "Kepuasan Elektrik",
+      "publicAccessLevel": "Tahap kebolehpercayaan kuasa dan akses awam",
+      "consumptionBreakdown": "Butiran Beban Penggunaan Sektor Negara",
+      "sectorHousing": "Sektor Kediaman / Penempatan",
+      "sectorHousingDesc": "Rumah subsidi, pangsapuri, banglo mewah",
+      "sectorPublic": "Tempat Awam & Perkhidmatan Awam",
+      "sectorPublicDesc": "Sekolah, hospital, pejabat, hiburan",
+      "sectorProduction": "Kilang & Pusat Pengeluaran",
+      "sectorProductionDesc": "Kilang pembuatan, lombong, pemprosesan",
+      "sectorMilitary": "Infrastruktur & Pangkalan Tentera",
+      "sectorMilitaryDesc": "Berek, hangar, pangkalan laut & udara",
+      "detailLoadAnalysis": "Butiran Analisis Beban Penggunaan",
+      "activePowerPlants": "Loji Janakuasa Elektrik Aktif ({count} Kemudahan)",
+      "unitProductionLabel": "{prod} MW / unit",
+      "unitsActiveCount": "{count} Unit Aktif",
+      "fuelShortageWarning": "Kekurangan bahan api"
+    },
+    "spektrumKepuasan": {
+      "title": "Spektrum Kepuasan Rakyat",
+      "desc": "Penunjuk kelulusan umum awam dan kepuasan di semua sektor penting negara",
+      "socialStatus": "Status Sosial:",
+      "statusVeryStable": "Sangat Stabil",
+      "statusStable": "Agak Stabil",
+      "statusCritical": "Kritikal / Pergolakan",
+      "publicApproval": "Kelulusan Umum Rakyat",
+      "publicApprovalDesc": "Agregat sentimen awam terhadap prestasi kepimpinan dan perkhidmatan negara",
+      "stable": "Stabil",
+      "highestSector": "Sektor Tertinggi",
+      "lowestSector": "Perlu Ditingkatkan",
+      "mainSectors": "Sektor Utama",
+      "spectrumLegend": "Spektrum Kepuasan:",
+      "severity": {
+        "critical": "Kritikal",
+        "high": "Tinggi",
+        "medium": "Sederhana"
+      },
+      "alertReasons": {
+        "taxBurden": "Beban kadar cukai terlalu berat bagi rakyat dan perniagaan (skor {score}%).",
+        "foodPrice": "Harga barangan asas tidak mampu milik (skor {score}%).",
+        "foodScore": "Skor pengeluaran makanan menurun (skor {score}%).",
+        "electricityScore": "Kuasa penjanaan tidak menampung beban penggunaan (skor {score}%).",
+        "housingCapacity": "Kapasiti kediaman tidak menampung semua penduduk (skor {score}%).",
+        "publicFacilities": "Kemudahan awam belum memenuhi keperluan penduduk (skor {score}%).",
+        "opennessIndex": "Indeks doktrin dan keterbukaan rendah (skor {score}%).",
+        "economicPolicy": "Dasar ekonomi tidak seimbang mengikut keutamaan rakyat (skor {score}%).",
+        "subsidyAllocation": "Peruntukan subsidi kurang mencukupi untuk perlindungan rakyat (skor {score}%).",
+        "powerProductionVsDemand": "Pengeluaran {production} MW berbanding penggunaan {consumption} MW ({ratio}%, had selamat {threshold}%).",
+        "fuelShortage": "Bahan api loji janakuasa defisit: {materials}",
+        "foodResourceMismatch": "Pengeluaran tidak sepadan dengan tanda sumber daya: {items}",
+        "foodBelowSafetyThreshold": "Makanan di bawah had selamat {threshold}%: {items}",
+        "constructionMaterialShortage": "Kekurangan bahan {materials} untuk pembinaan {building}.",
+        "subsidyBudgetDeficit": "Belanjawan negara defisit ({budget}), jumlah beban subsidi terlalu tinggi ({subsidyCost} M/hari)",
+        "legacy": "Butiran amaran ini berasal daripada data lama dan belum mempunyai teks terjemahan."
+      },
+      "grades": {
+        "veryPoor": "Sangat Buruk",
+        "poor": "Buruk",
+        "neutral": "Neutral",
+        "good": "Baik",
+        "veryGood": "Sangat Baik"
+      },
+      "sectors": {
+        "pajak": {
+          "name": "CUKAI",
+          "desc": "Kemampuan menanggung beban kadar fiskal bagi masyarakat dan penggiat perniagaan"
+        },
+        "harga": {
+          "name": "HARGA BARANGAN ASAS",
+          "desc": "Kestabilan dan kemampuan milik 8 bahan makanan asas keperluan harian"
+        },
+        "pangan": {
+          "name": "PENGELUARAN MAKANAN",
+          "desc": "Kecukupan hasil tuaian pertanian, penternakan, perikanan dan makanan diproses"
+        },
+        "listrik": {
+          "name": "PENGELUARAN ELEKTRIK",
+          "desc": "Kebolehpercayaan kapasiti kuasa penjanaan terhadap beban puncak penggunaan"
+        },
+        "hunian": {
+          "name": "KEDIAMAN PENEMPATAN",
+          "desc": "Ketersediaan rumah subsidi, pangsapuri, dan perumahan bagi semua rakyat"
+        },
+        "layananPublik": {
+          "name": "PERKHIDMATAN AWAM & TEMPAT AWAM",
+          "desc": "Akses kemudahan pendidikan, kesihatan, kemudahan perundangan, dan rekreasi awam"
+        },
+        "keterbukaan": {
+          "name": "DOKTRIN & KETERBUKAAN",
+          "desc": "Kebebasan bersuara, media, toleransi beragama dan ketelusan kerajaan"
+        },
+        "sistem_ekonomi": {
+          "name": "DASAR & SISTEM EKONOMI",
+          "desc": "Keseimbangan peraturan pasaran bebas, perlindungan tenaga kerja, dan pelaburan"
+        },
+        "subsidi": {
+          "name": "PERUNTUKAN & DASAR SUBSIDI",
+          "desc": "Liputan perlindungan sosial, bantuan makanan, tarif tenaga, dan jaringan keselamatan"
+        }
+      }
+    },
+    "produksiPangan": {
+      "badge": "Sektor Makanan Negara Bersepadu",
+      "title": "Kapasiti Pengeluaran Makanan",
+      "desc": "Pemantauan hasil komoditi pertanian, pusat penternakan, perikanan tangkapan dan akuakultur, serta industri pemprosesan bahan makanan negara.",
+      "totalCapacity": "Jumlah Kapasiti Terpasang",
+      "unitFacility": "Unit / Kemudahan",
+      "facilitiesActive": "Kemudahan aktif beroperasi",
+      "allSubsectors": "Semua Subsektor ({count})",
+      "searchPlaceholder": "Cari komoditi makanan...",
+      "activeFacilitiesCount": "{count} Kemudahan Aktif",
+      "totalProductionUnits": "Jumlah {count} unit kemudahan pengeluaran makanan",
+      "statusActive": "Aktif",
+      "statusUnbuilt": "Belum Dibina",
+      "unit": "unit",
+      "unitSuffixes": {
+        "livestock": "ladang ternakan",
+        "field": "ladang",
+        "farm": "kebun",
+        "fleet": "armada",
+        "pond": "kolam",
+        "factory": "kilang"
+      },
+      "subcategories": {
+        "peternakan": {
+          "title": "Penternakan",
+          "desc": "Pusat pembiakan ternakan ruminan dan unggas negara"
+        },
+        "agrikultur": {
+          "title": "Pertanian",
+          "desc": "Ladang komoditi makanan asas, tanaman kontan, dan perladangan"
+        },
+        "perikanan": {
+          "title": "Perikanan",
+          "desc": "Pusat ternakan kolam perikanan laut & air tawar"
+        },
+        "olahan_pangan": {
+          "title": "Makanan Diproses",
+          "desc": "Kilang pemprosesan bahan mentah makanan menjadi bahan asas sedia dimakan"
+        }
+      }
+    },
+    "pembangunanSipilMiliter": {
+      "tabCivil": "Kemudahan Awam",
+      "categoryTitle": "Kategori Sektor",
+      "tabMilitary": "Ketenteraan & Infrastruktur",
+      "searchPlaceholder": "Cari item pembinaan...",
+      "civilianCategories": "Kategori Awam",
+      "activeFleetUnits": "Unit Armada Aktif ({count} Jenis Unit)",
+      "militaryInfraBases": "Infrastruktur Ketenteraan & Pangkalan ({count} Kemudahan)",
+      "basesSuffix": "Pangkalan",
+      "underConstruction": "Dalam pembinaan · siap {date}",
+      "underConstructionDays": "· {days} hari",
+      "inProduction": "Dalam pembuatan · siap {date}",
+      "inProductionCount": "+{count} dalam pembuatan",
+      "inConstructionCount": "+{count} dalam pembinaan",
+      "infantryCapacity": "Pasukan / Kapasiti",
+      "infantryUnitLabel": "Pasukan / Kapasiti",
+      "unit": "unit",
+      "catalog": {
+        "civilCategories": {
+          "kelistrikan_infra": {
+            "title": "Elektrik (Loji Janakuasa)",
+            "description": "Infrastruktur grid penjanaan tenaga elektrik negara"
+          },
+          "mineral_energi": {
+            "title": "Mineral & Tenaga",
+            "description": "Lombong, penggerudian dan pengekstrakan mineral kritikal tenaga"
+          },
+          "manufaktur": {
+            "title": "Pembuatan",
+            "description": "Kilang peleburan besi, semikonduktor, jentera, dan bahan asas"
+          },
+          "peternakan": {
+            "title": "Penternakan",
+            "description": "Pusat pembiakan ternakan ruminan dan unggas negara"
+          },
+          "agrikultur": {
+            "title": "Pertanian",
+            "description": "Ladang makanan, hortikultur, dan komoditi perladangan"
+          },
+          "perikanan": {
+            "title": "Perikanan",
+            "description": "Pusat akuakultur dan tangkapan sumber laut & air tawar"
+          },
+          "olahan_pangan": {
+            "title": "Makanan Diproses",
+            "description": "Kilang pemprosesan bahan mentah makanan menjadi komoditi sedia dimakan"
+          },
+          "infrastruktur": {
+            "title": "Infrastruktur",
+            "description": "Rangkaian pengangkutan awam, logistik darat, laut dan udara (8 Jenis Kemudahan)"
+          },
+          "pendidikan": {
+            "title": "Pendidikan",
+            "description": "Institusi pendidikan berperingkat dan pusat penyelidikan inovasi (10 Jenis Kemudahan)"
+          },
+          "kesehatan": {
+            "title": "Kesihatan",
+            "description": "Pusat perkhidmatan perubatan dan kemudahan diagnostik kesihatan (3 Jenis Kemudahan)"
+          },
+          "penegakan_hukum": {
+            "title": "Penguatkuasaan Undang-undang",
+            "description": "Sistem kehakiman, kepolisan, dan perlindungan undang-undang (5 Jenis Kemudahan)"
+          },
+          "olahraga_hiburan": {
+            "title": "Sukan & Hiburan",
+            "description": "Arena pertandingan, gelanggang rekreasi, dan kemudahan seni budaya (10 Jenis Kemudahan)"
+          },
+          "komersial": {
+            "title": "Komersial",
+            "description": "Pusat perdagangan runcit bersepadu dan perhotelan (3 Jenis Kemudahan)"
+          },
+          "perumahan": {
+            "title": "Perumahan",
+            "description": "Kawasan perumahan, pangsapuri bertingkat, dan kediaman mewah"
+          }
+        },
+        "civilItems": {
+          "pembangkit_listrik_tenaga_nuklir": {
+            "label": "Loji Kuasa Nuklear (PLTN)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_air": {
+            "label": "Loji Kuasa Hidro (PLTA)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_surya": {
+            "label": "Loji Kuasa Suria (PLTS)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_uap": {
+            "label": "Loji Kuasa Stim (PLTU)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_gas": {
+            "label": "Loji Kuasa Gas (PLTG)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_angin": {
+            "label": "Loji Kuasa Angin (PLTB)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_panas_bumi": {
+            "label": "Loji Kuasa Geoterma (PLTP)",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_hidrogen": {
+            "label": "Loji Kuasa Hidrogen",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_gelombang_laut": {
+            "label": "Loji Kuasa Ombak Laut",
+            "unitSuffix": "unit"
+          },
+          "pembangkit_listrik_tenaga_fusi_nuklir": {
+            "label": "Loji Kuasa Pelakuran Nuklear",
+            "unitSuffix": "unit"
+          },
+          "emas": {
+            "label": "Lombong Emas",
+            "unitSuffix": "unit"
+          },
+          "uranium": {
+            "label": "Lombong Uranium",
+            "unitSuffix": "unit"
+          },
+          "batu_bara": {
+            "label": "Lombong Arang Batu",
+            "unitSuffix": "unit"
+          },
+          "minyak_bumi": {
+            "label": "Loji Minyak Mentah",
+            "unitSuffix": "unit"
+          },
+          "gas_alam": {
+            "label": "Loji Gas Asli",
+            "unitSuffix": "unit"
+          },
+          "garam": {
+            "label": "Lombong Garam",
+            "unitSuffix": "unit"
+          },
+          "litium": {
+            "label": "Lombong Litium",
+            "unitSuffix": "unit"
+          },
+          "logam_tanah_jarang": {
+            "label": "Unsur Nadir Bumi",
+            "unitSuffix": "unit"
+          },
+          "bijih_besi": {
+            "label": "Lombong Bijih Besi",
+            "unitSuffix": "unit"
+          },
+          "pabrik_semikonduktor": {
+            "label": "Kilang Semikonduktor",
+            "unitSuffix": "unit"
+          },
+          "pabrik_mesin": {
+            "label": "Kilang Jentera",
+            "unitSuffix": "unit"
+          },
+          "pabrik_besi": {
+            "label": "Kilang Keluli / Besi",
+            "unitSuffix": "unit"
+          },
+          "semen_beton": {
+            "label": "Kilang Simen & Konkrit",
+            "unitSuffix": "unit"
+          },
+          "kayu": {
+            "label": "Industri Perkayuan",
+            "unitSuffix": "unit"
+          },
+          "ayam_unggas": {
+            "label": "Ternakan Ayam & Unggas",
+            "unitSuffix": "unit"
+          },
+          "sapi_perah": {
+            "label": "Ternakan Lembu Tenusu",
+            "unitSuffix": "unit"
+          },
+          "sapi_potong": {
+            "label": "Ternakan Lembu Pedaging",
+            "unitSuffix": "unit"
+          },
+          "domba_kambing": {
+            "label": "Ternakan Biri-biri & Kambing",
+            "unitSuffix": "unit"
+          },
+          "padi": {
+            "label": "Sawah Padi",
+            "unitSuffix": "unit"
+          },
+          "gandum": {
+            "label": "Ladang Gandum",
+            "unitSuffix": "unit"
+          },
+          "jagung": {
+            "label": "Ladang Jagung",
+            "unitSuffix": "unit"
+          },
+          "sayur": {
+            "label": "Kebun Sayuran",
+            "unitSuffix": "unit"
+          },
+          "umbi": {
+            "label": "Kebun Tanaman Ubi",
+            "unitSuffix": "unit"
+          },
+          "kedelai": {
+            "label": "Ladang Kacang Soya",
+            "unitSuffix": "unit"
+          },
+          "kelapa_sawit": {
+            "label": "Ladang Kelapa Sawit",
+            "unitSuffix": "unit"
+          },
+          "kopi": {
+            "label": "Ladang Kopi",
+            "unitSuffix": "unit"
+          },
+          "teh": {
+            "label": "Ladang Teh",
+            "unitSuffix": "unit"
+          },
+          "kakao": {
+            "label": "Ladang Koko",
+            "unitSuffix": "unit"
+          },
+          "tebu": {
+            "label": "Ladang Tebu",
+            "unitSuffix": "unit"
+          },
+          "karet": {
+            "label": "Ladang Getah",
+            "unitSuffix": "unit"
+          },
+          "ikan": {
+            "label": "Perikanan Tangkapan Laut",
+            "unitSuffix": "unit"
+          },
+          "udang": {
+            "label": "Kolam Ternakan Udang",
+            "unitSuffix": "unit"
+          },
+          "mutiara": {
+            "label": "Penternakan Mutiara",
+            "unitSuffix": "unit"
+          },
+          "beras": {
+            "label": "Kilang Pemprosesan Beras",
+            "unitSuffix": "unit"
+          },
+          "gula": {
+            "label": "Kilang Gula",
+            "unitSuffix": "unit"
+          },
+          "roti": {
+            "label": "Kilang Roti",
+            "unitSuffix": "unit"
+          },
+          "mie_instan": {
+            "label": "Kilang Mi Segera",
+            "unitSuffix": "unit"
+          },
+          "minyak_goreng": {
+            "label": "Kilang Minyak Masak",
+            "unitSuffix": "unit"
+          },
+          "susu": {
+            "label": "Kilang Pemprosesan Susu",
+            "unitSuffix": "unit"
+          },
+          "pengolahan_daging": {
+            "label": "Kilang Pemprosesan Daging",
+            "unitSuffix": "unit"
+          },
+          "air_mineral": {
+            "label": "Kilang Air Mineral",
+            "unitSuffix": "unit"
+          },
+          "jalur_sepeda": {
+            "label": "Laluan Basikal",
+            "unitSuffix": "kemudahan"
+          },
+          "jalan_raya": {
+            "label": "Jalan Raya Nasional",
+            "unitSuffix": "kemudahan"
+          },
+          "terminal_bus": {
+            "label": "Terminal Bas",
+            "unitSuffix": "kemudahan"
+          },
+          "stasiun_kereta_api": {
+            "label": "Stesen Kereta Api",
+            "unitSuffix": "kemudahan"
+          },
+          "kereta_bawah_tanah": {
+            "label": "Kereta Api Bawah Tanah (MRT)",
+            "unitSuffix": "kemudahan"
+          },
+          "pelabuhan": {
+            "label": "Pelabuhan Antarabangsa",
+            "unitSuffix": "kemudahan"
+          },
+          "bandara": {
+            "label": "Lapangan Terbang Antarabangsa",
+            "unitSuffix": "kemudahan"
+          },
+          "helipad": {
+            "label": "Helipad Taktikal",
+            "unitSuffix": "kemudahan"
+          },
+          "prasekolah": {
+            "label": "Prasekolah / Tadika",
+            "unitSuffix": "bangunan"
+          },
+          "dasar": {
+            "label": "Sekolah Rendah",
+            "unitSuffix": "bangunan"
+          },
+          "menengah": {
+            "label": "Sekolah Menengah Rendah",
+            "unitSuffix": "bangunan"
+          },
+          "lanjutan": {
+            "label": "Sekolah Menengah Atas",
+            "unitSuffix": "bangunan"
+          },
+          "universitas": {
+            "label": "Universiti",
+            "unitSuffix": "kampus"
+          },
+          "lembaga_pendidikan": {
+            "label": "Institusi Pendidikan Vokasional",
+            "unitSuffix": "bangunan"
+          },
+          "laboratorium": {
+            "label": "Makmal Sains",
+            "unitSuffix": "kemudahan"
+          },
+          "observatorium": {
+            "label": "Balai Cerap Astronomi",
+            "unitSuffix": "kemudahan"
+          },
+          "pusat_penelitian": {
+            "label": "Pusat Penyelidikan Negara",
+            "unitSuffix": "kemudahan"
+          },
+          "pusat_pengembangan": {
+            "label": "Pusat Penyelidikan & Pembangunan",
+            "unitSuffix": "kemudahan"
+          },
+          "rumah_sakit_besar": {
+            "label": "Hospital Besar (Pusat)",
+            "unitSuffix": "bangunan"
+          },
+          "rumah_sakit_kecil": {
+            "label": "Hospital Daerah / Klinik",
+            "unitSuffix": "bangunan"
+          },
+          "pusat_diagnostik": {
+            "label": "Pusat Diagnostik Perubatan",
+            "unitSuffix": "kemudahan"
+          },
+          "pusat_bantuan_hukum": {
+            "label": "Pusat Bantuan Guaman",
+            "unitSuffix": "pejabat"
+          },
+          "pengadilan": {
+            "label": "Bangunan Mahkamah",
+            "unitSuffix": "pejabat"
+          },
+          "kejaksaan": {
+            "label": "Bangunan Pendakwaan",
+            "unitSuffix": "pejabat"
+          },
+          "pos_polisi": {
+            "label": "Pondok & Balai Polis",
+            "unitSuffix": "pos"
+          },
+          "akademi_polisi": {
+            "label": "Akademi Kepolisan",
+            "unitSuffix": "kampus"
+          },
+          "kolam_renang": {
+            "label": "Kolam Renang Akuatik",
+            "unitSuffix": "kompleks"
+          },
+          "sirkuit_balap": {
+            "label": "Litar Lumba Antarabangsa",
+            "unitSuffix": "litar"
+          },
+          "stadion": {
+            "label": "Stadium Sukan",
+            "unitSuffix": "stadium"
+          },
+          "stadion_internasional": {
+            "label": "Stadium Antarabangsa",
+            "unitSuffix": "stadium"
+          },
+          "gym": {
+            "label": "Pusat Kecergasan / Gimnasium",
+            "unitSuffix": "pusat"
+          },
+          "golf": {
+            "label": "Padang Golf Eksklusif",
+            "unitSuffix": "padang"
+          },
+          "esports": {
+            "label": "Arena Esukan",
+            "unitSuffix": "arena"
+          },
+          "gokart": {
+            "label": "Litar Gokart",
+            "unitSuffix": "arena"
+          },
+          "bioskop": {
+            "label": "Pawagam Moden",
+            "unitSuffix": "bangunan"
+          },
+          "teater": {
+            "label": "Bangunan Teater & Seni",
+            "unitSuffix": "bangunan"
+          },
+          "mall": {
+            "label": "Pusat Beli-belah",
+            "unitSuffix": "pusat beli-belah"
+          },
+          "hotel": {
+            "label": "Hotel & Resort Komersial",
+            "unitSuffix": "hotel"
+          },
+          "pusat_grosir_tekstil": {
+            "label": "Pusat Borong Tekstil",
+            "unitSuffix": "kompleks"
+          },
+          "rumah_subsidi": {
+            "label": "Perumahan Subsidi",
+            "unitSuffix": "unit",
+            "defaultUnit": "Kapasiti 5 penduduk/unit"
+          },
+          "apartemen": {
+            "label": "Pangsapuri Bertingkat",
+            "unitSuffix": "bangunan",
+            "defaultUnit": "Kapasiti 6,000 penduduk/menara"
+          },
+          "mansion": {
+            "label": "Kawasan Banglo Mewah",
+            "unitSuffix": "unit",
+            "defaultUnit": "Kapasiti 10 penduduk/banglo"
+          }
+        },
+        "militaryUnits": {
+          "barak": {
+            "label": "Pasukan Infantri",
+            "unitLabel": "Pasukan / Kapasiti"
+          },
+          "tank_tempur_utama": {
+            "label": "Kereta Kebal Tempur Utama",
+            "unitLabel": "unit"
+          },
+          "apc_ifv": {
+            "label": "Kenderaan Pengangkut Anggota Berperisai dan Kenderaan Tempur Infantri",
+            "unitLabel": "unit"
+          },
+          "artileri_berat": {
+            "label": "Artileri Berat",
+            "unitLabel": "unit"
+          },
+          "sistem_peluncur_roket": {
+            "label": "Sistem Pelancar Roket",
+            "unitLabel": "unit"
+          },
+          "pertahanan_udara_mobile": {
+            "label": "Pertahanan Udara Mudah Alih",
+            "unitLabel": "unit"
+          },
+          "kendaraan_taktis": {
+            "label": "Kenderaan Taktikal",
+            "unitLabel": "unit"
+          },
+          "kapal_induk": {
+            "label": "Kapal Pengangkut Pesawat",
+            "unitLabel": "unit"
+          },
+          "kapal_induk_nuklir": {
+            "label": "Kapal Pengangkut Pesawat Nuklear",
+            "unitLabel": "unit"
+          },
+          "kapal_destroyer": {
+            "label": "Kapal Pemusnah",
+            "unitLabel": "unit"
+          },
+          "kapal_korvet": {
+            "label": "Kapal Korvet",
+            "unitLabel": "unit"
+          },
+          "kapal_selam_nuklir": {
+            "label": "Kapal Selam Nuklear",
+            "unitLabel": "unit"
+          },
+          "kapal_selam_regular": {
+            "label": "Kapal Selam Konvensional",
+            "unitLabel": "unit"
+          },
+          "kapal_ranjau": {
+            "label": "Kapal Penyapu Periuk Api",
+            "unitLabel": "unit"
+          },
+          "kapal_logistik": {
+            "label": "Kapal Logistik",
+            "unitLabel": "unit"
+          },
+          "jet_tempur_siluman": {
+            "label": "Jet Pejuang Halimunan",
+            "unitLabel": "unit"
+          },
+          "jet_tempur_interceptor": {
+            "label": "Jet Pejuang Pemintas",
+            "unitLabel": "unit"
+          },
+          "pesawat_pengebom": {
+            "label": "Pesawat Pengebom",
+            "unitLabel": "unit"
+          },
+          "helikopter_serang": {
+            "label": "Helikopter Penyerang",
+            "unitLabel": "unit"
+          },
+          "pesawat_pengintai": {
+            "label": "Pesawat Peninjau",
+            "unitLabel": "unit"
+          },
+          "drone_intai_uav": {
+            "label": "Dron Peninjau",
+            "unitLabel": "unit"
+          },
+          "drone_kamikaze": {
+            "label": "Dron Kamikaze",
+            "unitLabel": "unit"
+          },
+          "pesawat_angkut": {
+            "label": "Pesawat Pengangkut",
+            "unitLabel": "unit"
+          }
+        },
+        "militaryInfrastructures": {
+          "barak": {
+            "label": "Berek Tentera",
+            "supportedUnitsLabel": "Pasukan Infantri"
+          },
+          "gudang_senjata": {
+            "label": "Gudang Senjata",
+            "supportedUnitsLabel": "Unit Persenjataan"
+          },
+          "hangar_tank": {
+            "label": "Hangar Kereta Kebal",
+            "supportedUnitsLabel": "Unit Kenderaan Tempur Berperisai"
+          },
+          "pangkalan_udara": {
+            "label": "Pangkalan Udara",
+            "supportedUnitsLabel": "Unit Armada Udara"
+          },
+          "pangkalan_laut": {
+            "label": "Pangkalan Laut",
+            "supportedUnitsLabel": "Unit Kapal Perang"
+          }
+        }
+      }
+    }
+  }
+}

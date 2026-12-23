@@ -1,0 +1,156 @@
+{
+  "title": "Kontrolle der Grundbedarfspreise",
+  "monthUnit": "Monat",
+  "tabs": {
+    "essentials": "Bedarfspreise",
+    "subsidyPolicy": "Subventionspolitik"
+  },
+  "subsidy": {
+    "title": "Subventionszuweisung & -politik",
+    "infoButton": "Informationen zur Subventionszuweisung und -politik",
+    "confirm": "Bestätigen",
+    "categories": {
+      "all": "Alle Sektoren"
+    },
+    "summary": {
+      "totalBudget": "Gesamte Subventionsbelastung des Haushalts",
+      "activeSectors": "Aktive Sektoren / Gesamt",
+      "sectorCount": "{active} von {total} Sektoren",
+      "approvalSupport": "Unterstützung der Volkszufriedenheit",
+      "approvalValue": "+{percent}% Zustimmungsrate",
+      "populationImpact": "Netto-Bevölkerungsauswirkung",
+      "saved": "Subventionszuweisung erfolgreich aktualisiert!"
+    },
+    "sidebarLabel": "Kategorien der Subventionspolitik",
+    "viewDetails": "Richtliniendetails anzeigen",
+    "viewItemDetails": "Subventionsdetails für {item} anzeigen",
+    "enableItem": "Subvention {item} aktivieren",
+    "disableItem": "Subvention {item} deaktivieren",
+    "changes": {
+      "reinstated": "{name}: Subvention wiederhergestellt/aktiviert",
+      "revoked": "{name}: Subvention gestrichen"
+    },
+    "info": {
+      "title": "Informationen zur Subventionszuweisung & -politik",
+      "description": "Wählen Sie Subventionsprogramme für verschiedene Sektoren aus und prüfen Sie deren monatliche Kosten, bevor Sie die Zuweisung ändern. Subventionen belasten den Staatshaushalt und können die Volkszufriedenheit sowie das Bevölkerungswachstum beeinflussen.",
+      "satisfaction": "Volkszufriedenheitsindex (Subventionen)"
+    },
+    "confirmation": {
+      "title": "Subventionspolitik bestätigen",
+      "description": "Änderungen an der Subventionszuweisung werden angewendet. Fortfahren?",
+      "back": "Zurück",
+      "confirm": "Ja, bestätigen"
+    }
+  },
+  "infoButton": "Informationen zur Preiskontrolle von Grundbedarfsgütern",
+  "confirm": "Bestätigen",
+  "loading": "Länderpreisdaten werden geladen...",
+  "noData": "Für dieses Land sind noch keine Preisdaten verfügbar.",
+  "currentValue": "Aktueller Wert",
+  "populationImpact": "Bevölkerungsauswirkung",
+  "subsidyActive": "Grundbedarfssubvention: aktiv",
+  "errors": {
+    "loadFailed": "Preisdaten konnten nicht aus der Datenbank geladen werden."
+  },
+  "commodities": {
+    "rice": "Reis",
+    "beef": "Rindfleisch",
+    "chicken": "Hähnchen",
+    "cookingOil": "Speiseöl",
+    "sugar": "Zucker",
+    "eggs": "Eier",
+    "electricity": "Strom",
+    "water": "Wasser"
+  },
+  "info": {
+    "title": "Informationen zur Preiskontrolle von Grundbedarfsgütern",
+    "description": "Legen Sie die nationalen Preise für jedes Grundbedarfsgut fest. Die Preise beeinflussen die Volkszufriedenheit und die Bevölkerungsentwicklung.",
+    "satisfaction": "Volkszufriedenheitsindex (Grundbedarf)",
+    "populationImpact": "Bevölkerungsauswirkung der Grundbedarfspreise: {percent}% / Monat"
+  },
+  "confirmation": {
+    "title": "Preispolitik bestätigen",
+    "changesApply": "Änderungen an den Preisen für Grundbedarfsgüter werden angewendet. Fortfahren?",
+    "noChanges": "Noch keine Preisänderungen. Bestätigen Sie, um zum Dialogforum zurückzukehren.",
+    "back": "Zurück",
+    "yes": "Ja, bestätigen"
+  },
+  "subsidyDetail": {
+    "title": "Details zur Subventionspolitik",
+    "sectorBadge": "SEKTOR {category}",
+    "policyDescription": "Richtlinienbeschreibung",
+    "budgetCost": "Haushaltsbelastung",
+    "approvalBonus": "Zufriedenheitsbonus",
+    "approvalUnit": "Zustimmung",
+    "inflationReduction": "Inflationssenkung",
+    "inflationUnit": "Inflation",
+    "revocationRisk": "Streichungsrisiko",
+    "currentAllocationStatus": "Aktueller Zuweisungsstatus",
+    "statusActive": "Subvention aktiv",
+    "statusInactive": "Inaktiv",
+    "revokeSubsidy": "Subvention streichen",
+    "activateSubsidy": "Subvention aktivieren",
+    "revocationRiskLevels": {
+      "low": "Niedrig",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "critical": "Kritisch"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Hält die Kraftstoffpreise für öffentliche Flottenfahrzeuge, Logistikverteilung und die Bevölkerung erschwinglich."
+      },
+      "sub_listrik": {
+        "description": "Stromtarifhilfe speziell für Haushalte mit niedrigem Einkommen und öffentliche Versorgungseinrichtungen."
+      },
+      "sub_lpg": {
+        "description": "Gewährleistet die Verfügbarkeit subventionierter Gasflaschen zum Kochen für bedürftige Familien und Kleinstunternehmen."
+      },
+      "sub_pdam": {
+        "description": "Subventionierte Trinkwassertarife für dicht besiedelte Wohngebiete und von Wasserknappheit bedrohte Regionen."
+      },
+      "sub_pupuk": {
+        "description": "Zuweisung subventionierter Düngemittel und Saatgüter zur Senkung der landwirtschaftlichen Produktionskosten und Sicherung der nationalen Nahrungsmittelversorgung."
+      },
+      "sub_sembako": {
+        "description": "Marktintervention bei der Versorgung mit Weizen, Reis, Speiseöl und Zucker im Falle von Inflationsspitzen."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Kostenlose monatliche Verteilung von Grundnahrungsmittelpaketen an sozialleistungsberechtigte Familien."
+      },
+      "sub_pendidikan": {
+        "description": "Befreiung von staatlichen Schulgebühren und Vollstipendien für bedürftige, leistungsstarke Schüler und Studierende."
+      },
+      "sub_bpjs": {
+        "description": "Übernahme kostenloser Beiträge zur öffentlichen Krankenversicherung für bedürftige Bürger und Beschäftigte im informellen Sektor."
+      },
+      "sub_vaksin": {
+        "description": "Kostenlose Grundimmunisierungsprogramme für Kinder und öffentliche Impfungen in allen regionalen Kliniken und Krankenhäusern."
+      },
+      "sub_transport_publik": {
+        "description": "Tarifermäßigungen für Pendler im öffentlichen Bahnverkehr und bei Stadtbusflotten zur Senkung von Emissionen und Ausgaben der Bürger."
+      },
+      "sub_perumahan": {
+        "description": "Niedrigzinsförderung und Anreize für sozialen Wohnraum für Familien mit niedrigem Einkommen."
+      },
+      "sub_ev": {
+        "description": "Preisnachlässe und Steueranreize zur Förderung umweltfreundlicher Kraftfahrzeuge mit alternativen Antrieben."
+      },
+      "sub_kur": {
+        "description": "Zinsgünstige Förderung für Betriebsmittelkredite von Kleinunternehmen, Einzelhändlern und lokalem Unternehmertum."
+      },
+      "sub_pajak_umkm": {
+        "description": "Befreiung von der Einkommensteuerpflicht für neu entstehende Kleinstunternehmen."
+      },
+      "sub_blt": {
+        "description": "Direkte Geldtransfers an die einkommensschwächsten Bevölkerungsgruppen zur Sicherung der Kaufkraft."
+      },
+      "sub_pensiun": {
+        "description": "Monatliche Rentenunterstützung und soziale Absicherung für Senioren sowie Kriegsveteranen."
+      },
+      "sub_bencana": {
+        "description": "Notfallfonds für den Wiederaufbau öffentlicher Infrastruktur und soziale Sicherheitsnetze bei Krisen oder Katastrophen."
+      }
+    }
+  }
+}

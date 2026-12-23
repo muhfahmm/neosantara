@@ -1,0 +1,289 @@
+{
+  "common": {
+    "close": "Tutup",
+    "cancel": "Batal",
+    "understand": "Faham"
+  },
+  "menu": {
+    "title": "Keanggotaan Blok Antarabangsa",
+    "infoTitle": "Pertubuhan Antarabangsa",
+    "infoDescription": "Terokai pertubuhan PBB, badan khusus, dan pertubuhan serantau. Buka setiap pertubuhan untuk melihat keanggotaan, maklumat, serta peluang kerjasama yang tersedia bagi negara anda."
+  },
+  "tabs": {
+    "un": "Pertubuhan PBB & Badan Khusus",
+    "regional": "Pertubuhan Serantau & Blok Ekonomi"
+  },
+  "cards": {
+    "viewMembership": "Lihat keanggotaan {organization}",
+    "information": "Maklumat {organization}"
+  },
+  "organizationNames": {
+    "default": "Pertubuhan Antarabangsa",
+    "interpol": "Interpol",
+    "who": "Pertubuhan Kesihatan Sedunia",
+    "unesco": "Pertubuhan Pendidikan, Sains dan Kebudayaan Pertubuhan Bangsa-Bangsa Bersatu",
+    "wto": "Pertubuhan Perdagangan Dunia",
+    "ilo": "Pertubuhan Buruh Antarabangsa",
+    "fao": "Pertubuhan Makanan dan Pertanian Pertubuhan Bangsa-Bangsa Bersatu",
+    "imo": "Pertubuhan Maritim Antarabangsa",
+    "itu": "Kesatuan Telekomunikasi Antarabangsa",
+    "wmo": "Pertubuhan Meteorologi Sedunia",
+    "asean": "Persatuan Negara-Negara Asia Tenggara",
+    "eu": "Kesatuan Eropah",
+    "arabLeague": "Liga Arab",
+    "africanUnion": "Kesatuan Afrika",
+    "oic": "Pertubuhan Kerjasama Islam",
+    "brics": "Forum Kerjasama Brazil, Rusia, India, China dan Afrika Selatan",
+    "nato": "Pertubuhan Perjanjian Atlantik Utara",
+    "opec": "Pertubuhan Negara-Negara Pengeksport Petroleum",
+    "g20": "Kumpulan Dua Puluh",
+    "apec": "Kerjasama Ekonomi Asia-Pasifik",
+    "sco": "Pertubuhan Kerjasama Shanghai",
+    "oas": "Pertubuhan Negara-Negara Amerika",
+    "gcc": "Majlis Kerjasama Teluk",
+    "mercosur": "Pasaran Bersama Selatan",
+    "commonwealth": "Komanwel Bangsa-Bangsa",
+    "g7": "Kumpulan Tujuh",
+    "quad": "Dialog Keselamatan Kuadrilateral",
+    "oecd": "Pertubuhan Kerjasama dan Pembangunan Ekonomi"
+  },
+  "organizationInfo": {
+    "default": {
+      "description": "Forum kerjasama antarabangsa bagi negara-negara anggota.",
+      "focus": "Dialog dan penyelarasan dasar antara anggota."
+    },
+    "interpol": {
+      "description": "Pertubuhan yang membantu pasukan polis negara anggota bekerjasama menangani jenayah rentas sempadan.",
+      "focus": "Pertukaran maklumat kepolisan, penyelarasan bantuan antarabangsa, dan penguatkuasaan jenayah rentas sempadan."
+    },
+    "who": {
+      "description": "Badan PBB yang menerajui dan menyelaras kerjasama antarabangsa dalam bidang kesihatan.",
+      "focus": "Kesihatan awam, pengendalian wabak, dan penyusunan garis panduan kesihatan global."
+    },
+    "unesco": {
+      "description": "Badan PBB yang menggalakkan kerjasama antara negara dalam bidang pendidikan, sains, dan kebudayaan.",
+      "focus": "Pendidikan, pemuliharaan warisan, sains, dan kebebasan bersuara."
+    },
+    "wto": {
+      "description": "Pertubuhan yang menyediakan rangka kerja peraturan perdagangan antarabangsa dan forum penyelesaian pertikaian dagangan.",
+      "focus": "Peraturan perdagangan, rundingan, dan penyelesaian pertikaian antara anggota."
+    },
+    "ilo": {
+      "description": "Badan PBB yang memajukan hak pekerja dan piawaian pekerjaan yang wajar.",
+      "focus": "Piawaian kerja, perlindungan pekerja, serta dialog antara kerajaan, majikan, dan pekerja."
+    },
+    "fao": {
+      "description": "Badan PBB yang mengetuai usaha antarabangsa untuk membasmi kebuluran dan meningkatkan keterjaminan makanan.",
+      "focus": "Pertanian, makanan, pemakanan, dan pengurusan sumber asli yang mampan."
+    },
+    "imo": {
+      "description": "Badan PBB yang membangunkan peraturan keselamatan dan perlindungan alam sekitar bagi perkapalan antarabangsa.",
+      "focus": "Keselamatan kapal, keselamatan maritim, dan pencegahan pencemaran laut."
+    },
+    "itu": {
+      "description": "Badan PBB yang menyelaras penggunaan spektrum radio, orbit satelit, dan piawaian telekomunikasi.",
+      "focus": "Ketersambungan global dan pembangunan teknologi maklumat dan komunikasi."
+    },
+    "wmo": {
+      "description": "Badan PBB yang memudahkan kerjasama global dalam pencerapan cuaca, iklim, dan air.",
+      "focus": "Data meteorologi, amaran awal, iklim, dan hidrologi."
+    },
+    "asean": {
+      "description": "Pertubuhan serantau untuk menggalakkan kerjasama dan integrasi antara negara-negara Asia Tenggara.",
+      "focus": "Kerjasama politik-keselamatan, ekonomi, dan sosiobudaya serantau.",
+      "requirement": "Negara mesti terletak di rantau Asia Tenggara."
+    },
+    "eu": {
+      "description": "Kesatuan politik dan ekonomi negara-negara Eropah dengan institusi serta dasar bersama dalam pelbagai bidang.",
+      "focus": "Pasaran bersama, dasar rentas negara, dan kerjasama serantau.",
+      "requirement": "Negara mesti terletak di rantau Eropah."
+    },
+    "arabLeague": {
+      "description": "Pertubuhan serantau yang menggalakkan penyelarasan dan hubungan antara negara anggota Arab.",
+      "focus": "Perundingan dan kerjasama politik, ekonomi, budaya, serta sosial.",
+      "requirement": "Negara mesti terletak di rantau Timur Tengah atau Afrika Utara."
+    },
+    "africanUnion": {
+      "description": "Pertubuhan benua yang menggalakkan perpaduan, keamanan, dan pembangunan di Afrika.",
+      "focus": "Integrasi Afrika, penyelesaian konflik, dan pembangunan mampan.",
+      "requirement": "Negara mesti terletak di benua Afrika."
+    },
+    "oic": {
+      "description": "Pertubuhan antara kerajaan yang memperkukuh kerjasama dan solidariti dalam kalangan negara anggotanya.",
+      "focus": "Perundingan politik, pembangunan, bantuan kemanusiaan, dan isu dunia Islam.",
+      "requirement": "Agama utama negara mestilah Islam."
+    },
+    "brics": {
+      "description": "Forum kerjasama negara-negara BRICS untuk memperkukuh dialog dan penyelarasan dalam pelbagai isu global.",
+      "focus": "Kerjasama ekonomi, pembangunan, dan penyelarasan dalam tadbir urus global.",
+      "requirement": "Skor hubungan dengan China dan Rusia kedua-duanya mestilah melebihi 50."
+    },
+    "nato": {
+      "description": "Pakatan pertahanan kolektif negara-negara anggota di rantau Atlantik Utara dan Eropah.",
+      "focus": "Perundingan keselamatan dan pertahanan kolektif berdasarkan perjanjian pakatan.",
+      "requirement": "Negara mesti terletak di Amerika Utara atau Eropah."
+    },
+    "opec": {
+      "description": "Pertubuhan negara pengeksport petroleum yang menyelaras dasar perminyakan para anggotanya.",
+      "focus": "Penyelarasan dasar minyak dan kestabilan pasaran tenaga.",
+      "requirement": "Negara mesti mempunyai pengeluaran petroleum."
+    },
+    "g20": {
+      "description": "Forum kerjasama ekonomi antarabangsa bagi ekonomi utama, Kesatuan Eropah, dan Kesatuan Afrika.",
+      "focus": "Penyelarasan ekonomi global, kestabilan kewangan, dan pembangunan.",
+      "requirement": "Negara mesti tergolong dalam 20 teratas mengikut KDNK dunia."
+    }
+  },
+  "info": {
+    "title": "Maklumat Pertubuhan",
+    "about": "Tentang pertubuhan",
+    "focus": "Fokus kerja",
+    "membershipBenefit": "Kesan Keanggotaan / Bonus:",
+    "researchBonus": "Penyelidikan Kerjasama Pertubuhan Antarabangsa: +{percent}% terhadap manfaat",
+    "benefitInactive": "Manfaat aktif selepas negara menjadi anggota."
+  },
+  "benefits": {
+    "interpol": "Kadar jenayah {value}%",
+    "who": "Risiko epidemik dan pandemik {value}%",
+    "unesco": "Kelajuan penyelidikan sains {value}%",
+    "wto": "Harga jualan {sell}%, harga belian {buy}%",
+    "ilo": "Pengeluaran pembuatan {value}%",
+    "fao": "Pengeluaran makanan {value}%",
+    "imo": "Hasil perikanan {value}%",
+    "itu": "Kelajuan penyelidikan {value}%",
+    "wmo": "Risiko bencana alam {value}%",
+    "asean": "Kelajuan pembangunan {value}%",
+    "eu": "Kutipan cukai {value}%",
+    "arabLeague": "Pengaruh diplomasi +{value} Undi PBB",
+    "africanUnion": "Kelajuan pembangunan {value}%",
+    "oic": "Pengeluaran makanan {value}%",
+    "brics": "Hasil pendapatan negara {value}%",
+    "nato": "Kekuatan ketenteraan {value}%",
+    "opec": "Harga minyak {value}%",
+    "g20": "Hasil pendapatan negara {value}%"
+  },
+  "eligibility": {
+    "title": "Syarat Keanggotaan",
+    "loading": "Memuatkan data negara untuk mengesahkan syarat...",
+    "error": "Data pengesahan syarat tidak dapat dimuatkan. Cuba lagi nanti.",
+    "requirements": {
+      "geography": {
+        "asean": "Hanya negara di rantau Asia Tenggara boleh menyertai.",
+        "eu": "Hanya negara di rantau Eropah boleh menyertai.",
+        "nato": "Hanya negara di Amerika Utara atau Eropah boleh menyertai.",
+        "arabLeague": "Hanya negara di Timur Tengah atau Afrika Utara boleh menyertai.",
+        "africanUnion": "Hanya negara di Benua Afrika boleh menyertai."
+      },
+      "oil-production": {
+        "opec": "Negara mesti mempunyai pengeluaran petroleum."
+      },
+      "diplomacy": {
+        "brics": "Skor hubungan dengan China dan Rusia kedua-duanya mestilah melebihi 50."
+      },
+      "gdp-ranking": {
+        "g20": "Negara mesti berada dalam 20 teratas KDNK dunia."
+      },
+      "religion": {
+        "oic": "Negara mesti mempunyai Islam sebagai agama utama."
+      }
+    },
+    "reasons": {
+      "geography": {
+        "asean": {
+          "eligible": "Negara anda ({country}) terletak di Asia Tenggara.",
+          "ineligible": "Negara anda ({country}) tidak terletak di Asia Tenggara.",
+          "unknown": "Kod ISO negara tidak tersedia; rantau belum dapat disahkan."
+        },
+        "eu": {
+          "eligible": "Negara anda ({country}) terletak di Eropah.",
+          "ineligible": "Negara anda ({country}) tidak terletak di Eropah.",
+          "unknown": "Data benua negara ini belum tersedia."
+        },
+        "nato": {
+          "eligible": "Negara anda ({country}) terletak di Amerika Utara atau Eropah.",
+          "ineligible": "Negara anda ({country}) tidak terletak di Amerika Utara atau Eropah.",
+          "unknown": "Data benua negara ini belum tersedia."
+        },
+        "arabLeague": {
+          "eligible": "Negara anda ({country}) terletak di Timur Tengah atau Afrika Utara.",
+          "ineligible": "Negara anda ({country}) tidak terletak di Timur Tengah atau Afrika Utara.",
+          "unknown": "Kod ISO negara tidak tersedia; rantau belum dapat disahkan."
+        },
+        "africanUnion": {
+          "eligible": "Negara anda ({country}) terletak di Benua Afrika.",
+          "ineligible": "Negara anda ({country}) tidak terletak di Benua Afrika.",
+          "unknown": "Data benua negara ini belum tersedia."
+        }
+      },
+      "oil": {
+        "eligible": "Negara anda ({country}) mempunyai pengeluaran petroleum sebanyak {value}.",
+        "ineligible": "Negara anda ({country}) tidak mempunyai pengeluaran petroleum (nilai pengeluaran: {value}).",
+        "unknown": "Data pengeluaran petroleum negara ini belum tersedia."
+      },
+      "diplomacy": {
+        "eligible": "Skor hubungan dengan China ({china}) dan Rusia ({russia}) memenuhi syarat.",
+        "ineligible": "Skor hubungan dengan China ({china}) dan Rusia ({russia}) mestilah melebihi 50.",
+        "unknown": "Data hubungan diplomatik belum tersedia; kelayakan belum dapat dipastikan.",
+        "loading": "Mengambil skor hubungan diplomatik.",
+        "details": "Hubungan dengan China: {china}; Rusia: {russia}."
+      },
+      "gdp": {
+        "eligible": "Negara anda ({country}) berada dalam 20 teratas KDNK Bersih dunia.",
+        "ineligible": "Negara anda ({country}) berada di kedudukan {rank}; syaratnya ialah kedudukan 1–20.",
+        "unknown": "Kedudukan KDNK negara belum dapat dikira daripada data seluruh negara.",
+        "details": "Kedudukan KDNK Bersih: {rank} daripada {total} negara."
+      },
+      "religion": {
+        "eligible": "Agama utama negara anda ({country}) ialah Islam.",
+        "ineligible": "Agama utama negara anda ({country}) ialah {religion}, bukan Islam.",
+        "unknown": "Data agama utama negara ini belum tersedia."
+      },
+      "default": "Status syarat keanggotaan belum dapat disahkan."
+    }
+  },
+  "members": {
+    "benefitTitle": "Kesan / Keuntungan Keanggotaan",
+    "alreadyMember": "Sudah Menjadi Anggota",
+    "activeMember": "Anggota Aktif",
+    "reviewing": "Semakan ({days} Hari)",
+    "requirementsUnmet": "Syarat keanggotaan belum dipenuhi atau belum dapat disahkan.",
+    "apply": "Hantar Permohonan",
+    "listTitle": "Senarai Negara Anggota ({count} Negara)",
+    "loading": "Memuatkan data anggota...",
+    "empty": "Belum ada data anggota ditemui bagi pertubuhan ini.",
+    "you": "ANDA",
+    "permanent": "Anggota Tetap",
+    "regular": "Anggota"
+  },
+  "application": {
+    "defaultCountry": "Indonesia",
+    "title": "Permohonan Keanggotaan",
+    "pendingTitle": "Permohonan Sedang Disemak (30 Hari)",
+    "pendingDescription": "Permohonan keanggotaan negara {country} sedang diproses oleh Majlis Anggota {organization}.",
+    "reviewPeriod": "Tempoh Semakan",
+    "daysRemaining": "{days} Hari Lagi",
+    "approvalChance": "Peluang Kelulusan",
+    "acceptedTitle": "Permohonan Diterima!",
+    "acceptedDescription": "Tahniah! Permohonan keanggotaan negara {country} di {organization} telah diluluskan secara rasmi (Peluang Kelulusan: {rate}%). Semua bonus keanggotaan kini telah aktif.",
+    "rejectedTitle": "Permohonan Ditolak",
+    "rejectedDescription": "Permohonan keanggotaan negara {country} sebelum ini telah ditolak oleh majlis anggota. Anda boleh cuba mengemukakan permohonan semula.",
+    "summaryTitle": "Ringkasan Pengemukaan Permohonan",
+    "applicantCountry": "Negara Pemohon:",
+    "targetOrganization": "Pertubuhan Sasaran:",
+    "processingTime": "Masa Pemprosesan:",
+    "simulationDays": "{days} Hari Simulasi",
+    "estimatedAcceptance": "Anggaran Penerimaan:",
+    "highChance": "Tinggi (65%–90%)",
+    "fee": "Yuran Permohonan:",
+    "sending": "Menghantar...",
+    "submit": "Hantar Permohonan"
+  },
+  "insufficientFunds": {
+    "title": "Dana Tidak Mencukupi",
+    "close": "Tutup maklumat dana tidak mencukupi",
+    "description": "Perbendaharaan negara tidak mencukupi untuk membayar yuran permohonan keanggotaan.",
+    "fee": "Yuran permohonan:",
+    "available": "Dana tersedia:",
+    "shortage": "Kekurangan:"
+  }
+}

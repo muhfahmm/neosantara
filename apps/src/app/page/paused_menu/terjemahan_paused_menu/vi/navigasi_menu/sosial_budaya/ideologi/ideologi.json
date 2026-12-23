@@ -1,0 +1,148 @@
+{
+  "title": "Triết lý & Hệ tư tưởng Quốc gia",
+  "tabCountry": "Hệ tư tưởng Quốc gia",
+  "tabWorld": "Thế giới",
+  "searchPlaceholder": "Tìm hệ tư tưởng hoặc quốc gia...",
+  "sortDefault": "Mặc định",
+  "sortAvailableFirst": "Khả dụng trước",
+  "sortAZ": "Tên A-Z",
+  "sortZA": "Tên Z-A",
+  "currentIdeologyBadge": "Đang theo đuổi",
+  "scheduledBadge": "Đã lên lịch thay đổi",
+  "scheduledFinishNotice": "Hoàn tất sau {days} ngày ({date})",
+  "instantCostNotice": "Chi phí ngay lập tức: {cost} NEO",
+  "colCountry": "Quốc gia",
+  "colIdeology": "Hệ tư tưởng Chính thức",
+  "noData": "Không có dữ liệu hệ tư tưởng.",
+  "ideologies": {
+    "demokrasi": "Dân chủ",
+    "monarki": "Quân chủ",
+    "kapitalisme": "Tư bản chủ nghĩa",
+    "sosialisme": "Xã hội chủ nghĩa",
+    "komunisme": "Cộng sản chủ nghĩa",
+    "nasionalisme": "Chủ nghĩa Dân tộc",
+    "konservatisme": "Chủ nghĩa Bảo thủ",
+    "liberalisme": "Chủ nghĩa Tự do",
+    "otoritarianisme": "Chủ nghĩa Độc tài"
+  },
+  "bonuses": {
+    "demokrasi": "Thu ngân sách thuế: +10%",
+    "monarki": "Sức mạnh Quân sự: +15%",
+    "kapitalisme": "Thu ngân sách thuế: +50%",
+    "sosialisme": "Thưởng Tỷ lệ Sinh: +10%",
+    "komunisme": "Sản lượng Mọi Lĩnh vực: +10%",
+    "nasionalisme": "Sản lượng Lương thực: +10%",
+    "konservatisme": "Thu ngân sách thuế: +5%",
+    "liberalisme": "Thu ngân sách thuế: +25%",
+    "otoritarianisme": "Sức mạnh Quân sự: +25%"
+  },
+  "infoModal": {
+    "title": "Thông tin Hệ tư tưởng",
+    "buttonTitle": "Thông tin {ideology}",
+    "sectionCharacteristics": "Đặc điểm Chính",
+    "sectionPros": "Ưu điểm & Lợi ích",
+    "sectionCons": "Nhược điểm & Rủi ro",
+    "sectionBonuses": "Hiệu ứng Thưởng Chính cho Quốc gia",
+    "btnClose": "Đóng",
+    "details": {
+      "demokrasi": {
+        "description": "Hệ thống chính quyền đặt quyền lực tối cao trong tay nhân dân và được thực thi thông qua các cuộc bầu cử định kỳ.",
+        "characteristics": {
+          "first": "Hệ thống đa đảng và tự do dân sự",
+          "second": "Trách nhiệm giải trình công cao",
+          "third": "Bảo vệ nhân quyền"
+        }
+      },
+      "monarki": {
+        "description": "Hệ thống chính quyền truyền thống do quốc vương hoặc nữ hoàng, hay nguyên thủ quốc gia kế vị quyền lực lãnh đạo.",
+        "characteristics": {
+          "first": "Lãnh đạo theo dòng dõi thế tập",
+          "second": "Ổn định lãnh đạo dài hạn",
+          "third": "Truyền thống văn hóa vững chắc"
+        }
+      },
+      "kapitalisme": {
+        "description": "Hệ thống kinh tế và chính trị trao cho chủ sở hữu tư nhân quyền kiểm soát thương mại và công nghiệp để thu lợi nhuận.",
+        "characteristics": {
+          "first": "Thị trường tự do và cạnh tranh cao",
+          "second": "Quyền sở hữu tài sản thuộc về tư nhân",
+          "third": "Đổi mới sáng tạo thúc đẩy bởi động lực tài chính"
+        }
+      },
+      "sosialisme": {
+        "description": "Hệ thống xã hội và kinh tế quản lý chung tư liệu sản xuất và phân phối vì phúc lợi công cộng.",
+        "characteristics": {
+          "first": "An sinh xã hội rộng khắp",
+          "second": "Phân phối kinh tế công bằng",
+          "third": "Dịch vụ công chi phí thấp hoặc miễn phí"
+        }
+      },
+      "komunisme": {
+        "description": "Hệ tư tưởng hướng tới xây dựng xã hội phi giai cấp thông qua sở hữu tập thể đối với tư liệu sản xuất.",
+        "characteristics": {
+          "first": "Kinh tế kế hoạch hóa hoàn toàn bởi nhà nước",
+          "second": "Chính quyền một đảng",
+          "third": "Phân phối hàng hóa theo tập thể"
+        }
+      },
+      "nasionalisme": {
+        "description": "Hệ tư tưởng đề cao chủ quyền, sự đoàn kết, văn hóa và lợi ích quốc gia.",
+        "characteristics": {
+          "first": "Tự chủ kinh tế và lương thực",
+          "second": "Niềm tự hào về bản sắc dân tộc",
+          "third": "Bảo vệ khỏi ảnh hưởng bên ngoài"
+        }
+      },
+      "konservatisme": {
+        "description": "Học thuyết ưu tiên bảo tồn các giá trị truyền thống, pháp luật, trật tự và các thể chế đã định hình.",
+        "characteristics": {
+          "first": "Ổn định các giá trị văn hóa và tôn giáo",
+          "second": "Trật tự xã hội vững chắc",
+          "third": "Thay đổi diễn ra từng bước"
+        }
+      },
+      "liberalisme": {
+        "description": "Hệ tư tưởng tập trung vào tự do cá nhân, quyền dân sự, quan hệ quốc tế hữu hảo và thị trường tự do.",
+        "characteristics": {
+          "first": "Tự do cá nhân và thị trường",
+          "second": "Ủng hộ toàn cầu hóa",
+          "third": "Quy định kinh tế ở mức hạn chế"
+        }
+      },
+      "otoritarianisme": {
+        "description": "Hệ thống chính trị tập trung quyền lực vào người cầm quyền mà không có sự giám sát hiệu quả của phe đối lập.",
+        "characteristics": {
+          "first": "Lãnh đạo tập trung và quyết đoán",
+          "second": "Huy động nguồn lực nhanh chóng",
+          "third": "Kỷ luật quốc gia nghiêm ngặt"
+        }
+      }
+    }
+  },
+  "confirmModal": {
+    "titleInfo": "Hiệu quả Hệ tư tưởng",
+    "titleConfirm": "Xác nhận Thay đổi Hệ tư tưởng",
+    "activeEffects": "Hiệu ứng hệ tư tưởng đang kích hoạt",
+    "warningText": "Việc đổi hướng hệ tư tưởng quốc gia đòi hỏi quá trình thích nghi chính trị trong 7 ngày hoặc chi phí ngay lập tức để ổn định chế độ thần tốc.",
+    "btnGradual": "Áp dụng Từng bước (7 Ngày)",
+    "btnInstant": "Áp dụng Ngay ({cost} NEO)",
+    "btnCancel": "Hủy"
+  },
+  "fundsModal": {
+    "title": "Không đủ Ngân sách!",
+    "desc": "Bạn cần {cost} NEO để thực hiện thay đổi tức thì này.",
+    "currentTreasury": "Ngân khố quốc gia hiện tại của bạn: {money} NEO",
+    "btnTakeLoan": "Vay Nợ",
+    "btnClose": "Đóng"
+  },
+  "noSpecificBonus": "Không có thưởng cụ thể",
+  "feedback": {
+    "pendingChange": "Một thay đổi hệ tư tưởng khác vẫn đang chờ hoàn tất. Hãy đợi hoàn tất trước khi lên lịch thay đổi mới.",
+    "invalidDate": "Ngày thay đổi hệ tư tưởng không hợp lệ."
+  },
+  "changeMessages": {
+    "instant": "Hệ tư tưởng quốc gia đã được chuyển ngay sang {ideology}. Chi phí chuyển đổi {cost} NEO.",
+    "instantCanceled": "Hệ tư tưởng quốc gia đã được chuyển ngay sang {ideology}. Lịch thay đổi trước đó đã bị hủy. Chi phí chuyển đổi {cost} NEO.",
+    "scheduled": "Việc thay đổi hệ tư tưởng sang {ideology} được lên lịch hoàn tất sau {days} ngày. Đã khấu trừ chi phí {cost} NEO."
+  }
+}

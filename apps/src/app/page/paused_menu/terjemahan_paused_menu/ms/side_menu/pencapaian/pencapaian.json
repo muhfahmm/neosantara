@@ -1,0 +1,328 @@
+{
+  "title": "Pencapaian Presiden",
+  "tabMisi": "Misi",
+  "tabPencapaian": "Pencapaian",
+  "totalUnlocked": "Dibuka",
+  "filterAll": "Semua",
+  "filterLocked": "Belum Dibuka",
+  "filterUnlocked": "Dibuka",
+  "filterCategory": "Kategori",
+  "rewardClaimed": "Diperoleh",
+  "rewardLocked": "Terkunci",
+  "progress": "Kemajuan",
+  "claimedToast": "Tahniah! Ganjaran pencapaian \"{title}\" berjaya dituntut: {reward}!",
+  "categories": {
+    "all": "Semua Kategori",
+    "kepuasan": "Kepuasan & Kesejahteraan",
+    "populasi": "Populasi",
+    "produksi": "Pengeluaran & Penggunaan",
+    "ekonomi": "Ekonomi",
+    "pembangunan": "Pembangunan",
+    "penelitian": "Penyelidikan",
+    "kementerian": "Kementerian & Kabinet",
+    "geopolitik": "Geopolitik & Diplomasi",
+    "sosial_budaya": "Sosial & Budaya",
+    "pertahanan": "Pertahanan",
+    "tanggap_darurat": "Tindak Balas Kecemasan"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "Negara Sejahtera",
+      "description": "Tingkatkan indeks kesejahteraan negara sebanyak +10 daripada sasaran sebelumnya sehingga mencapai sasaran kemuncak 100/100."
+    },
+    "kebahagiaan_merata": {
+      "title": "Kebahagiaan Menyeluruh",
+      "description": "Tingkatkan indeks kepuasan rakyat sebanyak +10 daripada sasaran berperingkat sehingga menyentuh kepuasan maksimum 100%."
+    },
+    "rumah_untuk_semua": {
+      "title": "Rumah untuk Semua",
+      "description": "Atasi defisit kediaman atau turunkan jumlah warga gelandangan sehingga had minimum."
+    },
+    "layanan_untuk_semua": {
+      "title": "Perkhidmatan untuk Semua",
+      "description": "Penuhi keperluan asas populasi, seperti makanan, elektrik, kediaman, dan kemudahan awam."
+    },
+    "penduduk_sehat": {
+      "title": "Penduduk Sihat",
+      "description": "Jaga kesihatan masyarakat dan minimumkan kadar kematian akibat wabak atau penyakit sehingga di bawah 20%."
+    },
+    "pertumbuhan_terjaga": {
+      "title": "Pertumbuhan Terpelihara",
+      "description": "Kekalkan kadar pertumbuhan populasi agar sentiasa lebihan (+) selama 6 bulan berturut-turut tanpa mengalami defisit (-). Petunjuk: Pastikan bekalan makanan, kemudahan kediaman, dan kestabilan keselamatan sentiasa mencukupi agar tidak berlaku penurunan populasi."
+    },
+    "mandiri_energi": {
+      "title": "Berdikari Tenaga",
+      "description": "Penuhi keperluan elektrik negara tanpa defisit selama beberapa bulan dalam permainan."
+    },
+    "lumbung_pangan": {
+      "title": "Jelapang Makanan",
+      "description": "Penuhi keperluan makanan rakyat dan capai lebihan pengeluaran."
+    },
+    "anggaran_sehat": {
+      "title": "Belanjawan Sihat",
+      "description": "Catat lebihan belanjawan dan pendapatan perbendaharaan negara yang stabil sepanjang tempoh {periodText} (sasaran penilaian: {targetDate})."
+    },
+    "bebas_utang": {
+      "title": "Bebas Hutang",
+      "description": "Lunaskan semua pinjaman negara yang masih berjalan."
+    },
+    "mitra_dagang_dunia": {
+      "title": "Rakan Dagang Dunia",
+      "description": "Lakukan transaksi di Pasaran Perdagangan Global dengan menekan Jual, Beli, atau Jual Semua untuk menambah perbendaharaan negara dan meluaskan perdagangan global."
+    },
+    "daya_beli_terjaga": {
+      "title": "Kuasa Beli Terpelihara",
+      "description": "Kekalkan Indeks Kepuasan Rakyat terhadap Harga Barangan Asas di atas sasaran berperingkat: 65, 75, dan 80. Tuntut ganjaran semasa untuk mengaktifkan sasaran seterusnya!"
+    },
+    "pembangun_bangsa": {
+      "title": "Pembangun Negara",
+      "description": "Bina kemudahan pengeluaran, perkhidmatan awam, dan kediaman."
+    },
+    "kota_terhubung": {
+      "title": "Bandar Terhubung",
+      "description": "Bina beberapa jenis infrastruktur pengangkutan."
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "Perkhidmatan Awam Lengkap",
+      "description": "Bina kemudahan pendidikan, kesihatan, dan perkhidmatan awam yang lain."
+    },
+    "penjaga_negeri": {
+      "title": "Penjaga Negara",
+      "description": "Bina infrastruktur pertahanan dan tingkatkan kesiapsiagaan armada."
+    },
+    "mata_telinga_negara": {
+      "title": "Mata dan Telinga Negara",
+      "description": "Selesaikan operasi perisikan dengan jayanya."
+    },
+    "wilayah_terkelola": {
+      "title": "Wilayah Terurus",
+      "description": "Stabilkan wilayah yang ditawan atau digabungkan."
+    },
+    "kesiapan_strategis": {
+      "title": "Kesiapsiagaan Strategik",
+      "description": "Selesaikan sasaran pembangunan atau penyelidikan pertahanan peringkat lanjut."
+    },
+    "tanggap_bencana": {
+      "title": "Tindak Balas Bencana",
+      "description": "Petunjuk: Salurkan bantuan dan selesaikan pengendalian terhadap 100 peristiwa bencana alam yang melanda negara."
+    },
+    "bangun_kelistrikan": {
+      "title": "Pembangunan Tenaga Elektrik",
+      "description": "Petunjuk: Bina kemudahan Tenaga Elektrik sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_mineral_energi": {
+      "title": "Pembangunan Mineral & Tenaga",
+      "description": "Petunjuk: Bina kemudahan Mineral & Tenaga sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_manufaktur": {
+      "title": "Pembangunan Pembuatan",
+      "description": "Petunjuk: Bina kemudahan Pembuatan sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_peternakan": {
+      "title": "Pembangunan Penternakan",
+      "description": "Petunjuk: Bina kemudahan Penternakan sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_agrikultur": {
+      "title": "Pembangunan Pertanian",
+      "description": "Petunjuk: Bina kemudahan Pertanian sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_perikanan": {
+      "title": "Pembangunan Perikanan",
+      "description": "Petunjuk: Bina kemudahan Perikanan sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_olahan_pangan": {
+      "title": "Pembangunan Makanan Diproses",
+      "description": "Petunjuk: Bina kemudahan Makanan Diproses sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_infrastruktur": {
+      "title": "Pembangunan Infrastruktur",
+      "description": "Petunjuk: Bina kemudahan Infrastruktur sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_pendidikan": {
+      "title": "Pembangunan Pendidikan",
+      "description": "Petunjuk: Bina kemudahan Pendidikan sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_kesehatan": {
+      "title": "Pembangunan Kesihatan",
+      "description": "Petunjuk: Bina kemudahan Kesihatan sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_penegakan_hukum": {
+      "title": "Pembangunan Penguatkuasaan Undang-Undang",
+      "description": "Petunjuk: Bina kemudahan Penguatkuasaan Undang-Undang sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "Pembangunan Sukan & Hiburan",
+      "description": "Petunjuk: Bina kemudahan Sukan & Hiburan sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_komersial": {
+      "title": "Pembangunan Komersial",
+      "description": "Petunjuk: Bina kemudahan Komersial sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_rumah_subsidi": {
+      "title": "Pembangunan Rumah Bersubsidi",
+      "description": "Petunjuk: Bina kemudahan Rumah Bersubsidi sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_apartemen": {
+      "title": "Pembangunan Pangsapuri",
+      "description": "Petunjuk: Bina kemudahan Pangsapuri sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_mansion": {
+      "title": "Pembangunan Rumah Agam",
+      "description": "Petunjuk: Bina kemudahan Rumah Agam sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "Pembangunan Infrastruktur Tentera",
+      "description": "Petunjuk: Bina kemudahan Infrastruktur Tentera sehingga mencapai sasaran 100 bangunan negara untuk memperkukuh kedaulatan negara."
+    },
+    "riset_ekonomi_industri": {
+      "title": "Penyelidikan Ekonomi & Industri",
+      "description": "Petunjuk: Selesaikan kesemua 12 projek penyelidikan dalam sektor Penyelidikan Ekonomi & Industri di Pusat Penyelidikan & Pembangunan Negara."
+    },
+    "riset_militer_pertahanan": {
+      "title": "Penyelidikan Ketenteraan & Pertahanan",
+      "description": "Petunjuk: Selesaikan kesemua 18 projek penyelidikan dalam sektor Penyelidikan Ketenteraan & Pertahanan di Pusat Penyelidikan & Pembangunan Negara."
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "Penyelidikan Diplomasi & Perisikan",
+      "description": "Petunjuk: Selesaikan kesemua 25 projek penyelidikan dalam sektor Penyelidikan Diplomasi & Perisikan di Pusat Penyelidikan & Pembangunan Negara."
+    },
+    "kementerian_sempurna": {
+      "title": "Kementerian Maksimum",
+      "description": "Petunjuk: Naik taraf kesemua 15 kementerian pada tab Kementerian sehingga mencapai Tahap 20/20 (kesemua 20 petak terisi)."
+    },
+    "keamanan_sempurna": {
+      "title": "Keselamatan Teguh",
+      "description": "Petunjuk: Naik taraf kesemua 4 jabatan keselamatan pada tab Keselamatan sehingga mencapai Tahap 20/20 (kesemua 20 petak terisi)."
+    },
+    "layanan_sempurna": {
+      "title": "Perkhidmatan Cemerlang",
+      "description": "Petunjuk: Naik taraf kesemua 2 institusi perkhidmatan pada tab Perkhidmatan sehingga mencapai Tahap 20/20 (kesemua 20 petak terisi)."
+    },
+    "membangun_kedutaan_besar": {
+      "title": "Membina Kedutaan Besar",
+      "description": "Petunjuk: Bina kedutaan besar rasmi di kesemua {target} negara rakan di dunia."
+    },
+    "pakta_non_agresi": {
+      "title": "Pakatan Tanpa Pencerobohan",
+      "description": "Petunjuk: Persetujui dan tandatangani perjanjian pakatan tanpa pencerobohan bersama kesemua {target} negara rakan di dunia."
+    },
+    "aliansi_pertahanan": {
+      "title": "Pakatan Pertahanan",
+      "description": "Petunjuk: Bentuk pakatan pertahanan ketenteraan bersama kesemua {target} negara rakan di dunia."
+    },
+    "perjanjian_dagang": {
+      "title": "Perjanjian Dagang",
+      "description": "Petunjuk: Jalin kerjasama rakan ekonomi dan ratifikasi perjanjian perdagangan dua hala dengan kesemua {target} negara rakan di dunia."
+    },
+    "kontrak_penelitian": {
+      "title": "Kontrak Penyelidikan",
+      "description": "Petunjuk: Persetujui kontrak kerjasama penyelidikan dan sains dua hala bersama kesemua {target} negara rakan di dunia."
+    },
+    "beri_tentara": {
+      "title": "Beri Tentera",
+      "description": "Petunjuk: Salurkan sumbangan bantuan pasukan tentera ke kesemua {target} negara rakan di dunia."
+    },
+    "beri_hadiah": {
+      "title": "Beri Hadiah",
+      "description": "Petunjuk: Hantarkan dana bantuan dan pemberian hadiah diplomasi ke kesemua {target} negara rakan di dunia."
+    },
+    "tingkatkan_hubungan": {
+      "title": "Tingkatkan Hubungan",
+      "description": "Petunjuk: Lakukan diplomasi dua hala secara intensif untuk meningkatkan hubungan dengan kesemua {target} negara rakan di dunia."
+    },
+    "minta_bantuan": {
+      "title": "Minta Bantuan",
+      "description": "Petunjuk: Kemukakan dan terima permohonan bantuan diplomasi daripada kesemua {target} negara rakan di dunia."
+    },
+    "berikan_wilayah": {
+      "title": "Serahkan Wilayah",
+      "description": "Petunjuk: Selesaikan perjanjian geopolitik pemindahan wilayah dengan {target} negara rakan di dunia."
+    },
+    "kesamaan_agama": {
+      "title": "Solidariti Agama Dunia",
+      "description": "Jalin keharmonian dengan negara-negara di dunia yang menganut agama yang sama dengan negara anda."
+    },
+    "kesamaan_ideologi": {
+      "title": "Perkongsian Ideologi Dunia",
+      "description": "Jalin kesatuan doktrin dengan negara-negara di dunia yang menganut ideologi yang sama dengan negara anda."
+    },
+    "tanggap_pandemi": {
+      "title": "Pengendalian Pandemik",
+      "description": "Petunjuk: Bertindak balas, laksanakan langkah kuarantin, dan pulihkan keadaan kesihatan negara daripada 100 krisis pandemik global."
+    },
+    "tanggap_epidemi": {
+      "title": "Pengawalan Epidemik",
+      "description": "Petunjuk: Salurkan bantuan perubatan kecemasan dan tangani 100 wabak epidemik tempatan sehingga penularannya terkawal."
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "Sasaran kesejahteraan: {target}/100",
+    "satisfactionTarget": "Sasaran kepuasan: {target}%",
+    "diseaseMortality": "Kadar kematian penyakit: {rate}%",
+    "estimatedLivesAtRisk": "Anggaran nyawa terancam: {count} nyawa",
+    "currentSurplusMonths": "Lebihan semasa: {current} / 6 bulan",
+    "targetDuration": "Tempoh sasaran: 1 tahun (sehingga {date})",
+    "recordedSurplusMonths": "Lebihan direkodkan: {current} / 12 bulan",
+    "marketComplete": "Transaksi pasaran global: selesai",
+    "marketPending": "Belum ada transaksi global",
+    "priceTierTarget": "Sasaran peringkat {stage}: {target}/100",
+    "priceSatisfactionIndex": "Indeks kepuasan harga barangan asas: {value}/100",
+    "totalFacilities": "Jumlah kemudahan: {count}",
+    "researchComplete": "Sektor selesai ({current}/{target})",
+    "researchTarget": "Sasaran: selesaikan {target} penyelidikan",
+    "researchProgress": "Kemajuan penyelidikan: {current} / {target} selesai",
+    "allSlotsComplete": "Kesemua 20 petak terisi ({current}/{target})",
+    "managementTarget": "Sasaran: {count} {unit} tahap 20/20",
+    "departmentsMaxed": "Maksimum 20/20: {current} / {total} jabatan",
+    "goalComplete": "Selesai ({current}/{target})",
+    "transferComplete": "Pemindahan selesai ({current}/{target})",
+    "targetCountries": "Sasaran: {target} negara",
+    "countryProgress": "Kemajuan: {current} / {target} negara",
+    "religion": "Agama: {name}",
+    "sameReligion": "Seagama: {current} / {target} negara",
+    "ideology": "Ideologi: {name}",
+    "sameIdeology": "Seideologi: {current} / {target} negara",
+    "disasterComplete": "Bencana ditangani ({current}/{target})",
+    "disasterTarget": "Sasaran: {target} bencana",
+    "pandemicComplete": "Pandemik ditangani ({current}/{target})",
+    "pandemicTarget": "Sasaran: {target} pandemik",
+    "epidemicComplete": "Epidemik ditangani ({current}/{target})",
+    "epidemicTarget": "Sasaran: {target} epidemik",
+    "progress": "Kemajuan: {current} / {target}",
+    "managementUnits": {
+      "ministries": "kementerian",
+      "security": "jabatan keselamatan",
+      "services": "institusi perkhidmatan"
+    }
+  },
+  "building_achievements": {
+    "title_template": "Pembangunan {name}",
+    "desc_template": "Petunjuk: Bina +{target} kemudahan {name} baharu peringkat negara (kemajuan daripada bangunan baharu yang dibina).",
+    "badge_template": "Sasaran Peringkat {stage}: +{target} Bangunan Baharu",
+    "progress_badge": "Bangunan Baharu: {current} / {target}",
+    "finished_desc": "Tahniah! Anda telah menyelesaikan semua peringkat peluasan pembangunan {name} negara (+{target} bangunan baharu).",
+    "finished_badge": "Pembangunan Selesai (+5,000 Bangunan)",
+    "names": {
+      "kelistrikan": "Tenaga Elektrik",
+      "mineral_energi": "Mineral & Tenaga",
+      "manufaktur": "Pembuatan",
+      "peternakan": "Penternakan",
+      "agrikultur": "Pertanian",
+      "perikanan": "Perikanan",
+      "olahan_pangan": "Makanan Diproses",
+      "infrastruktur": "Infrastruktur",
+      "pendidikan": "Pendidikan",
+      "kesehatan": "Kesihatan",
+      "penegakan_hukum": "Penguatkuasaan Undang-Undang",
+      "olahraga_hiburan": "Sukan & Hiburan",
+      "komersial": "Komersial",
+      "rumah_subsidi": "Rumah Bersubsidi",
+      "apartemen": "Pangsapuri",
+      "mansion": "Rumah Agam",
+      "infrastruktur_militer": "Infrastruktur Tentera"
+    },
+    "total_facilities": "Jumlah Kemudahan Negara: {total}"
+  },
+  "noAchievements": "Tiada pencapaian yang sepadan dengan penapis.",
+  "oneYear": "1 Tahun"
+}

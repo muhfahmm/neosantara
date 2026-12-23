@@ -1,0 +1,23 @@
+{
+  "title": "Szczegóły śmiertelności",
+  "dailyDeaths": "Dzienna liczba zgonów",
+  "perHour": "/dzień",
+  "factors": "Czynniki wpływające",
+  "lifeExpectancy": "Oczekiwana długość życia",
+  "years": "lat",
+  "lifeExpectancyDescription": "Im wyższa oczekiwana długość życia, tym niższa śmiertelność.",
+  "security": "Poziom bezpieczeństwa",
+  "securityDescription": "Bezpieczne otoczenie zmniejsza liczbę śmiertelnych wypadków i przestępstw.",
+  "homeless": "Bezdomność",
+  "homelessCount": "{count} os. ({ratio}%)",
+  "homelessDescription": "Każdy 1% bezdomności zwiększa śmiertelność o 5%.",
+  "healthFacilities": "Placówki medyczne",
+  "open": "Otwórz",
+  "points": "PKT",
+  "ratio": "(współczynnik {value})",
+  "healthDescription": "Dostępność szpitali zmniejsza śmiertelność z powodu uleczalnych chorób.",
+  "foodSecurity": "Bezpieczeństwo żywnościowe",
+  "foodDescription": "Wystarczająca dostępność żywności zmniejsza ryzyko niedożywienia.",
+  "lawEnforcement": "Egzekwowanie prawa",
+  "lawDescription": "Zadowolenie z prawa i policji ze Wskaźnika dobrobytu."
+}

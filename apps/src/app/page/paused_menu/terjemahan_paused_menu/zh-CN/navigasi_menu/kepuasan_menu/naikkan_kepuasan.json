@@ -1,0 +1,50 @@
+{
+  "title": "民众满意度",
+  "infoButton": "提升民众满意度信息",
+  "civilSatisfaction": "民众满意度：",
+  "statisticsTab": "统计数据",
+  "increaseTab": "提升满意度",
+  "events": {
+    "concert": "演唱会",
+    "festival": "文化节",
+    "carnival": "嘉年华",
+    "davisCup": "戴维斯杯",
+    "rugbyWorldCup": "橄榄球世界杯",
+    "olympics": "奥运会",
+    "fifaWorldCup": "国际足联世界杯",
+    "f1Race": "F1赛车大奖赛"
+  },
+  "finished": "结束：{date}",
+  "satisfactionBonus": "+{value}% 满意度",
+  "sportsBonus": "+体育部加成（{value}%）",
+  "duration": "持续时间：{days}天",
+  "ongoing": "正在进行",
+  "chooseEvent": "选择活动",
+  "feedback": {
+    "success": "总统启动了{title}计划！预算减少 -{cost} NEO。活动将持续{duration}天，并将于{endDate}结束并提升满意度。"
+  },
+  "info": {
+    "title": "提升民众满意度信息",
+    "statisticsTitle": "统计数据选项卡",
+    "statisticsDescription": "显示当前民众满意度状况的完整仪表板。包含历史图表、影响满意度的因素（经济、安全、公共服务）以及未来几天的趋势预测。",
+    "statisticsUse": "适用于：在做出战略决策前进行深入分析。",
+    "increaseTitle": "提升满意度选项卡",
+    "increaseDescription": "显示总统可启动以提升民众满意度的活动和公共项目列表。每项活动都有各自的费用、持续时间和满意度提升效果。",
+    "eventCompletion": "活动按持续时间进行；满意度提升将在活动结束后生效。",
+    "singleEvent": "同一时间只能有一项活动处于激活状态。",
+    "diplomacyBonus": "“活动外交”研究加成可显著增强活动效果。",
+    "tip": "提示：先查看“统计数据”选项卡以了解当前满意度状况，然后在“提升满意度”选项卡中选择最合适的活动。",
+    "understood": "知道了"
+  },
+  "insufficientFunds": {
+    "title": "资金不足",
+    "closeLabel": "关闭资金不足弹窗",
+    "failed": "{action}失败！",
+    "description": "国库资金不足，无法执行此操作。",
+    "required": "所需资金：",
+    "available": "可用资金：",
+    "shortage": "资金缺口：",
+    "takeLoan": "申请贷款",
+    "sponsor": "赞助{title}"
+  }
+}

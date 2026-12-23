@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "Szpiegostwo",
+    "targetFallback": "Cel",
+    "infoTitle": "Wywiad",
+    "infoDescription": "Użyj szpiegostwa, aby zbierać informacje o innych państwach. Każda operacja wymaga nakładów finansowych i może wywołać konsekwencje dyplomatyczne; wybieraj cele, biorąc pod uwagę ryzyko i oczekiwane rezultaty.",
+    "searchPlaceholder": "Szukaj państwa docelowego...",
+    "searchAriaLabel": "Szukaj państwa docelowego",
+    "spionageTab": "Szpiegostwo",
+    "sabotageTab": "Sabotaż"
+  },
+  "table": {
+    "number": "Nr",
+    "country": "Państwo",
+    "land": "Lądowe",
+    "sea": "Morskie",
+    "air": "Powietrzne",
+    "totalPower": "Łączna siła",
+    "actions": "Akcje",
+    "actionTitle": "Rozpocznij misję szpiegowską",
+    "actionAria": "Rozpocznij misję szpiegowską w państwie {country}"
+  },
+  "confirmation": {
+    "title": "Potwierdzenie szpiegostwa: {target}",
+    "operationTarget": "Cel operacji szpiegowskiej",
+    "personnelTitle": "Personel wywiadu",
+    "personnelCount": "Szpiedzy: {count}",
+    "recruit": "Rekrutuj",
+    "sendPersonnel": "Personel do wysłania:",
+    "maximum": "Maksimum ({count})",
+    "decrease": "Zmniejsz liczbę szpiegów",
+    "increase": "Zwiększ liczbę szpiegów",
+    "countAria": "Liczba szpiegów",
+    "cancel": "Anuluj",
+    "launch": "Rozpocznij misję",
+    "depleted": "Brak szpiegów",
+    "insufficientPersonnel": "Dostępnych szpiegów: {available}, ale operacja wymaga {required} osób.",
+    "targets": {
+      "militer": {
+        "label": "Wywiad wojskowy i obronny",
+        "description": "Infiltracja kwatery wojskowej w celu ujawnienia liczebności sił, technologii bojowej oraz gotowości oddziałów."
+      },
+      "ekonomi": {
+        "label": "Wywiad gospodarczy i budżetowy",
+        "description": "Ujawnienie salda budżetu państwa, stawek podatkowych oraz szacowanych dziennych wpływów z podatków."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Koszt podróży",
+    "calculating": "Obliczanie...",
+    "barrels": "baryłek ropy",
+    "stock": "Zapasy",
+    "remaining": "Pozostało",
+    "fallback": "Stawki z bazy danych są niedostępne; koszt oszacowano tymczasowo.",
+    "insufficient": "Niewystarczające zapasy ropy naftowej",
+    "warning": "Ostrzeżenie: pozostała ropa poniżej dziennego zapotrzebowania elektrowni parowej ({amount} baryłek)."
+  },
+  "recruit": {
+    "title": "Rekrutuj szpiegów",
+    "personnelNow": "Obecni szpiedzy:",
+    "person": "osób",
+    "costPerPerson": "Koszt na osobę:",
+    "count": "Liczba rekrutowanych:",
+    "maximum": "Maksimum ({count})",
+    "totalCost": "Łączny koszt rekrutacji:",
+    "availableBalance": "Dostępny budżet / saldo:",
+    "confirm": "Rekrutuj ({count})",
+    "insufficientFunds": "Niewystarczające środki NEO"
+  },
+  "result": {
+    "title": "Wynik operacji szpiegowskiej",
+    "success": "Misja szpiegowska udana",
+    "failure": "Misja szpiegowska nieudana",
+    "successMessage": "Operacja szpiegowska{operationTarget} w państwie {target} zakończyła się powodzeniem. Nasi agenci wywiadu zdobyli tajne informacje o celu.",
+    "failureMessage": "Operacja szpiegowska{operationTarget} w państwie {target} zakończyła się niepowodzeniem. Agenci wywiadu zostali wykryci przez lokalne służby bezpieczeństwa.",
+    "successChance": "Szansa powodzenia w momencie uruchomienia operacji:",
+    "close": "Zamknij"
+  },
+  "report": {
+    "fiscalTitle": "Raport fiskalny: {country}",
+    "budget": "Budżet państwa",
+    "dailyTax": "Szacowane wpływy z podatków",
+    "daily": "dzień",
+    "militaryTitle": "Raport siły militarnej: {country}",
+    "land": "Lądowe",
+    "air": "Powietrzne",
+    "sea": "Morskie",
+    "unitsAndPower": "{units} szt. · siła {power}",
+    "total": "Łącznie: {units} szt. · siła {power} · HP {health}",
+    "noUnits": "Nie wykryto żadnych jednostek.",
+    "unit": "szt.",
+    "power": "siła",
+    "health": "HP",
+    "taxLabels": {
+      "income_tax": "Podatek dochodowy od osób fizycznych",
+      "corporate_tax": "Podatek dochodowy od firm",
+      "vat": "Podatek od wartości dodanej (VAT)",
+      "cigarette_tax": "Akcyza",
+      "environment_tax": "Podatek ekologiczny"
+    }
+  }
+}

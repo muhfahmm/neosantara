@@ -1,0 +1,271 @@
+{
+  "header": {
+    "title": "Hội đồng Nội các Bộ trưởng",
+    "close": "Đóng mục hội đồng nội các bộ trưởng",
+    "info": "Thông tin & Hướng dẫn Hội đồng Nội các",
+    "sections": "Các phần của hội đồng nội các bộ trưởng"
+  },
+  "capital": {
+    "change": "Di dời / Thay đổi Thủ đô Quốc gia",
+    "changeShort": "Thay đổi",
+    "relocationTitle": "Di dời & Thay đổi Thủ đô",
+    "search": "Tìm thành phố",
+    "searchPlaceholder": "Tìm thành phố...",
+    "noCityMatch": "Không có thành phố nào khớp với tìm kiếm \"{query}\".",
+    "current": "Thủ đô Hiện tại",
+    "select": "Chọn Thủ đô",
+    "confirmClose": "Đóng xác nhận di dời thủ đô",
+    "confirmTitle": "Xác nhận Di dời Thủ đô",
+    "old": "Thủ đô Cũ",
+    "new": "Thủ đô Mới",
+    "relocationCost": "Chi phí Di dời Chính thức:",
+    "currentTreasury": "Ngân khố Quốc gia Hiện tại:",
+    "estimatedTreasury": "Ngân khố Ước tính Còn lại:",
+    "cooldownPolicy": "Quy định thời gian chờ {years} năm.",
+    "cooldownNotice": "Sau khi thủ đô mới được ấn định, bạn sẽ không thể di dời thủ đô thêm lần nào nữa cho đến",
+    "insufficientFunds": "Ngân khố quốc gia không đủ để chi trả chi phí di dời là {cost} NEO.",
+    "set": "Đặt làm Thủ đô"
+  },
+  "tabs": {
+    "kementerian": "Các Bộ",
+    "keamanan": "An ninh",
+    "layanan": "Dịch vụ"
+  },
+  "level": "Cấp {level}/{max}",
+  "dailyCost": "{cost} NEO mỗi ngày",
+  "tooltips": {
+    "currentLevel": "Cấp hiện tại",
+    "downgrade": "Nhấp để hạ xuống cấp {level}",
+    "jump": "Nhảy tới cấp {level}: {cost} NEO",
+    "negativeDaily": "Nâng cấp này sẽ khiến thu nhập hằng ngày bị âm",
+    "insufficientCash": "Ngân khố hiện tại không đủ cho cấp {level} (cần {cost} NEO)",
+    "unsupported": "Nâng cấp này không được ngân khố và thu nhập hằng ngày hiện tại hỗ trợ"
+  },
+  "candidate": {
+    "select": "Chọn ứng viên bộ trưởng",
+    "upgradeNext": "Chọn ứng viên bộ trưởng Nâng cấp 1 cấp: {cost} NEO",
+    "selectFor": "Chọn ứng viên bộ trưởng cho {name}",
+    "title": "Ứng viên Bộ trưởng",
+    "close": "Đóng danh sách ứng viên bộ trưởng",
+    "insufficientIncome": "Thu nhập ròng hằng ngày của quốc gia không đủ. Ứng viên này cần {cost} NEO từ thu nhập ròng.",
+    "active": "Ứng viên {tier} đã nhậm chức với mức tăng {effect}%.",
+    "tier": "Bộ trưởng {tier}",
+    "serving": "Đang đương nhiệm",
+    "recruitmentCost": "Chi phí tuyển dụng",
+    "replace": "Thay Bộ trưởng",
+    "netInsufficient": "Thu nhập Ròng Không đủ",
+    "hire": "Tuyển dụng Bộ trưởng"
+  },
+  "guide": {
+    "title": "Hướng dẫn Hội đồng Nội các",
+    "description": "Quản lý các bộ, cơ quan an ninh và dịch vụ quốc gia thông qua việc bổ nhiệm bộ trưởng và nâng cấp cấp độ cơ quan. Cơ cấu nội các ảnh hưởng đến ngân sách hằng ngày, phần thưởng và dịch vụ quốc gia. Nhấn vào một ô cấp độ bất kỳ để nhảy thẳng lên cấp đó; chi phí sẽ được cộng dồn từ tất cả các cấp đi qua. Nhấn vào ô đã được lấp đầy để hạ cấp và giảm chi phí vận hành hằng ngày.",
+    "understand": "Đã hiểu"
+  },
+  "department": {
+    "info": "Thông tin {name}",
+    "closeInfo": "Đóng thông tin {name}",
+    "levelInfo": "Thông tin Cấp độ",
+    "currentEffect": "Hiệu ứng hiện tại",
+    "nextLevel": "Cấp tiếp theo",
+    "upgradeToLevel": "Nâng cấp lên cấp {level}",
+    "levelShortcut": "Nhấn vào bất kỳ ô cấp độ nào để chuyển thẳng đến cấp độ đó.",
+    "maxLevel": "Cơ quan đã đạt cấp độ tối đa ({max}).",
+    "effects": "Tác động"
+  },
+  "confirm": {
+    "upgrade": "Nâng cấp",
+    "cancel": "Hủy",
+    "costFromTo": "Chi phí từ cấp {from} lên {to}:",
+    "totalCost": "Tổng Chi phí:",
+    "currentTreasury": "Ngân khố Quốc gia Hiện tại:",
+    "treasuryAfterUpgrade": "Ngân khố Sau Nâng cấp:",
+    "levelTransition": "Cấp {from} {to}",
+    "downgradeDescription": "Bạn sắp hạ cấp cơ quan này từ cấp {from} xuống {to}. Chi phí vận hành hằng ngày sẽ giảm tương ứng với cấp mới.",
+    "dailyCostCurrent": "Chi phí hằng ngày hiện tại (cấp {level}):",
+    "dailyCostNew": "Chi phí hằng ngày mới (cấp {level}):",
+    "downgrade": "Hạ cấp"
+  },
+  "common": {
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "active": "Đang hoạt động"
+  },
+  "effects": {
+    "none": "Không có hiệu ứng cụ thể",
+    "level": "{value} {label}",
+    "trade": "Giá Bán +{sell}% & Giá Mua -{buy}%"
+  },
+  "effectLabels": {
+    "infrastruktur": "Tốc độ Xây dựng",
+    "pendidikan": "Sản lượng Lương thực & Tài nguyên Thiên nhiên",
+    "sains": "Thời gian Nghiên cứu (Nhanh hơn)",
+    "kesehatan": "Tử vong Do Đại dịch & Dịch bệnh",
+    "olahraga": "Hiệu quả Tăng Mức độ Hài lòng từ Sự kiện",
+    "kehakiman": "Tỷ lệ Tội phạm",
+    "pertahanan": "Sức mạnh Quân sự (Lục quân/Hải quân/Không quân)",
+    "luar-negeri": "Cơ hội Ký Hiệp định với Quốc gia Khác",
+    "kebudayaan": "Mức Suy giảm Tín nhiệm Tổng thống",
+    "pariwisata": "Doanh thu từ Điểm Du lịch",
+    "lingkungan": "Nguy cơ & Mức độ Thiệt hại do Thiên tai",
+    "perumahan": "Sức chứa Nhà ở",
+    "pembangunan": "Tốc độ Xây dựng",
+    "perdagangan": "Giá Bán và Giá Mua",
+    "keuangan": "Nguồn thu Thuế",
+    "polisi": "Tỷ lệ Tội phạm",
+    "garda-nasional": "Chủ nghĩa Ly khai tại Vùng Dân cư",
+    "komandan-angkatan-darat": "Sức mạnh Lục quân",
+    "komandan-armada": "Sức mạnh Hải quân",
+    "layanan-darurat": "Số người Tử vong do Thiên tai",
+    "bank-sentral": "Ngưỡng An toàn Khoản vay"
+  },
+  "departments": {
+    "infrastruktur": {
+      "name": "Bộ Hạ tầng",
+      "description": "Quản lý việc xây dựng đường sá, cầu cống và các dự án hạ tầng quốc gia.",
+      "effects": [
+        "Tốc độ Xây dựng: +1% mỗi cấp"
+      ]
+    },
+    "pendidikan": {
+      "name": "Bộ Giáo dục",
+      "description": "Điều chỉnh chương trình giảng dạy, trường học cũng như nâng cao năng suất lương thực và tài nguyên thiên nhiên.",
+      "effects": [
+        "Tăng Sản lượng Lương thực và Tài nguyên Thiên nhiên: +1% mỗi cấp"
+      ]
+    },
+    "sains": {
+      "name": "Khoa học và Nghiên cứu",
+      "description": "Tài trợ nghiên cứu công nghệ, đổi mới sáng tạo quốc gia và tối ưu thời gian nghiên cứu.",
+      "effects": [
+        "Giảm Tốc độ/Thời gian Nghiên cứu: -1% mỗi cấp"
+      ]
+    },
+    "kesehatan": {
+      "name": "Bộ Y tế",
+      "description": "Quản lý bệnh viện, tiêm chủng cũng như phòng chống dịch bệnh và đại dịch.",
+      "effects": [
+        "Giảm Tử vong do Đại dịch và Dịch bệnh: -1% mỗi cấp"
+      ]
+    },
+    "olahraga": {
+      "name": "Bộ Thể thao",
+      "description": "Phát triển cơ sở vật chất thể thao quốc gia và tăng tỷ lệ hiệu quả của các chương trình nâng cao mức độ hài lòng.",
+      "effects": [
+        "Hiệu quả Tăng Mức độ Hài lòng từ Sự kiện: +1% mỗi cấp"
+      ]
+    },
+    "kehakiman": {
+      "name": "Bộ Tư pháp",
+      "description": "Duy trì thực thi pháp luật và hệ thống tư pháp quốc gia.",
+      "effects": [
+        "Tỷ lệ Tội phạm: -1% mỗi cấp"
+      ]
+    },
+    "pertahanan": {
+      "name": "Bộ Quốc phòng",
+      "description": "Điều hành sức mạnh quân sự và quốc phòng quốc gia.",
+      "effects": [
+        "Sức mạnh Quân sự: +1% mỗi cấp (lục quân/hải quân/không quân)"
+      ]
+    },
+    "luar-negeri": {
+      "name": "Bộ Ngoại giao",
+      "description": "Quản lý quan hệ ngoại giao và hợp tác giữa các quốc gia.",
+      "effects": [
+        "Tăng Cơ hội Ký Hiệp định với Quốc gia Khác: +1% mỗi cấp"
+      ]
+    },
+    "kebudayaan": {
+      "name": "Bộ Văn hóa",
+      "description": "Bảo tồn văn hóa, bản sắc dân tộc và uy tín lãnh đạo.",
+      "effects": [
+        "Giảm Mức Suy giảm Tín nhiệm Tổng thống: -1% mỗi cấp"
+      ]
+    },
+    "pariwisata": {
+      "name": "Bộ Du lịch",
+      "description": "Phát triển ngành du lịch và tối ưu hóa nguồn thu ngoại tệ từ điểm đến.",
+      "effects": [
+        "Doanh thu từ Điểm Du lịch: +1% mỗi cấp"
+      ]
+    },
+    "lingkungan": {
+      "name": "Bộ Môi trường",
+      "description": "Quản lý bảo tồn thiên nhiên và giảm thiểu rủi ro thiên tai khí tượng thủy văn cũng như địa chất.",
+      "effects": [
+        "Giảm Nguy cơ và Mức độ Thiệt hại do Thiên tai: -1% mỗi cấp"
+      ]
+    },
+    "perumahan": {
+      "name": "Bộ Nhà ở",
+      "description": "Quản lý nguồn cung chỗ ở và mở rộng sức chứa khu dân cư.",
+      "effects": [
+        "Sức chứa Nhà ở: +1% mỗi cấp"
+      ]
+    },
+    "pembangunan": {
+      "name": "Bộ Phát triển",
+      "description": "Giám sát các dự án phát triển quốc gia quy mô lớn và quy hoạch không gian lãnh thổ.",
+      "effects": [
+        "Tốc độ Xây dựng: +1% mỗi cấp"
+      ]
+    },
+    "perdagangan": {
+      "name": "Bộ Thương mại",
+      "description": "Điều chỉnh chính sách xuất nhập khẩu và quan hệ thương mại giữa các quốc gia.",
+      "effects": [
+        "Giá Bán: +1% mỗi cấp",
+        "Giá Mua: -1% mỗi cấp"
+      ]
+    },
+    "keuangan": {
+      "name": "Bộ Tài chính",
+      "description": "Quản lý ngân sách nhà nước, thuế và chính sách tài khóa quốc gia.",
+      "effects": [
+        "Nguồn thu Thuế: +1% mỗi cấp"
+      ]
+    },
+    "polisi": {
+      "name": "Cảnh sát",
+      "description": "Duy trì trật tự công cộng và thực thi pháp luật thường nhật.",
+      "effects": [
+        "Tỷ lệ Tội phạm: -1% mỗi cấp"
+      ]
+    },
+    "garda-nasional": {
+      "name": "Vệ binh Quốc gia",
+      "description": "Giữ vững ổn định trong nước và xử lý chủ nghĩa ly khai tại các vùng dân cư.",
+      "effects": [
+        "Giảm Chủ nghĩa Ly khai tại Vùng Dân cư: -1% mỗi cấp"
+      ]
+    },
+    "komandan-angkatan-darat": {
+      "name": "Tư lệnh Lục quân",
+      "description": "Chỉ huy lực lượng quân sự mặt đất của quốc gia trong nhiệm vụ phòng thủ lãnh thổ.",
+      "effects": [
+        "Sức mạnh Lục quân: +1% mỗi cấp"
+      ]
+    },
+    "komandan-armada": {
+      "name": "Tư lệnh Hạm đội",
+      "description": "Chỉ huy lực lượng hải quân và bảo vệ vùng biển quốc gia.",
+      "effects": [
+        "Sức mạnh Hải quân: +1% mỗi cấp"
+      ]
+    },
+    "layanan-darurat": {
+      "name": "Dịch vụ Khẩn cấp",
+      "description": "Đảm nhiệm phản ứng nhanh, sơ tán y tế và giảm thiểu thương vong do thiên tai.",
+      "effects": [
+        "Giảm Số người Tử vong do Thiên tai: -1% mỗi cấp"
+      ]
+    },
+    "bank-sentral": {
+      "name": "Thống đốc Ngân hàng Trung ương",
+      "description": "Kiểm soát chính sách tiền tệ, năng lực vay nợ quốc gia và ngưỡng an toàn nợ công.",
+      "effects": [
+        "Tăng Ngưỡng An toàn Khoản vay: +1% mỗi cấp"
+      ]
+    }
+  }
+}

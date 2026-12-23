@@ -1,0 +1,94 @@
+{
+  "title": "Doctrine d'Ouverture Nationale",
+  "subtitle": "Gestion des libertés civiles, du contrôle des médias et de l'information, ainsi que des frontières géopolitiques.",
+  "ariaLabel": "Section doctrine et ouverture",
+  "scoreLabel": "Score d'Ouverture Nationale",
+  "tabCivil": "Libertés Civiles & Droits Humains",
+  "tabMedia": "Médias & Information",
+  "tabGlobal": "Frontières & Géopolitique",
+  "thresholdLowLabel": "Effet de Politique Stricte (<30%)",
+  "thresholdHighLabel": "Effet de Politique Ouverte (>70%)",
+  "regimes": {
+    "autarki": {
+      "label": "État Totalement Isolé (Autarcie)",
+      "badge": "Isolationniste Extrême",
+      "desc": "L'État se ferme entièrement au monde extérieur, applique une censure stricte de la presse et d'Internet, interdit les manifestations et impose l'autarcie économique."
+    },
+    "proteksionis": {
+      "label": "État Protectionniste & Autoritaire",
+      "badge": "Type Restreint",
+      "desc": "Le gouvernement restreint les déplacements des citoyens et l'immigration, filtre strictement les médias publics et limite le droit de manifester pour préserver la stabilité du pouvoir."
+    },
+    "moderat": {
+      "label": "État Modéré & Mixte",
+      "badge": "Type Modéré",
+      "desc": "L'État équilibre la protection des libertés civiles, la régulation de l'ordre public et l'ouverture économique au commerce extérieur."
+    },
+    "demokratis": {
+      "label": "État Ouvert & Démocratique",
+      "badge": "Type Démocratique",
+      "desc": "La liberté d'expression et de la presse est garantie, les frontières sont relativement ouvertes, l'accès à Internet est libre et la transparence du budget public est élevée."
+    },
+    "globalis": {
+      "label": "État Mondialiste & Libre Marché",
+      "badge": "Hégémon du Libre Marché",
+      "desc": "Respect intégral des droits humains, liberté totale du journalisme et de manifestation, politique universelle d'exemption de visa et libre marché sans entraves."
+    }
+  },
+  "indicators": {
+    "speechScore": {
+      "title": "Liberté d'Opinion & d'Expression",
+      "desc": "Niveau de liberté des citoyens pour exprimer leurs opinions, critiquer le gouvernement et débattre d'idées politiques sans menace pénale.",
+      "lowNotice": "Une censure stricte est appliquée à toute critique du régime en place ; les dissidents politiques s'exposent à des poursuites judiciaires.",
+      "highNotice": "Les citoyens s'expriment librement sans censure ; la pluralité de l'opinion publique est pleinement garantie."
+    },
+    "religionScore": {
+      "title": "Liberté de Religion & de Croyance",
+      "desc": "Garantie constitutionnelle permettant à chaque citoyen de pratiquer, célébrer ou changer de conviction sans discrimination de l'État.",
+      "lowNotice": "Les religions sont strictement contrôlées par les organismes d'État ; les courants non officiels sont surveillés ou interdits.",
+      "highNotice": "Protection totale de la liberté religieuse et du droit des minorités à pratiquer leur culte sur l'ensemble du territoire."
+    },
+    "demoScore": {
+      "title": "Droit de Manifestation & de Rassemblement",
+      "desc": "Facilité pour les citoyens de se rassembler pacifiquement et d'organiser des manifestations afin d'exprimer les aspirations publiques.",
+      "lowNotice": "Les manifestations sont strictement interdites et dispersées par la force par les services de sécurité ; sanctions sévères pour les instigateurs.",
+      "highNotice": "Les manifestations pacifiques sont protégées par la loi sans nécessiter d'autorisation complexe des forces de police."
+    },
+    "transparencyScore": {
+      "title": "Transparence & Responsabilité Gouvernementale",
+      "desc": "Ouverture du budget de l'État, transparence des appels d'offres publics et facilité d'accès aux données des enquêtes anticorruption.",
+      "lowNotice": "Les dépenses publiques et les transactions de l'État sont tenues strictement secrètes sous couvert de secret d'État.",
+      "highNotice": "Tous les audits financiers et les dépenses publiques sont publiés ouvertement à l'attention du peuple."
+    },
+    "mediaScore": {
+      "title": "Liberté de la Presse & des Médias",
+      "desc": "Indépendance de la presse écrite, de la télévision et des journalistes pour mener des enquêtes sans censure ni ingérence des autorités.",
+      "lowNotice": "Toutes les chaînes de télévision et agences de presse opèrent sous le mandat et la censure du ministère de l'Information.",
+      "highNotice": "Le journalisme d'investigation opère librement et contrôle chaque politique publique sans ingérence."
+    },
+    "internetScore": {
+      "title": "Ouverture de l'Accès Internet & de l'Information Numérique",
+      "desc": "Niveau d'ouverture des réseaux de télécommunications Internet aux portails d'actualités mondiaux, aux réseaux sociaux et au trafic web mondial.",
+      "lowNotice": "L'État impose un pare-feu national et un intranet fermé ; l'accès au web mondial est strictement filtré.",
+      "highNotice": "Accès Internet libre sans censure par pare-feu ; débit du réseau numérique conforme aux standards mondiaux."
+    },
+    "borderScore": {
+      "title": "Ouverture des Frontières & Politique de Visas",
+      "desc": "Politique nationale d'immigration concernant l'arrivée des touristes internationaux, expatriés, travailleurs étrangers et réfugiés.",
+      "lowNotice": "Les frontières sont hermétiquement fermées sous surveillance militaire ; les visas étrangers sont presque impossibles à obtenir.",
+      "highNotice": "Exemption de visa de visite accordée à des dizaines de pays partenaires pour attirer touristes et investisseurs."
+    },
+    "tradeScore": {
+      "title": "Politique Tarifaire & Commerce International",
+      "desc": "Degré d'ouverture des réglementations d'importation et d'exportation de marchandises, droits de douane, tarifs protectionnistes et quotas commerciaux.",
+      "lowNotice": "Application d'un protectionnisme tarifaire extrême et de quotas stricts afin d'imposer la substitution aux importations.",
+      "highNotice": "Suppression des barrières tarifaires commerciales et ouverture maximale des zones de libre-échange."
+    },
+    "diplomacyScore": {
+      "title": "Engagement dans la Coopération Mondiale & la Diplomatie",
+      "desc": "Engagement diplomatique du pays dans les organisations internationales, traités multilatéraux, pactes de défense et missions de paix de l'ONU.",
+      "lowNotice": "Doctrine isolationniste non-alignée rigide ; refus de s'engager dans les traités et conventions internationales.",
+      "highNotice": "L'État joue un rôle actif de moteur principal des initiatives multilatérales et des missions de paix mondiale."
+    }
+  }
+}

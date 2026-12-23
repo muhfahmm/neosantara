@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "Eroberte Gebiete",
+    "infoTitle": "Eroberte Gebiete",
+    "infoDescription": "Diese Liste enthält vollständig annektierte Länder sowie Städte, die noch separat kontrolliert werden. Die Daten folgen den Kontrolländerungen auf der Karte.",
+    "emptyTitle": "Noch keine eroberten Gebiete",
+    "emptyDescription": "Gebiete oder Städte unter Kontrolle von {country} erscheinen hier.",
+    "countryFallback": "Land"
+  },
+  "summary": {
+    "description": "Gebiete unter Kontrolle von {country}",
+    "annexedCountries": "Annektierte Länder: {count}",
+    "capturedCities": "Eroberte Städte: {count}"
+  },
+  "territory": {
+    "fullAnnexation": "Vollständige Annexion",
+    "capturedCityCount": "{count} eroberte Städte",
+    "showCities": "Städte anzeigen ({count})"
+  }
+}

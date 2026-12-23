@@ -1,0 +1,76 @@
+{
+  "title": "Halk Memnuniyeti",
+  "infoButton": "Halk memnuniyeti istatistik bilgileri",
+  "civilSatisfaction": "Sivil Memnuniyet:",
+  "statisticsTab": "İstatistikler",
+  "increaseTab": "Memnuniyeti Artır",
+  "sectors": {
+    "tax": "Vergiler",
+    "goodsPrices": "Temel Mal Fiyatları",
+    "foodProduction": "Gıda Üretimi",
+    "electricityProduction": "Elektrik Üretimi",
+    "housing": "Konut ve Yerleşim",
+    "publicServices": "Kamu Hizmetleri ve Kamusal Alanlar",
+    "doctrine": "Doktrin ve Açıklık",
+    "economicPolicy": "Ekonomi Politikası ve Sistemi",
+    "subsidies": "Sübvansiyon Tahsisi ve Politikası"
+  },
+  "info": {
+    "title": "Halk Memnuniyeti İstatistik Bilgileri",
+    "description": "Memnuniyet değeri genel durumu ve vergi, fiyatlar, gıda ile kamu hizmetleri gibi sektörel göstergeleri özetler. Puanları incelemek için İstatistikler sekmesini kullanın ve puanı etkileyen politikaları görmek için ilgili sektörlere erişin."
+  },
+  "rankingModal": {
+    "title": "Başkanlık Sıralaması",
+    "subtitle": "Sıralama puanı değişim nedenlerinin dökümü",
+    "currentScore": "Mevcut puan",
+    "calculatedDecay": "Hesaplanan düşüş",
+    "counterPerMonth": "{value} sayaç/ay",
+    "normalEstimate": "Normal tahmin: memnuniyet {satisfaction}, açıklık {openness}, {lowSectors} düşük sektör ve Kültür bonusu. Sayaç, aktif krizler veya hizmet açığı baskısı dahil değildir.",
+    "allDirectSources": "Tüm doğrudan düşüş kaynakları",
+    "decayFactorsTitle": "Düşüş faktörleri ve uygulama notları",
+    "satisfactionMultiplierLabel": "Memnuniyet çarpanı:",
+    "satisfactionMultiplierText": "25: 0,10 · 40: 0,30 · 65: 0,60 · 80: 0,85 · >80: 1,00.",
+    "currentDirectionLabel": "Mevcut yön:",
+    "currentDirectionText": "düşük memnuniyet/sektör/açıklık ve Kültür bonusu çarpanı küçülterek düşüşü yavaşlatır. Sektör cezaları geçerliliğini korur.",
+    "crisisLabel": "30 günlük kriz:",
+    "crisisText": "aktif afet/salgın, reddedilmiş olaylar dahil olmak üzere 1,00 çarpanını zorunlu kılar.",
+    "oldSaveLabel": "Eski kayıt:",
+    "oldSaveText": "eski eşik değerleri çarpan olarak okunabilir ve sayaç ilerlemesini değiştirebilir.",
+    "distinguishableImpactsTitle": "Ayırt edilmesi gereken etkiler",
+    "distinguishableImpactsP1": "13 puanlık elektrik cezası bildirimde yazmaktadır ancak uygulama yardımcısı henüz bağlanmamıştır. Memnuniyet/sektörler üzerinden dolaylı etki hâlâ mümkündür.",
+    "distinguishableImpactsP2": "Diplomatik itibar, sıralamadan farklıdır. Memnuniyetin düşmesi sıralamayı doğrudan düşürmez.",
+    "rangeNote": "Puan aralığı 0-100; 1 puan darbe tetikleyebilir. Bonuslar: gösteri taleplerini karşılama +10, afet/salgını yönetme +5, polis müdahalesi +2.",
+    "penalties": [
+      {
+        "title": "Zamanla otomatik düşüş",
+        "amount": "Tam sayaç = azalan puan",
+        "detail": "Sayaç, çarpana göre her ay artar. Birden fazla ay aynı anda birkaç puan düşürebilir."
+      },
+      {
+        "title": "Düşük memnuniyetli sektörler",
+        "amount": "Sektör başına 2, her 6 ayda bir (en fazla 10)",
+        "detail": "9 sektör için <25 eşiği: vergi, fiyatlar, gıda, elektrik, konut, kamu hizmetleri, sağlık, hukuk, açıklık. Kamu hizmetleri (11), sağlık (12) ve hukuk (5) başlangıç değerleri şimdiden eşiğin altındadır."
+      },
+      {
+        "title": "Çözülmemiş gösteriler",
+        "amount": "Simülasyon günü başına gösteri başına 1",
+        "detail": "Gösteri aktif, görmezden gelinmiş veya henüz durumsuz olduğu sürece sayılır; tamamlanmış gösteriler/ayaklanmalar için geçerli değildir."
+      },
+      {
+        "title": "Gösterilerin güvenlik güçleriyle dağıtılması",
+        "amount": "2 / 5 / 5 / 10 / 20; 5 artabilir",
+        "detail": "Yöntem sırası: TOMA, biber gazı, sokağa çıkma yasağı, özel harekât polisi, ordu. Ayaklanmayı tetikleyen başarısızlık +5 ekler."
+      },
+      {
+        "title": "Afet veya salgın yardımını reddetme",
+        "amount": "Ret başına 4",
+        "detail": "Doğal afet veya salgın bildirimindeki yardım reddedildiğinde/görmezden gelindiğinde uygulanır."
+      },
+      {
+        "title": "Müdahale edilmeden süresi dolan afet veya salgın",
+        "amount": "Olay başına 1",
+        "detail": "Olay, kayıtlı bir müdahale veya ret olmadan sona erdiğinde bir kez uygulanır."
+      }
+    ]
+  }
+}

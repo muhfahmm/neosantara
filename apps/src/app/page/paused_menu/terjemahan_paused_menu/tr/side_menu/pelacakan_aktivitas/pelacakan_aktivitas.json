@@ -1,0 +1,15 @@
+{
+  "source": "Kaynak",
+  "ongoingCount": "{count} devam eden faaliyet",
+  "subtitle": "DİPLOMASİ VE SAVUNMA FAALİYETLERİ",
+  "activeSince": "Başlangıç",
+  "eta": "Tahminî Varış",
+  "target": "Hedef",
+  "intercept": "Engelle / İptal Et",
+  "title": "Faaliyet Takibi",
+  "empty": "Devam eden bir faaliyet yok.",
+  "actions": {
+    "open": "Faaliyet takibini aç",
+    "close": "Faaliyet takibini kapat"
+  }
+}

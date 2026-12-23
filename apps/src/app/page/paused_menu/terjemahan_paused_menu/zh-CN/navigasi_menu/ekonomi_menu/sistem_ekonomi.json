@@ -1,0 +1,180 @@
+{
+  "title": "经济政策与体制",
+  "infoButton": "经济政策与体制信息",
+  "ariaLabel": "经济政策与体制板块",
+  "monthUnit": "个月",
+  "yearUnit": "年",
+  "tabs": {
+    "spectrum": "体制光谱",
+    "policies": "政策卡",
+    "ownership": "生产所有权"
+  },
+  "satisfaction": "民众满意度指数（经济政策）",
+  "info": {
+    "title": "经济政策与体制信息",
+    "description": "调整经济体制光谱、选择行业政策，并设定生产部门的所有权或国有化水平。政策调整将塑造国家经济方向以及国家利润分配比例。"
+  },
+  "spectrum": {
+    "populationImpact": "人口影响",
+    "policyScore": "政策评分：{score}/100",
+    "category": "类别：{category}",
+    "centralizedScale": "0% 集权（指令经济）",
+    "freeMarketScale": "100% 自由市场",
+    "netPopulationImpact": "净人口影响",
+    "gdpGrowthBonus": "GDP 增长加成",
+    "categories": {
+      "centralized": "集权体制",
+      "mixed": "混合体制",
+      "freeMarket": "自由市场"
+    },
+    "presets": {
+      "command": "绝对指令",
+      "socialism": "社会主义",
+      "mixed": "混合经济",
+      "regulatedMarket": "受监管市场",
+      "laissezFaire": "自由放任"
+    },
+    "systems": {
+      "command": {
+        "title": "指令经济（Command Economy）",
+        "description": "政府对定价、生产配额和资源分配拥有绝对控制权。国有企业主导所有经济部门。"
+      },
+      "marketSocialism": {
+        "title": "市场社会主义（Market Socialism）",
+        "description": "关键行业由国家严格监管控制，而中小企业允许在有限的收益规则下运营。"
+      },
+      "mixed": {
+        "title": "混合经济（Mixed Economy）",
+        "description": "在政府监管角色与私营市场机制自由度之间取得理想平衡。国家负责管理基础公共服务。"
+      },
+      "regulatedMarket": {
+        "title": "受监管的自由市场（Regulated Market）",
+        "description": "私营市场是经济增长的主要驱动力。政府专注于监管商业竞争与宏观稳定。"
+      },
+      "laissezFaire": {
+        "title": "自由放任 / 自由资本主义",
+        "description": "全面去监管与无限制的市场自由。商业竞争完全遵循供求规律运行。"
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "基础物价管控",
+      "optionA": {
+        "label": "最高限价 / 国家价格上限",
+        "effect": "物价保持稳定，但商品短缺的风险上升。"
+      },
+      "optionB": {
+        "label": "纯粹市场机制",
+        "effect": "商品供应充足，但容易出现突发通货膨胀飙升。"
+      }
+    },
+    "strategic_ownership": {
+      "name": "战略产业所有权",
+      "optionA": {
+        "label": "国企垄断 / 国有化",
+        "effect": "国库收入增加，但运营效率较低。"
+      },
+      "optionB": {
+        "label": "私有化与私人投资者",
+        "effect": "创新和效率大幅提升，但国家特许权使用费减少。"
+      }
+    },
+    "trade_policy": {
+      "name": "对外贸易监管",
+      "optionA": {
+        "label": "严格保护主义",
+        "effect": "国内产业受到保护，但消费者选择受限。"
+      },
+      "optionB": {
+        "label": "自由贸易（Free Trade）",
+        "effect": "进出口大幅增长，但本地产业面临更激烈的竞争。"
+      }
+    },
+    "labor_regulation": {
+      "name": "劳动政策与最低工资",
+      "optionA": {
+        "label": "高最低工资与严格保护",
+        "effect": "工人福利提高，但对外资的吸引力下降。"
+      },
+      "optionB": {
+        "label": "用工灵活性与自由合同",
+        "effect": "就业吸纳能力强，但社会不平等的潜在风险上升。"
+      }
+    },
+    "land_property_rights": {
+      "name": "土地与财产权",
+      "optionA": {
+        "label": "国家所有与集体使用权",
+        "effect": "土地与住房由国家掌握；民众获得集体使用权。"
+      },
+      "optionB": {
+        "label": "绝对私有财产权",
+        "effect": "土地与房产可自由买卖交易。"
+      }
+    },
+    "labor_unions_rights": {
+      "name": "工会权利与管理权",
+      "optionA": {
+        "label": "国家工会与工人委员会",
+        "effect": "工会成为国家机构；工厂管理由集体工人委员会参与。"
+      },
+      "optionB": {
+        "label": "劳动力市场自由化",
+        "effect": "由私营管理层主导；为保障供应链顺畅，罢工可能受到限制。"
+      }
+    },
+    "monetary_banking": {
+      "name": "货币与银行政策",
+      "optionA": {
+        "label": "单一中央银行与外汇管制",
+        "effect": "银行由国家控制；外汇受到管制，限制资本外逃至海外。"
+      },
+      "optionB": {
+        "label": "私营银行与资本自由流动",
+        "effect": "银行业富有竞争力；资本流入与流出不受阻碍。"
+      }
+    }
+  },
+  "ownership": {
+    "level": "等级",
+    "stateShare": "国有份额：{percent}%",
+    "calculatingElectricity": "正在计算电力盈余估算...",
+    "electricityEstimate": "盈余的预估国有份额：{surplus} MW × {price} NEO × {percent}% = {amount} NEO。由于电力尚未纳入买卖交易，此预估金额暂未计入国家预算。",
+    "errors": {
+      "noMetadata": "发电厂元数据不可用；暂无法计算盈余估算。",
+      "loadFailed": "加载发电厂元数据失败。"
+    },
+    "sectors": {
+      "electricity": "电力",
+      "mineralsEnergy": "矿产与能源",
+      "manufacturing": "制造业",
+      "livestock": "畜牧业",
+      "agriculture": "农业",
+      "fisheries": "渔业",
+      "foodProcessing": "食品加工"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "自由市场",
+        "description": "该行业由私营企业运营；国家收取基础税收和特许权使用费。"
+      },
+      "strictRegulation": {
+        "name": "严格监管",
+        "description": "国家调控价格与配额，但私营企业仍占主导地位。"
+      },
+      "mixed": {
+        "name": "混合经济",
+        "description": "国家持有多数股权并监管私营运营商。"
+      },
+      "stateDominance": {
+        "name": "国家主导",
+        "description": "国家掌控几乎所有的生产性资产。"
+      },
+      "fullNationalization": {
+        "name": "完全国有化",
+        "description": "所有生产性资产均由国家直接管理。"
+      }
+    }
+  }
+}

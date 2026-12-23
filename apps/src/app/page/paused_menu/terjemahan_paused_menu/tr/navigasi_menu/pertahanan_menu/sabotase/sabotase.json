@@ -1,0 +1,97 @@
+{
+  "menu": {
+    "title": "Sabotaj",
+    "targetFallback": "Hedef",
+    "infoTitle": "İstihbarat",
+    "infoDescription": "Diğer ülkelere karşı gizli operasyonlar yürütmek için Sabotaj'ı kullanın. Her operasyon bütçe gerektirir ve diplomatik sonuçlar doğurabilir; riskleri ve beklenen sonuçları göz önünde bulundurarak hedef seçin.",
+    "searchPlaceholder": "Hedef ülke ara...",
+    "searchAriaLabel": "Hedef ülke ara",
+    "spionageTab": "Casusluk",
+    "sabotageTab": "Sabotaj"
+  },
+  "table": {
+    "number": "No",
+    "country": "Ülke",
+    "land": "Kara",
+    "sea": "Deniz",
+    "air": "Hava",
+    "totalPower": "Toplam Güç",
+    "actions": "İşlemler",
+    "actionTitle": "Sabotaj operasyonu başlat",
+    "actionAria": "{country} ülkesinde sabotaj operasyonu başlat"
+  },
+  "confirmation": {
+    "title": "{target} Sabotaj Onayı",
+    "operationTarget": "Sabotaj Tesisi Hedefi",
+    "personnelTitle": "Sabotaj Personeli",
+    "personnelCount": "Sabotajcı: {count}",
+    "recruit": "İşe Al",
+    "sendPersonnel": "Gönderilecek personel:",
+    "maximum": "En fazla ({count})",
+    "decrease": "Sabotaj personelini azalt",
+    "increase": "Sabotaj personelini artır",
+    "countAria": "Sabotaj personeli sayısı",
+    "cancel": "İptal",
+    "launch": "Sabotajı Başlat",
+    "depleted": "Sabotajcı Kalmadı",
+    "insufficientPersonnel": "Mevcut sabotajcı {available}, ancak operasyon için {required} personel gerekiyor.",
+    "targets": {
+      "pabrik_militer": {
+        "label": "Askeri Tesis ve Fabrikalar",
+        "legacyLabel": "Askeri Tesisler",
+        "description": "Düşmanın mühimmat depolarını, tank fabrikalarını, uçak hangarlarını veya savaş gemisi tersanelerini havaya uçurur."
+      },
+      "infrastruktur_energi": {
+        "label": "Elektrik ve Enerji Altyapısı",
+        "description": "Elektrik santrali trafo merkezlerini, petrol rafinerilerini veya enerji reaktörü tesislerini devre dışı bırakır."
+      },
+      "rantai_pasok": {
+        "label": "Gıda Üretimi Sabotajı",
+        "description": "Hayvancılık, Tarım, Balıkçılık ve İşlenmiş Gıda üretim binalarının %5'ini yok eder (tür başına en az 1)."
+      },
+      "manufaktur": {
+        "label": "İmalat Sabotajı",
+        "description": "Yarı iletken, makine, demir, çimento ve kereste fabrika binalarının %5'ini yok eder (tür başına en az 1)."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Seyahat maliyeti",
+    "calculating": "Hesaplanıyor...",
+    "barrels": "varil petrol",
+    "stock": "Stok",
+    "remaining": "Kalan",
+    "fallback": "Veritabanı tarifesi mevcut değil; maliyet geçici tahmin kullanıyor.",
+    "insufficient": "Petrol stoku yetersiz",
+    "warning": "Uyarı: kalan petrol, termik santralin günlük ihtiyacının ({amount} varil) altında."
+  },
+  "recruit": {
+    "title": "Sabotajcı Yetiştir",
+    "personnelNow": "Mevcut Sabotajcı:",
+    "person": "personel",
+    "costPerPerson": "Kişi Başına Maliyet:",
+    "count": "Alım Sayısı:",
+    "maximum": "En fazla ({count})",
+    "totalCost": "Toplam Alım Maliyeti:",
+    "availableBalance": "Mevcut Hazine / Bakiye:",
+    "confirm": "İşe Al ({count})",
+    "insufficientFunds": "Yetersiz NEO"
+  },
+  "result": {
+    "title": "Sabotaj Operasyonu Sonucu",
+    "success": "Sabotaj Eylemi Başarılı",
+    "failure": "Sabotaj Eylemi Başarısız",
+    "successMessage": "Sabotaj operasyonu{operationTarget}, {target} ülkesinde başarıyla gerçekleştirildi. Hedef tesis havaya uçuruldu veya devre dışı bırakıldı.",
+    "failureMessage": "Sabotaj operasyonu{operationTarget}, {target} ülkesinde başarısız oldu. Sabotaj ekibi rakip güvenlik sistemleri tarafından engellendi.",
+    "lossTitleMilitary": "Düşman Tesisi Askeri Ekipman Kayıpları",
+    "lossTitleEnergy": "Düşman Enerji Altyapısı Kayıpları",
+    "lossTitleFood": "Düşman Gıda Üretim Binası Kayıpları",
+    "lossTitleManufacturing": "Düşman İmalat Binası Kayıpları",
+    "lossDescriptionMilitary": "Sabotaj, hedefin askeri teçhizat tesislerinin %5'ini başarıyla devre dışı bıraktı. Yok edilen birimlerin dökümü:",
+    "lossDescriptionEnergy": "Sabotaj, hedefin elektrik ve enerji madenciliği binalarının %5'ini yok etti (tür başına en az 1). Kayıpların dökümü:",
+    "lossDescriptionFood": "Sabotaj, hedefin dört gıda üretimi sekmesindeki binaların %5'ini yok etti (tür başına en az 1). Yok edilen binaların dökümü:",
+    "lossDescriptionManufacturing": "Sabotaj, İmalat kategorisindeki binaların %5'ini yok etti (tür başına en az 1). Yok edilen binaların dökümü:",
+    "successChance": "Operasyon başlatıldığında başarı şansı:",
+    "close": "Kapat"
+  }
+}

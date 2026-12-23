@@ -1,0 +1,180 @@
+{
+  "title": "Políticas y sistema económico",
+  "infoButton": "Información de políticas y sistema económico",
+  "ariaLabel": "Sección de políticas y sistema económico",
+  "monthUnit": "meses",
+  "yearUnit": "años",
+  "tabs": {
+    "spectrum": "Espectro del sistema",
+    "policies": "Tarjetas de política",
+    "ownership": "Propiedad productiva"
+  },
+  "satisfaction": "Índice de satisfacción popular (Política económica)",
+  "info": {
+    "title": "Información de políticas y sistema económico",
+    "description": "Ajusta el espectro del sistema económico, elige políticas sectoriales y regula la propiedad o el nivel de nacionalización de los sectores productivos. Los cambios de política moldean el rumbo económico y la participación estatal en las ganancias."
+  },
+  "spectrum": {
+    "populationImpact": "Impacto en la población",
+    "policyScore": "Puntuación de política: {score}/100",
+    "category": "Categoría: {category}",
+    "centralizedScale": "0% CENTRALIZADO (MANDO)",
+    "freeMarketScale": "100% LIBRE MERCADO",
+    "netPopulationImpact": "Impacto neto en la población",
+    "gdpGrowthBonus": "Bonificación de crecimiento del PIB",
+    "categories": {
+      "centralized": "Centralizado",
+      "mixed": "Mixto",
+      "freeMarket": "Libre mercado"
+    },
+    "presets": {
+      "command": "Mando absoluto",
+      "socialism": "Socialismo",
+      "mixed": "Mixta",
+      "regulatedMarket": "Mercado regulado",
+      "laissezFaire": "Laissez-Faire"
+    },
+    "systems": {
+      "command": {
+        "title": "Economía de mando (Command Economy)",
+        "description": "El gobierno mantiene el control absoluto sobre la fijación de precios, las cuotas de producción y la asignación de recursos. Las empresas estatales dominan todos los sectores económicos."
+      },
+      "marketSocialism": {
+        "title": "Socialismo de mercado (Market Socialism)",
+        "description": "Los sectores vitales están bajo control estatal con regulación estricta, mientras que las pequeñas y medianas empresas pueden operar con márgenes de rendimiento limitados."
+      },
+      "mixed": {
+        "title": "Economía mixta (Mixed Economy)",
+        "description": "Equilibrio ideal entre el rol regulador del gobierno y la libertad de los mecanismos del mercado privado. El Estado gestiona los servicios públicos fundamentales."
+      },
+      "regulatedMarket": {
+        "title": "Libre mercado regulado (Regulated Market)",
+        "description": "El mercado privado es el motor principal del crecimiento económico. El gobierno se enfoca en supervisar la competencia empresarial y la estabilidad macroeconómica."
+      },
+      "laissezFaire": {
+        "title": "Laissez-Faire / Capitalismo libre",
+        "description": "Desregulación total y libertad de mercado sin restricciones. La competencia empresarial se rige por la ley de oferta y demanda."
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "Control de precios básicos",
+      "optionA": {
+        "label": "Precio máximo estatal",
+        "effect": "Se mantiene la estabilidad de precios, pero aumenta el riesgo de escasez de inventario."
+      },
+      "optionB": {
+        "label": "Mecanismo de mercado puro",
+        "effect": "Abundante oferta de bienes, pero propenso a picos repentinos de inflación."
+      }
+    },
+    "strategic_ownership": {
+      "name": "Propiedad de industrias estratégicas",
+      "optionA": {
+        "label": "Monopolio estatal / Nacionalización",
+        "effect": "Aumentan los ingresos del tesoro estatal, pero disminuye la eficiencia operativa."
+      },
+      "optionB": {
+        "label": "Privatización e inversores privados",
+        "effect": "La innovación y la eficiencia crecen rápidamente, pero las regalías estatales son menores."
+      }
+    },
+    "trade_policy": {
+      "name": "Regulación del comercio exterior",
+      "optionA": {
+        "label": "Proteccionismo estricto",
+        "effect": "La industria nacional queda protegida, pero las opciones del consumidor se reducen."
+      },
+      "optionB": {
+        "label": "Libre comercio (Free Trade)",
+        "effect": "Las exportaciones e importaciones crecen rápido, pero la competencia para la industria local es más dura."
+      }
+    },
+    "labor_regulation": {
+      "name": "Política laboral y salario mínimo",
+      "optionA": {
+        "label": "Salario mínimo alto y protección estricta",
+        "effect": "Mejora el bienestar laboral, pero disminuye el atractivo para la inversión extranjera."
+      },
+      "optionB": {
+        "label": "Flexibilidad laboral y contratos libres",
+        "effect": "Alta absorción de empleo, pero aumenta el potencial de desigualdad social."
+      }
+    },
+    "land_property_rights": {
+      "name": "Derechos de propiedad de tierra e inmuebles",
+      "optionA": {
+        "label": "Propiedad estatal y derecho de uso comunal",
+        "effect": "La tierra y la vivienda son controladas por el Estado; la población recibe derechos de uso comunal."
+      },
+      "optionB": {
+        "label": "Propiedad privada absoluta",
+        "effect": "La compraventa de tierras y propiedades se realiza libremente."
+      }
+    },
+    "labor_unions_rights": {
+      "name": "Derechos sindicales vs. derechos de gestión",
+      "optionA": {
+        "label": "Sindicatos estatales y consejos obreros",
+        "effect": "Los sindicatos pasan a ser órganos del Estado; la gestión fabril incluye consejos obreros colectivos."
+      },
+      "optionB": {
+        "label": "Libertad del mercado laboral",
+        "effect": "La dirección privada lidera; las huelgas pueden restringirse para mantener fluida la cadena de suministro."
+      }
+    },
+    "monetary_banking": {
+      "name": "Política monetaria y bancaria",
+      "optionA": {
+        "label": "Banco central único y control de divisas",
+        "effect": "La banca está controlada por el Estado; las divisas se regulan y se limita la fuga de capitales al exterior."
+      },
+      "optionB": {
+        "label": "Banca privada y libre flujo de capitales",
+        "effect": "Banca competitiva; los flujos de entrada y salida de capital operan sin trabas."
+      }
+    }
+  },
+  "ownership": {
+    "level": "Nivel",
+    "stateShare": "Participación estatal: {percent}%",
+    "calculatingElectricity": "Calculando estimación de excedente eléctrico...",
+    "electricityEstimate": "Estimación de participación estatal del excedente: {surplus} MW × {price} NEO × {percent}% = {amount} NEO. Esta estimación aún no se incluye en el Presupuesto Nacional porque la electricidad todavía no cuenta con transacciones de compraventa.",
+    "errors": {
+      "noMetadata": "Metadatos de centrales eléctricas no disponibles; aún no es posible calcular la estimación del excedente.",
+      "loadFailed": "No se pudieron cargar los metadatos de las centrales eléctricas."
+    },
+    "sectors": {
+      "electricity": "Electricidad",
+      "mineralsEnergy": "Minerales y energía",
+      "manufacturing": "Manufactura",
+      "livestock": "Ganadería",
+      "agriculture": "Agricultura",
+      "fisheries": "Pesca",
+      "foodProcessing": "Alimentos procesados"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "Libre mercado",
+        "description": "El sector es gestionado por privados; el Estado recibe impuestos y regalías básicas."
+      },
+      "strictRegulation": {
+        "name": "Regulación estricta",
+        "description": "El Estado regula precios y cuotas, mientras que el sector privado sigue siendo dominante."
+      },
+      "mixed": {
+        "name": "Economía mixta",
+        "description": "El Estado posee participación mayoritaria y supervisa a los operadores privados."
+      },
+      "stateDominance": {
+        "name": "Dominio estatal",
+        "description": "El Estado controla casi la totalidad de los activos productivos."
+      },
+      "fullNationalization": {
+        "name": "Nacionalización total",
+        "description": "Todos los activos productivos son gestionados por el Estado."
+      }
+    }
+  }
+}

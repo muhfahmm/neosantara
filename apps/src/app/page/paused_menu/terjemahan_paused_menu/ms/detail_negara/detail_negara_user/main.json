@@ -1,0 +1,18 @@
+{
+  "subtitle": "Butiran Negara Anda Sendiri",
+  "badge": "NEGARA ANDA",
+  "capital": "Ibu Negara",
+  "population": "Populasi",
+  "treasury": "Perbendaharaan Negara",
+  "ideology": "Ideologi",
+  "religion": "Agama Utama",
+  "dailyGdp": "KDNK Harian",
+  "faithVictory": "Kemenangan Agama",
+  "ideologyVictory": "Kemenangan Ideologi",
+  "militaryPower": "Jumlah Kekuatan Tentera (Kuasa)",
+  "land": "Darat",
+  "sea": "Laut",
+  "air": "Udara",
+  "footer": "Ini ialah negara yang sedang anda pimpin",
+  "loadError": "Gagal memuatkan data negara: {error}"
+}

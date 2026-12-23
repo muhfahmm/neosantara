@@ -1,0 +1,76 @@
+{
+  "title": "Kepuasan Rakyat",
+  "infoButton": "Maklumat statistik kepuasan rakyat",
+  "civilSatisfaction": "Kepuasan Awam:",
+  "statisticsTab": "Statistik",
+  "increaseTab": "Tingkatkan Kepuasan",
+  "sectors": {
+    "tax": "Cukai",
+    "goodsPrices": "Harga Barangan Asas",
+    "foodProduction": "Pengeluaran Makanan",
+    "electricityProduction": "Pengeluaran Elektrik",
+    "housing": "Perumahan & Petempatan",
+    "publicServices": "Perkhidmatan Awam & Tempat Awam",
+    "doctrine": "Doktrin & Keterbukaan",
+    "economicPolicy": "Dasar & Sistem Ekonomi",
+    "subsidies": "Peruntukan & Dasar Subsidi"
+  },
+  "info": {
+    "title": "Maklumat Statistik Kepuasan Rakyat",
+    "description": "Nilai kepuasan merumuskan keadaan umum dan petunjuk sektor seperti cukai, harga, makanan, serta perkhidmatan awam. Gunakan tab Statistik untuk menyemak skor dan akses sektor berkaitan untuk melihat dasar yang mempengaruhinya."
+  },
+  "rankingModal": {
+    "title": "Kedudukan Presiden",
+    "subtitle": "Butiran punca perubahan nilai kedudukan",
+    "currentScore": "Nilai semasa",
+    "calculatedDecay": "Susutan dikira",
+    "counterPerMonth": "{value} pembilang/bulan",
+    "normalEstimate": "Anggaran normal: kepuasan {satisfaction}, keterbukaan {openness}, {lowSectors} sektor rendah, dan bonus Kebudayaan. Tidak termasuk pembilang, krisis aktif, atau tekanan defisit perkhidmatan.",
+    "allDirectSources": "Semua sumber penurunan langsung",
+    "decayFactorsTitle": "Faktor susutan dan nota pelaksanaan",
+    "satisfactionMultiplierLabel": "Pengganda kepuasan:",
+    "satisfactionMultiplierText": "25: 0.10 · 40: 0.30 · 65: 0.60 · 80: 0.85 · >80: 1.00.",
+    "currentDirectionLabel": "Kesan semasa:",
+    "currentDirectionText": "kepuasan/sektor/keterbukaan rendah dan bonus Kebudayaan mengecilkan pengganda, sekali gus memperlahankan susutan. Penalti sektor masih terpakai.",
+    "crisisLabel": "Krisis 30 hari:",
+    "crisisText": "bencana/wabak aktif memaksa pengganda 1.00, termasuk peristiwa yang telah ditolak.",
+    "oldSaveLabel": "Simpanan lama:",
+    "oldSaveText": "ambang lama boleh dibaca sebagai pengganda dan mengubah kemajuan pembilang.",
+    "distinguishableImpactsTitle": "Kesan yang perlu dibezakan",
+    "distinguishableImpactsP1": "Penalti elektrik 13 mata tercatat dalam pemberitahuan, tetapi fungsi pembantu pelaksanaannya belum disambungkan lagi. Kesan tidak langsung melalui kepuasan/sektor masih boleh berlaku.",
+    "distinguishableImpactsP2": "Reputasi diplomatik berbeza daripada kedudukan presiden. Kepuasan yang menurun tidak mengurangkan kedudukan secara langsung.",
+    "rangeNote": "Julat nilai 0–100; nilai 1 boleh mencetuskan rampasan kuasa. Bonus: penuhi tuntutan demonstrasi +10, tangani bencana/wabak +5, tindak balas polis +2.",
+    "penalties": [
+      {
+        "title": "Susutan automatik mengikut masa",
+        "amount": "Pembilang bulat = mata berkurang",
+        "detail": "Pembilang bertambah setiap bulan mengikut pengganda. Beberapa bulan sekali gus boleh mengurangkan beberapa mata."
+      },
+      {
+        "title": "Sektor kepuasan rendah",
+        "amount": "2 setiap sektor, setiap 6 bulan (maksimum 10)",
+        "detail": "Ambang <25 bagi 9 sektor: cukai, harga, makanan, elektrik, perumahan, perkhidmatan awam, kesihatan, undang-undang, keterbukaan. Nilai awal perkhidmatan awam (11), kesihatan (12), dan undang-undang (5) sudah berada di bawah ambang."
+      },
+      {
+        "title": "Demonstrasi yang belum ditangani",
+        "amount": "1 setiap demonstrasi setiap hari simulasi",
+        "detail": "Dikira selagi demonstrasi berstatus aktif, diabaikan, atau belum berstatus; tidak terpakai untuk demonstrasi selesai/rusuhan."
+      },
+      {
+        "title": "Penyuraian demonstrasi dengan pihak berkuasa",
+        "amount": "2 / 5 / 5 / 10 / 20; boleh bertambah 5",
+        "detail": "Urutan kaedah: meriam air, gas pemedih mata, perintah berkurung, pasukan khas polis, tentera. Kegagalan yang mencetuskan rusuhan menambah 5."
+      },
+      {
+        "title": "Menolak bantuan bencana atau wabak",
+        "amount": "4 setiap penolakan",
+        "detail": "Dikenakan apabila bantuan pada pemberitahuan bencana alam atau wabak ditolak/diabaikan."
+      },
+      {
+        "title": "Bencana atau wabak tamat tempoh tanpa penanganan",
+        "amount": "1 setiap kejadian",
+        "detail": "Sekali apabila peristiwa berakhir tanpa penanganan mahupun penolakan direkodkan."
+      }
+    ]
+  }
+}

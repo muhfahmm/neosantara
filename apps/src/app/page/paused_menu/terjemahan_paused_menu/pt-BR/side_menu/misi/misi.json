@@ -1,0 +1,813 @@
+{
+  "title": "Missões do Presidente",
+  "mainMissions": "Missões Ativas",
+  "claimReward": "Resgatar Recompensa",
+  "completed": "Concluída",
+  "dailyMissions": "Missões Diárias",
+  "progress": "Progresso",
+  "noActiveMissions": "Não há missões ativas no momento.",
+  "expTotal": "Experiência Total",
+  "xpUnit": "XP",
+  "suggestedReward": "Recompensa sugerida",
+  "start": "Iniciar",
+  "previousRewards": "Recompensas de Missões Anteriores",
+  "unclaimed": "não resgatada",
+  "instructions": {
+    "kepuasan_target": "Aumente o índice de satisfação popular para pelo menos 80% por meio da realização de eventos ou políticas públicas.",
+    "event": "Abra o menu Satisfação Popular e escolha organizar o evento \"{title}\" para alegrar os cidadãos.",
+    "kesejahteraan": "Abra o menu População e Bem-Estar e lance o programa \"{title}\" para elevar o padrão de vida da população.",
+    "pinjam_negara": "Abra o menu Finanças e Dívida e solicite um empréstimo bilateral de capital de um país parceiro.",
+    "pinjam_bank": "Abra o menu Finanças e Dívida e solicite um empréstimo de emergência junto ao Banco Internacional.",
+    "hutang_lunas": "Abra o menu Finanças e Dívida e pague e quite as parcelas do empréstimo nacional em andamento.",
+    "pajak": "Abra o menu Impostos Nacionais e ajuste as alíquotas tributárias do país conforme orientado.",
+    "ekonomi_default": "Abra o menu Economia e Orçamento Nacional e aplique a medida política \"{title}\".",
+    "plt_target": "Abra o menu Produção de Energia Elétrica e construa pelo menos {target} unidades da usina {title}.",
+    "sda_target": "Abra o menu Produção de Recursos Naturais e construa pelo menos {target} unidades da instalação {title}.",
+    "pabrik_target": "Abra o menu Indústria e Manufatura e construa pelo menos {target} unidades de {title}.",
+    "peternakan_target": "Abra o setor de Pecuária e desenvolva pelo menos {target} unidades da instalação {title}.",
+    "agrikultur_target": "Abra o setor de Agricultura e construa pelo menos {target} unidades de {title}.",
+    "perikanan_target": "Abra o setor de Pesca e desenvolva pelo menos {target} unidades da instalação {title}.",
+    "pangan_target": "Abra o menu Produção de Alimentos e construa pelo menos {target} unidades de {title}.",
+    "plt": "Abra o menu Produção de Energia Elétrica e construa uma unidade da usina {title}.",
+    "produksi_default": "Abra o menu Produção Nacional e construa a instalação {title}.",
+    "infra": "Abra o menu Instalações Públicas e construa e disponibilize {targetText} infraestrutura de transporte {title}.",
+    "hukum": "Abra o menu Aplicação da Lei e Segurança e construa {targetText} instalação de {title} para manter a ordem.",
+    "sport": "Abra o menu Esportes e Entretenimento e construa {targetText} espaço de lazer {title} para a população.",
+    "komersial": "Abra o setor Comercial Público e desenvolva {targetText} centro de negócios {title}.",
+    "layanan_default": "Abra o menu Espaços Públicos e construa {targetText} instalação de {title}.",
+    "hunian": "Abra o menu Habitação e Assentamentos e construa pelo menos {target} unidades do projeto habitacional {title}.",
+    "penelitian": "Abra o menu Laboratório de Pesquisa e Tecnologia e desenvolva o projeto de inovação {title}.",
+    "pertahanan": "Abra o menu Defesa e Militar e execute a ação estratégica {title}.",
+    "geopolitik": "Abra o menu Diplomacia e Embaixadas e estabeleça uma cooperação bilateral de {title}.",
+    "pbb": "Abra o fórum da Assembleia da ONU e proponha ou participe da votação para a pauta \"{title}\".",
+    "organisasi_pbb": "Abra o menu Relações Internacionais e estabeleça cooperação ou filiação com a agência {title}.",
+    "organisasi_regional": "Abra o menu Organizações Regionais e ative relações diplomáticas ou cooperação com o bloco {title}.",
+    "ideologi": "Abra o menu Valores e Ideologia de Estado e tome medidas para fortalecer ou renovar a filosofia estatal.",
+    "agama": "Abra o menu Vida Religiosa e administre a harmonia e as políticas de crença do Estado.",
+    "sosial_default": "Abra o menu Sociocultural e aplique a política {title}.",
+    "kementerian": "Abra o menu Gabinete e Ministérios e realize a nomeação ou o aumento de capacidade em {title}.",
+    "krisis": "Abra o painel de Resposta a Emergências e execute a medida de combate à crise \"{title}\".",
+    "populasi": "Abra os indicadores Demográficos e crie um programa de políticas para {title}.",
+    "default": "Execute a ação \"{title}\" pelo menu correspondente para concluir esta missão.",
+    "unitMin": "pelo menos {target} unidades"
+  },
+  "missions": {
+    "aliansi_pertahanan": {
+      "title": "Formar Aliança Militar de Defesa"
+    },
+    "angka_kelahiran": {
+      "title": "Aumentar a Taxa de Natalidade Nacional"
+    },
+    "bangun_barak": {
+      "title": "Quartel Militar"
+    },
+    "bangun_gudang_senjata": {
+      "title": "Arsenal de Armas"
+    },
+    "bangun_hangar_tank": {
+      "title": "Hangar de Tanques"
+    },
+    "bangun_kedubes": {
+      "title": "Construir Embaixada Bilateral"
+    },
+    "bangun_pangkalan_laut": {
+      "title": "Base Naval"
+    },
+    "bangun_pangkalan_udara": {
+      "title": "Base Aérea"
+    },
+    "bangun_plta": {
+      "title": "Usina Hidrelétrica (UHE)"
+    },
+    "bangun_pltb": {
+      "title": "Usina Eólica"
+    },
+    "bangun_pltfn": {
+      "title": "Usina de Fusão Nuclear"
+    },
+    "bangun_pltg": {
+      "title": "Usina Termelétrica a Gás"
+    },
+    "bangun_pltgl": {
+      "title": "Usina Maremotriz (Ondas Oceânicas)"
+    },
+    "bangun_plth": {
+      "title": "Usina a Hidrogênio"
+    },
+    "bangun_pltn": {
+      "title": "Usina Nuclear"
+    },
+    "bangun_pltp": {
+      "title": "Usina Geotérmica"
+    },
+    "bangun_plts": {
+      "title": "Usina Solar"
+    },
+    "bangun_pltu": {
+      "title": "Usina Termelétrica a Vapor (Carvão)"
+    },
+    "budidaya_mutiara": {
+      "title": "Cultivo de Pérolas"
+    },
+    "dk_bantuan_logistik": {
+      "title": "Assistência Logística"
+    },
+    "dk_blokade_ekonomi": {
+      "title": "Bloqueio Econômico"
+    },
+    "dk_blokade_laut": {
+      "title": "Bloqueio Naval"
+    },
+    "dk_blokade_penuh": {
+      "title": "Bloqueio Total"
+    },
+    "dk_dukung_negara": {
+      "title": "Apoiar País"
+    },
+    "dk_invasi_militer": {
+      "title": "Invasão Militar"
+    },
+    "doktrin_keterbukaan": {
+      "title": "Alterar Doutrina e Abertura do Estado"
+    },
+    "edukasi_dasar": {
+      "title": "Escola de Ensino Fundamental"
+    },
+    "edukasi_laboratorium": {
+      "title": "Laboratório de Pesquisa"
+    },
+    "edukasi_lanjutan": {
+      "title": "Escola de Ensino Médio"
+    },
+    "edukasi_lembaga": {
+      "title": "Instituição de Educação Especial"
+    },
+    "edukasi_menengah": {
+      "title": "Escola Secundária"
+    },
+    "edukasi_observatorium": {
+      "title": "Observatório Astronômico"
+    },
+    "edukasi_prasekolah": {
+      "title": "Pré-Escola e Educação Infantil"
+    },
+    "edukasi_pusat_kembang": {
+      "title": "Centro de Desenvolvimento Tecnológico"
+    },
+    "edukasi_pusat_riset": {
+      "title": "Centro Nacional de Pesquisa"
+    },
+    "edukasi_universitas": {
+      "title": "Universidade Estadual"
+    },
+    "ekspor_perdagangan": {
+      "title": "Exportar Commodities Comerciais"
+    },
+    "event_balap_f1": {
+      "title": "Corrida de F1"
+    },
+    "event_festival": {
+      "title": "Festival"
+    },
+    "event_karnaval": {
+      "title": "Carnaval"
+    },
+    "event_konser": {
+      "title": "Show Musical"
+    },
+    "event_olimpiade": {
+      "title": "Olimpíadas"
+    },
+    "event_piala_davis": {
+      "title": "Copa Davis"
+    },
+    "event_piala_fifa": {
+      "title": "Copa do Mundo FIFA"
+    },
+    "event_piala_rugbi": {
+      "title": "Copa do Mundo de Rúgbi"
+    },
+    "ganti_agama": {
+      "title": "Alterar Religião / Crença Oficial do Estado"
+    },
+    "ganti_ideologi": {
+      "title": "Alterar Ideologia do Estado"
+    },
+    "hapus_tunawisma": {
+      "title": "Realocar População em Situação de Rua para Moradia Digna"
+    },
+    "harga_pokok": {
+      "title": "Ajustar Preços de Bens Essenciais"
+    },
+    "hukum_akademi_polisi": {
+      "title": "Academia de Polícia"
+    },
+    "hukum_bantuan": {
+      "title": "Centro de Assistência Jurídica"
+    },
+    "hukum_kejaksaan": {
+      "title": "Procuradoria-Geral"
+    },
+    "hukum_pengadilan": {
+      "title": "Tribunal Distrital"
+    },
+    "hukum_pos_polisi": {
+      "title": "Delegacia de Polícia"
+    },
+    "hunian_apartemen": {
+      "title": "Apartamentos Modernos e Arranha-Céus"
+    },
+    "hunian_mansion": {
+      "title": "Complexo de Mansões de Luxo"
+    },
+    "hunian_subsidi": {
+      "title": "Habitação Popular Subsidiada"
+    },
+    "hutang_lunas": {
+      "title": "Quitar Parcelas de Empréstimos e Dívidas"
+    },
+    "ideologi_negara": {
+      "title": "Fortalecimento da Base Ideológica do Estado"
+    },
+    "impor_perdagangan": {
+      "title": "Importar Bens Essenciais Necessários"
+    },
+    "indeks_kesejahteraan": {
+      "title": "Atingir 75% no Índice de Bem-Estar Popular"
+    },
+    "infra_bandara": {
+      "title": "Aeroporto Internacional"
+    },
+    "infra_helipad": {
+      "title": "Heliponto e Base Aérea Civil"
+    },
+    "infra_jalan_raya": {
+      "title": "Rodovia Nacional"
+    },
+    "infra_jalur_sepeda": {
+      "title": "Ciclovia"
+    },
+    "infra_kereta_bawah": {
+      "title": "Metrô Subterrâneo"
+    },
+    "infra_pelabuhan": {
+      "title": "Porto Internacional"
+    },
+    "infra_stasiun_kereta": {
+      "title": "Estação Ferroviária"
+    },
+    "infra_terminal_bus": {
+      "title": "Terminal Rodoviário"
+    },
+    "kebijakan_bank_sentral": {
+      "title": "Otimização do Limite Seguro do Banco Central"
+    },
+    "kebun_kakao": {
+      "title": "Plantação de Cacau"
+    },
+    "kebun_karet": {
+      "title": "Seringal (Borracha)"
+    },
+    "kebun_kopi": {
+      "title": "Cafezal"
+    },
+    "kebun_sawit": {
+      "title": "Plantação de Dendê (Óleo de Palma)"
+    },
+    "kebun_sayur": {
+      "title": "Horta de Verduras e Legumes"
+    },
+    "kebun_tebu": {
+      "title": "Canavial"
+    },
+    "kebun_teh": {
+      "title": "Plantação de Chá"
+    },
+    "kepuasan_target": {
+      "title": "Atingir 80% no Índice de Satisfação Popular"
+    },
+    "kes_bantuan_pendidikan": {
+      "title": "Auxílio Educacional Estudantil"
+    },
+    "kes_bantuan_tunai": {
+      "title": "Auxílio Financeiro Direto"
+    },
+    "kes_jaminan_kesehatan": {
+      "title": "Cobertura Universal de Saúde"
+    },
+    "kes_pasar_murah": {
+      "title": "Mercado Popular Nacional"
+    },
+    "kes_perbaikan_rumah": {
+      "title": "Reforma de Habitações Populares"
+    },
+    "kes_subsidi_pangan": {
+      "title": "Subsídio de Alimentos Básicos"
+    },
+    "kilang_gas_alam": {
+      "title": "Refinaria de Gás Natural"
+    },
+    "kilang_minyak_bumi": {
+      "title": "Refinaria de Petróleo"
+    },
+    "komersial_grosir": {
+      "title": "Centro Atacadista Têxtil"
+    },
+    "komersial_hotel": {
+      "title": "Hotel Cinco Estrelas"
+    },
+    "komersial_mall": {
+      "title": "Shopping e Centro Comercial"
+    },
+    "komersial_restoran": {
+      "title": "Polo Gastronômico e de Restaurantes"
+    },
+    "kontrak_penelitian": {
+      "title": "Cooperação Internacional em Contrato de Pesquisa"
+    },
+    "krisis_bencana_alam": {
+      "title": "Enviar Ajuda Emergencial para Desastre Natural"
+    },
+    "krisis_klaim_hadiah": {
+      "title": "Resgatar Recompensa Diária de Auxílio de Recursos"
+    },
+    "krisis_operasi_polisi": {
+      "title": "Financiar Operação de Combate à Criminalidade"
+    },
+    "krisis_separatisme": {
+      "title": "Conter Tensões Separatistas Provinciais"
+    },
+    "krisis_wabah_penyakit": {
+      "title": "Conter Surto de Doença e Distribuir Vacinas"
+    },
+    "ladang_gandum": {
+      "title": "Campo de Trigo"
+    },
+    "ladang_jagung": {
+      "title": "Milharal"
+    },
+    "ladang_kedelai": {
+      "title": "Plantação de Soja"
+    },
+    "ladang_umbi": {
+      "title": "Plantação de Tubérculos"
+    },
+    "layanan_darurat": {
+      "title": "Prontidão da Unidade de Emergência Médica"
+    },
+    "medis_pusat_diagnostik": {
+      "title": "Centro de Diagnóstico"
+    },
+    "medis_rs_besar": {
+      "title": "Hospital de Grande Porte"
+    },
+    "medis_rs_kecil": {
+      "title": "Hospital de Pequeno Porte"
+    },
+    "menteri_rekrut_kesehatan": {
+      "title": "Nomear Ministro da Saúde Especialista"
+    },
+    "menteri_rekrut_keuangan": {
+      "title": "Nomear Ministro das Finanças Profissional"
+    },
+    "menteri_rekrut_pendidikan": {
+      "title": "Nomear Ministro da Educação Acadêmico"
+    },
+    "menteri_rekrut_pertahanan": {
+      "title": "Nomear Ministro da Defesa Veterano"
+    },
+    "menteri_rekrut_polisi": {
+      "title": "Nomear Chefe de Polícia Íntegro"
+    },
+    "menteri_rekrut_tier_tinggi": {
+      "title": "Recrutar Ministro Talentoso (Nível IV / V)"
+    },
+    "naikkan_hubungan": {
+      "title": "Elevar Relações Bilaterais Positivas"
+    },
+    "operasi_sabotase": {
+      "title": "Operação de Sabotagem de Infraestrutura Inimiga"
+    },
+    "operasi_serang_negara": {
+      "title": "Declaração de Invasão Militar"
+    },
+    "operasi_spionase": {
+      "title": "Operação Secreta de Espionagem"
+    },
+    "pabrik_air_mineral": {
+      "title": "Fábrica de Água Mineral"
+    },
+    "pabrik_beras": {
+      "title": "Engenho de Beneficiamento de Arroz"
+    },
+    "pabrik_besi": {
+      "title": "Siderúrgica de Ferro e Aço"
+    },
+    "pabrik_daging": {
+      "title": "Frigorífico e Processamento de Carnes"
+    },
+    "pabrik_gula": {
+      "title": "Usina de Açúcar"
+    },
+    "pabrik_kayu": {
+      "title": "Madeireira e Processamento de Madeira"
+    },
+    "pabrik_mesin": {
+      "title": "Fábrica de Motores Automotivos e Motocicletas"
+    },
+    "pabrik_mie_instan": {
+      "title": "Fábrica de Macarrão Instantâneo"
+    },
+    "pabrik_minyak_goreng": {
+      "title": "Fábrica de Óleo de Cozinha"
+    },
+    "pabrik_roti": {
+      "title": "Panificadora Industrial"
+    },
+    "pabrik_semen_beton": {
+      "title": "Fábrica de Cimento e Concreto"
+    },
+    "pabrik_semikonduktor": {
+      "title": "Fábrica de Semicondutores"
+    },
+    "pabrik_susu": {
+      "title": "Laticínios e Derivados"
+    },
+    "pajak_kelola": {
+      "title": "Gestão da Política Tributária"
+    },
+    "pajak_naik": {
+      "title": "Aumentar Alíquotas de Impostos"
+    },
+    "pajak_turun": {
+      "title": "Reduzir Alíquotas de Impostos"
+    },
+    "pakta_non_agresi": {
+      "title": "Ratificar Pacto de Não Agressão"
+    },
+    "pbb_fao": {
+      "title": "FAO - Alimentação e Agricultura da ONU"
+    },
+    "pbb_ilo": {
+      "title": "OIT - Organização Internacional do Trabalho"
+    },
+    "pbb_imf": {
+      "title": "FMI - Fundo Monetário Internacional"
+    },
+    "pbb_imo": {
+      "title": "OMI - Organização Marítima Internacional"
+    },
+    "pbb_interpol": {
+      "title": "Interpol"
+    },
+    "pbb_itu": {
+      "title": "UIT - União Internacional de Telecomunicações"
+    },
+    "pbb_unesco": {
+      "title": "UNESCO - Educação e Cultura da ONU"
+    },
+    "pbb_unhcr": {
+      "title": "ACNUR - Alto Comissariado da ONU para Refugiados"
+    },
+    "pbb_unicef": {
+      "title": "UNICEF - Fundo das Nações Unidas para a Infância"
+    },
+    "pbb_who": {
+      "title": "OMS - Organização Mundial da Saúde"
+    },
+    "pbb_wmo": {
+      "title": "OMM - Organização Meteorológica Mundial"
+    },
+    "pbb_world_bank": {
+      "title": "Banco Mundial - Instituição Financeira Global"
+    },
+    "pbb_wto": {
+      "title": "OMC - Organização Mundial do Comércio"
+    },
+    "pdb_ranking": {
+      "title": "Elevar Ranking do PIB Nacional"
+    },
+    "perikanan_ikan": {
+      "title": "Tanques e Frota Pesqueira"
+    },
+    "pertahankan_wilayah": {
+      "title": "Administrar Territórios Conquistados / Anexados"
+    },
+    "peternakan_ayam": {
+      "title": "Granja Avícola"
+    },
+    "peternakan_domba": {
+      "title": "Criação de Ovinos e Caprinos"
+    },
+    "peternakan_sapi_perah": {
+      "title": "Pecuária Leiteira"
+    },
+    "peternakan_sapi_potong": {
+      "title": "Pecuária de Corte"
+    },
+    "pinjam_bank": {
+      "title": "Empréstimo do Banco Internacional"
+    },
+    "pinjam_negara": {
+      "title": "Empréstimo de Outro País"
+    },
+    "program_icbm": {
+      "title": "Desenvolvimento de Instalações de Mísseis ICBM"
+    },
+    "reg_arab_league": {
+      "title": "Liga Árabe - Aliança da Região Árabe"
+    },
+    "reg_asean": {
+      "title": "ASEAN - Sudeste Asiático"
+    },
+    "reg_au": {
+      "title": "União Africana - Integração do Continente Africano"
+    },
+    "reg_brics": {
+      "title": "BRICS - Bloco de Economias Emergentes"
+    },
+    "reg_eu": {
+      "title": "União Europeia - Mercado Único Europeu"
+    },
+    "reg_g20": {
+      "title": "G20 - Grupo dos Vinte"
+    },
+    "reg_liga_arab": {
+      "title": "Liga Árabe"
+    },
+    "reg_nato": {
+      "title": "OTAN - Organização do Tratado do Atlântico Norte"
+    },
+    "reg_oas": {
+      "title": "OEA - Organização dos Estados Americanos"
+    },
+    "reg_oki": {
+      "title": "OCI - Organização para a Cooperação Islâmica"
+    },
+    "reg_opec": {
+      "title": "OPEP - Países Exportadores de Petróleo"
+    },
+    "reg_uni_afrika": {
+      "title": "União Africana (UA)"
+    },
+    "resolusi_embargo_ekonomi": {
+      "title": "Embargo Econômico"
+    },
+    "resolusi_embargo_senjata": {
+      "title": "Embargo à Venda de Armas"
+    },
+    "resolusi_invasi": {
+      "title": "Resolução de Invasão"
+    },
+    "resolusi_larangan_perang": {
+      "title": "Proibição de Guerra"
+    },
+    "resolusi_larangan_produksi": {
+      "title": "Proibição de Produção"
+    },
+    "riset_agrikultur_cerdas": {
+      "title": "Pesquisa de Agricultura Inteligente Multicommodity"
+    },
+    "riset_aliansi_tahan": {
+      "title": "Pesquisa de Protocolo de Aliança de Defesa"
+    },
+    "riset_diplomasi_kedubes": {
+      "title": "Pesquisa de Otimização de Benefícios de Embaixadas"
+    },
+    "riset_drone_otonom": {
+      "title": "Pesquisa de Drones Táticos de Reconhecimento"
+    },
+    "riset_eksplorasi_sda": {
+      "title": "Pesquisa de Exploração Mineral e Energética"
+    },
+    "riset_harmonisasi_fiskal": {
+      "title": "Pesquisa de Harmonização Fiscal Global"
+    },
+    "riset_jet_tempur": {
+      "title": "Pesquisa de Caças de Superioridade Aérea"
+    },
+    "riset_mitigasi_bencana": {
+      "title": "Pesquisa de Mitigação Global de Desastres Naturais"
+    },
+    "riset_otomasi": {
+      "title": "Pesquisa de Automação Fabril e Semicondutores"
+    },
+    "riset_pangan_dasar": {
+      "title": "Pesquisa de Processamento de Alimentos Básicos"
+    },
+    "riset_perikanan_terpadu": {
+      "title": "Pesquisa de Aquicultura Integrada"
+    },
+    "riset_peternakan_presisi": {
+      "title": "Pesquisa de Pecuária Moderna de Precisão"
+    },
+    "riset_pos_perbatasan": {
+      "title": "Pesquisa de Postos de Defesa de Fronteira"
+    },
+    "riset_radar_pesisir": {
+      "title": "Pesquisa de Radar Costeiro Litorâneo"
+    },
+    "riset_rekayasa_material": {
+      "title": "Pesquisa de Engenharia de Materiais de Manufatura"
+    },
+    "riset_senjata_presisi": {
+      "title": "Pesquisa de Fuzis de Assalto de Precisão"
+    },
+    "riset_tank_gen5": {
+      "title": "Pesquisa de Tanques de Combate de 5ª Geração"
+    },
+    "riset_tank_komposit": {
+      "title": "Pesquisa de Tanques de Combate com Blindagem Composta"
+    },
+    "riset_upgrade_card": {
+      "title": "Aprimorar Cartão de Pesquisa para Nível II / III"
+    },
+    "sawah_padi": {
+      "title": "Arrozal"
+    },
+    "silo_nuklir": {
+      "title": "Prontidão de Lançamento de Ogivas Nucleares"
+    },
+    "sistem_ekonomi": {
+      "title": "Alteração do Sistema Econômico"
+    },
+    "sport_bioskop": {
+      "title": "Cinema e Salas de Exibição"
+    },
+    "sport_esports": {
+      "title": "Arena de Esports"
+    },
+    "sport_gokart": {
+      "title": "Kartódromo"
+    },
+    "sport_golf": {
+      "title": "Campo de Golfe"
+    },
+    "sport_gym": {
+      "title": "Academia e Centro Fitness"
+    },
+    "sport_kolam_renang": {
+      "title": "Piscina Pública"
+    },
+    "sport_sirkuit_balap": {
+      "title": "Autódromo"
+    },
+    "sport_stadion": {
+      "title": "Estádio Nacional"
+    },
+    "sport_stadion_intl": {
+      "title": "Estádio Internacional"
+    },
+    "sport_teater": {
+      "title": "Teatro"
+    },
+    "subsidi": {
+      "title": "Alocação e Política de Subsídios"
+    },
+    "surplus_apbn": {
+      "title": "Atingir Superávit no Orçamento Nacional"
+    },
+    "tambak_udang": {
+      "title": "Viveiro de Camarão"
+    },
+    "tambang_batu_bara": {
+      "title": "Mina de Carvão"
+    },
+    "tambang_bijih_besi": {
+      "title": "Mina de Minério de Ferro"
+    },
+    "tambang_emas": {
+      "title": "Mina de Ouro"
+    },
+    "tambang_garam": {
+      "title": "Salina"
+    },
+    "tambang_litium": {
+      "title": "Mina de Lítio"
+    },
+    "tambang_ltj": {
+      "title": "Mina de Terras Raras"
+    },
+    "tambang_uranium": {
+      "title": "Mina de Urânio"
+    },
+    "tekan_kematian": {
+      "title": "Reduzir Taxa de Mortalidade e Surtos"
+    },
+    "toleransi_agama": {
+      "title": "Harmonia e Vida Religiosa"
+    },
+    "upgrade_darat": {
+      "title": "Aprimoramento da Força Terrestre"
+    },
+    "upgrade_garda_nasional": {
+      "title": "Fortalecimento da Guarda Nacional"
+    },
+    "upgrade_kemendag": {
+      "title": "Aprimorar Ministério do Comércio"
+    },
+    "upgrade_kemendikbud": {
+      "title": "Aprimorar Ministério da Educação"
+    },
+    "upgrade_kemenhan": {
+      "title": "Aprimorar Ministério da Defesa"
+    },
+    "upgrade_kemenkes": {
+      "title": "Aprimorar Ministério da Saúde"
+    },
+    "upgrade_kemenkeu": {
+      "title": "Aprimorar Ministério das Finanças"
+    },
+    "upgrade_kemenkumham": {
+      "title": "Aprimorar Ministério da Justiça"
+    },
+    "upgrade_kemenlh": {
+      "title": "Aprimorar Ministério do Meio Ambiente"
+    },
+    "upgrade_kemenpar": {
+      "title": "Aprimorar Ministério do Turismo"
+    },
+    "upgrade_kemensains": {
+      "title": "Aprimorar Ministério de Ciência e Pesquisa"
+    },
+    "upgrade_laut": {
+      "title": "Aprimoramento da Força Naval"
+    },
+    "upgrade_polisi": {
+      "title": "Aumento da Eficácia Policial"
+    },
+    "upgrade_udara": {
+      "title": "Aprimoramento da Força Aérea"
+    }
+  },
+  "categories": {
+    "ekonomi": "Economia e Impostos",
+    "event": "Organizar Eventos",
+    "geopolitik": "Geopolítica e Diplomacia",
+    "hunian": "Habitação e Assentamentos",
+    "kabinet": "Gabinete e Ministros",
+    "kementerian": "Ministérios e Segurança",
+    "kesejahteraan": "Assistência Social e Bem-Estar",
+    "krisis": "Gestão de Crises e Emergências",
+    "layanan_publik": "Serviços Públicos e Instalações",
+    "organisasi_pbb": "Agências e Organizações da ONU",
+    "organisasi_regional": "Organizações Regionais Internacionais",
+    "pangan": "Alimentos e Agricultura",
+    "penelitian": "Pesquisa e Laboratórios",
+    "pertahanan": "Defesa e Militar",
+    "populasi": "População e Demografia",
+    "produksi": "Produção de Recursos Naturais e Energia",
+    "resolusi_dk_pbb": "Conselho de Segurança da ONU",
+    "resolusi_pbb": "Assembleia Geral da ONU",
+    "sosial_budaya": "Sociocultural e Ideologia"
+  },
+  "labels": {
+    "Agama": "Religião",
+    "Agrikultur": "Agricultura",
+    "Armada Aktif": "Frota Ativa",
+    "Badan PBB": "Agência da ONU",
+    "Bank Sentral": "Banco Central",
+    "Bantuan Sosial": "Assistência Social",
+    "Dewan Keamanan": "Conselho de Segurança",
+    "Diplomasi": "Diplomacia",
+    "Gelar Acara": "Organizar Evento",
+    "Hunian": "Habitação",
+    "Ideologi": "Ideologia",
+    "Infrastruktur": "Infraestrutura",
+    "Infrastruktur Militer": "Infraestrutura Militar",
+    "Intelijen": "Inteligência",
+    "Keamanan": "Segurança",
+    "Keamanan Nasional": "Segurança Nacional",
+    "Kedutaan Besar": "Embaixada",
+    "Kelistrikan": "Energia Elétrica",
+    "Kementerian": "Ministério",
+    "Kesehatan": "Saúde",
+    "Keterbukaan": "Abertura",
+    "Komersial": "Comercial",
+    "Layanan Darurat": "Serviços de Emergência",
+    "Logistik": "Logística",
+    "Manufaktur": "Manufatura",
+    "Mineral & Energi": "Minerais e Energia",
+    "Olahan Pangan": "Alimentos Processados",
+    "Olahraga & Hiburan": "Esportes e Entretenimento",
+    "Operasi Militer": "Operação Militar",
+    "Pendidikan": "Educação",
+    "Penegakan Hukum": "Aplicação da Lei",
+    "Perikanan": "Pesca",
+    "Peternakan": "Pecuária",
+    "Populasi": "População",
+    "Regional": "Regional",
+    "Rekrutmen Menteri": "Recrutamento de Ministro",
+    "Resolusi PBB": "Resolução da ONU",
+    "Riset Diplomasi": "Pesquisa Diplomática",
+    "Riset Ekonomi": "Pesquisa Econômica",
+    "Riset Militer": "Pesquisa Militar",
+    "Riset Umum": "Pesquisa Geral",
+    "Senjata Strategis": "Armas Estratégicas",
+    "Sistem Ekonomi": "Sistema Econômico",
+    "Tanggap Darurat": "Resposta a Emergências",
+    "Tingkat Hubungan": "Nível de Relações",
+    "Wilayah Kependudukan": "Territórios e População"
+  },
+  "claimSuccess": "Parabéns! A recompensa da missão \"{title}\" foi resgatada com sucesso: {reward}!"
+}

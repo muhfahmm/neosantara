@@ -1,0 +1,15 @@
+{
+  "source": "Herkunft",
+  "ongoingCount": "{count} laufende Aktivitäten",
+  "subtitle": "DIPLOMATIE- & VERTEIDIGUNGSAKTIVITÄTEN",
+  "activeSince": "Aktiv seit",
+  "eta": "Voraussichtliche Ankunft",
+  "target": "Ziel",
+  "intercept": "Abfangen / Abbrechen",
+  "title": "Aktivitätsverfolgung",
+  "empty": "Derzeit gibt es keine laufenden Aktivitäten.",
+  "actions": {
+    "open": "Aktivitätsverfolgung öffnen",
+    "close": "Aktivitätsverfolgung schließen"
+  }
+}

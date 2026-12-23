@@ -1,0 +1,97 @@
+{
+  "menu": {
+    "title": "Phá Hoại",
+    "targetFallback": "Mục tiêu",
+    "infoTitle": "Tình Báo",
+    "infoDescription": "Sử dụng Phá Hoại để tiến hành các chiến dịch bí mật chống lại quốc gia khác. Mỗi chiến dịch đều tiêu tốn ngân sách và có thể gây hệ lụy ngoại giao; hãy cân nhắc rủi ro và kết quả kỳ vọng trước khi chọn mục tiêu.",
+    "searchPlaceholder": "Tìm quốc gia mục tiêu...",
+    "searchAriaLabel": "Tìm quốc gia mục tiêu",
+    "spionageTab": "Gián Điệp",
+    "sabotageTab": "Phá Hoại"
+  },
+  "table": {
+    "number": "STT",
+    "country": "Quốc Gia",
+    "land": "Lục quân",
+    "sea": "Hải quân",
+    "air": "Không quân",
+    "totalPower": "Tổng Sức Mạnh",
+    "actions": "Hành Động",
+    "actionTitle": "Phát động chiến dịch phá hoại",
+    "actionAria": "Phát động chiến dịch phá hoại tại {country}"
+  },
+  "confirmation": {
+    "title": "Xác Nhận Phá Hoại {target}",
+    "operationTarget": "Mục Tiêu Cơ Sở Phá Hoại",
+    "personnelTitle": "Nhân Sự Phá Hoại",
+    "personnelCount": "Đặc vụ phá hoại: {count}",
+    "recruit": "Tuyển dụng",
+    "sendPersonnel": "Nhân sự cử đi:",
+    "maximum": "Tối đa ({count})",
+    "decrease": "Giảm nhân sự phá hoại",
+    "increase": "Tăng nhân sự phá hoại",
+    "countAria": "Số lượng nhân sự phá hoại",
+    "cancel": "Hủy",
+    "launch": "Phát Động Phá Hoại",
+    "depleted": "Hết Đặc Vụ Phá Hoại",
+    "insufficientPersonnel": "Hiện có {available} đặc vụ phá hoại, nhưng chiến dịch yêu cầu {required} nhân sự.",
+    "targets": {
+      "pabrik_militer": {
+        "label": "Cơ Sở & Nhà Máy Quân Sự",
+        "legacyLabel": "Cơ Sở Quân Sự",
+        "description": "Đánh bom kho đạn, nhà máy xe tăng, nhà chứa máy bay hoặc bến cảng tàu chiến của đối phương."
+      },
+      "infrastruktur_energi": {
+        "label": "Hạ Tầng Điện & Năng Lượng",
+        "description": "Làm tê liệt trạm biến áp nhà máy điện, nhà máy lọc dầu hoặc tổ hợp lò phản ứng điện."
+      },
+      "rantai_pasok": {
+        "label": "Phá Hoại Sản Xuất Lương Thực",
+        "description": "Phá hủy 5% công trình sản xuất thuộc Chăn nuôi, Nông nghiệp, Thủy sản và Thực phẩm chế biến (tối thiểu 1 công trình mỗi loại)."
+      },
+      "manufaktur": {
+        "label": "Phá Hoại Sản Xuất Công Nghiệp",
+        "description": "Phá hủy 5% nhà máy bán dẫn, máy móc, sắt thép, xi măng và gỗ (tối thiểu 1 công trình mỗi loại)."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Chi phí di chuyển",
+    "calculating": "Đang tính toán...",
+    "barrels": "thùng dầu",
+    "stock": "Tồn kho",
+    "remaining": "Còn lại",
+    "fallback": "Chưa có biểu phí cơ sở dữ liệu; chi phí đang dùng mức ước tính tạm thời.",
+    "insufficient": "Lượng dầu mỏ tồn kho không đủ",
+    "warning": "Cảnh báo: lượng dầu còn lại thấp hơn nhu cầu hàng ngày của nhà máy nhiệt điện hơi nước ({amount} thùng)."
+  },
+  "recruit": {
+    "title": "Tuyển Đặc Vụ Phá Hoại",
+    "personnelNow": "Đặc Vụ Hiện Có:",
+    "person": "nhân sự",
+    "costPerPerson": "Chi Phí Mỗi Người:",
+    "count": "Số Lượng Tuyển:",
+    "maximum": "Tối đa ({count})",
+    "totalCost": "Tổng Chi Phí Tuyển:",
+    "availableBalance": "Ngân Khố / Số Dư Hiện Có:",
+    "confirm": "Tuyển ({count})",
+    "insufficientFunds": "Không Đủ NEO"
+  },
+  "result": {
+    "title": "Kết Quả Chiến Dịch Phá Hoại",
+    "success": "Hành Động Phá Hoại Thành Công",
+    "failure": "Hành Động Phá Hoại Thất Bại",
+    "successMessage": "Chiến dịch phá hoại{operationTarget} tại {target} đã thành công. Cơ sở mục tiêu đã bị đánh nổ hoặc làm tê liệt.",
+    "failureMessage": "Chiến dịch phá hoại{operationTarget} tại {target} đã thất bại. Đội phá hoại bị hệ thống an ninh đối phương ngăn chặn.",
+    "lossTitleMilitary": "Thiệt Hại Khí Tài Cơ Sở Đối Phương",
+    "lossTitleEnergy": "Thiệt Hại Hạ Tầng Năng Lượng Đối Phương",
+    "lossTitleFood": "Thiệt Hại Công Trình Sản Xuất Lương Thực Đối Phương",
+    "lossTitleManufacturing": "Thiệt Hại Công Trình Công Nghiệp Đối Phương",
+    "lossDescriptionMilitary": "Chiến dịch phá hoại đã vô hiệu hóa thành công 5% khí tài quân sự của mục tiêu. Chi tiết đơn vị bị phá hủy:",
+    "lossDescriptionEnergy": "Chiến dịch phá hoại đã phá hủy 5% công trình điện lực và khoáng sản năng lượng của mục tiêu (tối thiểu 1 công trình mỗi loại). Chi tiết thiệt hại:",
+    "lossDescriptionFood": "Chiến dịch phá hoại đã phá hủy 5% công trình tại bốn thẻ sản xuất lương thực của mục tiêu (tối thiểu 1 công trình mỗi loại). Chi tiết công trình bị phá hủy:",
+    "lossDescriptionManufacturing": "Chiến dịch phá hoại đã phá hủy 5% công trình trong danh mục Sản xuất công nghiệp (tối thiểu 1 công trình mỗi loại). Chi tiết công trình bị phá hủy:",
+    "successChance": "Tỷ lệ thành công khi phát động chiến dịch:",
+    "close": "Đóng"
+  }
+}

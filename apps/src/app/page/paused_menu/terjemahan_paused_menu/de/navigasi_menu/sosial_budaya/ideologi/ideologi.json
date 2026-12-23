@@ -1,0 +1,148 @@
+{
+  "title": "Staatsphilosophie & Ideologie",
+  "tabCountry": "Staatsideologie",
+  "tabWorld": "Welt",
+  "searchPlaceholder": "Ideologie oder Land suchen...",
+  "sortDefault": "Standard",
+  "sortAvailableFirst": "Verfügbare zuerst",
+  "sortAZ": "Name A–Z",
+  "sortZA": "Name Z–A",
+  "currentIdeologyBadge": "Aktiv",
+  "scheduledBadge": "Wechsel geplant",
+  "scheduledFinishNotice": "Abgeschlossen in {days} Tagen ({date})",
+  "instantCostNotice": "Sofortkosten: {cost} NEO",
+  "colCountry": "Land",
+  "colIdeology": "Offizielle Ideologie",
+  "noData": "Keine Ideologiedaten vorhanden.",
+  "ideologies": {
+    "demokrasi": "Demokratie",
+    "monarki": "Monarchie",
+    "kapitalisme": "Kapitalismus",
+    "sosialisme": "Sozialismus",
+    "komunisme": "Kommunismus",
+    "nasionalisme": "Nationalismus",
+    "konservatisme": "Konservatismus",
+    "liberalisme": "Liberalismus",
+    "otoritarianisme": "Autoritarismus"
+  },
+  "bonuses": {
+    "demokrasi": "Steuereinnahmen: +10 %",
+    "monarki": "Militärstärke: +15 %",
+    "kapitalisme": "Steuereinnahmen: +50 %",
+    "sosialisme": "Geburtenraten-Bonus: +10 %",
+    "komunisme": "Gesamtproduktion: +10 %",
+    "nasionalisme": "Nahrungsmittelproduktion: +10 %",
+    "konservatisme": "Steuereinnahmen: +5 %",
+    "liberalisme": "Steuereinnahmen: +25 %",
+    "otoritarianisme": "Militärstärke: +25 %"
+  },
+  "infoModal": {
+    "title": "Ideologie-Informationen",
+    "buttonTitle": "Informationen zu {ideology}",
+    "sectionCharacteristics": "Hauptmerkmale",
+    "sectionPros": "Vorteile & Nutzen",
+    "sectionCons": "Nachteile & Risiken",
+    "sectionBonuses": "Primäre Staatsboni",
+    "btnClose": "Schließen",
+    "details": {
+      "demokrasi": {
+        "description": "Ein Regierungssystem, das die höchste Macht in die Hände des Volkes legt und durch regelmäßige allgemeine Wahlen ausgeübt wird.",
+        "characteristics": {
+          "first": "Mehrparteiensystem und bürgerliche Freiheiten",
+          "second": "Hohe öffentliche Rechenschaftspflicht",
+          "third": "Schutz der Menschenrechte"
+        }
+      },
+      "monarki": {
+        "description": "Ein traditionelles Regierungssystem unter der Führung eines Königs, einer Königin oder eines erblichen Staatsoberhaupts.",
+        "characteristics": {
+          "first": "Führung auf Basis der Erbfolge",
+          "second": "Langfristige Führungsstabilität",
+          "third": "Starke kulturelle Traditionen"
+        }
+      },
+      "kapitalisme": {
+        "description": "Ein Wirtschafts- und Politiksystem, das privaten Eigentümern die Kontrolle über Handel und Industrie zur Gewinnerzielung überlässt.",
+        "characteristics": {
+          "first": "Freie Märkte und hoher Wettbewerb",
+          "second": "Privateigentum an Vermögenswerten",
+          "third": "Durch finanzielle Anreize getriebene Innovation"
+        }
+      },
+      "sosialisme": {
+        "description": "Ein Sozial- und Wirtschaftssystem, das Produktions- und Verteilungsstrukturen gemeinschaftlich zum Wohl der Allgemeinheit verwaltet.",
+        "characteristics": {
+          "first": "Umfassende soziale Sicherung",
+          "second": "Wirtschaftliche Gleichverteilung",
+          "third": "Günstige oder kostenlose öffentliche Dienste"
+        }
+      },
+      "komunisme": {
+        "description": "Eine Ideologie, die eine klassenlose Gesellschaft durch gemeinschaftliches Eigentum an den Produktionsmitteln anstrebt.",
+        "characteristics": {
+          "first": "Vollständig staatlich geplante Wirtschaft",
+          "second": "Einparteienherrschaft",
+          "third": "Kollektive Güterverteilung"
+        }
+      },
+      "nasionalisme": {
+        "description": "Eine Ideologie, die Souveränität, Einheit, Kultur und nationale Interessen an erste Stelle setzt.",
+        "characteristics": {
+          "first": "Wirtschaftliche und Nahrungsmittel-Eigenständigkeit",
+          "second": "Stolz auf die nationale Identität",
+          "third": "Schutz vor äußeren Einflüssen"
+        }
+      },
+      "konservatisme": {
+        "description": "Eine Haltung, die die Bewahrung traditioneller Werte, von Recht und Ordnung sowie etablierter Institutionen in den Vordergrund stellt.",
+        "characteristics": {
+          "first": "Stabilität kultureller und religiöser Werte",
+          "second": "Starke gesellschaftliche Ordnung",
+          "third": "Schrittweiser Wandel"
+        }
+      },
+      "liberalisme": {
+        "description": "Eine Ideologie mit Fokus auf individuelle Freiheit, Bürgerrechte, freundschaftliche internationale Beziehungen und freie Märkte.",
+        "characteristics": {
+          "first": "Individuelle und wirtschaftliche Freiheit",
+          "second": "Unterstützung der Globalisierung",
+          "third": "Begrenzte Wirtschaftsregulierung"
+        }
+      },
+      "otoritarianisme": {
+        "description": "Ein politisches System, das die Macht bei einem Herrscher ohne wirksame Kontrolle durch eine Opposition konzentriert.",
+        "characteristics": {
+          "first": "Zentralisierte und entschlossene Führung",
+          "second": "Schnelle Mobilisierung von Ressourcen",
+          "third": "Strenge nationale Disziplin"
+        }
+      }
+    }
+  },
+  "confirmModal": {
+    "titleInfo": "Wirksamkeit der Ideologie",
+    "titleConfirm": "Ideologiewechsel bestätigen",
+    "activeEffects": "Aktuell aktive Ideologieeffekte",
+    "warningText": "Ein Wechsel der Staatsideologie erfordert eine 7-tägige politische Anpassung oder sofortige Kosten für eine rasche Regime-Stabilisierung.",
+    "btnGradual": "Schrittweise anwenden (7 Tage)",
+    "btnInstant": "Sofort anwenden ({cost} NEO)",
+    "btnCancel": "Abbrechen"
+  },
+  "fundsModal": {
+    "title": "Unzureichende Mittel!",
+    "desc": "Sie benötigen {cost} NEO, um diesen sofortigen Wechsel durchzuführen.",
+    "currentTreasury": "Aktuelle Staatskasse: {money} NEO",
+    "btnTakeLoan": "Kredit aufnehmen",
+    "btnClose": "Schließen"
+  },
+  "noSpecificBonus": "Kein spezifischer Bonus",
+  "feedback": {
+    "pendingChange": "Ein anderer Ideologiewechsel steht noch aus. Warten Sie den Abschluss ab, bevor Sie einen neuen Wechsel planen.",
+    "invalidDate": "Ungültiges Datum für den Ideologiewechsel."
+  },
+  "changeMessages": {
+    "instant": "Die Staatsideologie wurde sofort zu {ideology} geändert. Wechselkosten: {cost} NEO.",
+    "instantCanceled": "Die Staatsideologie wurde sofort zu {ideology} geändert. Der zuvor geplante Wechsel wurde abgebrochen. Wechselkosten: {cost} NEO.",
+    "scheduled": "Der Ideologiewechsel zu {ideology} ist in {days} Tagen geplant. {cost} NEO wurden abgebucht."
+  }
+}

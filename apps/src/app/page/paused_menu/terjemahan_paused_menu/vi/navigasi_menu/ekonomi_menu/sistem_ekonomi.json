@@ -1,0 +1,180 @@
+{
+  "title": "Chính sách & Hệ thống Kinh tế",
+  "infoButton": "Thông tin chính sách và hệ thống kinh tế",
+  "ariaLabel": "Mục chính sách và hệ thống kinh tế",
+  "monthUnit": "tháng",
+  "yearUnit": "năm",
+  "tabs": {
+    "spectrum": "Phổ Hệ thống",
+    "policies": "Thẻ Chính sách",
+    "ownership": "Sở hữu Sản xuất"
+  },
+  "satisfaction": "Chỉ số Hài lòng của Nhân dân (Chính sách Kinh tế)",
+  "info": {
+    "title": "Thông tin Chính sách & Hệ thống Kinh tế",
+    "description": "Điều chỉnh phổ hệ thống kinh tế, lựa chọn chính sách ngành và tùy chỉnh quyền sở hữu hoặc mức độ quốc hữu hóa các ngành sản xuất. Thay đổi chính sách sẽ định hình hướng đi kinh tế cũng như tỷ trọng lợi nhuận của nhà nước."
+  },
+  "spectrum": {
+    "populationImpact": "Tác động dân số",
+    "policyScore": "Điểm Chính sách: {score}/100",
+    "category": "Phân loại: {category}",
+    "centralizedScale": "0% TẬP TRUNG (CHỈ HUY)",
+    "freeMarketScale": "100% THỊ TRƯỜNG TỰ DO",
+    "netPopulationImpact": "Tác động Ròng lên Dân số",
+    "gdpGrowthBonus": "Thưởng Tăng trưởng GDP",
+    "categories": {
+      "centralized": "Tập trung",
+      "mixed": "Hỗn hợp",
+      "freeMarket": "Thị trường Tự do"
+    },
+    "presets": {
+      "command": "Chỉ huy Tuyệt đối",
+      "socialism": "Chủ nghĩa Xã hội",
+      "mixed": "Hỗn hợp",
+      "regulatedMarket": "Thị trường Có điều tiết",
+      "laissezFaire": "Tự do Kinh doanh (Laissez-Faire)"
+    },
+    "systems": {
+      "command": {
+        "title": "Kinh tế Chỉ huy",
+        "description": "Chính phủ nắm toàn quyền kiểm soát việc ấn định giá cả, hạn ngạch sản xuất và phân bổ nguồn lực. Doanh nghiệp nhà nước chi phối toàn bộ các ngành kinh tế."
+      },
+      "marketSocialism": {
+        "title": "Chủ nghĩa Xã hội Thị trường",
+        "description": "Các ngành thiết yếu do nhà nước nắm giữ với quy định chặt chẽ, trong khi doanh nghiệp vừa và nhỏ được phép hoạt động theo mức lợi nhuận có giới hạn."
+      },
+      "mixed": {
+        "title": "Kinh tế Hỗn hợp",
+        "description": "Sự cân bằng lý tưởng giữa vai trò điều tiết của chính phủ và tự do cơ chế thị trường tư nhân. Nhà nước quản lý các dịch vụ công cơ bản."
+      },
+      "regulatedMarket": {
+        "title": "Thị trường Tự do Có điều tiết",
+        "description": "Thị trường tư nhân là động lực chính thúc đẩy tăng trưởng kinh tế. Chính phủ tập trung giám sát cạnh tranh kinh doanh và ổn định kinh tế vĩ mô."
+      },
+      "laissezFaire": {
+        "title": "Kinh tế Tự do Hoàn toàn (Laissez-Faire)",
+        "description": "Bãi bỏ hoàn toàn quy định và tự do thị trường không giới hạn. Cạnh tranh kinh doanh vận hành thuần túy theo quy luật cung và cầu."
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "Kiểm soát Giá Mặt hàng Thiết yếu",
+      "optionA": {
+        "label": "Giá trần / Giới hạn Giá Nhà nước",
+        "effect": "Ổn định giá cả được duy trì, nhưng nguy cơ khan hiếm hàng hóa tăng lên."
+      },
+      "optionB": {
+        "label": "Cơ chế Thị trường Thuần túy",
+        "effect": "Nguồn cung hàng hóa dồi dào, nhưng dễ xảy ra lạm phát tăng vọt đột ngột."
+      }
+    },
+    "strategic_ownership": {
+      "name": "Sở hữu Ngành Công nghiệp Chiến lược",
+      "optionA": {
+        "label": "Độc quyền Doanh nghiệp Nhà nước / Quốc hữu hóa",
+        "effect": "Nguồn thu ngân khố nhà nước tăng, nhưng hiệu quả vận hành thấp hơn."
+      },
+      "optionB": {
+        "label": "Tư nhân hóa & Nhà đầu tư Tư nhân",
+        "effect": "Đổi mới và hiệu quả tăng nhanh, nhưng tiền bản quyền nộp cho nhà nước ít hơn."
+      }
+    },
+    "trade_policy": {
+      "name": "Quy định Ngoại thương",
+      "optionA": {
+        "label": "Bảo hộ Nghiêm ngặt",
+        "effect": "Ngành công nghiệp trong nước được bảo vệ, nhưng lựa chọn của người tiêu dùng bị hạn chế."
+      },
+      "optionB": {
+        "label": "Thương mại Tự do",
+        "effect": "Xuất nhập khẩu tăng mạnh, nhưng cạnh tranh đối với ngành công nghiệp nội địa khốc liệt hơn."
+      }
+    },
+    "labor_regulation": {
+      "name": "Chính sách Lao động & Lương Tối thiểu",
+      "optionA": {
+        "label": "Lương Tối thiểu Cao & Bảo vệ Nghiêm ngặt",
+        "effect": "Phúc lợi người lao động tăng, nhưng sức hấp dẫn đối với đầu tư nước ngoài giảm."
+      },
+      "optionB": {
+        "label": "Linh hoạt Lao động & Hợp đồng Tự do",
+        "effect": "Tỷ lệ hấp thụ lao động cao, nhưng nguy cơ bất bình đẳng xã hội tăng."
+      }
+    },
+    "land_property_rights": {
+      "name": "Quyền Sở hữu Đất đai & Tài sản",
+      "optionA": {
+        "label": "Sở hữu Nhà nước & Quyền Sử dụng Cộng đồng",
+        "effect": "Đất đai và nhà ở do nhà nước nắm giữ; người dân được cấp quyền sử dụng cộng đồng."
+      },
+      "optionB": {
+        "label": "Quyền Sở hữu Tư nhân Tuyệt đối",
+        "effect": "Việc mua bán đất đai và bất động sản diễn ra tự do."
+      }
+    },
+    "labor_unions_rights": {
+      "name": "Quyền Công đoàn và Quyền Quản lý",
+      "optionA": {
+        "label": "Công đoàn Nhà nước & Hội đồng Công nhân",
+        "effect": "Công đoàn trở thành cơ quan nhà nước; việc quản lý nhà máy có sự tham gia của hội đồng công nhân tập thể."
+      },
+      "optionB": {
+        "label": "Thị trường Lao động Tự do",
+        "effect": "Ban quản lý tư nhân giữ quyền chủ đạo; đình công có thể bị hạn chế để đảm bảo chuỗi cung ứng thông suốt."
+      }
+    },
+    "monetary_banking": {
+      "name": "Chính sách Tiền tệ & Ngân hàng",
+      "optionA": {
+        "label": "Ngân hàng Trung ương Độc nhất & Kiểm soát Ngoại hối",
+        "effect": "Ngân hàng do nhà nước kiểm soát; ngoại hối bị quản lý chặt và hạn chế dòng vốn chảy ra nước ngoài."
+      },
+      "optionB": {
+        "label": "Ngân hàng Tư nhân & Dòng vốn Tự do",
+        "effect": "Hệ thống ngân hàng cạnh tranh; dòng vốn vào và ra không gặp trở ngại."
+      }
+    }
+  },
+  "ownership": {
+    "level": "Cấp độ",
+    "stateShare": "Phần nhà nước: {percent}%",
+    "calculatingElectricity": "Đang tính toán ước tính thặng dư điện...",
+    "electricityEstimate": "Ước tính phần nhà nước từ lượng điện dư: {surplus} MW × {price} NEO × {percent}% = {amount} NEO. Ước tính này chưa được đưa vào Ngân sách Quốc gia vì điện chưa có giao dịch mua bán.",
+    "errors": {
+      "noMetadata": "Chưa có siêu dữ liệu nhà máy điện; chưa thể tính toán ước tính thặng dư.",
+      "loadFailed": "Tải siêu dữ liệu nhà máy điện thất bại."
+    },
+    "sectors": {
+      "electricity": "Điện lực",
+      "mineralsEnergy": "Khoáng sản & Năng lượng",
+      "manufacturing": "Chế tạo",
+      "livestock": "Chăn nuôi",
+      "agriculture": "Nông nghiệp",
+      "fisheries": "Thủy sản",
+      "foodProcessing": "Chế biến Thực phẩm"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "Thị trường Tự do",
+        "description": "Ngành do tư nhân vận hành; nhà nước thu thuế và tiền bản quyền cơ bản."
+      },
+      "strictRegulation": {
+        "name": "Điều tiết Nghiêm ngặt",
+        "description": "Nhà nước quy định giá cả và hạn ngạch, trong khi tư nhân vẫn chiếm ưu thế."
+      },
+      "mixed": {
+        "name": "Kinh tế Hỗn hợp",
+        "description": "Nhà nước nắm giữ cổ phần chi phối và giám sát các nhà điều hành tư nhân."
+      },
+      "stateDominance": {
+        "name": "Nhà nước Chi phối",
+        "description": "Nhà nước nắm giữ gần như toàn bộ tài sản sản xuất."
+      },
+      "fullNationalization": {
+        "name": "Quốc hữu hóa Toàn phần",
+        "description": "Toàn bộ tài sản sản xuất do nhà nước quản lý."
+      }
+    }
+  }
+}

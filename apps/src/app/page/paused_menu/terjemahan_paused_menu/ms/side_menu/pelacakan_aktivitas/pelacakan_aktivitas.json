@@ -1,0 +1,15 @@
+{
+  "source": "Asal",
+  "ongoingCount": "{count} aktiviti sedang berjalan",
+  "subtitle": "AKTIVITI DIPLOMASI & PERTAHANAN",
+  "activeSince": "Berjalan sejak",
+  "eta": "Anggaran Tiba",
+  "target": "Sasaran",
+  "intercept": "Pintas / Batalkan",
+  "title": "Penjejakan Aktiviti",
+  "empty": "Tiada aktiviti yang sedang berlangsung.",
+  "actions": {
+    "open": "Buka penjejakan aktiviti",
+    "close": "Tutup penjejakan aktiviti"
+  }
+}

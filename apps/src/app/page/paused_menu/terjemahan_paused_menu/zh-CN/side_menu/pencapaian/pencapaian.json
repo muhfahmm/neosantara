@@ -1,0 +1,328 @@
+{
+  "title": "总统成就",
+  "tabMisi": "任务",
+  "tabPencapaian": "成就",
+  "totalUnlocked": "已解锁",
+  "filterAll": "全部",
+  "filterLocked": "未解锁",
+  "filterUnlocked": "已解锁",
+  "filterCategory": "类别",
+  "rewardClaimed": "已领取",
+  "rewardLocked": "未解锁",
+  "progress": "进度",
+  "claimedToast": "恭喜！已成功领取成就“{title}”的奖励：{reward}！",
+  "categories": {
+    "all": "全部分类",
+    "kepuasan": "满意度与福祉",
+    "populasi": "人口",
+    "produksi": "生产与消费",
+    "ekonomi": "经济",
+    "pembangunan": "建设",
+    "penelitian": "研究",
+    "kementerian": "内阁与部门",
+    "geopolitik": "地缘政治与外交",
+    "sosial_budaya": "社会与文化",
+    "pertahanan": "国防",
+    "tanggap_darurat": "应急响应"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "繁荣昌盛之国",
+      "description": "将国家福祉指数在上一目标基础上提升 +10，直至达到 100/100 的最高目标。"
+    },
+    "kebahagiaan_merata": {
+      "title": "全民幸福",
+      "description": "将民众满意度指数按阶段目标每次提升 +10，直至达到 100% 的最高满意度。"
+    },
+    "rumah_untuk_semua": {
+      "title": "居者有其屋",
+      "description": "消除住房缺口或将无家可归的居民数量降至最低限度。"
+    },
+    "layanan_untuk_semua": {
+      "title": "全民公共服务",
+      "description": "满足人口的基本需求，包括粮食、电力、住房和公共设施。"
+    },
+    "penduduk_sehat": {
+      "title": "国民健康",
+      "description": "维护公共卫生，将疫情或疾病导致的死亡率降至 20% 以下。"
+    },
+    "pertumbuhan_terjaga": {
+      "title": "人口稳步增长",
+      "description": "连续 6 个月保持人口增长率为正增长（+），且不出现负增长（-）。提示：确保粮食供应、住房设施和安全稳定始终充足，避免人口下降。"
+    },
+    "mandiri_energi": {
+      "title": "能源独立",
+      "description": "在游戏内连续数月满足全国电力需求且不出现电力短缺。"
+    },
+    "lumbung_pangan": {
+      "title": "国家粮仓",
+      "description": "满足居民粮食需求并实现粮食生产盈余。"
+    },
+    "anggaran_sehat": {
+      "title": "稳健预算",
+      "description": "在 {periodText} 期间保持稳定的预算盈余和国库收入（评估目标日期：{targetDate}）。"
+    },
+    "bebas_utang": {
+      "title": "无债之国",
+      "description": "还清所有尚未结清的国家贷款。"
+    },
+    "mitra_dagang_dunia": {
+      "title": "世界贸易伙伴",
+      "description": "在全球贸易市场中点击卖出、买入或全部卖出进行交易，以增加国库资金并拓展全球贸易。"
+    },
+    "daya_beli_terjaga": {
+      "title": "购买力保障",
+      "description": "将民众对基本商品价格的满意度指数保持在阶段目标之上：65、75 和 80。领取当前奖励即可激活下一阶段目标！"
+    },
+    "pembangun_bangsa": {
+      "title": "国家建设者",
+      "description": "建造生产设施、公共服务设施和住宅。"
+    },
+    "kota_terhubung": {
+      "title": "互联互通之城",
+      "description": "建造多种类型的交通基础设施。"
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "完善公共服务",
+      "description": "建造教育、医疗及其他公共服务设施。"
+    },
+    "penjaga_negeri": {
+      "title": "国家守护者",
+      "description": "建造国防基础设施并提升部队战备水平。"
+    },
+    "mata_telinga_negara": {
+      "title": "国家耳目",
+      "description": "成功完成情报行动。"
+    },
+    "wilayah_terkelola": {
+      "title": "领土维稳",
+      "description": "稳定被占领或兼并的领土局势。"
+    },
+    "kesiapan_strategis": {
+      "title": "战略战备",
+      "description": "完成高阶国防建设或国防研究目标。"
+    },
+    "tanggap_bencana": {
+      "title": "抗灾先锋",
+      "description": "提示：向受灾地区发放救援物资，并完成对席卷国家的 100 起自然灾害事件的应急处置。"
+    },
+    "bangun_kelistrikan": {
+      "title": "电力建设",
+      "description": "提示：建造电力设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_mineral_energi": {
+      "title": "矿产与能源建设",
+      "description": "提示：建造矿产与能源设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_manufaktur": {
+      "title": "制造业建设",
+      "description": "提示：建造制造业设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_peternakan": {
+      "title": "畜牧业建设",
+      "description": "提示：建造畜牧业设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_agrikultur": {
+      "title": "农业建设",
+      "description": "提示：建造农业设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_perikanan": {
+      "title": "渔业建设",
+      "description": "提示：建造渔业设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_olahan_pangan": {
+      "title": "食品加工建设",
+      "description": "提示：建造食品加工设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_infrastruktur": {
+      "title": "基础设施建设",
+      "description": "提示：建造基础设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_pendidikan": {
+      "title": "教育建设",
+      "description": "提示：建造教育设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_kesehatan": {
+      "title": "医疗卫生建设",
+      "description": "提示：建造医疗卫生设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_penegakan_hukum": {
+      "title": "执法机构建设",
+      "description": "提示：建造执法机构设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "体育与娱乐建设",
+      "description": "提示：建造体育与娱乐设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_komersial": {
+      "title": "商业建设",
+      "description": "提示：建造商业设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_rumah_subsidi": {
+      "title": "保障房建设",
+      "description": "提示：建造保障性住房设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_apartemen": {
+      "title": "公寓建设",
+      "description": "提示：建造公寓设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_mansion": {
+      "title": "豪宅建设",
+      "description": "提示：建造豪宅设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "军事基础设施建设",
+      "description": "提示：建造军事基础设施，全国累计达到 100 座建筑目标，以增强国家主权实力。"
+    },
+    "riset_ekonomi_industri": {
+      "title": "经济与工业研究",
+      "description": "提示：在国家研究与科研中心完成“经济与工业研究”领域的全部 12 项研究项目。"
+    },
+    "riset_militer_pertahanan": {
+      "title": "军事与国防研究",
+      "description": "提示：在国家研究与科研中心完成“军事与国防研究”领域的全部 18 项研究项目。"
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "外交与情报研究",
+      "description": "提示：在国家研究与科研中心完成“外交与情报研究”领域的全部 25 项研究项目。"
+    },
+    "kementerian_sempurna": {
+      "title": "巅峰内阁",
+      "description": "提示：在“内阁部门”标签页中将全部 15 个部门升级至 20/20 级（填满全部 20 个格子）。"
+    },
+    "keamanan_sempurna": {
+      "title": "坚固防线",
+      "description": "提示：在“安全”标签页中将全部 4 个安全部门升级至 20/20 级（填满全部 20 个格子）。"
+    },
+    "layanan_sempurna": {
+      "title": "卓越服务",
+      "description": "提示：在“服务”标签页中将全部 2 个服务机构升级至 20/20 级（填满全部 20 个格子）。"
+    },
+    "membangun_kedutaan_besar": {
+      "title": "建立大使馆",
+      "description": "提示：在世界上全部 {target} 个伙伴国家建立正式大使馆。"
+    },
+    "pakta_non_agresi": {
+      "title": "互不侵犯条约",
+      "description": "提示：与世界上全部 {target} 个伙伴国家协商并签署互不侵犯条约。"
+    },
+    "aliansi_pertahanan": {
+      "title": "防御同盟",
+      "description": "提示：与世界上全部 {target} 个伙伴国家缔结军事防御同盟条约。"
+    },
+    "perjanjian_dagang": {
+      "title": "贸易协定",
+      "description": "提示：与世界上全部 {target} 个伙伴国家建立经济伙伴关系并批准双边贸易协定。"
+    },
+    "kontrak_penelitian": {
+      "title": "研究合作协议",
+      "description": "提示：与世界上全部 {target} 个伙伴国家达成双边科研合作协议。"
+    },
+    "beri_tentara": {
+      "title": "派遣援军",
+      "description": "提示：向世界上全部 {target} 个伙伴国家提供军事部队援助。"
+    },
+    "beri_hadiah": {
+      "title": "外交赠礼",
+      "description": "提示：向世界上全部 {target} 个伙伴国家发送援助资金和外交赠款。"
+    },
+    "tingkatkan_hubungan": {
+      "title": "改善关系",
+      "description": "提示：开展密集的双边外交，改善与世界上全部 {target} 个伙伴国家的关系。"
+    },
+    "minta_bantuan": {
+      "title": "请求援助",
+      "description": "提示：向世界上全部 {target} 个伙伴国家提出外交援助请求并获得批准。"
+    },
+    "berikan_wilayah": {
+      "title": "领土移交",
+      "description": "提示：与世界上 {target} 个伙伴国家完成领土移交的地缘政治协议。"
+    },
+    "kesamaan_agama": {
+      "title": "世界宗教团结",
+      "description": "与世界上信奉相同国教的国家建立和谐关系。"
+    },
+    "kesamaan_ideologi": {
+      "title": "世界意识形态伙伴",
+      "description": "与世界上奉行相同意识形态的国家建立理念同盟。"
+    },
+    "tanggap_pandemi": {
+      "title": "全球疫情应对",
+      "description": "提示：应对 100 次全球大流行病危机，实施隔离措施并恢复国民健康状况。"
+    },
+    "tanggap_epidemi": {
+      "title": "区域疫情控制",
+      "description": "提示：发放紧急医疗援助并处理 100 起地方流行病疫情，直至传播得到控制。"
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "福祉目标：{target}/100",
+    "satisfactionTarget": "满意度目标：{target}%",
+    "diseaseMortality": "疾病死亡率：{rate}%",
+    "estimatedLivesAtRisk": "预计受威胁人数：{count} 人",
+    "currentSurplusMonths": "当前连续盈余：{current} / 6 个月",
+    "targetDuration": "目标时长：1 年（至 {date}）",
+    "recordedSurplusMonths": "已记录盈余：{current} / 12 个月",
+    "marketComplete": "全球市场交易：已完成",
+    "marketPending": "尚无全球市场交易",
+    "priceTierTarget": "第 {stage} 阶段目标：{target}/100",
+    "priceSatisfactionIndex": "基本商品价格满意度指数：{value}/100",
+    "totalFacilities": "设施总数：{count}",
+    "researchComplete": "领域已完成（{current}/{target}）",
+    "researchTarget": "目标：完成 {target} 项研究",
+    "researchProgress": "研究进度：已完成 {current} / {target} 项",
+    "allSlotsComplete": "全部 20 个格子已填满（{current}/{target}）",
+    "managementTarget": "目标：{count} 个{unit}达到 20/20 级",
+    "departmentsMaxed": "满级 20/20：{current} / {total} 个部门",
+    "goalComplete": "已完成（{current}/{target}）",
+    "transferComplete": "移交已完成（{current}/{target}）",
+    "targetCountries": "目标：{target} 个国家",
+    "countryProgress": "进度：{current} / {target} 个国家",
+    "religion": "宗教：{name}",
+    "sameReligion": "同宗教：{current} / {target} 个国家",
+    "ideology": "意识形态：{name}",
+    "sameIdeology": "同意识形态：{current} / {target} 个国家",
+    "disasterComplete": "灾害已平息（{current}/{target}）",
+    "disasterTarget": "目标：{target} 起灾害",
+    "pandemicComplete": "大流行病已控制（{current}/{target}）",
+    "pandemicTarget": "目标：{target} 起大流行病",
+    "epidemicComplete": "流行病已控制（{current}/{target}）",
+    "epidemicTarget": "目标：{target} 起流行病",
+    "progress": "进度：{current} / {target}",
+    "managementUnits": {
+      "ministries": "内阁部门",
+      "security": "安全部门",
+      "services": "服务机构"
+    }
+  },
+  "building_achievements": {
+    "title_template": "{name}建设",
+    "desc_template": "提示：在全国新建 +{target} 座{name}设施（进度按新建建筑数量计算）。",
+    "badge_template": "第 {stage} 阶段目标：+{target} 座新建筑",
+    "progress_badge": "新建建筑：{current} / {target}",
+    "finished_desc": "恭喜！您已完成全国{name}扩建的全部阶段（+{target} 座新建筑）。",
+    "finished_badge": "建设完成（+5,000 座建筑）",
+    "names": {
+      "kelistrikan": "电力",
+      "mineral_energi": "矿产与能源",
+      "manufaktur": "制造业",
+      "peternakan": "畜牧业",
+      "agrikultur": "农业",
+      "perikanan": "渔业",
+      "olahan_pangan": "食品加工",
+      "infrastruktur": "基础设施",
+      "pendidikan": "教育",
+      "kesehatan": "医疗卫生",
+      "penegakan_hukum": "执法机构",
+      "olahraga_hiburan": "体育与娱乐",
+      "komersial": "商业",
+      "rumah_subsidi": "保障性住房",
+      "apartemen": "公寓",
+      "mansion": "豪宅",
+      "infrastruktur_militer": "军事基础设施"
+    },
+    "total_facilities": "全国设施总数：{total}"
+  },
+  "noAchievements": "没有符合筛选条件的成就。",
+  "oneYear": "1 年"
+}

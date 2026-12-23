@@ -1,0 +1,148 @@
+{
+  "title": "Filosofia e Ideologia de Estado",
+  "tabCountry": "Ideologia do País",
+  "tabWorld": "Mundo",
+  "searchPlaceholder": "Buscar ideologia ou país...",
+  "sortDefault": "Padrão",
+  "sortAvailableFirst": "Disponíveis Primeiro",
+  "sortAZ": "Nome A-Z",
+  "sortZA": "Nome Z-A",
+  "currentIdeologyBadge": "Em Vigor",
+  "scheduledBadge": "Mudança Agendada",
+  "scheduledFinishNotice": "Conclui em {days} dias ({date})",
+  "instantCostNotice": "Custo Instantâneo: {cost} NEO",
+  "colCountry": "País",
+  "colIdeology": "Ideologia Oficial",
+  "noData": "Nenhum dado de ideologia disponível.",
+  "ideologies": {
+    "demokrasi": "Democracia",
+    "monarki": "Monarquia",
+    "kapitalisme": "Capitalismo",
+    "sosialisme": "Socialismo",
+    "komunisme": "Comunismo",
+    "nasionalisme": "Nacionalismo",
+    "konservatisme": "Conservadorismo",
+    "liberalisme": "Liberalismo",
+    "otoritarianisme": "Autoritarismo"
+  },
+  "bonuses": {
+    "demokrasi": "Receita Tributária: +10%",
+    "monarki": "Força Militar: +15%",
+    "kapitalisme": "Receita Tributária: +50%",
+    "sosialisme": "Bônus na Taxa de Natalidade: +10%",
+    "komunisme": "Produção em Todos os Setores: +10%",
+    "nasionalisme": "Produção de Alimentos: +10%",
+    "konservatisme": "Receita Tributária: +5%",
+    "liberalisme": "Receita Tributária: +25%",
+    "otoritarianisme": "Força Militar: +25%"
+  },
+  "infoModal": {
+    "title": "Informações da Ideologia",
+    "buttonTitle": "Informações sobre {ideology}",
+    "sectionCharacteristics": "Características Principais",
+    "sectionPros": "Vantagens e Benefícios",
+    "sectionCons": "Desvantagens e Riscos",
+    "sectionBonuses": "Bônus de Efeito Principal do Estado",
+    "btnClose": "Fechar",
+    "details": {
+      "demokrasi": {
+        "description": "Sistema de governo que coloca o poder supremo nas mãos do povo e é exercido por meio de eleições periódicas.",
+        "characteristics": {
+          "first": "Sistema multipartidário e liberdades civis",
+          "second": "Alta prestação de contas pública",
+          "third": "Proteção dos direitos humanos"
+        }
+      },
+      "monarki": {
+        "description": "Sistema de governo tradicional liderado por um rei ou rainha, ou por um chefe de Estado que herda o poder.",
+        "characteristics": {
+          "first": "Liderança baseada em linhagem hereditária",
+          "second": "Estabilidade de liderança a longo prazo",
+          "third": "Fortes tradições culturais"
+        }
+      },
+      "kapitalisme": {
+        "description": "Sistema econômico e político que concede a proprietários privados o controle sobre o comércio e a indústria para obter lucro.",
+        "characteristics": {
+          "first": "Livre mercado e alta competitividade",
+          "second": "Propriedade privada dos ativos",
+          "third": "Inovação impulsionada por incentivos financeiros"
+        }
+      },
+      "sosialisme": {
+        "description": "Sistema social e econômico que administra coletivamente os meios de produção e distribuição em prol do bem-estar público.",
+        "characteristics": {
+          "first": "Ampla seguridade social",
+          "second": "Equidade econômica",
+          "third": "Serviços públicos gratuitos ou de baixo custo"
+        }
+      },
+      "komunisme": {
+        "description": "Ideologia que visa formar uma sociedade sem classes por meio da propriedade coletiva dos meios de produção.",
+        "characteristics": {
+          "first": "Economia totalmente planejada pelo Estado",
+          "second": "Governo de partido único",
+          "third": "Distribuição coletiva de bens"
+        }
+      },
+      "nasionalisme": {
+        "description": "Ideologia que prioriza a soberania, a unidade, a cultura e os interesses nacionais.",
+        "characteristics": {
+          "first": "Autossuficiência econômica e alimentar",
+          "second": "Orgulho da identidade nacional",
+          "third": "Proteção contra influências externas"
+        }
+      },
+      "konservatisme": {
+        "description": "Corrente que prioriza a preservação dos valores tradicionais, da lei, da ordem e das instituições já consolidadas.",
+        "characteristics": {
+          "first": "Estabilidade de valores culturais e religiosos",
+          "second": "Forte ordem social",
+          "third": "Mudanças ocorrem de forma gradual"
+        }
+      },
+      "liberalisme": {
+        "description": "Ideologia focada na liberdade individual, nos direitos civis, em relações internacionais amigáveis e no livre mercado.",
+        "characteristics": {
+          "first": "Liberdade individual e de mercado",
+          "second": "Apoio à globalização",
+          "third": "Regulação econômica limitada"
+        }
+      },
+      "otoritarianisme": {
+        "description": "Sistema político que concentra o poder no governante sem fiscalização efetiva da oposição.",
+        "characteristics": {
+          "first": "Liderança centralizada e firme",
+          "second": "Rápida mobilização de recursos",
+          "third": "Rígida disciplina nacional"
+        }
+      }
+    }
+  },
+  "confirmModal": {
+    "titleInfo": "Eficácia da Ideologia",
+    "titleConfirm": "Confirmar Mudança de Ideologia",
+    "activeEffects": "Efeitos ideológicos atualmente ativos",
+    "warningText": "A mudança de rumo ideológico do Estado requer 7 dias de adaptação política ou um custo instantâneo para estabilidade imediata do regime.",
+    "btnGradual": "Aplicar Gradualmente (7 Dias)",
+    "btnInstant": "Aplicar Instantaneamente ({cost} NEO)",
+    "btnCancel": "Cancelar"
+  },
+  "fundsModal": {
+    "title": "Fundos Insuficientes!",
+    "desc": "Você precisa de {cost} NEO para realizar esta mudança instantânea.",
+    "currentTreasury": "Seu Tesouro Nacional atual: {money} NEO",
+    "btnTakeLoan": "Fazer Empréstimo",
+    "btnClose": "Fechar"
+  },
+  "noSpecificBonus": "Nenhum bônus específico",
+  "feedback": {
+    "pendingChange": "Outra mudança de ideologia ainda aguarda conclusão. Aguarde o término antes de agendar uma nova mudança.",
+    "invalidDate": "Data de mudança de ideologia inválida."
+  },
+  "changeMessages": {
+    "instant": "A ideologia do Estado foi alterada imediatamente para {ideology}. Custo da mudança: {cost} NEO.",
+    "instantCanceled": "A ideologia do Estado foi alterada imediatamente para {ideology}. O agendamento anterior foi cancelado. Custo da mudança: {cost} NEO.",
+    "scheduled": "Mudança de ideologia para {ideology} agendada para {days} dias. O valor de {cost} NEO foi debitado."
+  }
+}

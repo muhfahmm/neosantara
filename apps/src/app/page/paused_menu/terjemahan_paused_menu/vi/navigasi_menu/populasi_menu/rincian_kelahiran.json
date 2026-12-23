@@ -1,0 +1,17 @@
+{
+  "title": "Chi tiết Tăng trưởng Dân số",
+  "dailyNetGrowth": "Tăng trưởng Ròng Hằng ngày",
+  "perHour": "/ngày",
+  "births": "Sinh",
+  "deaths": "Tử",
+  "factors": "Các Yếu tố Ảnh hưởng",
+  "basePopulation": "Dân số Cơ sở",
+  "people": "người",
+  "welfare": "Phúc lợi",
+  "healthFacilities": "Cơ sở Y tế",
+  "educationLevel": "Trình độ Giáo dục",
+  "open": "Mở",
+  "points": "ĐIỂM",
+  "index": "CHỈ SỐ",
+  "ratio": "(tỷ lệ {value})"
+}

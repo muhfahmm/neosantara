@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "Escritórios de Embaixadas Estrangeiras"
+  },
+  "info": {
+    "title": "Embaixadas",
+    "description": "Gerencie representações diplomáticas e visualize as embaixadas ou parceiros registrados para o seu país. As relações de embaixada apoiam a comunicação entre nações; ações contra uma embaixada podem afetar relações e cooperação."
+  },
+  "empty": {
+    "title": "Ainda não há embaixadas estrangeiras registradas.",
+    "description": "Construa uma embaixada pela página de detalhes do país para começar a adicionar relações diplomáticas."
+  },
+  "status": {
+    "active": "Ativa"
+  },
+  "types": {
+    "embassy": "Embaixada",
+    "trade": "Comércio"
+  },
+  "labels": {
+    "continent": "Continente"
+  },
+  "actions": {
+    "viewDetails": "Ver Detalhes",
+    "destroyEmbassy": "Destruir Embaixada",
+    "close": "Fechar"
+  },
+  "confirm": {
+    "title": "Confirmar Destruição da Embaixada",
+    "message": "Tem certeza de que deseja destruir a Embaixada em {country}? Essa ação não pode ser desfeita e romperá as relações diplomáticas."
+  },
+  "success": {
+    "title": "Sucesso",
+    "message": "A Embaixada em {country} foi destruída."
+  }
+}

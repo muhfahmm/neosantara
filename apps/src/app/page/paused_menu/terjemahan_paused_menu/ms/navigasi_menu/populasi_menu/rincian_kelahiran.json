@@ -1,0 +1,17 @@
+{
+  "title": "Perincian Pertumbuhan Penduduk",
+  "dailyNetGrowth": "Pertumbuhan Bersih Harian",
+  "perHour": "/jam",
+  "births": "Kelahiran",
+  "deaths": "Kematian",
+  "factors": "Faktor yang Mempengaruhi",
+  "basePopulation": "Populasi Asas",
+  "people": "orang",
+  "welfare": "Kesejahteraan",
+  "healthFacilities": "Kemudahan Kesihatan",
+  "educationLevel": "Tahap Pendidikan",
+  "open": "Buka",
+  "points": "MATA",
+  "index": "INDEKS",
+  "ratio": "(nisbah {value})"
+}

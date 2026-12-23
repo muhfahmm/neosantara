@@ -1,0 +1,156 @@
+{
+  "title": "基础商品价格调控",
+  "monthUnit": "个月",
+  "tabs": {
+    "essentials": "生活必需品价格",
+    "subsidyPolicy": "补贴政策"
+  },
+  "subsidy": {
+    "title": "补贴分配与政策",
+    "infoButton": "补贴分配与政策信息",
+    "confirm": "确认",
+    "categories": {
+      "all": "所有领域"
+    },
+    "summary": {
+      "totalBudget": "补贴预算总负担",
+      "activeSectors": "启用领域 / 总计",
+      "sectorCount": "{active} / {total} 个领域",
+      "approvalSupport": "民众满意度支持",
+      "approvalValue": "+{percent}% 支持率",
+      "populationImpact": "净人口影响",
+      "saved": "补贴分配已成功更新！"
+    },
+    "sidebarLabel": "补贴政策类别",
+    "viewDetails": "查看政策详情",
+    "viewItemDetails": "查看{item}补贴详情",
+    "enableItem": "启用{item}补贴",
+    "disableItem": "停用{item}补贴",
+    "changes": {
+      "reinstated": "{name}：补贴已恢复/启用",
+      "revoked": "{name}：补贴已取消"
+    },
+    "info": {
+      "title": "补贴分配与政策信息",
+      "description": "为各个领域选择补贴项目，并在调整分配前查看每月费用。补贴会消耗国家预算，并可能影响民众满意度支持率与人口增长。",
+      "satisfaction": "民众满意度指数（补贴）"
+    },
+    "confirmation": {
+      "title": "确认补贴政策",
+      "description": "补贴分配变更即将生效。是否继续？",
+      "back": "返回",
+      "confirm": "是，确认"
+    }
+  },
+  "infoButton": "基础商品价格调控信息",
+  "confirm": "确认",
+  "loading": "正在加载国家价格数据...",
+  "noData": "该国家暂无可用的价格数据。",
+  "currentValue": "当前数值",
+  "populationImpact": "人口影响",
+  "subsidyActive": "基础物价补贴：已启用",
+  "errors": {
+    "loadFailed": "从数据库加载价格数据失败。"
+  },
+  "commodities": {
+    "rice": "大米",
+    "beef": "牛肉",
+    "chicken": "鸡肉",
+    "cookingOil": "食用油",
+    "sugar": "食糖",
+    "eggs": "鸡蛋",
+    "electricity": "电力",
+    "water": "自来水"
+  },
+  "info": {
+    "title": "基础商品价格调控信息",
+    "description": "调整每种基础商品的全国价格。价格会影响民众满意度以及人口变化。",
+    "satisfaction": "民众满意度指数（基础物价）",
+    "populationImpact": "基础物价对人口的影响：{percent}% / 月"
+  },
+  "confirmation": {
+    "title": "确认价格政策",
+    "changesApply": "基础商品价格变更即将生效。是否继续？",
+    "noChanges": "价格未发生变更。确认以返回对话框。",
+    "back": "返回",
+    "yes": "是，确认"
+  },
+  "subsidyDetail": {
+    "title": "补贴政策详情",
+    "sectorBadge": "{category}领域",
+    "policyDescription": "政策说明",
+    "budgetCost": "预算负担",
+    "approvalBonus": "满意度加成",
+    "approvalUnit": "支持率",
+    "inflationReduction": "通胀抑制",
+    "inflationUnit": "通胀",
+    "revocationRisk": "取消风险",
+    "currentAllocationStatus": "当前分配状态",
+    "statusActive": "补贴已启用",
+    "statusInactive": "未启用",
+    "revokeSubsidy": "取消补贴",
+    "activateSubsidy": "启用补贴",
+    "revocationRiskLevels": {
+      "low": "低",
+      "medium": "中",
+      "high": "高",
+      "critical": "极高"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "保持燃油价格处于可负担水平，服务于公共交通车队、物流配送及普通民众。"
+      },
+      "sub_listrik": {
+        "description": "专为低收入家庭及公共服务设施提供的电价补贴援助。"
+      },
+      "sub_lpg": {
+        "description": "保障低收入家庭日常烹饪及微型企业所需的补贴液化气瓶供应。"
+      },
+      "sub_pdam": {
+        "description": "为人口稠密住宅区及缺水风险地区提供补贴饮用水供应费率。"
+      },
+      "sub_pupuk": {
+        "description": "分配补贴化肥与种子以降低农业生产成本，保障国家粮食供应。"
+      },
+      "sub_sembako": {
+        "description": "在通胀飙升时对小麦、大米、食用油及食糖供应进行市场干预。"
+      },
+      "sub_bantuan_pangan": {
+        "description": "每月向社会救助受益家庭免费发放基本食品礼包。"
+      },
+      "sub_pendidikan": {
+        "description": "免除公立学校学费，并为品学兼优但经济困难的学生与大学生提供全额奖学金。"
+      },
+      "sub_bpjs": {
+        "description": "为贫困人口及非正规部门劳动者代缴免费公共医疗保险费。"
+      },
+      "sub_vaksin": {
+        "description": "在各地诊所及地区医院免费开展儿童基础免疫及公共卫生疫苗接种计划。"
+      },
+      "sub_transport_publik": {
+        "description": "提供公共通勤列车与城市公交车队票价折扣，以减少排放并减轻居民支出负担。"
+      },
+      "sub_perumahan": {
+        "description": "为低收入家庭提供低息贷款援助及保障性住房补贴激励。"
+      },
+      "sub_ev": {
+        "description": "为推广环保新能源机动车提供购车折扣与税收优惠。"
+      },
+      "sub_kur": {
+        "description": "为小微企业经营贷款、个体商户及本地创业提供低息援助。"
+      },
+      "sub_pajak_umkm": {
+        "description": "免除初创微型企业的所得税纳税义务。"
+      },
+      "sub_blt": {
+        "description": "向最底层收入群体直接发放现金补贴，以维持其购买力。"
+      },
+      "sub_pensiun": {
+        "description": "为老年人及退伍军人提供月度养老金补助及社会保障。"
+      },
+      "sub_bencana": {
+        "description": "用于危机或灾难发生时恢复公共基础设施及维护社会安全网的应急资金。"
+      }
+    }
+  }
+}

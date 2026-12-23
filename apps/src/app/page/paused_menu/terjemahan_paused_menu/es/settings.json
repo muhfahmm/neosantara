@@ -1,0 +1,34 @@
+{
+  "title": "Ajustes",
+  "backToPausedMenu": "Volver al menú de pausa",
+  "audio": {
+    "musicVolume": "Volumen de Música ({value}%)",
+    "sfxVolume": "Efectos de Sonido ({value}%)"
+  },
+  "display": {
+    "resolution": "Resolución de Pantalla"
+  },
+  "theme": {
+    "title": "Tema Visual",
+    "dark": "Oscuro",
+    "light": "Claro",
+    "storageError": "No se puede leer ni guardar la preferencia de tema en este dispositivo."
+  },
+  "map": {
+    "title": "Visualización de Líneas y Ciudades del Mapa",
+    "subtitle": "VISUALIZACIÓN DEL MAPA",
+    "bordersOnly": "Solo Fronteras Nacionales",
+    "all": "Todos los Detalles",
+    "showProvinceBorders": "Fronteras Provinciales",
+    "showMajorCities": "Ciudades Principales",
+    "showCapitals": "Capitales"
+  },
+  "language": {
+    "title": "Configuración de Idioma",
+    "subtitle": "SELECTOR DE IDIOMA",
+    "selectDesc": "Elige el idioma de la interfaz y los textos del juego.",
+    "current": "Idioma Activo",
+    "saved": "Selección de idioma guardada"
+  },
+  "themeStorageError": "No se puede leer ni guardar la preferencia de tema en este dispositivo."
+}

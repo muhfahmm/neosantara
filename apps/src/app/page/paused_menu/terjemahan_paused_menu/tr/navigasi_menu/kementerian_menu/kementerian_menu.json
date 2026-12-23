@@ -1,0 +1,271 @@
+{
+  "header": {
+    "title": "Bakanlar Kabinesi Konseyi",
+    "close": "Bakanlar kabinesi konseyi menüsünü kapat",
+    "info": "Kabine Konseyi Bilgileri ve Rehberi",
+    "sections": "Bakanlar kabinesi konseyi bölümleri"
+  },
+  "capital": {
+    "change": "Başkenti Taşı / Değiştir",
+    "changeShort": "Değiştir",
+    "relocationTitle": "Başkent Taşıma ve Değiştirme",
+    "search": "Şehir ara",
+    "searchPlaceholder": "Şehir ara...",
+    "noCityMatch": "\"{query}\" aramasıyla eşleşen şehir bulunamadı.",
+    "current": "Mevcut Başkent",
+    "select": "Başkent Seç",
+    "confirmClose": "Başkent taşıma onayını kapat",
+    "confirmTitle": "Başkent Taşımayı Onayla",
+    "old": "Eski Başkent",
+    "new": "Yeni Başkent",
+    "relocationCost": "Resmi Taşıma Maliyeti:",
+    "currentTreasury": "Mevcut Ulusal Hazine:",
+    "estimatedTreasury": "Tahmini Kalan Hazine:",
+    "cooldownPolicy": "{years} yıllık bekleme süresi kuralı.",
+    "cooldownNotice": "Yeni başkent belirlendikten sonra şu tarihe kadar başkenti tekrar taşıyamazsınız:",
+    "insufficientFunds": "{cost} NEO tutarındaki taşıma maliyeti için ulusal hazine yetersiz.",
+    "set": "Başkenti Belirle"
+  },
+  "tabs": {
+    "kementerian": "Bakanlıklar",
+    "keamanan": "Güvenlik",
+    "layanan": "Hizmetler"
+  },
+  "level": "Seviye {level}/{max}",
+  "dailyCost": "Günlük {cost} NEO",
+  "tooltips": {
+    "currentLevel": "Mevcut seviye",
+    "downgrade": "Seviye {level}'e düşürmek için tıklayın",
+    "jump": "Seviye {level}'e geç: {cost} NEO",
+    "negativeDaily": "Bu yükseltme günlük geliri negatife düşürecektir",
+    "insufficientCash": "Mevcut nakit seviye {level} için yetersiz ({cost} NEO gerekiyor)",
+    "unsupported": "Bu yükseltme mevcut nakit ve günlük gelir tarafından desteklenmiyor"
+  },
+  "candidate": {
+    "select": "Bakan adayı seç",
+    "upgradeNext": "Bakan adayı seç · 1 seviye yükselt: {cost} NEO",
+    "selectFor": "{name} için bakan adayı seç",
+    "title": "Bakan Adayları",
+    "close": "Bakan adaylarını kapat",
+    "insufficientIncome": "Ulusal günlük net gelir yetersiz. Bu aday net gelirden {cost} NEO gerektirir.",
+    "active": "{tier} adayı %{effect} artışla zaten görevde.",
+    "tier": "{tier} Bakanı",
+    "serving": "Görevde",
+    "recruitmentCost": "İşe alım maliyeti",
+    "replace": "Bakanı Değiştir",
+    "netInsufficient": "Net Gelir Yetersiz",
+    "hire": "Bakan Ata"
+  },
+  "guide": {
+    "title": "Kabine Konseyi Rehberi",
+    "description": "Bakan atayarak ve departman seviyelerini yükselterek bakanlıkları, güvenliği ve kamu hizmetlerini yönetin. Kabine yapısı günlük bütçeyi, bonusları ve devlet hizmetlerini etkiler. Doğrudan o seviyeye geçmek için herhangi bir seviye kutusuna basın; atlanan tüm seviyelerin maliyeti toplanacaktır. Seviyeyi düşürmek ve günlük işletme maliyetini azaltmak için dolu bir kutuya basın.",
+    "understand": "Anladım"
+  },
+  "department": {
+    "info": "{name} Bilgileri",
+    "closeInfo": "{name} bilgilerini kapat",
+    "levelInfo": "Seviye Bilgileri",
+    "currentEffect": "Mevcut etki",
+    "nextLevel": "Sonraki seviye",
+    "upgradeToLevel": "Seviye {level}'e yükselt",
+    "levelShortcut": "Doğrudan o seviyeye gitmek için herhangi bir seviye kutusuna basın.",
+    "maxLevel": "Departman maksimum seviyeye ({max}) ulaştı.",
+    "effects": "Etkiler"
+  },
+  "confirm": {
+    "upgrade": "Yükselt",
+    "cancel": "İptal",
+    "costFromTo": "Seviye {from}'den {to}'e yükseltme maliyeti:",
+    "totalCost": "Toplam Maliyet:",
+    "currentTreasury": "Mevcut Ulusal Hazine:",
+    "treasuryAfterUpgrade": "Yükseltme Sonrası Hazine:",
+    "levelTransition": "Seviye {from} {to}",
+    "downgradeDescription": "Bu departmanın seviyesini {from}'den {to}'e düşürmek üzeresiniz. Günlük işletme maliyeti yeni seviyeye göre azalacaktır.",
+    "dailyCostCurrent": "Mevcut günlük maliyet (seviye {level}):",
+    "dailyCostNew": "Yeni günlük maliyet (seviye {level}):",
+    "downgrade": "Seviyeyi Düşür"
+  },
+  "common": {
+    "close": "Kapat",
+    "cancel": "İptal",
+    "active": "Aktif"
+  },
+  "effects": {
+    "none": "Belirli bir etki yok",
+    "level": "{value} {label}",
+    "trade": "Satış Fiyatı +%{sell} ve Alış Fiyatı -%{buy}"
+  },
+  "effectLabels": {
+    "infrastruktur": "İnşaat Hızı",
+    "pendidikan": "Gıda ve Doğal Kaynak Üretimi",
+    "sains": "Araştırma Süresi (Daha Hızlı)",
+    "kesehatan": "Pandemi ve Salgın Ölümleri",
+    "olahraga": "Etkinlik Memnuniyet Artışı Etkinliği",
+    "kehakiman": "Suç Oranı",
+    "pertahanan": "Askeri Güç (Kara/Deniz/Hava)",
+    "luar-negeri": "Diğer Ülkelerle Anlaşma Olasılığı",
+    "kebudayaan": "Başkanlık Onay Oranı Düşüşü",
+    "pariwisata": "Turizm Yerlerinden Elde Edilen Gelir",
+    "lingkungan": "Doğal Afet Hasarı Olasılığı ve Etkisi",
+    "perumahan": "Konut Kapasitesi",
+    "pembangunan": "İnşaat Hızı",
+    "perdagangan": "Satış ve Alış Fiyatları",
+    "keuangan": "Vergi Geliri",
+    "polisi": "Suç Oranı",
+    "garda-nasional": "Yerleşim Bölgelerinde Ayrılıkçılık",
+    "komandan-angkatan-darat": "Kara Gücü",
+    "komandan-armada": "Deniz Gücü",
+    "layanan-darurat": "Doğal Afetlerden Kaynaklanan Ölümler",
+    "bank-sentral": "Güvenli Kredi Sınırı"
+  },
+  "departments": {
+    "infrastruktur": {
+      "name": "Altyapı Bakanlığı",
+      "description": "Yol, köprü ve ulusal altyapı projelerinin inşasını yönetir.",
+      "effects": [
+        "İnşaat Hızı: seviye başına +%1"
+      ]
+    },
+    "pendidikan": {
+      "name": "Eğitim Bakanlığı",
+      "description": "Müfredatı, okulları ve gıda ile doğal kaynak verimliliğinin artırılmasını düzenler.",
+      "effects": [
+        "Gıda ve Doğal Kaynak Üretimini Artırır: seviye başına +%1"
+      ]
+    },
+    "sains": {
+      "name": "Bilim ve Araştırma",
+      "description": "Teknoloji araştırmalarını, ulusal inovasyonu ve araştırma süresi verimliliğini finanse eder.",
+      "effects": [
+        "Araştırma Süresini Azaltır: seviye başına -%1"
+      ]
+    },
+    "kesehatan": {
+      "name": "Sağlık Bakanlığı",
+      "description": "Hastaneleri, aşılamayı ve salgın ile pandemi mücadelesini yönetir.",
+      "effects": [
+        "Pandemi ve Salgın Ölümlerini Azaltır: seviye başına -%1"
+      ]
+    },
+    "olahraga": {
+      "name": "Spor Bakanlığı",
+      "description": "Ulusal spor tesislerini geliştirir ve memnuniyet artırıcı programların etki yüzdesini yükseltir.",
+      "effects": [
+        "Etkinlik Memnuniyet Artışı Etkinliği: seviye başına +%1"
+      ]
+    },
+    "kehakiman": {
+      "name": "Adalet Bakanlığı",
+      "description": "Kanunların uygulanmasını ve devletin yargı sistemini korur.",
+      "effects": [
+        "Suç Oranı: seviye başına -%1"
+      ]
+    },
+    "pertahanan": {
+      "name": "Savunma Bakanlığı",
+      "description": "Askeri gücü ve ulusal savunmayı yönetir.",
+      "effects": [
+        "Askeri Güç: seviye başına +%1 (kara/deniz/hava)"
+      ]
+    },
+    "luar-negeri": {
+      "name": "Dışişleri Bakanlığı",
+      "description": "Diplomatik ilişkileri ve ülkeler arası iş birliğini yönetir.",
+      "effects": [
+        "Diğer Ülkelerle Anlaşma Olasılığını Artırır: seviye başına +%1"
+      ]
+    },
+    "kebudayaan": {
+      "name": "Kültür Bakanlığı",
+      "description": "Kültürü, ulusal kimliği ve liderlik itibarını korur.",
+      "effects": [
+        "Başkanlık Onay Oranı Düşüşünü Azaltır: seviye başına -%1"
+      ]
+    },
+    "pariwisata": {
+      "name": "Turizm Bakanlığı",
+      "description": "Turizm sektörünü geliştirir ve turistik destinasyonlardan elde edilen dövizi optimize eder.",
+      "effects": [
+        "Turizm Yerlerinden Elde Edilen Gelir: seviye başına +%1"
+      ]
+    },
+    "lingkungan": {
+      "name": "Çevre Bakanlığı",
+      "description": "Doğal çevrenin korunmasını ve hidrometeorolojik ile jeolojik afet risklerinin azaltılmasını yönetir.",
+      "effects": [
+        "Doğal Afet Hasarı Olasılığını ve Etkisini Azaltır: seviye başına -%1"
+      ]
+    },
+    "perumahan": {
+      "name": "Konut Bakanlığı",
+      "description": "Barınma sağlanmasını ve yerleşim alanlarındaki konut kapasitesinin genişletilmesini düzenler.",
+      "effects": [
+        "Konut Kapasitesi: seviye başına +%1"
+      ]
+    },
+    "pembangunan": {
+      "name": "Kalkınma Bakanlığı",
+      "description": "Büyük ölçekli ulusal kalkınma projelerini ve bölgesel mekânsal planlamayı denetler.",
+      "effects": [
+        "İnşaat Hızı: seviye başına +%1"
+      ]
+    },
+    "perdagangan": {
+      "name": "Ticaret Bakanlığı",
+      "description": "İhracat-ithalat politikalarını ve ülkeler arası ticari ilişkileri düzenler.",
+      "effects": [
+        "Satış Fiyatı: seviye başına +%1",
+        "Alış Fiyatı: seviye başına -%1"
+      ]
+    },
+    "keuangan": {
+      "name": "Maliye Bakanlığı",
+      "description": "Devlet bütçesini, vergileri ve ulusal maliye politikasını yönetir.",
+      "effects": [
+        "Vergi Geliri: seviye başına +%1"
+      ]
+    },
+    "polisi": {
+      "name": "Polis",
+      "description": "Kamu düzenini ve günlük kanun uygulamasını sağlar.",
+      "effects": [
+        "Suç Oranı: seviye başına -%1"
+      ]
+    },
+    "garda-nasional": {
+      "name": "Ulusal Muhafızlar",
+      "description": "İç istikrarı korur ve yerleşim bölgelerindeki ayrılıkçılıkla mücadele eder.",
+      "effects": [
+        "Yerleşim Bölgelerindeki Ayrılıkçılığı Azaltır: seviye başına -%1"
+      ]
+    },
+    "komandan-angkatan-darat": {
+      "name": "Kara Kuvvetleri Komutanı",
+      "description": "Ülke savunmasında kara askeri kuvvetlerine komuta eder.",
+      "effects": [
+        "Kara Askeri Gücü: seviye başına +%1"
+      ]
+    },
+    "komandan-armada": {
+      "name": "Donanma Komutanı",
+      "description": "Deniz kuvvetlerine komuta eder ve ülke karasularını korur.",
+      "effects": [
+        "Deniz Askeri Gücü: seviye başına +%1"
+      ]
+    },
+    "layanan-darurat": {
+      "name": "Acil Durum Hizmetleri",
+      "description": "Hızlı tıbbi tahliye müdahalesini ve doğal afetlerdeki can kaybının azaltılmasını yönetir.",
+      "effects": [
+        "Doğal Afetlerden Kaynaklanan Ölümleri Azaltır: seviye başına -%1"
+      ]
+    },
+    "bank-sentral": {
+      "name": "Merkez Bankası Başkanı",
+      "description": "Para politikasını, ulusal borçlanma kapasitesini ve devlet borcu güvenli sınırını kontrol eder.",
+      "effects": [
+        "Güvenli Kredi Sınırını Artırır: seviye başına +%1"
+      ]
+    }
+  }
+}

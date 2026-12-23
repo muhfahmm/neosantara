@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "Wilayah yang Dikuasai",
+    "infoTitle": "Wilayah yang Dikuasai",
+    "infoDescription": "Senarai ini mengandungi negara yang telah diilhak sepenuhnya serta bandar yang masih dikuasai secara berasingan. Data mengikut perubahan kawalan pada peta.",
+    "emptyTitle": "Belum ada wilayah yang dikuasai",
+    "emptyDescription": "Wilayah atau bandar yang dikuasai {country} akan dipaparkan di sini.",
+    "countryFallback": "Negara"
+  },
+  "summary": {
+    "description": "Wilayah di bawah kawalan {country}",
+    "annexedCountries": "Negara diilhak: {count}",
+    "capturedCities": "Bandar dikuasai: {count}"
+  },
+  "territory": {
+    "fullAnnexation": "Pengilhakan penuh",
+    "capturedCityCount": "{count} bandar dikuasai",
+    "showCities": "Lihat bandar ({count})"
+  }
+}

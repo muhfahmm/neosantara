@@ -1,0 +1,240 @@
+{
+  "title": "Kedai Permainan",
+  "coins": "Item NEO (Syiling)",
+  "gems": "Item GEMS",
+  "premium": "Kategori Tambahan",
+  "buy": "Beli",
+  "insufficientFunds": "Baki Tidak Mencukupi",
+  "discounts": "Promosi Terhad",
+  "inDevelopment": "Dalam Pembangunan",
+  "neoBalance": "Perbendaharaan Negara",
+  "gemBalance": "Mata Wang Premium",
+  "gemUnit": "Permata",
+  "badges": {
+    "popular": "Popular",
+    "bestValue": "Terbaik"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "Dana Taktikal",
+    "coin_pkg_2": "Subsidi Projek",
+    "coin_pkg_3": "Belanjawan Pembangunan",
+    "coin_pkg_4": "Dana Rizab Negara",
+    "coin_pkg_5": "Bon Negara",
+    "coin_pkg_6": "Bank Pusat Kecemasan"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "Uncang Permata",
+    "gem_pkg_2": "Timbunan Permata",
+    "gem_pkg_3": "Kotak Permata",
+    "gem_pkg_4": "Peti Harta Permata",
+    "gem_pkg_5": "Gudang Permata",
+    "gem_pkg_6": "Peti Kebal Negara"
+  },
+  "premiumItems": {
+    "title": "Item Premium",
+    "description": "Akses pakej eksklusif & ciri istimewa"
+  },
+  "discountItems": {
+    "title": "Item Diskaun",
+    "description": "Tawaran terhad & harga istimewa"
+  },
+  "adItems": {
+    "title": "Iklan Berganjaran",
+    "description": "Tonton iklan untuk bonus NEO atau Permata percuma"
+  },
+  "ui": {
+    "accountWallet": "Dompet Akaun",
+    "stateTreasury": "Perbendaharaan Negara",
+    "buyNow": "Beli Sekarang",
+    "oneTimePayment": "Pembayaran Sekali",
+    "alreadyOwned": "Sudah Dimiliki",
+    "activeBadge": "AKTIF",
+    "pbbSectionTitle": "Keistimewaan PBB & Diplomasi",
+    "eventRemovalSectionTitle": "Penghapusan Peristiwa Rawak",
+    "otherSectionTitle": "Ciri Lain",
+    "packagesCount": "{count} Pakej",
+    "flashSaleActive": "Jualan Kilat Harian Aktif",
+    "autoDiscountSchedule": "Jadual Diskaun Automatik (WIB)"
+  },
+  "promos": {
+    "matchingDate": "Promosi Tarikh Kembar {day}.{month}",
+    "megaSale": "Jualan Mega Tarikh Kembar {day}.{month}",
+    "payday": "Promosi Hari Gaji Bulanan",
+    "nextMatchingDate": "Tarikh Kembar {month}.{month} (Diskaun {percent}%)",
+    "discount": "DISKAUN {percent}%",
+    "activeLine": "{label} sedang berlangsung!",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "Promosi Seterusnya: {label}",
+    "extra": "TAMBAHAN {badge}",
+    "flashSale": "JUALAN KILAT"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "Gagal menyalin ke papan keratan.",
+      "checkoutFailed": "Gagal membuat transaksi pembayaran.",
+      "loginRequired": "Sila log masuk Google terlebih dahulu untuk melakukan tambah nilai."
+    },
+    "playStoreMessage": "Pembelian dalam aplikasi Google Play menggunakan Google Play Billing.",
+    "backToShop": "Kembali ke Kedai",
+    "confirmTopUp": "PENGESAHAN TAMBAH NILAI",
+    "successTitle": "Pembayaran Berjaya!",
+    "expiredTitle": "Pembayaran Tamat Tempoh",
+    "failedTitle": "Pembayaran Gagal / Dibatalkan",
+    "successMessage": "Baki {amount} {unit} telah dimasukkan ke dalam dompet akaun anda.",
+    "failedMessage": "Transaksi tidak selesai. Anda boleh membuat pesanan pembayaran baharu pada bila-bila masa.",
+    "createNewOrder": "Buat Pesanan Baharu",
+    "back": "Kembali",
+    "timeRemaining": "Baki masa {countdown}",
+    "scanQris": "Imbas Kod QRIS",
+    "qrisAlt": "Kod QRIS Pembayaran",
+    "qrPreviewUnavailable": "Pratonton QR belum dimuatkan. Klik butang Buka QR di bawah.",
+    "copied": "Disalin",
+    "copyQr": "Salin QR",
+    "openOrSaveQr": "Buka / Simpan QR",
+    "virtualAccount": "Akaun Maya {bank}",
+    "copy": "Salin",
+    "transferInstructions": "Pindahkan jumlah tepat sebanyak {amount} melalui Perbankan Mudah Alih atau ATM {bank}.",
+    "ewalletQrAlt": "Kod QR dompet digital",
+    "openPaymentApp": "Buka Aplikasi {app}",
+    "totalUnits": "Jumlah {amount} {unit}",
+    "totalPayment": "Jumlah Pembayaran",
+    "orderId": "ID Pesanan",
+    "copyOrderId": "Salin ID Pesanan",
+    "paymentInstructionsTitle": "Cara Bayar:",
+    "paymentInstructionSteps": {
+      "amount": "Selesaikan pembayaran mengikut jumlah di atas.",
+      "confirmation": "Baki akan dikreditkan secara automatik selepas Midtrans mengesahkan.",
+      "checkStatus": "Klik {action} jika sudah membayar."
+    },
+    "checkPaymentStatus": "Semak Status Pembayaran",
+    "checkingStatus": "Menyemak Status...",
+    "statusAutoRefresh": "Status dikemas kini secara automatik setiap {seconds} saat",
+    "chooseAnotherPackage": "Pilih Pakej Lain",
+    "step": "Langkah {current} / {total}",
+    "bonusAmount": "+{amount} Bonus",
+    "total": "Jumlah",
+    "choosePaymentMethod": "Pilih Kaedah Pembayaran",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "Semua E-Dompet & Perbankan Mudah Alih"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "Bayar melalui aplikasi GoPay"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "Bayar melalui ShopeePay"
+      },
+      "bankTransfer": {
+        "label": "Akaun Maya",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "Pilih Bank Akaun Maya",
+    "processingPayment": "Memproses Pembayaran...",
+    "payNow": "Bayar Sekarang • {amount}",
+    "secureProcessing": "Diproses dengan selamat melalui Midtrans Core API"
+  },
+  "walletClaim": {
+    "invalidAmount": "Masukkan jumlah NEO yang sah.",
+    "exceedsBalance": "Jumlah melebihi baki NEO dalam Dompet Akaun.",
+    "success": "{amount} NEO berjaya dipindahkan ke Perbendaharaan Negara. Jangan lupa simpan sesi permainan anda.",
+    "failed": "Gagal memindahkan NEO.",
+    "cancel": "Batal",
+    "open": "Pindahkan ke Perbendaharaan Negara",
+    "warning": "Amaran: NEO yang dipindahkan akan dimasukkan ke Perbendaharaan Negara sesi ini dan akan hilang jika anda memulakan Permainan Baharu tanpa menyimpan sesi.",
+    "amountPlaceholder": "Jumlah NEO",
+    "all": "Semua",
+    "processing": "Memindahkan...",
+    "confirm": "Sahkan Pemindahan"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "Duduki Majlis Keselamatan Tetap PBB",
+      "subtitle": "Kuasa Veto & Kerusi Kekal",
+      "description": "Menjadikan negara anda Anggota Tetap Majlis Keselamatan PBB secara serta-merta berserta kuasa veto terhadap resolusi strategik.",
+      "badge": "EKSKLUSIF"
+    },
+    "un_vote_boost_50": {
+      "title": "+50% Tambahan Undi di PBB",
+      "subtitle": "Pengaruh Perhimpunan Agung",
+      "description": "Meningkatkan jumlah pemberat undi negara anda di Perhimpunan Agung PBB sebanyak +50% secara kekal.",
+      "badge": "POPULAR"
+    },
+    "disable_event_disaster": {
+      "title": "Hapuskan Peristiwa Bencana Alam",
+      "subtitle": "Perlindungan Geografi Menyeluruh",
+      "description": "Menghapuskan semua kemunculan peristiwa rawak bencana alam (gempa bumi, banjir, ribut, letusan gunung berapi) di negara anda.",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "Hapuskan Peristiwa Pandemik & Epidemik",
+      "subtitle": "Imuniti Kesihatan Negara",
+      "description": "Menyahaktifkan sepenuhnya pencetus peristiwa wabak epidemik tempatan mahupun pandemik global terhadap populasi anda.",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "Hapuskan Peristiwa Pemberontakan",
+      "subtitle": "Kestabilan Domestik Mutlak",
+      "description": "Menghapuskan risiko peristiwa pemisahan dan pemberontakan bersenjata di seluruh wilayah negara anda.",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "Buka Butang Kelajuan 3x",
+      "subtitle": "Pemecutan Simulasi Maksimum",
+      "description": "Membuka pilihan kelajuan simulasi 3x pada kawalan masa kalendar agar kemajuan pembangunan dan diplomasi jauh lebih pantas.",
+      "badge": "DISYORKAN"
+    },
+    "fast_construction_50": {
+      "title": "Pemecutan Pembangunan Menyeluruh",
+      "subtitle": "Bangunan, Pengeluaran & Tentera 2x Lebih Pantas",
+      "description": "Mempercepat tempoh pembinaan semua bangunan awam, kemudahan pengeluaran, serta infrastruktur & unit tentera sebanyak 2x ganda (-50% tempoh).",
+      "badge": "KEGEMARAN"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "TAWARAN ISTIMEWA TERHAD",
+      "confirmTitle": "PENGESAHAN TAWARAN ISTIMEWA",
+      "gemsBadge": "Tawaran Khas Permata",
+      "neoBadge": "Tawaran Khas Syiling NEO",
+      "description": "Tawaran eksklusif ini hanya muncul sekali-sekala apabila anda menyambung sesi permainan.",
+      "later": "Nanti Sahaja",
+      "accept": "Ambil Tawaran"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "Tawaran Istimewa 10,000 Permata", "subtitle": "Pakej Kilat Eksklusif Muat Permainan", "saveBadge": "JIMAT 33%"},
+    "offer_gem_15k": {"title": "Tawaran Istimewa 15,000 Permata", "subtitle": "Pakej Strategik Eksklusif Muat Permainan", "saveBadge": "JIMAT 35%"},
+    "offer_gem_20k": {"title": "Tawaran Istimewa 20,000 Permata", "subtitle": "Pakej Elit Eksklusif Muat Permainan", "saveBadge": "JIMAT 37%"},
+    "offer_neo_50m": {"title": "Tawaran Istimewa 50 Juta NEO", "subtitle": "Suntikan Dana Kecemasan Perbendaharaan Negara", "saveBadge": "JIMAT 38%"},
+    "offer_neo_75m": {"title": "Tawaran Istimewa 75 Juta NEO", "subtitle": "Peluasan Ekonomi & Infrastruktur Besar", "saveBadge": "JIMAT 39%"},
+    "offer_neo_100m": {"title": "Tawaran Istimewa 100 Juta NEO", "subtitle": "Rizab Mata Wang Asing Kuasa Besar Negara", "saveBadge": "JIMAT 42%"}
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "Jualan Kilat 250,000 NEO",
+      "subtitle": "Pakej Jimat Perbendaharaan Negara",
+      "saveBadge": "JIMAT 46%"
+    },
+    "discount_neo_mega": {
+      "title": "Jualan Kilat 1,500,000 NEO",
+      "subtitle": "Pakej Peluasan Ekonomi Pantas",
+      "saveBadge": "JIMAT 50%"
+    },
+    "discount_gem_starter": {
+      "title": "Jualan Kilat 500 Permata",
+      "subtitle": "Pakej Permata Popular Diskaun",
+      "saveBadge": "JIMAT 48%"
+    },
+    "discount_gem_mega": {
+      "title": "Jualan Kilat 3,000 Permata",
+      "subtitle": "Pakej Permata Elit Separuh Harga",
+      "saveBadge": "JIMAT 50%"
+    },
+    "bannerDefault": "Jualan Kilat Harian Aktif — Diskaun Istimewa Terhad",
+    "scheduleLine": "Jadual Diskaun Automatik (WIB): Tarikh Kembar 1.1 – 10.10 (20%) • Jualan Mega 11.11 & 12.12 (30%) • Promosi Hari Gaji 25–28 haribulan (10%)"
+  }
+}

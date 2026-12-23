@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "Ausländische Botschaften"
+  },
+  "info": {
+    "title": "Botschaften",
+    "description": "Verwalten Sie diplomatische Vertretungen und sehen Sie die für Ihr Land registrierten Botschaften oder Partner ein. Botschaftsbeziehungen unterstützen die Kommunikation zwischen Staaten; Maßnahmen gegen eine Botschaft können Beziehungen und Zusammenarbeit beeinflussen."
+  },
+  "empty": {
+    "title": "Noch keine ausländischen Botschaften registriert.",
+    "description": "Errichten Sie eine Botschaft über die Länderdetailseite, um diplomatische Beziehungen aufzubauen."
+  },
+  "status": {
+    "active": "Aktiv"
+  },
+  "types": {
+    "embassy": "Botschaft",
+    "trade": "Handel"
+  },
+  "labels": {
+    "continent": "Kontinent"
+  },
+  "actions": {
+    "viewDetails": "Details anzeigen",
+    "destroyEmbassy": "Botschaft auflösen",
+    "close": "Schließen"
+  },
+  "confirm": {
+    "title": "Auflösung der Botschaft bestätigen",
+    "message": "Möchten Sie die Botschaft in {country} wirklich auflösen? Diese Aktion kann nicht rückgängig gemacht werden und beendet die diplomatischen Beziehungen."
+  },
+  "success": {
+    "title": "Erfolgreich",
+    "message": "Die Botschaft in {country} wurde aufgelöst."
+  }
+}

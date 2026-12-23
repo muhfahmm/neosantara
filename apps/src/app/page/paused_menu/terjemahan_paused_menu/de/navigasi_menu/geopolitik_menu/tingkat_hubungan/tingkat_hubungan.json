@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "Diplomatisches Beziehungsniveau",
+    "infoTitle": "Beziehungsniveau",
+    "infoDescription": "Sehen Sie das diplomatische Beziehungsniveau zu anderen Ländern ein, durchsuchen Sie Länder nach Beziehungswert und nutzen Sie verfügbare diplomatische Aktionen zur Verbesserung. Beziehungen beeinflussen die bilaterale Zusammenarbeit sowie die Reaktionen anderer Staaten."
+  },
+  "toolbar": {
+    "legend": "Beziehungslegende",
+    "improveAllAria": "Beziehungen zu allen Ländern verbessern",
+    "improveAllTitle": "Beziehungen zu allen Ländern verbessern",
+    "searchAria": "Land oder Kontinent suchen",
+    "searchPlaceholder": "Land / Kontinent suchen..."
+  },
+  "table": {
+    "number": "Nr.",
+    "country": "Ländername",
+    "continent": "Kontinent",
+    "embassies": "Botschaften",
+    "relation": "Beziehungsniveau",
+    "sortNumber": "Nach Nummer sortieren",
+    "sortCountry": "Nach Ländernamen sortieren",
+    "sortContinent": "Nach Kontinent sortieren",
+    "sortEmbassies": "Nach Botschaftsstatus sortieren",
+    "sortRelation": "Nach Beziehungsniveau sortieren",
+    "emptySearch": "Keine Daten passend zur Suche \"{query}\".",
+    "embassyPresent": "Botschaft vorhanden",
+    "embassyAbsent": "Keine"
+  },
+  "legend": {
+    "title": "Indikator für diplomatische Beziehungen",
+    "countryCount": "({count} Länder)"
+  },
+  "statuses": {
+    "veryPoor": "Sehr schlecht",
+    "poor": "Schlecht",
+    "neutral": "Neutral",
+    "good": "Gut",
+    "veryGood": "Sehr gut"
+  },
+  "continents": {
+    "asia": "Asien",
+    "africa": "Afrika",
+    "europe": "Europa",
+    "northAmerica": "Nordamerika",
+    "southAmerica": "Südamerika",
+    "oceania": "Ozeanien",
+    "other": "Sonstige"
+  },
+  "diplomacy": {
+    "choosePath": "Diplomatiepfad wählen",
+    "moneyPath": "Geldpfad (NEO)",
+    "commodityGiftPath": "Rohstoffgeschenk-Pfad",
+    "allCountries": "Alle Länder"
+  },
+  "humanitarianAid": {
+    "title": "Programm für humanitäre Hilfe",
+    "inDevelopmentLine1": "In",
+    "inDevelopmentLine2": "Entwicklung",
+    "description": "Das internationale System zur Entsendung humanitärer Hilfe befindet sich derzeit im Aufbau. Verfolgen Sie die Entwicklung weiter, um Ihr Ansehen und Ihre humanitäre Strahlkraft zu stärken.",
+    "comingSoon": "Demnächst verfügbar"
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "common": {
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "understand": "Entendido"
+  },
+  "menu": {
+    "title": "Membresía en bloques internacionales",
+    "infoTitle": "Organizaciones internacionales",
+    "infoDescription": "Explora organizaciones de la ONU, organismos especializados y organizaciones regionales. Abre cada organización para ver su membresía, información y oportunidades de cooperación disponibles para tu país."
+  },
+  "tabs": {
+    "un": "Organizaciones de la ONU y organismos especializados",
+    "regional": "Organizaciones regionales y bloques económicos"
+  },
+  "cards": {
+    "viewMembership": "Ver membresía de {organization}",
+    "information": "Información de {organization}"
+  },
+  "organizationNames": {
+    "default": "Organización Internacional",
+    "interpol": "Interpol",
+    "who": "Organización Mundial de la Salud",
+    "unesco": "Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura",
+    "wto": "Organización Mundial del Comercio",
+    "ilo": "Organización Internacional del Trabajo",
+    "fao": "Organización de las Naciones Unidas para la Alimentación y la Agricultura",
+    "imo": "Organización Marítima Internacional",
+    "itu": "Unión Internacional de Telecomunicaciones",
+    "wmo": "Organización Meteorológica Mundial",
+    "asean": "Asociación de Naciones de Asia Sudoriental",
+    "eu": "Unión Europea",
+    "arabLeague": "Liga Árabe",
+    "africanUnion": "Unión Africana",
+    "oic": "Organización para la Cooperación Islámica",
+    "brics": "Foro de Cooperación Brasil, Rusia, India, China y Sudáfrica",
+    "nato": "Organización del Tratado del Atlántico Norte",
+    "opec": "Organización de Países Exportadores de Petróleo",
+    "g20": "Grupo de los Veinte",
+    "apec": "Cooperación Económica Asia-Pacífico",
+    "sco": "Organización de Cooperación de Shanghái",
+    "oas": "Organización de los Estados Americanos",
+    "gcc": "Consejo de Cooperación del Golfo",
+    "mercosur": "Mercado Común del Sur",
+    "commonwealth": "Mancomunidad de Naciones",
+    "g7": "Grupo de los Siete",
+    "quad": "Diálogo de Seguridad Cuadrilateral",
+    "oecd": "Organización para la Cooperación y el Desarrollo Económicos"
+  },
+  "organizationInfo": {
+    "default": {
+      "description": "Foro de cooperación internacional para los países miembros.",
+      "focus": "Diálogo y coordinación de políticas entre miembros."
+    },
+    "interpol": {
+      "description": "Organización que ayuda a las fuerzas policiales de los países miembros a cooperar frente a la delincuencia transnacional.",
+      "focus": "Intercambio de información policial, coordinación de asistencia internacional y persecución de delitos transfronterizos."
+    },
+    "who": {
+      "description": "Organismo de la ONU que dirige y coordina la cooperación internacional en materia de salud.",
+      "focus": "Salud pública, respuesta ante brotes y elaboración de directrices sanitarias globales."
+    },
+    "unesco": {
+      "description": "Organismo de la ONU que impulsa la cooperación entre países en educación, ciencia y cultura.",
+      "focus": "Educación, preservación del patrimonio, ciencia y libertad de expresión."
+    },
+    "wto": {
+      "description": "Organización que proporciona un marco normativo para el comercio internacional y un foro de solución de diferencias comerciales.",
+      "focus": "Normas comerciales, negociaciones y resolución de disputas entre miembros."
+    },
+    "ilo": {
+      "description": "Organismo de la ONU que promueve los derechos laborales y normas de trabajo digno.",
+      "focus": "Normas laborales, protección del trabajador y diálogo entre gobiernos, empleadores y trabajadores."
+    },
+    "fao": {
+      "description": "Organismo de la ONU que lidera los esfuerzos internacionales para erradicar el hambre y mejorar la seguridad alimentaria.",
+      "focus": "Agricultura, alimentación, nutrición y gestión sostenible de recursos naturales."
+    },
+    "imo": {
+      "description": "Organismo de la ONU que desarrolla normas de seguridad y protección ambiental para el transporte marítimo internacional.",
+      "focus": "Seguridad marítima, protección de buques y prevención de la contaminación marina."
+    },
+    "itu": {
+      "description": "Organismo de la ONU que coordina el uso del espectro radioeléctrico, las órbitas satelitales y los estándares de telecomunicaciones.",
+      "focus": "Conectividad global y desarrollo de tecnologías de la información y la comunicación."
+    },
+    "wmo": {
+      "description": "Organismo de la ONU que facilita la cooperación mundial en la observación del tiempo, el clima y el agua.",
+      "focus": "Datos meteorológicos, alerta temprana, clima e hidrología."
+    },
+    "asean": {
+      "description": "Organización regional destinada a promover la cooperación y la integración entre los países del Sudeste Asiático.",
+      "focus": "Cooperación político-de seguridad, económica y sociocultural en la región.",
+      "requirement": "El país debe estar ubicado en la región del Sudeste Asiático."
+    },
+    "eu": {
+      "description": "Unión política y económica de países europeos con instituciones y políticas comunes en diversos ámbitos.",
+      "focus": "Mercado común, políticas transnacionales y cooperación regional.",
+      "requirement": "El país debe estar ubicado en la región de Europa."
+    },
+    "arabLeague": {
+      "description": "Organización regional que impulsa la coordinación y las relaciones entre los Estados miembros árabes.",
+      "focus": "Consulta y cooperación política, económica, cultural y social.",
+      "requirement": "El país debe estar ubicado en Oriente Medio o el Norte de África."
+    },
+    "africanUnion": {
+      "description": "Organización continental que promueve la unidad, la paz y el desarrollo en África.",
+      "focus": "Integración africana, resolución de conflictos y desarrollo sostenible.",
+      "requirement": "El país debe estar ubicado en el continente africano."
+    },
+    "oic": {
+      "description": "Organización intergubernamental que fortalece la cooperación y la solidaridad entre sus países miembros.",
+      "focus": "Consultas políticas, desarrollo, ayuda humanitaria y asuntos del mundo islámico.",
+      "requirement": "La religión principal del país debe ser el islam."
+    },
+    "brics": {
+      "description": "Foro de cooperación de los países BRICS para fortalecer el diálogo y la coordinación en diversos asuntos globales.",
+      "focus": "Cooperación económica, desarrollo y coordinación en la gobernanza global.",
+      "requirement": "Las puntuaciones de relación con China y Rusia deben ser ambas superiores a 50."
+    },
+    "nato": {
+      "description": "Alianza de defensa colectiva de países miembros en las regiones del Atlántico Norte y Europa.",
+      "focus": "Consultas de seguridad y defensa colectiva según el tratado de la alianza.",
+      "requirement": "El país debe estar ubicado en América del Norte o Europa."
+    },
+    "opec": {
+      "description": "Organización de países exportadores de petróleo que coordina las políticas petroleras de sus miembros.",
+      "focus": "Coordinación de políticas petroleras y estabilidad del mercado energético.",
+      "requirement": "El país debe contar con producción de petróleo crudo."
+    },
+    "g20": {
+      "description": "Foro de cooperación económica internacional para grandes economías, la Unión Europea y la Unión Africana.",
+      "focus": "Coordinación económica global, estabilidad financiera y desarrollo.",
+      "requirement": "El país debe figurar entre los 20 primeros del mundo por PIB."
+    }
+  },
+  "info": {
+    "title": "Información de la organización",
+    "about": "Acerca de la organización",
+    "focus": "Enfoque de trabajo",
+    "membershipBenefit": "Efectos / Bonificaciones de membresía:",
+    "researchBonus": "Investigación de Cooperación en Organizaciones Internacionales: +{percent}% sobre los beneficios",
+    "benefitInactive": "El beneficio se activa una vez que el país se convierte en miembro."
+  },
+  "benefits": {
+    "interpol": "Tasa de criminalidad {value}%",
+    "who": "Riesgo de epidemias y pandemias {value}%",
+    "unesco": "Velocidad de investigación científica {value}%",
+    "wto": "Precio de venta {sell}%, precio de compra {buy}%",
+    "ilo": "Producción manufacturera {value}%",
+    "fao": "Producción de alimentos {value}%",
+    "imo": "Producción pesquera {value}%",
+    "itu": "Velocidad de investigación {value}%",
+    "wmo": "Riesgo de desastres naturales {value}%",
+    "asean": "Velocidad de construcción {value}%",
+    "eu": "Ingresos fiscales {value}%",
+    "arabLeague": "Influencia diplomática +{value} votos en la ONU",
+    "africanUnion": "Velocidad de construcción {value}%",
+    "oic": "Producción de alimentos {value}%",
+    "brics": "Ingresos estatales {value}%",
+    "nato": "Poder militar {value}%",
+    "opec": "Precio del petróleo {value}%",
+    "g20": "Ingresos estatales {value}%"
+  },
+  "eligibility": {
+    "title": "Requisitos de membresía",
+    "loading": "Cargando datos del país para verificar requisitos...",
+    "error": "No se pudieron cargar los datos de verificación de requisitos. Inténtalo más tarde.",
+    "requirements": {
+      "geography": {
+        "asean": "Solo los países ubicados en el Sudeste Asiático pueden unirse.",
+        "eu": "Solo los países ubicados en Europa pueden unirse.",
+        "nato": "Solo los países de América del Norte o Europa pueden unirse.",
+        "arabLeague": "Solo los países de Oriente Medio o Norte de África pueden unirse.",
+        "africanUnion": "Solo los países del continente africano pueden unirse."
+      },
+      "oil-production": {
+        "opec": "El país debe contar con producción de petróleo crudo."
+      },
+      "diplomacy": {
+        "brics": "Las puntuaciones de relación con China y Rusia deben ser ambas superiores a 50."
+      },
+      "gdp-ranking": {
+        "g20": "El país debe estar entre los 20 primeros por PIB mundial."
+      },
+      "religion": {
+        "oic": "El país debe tener el islam como religión principal."
+      }
+    },
+    "reasons": {
+      "geography": {
+        "asean": {
+          "eligible": "Tu país ({country}) se encuentra en el Sudeste Asiático.",
+          "ineligible": "Tu país ({country}) no se encuentra en el Sudeste Asiático.",
+          "unknown": "Código ISO del país no disponible; aún no se puede verificar la región."
+        },
+        "eu": {
+          "eligible": "Tu país ({country}) se encuentra en Europa.",
+          "ineligible": "Tu país ({country}) no se encuentra en Europa.",
+          "unknown": "Los datos continentales de este país aún no están disponibles."
+        },
+        "nato": {
+          "eligible": "Tu país ({country}) se encuentra en América del Norte o Europa.",
+          "ineligible": "Tu país ({country}) no se encuentra en América del Norte o Europa.",
+          "unknown": "Los datos continentales de este país aún no están disponibles."
+        },
+        "arabLeague": {
+          "eligible": "Tu país ({country}) se encuentra en Oriente Medio o el Norte de África.",
+          "ineligible": "Tu país ({country}) no se encuentra en Oriente Medio o el Norte de África.",
+          "unknown": "Código ISO del país no disponible; aún no se puede verificar la región."
+        },
+        "africanUnion": {
+          "eligible": "Tu país ({country}) se encuentra en el continente africano.",
+          "ineligible": "Tu país ({country}) no se encuentra en el continente africano.",
+          "unknown": "Los datos continentales de este país aún no están disponibles."
+        }
+      },
+      "oil": {
+        "eligible": "Tu país ({country}) cuenta con una producción de petróleo crudo de {value}.",
+        "ineligible": "Tu país ({country}) no cuenta con producción de petróleo crudo (valor de producción: {value}).",
+        "unknown": "Los datos de producción de petróleo crudo de este país aún no están disponibles."
+      },
+      "diplomacy": {
+        "eligible": "Las puntuaciones de relación con China ({china}) y Rusia ({russia}) cumplen los requisitos.",
+        "ineligible": "Las puntuaciones de relación con China ({china}) y Rusia ({russia}) deben superar 50.",
+        "unknown": "Datos de relaciones diplomáticas no disponibles; aún no se puede confirmar la elegibilidad.",
+        "loading": "Cargando puntuaciones de relaciones diplomáticas.",
+        "details": "Relación con China: {china}; Rusia: {russia}."
+      },
+      "gdp": {
+        "eligible": "Tu país ({country}) figura entre los 20 primeros por PIB neto mundial.",
+        "ineligible": "Tu país ({country}) ocupa el puesto {rank}; el requisito es estar entre los 20 primeros.",
+        "unknown": "No se pudo calcular la clasificación del PIB con los datos disponibles de todos los países.",
+        "details": "Clasificación de PIB neto: {rank} de {total} países."
+      },
+      "religion": {
+        "eligible": "La religión principal de tu país ({country}) es el islam.",
+        "ineligible": "La religión principal de tu país ({country}) es {religion}, no el islam.",
+        "unknown": "Los datos sobre la religión principal de este país aún no están disponibles."
+      },
+      "default": "No se pudo verificar el estado de los requisitos de membresía."
+    }
+  },
+  "members": {
+    "benefitTitle": "Efectos / Beneficios de membresía",
+    "alreadyMember": "Ya es miembro",
+    "activeMember": "Miembro activo",
+    "reviewing": "En revisión ({days} días)",
+    "requirementsUnmet": "Los requisitos de membresía aún no se cumplen o no han podido verificarse.",
+    "apply": "Enviar solicitud",
+    "listTitle": "Países miembros ({count} países)",
+    "loading": "Cargando datos de miembros...",
+    "empty": "No se encontraron datos de miembros para esta organización.",
+    "you": "TÚ",
+    "permanent": "Miembro permanente",
+    "regular": "Miembro"
+  },
+  "application": {
+    "defaultCountry": "Indonesia",
+    "title": "Solicitud de membresía",
+    "pendingTitle": "Solicitud en revisión (30 días)",
+    "pendingDescription": "La solicitud de membresía de {country} está siendo procesada por el Consejo de Miembros de {organization}.",
+    "reviewPeriod": "Período de revisión",
+    "daysRemaining": "{days} días restantes",
+    "approvalChance": "Probabilidad de aceptación",
+    "acceptedTitle": "¡Solicitud aceptada!",
+    "acceptedDescription": "¡Felicidades! La solicitud de membresía de {country} en {organization} fue aprobada oficialmente (Probabilidad de aceptación: {rate}%). Todas las bonificaciones de membresía ya están activas.",
+    "rejectedTitle": "Solicitud rechazada",
+    "rejectedDescription": "La solicitud de membresía anterior de {country} fue rechazada por el consejo de miembros. Puedes intentar enviar una nueva solicitud.",
+    "summaryTitle": "Resumen de la solicitud",
+    "applicantCountry": "País solicitante:",
+    "targetOrganization": "Organización objetivo:",
+    "processingTime": "Tiempo de proceso:",
+    "simulationDays": "{days} días de simulación",
+    "estimatedAcceptance": "Aceptación estimada:",
+    "highChance": "Alta (65%–90%)",
+    "fee": "Tarifa de solicitud:",
+    "sending": "Enviando...",
+    "submit": "Enviar solicitud"
+  },
+  "insufficientFunds": {
+    "title": "Fondos insuficientes",
+    "close": "Cerrar información de fondos insuficientes",
+    "description": "El tesoro nacional no tiene fondos suficientes para pagar la tarifa de solicitud de membresía.",
+    "fee": "Tarifa de solicitud:",
+    "available": "Tesoro disponible:",
+    "shortage": "Déficit:"
+  }
+}

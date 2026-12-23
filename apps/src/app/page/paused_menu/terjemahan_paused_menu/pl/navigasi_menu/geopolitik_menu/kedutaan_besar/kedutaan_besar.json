@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "Zagraniczne placówki dyplomatyczne"
+  },
+  "info": {
+    "title": "Ambasady",
+    "description": "Zarządzaj przedstawicielstwami dyplomatycznymi oraz przeglądaj ambasady i partnerów zarejestrowanych dla Twojego kraju. Relacje ambasad wspierają komunikację między państwami; działania wobec ambasad mogą wpływać na stosunki i współpracę."
+  },
+  "empty": {
+    "title": "Brak zarejestrowanych ambasad zagranicznych.",
+    "description": "Zbuduj ambasadę na stronie szczegółów kraju, aby zacząć nawiązywać relacje dyplomatyczne."
+  },
+  "status": {
+    "active": "Aktywna"
+  },
+  "types": {
+    "embassy": "Ambasada",
+    "trade": "Handlowa"
+  },
+  "labels": {
+    "continent": "Kontynent"
+  },
+  "actions": {
+    "viewDetails": "Zobacz szczegóły",
+    "destroyEmbassy": "Zburz ambasadę",
+    "close": "Zamknij"
+  },
+  "confirm": {
+    "title": "Potwierdź zniszczenie ambasady",
+    "message": "Czy na pewno chcesz zburzyć ambasadę w kraju {country}? Tej operacji nie można cofnąć i zerwie ona relacje dyplomatyczne."
+  },
+  "success": {
+    "title": "Sukces",
+    "message": "Ambasada w kraju {country} została zburzona."
+  }
+}

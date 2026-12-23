@@ -1,0 +1,97 @@
+{
+  "menu": {
+    "title": "Sabotage",
+    "targetFallback": "Ziel",
+    "infoTitle": "Nachrichtendienst",
+    "infoDescription": "Nutze Sabotage, um verdeckte Operationen gegen andere Länder durchzuführen. Jede Operation erfordert Budget und kann diplomatische Folgen haben; wähle Ziele unter Abwägung von Risiko und erwartetem Ergebnis.",
+    "searchPlaceholder": "Zielland suchen...",
+    "searchAriaLabel": "Zielland suchen",
+    "spionageTab": "Spionage",
+    "sabotageTab": "Sabotage"
+  },
+  "table": {
+    "number": "Nr.",
+    "country": "Land",
+    "land": "Land",
+    "sea": "See",
+    "air": "Luft",
+    "totalPower": "Gesamtstärke",
+    "actions": "Aktionen",
+    "actionTitle": "Sabotageoperation starten",
+    "actionAria": "Sabotageoperation in {country} starten"
+  },
+  "confirmation": {
+    "title": "Sabotagebestätigung {target}",
+    "operationTarget": "Sabotage-Zielanlage",
+    "personnelTitle": "Sabotagepersonal",
+    "personnelCount": "Saboteure: {count}",
+    "recruit": "Rekrutieren",
+    "sendPersonnel": "Zu entsendendes Personal:",
+    "maximum": "Maximal ({count})",
+    "decrease": "Sabotagepersonal verringern",
+    "increase": "Sabotagepersonal erhöhen",
+    "countAria": "Anzahl des Sabotagepersonals",
+    "cancel": "Abbrechen",
+    "launch": "Sabotage starten",
+    "depleted": "Keine Saboteure verfügbar",
+    "insufficientPersonnel": "Verfügbare Saboteure: {available}, für die Operation werden jedoch {required} Einsatzkräfte benötigt.",
+    "targets": {
+      "pabrik_militer": {
+        "label": "Militäranlagen & -fabriken",
+        "legacyLabel": "Militäranlagen",
+        "description": "Sprengt Munitionslager, Panzerfabriken, Flugzeughangars oder Kriegsschiffwerften des Gegners."
+      },
+      "infrastruktur_energi": {
+        "label": "Strom- & Energieinfrastruktur",
+        "description": "Legt Kraftwerksumspannwerke, Ölraffinerien oder Reaktoranlagen zur Stromerzeugung lahm."
+      },
+      "rantai_pasok": {
+        "label": "Sabotage der Nahrungsmittelproduktion",
+        "description": "Zerstört 5% der Produktionsgebäude in Viehzucht, Landwirtschaft, Fischerei und Lebensmittelverarbeitung (mindestens 1 pro Typ)."
+      },
+      "manufaktur": {
+        "label": "Sabotage der verarbeitenden Industrie",
+        "description": "Zerstört 5% der Halbleiter-, Maschinen-, Eisen-, Zement- und Holzfabriken (mindestens 1 pro Typ)."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Reisekosten",
+    "calculating": "Wird berechnet...",
+    "barrels": "Barrel Öl",
+    "stock": "Bestand",
+    "remaining": "Rest",
+    "fallback": "Datenbanktarif nicht verfügbar; Kosten nutzen eine vorläufige Schätzung.",
+    "insufficient": "Erdölbestand nicht ausreichend",
+    "warning": "Warnung: Verbleibendes Öl liegt unter dem Tagesbedarf der Dampfkraftwerke ({amount} Barrel)."
+  },
+  "recruit": {
+    "title": "Saboteure rekrutieren",
+    "personnelNow": "Aktuelle Saboteure:",
+    "person": "Einsatzkräfte",
+    "costPerPerson": "Kosten pro Person:",
+    "count": "Rekrutierungsanzahl:",
+    "maximum": "Maximal ({count})",
+    "totalCost": "Gesamtrekrutierungskosten:",
+    "availableBalance": "Verfügbare Staatskasse / Guthaben:",
+    "confirm": "Rekrutieren ({count})",
+    "insufficientFunds": "Nicht genügend NEO"
+  },
+  "result": {
+    "title": "Ergebnis der Sabotageoperation",
+    "success": "Sabotageaktion erfolgreich",
+    "failure": "Sabotageaktion fehlgeschlagen",
+    "successMessage": "Die Sabotageoperation{operationTarget} wurde in {target} erfolgreich durchgeführt. Die Zielanlagen wurden erfolgreich gesprengt oder lahmgelegt.",
+    "failureMessage": "Die Sabotageoperation{operationTarget} ist in {target} fehlgeschlagen. Das Sabotageteam wurde vom gegnerischen Sicherheitssystem vereitelt.",
+    "lossTitleMilitary": "Verluste an feindlichen Militäranlagen & Rüstungsgütern",
+    "lossTitleEnergy": "Verluste der feindlichen Energieinfrastruktur",
+    "lossTitleFood": "Verluste der feindlichen Nahrungsmittelproduktionsgebäude",
+    "lossTitleManufacturing": "Verluste der feindlichen Industriegebäude",
+    "lossDescriptionMilitary": "Die Sabotage hat 5% der feindlichen militärischen Rüstungsanlagen lahmgelegt. Aufschlüsselung der zerstörten Einheiten:",
+    "lossDescriptionEnergy": "Die Sabotage hat 5% der feindlichen Strom- und Energierohstoffgebäude zerstört (mindestens 1 pro Typ). Verlustübersicht:",
+    "lossDescriptionFood": "Die Sabotage hat 5% der Gebäude in den vier Nahrungsmittelproduktions-Tabs des Ziels zerstört (mindestens 1 pro Typ). Übersicht der zerstörten Gebäude:",
+    "lossDescriptionManufacturing": "Die Sabotage hat 5% der Gebäude in der Kategorie Verarbeitende Industrie zerstört (mindestens 1 pro Typ). Übersicht der zerstörten Gebäude:",
+    "successChance": "Erfolgsaussicht beim Start der Operation:",
+    "close": "Schließen"
+  }
+}

@@ -194,13 +194,14 @@ export async function readPendingGameSave<T>(): Promise<T | null> {
 
     const database = await openDatabase();
     try {
-        return await new Promise<T>((resolve, reject) => {
+        return await new Promise<T | null>((resolve, reject) => {
             const transaction = database.transaction(STORE_NAME, 'readonly');
             const request = transaction.objectStore(STORE_NAME).get(metadata.pendingSaveId);
             request.onsuccess = () => {
                 const record = request.result as PendingSaveRecord<T> | undefined;
                 if (!record) {
-                    reject(new Error('Data save tidak ditemukan di penyimpanan sementara.'));
+                    window.sessionStorage.removeItem(SESSION_KEY);
+                    resolve(null);
                     return;
                 }
                 resolve(record.save);

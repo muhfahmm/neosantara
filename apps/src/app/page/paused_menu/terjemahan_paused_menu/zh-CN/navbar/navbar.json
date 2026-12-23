@@ -1,0 +1,101 @@
+{
+  "menu": "菜单",
+  "profile": "个人资料",
+  "statusBar": {
+    "gems": "宝石",
+    "kesejahteraan": "民生福祉",
+    "peringkat": "支持率排名",
+    "kepuasan": "民众满意度",
+    "kasNegara": "国库",
+    "populasi": "人口",
+    "fpsMonitor": "FPS 监控"
+  },
+  "fpsDetails": {
+    "title": "地图性能详情",
+    "copyLog": "复制日志",
+    "renderTime": "渲染时间",
+    "longTasks": "JavaScript 长任务",
+    "cityLabels": "城市标签",
+    "filledPolygons": "填充多边形",
+    "zoomScale": "缩放比例",
+    "canvas": "画布（宽 × 高 @ DPR）",
+    "cameraEvents": "视角事件",
+    "perSecond": "每秒"
+  },
+  "tooltips": {
+    "gems": "点击打开宝石商店",
+    "gemsTitle": "玩家宝石余额",
+    "gemsDesc": "点击前往宝石商店购买宝石。",
+    "kesejahteraan": "点击查看民生福祉详情",
+    "peringkat": "点击查看排名详情",
+    "kepuasan": "点击查看满意度详情",
+    "kasNegara": "点击打开国库商店（NEO）",
+    "kasNegaraTitle": "国库预算",
+    "kasNegaraDesc": "点击前往 NEO 商店充实国库。",
+    "populasi": "点击查看人口详情",
+    "populationTitle": "人口统计详情",
+    "births": "出生",
+    "deaths": "死亡",
+    "netGrowth": "净增长",
+    "fps": "打开 FPS 监控详情"
+  },
+  "actions": {
+    "quickSave": "快速保存",
+    "restart": "重新开始",
+    "openMenu": "打开暂停菜单",
+    "zoom": "缩放"
+  },
+  "navigation": {
+    "gameMenu": "游戏菜单",
+    "mainMenu": "主菜单导航",
+    "subMenu": "子菜单导航",
+    "mainMap": "主模拟界面",
+    "globalMap": "全球地图",
+    "top": {
+      "groupLabel": "地图视图导航",
+      "map": "战术地图",
+      "diplomacy": "外交关系",
+      "focusHome": "聚焦并缩放至本国"
+    },
+    "main": {
+      "kepuasan": "满意度",
+      "populasi": "人口",
+      "produksiKonsumsi": "生产与消费",
+      "ekonomi": "经济",
+      "pembangunan": "建设",
+      "pertahanan": "国防",
+      "geopolitik": "地缘政治",
+      "sosialBudaya": "社会与文化",
+      "kementerian": "内阁部委"
+    },
+    "sub": {
+      "kepuasanStatistics": "满意度统计",
+      "increaseSatisfaction": "提升满意度",
+      "populationSummary": "人口概览",
+      "trade": "贸易",
+      "tax": "税收",
+      "loans": "贷款",
+      "income": "财政收入",
+      "purchasingPower": "购买力",
+      "economicSystem": "经济体制",
+      "production": "生产",
+      "publicFacilities": "公共设施",
+      "housing": "居民住房",
+      "nationalGrid": "国家电网",
+      "foodIndustry": "食品工业",
+      "attackCountry": "进攻国家",
+      "intelligence": "情报",
+      "capturedTerritory": "占领领土",
+      "fleet": "舰队与部队",
+      "icbm": "洲际弹道导弹",
+      "un": "联合国",
+      "embassy": "大使馆",
+      "internationalOrganizations": "国际组织",
+      "relationLevel": "关系等级",
+      "religion": "宗教与信仰",
+      "nationalIdeology": "国家意识形态",
+      "opennessDoctrine": "教义与开放度",
+      "ministry": "内阁部委"
+    }
+  }
+}

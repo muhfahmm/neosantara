@@ -1,0 +1,109 @@
+{
+  "title": "Préstamos y deuda",
+  "infoButton": "Información sobre préstamos y deuda",
+  "dayUnit": "días",
+  "monthUnit": "meses",
+  "tabs": { "bilateral": "Otros países", "multilateral": "Instituciones globales", "history": "Historial" },
+  "search": { "placeholder": "Buscar nombre del país prestamista...", "ariaLabel": "Buscar nombre del país prestamista" },
+  "summary": {
+    "debtRatio": "Relación deuda/PIB",
+    "safeLimit": "Límite seguro:",
+    "totalDebt": "Carga total de deuda"
+  },
+  "institutions": { "imf": "Fondo Monetario Internacional (FMI)", "worldBank": "Banco Mundial" },
+  "bilateral": {
+    "noResults": "Ningún país coincide con la búsqueda.",
+    "maximum": "Límite máximo",
+    "gracePeriod": "Período de gracia",
+    "borrow": "Pedir préstamo"
+  },
+  "institution": {
+    "restrictedBanner": "Préstamos del FMI y Banco Mundial bloqueados: ideología comunista con promedio de nacionalización sectorial superior al 50%.",
+    "blocked": "Solicitud bloqueada",
+    "available": "Disponible para préstamo ahora",
+    "cooldownRemaining": "Disponible nuevamente el {date}",
+    "interest": "Interés {percent}%",
+    "amount": "Monto del préstamo",
+    "decreaseAmount": "Reducir 1 millón",
+    "setMaximumAmount": "Fijar 15 millones",
+    "repaymentTerm": "Plazo de reembolso",
+    "submit": "Solicitar crédito",
+    "errors": {
+      "restricted": "Los préstamos del FMI y Banco Mundial no están disponibles para países comunistas con una nacionalización promedio superior al 50%.",
+      "cooldown": "Puedes volver a solicitar un préstamo después del {date}.",
+      "invalidAmount": "Ingresa un monto de préstamo válido.",
+      "maximum": "El préstamo máximo para {institution} es de {amount} NEO.",
+      "termRange": "Selecciona un plazo entre 180 y 1825 días."
+    }
+  },
+  "terms": {
+    "title": "Seleccionar plazo",
+    "selected": "Seleccionado",
+    "shortDefault": "6 meses",
+    "options": {
+      "sixMonths": "6 meses",
+      "nineMonths": "9 meses",
+      "oneYear": "1 año",
+      "twoYears": "2 años",
+      "threeYears": "3 años",
+      "fourYears": "4 años",
+      "fiveYears": "5 años"
+    }
+  },
+  "history": {
+    "active": "Deuda activa ({count})",
+    "paid": "Liquidada ({count})",
+    "emptyActive": "No hay deudas activas.",
+    "emptyPaid": "Aún no hay préstamos liquidados.",
+    "paymentAria": "Confirmar pago del préstamo de {source}",
+    "headers": {
+      "source": "País",
+      "principal": "Capital del préstamo",
+      "interest": "Interés inicial",
+      "paid": "Ya pagado",
+      "penalty": "Multa",
+      "currentTotal": "Total actual",
+      "dueDate": "Fecha de vencimiento"
+    }
+  },
+  "confirmation": {
+    "title": "Confirmar préstamo",
+    "source": "Fuente del préstamo",
+    "amount": "Monto del préstamo",
+    "interest": "Interés",
+    "term": "Período de gracia",
+    "totalPayment": "Pago total",
+    "summary": "Resumen del préstamo",
+    "cashBalance": "Saldo del tesoro nacional",
+    "outstanding": "Total adeudado",
+    "ready": "Préstamo listo para confirmar",
+    "approvalNote": "El préstamo se añadirá inmediatamente al tesoro nacional al aprobarse.",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar préstamo"
+  },
+  "payment": {
+    "title": "Confirmar pago",
+    "amountDue": "Vas a pagar {amount}",
+    "sourceLabel": "para el préstamo de",
+    "insufficientAlert": "El tesoro nacional es insuficiente para realizar este pago.",
+    "insufficient": "No hay suficiente dinero para pagar este préstamo por completo",
+    "payNow": "Pagar ahora"
+  },
+  "penalties": {
+    "generalTitle": "Explicación de multa por mora",
+    "detailTitle": "Detalles de multa por mora",
+    "loanData": "Datos del préstamo",
+    "accumulated": "Multa acumulada",
+    "missed": "Vencido",
+    "general": {
+      "paragraphOne": "Si un préstamo vence y no puede pagarse por completo, el sistema pagará lo máximo posible desde el tesoro nacional.",
+      "paragraphTwo": "Si aún queda un saldo pendiente, el préstamo se marca como vencido y se añade una multa cada mes.",
+      "paragraphThree": "Este cálculo se aplica tanto a préstamos bilaterales como multilaterales."
+    }
+  },
+  "info": {
+    "title": "Información sobre préstamos y deuda",
+    "paragraphOne": "Los préstamos de otros países o instituciones globales aumentan tanto el tesoro como la deuda total del país. Cada préstamo tiene intereses y fecha de vencimiento, así que revisa las condiciones antes de aprobar.",
+    "paragraphTwo": "La relación deuda/PIB compara la deuda total con el tamaño de la economía nacional. Su límite seguro base es del 60% y puede cambiar según bonificaciones activas. Supervisa el historial de préstamos y paga antes del vencimiento para evitar multas."
+  }
+}

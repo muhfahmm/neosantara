@@ -1,0 +1,148 @@
+{
+  "title": "国家哲学与意识形态",
+  "tabCountry": "国家意识形态",
+  "tabWorld": "世界",
+  "searchPlaceholder": "搜索意识形态或国家...",
+  "sortDefault": "默认",
+  "sortAvailableFirst": "可用优先",
+  "sortAZ": "名称 A-Z",
+  "sortZA": "名称 Z-A",
+  "currentIdeologyBadge": "当前信奉",
+  "scheduledBadge": "已计划变更",
+  "scheduledFinishNotice": "将在 {days} 天后完成 ({date})",
+  "instantCostNotice": "即时变更费用：{cost} NEO",
+  "colCountry": "国家",
+  "colIdeology": "官方意识形态",
+  "noData": "暂无意识形态数据。",
+  "ideologies": {
+    "demokrasi": "民主主义",
+    "monarki": "君主制",
+    "kapitalisme": "资本主义",
+    "sosialisme": "社会主义",
+    "komunisme": "共产主义",
+    "nasionalisme": "民族主义",
+    "konservatisme": "保守主义",
+    "liberalisme": "自由主义",
+    "otoritarianisme": "威权主义"
+  },
+  "bonuses": {
+    "demokrasi": "税收收入：+10%",
+    "monarki": "军事实力：+15%",
+    "kapitalisme": "税收收入：+50%",
+    "sosialisme": "出生率加成：+10%",
+    "komunisme": "全线生产：+10%",
+    "nasionalisme": "粮食产量：+10%",
+    "konservatisme": "税收收入：+5%",
+    "liberalisme": "税收收入：+25%",
+    "otoritarianisme": "军事实力：+25%"
+  },
+  "infoModal": {
+    "title": "意识形态信息",
+    "buttonTitle": "{ideology} 信息",
+    "sectionCharacteristics": "主要特征",
+    "sectionPros": "优势与益处",
+    "sectionCons": "劣势与风险",
+    "sectionBonuses": "国家核心效果加成",
+    "btnClose": "关闭",
+    "details": {
+      "demokrasi": {
+        "description": "将最高权力置于人民手中并通过定期选举运作的政府体制。",
+        "characteristics": {
+          "first": "多党制与公民自由",
+          "second": "高度的公共问责制",
+          "third": "保护人权"
+        }
+      },
+      "monarki": {
+        "description": "由国王、女王或世袭国家元首领导的传统政府体制。",
+        "characteristics": {
+          "first": "基于血统的领导权",
+          "second": "长期稳定的领导体制",
+          "third": "深厚的文化传统"
+        }
+      },
+      "kapitalisme": {
+        "description": "赋予私人所有者对贸易和工业的控制权以获取利润的经济与政治制度。",
+        "characteristics": {
+          "first": "自由市场与高度竞争",
+          "second": "资产私人所有制",
+          "third": "以经济激励驱动的创新"
+        }
+      },
+      "sosialisme": {
+        "description": "为实现公共福祉而共同管理生产与分配资料的社会和经济制度。",
+        "characteristics": {
+          "first": "广泛的社会保障",
+          "second": "经济平等分配",
+          "third": "低成本或免费的公共服务"
+        }
+      },
+      "komunisme": {
+        "description": "旨在通过生产资料公有制建立无阶级社会的意识形态。",
+        "characteristics": {
+          "first": "完全由国家计划的经济",
+          "second": "一党执政体制",
+          "third": "物品集体分配"
+        }
+      },
+      "nasionalisme": {
+        "description": "将国家主权、团结、文化与国家利益置于首位的意识形态。",
+        "characteristics": {
+          "first": "经济与粮食自给自足",
+          "second": "对民族身份的自豪感",
+          "third": "抵御外部影响"
+        }
+      },
+      "konservatisme": {
+        "description": "重视维护传统价值观、法律、秩序及成熟制度的思想体系。",
+        "characteristics": {
+          "first": "文化与宗教价值观的稳定",
+          "second": "强有力的社会秩序",
+          "third": "渐进式变革"
+        }
+      },
+      "liberalisme": {
+        "description": "专注于个人自由、公民权利、友好国际关系和自由市场的意识形态。",
+        "characteristics": {
+          "first": "个人与市场自由",
+          "second": "支持全球化",
+          "third": "有限的经济监管"
+        }
+      },
+      "otoritarianisme": {
+        "description": "将权力集中于统治者手中且缺乏有效反对派监督的政治体制。",
+        "characteristics": {
+          "first": "集中且果断的领导",
+          "second": "快速动员资源",
+          "third": "严格的国家纪律"
+        }
+      }
+    }
+  },
+  "confirmModal": {
+    "titleInfo": "意识形态效果",
+    "titleConfirm": "确认变更意识形态",
+    "activeEffects": "当前生效的意识形态效果",
+    "warningText": "改变国家意识形态方向需要 7 天的政治适应期，或支付即时费用以迅速稳定政局。",
+    "btnGradual": "逐步实施（7 天）",
+    "btnInstant": "立即实施 ({cost} NEO)",
+    "btnCancel": "取消"
+  },
+  "fundsModal": {
+    "title": "资金不足！",
+    "desc": "您需要 {cost} NEO 才能进行此项即时变更。",
+    "currentTreasury": "您当前的国库余额：{money} NEO",
+    "btnTakeLoan": "申请贷款",
+    "btnClose": "关闭"
+  },
+  "noSpecificBonus": "无特定加成",
+  "feedback": {
+    "pendingChange": "另一项意识形态变更仍在等待完成。请等待其完成后再安排新的变更。",
+    "invalidDate": "意识形态变更日期无效。"
+  },
+  "changeMessages": {
+    "instant": "国家意识形态已立即变更为 {ideology}。变更费用 {cost} NEO。",
+    "instantCanceled": "国家意识形态已立即变更为 {ideology}。先前的变更计划已取消。变更费用 {cost} NEO。",
+    "scheduled": "变更为 {ideology} 的意识形态调整已安排在 {days} 天后完成。已扣除费用 {cost} NEO。"
+  }
+}

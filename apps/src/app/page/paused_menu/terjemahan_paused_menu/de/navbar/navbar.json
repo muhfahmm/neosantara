@@ -1,0 +1,101 @@
+{
+  "menu": "Menü",
+  "profile": "Profil",
+  "statusBar": {
+    "gems": "EDELSTEINE",
+    "kesejahteraan": "WOHLSTAND",
+    "peringkat": "RANG",
+    "kepuasan": "ZUFRIEDENHEIT",
+    "kasNegara": "STAATSKASSE",
+    "populasi": "BEVÖLKERUNG",
+    "fpsMonitor": "FPS-MONITOR"
+  },
+  "fpsDetails": {
+    "title": "Kartenleistungsdetails",
+    "copyLog": "Protokoll kopieren",
+    "renderTime": "Renderzeit",
+    "longTasks": "Lange JavaScript-Tasks",
+    "cityLabels": "Stadtbeschriftungen",
+    "filledPolygons": "Gefüllte Polygone",
+    "zoomScale": "Zoomfaktor",
+    "canvas": "Canvas (Breite × Höhe @ DPR)",
+    "cameraEvents": "Kameraereignisse",
+    "perSecond": "pro Sekunde"
+  },
+  "tooltips": {
+    "gems": "Klicken, um den Edelstein-Shop zu öffnen",
+    "gemsTitle": "Edelstein-Guthaben des Spielers",
+    "gemsDesc": "Klicken, um Edelsteine im Edelstein-Shop zu kaufen.",
+    "kesejahteraan": "Klicken, um Wohlstandsdetails anzuzeigen",
+    "peringkat": "Klicken, um Rangdetails anzuzeigen",
+    "kepuasan": "Klicken, um Zufriedenheitsdetails anzuzeigen",
+    "kasNegara": "Klicken, um den Staatskassen-Shop (NEO) zu öffnen",
+    "kasNegaraTitle": "Staatskassen-Budget",
+    "kasNegaraDesc": "Klicken, um die Staatskasse im NEO-Shop aufzustocken.",
+    "populasi": "Klicken, um Bevölkerungsdetails anzuzeigen",
+    "populationTitle": "Demografische Übersicht",
+    "births": "Geburten",
+    "deaths": "Todesfälle",
+    "netGrowth": "Nettowachstum",
+    "fps": "FPS-Monitor-Details öffnen"
+  },
+  "actions": {
+    "quickSave": "Schnellspeichern",
+    "restart": "Neu starten",
+    "openMenu": "Pausenmenü öffnen",
+    "zoom": "Zoom"
+  },
+  "navigation": {
+    "gameMenu": "Spielmenü",
+    "mainMenu": "Hauptmenü-Navigation",
+    "subMenu": "Untermenü-Navigation",
+    "mainMap": "Hauptsimulation",
+    "globalMap": "Weltkarte",
+    "top": {
+      "groupLabel": "Kartenansichts-Navigation",
+      "map": "Taktische Karte",
+      "diplomacy": "Diplomatische Beziehungen",
+      "focusHome": "Auf eigenes Land fokussieren & zoomen"
+    },
+    "main": {
+      "kepuasan": "Zufriedenheit",
+      "populasi": "Bevölkerung",
+      "produksiKonsumsi": "Produktion & Verbrauch",
+      "ekonomi": "Wirtschaft",
+      "pembangunan": "Aufbau",
+      "pertahanan": "Verteidigung",
+      "geopolitik": "Geopolitik",
+      "sosialBudaya": "Soziales & Kultur",
+      "kementerian": "Ministerien"
+    },
+    "sub": {
+      "kepuasanStatistics": "Zufriedenheitsstatistik",
+      "increaseSatisfaction": "Zufriedenheit steigern",
+      "populationSummary": "Bevölkerungsübersicht",
+      "trade": "Handel",
+      "tax": "Steuern",
+      "loans": "Kredite",
+      "income": "Einnahmen",
+      "purchasingPower": "Kaufkraft",
+      "economicSystem": "Wirtschaftssystem",
+      "production": "Produktion",
+      "publicFacilities": "Öffentliche Einrichtungen",
+      "housing": "Wohnungsbau",
+      "nationalGrid": "Nationales Stromnetz",
+      "foodIndustry": "Lebensmittelindustrie",
+      "attackCountry": "Land angreifen",
+      "intelligence": "Geheimdienst",
+      "capturedTerritory": "Eroberte Gebiete",
+      "fleet": "Flotte",
+      "icbm": "Interkontinentalraketen",
+      "un": "UN",
+      "embassy": "Botschaften",
+      "internationalOrganizations": "Internationale Organisationen",
+      "relationLevel": "Beziehungsstufe",
+      "religion": "Religion & Glaube",
+      "nationalIdeology": "Staatsideologie",
+      "opennessDoctrine": "Doktrin & Offenheit",
+      "ministry": "Ministerien"
+    }
+  }
+}

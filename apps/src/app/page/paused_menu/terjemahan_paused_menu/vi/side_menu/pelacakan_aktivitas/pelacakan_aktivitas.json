@@ -1,0 +1,15 @@
+{
+  "source": "Xuất phát",
+  "ongoingCount": "{count} hoạt động đang diễn ra",
+  "subtitle": "HOẠT ĐỘNG NGOẠI GIAO & QUỐC PHÒNG",
+  "activeSince": "Bắt đầu từ",
+  "eta": "Dự kiến đến nơi",
+  "target": "Đích đến",
+  "intercept": "Đánh chặn / Hủy bỏ",
+  "title": "Theo dõi Hoạt động",
+  "empty": "Không có hoạt động nào đang diễn ra.",
+  "actions": {
+    "open": "Mở theo dõi hoạt động",
+    "close": "Đóng theo dõi hoạt động"
+  }
+}

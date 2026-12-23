@@ -1,0 +1,240 @@
+{
+  "title": "Oyun Mağazası",
+  "coins": "NEO Öğeleri (Para)",
+  "gems": "Mücevher Öğeleri",
+  "premium": "Ek Kategoriler",
+  "buy": "Satın Al",
+  "insufficientFunds": "Yetersiz Bakiye",
+  "discounts": "Sınırlı Fırsatlar",
+  "inDevelopment": "Geliştirme Aşamasında",
+  "neoBalance": "Devlet Hazinesi",
+  "gemBalance": "Premium Para Birimi",
+  "gemUnit": "Mücevher",
+  "badges": {
+    "popular": "Popüler",
+    "bestValue": "En Avantajlı"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "Taktik Fon",
+    "coin_pkg_2": "Proje Sübvansiyonu",
+    "coin_pkg_3": "Kalkınma Bütçesi",
+    "coin_pkg_4": "Ulusal Rezerv Hazinesi",
+    "coin_pkg_5": "Devlet Tahvili",
+    "coin_pkg_6": "Acil Merkez Bankası"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "Mücevher Kesesi",
+    "gem_pkg_2": "Mücevher Yığını",
+    "gem_pkg_3": "Mücevher Kutusu",
+    "gem_pkg_4": "Mücevher Hazine Sandığı",
+    "gem_pkg_5": "Mücevher Deposu",
+    "gem_pkg_6": "Ulusal Kasa"
+  },
+  "premiumItems": {
+    "title": "Premium Öğeler",
+    "description": "Özel paketlere ve ayrıcalıklı özelliklere erişin"
+  },
+  "discountItems": {
+    "title": "İndirimli Öğeler",
+    "description": "Sınırlı süreli teklifler ve özel fiyatlar"
+  },
+  "adItems": {
+    "title": "Ödüllü Reklamlar",
+    "description": "Ücretsiz NEO veya Mücevher bonusu için reklam izleyin"
+  },
+  "ui": {
+    "accountWallet": "Hesap Cüzdanı",
+    "stateTreasury": "Devlet Hazinesi",
+    "buyNow": "Şimdi Satın Al",
+    "oneTimePayment": "Tek Seferlik Ödeme",
+    "alreadyOwned": "Zaten Sahipsiniz",
+    "activeBadge": "AKTİF",
+    "pbbSectionTitle": "BM ve Diplomasi Ayrıcalıkları",
+    "eventRemovalSectionTitle": "Rastgele Olayları Kaldırma",
+    "otherSectionTitle": "Diğer Özellikler",
+    "packagesCount": "{count} Paket",
+    "flashSaleActive": "Günlük Flaş İndirim Aktif",
+    "autoDiscountSchedule": "Otomatik İndirim Takvimi (WIB)"
+  },
+  "promos": {
+    "matchingDate": "{day}.{month} İkiz Tarih Fırsatı",
+    "megaSale": "{day}.{month} İkiz Tarih Mega İndirimi",
+    "payday": "Aylık Maaş Günü Fırsatı",
+    "nextMatchingDate": "{month}.{month} İkiz Tarihi (%{percent} İndirim)",
+    "discount": "%{percent} İNDİRİM",
+    "activeLine": "{label} şu anda devam ediyor!",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "Sonraki Fırsat: {label}",
+    "extra": "EKSTRA {badge}",
+    "flashSale": "FLAŞ İNDİRİM"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "Panoya kopyalanamadı.",
+      "checkoutFailed": "Ödeme işlemi oluşturulamadı.",
+      "loginRequired": "Yükleme yapmak için lütfen önce Google ile giriş yapın."
+    },
+    "playStoreMessage": "Google Play uygulamasındaki satın alımlarda Google Play Faturalandırması kullanılır.",
+    "backToShop": "Mağazaya Dön",
+    "confirmTopUp": "YÜKLEMEYİ ONAYLA",
+    "successTitle": "Ödeme Başarılı!",
+    "expiredTitle": "Ödeme Süresi Doldu",
+    "failedTitle": "Ödeme Başarısız / İptal Edildi",
+    "successMessage": "{amount} {unit} bakiyesi hesap cüzdanınıza eklendi.",
+    "failedMessage": "İşlem tamamlanmadı. İstediğiniz zaman yeni bir ödeme siparişi oluşturabilirsiniz.",
+    "createNewOrder": "Yeni Sipariş Oluştur",
+    "back": "Geri",
+    "timeRemaining": "Kalan süre {countdown}",
+    "scanQris": "QRIS Kodunu Tara",
+    "qrisAlt": "Ödeme QRIS Kodu",
+    "qrPreviewUnavailable": "QR önizlemesi henüz yüklenmedi. Aşağıdaki QR'ı Aç düğmesine tıklayın.",
+    "copied": "Kopyalandı",
+    "copyQr": "QR'ı Kopyala",
+    "openOrSaveQr": "QR'ı Aç / Kaydet",
+    "virtualAccount": "{bank} Sanal Hesap",
+    "copy": "Kopyala",
+    "transferInstructions": "{bank} Mobil Bankacılık veya ATM üzerinden tam olarak {amount} tutarında transfer yapın.",
+    "ewalletQrAlt": "Dijital cüzdan QR kodu",
+    "openPaymentApp": "{app} Uygulamasını Aç",
+    "totalUnits": "Toplam {amount} {unit}",
+    "totalPayment": "Toplam Ödeme",
+    "orderId": "Sipariş Kimliği",
+    "copyOrderId": "Sipariş Kimliğini Kopyala",
+    "paymentInstructionsTitle": "Nasıl Ödenir:",
+    "paymentInstructionSteps": {
+      "amount": "Yukarıdaki tutara göre ödemeyi tamamlayın.",
+      "confirmation": "Midtrans onayladıktan sonra bakiye otomatik olarak hesabınıza geçer.",
+      "checkStatus": "Ödemeyi yaptıysanız {action} düğmesine tıklayın."
+    },
+    "checkPaymentStatus": "Ödeme Durumunu Kontrol Et",
+    "checkingStatus": "Durum Kontrol Ediliyor...",
+    "statusAutoRefresh": "Durum her {seconds} saniyede bir otomatik güncellenir",
+    "chooseAnotherPackage": "Başka Paket Seç",
+    "step": "Adım {current} / {total}",
+    "bonusAmount": "+{amount} Bonus",
+    "total": "Toplam",
+    "choosePaymentMethod": "Ödeme Yöntemini Seçin",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "Tüm E-Cüzdanlar ve Mobil Bankacılık"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "GoPay uygulamasıyla öde"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "ShopeePay ile öde"
+      },
+      "bankTransfer": {
+        "label": "Sanal Hesap",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "Sanal Hesap Bankasını Seçin",
+    "processingPayment": "Ödeme İşleniyor...",
+    "payNow": "Şimdi Öde • {amount}",
+    "secureProcessing": "Midtrans Core API üzerinden güvenli şekilde işlenir"
+  },
+  "walletClaim": {
+    "invalidAmount": "Geçerli bir NEO miktarı girin.",
+    "exceedsBalance": "Miktar, Hesap Cüzdanındaki NEO bakiyesini aşıyor.",
+    "success": "{amount} NEO başarıyla Devlet Hazinesine aktarıldı. Oyun oturumunuzu kaydetmeyi unutmayın.",
+    "failed": "NEO aktarılamadı.",
+    "cancel": "İptal",
+    "open": "Devlet Hazinesine Aktar",
+    "warning": "Uyarı: Aktarılan NEO bu oturumun Devlet Hazinesine eklenir ve oturumu kaydetmeden Yeni Oyun başlatırsanız kaybolur.",
+    "amountPlaceholder": "NEO Miktarı",
+    "all": "Tümü",
+    "processing": "Aktarılıyor...",
+    "confirm": "Aktarımı Onayla"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "BM Güvenlik Konseyi Daimi Koltuğu",
+      "subtitle": "Veto Hakkı ve Daimi Koltuk",
+      "description": "Ülkenizi stratejik kararlarda veto hakkıyla birlikte anında BM Güvenlik Konseyi Daimi Üyesi yapar.",
+      "badge": "ÖZEL"
+    },
+    "un_vote_boost_50": {
+      "title": "BM'de +%50 Ek Oy",
+      "subtitle": "Genel Kurul Nüfuzu",
+      "description": "Ülkenizin BM Genel Kurulu'ndaki toplam oy ağırlığını kalıcı olarak +%50 artırır.",
+      "badge": "POPÜLER"
+    },
+    "disable_event_disaster": {
+      "title": "Doğal Afet Olaylarını Kaldır",
+      "subtitle": "Tam Coğrafi Koruma",
+      "description": "Ülkenizde rastgele oluşan tüm doğal afet olaylarını (deprem, sel, fırtına, yanardağ patlaması) ortadan kaldırır.",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "Pandemi ve Epidemi Olaylarını Kaldır",
+      "subtitle": "Ulusal Sağlık Bağışıklığı",
+      "description": "Nüfusunuzu etkileyen yerel epidemi ve küresel pandemi salgın olaylarının tetiklenmesini tamamen devre dışı bırakır.",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "İsyan Olaylarını Kaldır",
+      "subtitle": "Mutlak İç İstikrar",
+      "description": "Ülkenizin tüm bölgelerinde ayrılıkçılık ve silahlı isyan olayları riskini ortadan kaldırır.",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "3x Hız Düğmesini Aç",
+      "subtitle": "Azami Simülasyon Hızlandırması",
+      "description": "İnşaat ve diplomasi ilerlemesinin çok daha hızlı gerçekleşmesi için takvim zaman kontrolünde 3x simülasyon hızı seçeneğini açar.",
+      "badge": "ÖNERİLEN"
+    },
+    "fast_construction_50": {
+      "title": "Tam İnşaat Hızlandırma",
+      "subtitle": "Binalar, Üretim ve Askeriye 2 Kat Hızlı",
+      "description": "Tüm kamu binalarının, üretim tesislerinin, askeri altyapının ve birliklerin yapım süresini 2 kat hızlandırır (-%50 süre).",
+      "badge": "FAVORİ"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "SINIRLI ÖZEL TEKLİF",
+      "confirmTitle": "ÖZEL TEKLİFİ ONAYLA",
+      "gemsBadge": "Özel Mücevher Teklifi",
+      "neoBadge": "Özel NEO Para Teklifi",
+      "description": "Bu özel teklif yalnızca oyun oturumunuza devam ettiğinizde ara sıra görünür.",
+      "later": "Daha Sonra",
+      "accept": "Teklifi Al"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "10.000 Mücevher Özel Teklifi", "subtitle": "Oyun Yüklemeye Özel Hızlı Paket", "saveBadge": "%33 TASARRUF"},
+    "offer_gem_15k": {"title": "15.000 Mücevher Özel Teklifi", "subtitle": "Oyun Yüklemeye Özel Stratejik Paket", "saveBadge": "%35 TASARRUF"},
+    "offer_gem_20k": {"title": "20.000 Mücevher Özel Teklifi", "subtitle": "Oyun Yüklemeye Özel Sultan Paketi", "saveBadge": "%37 TASARRUF"},
+    "offer_neo_50m": {"title": "50 Milyon NEO Özel Teklifi", "subtitle": "Devlet Hazinesi Acil Fon Takviyesi", "saveBadge": "%38 TASARRUF"},
+    "offer_neo_75m": {"title": "75 Milyon NEO Özel Teklifi", "subtitle": "Büyük Ekonomi ve Altyapı Genişlemesi", "saveBadge": "%39 TASARRUF"},
+    "offer_neo_100m": {"title": "100 Milyon NEO Özel Teklifi", "subtitle": "Ulusal Süper Güç Döviz Rezervi", "saveBadge": "%42 TASARRUF"}
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "Flaş İndirim 250.000 NEO",
+      "subtitle": "Ekonomik Devlet Hazinesi Paketi",
+      "saveBadge": "%46 TASARRUF"
+    },
+    "discount_neo_mega": {
+      "title": "Flaş İndirim 1.500.000 NEO",
+      "subtitle": "Hızlı Ekonomik Genişleme Paketi",
+      "saveBadge": "%50 TASARRUF"
+    },
+    "discount_gem_starter": {
+      "title": "Flaş İndirim 500 Mücevher",
+      "subtitle": "Popüler İndirimli Mücevher Paketi",
+      "saveBadge": "%48 TASARRUF"
+    },
+    "discount_gem_mega": {
+      "title": "Flaş İndirim 3.000 Mücevher",
+      "subtitle": "Yarı Fiyatına Sultan Mücevher Paketi",
+      "saveBadge": "%50 TASARRUF"
+    },
+    "bannerDefault": "Günlük Flaş İndirim Aktif — Sınırlı Özel İndirimler",
+    "scheduleLine": "Otomatik İndirim Takvimi (WIB): İkiz Tarihler 1.1 – 10.10 (%20) • Mega İndirim 11.11 ve 12.12 (%30) • Maaş Günü Fırsatı Ayın 25–28'i (%10)"
+  }
+}

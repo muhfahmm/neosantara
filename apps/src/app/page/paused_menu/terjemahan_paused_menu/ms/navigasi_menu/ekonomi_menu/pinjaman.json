@@ -1,0 +1,109 @@
+{
+  "title": "Pinjaman & Hutang",
+  "infoButton": "Maklumat pinjaman dan hutang",
+  "dayUnit": "hari",
+  "monthUnit": "bulan",
+  "tabs": { "bilateral": "Negara Lain", "multilateral": "Institusi Dunia", "history": "Sejarah" },
+  "search": { "placeholder": "Cari nama negara peminjam...", "ariaLabel": "Cari nama negara peminjam" },
+  "summary": {
+    "debtRatio": "Nisbah Hutang kepada KDNK",
+    "safeLimit": "Had Selamat:",
+    "totalDebt": "Jumlah Beban Hutang"
+  },
+  "institutions": { "imf": "Tabung Kewangan Antarabangsa (IMF)", "worldBank": "Bank Dunia" },
+  "bilateral": {
+    "noResults": "Tiada negara yang sepadan dengan carian.",
+    "maximum": "Had Maksimum",
+    "gracePeriod": "Tempoh Tangguh",
+    "borrow": "Pinjam"
+  },
+  "institution": {
+    "restrictedBanner": "Pinjaman IMF dan Bank Dunia disekat: ideologi Komunis dengan purata nasionalisasi sektor melebihi 50%.",
+    "blocked": "Permohonan disekat",
+    "available": "Boleh meminjam sekarang",
+    "cooldownRemaining": "Tersedia semula pada {date}",
+    "interest": "Faedah {percent}%",
+    "amount": "Jumlah Pinjaman",
+    "decreaseAmount": "Kurangkan 1 juta",
+    "setMaximumAmount": "Tetapkan 15 juta",
+    "repaymentTerm": "Tempoh Bayaran Balik",
+    "submit": "Mohon Pinjaman",
+    "errors": {
+      "restricted": "Pinjaman IMF dan Bank Dunia tidak tersedia bagi negara Komunis dengan purata nasionalisasi melebihi 50%.",
+      "cooldown": "Anda boleh memohon pinjaman semula selepas {date}.",
+      "invalidAmount": "Masukkan jumlah pinjaman yang sah.",
+      "maximum": "Had maksimum pinjaman untuk {institution} ialah {amount} NEO.",
+      "termRange": "Pilih tempoh antara 180 hingga 1825 hari."
+    }
+  },
+  "terms": {
+    "title": "Pilih Tempoh",
+    "selected": "Dipilih",
+    "shortDefault": "6 bln",
+    "options": {
+      "sixMonths": "6 Bulan",
+      "nineMonths": "9 Bulan",
+      "oneYear": "1 Tahun",
+      "twoYears": "2 Tahun",
+      "threeYears": "3 Tahun",
+      "fourYears": "4 Tahun",
+      "fiveYears": "5 Tahun"
+    }
+  },
+  "history": {
+    "active": "Hutang Aktif ({count})",
+    "paid": "Sudah Dijelaskan ({count})",
+    "emptyActive": "Tiada hutang aktif.",
+    "emptyPaid": "Belum ada pinjaman yang dijelaskan.",
+    "paymentAria": "Sahkan pembayaran pinjaman {source}",
+    "headers": {
+      "source": "Negara",
+      "principal": "Prinsipal Pinjaman",
+      "interest": "Faedah Awal",
+      "paid": "Sudah Dibayar",
+      "penalty": "Denda",
+      "currentTotal": "Jumlah Semasa",
+      "dueDate": "Tarikh Matang"
+    }
+  },
+  "confirmation": {
+    "title": "Pengesahan Pinjaman",
+    "source": "Sumber Pinjaman",
+    "amount": "Jumlah Pinjaman",
+    "interest": "Faedah",
+    "term": "Tempoh Tangguh",
+    "totalPayment": "Jumlah Bayaran",
+    "summary": "Ringkasan Pinjaman",
+    "cashBalance": "Baki Perbendaharaan Negara",
+    "outstanding": "Jumlah Tertunggak",
+    "ready": "Pinjaman sedia untuk disahkan",
+    "approvalNote": "Pinjaman akan dimasukkan terus ke perbendaharaan negara apabila diluluskan.",
+    "cancel": "Batal",
+    "confirm": "Sahkan Pinjaman"
+  },
+  "payment": {
+    "title": "Pengesahan Pembayaran",
+    "amountDue": "Anda akan membayar {amount}",
+    "sourceLabel": "untuk pinjaman daripada",
+    "insufficientAlert": "Perbendaharaan negara tidak mencukupi untuk membuat pembayaran ini.",
+    "insufficient": "Wang tidak mencukupi untuk membayar penuh pinjaman ini",
+    "payNow": "Bayar Sekarang"
+  },
+  "penalties": {
+    "generalTitle": "Penjelasan Denda Lewat Bayar",
+    "detailTitle": "Butiran Denda Lewat Bayar",
+    "loanData": "Data Pinjaman",
+    "accumulated": "Denda terkumpul",
+    "missed": "Telah terlewat",
+    "general": {
+      "paragraphOne": "Jika pinjaman mencapai tarikh matang dan tidak dapat dibayar penuh, sistem akan membayar sebanyak mungkin daripada perbendaharaan negara.",
+      "paragraphTwo": "Jika masih terdapat baki, pinjaman ditandakan sebagai terlewat dan denda ditambah setiap bulan.",
+      "paragraphThree": "Pengiraan ini terpakai bagi pinjaman dua hala dan pelbagai hala."
+    }
+  },
+  "info": {
+    "title": "Maklumat Pinjaman & Hutang",
+    "paragraphOne": "Pinjaman daripada negara lain atau institusi dunia menambah dana tunai serta jumlah hutang negara. Setiap pinjaman mempunyai kadar faedah dan tarikh matang, jadi semak syaratnya sebelum meluluskan.",
+    "paragraphTwo": "Nisbah hutang kepada KDNK membandingkan jumlah hutang dengan saiz ekonomi negara. Had selamat asasnya ialah 60% dan boleh berubah mengikut bonus yang aktif. Pantau sejarah pinjaman dan buat pembayaran sebelum tarikh matang untuk mengelakkan denda."
+  }
+}

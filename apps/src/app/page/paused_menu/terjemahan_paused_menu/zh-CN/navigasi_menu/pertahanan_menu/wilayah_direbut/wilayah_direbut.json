@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "已占领领土",
+    "infoTitle": "已占领领土",
+    "infoDescription": "此列表包含已被完全吞并的国家以及仍被单独占领的城市。数据将随地图控制权的变化实时更新。",
+    "emptyTitle": "暂无已占领领土",
+    "emptyDescription": "{country} 占领的领土或城市将显示在此处。",
+    "countryFallback": "国家"
+  },
+  "summary": {
+    "description": "{country} 控制下的领土",
+    "annexedCountries": "已吞并国家：{count}",
+    "capturedCities": "已占领城市：{count}"
+  },
+  "territory": {
+    "fullAnnexation": "完全吞并",
+    "capturedCityCount": "已占领 {count} 座城市",
+    "showCities": "查看城市 ({count})"
+  }
+}

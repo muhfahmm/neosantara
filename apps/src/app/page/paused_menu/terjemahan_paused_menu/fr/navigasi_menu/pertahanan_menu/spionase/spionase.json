@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "Espionnage",
+    "targetFallback": "Cible",
+    "infoTitle": "Renseignement",
+    "infoDescription": "Utilisez l'espionnage pour recueillir des renseignements sur d'autres pays. Chaque opération nécessite un budget et peut entraîner des conséquences diplomatiques ; choisissez votre cible en pesant les risques et les résultats attendus.",
+    "searchPlaceholder": "Rechercher un pays cible...",
+    "searchAriaLabel": "Rechercher un pays cible",
+    "spionageTab": "Espionnage",
+    "sabotageTab": "Sabotage"
+  },
+  "table": {
+    "number": "N°",
+    "country": "Pays",
+    "land": "Terre",
+    "sea": "Mer",
+    "air": "Air",
+    "totalPower": "Puissance totale",
+    "actions": "Actions",
+    "actionTitle": "Lancer une mission d'espionnage",
+    "actionAria": "Lancer une mission d'espionnage vers {country}"
+  },
+  "confirmation": {
+    "title": "Confirmer l'espionnage de {target}",
+    "operationTarget": "Objectif de l'opération d'espionnage",
+    "personnelTitle": "Personnel de renseignement",
+    "personnelCount": "Espions : {count}",
+    "recruit": "Recruter",
+    "sendPersonnel": "Personnel à envoyer :",
+    "maximum": "Maximum ({count})",
+    "decrease": "Réduire le personnel d'espionnage",
+    "increase": "Augmenter le personnel d'espionnage",
+    "countAria": "Nombre d'agents d'espionnage",
+    "cancel": "Annuler",
+    "launch": "Lancer la mission",
+    "depleted": "Plus d'espions",
+    "insufficientPersonnel": "Espions disponibles : {available}, mais l'opération nécessite {required} agents.",
+    "targets": {
+      "militer": {
+        "label": "Renseignement militaire et défense",
+        "description": "Infiltrer le quartier général militaire pour révéler la taille de la flotte, les technologies de combat et la préparation des troupes."
+      },
+      "ekonomi": {
+        "label": "Renseignement économique et budgétaire",
+        "description": "Révéler le solde du budget national, les taux d'imposition et les recettes fiscales quotidiennes estimées."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Coût du trajet",
+    "calculating": "Calcul en cours...",
+    "barrels": "barils de pétrole",
+    "stock": "Stock",
+    "remaining": "Restant",
+    "fallback": "Tarifs de la base de données indisponibles ; le coût utilise une estimation provisoire.",
+    "insufficient": "Stock de pétrole insuffisant",
+    "warning": "Avertissement : le pétrole restant est inférieur aux besoins quotidiens des centrales à vapeur ({amount} barils)."
+  },
+  "recruit": {
+    "title": "Recruter des espions",
+    "personnelNow": "Espions actuels :",
+    "person": "agents",
+    "costPerPerson": "Coût par agent :",
+    "count": "Nombre à recruter :",
+    "maximum": "Maximum ({count})",
+    "totalCost": "Coût total du recrutement :",
+    "availableBalance": "Trésor / Solde disponible :",
+    "confirm": "Recruter ({count})",
+    "insufficientFunds": "NEO insuffisants"
+  },
+  "result": {
+    "title": "Résultat de l'opération d'espionnage",
+    "success": "Mission d'espionnage réussie",
+    "failure": "Mission d'espionnage échouée",
+    "successMessage": "L'opération d'espionnage{operationTarget} a été menée à bien contre {target}. Nos agents de renseignement ont recueilli les informations secrètes de la cible.",
+    "failureMessage": "L'opération d'espionnage{operationTarget} contre {target} a échoué. Les agents de renseignement ont été repérés par les autorités locales de sécurité.",
+    "successChance": "Probabilité de réussite au lancement de l'opération :",
+    "close": "Fermer"
+  },
+  "report": {
+    "fiscalTitle": "Rapport fiscal de {country}",
+    "budget": "Budget de l'État",
+    "dailyTax": "Recettes fiscales estimées",
+    "daily": "jour",
+    "militaryTitle": "Rapport de puissance militaire de {country}",
+    "land": "Terre",
+    "air": "Air",
+    "sea": "Mer",
+    "unitsAndPower": "{units} unités · puissance {power}",
+    "total": "Total : {units} unités · puissance {power} · PV {health}",
+    "noUnits": "Aucune unité détectée.",
+    "unit": "unités",
+    "power": "puissance",
+    "health": "PV",
+    "taxLabels": {
+      "income_tax": "Impôt sur le revenu des particuliers",
+      "corporate_tax": "Impôt sur les sociétés",
+      "vat": "Taxe sur la valeur ajoutée (TVA)",
+      "cigarette_tax": "Droits d'accise",
+      "environment_tax": "Taxe environnementale"
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "title": "Politiques & Système économique",
+  "infoButton": "Informations sur les politiques et le système économique",
+  "ariaLabel": "Section des politiques et du système économique",
+  "monthUnit": "mois",
+  "yearUnit": "an",
+  "tabs": {
+    "spectrum": "Spectre du système",
+    "policies": "Cartes de politique",
+    "ownership": "Propriété de la production"
+  },
+  "satisfaction": "Indice de satisfaction populaire (Politique économique)",
+  "info": {
+    "title": "Informations sur les politiques & le système économique",
+    "description": "Ajustez le spectre du système économique, sélectionnez des politiques sectorielles et définissez la propriété ou le niveau de nationalisation des secteurs productifs. Ces choix orientent l'économie et déterminent la part des revenus revenant à l'État."
+  },
+  "spectrum": {
+    "populationImpact": "Impact sur la population",
+    "policyScore": "Score politique : {score}/100",
+    "category": "Catégorie : {category}",
+    "centralizedScale": "0 % CENTRALISÉ (PLANIFIÉ)",
+    "freeMarketScale": "100 % MARCHÉ LIBRE",
+    "netPopulationImpact": "Impact net sur la population",
+    "gdpGrowthBonus": "Bonus de croissance du PIB",
+    "categories": {
+      "centralized": "Centralisé",
+      "mixed": "Mixte",
+      "freeMarket": "Marché libre"
+    },
+    "presets": {
+      "command": "Planification absolue",
+      "socialism": "Socialisme",
+      "mixed": "Mixte",
+      "regulatedMarket": "Marché régulé",
+      "laissezFaire": "Laissez-faire"
+    },
+    "systems": {
+      "command": {
+        "title": "Économie planifiée (Command Economy)",
+        "description": "L'État détient un contrôle absolu sur la fixation des prix, les quotas de production et l'allocation des ressources. Les entreprises publiques dominent tous les secteurs économiques."
+      },
+      "marketSocialism": {
+        "title": "Socialisme de marché (Market Socialism)",
+        "description": "Les secteurs vitaux sont contrôlés par l'État sous une réglementation stricte, tandis que les petites et moyennes entreprises sont autorisées à opérer avec des rendements plafonnés."
+      },
+      "mixed": {
+        "title": "Économie mixte (Mixed Economy)",
+        "description": "Équilibre idéal entre la régulation publique et la liberté des mécanismes du marché privé. L'État gère les services publics essentiels."
+      },
+      "regulatedMarket": {
+        "title": "Marché libre régulé (Regulated Market)",
+        "description": "Le marché privé est le principal moteur de la croissance économique. Le gouvernement se concentre sur la surveillance de la concurrence et la stabilité macroéconomique."
+      },
+      "laissezFaire": {
+        "title": "Laissez-faire / Capitalisme pur",
+        "description": "Déréglementation totale et liberté de marché sans entraves. La concurrence économique suit exclusivement la loi de l'offre et de la demande."
+      }
+    }
+  },
+  "policies": {
+    "price_control": {
+      "name": "Contrôle des prix de base",
+      "optionA": {
+        "label": "Prix plafonds / Contrôle d'État",
+        "effect": "La stabilité des prix est préservée, mais le risque de pénurie augmente."
+      },
+      "optionB": {
+        "label": "Mécanisme de marché pur",
+        "effect": "L'approvisionnement est abondant, mais les prix sont exposés à des poussées d'inflation soudaines."
+      }
+    },
+    "strategic_ownership": {
+      "name": "Propriété des industries stratégiques",
+      "optionA": {
+        "label": "Monopole public / Nationalisation",
+        "effect": "Les recettes de l'État augmentent, mais l'efficacité opérationnelle est plus faible."
+      },
+      "optionB": {
+        "label": "Privatisation & Investisseurs privés",
+        "effect": "L'innovation et l'efficacité progressent fortement, mais les redevances publiques diminuent."
+      }
+    },
+    "trade_policy": {
+      "name": "Régulation du commerce extérieur",
+      "optionA": {
+        "label": "Protectionnisme strict",
+        "effect": "Les industries nationales sont protégées, mais le choix des consommateurs est restreint."
+      },
+      "optionB": {
+        "label": "Libre-échange (Free Trade)",
+        "effect": "Les importations et exportations augmentent rapidement, mais la concurrence pour les industries locales est plus rude."
+      }
+    },
+    "labor_regulation": {
+      "name": "Politique du travail & Salaire minimum",
+      "optionA": {
+        "label": "Salaire minimum élevé & Protection stricte",
+        "effect": "Le bien-être des travailleurs s'améliore, mais l'attractivité pour les investissements étrangers diminue."
+      },
+      "optionB": {
+        "label": "Flexibilité du travail & Contrats libres",
+        "effect": "L'embauche est élevée, mais le risque d'inégalités sociales augmente."
+      }
+    },
+    "land_property_rights": {
+      "name": "Droits de propriété foncière & immobilière",
+      "optionA": {
+        "label": "Propriété d'État & Droit d'usage communal",
+        "effect": "Les terres et les logements appartiennent à l'État ; les citoyens bénéficient d'un droit d'usage communal."
+      },
+      "optionB": {
+        "label": "Propriété privée absolue",
+        "effect": "L'achat et la vente de terres et de biens immobiliers s'effectuent librement."
+      }
+    },
+    "labor_unions_rights": {
+      "name": "Droit syndical vs Droits de direction",
+      "optionA": {
+        "label": "Syndicats d'État & Conseils ouvriers",
+        "effect": "Les syndicats deviennent des organes d'État ; la gestion des usines associe des conseils ouvriers collectifs."
+      },
+      "optionB": {
+        "label": "Liberté du marché du travail",
+        "effect": "La direction privée prime ; les grèves peuvent être limitées pour préserver la chaîne d'approvisionnement."
+      }
+    },
+    "monetary_banking": {
+      "name": "Politique monétaire & bancaire",
+      "optionA": {
+        "label": "Banque centrale unique & Contrôle des changes",
+        "effect": "Les banques sont contrôlées par l'État ; les devises sont régulées et la fuite des capitaux à l'étranger est restreinte."
+      },
+      "optionB": {
+        "label": "Banques privées & Libre circulation des capitaux",
+        "effect": "Le secteur bancaire est concurrentiel ; les capitaux entrent et sortent sans entrave."
+      }
+    }
+  },
+  "ownership": {
+    "level": "Niveau",
+    "stateShare": "Part de l'État : {percent}%",
+    "calculatingElectricity": "Calcul de l'estimation de l'excédent électrique...",
+    "electricityEstimate": "Estimation de la part de l'État sur l'excédent : {surplus} MW × {price} NEO × {percent}% = {amount} NEO. Cette estimation n'est pas encore intégrée au budget national car l'électricité ne fait pas encore l'objet de transactions commerciales.",
+    "errors": {
+      "noMetadata": "Métadonnées des centrales électriques indisponibles ; l'estimation de l'excédent ne peut pas encore être calculée.",
+      "loadFailed": "Échec du chargement des métadonnées des centrales électriques."
+    },
+    "sectors": {
+      "electricity": "Électricité",
+      "mineralsEnergy": "Minéraux et énergie",
+      "manufacturing": "Industrie manufacturière",
+      "livestock": "Élevage",
+      "agriculture": "Agriculture",
+      "fisheries": "Pêche",
+      "foodProcessing": "Agroalimentaire"
+    },
+    "levels": {
+      "marketFree": {
+        "name": "Marché libre",
+        "description": "Le secteur est géré par le privé ; l'État perçoit des impôts et des redevances de base."
+      },
+      "strictRegulation": {
+        "name": "Régulation stricte",
+        "description": "L'État fixe les prix et les quotas, tandis que le secteur privé reste dominant."
+      },
+      "mixed": {
+        "name": "Économie mixte",
+        "description": "L'État détient une participation majoritaire et supervise les opérateurs privés."
+      },
+      "stateDominance": {
+        "name": "Domination de l'État",
+        "description": "L'État contrôle la quasi-totalité des actifs productifs."
+      },
+      "fullNationalization": {
+        "name": "Nationalisation totale",
+        "description": "Tous les actifs productifs sont gérés par l'État."
+      }
+    }
+  }
+}

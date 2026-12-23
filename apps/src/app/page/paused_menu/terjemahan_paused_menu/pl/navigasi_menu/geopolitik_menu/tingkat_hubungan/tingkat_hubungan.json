@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "Poziom relacji dyplomatycznych",
+    "infoTitle": "Poziom relacji",
+    "infoDescription": "Sprawdź poziom relacji dyplomatycznych z innymi krajami, wyszukuj państwa według stosunków oraz korzystaj z dostępnych działań dyplomatycznych, aby je poprawić. Relacje mogą wpływać na współpracę dwustronną i reakcje innych państw."
+  },
+  "toolbar": {
+    "legend": "Legenda relacji",
+    "improveAllAria": "Popraw relacje ze wszystkimi krajami",
+    "improveAllTitle": "Popraw relacje ze wszystkimi krajami",
+    "searchAria": "Szukaj kraju lub kontynentu",
+    "searchPlaceholder": "Szukaj kraju / kontynentu..."
+  },
+  "table": {
+    "number": "Nr",
+    "country": "Nazwa kraju",
+    "continent": "Kontynent",
+    "embassies": "Ambasady",
+    "relation": "Poziom relacji",
+    "sortNumber": "Sortuj według numeru",
+    "sortCountry": "Sortuj według nazwy kraju",
+    "sortContinent": "Sortuj według kontynentu",
+    "sortEmbassies": "Sortuj według statusu ambasady",
+    "sortRelation": "Sortuj według poziomu relacji",
+    "emptySearch": "Brak wyników pasujących do zapytania „{query}”.",
+    "embassyPresent": "Jest ambasada",
+    "embassyAbsent": "Brak"
+  },
+  "legend": {
+    "title": "Wskaźnik relacji dyplomatycznych",
+    "countryCount": "({count} krajów)"
+  },
+  "statuses": {
+    "veryPoor": "Bardzo złe",
+    "poor": "Złe",
+    "neutral": "Neutralne",
+    "good": "Dobre",
+    "veryGood": "Bardzo dobre"
+  },
+  "continents": {
+    "asia": "Azja",
+    "africa": "Afryka",
+    "europe": "Europa",
+    "northAmerica": "Ameryka Północna",
+    "southAmerica": "Ameryka Południowa",
+    "oceania": "Oceania",
+    "other": "Inne"
+  },
+  "diplomacy": {
+    "choosePath": "Wybierz ścieżkę dyplomatyczną",
+    "moneyPath": "Ścieżka finansowa (NEO)",
+    "commodityGiftPath": "Ścieżka darów towarowych",
+    "allCountries": "Wszystkie kraje"
+  },
+  "humanitarianAid": {
+    "title": "Program pomocy humanitarnej",
+    "inDevelopmentLine1": "W trakcie",
+    "inDevelopmentLine2": "prac",
+    "description": "System międzynarodowego dostarczania pomocy humanitarnej znajduje się obecnie w fazie rozwoju. Śledź dalsze aktualizacje, aby wzmocnić swoją reputację i humanitarną hegemonię.",
+    "comingSoon": "Wkrótce"
+  }
+}

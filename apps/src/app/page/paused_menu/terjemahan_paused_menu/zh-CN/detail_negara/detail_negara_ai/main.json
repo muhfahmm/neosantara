@@ -1,0 +1,1335 @@
+{
+  "unavailable": "数据不可用",
+  "city": "城市",
+  "capital": "首都",
+  "annexedProvinceName": "{name}省",
+  "originalTerritory": "原属领土：{country}",
+  "ideology": "意识形态",
+  "religion": "宗教",
+  "relation": "外交关系",
+  "tension": "紧张度",
+  "demonstrationChance": "示威 {value}%",
+  "rebellionChance": "叛乱 {value}%",
+  "referendumPending": "公投进行中，截止至 {date}",
+  "referendumFailed": "公投结果处理失败",
+  "tabs": {
+    "general": "基本信息",
+    "geopolitics": "地缘政治",
+    "military": "军事行动",
+    "constructionProgress": "建设进度"
+  },
+  "tensionLevels": {
+    "veryStable": "非常稳定",
+    "stable": "稳定",
+    "neutral": "中立",
+    "hot": "紧张",
+    "veryHot": "极度紧张"
+  },
+  "actions": {
+    "embassyBuilding": "建造中",
+    "destroyEmbassy": "拆除大使馆",
+    "buildEmbassy": "建造大使馆",
+    "ratifying": "批准中",
+    "nonAggressionPact": "互不侵犯条约",
+    "endNonAggressionPact": "终止互不侵犯条约",
+    "defenseAlliance": "防御同盟",
+    "endDefenseAlliance": "解除防御同盟",
+    "trade": "贸易协定",
+    "endTrade": "断绝贸易关系",
+    "researchContract": "研究合同",
+    "endResearchContract": "终止研究合同",
+    "sendTroops": "派遣部队",
+    "callAlly": "召唤盟友",
+    "imposeSanction": "实施制裁",
+    "removeSanction": "解除制裁",
+    "giveTroops": "赠送军队",
+    "giveGift": "赠送礼物",
+    "improveRelation": "改善关系",
+    "requestHelp": "请求援助",
+    "transferTerritory": "割让领土",
+    "attack": "进攻国家",
+    "espionage": "间谍行动",
+    "sabotage": "破坏行动",
+    "nuclearWar": "核战争",
+    "coup": "发动政变",
+    "requestAttack": "请求进攻国家",
+    "insult": "外交侮辱"
+  },
+  "tooltips": {
+    "diplomacyBlocked": "双边战争或联合国禁运期间，外交行动被锁定。",
+    "tradeIdeologyRestricted": "共产主义或社会主义意识形态无法使用贸易协定。",
+    "attackInProgress": "对 {country} 的进攻仍在进行中"
+  },
+  "common": {
+    "cancel": "取消",
+    "confirm": "确认",
+    "close": "关闭"
+  },
+  "embassy": {
+    "otherContinent": "其他",
+    "buildTitle": "确认建造大使馆",
+    "buildConfirm": "建造大使馆",
+    "insufficientBudget": "国库资金不足",
+    "buildPromptPrefix": "您要在 {country} 建造大使馆吗？",
+    "buildCostIn": "在以下国家的建造成本",
+    "is": "为",
+    "withBuildTime": "，建造时间为",
+    "days": "天",
+    "currentBudget": "当前国库：",
+    "afterBuildBudget": "建造后，国库将变为",
+    "destroyTitle": "确认拆除大使馆",
+    "destroyConfirm": "拆除大使馆",
+    "destroyPrompt": "您确定要拆除位于 {country} 的大使馆吗？此操作无法撤销。",
+    "destroyPromptPrefix": "您确定要拆除位于 {country} 的大使馆吗？",
+    "cannotUndo": "此操作无法撤销。",
+    "relationReqTitle": "尚无法建造大使馆",
+    "understood": "知道了",
+    "relationReqPrefix": "与 {country} 的关系",
+    "relationReqMid": "必须至少达到",
+    "relationReqSuffix": "才能建造大使馆。当前关系为"
+  },
+  "pact": {
+    "destroyTitle": "确认终止互不侵犯条约",
+    "destroyPromptPrefix": "您确定要终止与 {country} 的互不侵犯条约吗？",
+    "destroyPromptSuffix": "此操作可能会影响外交关系。",
+    "destroyConfirm": "终止条约",
+    "buildTitle": "确认互不侵犯条约",
+    "buildPromptPrefix": "您要向 {country} 提议签署互不侵犯条约吗？",
+    "buildDescription": "若对方接受，该条约将生效，确认双方在约定期限内互不进攻。",
+    "buildConfirm": "缔结条约"
+  },
+  "alliance": {
+    "buildTitle": "确认防御同盟",
+    "buildPromptPrefix": "您要向 {country} 提议建立防御同盟吗？",
+    "buildPromptSuffix": "若获批准，两国在遭受攻击时将互相支援。",
+    "buildConfirm": "提议同盟",
+    "destroyTitle": "确认解除防御同盟",
+    "destroyPromptPrefix": "您确定要解除与 {country} 的防御同盟吗？",
+    "destroyPromptSuffix": "这可能会影响未来的军事支援。",
+    "destroyConfirm": "解除同盟"
+  },
+  "trade": {
+    "buildTitle": "确认贸易协定",
+    "buildPromptPrefix": "您要向 {country} 提议签署贸易协定吗？",
+    "buildPromptSuffix": "若对方接受，这将开启两国之间的贸易通道。",
+    "buildConfirm": "缔结协定",
+    "destroyTitle": "确认断绝贸易关系",
+    "destroyPromptPrefix": "您确定要断绝与 {country} 的贸易关系吗？",
+    "destroyPromptSuffix": "您可以之后通过“伙伴”菜单重新建立贸易关系。",
+    "destroyConfirm": "断绝关系"
+  },
+  "research": {
+    "destroyTitle": "确认终止研究合同",
+    "destroyPromptPrefix": "您确定要终止与 {country} 的研究合同吗？",
+    "destroyPromptSuffix": "终止合同将结束双方研究合作。",
+    "destroyConfirm": "终止合同",
+    "buildTitle": "确认研究合同",
+    "buildPromptPrefix": "开始与 {country} 的研究合同？",
+    "buildBonusDescription": "此合作可使每个伙伴国减少全国所有研究耗时 {percent}。",
+    "buildConfirm": "开始合同"
+  },
+  "sendTroops": {
+    "title": "确认派遣部队",
+    "promptPrefix": "向 {country} 派遣部队？",
+    "promptSuffix": "此举动可能会影响外交关系并引发军事反应。",
+    "confirm": "派遣部队"
+  },
+  "callAlly": {
+    "title": "确认召唤盟友",
+    "promptPrefix": "您要召唤盟友协助对抗 {country} 吗？",
+    "promptSuffix": "盟友可能会派遣军事支援或其他援助。",
+    "confirm": "召唤盟友"
+  },
+  "sanction": {
+    "title": "确认实施制裁",
+    "promptPrefix": "对 {country} 实施制裁？",
+    "promptMid": "实施制裁将会降低与该国的外交关系",
+    "currentNetBalance": "当前净余额",
+    "impactPerSanction": "每次制裁的影响",
+    "afterSanctionNetBalance": "制裁后净余额",
+    "confirm": "实施制裁"
+  },
+  "province": {
+    "actionOptions": {
+      "beri_kemerdekaan": {
+        "label": "赋予独立",
+        "description": "结束吞并状态，将该领土恢复为独立国家。"
+      },
+      "tugaskan_misionaris": {
+        "label": "派遣传教士",
+        "description": "将该地区的主流宗教转变为与贵国相同的宗教。研究“国际宗教传播”可提高成功率。"
+      },
+      "wajibkan_pajak": {
+        "label": "强制征税",
+        "description": "征收赋税，为贵国额外增加 3% 省份预算以及 3% 省份正净余额收益。"
+      },
+      "kirim_bantuan": {
+        "label": "运送援助",
+        "description": "从省份生产部门中选择援助物资。援助最多可降低 25 点紧张度，且在紧张度为 0 时仍可发送。"
+      },
+      "tanamkan_ideologi": {
+        "label": "灌输意识形态",
+        "description": "将贵国的意识形态灌输至该省份。研究“意识形态传播”可提高成功率。"
+      },
+      "jarah_provinsi": {
+        "label": "掠夺省份",
+        "description": "在 {province} 执行资源掠夺行动。此掠夺将夺取其资产并引发地区紧张局势。"
+      },
+      "intimidasi": {
+        "label": "威慑恐吓",
+        "description": "在 {province} 执行威慑行动。此举将引发社会动荡并大幅提高地区紧张度。"
+      }
+    },
+    "liberateLabel": "解放国家",
+    "liberateDescription": "结束联合国托管占领并恢复该国主权。",
+    "resultPrefix": "结果",
+    "succeeded": "成功",
+    "failed": "失败",
+    "succeededLower": "成功",
+    "failedLower": "失败",
+    "actionResultFor": "行动结果",
+    "actionResultSummary": "针对 {country} 的{action}结果。",
+    "actionCompletionMessage": "{action}行动已{status}。",
+    "for": "用于",
+    "successChance": "成功率",
+    "validation": {
+      "missingReligion": "玩家国家宗教尚未设定。",
+      "religionUpdateUnavailable": "无法更新省份宗教数据。",
+      "missingIdeology": "玩家国家意识形态尚未设定。",
+      "ideologyUpdateUnavailable": "无法更新省份意识形态数据。",
+      "tensionUnavailable": "省份紧张度数据不可用。"
+    },
+    "ideologyResultTitle": "意识形态灌输结果",
+    "ideologyLabel": "意识形态",
+    "missionaryLabel": "传教士",
+    "ideologyResultFor": "意识形态灌输结果：",
+    "actionFailedProcess": "省份行动处理失败。",
+    "sameReligion": "宗教已相同",
+    "sameIdeology": "意识形态已相同",
+    "taxEnforced": "已强制征税",
+    "sameReligionTitle": "该省宗教已与贵国宗教相同",
+    "sameIdeologyTitle": "该省意识形态已与贵国意识形态相同",
+    "taxEnforcedTitle": "该省已实施强制征税",
+    "confirmPrefix": "确认",
+    "targetLabel": "目标",
+    "aidTitle": "选择援助",
+    "chooseAidItem": "选择援助物资",
+    "production": "生产",
+    "chooseAidSector": "选择可用于该省份的援助部门。",
+    "sendAid": "运送援助"
+  },
+  "geopolitics": {
+    "requestHelpTitle": "确认请求援助",
+    "requestHelpConfirm": "请求",
+    "requestHelpPromptPrefix": "您要向 {country} 请求援助吗？",
+    "requestHelpPromptSuffix": "援助可以是军事、经济或人道主义支持。",
+    "aidRequestInProgressTitle": "援助请求正在处理中",
+    "aidRequestInProgressMessage": "向 {country} 提出的援助请求正在处理中，或援助物资正在运输途中。请等待援助抵达后再向该国提出新请求。",
+    "aidRelationTooLowTitle": "外交关系尚不够好",
+    "aidRelationTooLowMessage": "当前与 {country} 的关系为 {relation}/100。关系必须至少达到 41 才能请求援助。",
+    "giveTerritoryTitle": "确认割让领土",
+    "recipient": "接收方",
+    "noAnnexedTerritories": "没有已吞并的领土",
+    "territoryTransferError": "无法割让领土。请确保该领土仍处于控制之下。",
+    "give": "割让",
+    "improveRelationTitle": "改善外交关系",
+    "targetCountry": "目标国家",
+    "giveAidPrefix": "提供援助",
+    "to": "给",
+    "every10kNeo": "每",
+    "level": "级",
+    "relationLower": "关系",
+    "yourNeoBudget": "您的 NEO 预算",
+    "inputAidNominal": "输入援助金额（NEO）",
+    "inputAidPlaceholder": "输入 NEO 金额（10,000 的倍数）",
+    "quickPreset": "+{amount}",
+    "max": "最大",
+    "relationCalcTitle": "关系提升计算",
+    "current": "当前",
+    "afterGiving": "赠送后",
+    "insufficientNeoBudget": "您的 NEO 预算不足",
+    "available": "可用",
+    "minAidWarning": "最低援助金额为 10,000 NEO，可提升 1 级关系。",
+    "maxRelationReached": "与该国的关系等级已达到最大值（100）。",
+    "improve": "提升",
+    "giveGiftTitle": "赠送大宗商品礼物",
+    "recipientCountry": "接收国",
+    "sendCommodityAidPrefix": "发送大宗商品援助至",
+    "every10kValue": "每等价",
+    "commodityValue": "商品价值",
+    "willIncrease": "将提升",
+    "relationLevel": "关系等级",
+    "availableCommodityStock": "可用商品库存",
+    "unit": "单位",
+    "unitLower": "单位",
+    "selectCommodityProduct": "选择商品品类",
+    "commodityAmount": "商品数量（单位）",
+    "insufficientCommodityStock": "您的商品库存不足",
+    "giveGift": "赠送礼物",
+    "giveTroopsTitle": "提供军事部队援助",
+    "ally": "盟友",
+    "militaryPower": "军事战力",
+    "you": "您",
+    "transferAid": "调拨援助",
+    "army": "陆军",
+    "navy": "海军",
+    "airForce": "空军",
+    "totalUnitsToSend": "将派遣的总单位数",
+    "processing": "处理中...",
+    "resetAll": "全部重置",
+    "stock": "库存",
+    "commodityGiftSummary": "向 {country} 提供商品援助时，商品总价值每达到 {threshold} 即可提升 1 级关系。",
+    "estimatedDiplomaticValue": "预估外交价值（{quantity} x {unitValue}）",
+    "giftBelowThreshold": "当前商品价值（{value}）尚未达到提升 1 级关系所需的最低阈值 {threshold}。",
+    "globalEffectAllCountries": "对全球所有国家的全局效果：",
+    "relationIncreasePerCountry": "每个国家关系提升 +{levels} 级",
+    "relationAmountRemainder": "{amount} NEO 可提升 +{levels} 级（余数 {remainder} NEO 不计入）。",
+    "improveRelationSummary": "向 {country} 提供 {amount} NEO 可提升 +1 级关系。",
+    "transferSuccessToast": "已成功向 {country} 调拨 {units} 单位部队。关系提升 +{bonus}。",
+    "yourStock": "您的库存",
+    "currentAllyForces": "盟友当前兵力",
+    "remainingAllySlots": "盟友剩余{infrastructure}容量",
+    "slotsRemaining": "剩余 {count} 个槽位",
+    "usedCapacity": "已占用",
+    "decreaseUnits": "减少 {count} 单位",
+    "increaseUnits": "增加 {count} 单位",
+    "infrastructureFull": "{country} 的{infrastructure}容量已满。盟友需要建造额外的基础设施以容纳新单位。",
+    "relationTiers": {
+      "sangat_buruk": "极差",
+      "buruk": "较差",
+      "netral": "中立",
+      "baik": "良好",
+      "sangat_baik": "极佳"
+    }
+  },
+  "military": {
+    "attackInProgressTitle": "进攻仍在进行中",
+    "attackInProgressPrefix": "您的国家正在对以下目标执行军事行动：",
+    "attackInProgressMid": "在当前行动完成之前，您无法对同一国家发动第二次进攻。",
+    "attackInProgressSub": "请等待战争结果确定，并选择相应操作以结束当前正在进行的行动。",
+    "attackBlockedTitle": "无法发动进攻",
+    "selfAttackPrefix": "目标",
+    "selfAttackSuffix": "是您自己的国家。国家无法对自身发动进攻。",
+    "pactAttackPrefix": "您无法进攻 {country}，因为互不侵犯条约仍在生效中。",
+    "pactAttackMid": "因为该国仍受以下条约约束：",
+    "pactAttackSuffix": "（与贵国缔结）。",
+    "pactAttackNote": "请在发动进攻前先通过“国家详情”菜单终止互不侵犯条约。",
+    "coupTitle": "确认发动政变",
+    "coupPromptPrefix": "在以下国家发动政变：",
+    "coupPromptSuffix": "这是一项对政府稳定性具有高风险的秘密行动。",
+    "coupConfirm": "执行",
+    "coupSuccessChance": "成功率",
+    "coupFactorBase": "基础概率",
+    "coupFactorStability": "目标不稳定性",
+    "coupFactorIntel": "情报与科研",
+    "coupFactorMilitary": "军事与防御",
+    "coupFactorIdeology": "意识形态与外交因素",
+    "coupRiskWarning": "* 若政变失败，外交关系将急剧恶化（-30），且目标国将加强反情报戒备。",
+    "attackMandateActiveTitle": "进攻指令正在执行中",
+    "attackMandatePrefix": "您已指示以下军事指挥部：",
+    "thisCountry": "该国",
+    "attackMandateSuffix": "发动军事行动。该行动目前正在战场上积极推进中。",
+    "estimatedArrival": "预计抵达 / 行动完成时间",
+    "attackMandateNote": "在当前进行中的军事行动完成或撤军之前，该国无法接收新的进攻指令。",
+    "insultTitle": "确认外交侮辱",
+    "insultPromptPrefix": "侮辱以下国家的公众或领导人：",
+    "insultPromptSuffix": "具有羞辱性的外交行为可能会恶化国际关系。",
+    "selectCountry": "选择国家",
+    "paymentAmount": "支付金额（NEO）",
+    "targetCity": "被进攻城市",
+    "noCityData": "该国家暂无城市数据",
+    "paymentChanceNote": "成功率随支付金额增加而提高。有效最低金额：20,000 NEO 以获得显著效果。",
+    "suggest": "建议",
+    "requestAttackPromptPrefix": "请求",
+    "requestAttackPromptSuffix": "对您选定的目标发动进攻。请设定您愿意为此请求支付的金额。",
+    "requestAttackTitle": "请求军事进攻",
+    "militaryDiplomacyTarget": "军事外交 - 目标：{country}",
+    "requestAttackPrompt": "请求 {country} 对您选定的目标发动进攻。请设定您愿意为此请求支付的金额。",
+    "addOneThousand": "增加 1,000",
+    "insufficientPersonnel": "可用兵力为 {available}，但行动需要 {required} 兵力。",
+    "icbmFailureTitle": "发射 ICBM 失败",
+    "icbmLaunchTitle": "ICBM 导弹打击已发射",
+    "icbmCommandCenter": "战略核指挥中心",
+    "icbmFailureMessage": "无法发动打击。请确保进攻国与目标国数据有效且互不相同。",
+    "icbmLaunchMessage": "一枚携带核弹头的洲际弹道导弹（ICBM）已成功向 {country} 发射。因使用大规模杀伤性武器，全球全部 210 个国家对贵国施加 5 点外交关系惩罚。"
+  },
+  "building": {
+    "tabs": {
+      "satisfaction": "民众满意度",
+      "doctrine": "教义与开放度",
+      "electricity": "电力统计",
+      "tax": "税收",
+      "prices": "基础商品价格",
+      "economy": "经济政策与体制",
+      "subsidy": "补贴",
+      "construction": "建设",
+      "ariaLabel": "国家详情分类"
+    },
+    "countryFallback": "国家",
+    "subtabs": {
+      "militaryFacilities": "设施与军事",
+      "foodProduction": "粮食生产",
+      "housing": "住房"
+    },
+    "hargaBarang": {
+      "title": "基础商品价格与民众可负担性",
+      "desc": "监测国内市场居民基本生活必需品价格指数",
+      "foodSubsidyActive": "食品补贴已启用（+5 点）",
+      "average": "平均值：",
+      "avgMarketPrice": "平均市场价格",
+      "basedOnCommodities": "基于 {count} 种基础食品大宗商品",
+      "affordabilityStatus": "可负担性状态",
+      "consumerPurchasingPower": "消费者民众购买力",
+      "priceSatisfactionIndex": "价格满意度指数",
+      "statusVeryAffordable": "极易负担",
+      "statusModerate": "适中 / 充足",
+      "statusHighInflation": "高通胀",
+      "statusCheap": "便宜",
+      "statusFair": "合理",
+      "statusExpensive": "偏高",
+      "statusLabel": "状态：",
+      "commodities": {
+        "harga_beras": "大米",
+        "harga_daging_sapi": "牛肉",
+        "harga_ayam": "鸡肉",
+        "harga_minyak_goreng": "食用油",
+        "harga_gula": "白砂糖",
+        "harga_telur": "鸡蛋",
+        "harga_listrik": "电价",
+        "harga_air": "自来水价"
+      }
+    },
+    "subsidi": {
+      "title": "政府补贴政策",
+      "desc": "社会缓冲、基础商品价格干预、能源与民生援助",
+      "totalBudgetBurden": "国家预算总负担：",
+      "activePrograms": "已启用项目",
+      "open": "开放",
+      "subsidiesActive": "{count} 项补贴项目正在保护购买力",
+      "dailyBudgetCost": "每日财政负担",
+      "dailyBudgetExpense": "每日国家预算现金支出",
+      "publicSatisfactionBonus": "民众满意度加成",
+      "positiveImpact": "对公众支持率的积极影响",
+      "searchPlaceholder": "搜索补贴项目...",
+      "all": "全部",
+      "active": "已启用",
+      "inactive": "未启用",
+      "costAllocation": "费用分配：",
+      "perDay": "NEO/天",
+      "points": "点"
+    },
+    "sistemEkonomi": {
+      "title": "经济体制与政策光谱",
+      "desc": "国家干预与自由市场及结构性政策之间的平衡",
+      "spectrumPosition": "光谱位置：",
+      "categoryCentralized": "集权式",
+      "categoryFreeMarket": "自由市场",
+      "categoryMixed": "混合式",
+      "labelCommand": "指令经济",
+      "labelMixed": "混合经济",
+      "labelFreeMarket": "自由市场",
+      "economicGrowth": "经济增长",
+      "inflation": "通胀率",
+      "workerSatisfaction": "劳工满意度",
+      "investorSatisfaction": "投资者满意度",
+      "structuralPoliciesTitle": "经济结构性政策（7 项政策）",
+      "nationalizationTitle": "战略部门控制权与国有化程度",
+      "stateShare": "国有：{percent}%"
+    },
+    "pajak": {
+      "title": "财政税收政策结构",
+      "desc": "来自 5 项国内税收工具的国家预算收入税率",
+      "totalRevenue": "总收入：",
+      "perDaySuffix": "NEO / 天",
+      "avgTaxRate": "平均税率",
+      "fiscalBurden5Sectors": "5 个部门的综合财政负担",
+      "estDailyCash": "预估每日现金收入",
+      "nationalBudgetIncome": "国家预算现金进账",
+      "taxSatisfactionIndex": "税收满意度指数",
+      "rateRangeLimit": "税率范围限制：{min}% - {max}%（标准 {base}%）",
+      "estimatedRevenue": "预估收入：",
+      "taxes": {
+        "income_tax": "个人所得税（PPh）",
+        "corporate_tax": "企业 / 公司所得税",
+        "vat": "增值税（PPN）",
+        "cigarette_tax": "烟草与奢侈品消费税",
+        "environment_tax": "碳税与环境税"
+      }
+    },
+    "doktrin": {
+      "badge": "国家教义与开放度",
+      "regimes": {
+        "autarki": {
+          "label": "完全孤立国家（自给自足）",
+          "badge": "威权自给自足",
+          "desc": "国家切断与外界联系，严格控制新闻媒体、宗教、示威游行、互联网及贸易。"
+        },
+        "proteksionis": {
+          "label": "保护主义与受限国家",
+          "badge": "受限保护主义",
+          "desc": "政府限制移民流动，过滤公共媒体，并收紧示威与社团组织的许可。"
+        },
+        "moderat": {
+          "label": "温和与混合国家",
+          "badge": "温和混合型",
+          "desc": "在公民自由、公共法治秩序与国际经济关系开放之间保持平衡。"
+        },
+        "terbuka": {
+          "label": "开放与民主国家",
+          "badge": "开放民主型",
+          "desc": "新闻与宗教自由得到保障，边境开放，互联网自由，且政府透明度高。"
+        },
+        "globalis": {
+          "label": "全球主义与全面开放国家",
+          "badge": "全面自由全球主义",
+          "desc": "全面保障新闻自由、自由边境、绝对开放的互联网以及全面的全球市场一体化。"
+        }
+      },
+      "indexTitle": "开放度指数",
+      "categories": {
+        "all": "所有指标（9）",
+        "civil": "公民自由与人权（4）",
+        "media": "媒体与信息（2）",
+        "global": "边境与地缘政治（3）"
+      },
+      "categoryTags": {
+        "civil": "公民与人权",
+        "media": "媒体与数字",
+        "global": "地缘政治与边境"
+      },
+      "regulationStatus": "监管状态",
+      "statusOpenFree": "开放与自由",
+      "statusModerate": "温和均衡",
+      "statusRestricted": "受法规限制",
+      "indicators": {
+        "speechScore": {
+          "name": "言论与表达自由",
+          "desc": "对批评政府、自由发言与公开表达意见的法律保护程度",
+          "lowLabel": "严格审查（威权）",
+          "highLabel": "完全自由（民主）"
+        },
+        "religionScore": {
+          "name": "宗教宽容与信仰自由",
+          "desc": "保障宗教敬拜自由以及少数宗教和信仰群体权利平等",
+          "lowLabel": "强制单一国教",
+          "highLabel": "多元主义与开放世俗"
+        },
+        "demoScore": {
+          "name": "示威与结社权利",
+          "desc": "允许和平示威游行、组建工会及社会组织的权利",
+          "lowLabel": "全面禁止",
+          "highLabel": "受宪法保护"
+        },
+        "transparencyScore": {
+          "name": "公共透明度与问责制",
+          "desc": "国家财政支出预算、公共政策文件及官员财产审计的公开程度",
+          "lowLabel": "绝对国家机密",
+          "highLabel": "开放政府数据"
+        },
+        "mediaScore": {
+          "name": "新闻与广播自由",
+          "desc": "独立记者、电视台与平面媒体免受单方面审查的独立性",
+          "lowLabel": "国家垄断媒体",
+          "highLabel": "独立自由新闻界"
+        },
+        "internetScore": {
+          "name": "互联网与数字开放度",
+          "desc": "不受任意封锁的网络访问以及数字平台的自由度",
+          "lowLabel": "封闭内网（防火墙）",
+          "highLabel": "中立与开放互联网"
+        },
+        "borderScore": {
+          "name": "移民与边境政策",
+          "desc": "外国人、国际游客入境及旅游签证获批的便利程度",
+          "lowLabel": "严格封闭边境",
+          "highLabel": "全球免签"
+        },
+        "tradeScore": {
+          "name": "对外贸易开放度",
+          "desc": "低进口关税、产品出口便利度及跨国企业投资环境",
+          "lowLabel": "自给自足保护主义",
+          "highLabel": "多边自由市场"
+        },
+        "diplomacyScore": {
+          "name": "外交与国际合作",
+          "desc": "积极参与国际组织、和平条约及全球协定",
+          "lowLabel": "自主孤立主义",
+          "highLabel": "积极融入全球"
+        }
+      }
+    },
+    "hunian": {
+      "badge": "住房与定居基础设施领域",
+      "title": "国家居民住房",
+      "desc": "监测保障性住房单元、高层公寓大楼以及豪宅社区的供应情况，以满足全国所有居民的居住需求。",
+      "housingCapacity": "容纳人口容量",
+      "people": "人",
+      "unit": "套",
+      "perUnit": "人/套",
+      "surplus": "盈余 +{count} 人",
+      "deficit": "缺口 {count} 人",
+      "searchPlaceholder": "搜索住房类型...",
+      "all": "所有住房",
+      "portion": "{percent}% 占比",
+      "buildingCount": "建筑数量",
+      "capacityPerUnit": "每套容量",
+      "totalCapacity": "总容量",
+      "availabilityStatus": "可用状态",
+      "statusActive": "可用并启用",
+      "statusUnbuilt": "尚未建造",
+      "items": {
+        "rumah_subsidi": {
+          "label": "保障性补贴住房",
+          "categoryLabel": "经济适用房",
+          "desc": "面向低收入人群的政府补贴独栋住宅",
+          "detailDesc": "由政府提供价格优惠与利息补贴，使每个家庭都能拥有宜居住房。"
+        },
+        "apartemen": {
+          "label": "高层公寓",
+          "categoryLabel": "垂直住宅",
+          "desc": "融入高密度城市空间的立体公寓综合体",
+          "detailDesc": "建造多层公寓塔楼，以最大化城市土地利用效率并容纳庞大人口。"
+        },
+        "mansion": {
+          "label": "豪宅与高端住宅区",
+          "categoryLabel": "高端住宅",
+          "desc": "面向中高收入阶层的专属居住社区",
+          "detailDesc": "占地宽敞的住宅，配备私人花园与专属设施，服务高收入经济群体。"
+        }
+      }
+    },
+    "kelistrikan": {
+      "title": "国家电网统计",
+      "desc": "发电能力与国家各部门用电消耗负荷之间的平衡",
+      "production": "发电量：",
+      "load": "负荷：",
+      "totalSupply": "发电总供应量",
+      "plantVarietyCount": "来自 {count} 种能源发电厂",
+      "estimatedConsumption": "估算消耗量",
+      "viewDetails": "查看详情",
+      "estimatedConsumptionDescription": "来自民用、工业、住房与军事部门的总负荷",
+      "satisfactionTitle": "民众满意度指数（电力领域）",
+      "satisfactionDesc": "公共设施、居民区及国家工业生产线的电力供应可用性",
+      "activeUnits": "{count} 座运行中",
+      "operatingAtCapacity": "发电厂按装机容量正常运转",
+      "totalNationalLoad": "总消耗负荷",
+      "servedPopulation": "服务人口：约 {population} 百万",
+      "electricityBalance": "电力供需平衡",
+      "surplusCapacity": "电力盈余安全",
+      "deficitRisk": "缺口 / 停电风险",
+      "surplusNote": "备用电力足以满足需求",
+      "deficitNote": "需求超过发电厂供应能力",
+      "electricitySatisfaction": "电力满意度",
+      "publicAccessLevel": "供电可靠性与公众接入水平",
+      "consumptionBreakdown": "国家各部门消耗负荷明细",
+      "sectorHousing": "住房 / 居民区部门",
+      "sectorHousingDesc": "保障房、公寓、豪宅",
+      "sectorPublic": "公共场所与公共服务",
+      "sectorPublicDesc": "学校、医院、办公楼、娱乐设施",
+      "sectorProduction": "工厂与生产中心",
+      "sectorProductionDesc": "制造工厂、矿山、加工厂",
+      "sectorMilitary": "军事基础设施与基地",
+      "sectorMilitaryDesc": "军营、机库、海军与空军基地",
+      "detailLoadAnalysis": "消耗负荷详细分析",
+      "activePowerPlants": "运行中的发电厂（{count} 座设施）",
+      "unitProductionLabel": "{prod} MW / 座",
+      "unitsActiveCount": "{count} 座运行中",
+      "fuelShortageWarning": "燃料短缺"
+    },
+    "spektrumKepuasan": {
+      "title": "民众满意度光谱",
+      "desc": "公众整体支持率以及全国各关键领域的满意度指标",
+      "socialStatus": "社会状态：",
+      "statusVeryStable": "非常稳定",
+      "statusStable": "较为稳定",
+      "statusCritical": "危急 / 动荡",
+      "publicApproval": "民众综合支持率",
+      "publicApprovalDesc": "公众对执政表现与国家服务的综合情绪",
+      "stable": "稳定",
+      "highestSector": "最高领域",
+      "lowestSector": "亟待提升",
+      "mainSectors": "主要领域",
+      "spectrumLegend": "满意度光谱：",
+      "severity": {
+        "critical": "危急",
+        "high": "高",
+        "medium": "中"
+      },
+      "alertReasons": {
+        "taxBurden": "税率负担对民众与企业过重（得分 {score}%）。",
+        "foodPrice": "基础商品价格难以承受（得分 {score}%）。",
+        "foodScore": "粮食生产评分下降（得分 {score}%）。",
+        "electricityScore": "发电量无法覆盖消耗负荷（得分 {score}%）。",
+        "housingCapacity": "住房容量无法容纳全部人口（得分 {score}%）。",
+        "publicFacilities": "公共设施尚未满足居民需求（得分 {score}%）。",
+        "opennessIndex": "教义与开放度指数偏低（得分 {score}%）。",
+        "economicPolicy": "依据民众偏好，经济政策失衡（得分 {score}%）。",
+        "subsidyAllocation": "用于保护民生的补贴分配不足（得分 {score}%）。",
+        "powerProductionVsDemand": "发电量 {production} MW 对比消耗量 {consumption} MW（{ratio}%，安全阈值 {threshold}%）。",
+        "fuelShortage": "发电厂燃料短缺：{materials}",
+        "foodResourceMismatch": "生产与资源标记不匹配：{items}",
+        "foodBelowSafetyThreshold": "粮食低于安全阈值 {threshold}%：{items}",
+        "constructionMaterialShortage": "建造 {building} 缺少材料 {materials}。",
+        "subsidyBudgetDeficit": "国家预算赤字（{budget}），补贴总负担过高（{subsidyCost} M/天）",
+        "legacy": "此警报详情来自旧版数据，暂未包含翻译文本。"
+      },
+      "grades": {
+        "veryPoor": "极差",
+        "poor": "较差",
+        "neutral": "中立",
+        "good": "良好",
+        "veryGood": "极佳"
+      },
+      "sectors": {
+        "pajak": {
+          "name": "税收",
+          "desc": "财政税率负担对民众与企业经营者的可承受度"
+        },
+        "harga": {
+          "name": "基础商品价格",
+          "desc": "日常所需 8 种基础食品的价格稳定性与可负担性"
+        },
+        "pangan": {
+          "name": "粮食生产",
+          "desc": "农业、畜牧业、渔业及食品加工产量的充足程度"
+        },
+        "listrik": {
+          "name": "电力生产",
+          "desc": "发电容量在峰值消耗负荷下的供电可靠性"
+        },
+        "hunian": {
+          "name": "居民住房",
+          "desc": "面向全体公民的保障房、公寓及住宅供应情况"
+        },
+        "layananPublik": {
+          "name": "公共服务与公共场所",
+          "desc": "教育、医疗、司法设施及公共娱乐场所的可及性"
+        },
+        "keterbukaan": {
+          "name": "教义与开放度",
+          "desc": "言论自由、新闻自由、宗教宽容与政府透明度"
+        },
+        "sistem_ekonomi": {
+          "name": "经济政策与体制",
+          "desc": "自由市场监管、劳工保护与投资之间的平衡"
+        },
+        "subsidi": {
+          "name": "补贴分配与政策",
+          "desc": "社会保障、粮食援助、能源费率与安全网的覆盖范围"
+        }
+      }
+    },
+    "produksiPangan": {
+      "badge": "综合国家粮食领域",
+      "title": "粮食生产能力",
+      "desc": "监测农产品产量、畜牧中心、海洋捕捞与水产养殖业，以及国家食品原料加工业。",
+      "totalCapacity": "总装机产能",
+      "unitFacility": "单位 / 设施",
+      "facilitiesActive": "运行中的设施",
+      "allSubsectors": "所有子领域（{count}）",
+      "searchPlaceholder": "搜索食品大宗商品...",
+      "activeFacilitiesCount": "{count} 座运行设施",
+      "totalProductionUnits": "共 {count} 个粮食生产设施单位",
+      "statusActive": "已启用",
+      "statusUnbuilt": "尚未建造",
+      "unit": "座",
+      "unitSuffixes": {
+        "livestock": "牧场",
+        "field": "农田",
+        "farm": "种植园",
+        "fleet": "船队",
+        "pond": "养殖塘",
+        "factory": "工厂"
+      },
+      "subcategories": {
+        "peternakan": {
+          "title": "畜牧业",
+          "desc": "全国反刍动物与家禽养殖中心"
+        },
+        "agrikultur": {
+          "title": "农业",
+          "desc": "主粮作物、旱地作物与经济作物种植园"
+        },
+        "perikanan": {
+          "title": "渔业",
+          "desc": "海洋与淡水鱼塘水产养殖中心"
+        },
+        "olahan_pangan": {
+          "title": "食品加工",
+          "desc": "将生鲜食品原料加工为即食基础食品的工厂"
+        }
+      }
+    },
+    "pembangunanSipilMiliter": {
+      "tabCivil": "民用设施",
+      "categoryTitle": "领域类别",
+      "tabMilitary": "军事与基础设施",
+      "searchPlaceholder": "搜索建设项目...",
+      "civilianCategories": "民用类别",
+      "activeFleetUnits": "现役部队单位（{count} 种单位）",
+      "militaryInfraBases": "军事基础设施与基地（{count} 座设施）",
+      "basesSuffix": "基地",
+      "underConstruction": "建造中 · {date} 完工",
+      "underConstructionDays": "· {days} 天",
+      "inProduction": "制造中 · {date} 完工",
+      "inProductionCount": "+{count} 制造中",
+      "inConstructionCount": "+{count} 建造中",
+      "infantryCapacity": "兵力 / 容量",
+      "infantryUnitLabel": "兵力 / 容量",
+      "unit": "单位",
+      "catalog": {
+        "civilCategories": {
+          "kelistrikan_infra": {
+            "title": "电力（发电厂）",
+            "description": "国家发电电网基础设施"
+          },
+          "mineral_energi": {
+            "title": "矿产与能源",
+            "description": "关键能源矿产的采矿、钻探与开采"
+          },
+          "manufaktur": {
+            "title": "制造业",
+            "description": "炼铁厂、半导体、机械与基础材料工厂"
+          },
+          "peternakan": {
+            "title": "畜牧业",
+            "description": "全国反刍动物与家禽养殖中心"
+          },
+          "agrikultur": {
+            "title": "农业",
+            "description": "粮食种植园、园艺作物与经济作物"
+          },
+          "perikanan": {
+            "title": "渔业",
+            "description": "海洋与淡水渔业养殖及捕捞中心"
+          },
+          "olahan_pangan": {
+            "title": "食品加工",
+            "description": "将生鲜食品原料加工为成品食品的工厂"
+          },
+          "infrastruktur": {
+            "title": "基础设施",
+            "description": "公共交通网络以及陆海空物流设施（8 类设施）"
+          },
+          "pendidikan": {
+            "title": "教育",
+            "description": "分级教育机构与创新研究中心（10 类设施）"
+          },
+          "kesehatan": {
+            "title": "医疗卫生",
+            "description": "医疗服务中心与健康诊断设施（3 类设施）"
+          },
+          "penegakan_hukum": {
+            "title": "执法与司法",
+            "description": "司法系统、警务与法律保护设施（5 类设施）"
+          },
+          "olahraga_hiburan": {
+            "title": "体育与娱乐",
+            "description": "体育赛场、休闲场馆与文化艺术设施（10 类设施）"
+          },
+          "komersial": {
+            "title": "商业",
+            "description": "综合零售贸易中心与酒店业（3 类设施）"
+          },
+          "perumahan": {
+            "title": "住宅",
+            "description": "居民区、高层公寓与豪华住宅"
+          }
+        },
+        "civilItems": {
+          "pembangkit_listrik_tenaga_nuklir": {
+            "label": "核电站（PLTN）",
+            "unitSuffix": "座"
+          },
+          "pembangkit_listrik_tenaga_air": {
+            "label": "水电站（PLTA）",
+            "unitSuffix": "座"
+          },
+          "pembangkit_listrik_tenaga_surya": {
+            "label": "太阳能电站（PLTS）",
+            "unitSuffix": "座"
+          },
+          "pembangkit_listrik_tenaga_uap": {
+            "label": "蒸汽/燃煤电站（PLTU）",
+            "unitSuffix": "座"
+          },
+          "pembangkit_listrik_tenaga_gas": {
+            "label": "燃气电站（PLTG）",
+            "unitSuffix": "座"
+          },
+          "pembangkit_listrik_tenaga_angin": {
+            "label": "风力电站（PLTB）",
+            "unitSuffix": "座"
+          },
+          "pembangkit_listrik_tenaga_panas_bumi": {
+            "label": "地热电站（PLTP）",
+            "unitSuffix": "座"
+          },
+          "pembangkit_listrik_tenaga_hidrogen": {
+            "label": "氢能电站",
+            "unitSuffix": "座"
+          },
+          "pembangkit_listrik_tenaga_gelombang_laut": {
+            "label": "海浪发电站",
+            "unitSuffix": "座"
+          },
+          "pembangkit_listrik_tenaga_fusi_nuklir": {
+            "label": "核聚变电站",
+            "unitSuffix": "座"
+          },
+          "emas": {
+            "label": "金矿",
+            "unitSuffix": "座"
+          },
+          "uranium": {
+            "label": "铀矿",
+            "unitSuffix": "座"
+          },
+          "batu_bara": {
+            "label": "煤矿",
+            "unitSuffix": "座"
+          },
+          "minyak_bumi": {
+            "label": "炼油厂",
+            "unitSuffix": "座"
+          },
+          "gas_alam": {
+            "label": "天然气处理厂",
+            "unitSuffix": "座"
+          },
+          "garam": {
+            "label": "盐矿",
+            "unitSuffix": "座"
+          },
+          "litium": {
+            "label": "锂矿",
+            "unitSuffix": "座"
+          },
+          "logam_tanah_jarang": {
+            "label": "稀土金属矿",
+            "unitSuffix": "座"
+          },
+          "bijih_besi": {
+            "label": "铁矿",
+            "unitSuffix": "座"
+          },
+          "pabrik_semikonduktor": {
+            "label": "半导体工厂",
+            "unitSuffix": "座"
+          },
+          "pabrik_mesin": {
+            "label": "机械制造厂",
+            "unitSuffix": "座"
+          },
+          "pabrik_besi": {
+            "label": "钢铁厂",
+            "unitSuffix": "座"
+          },
+          "semen_beton": {
+            "label": "水泥与混凝土厂",
+            "unitSuffix": "座"
+          },
+          "kayu": {
+            "label": "木材加工业",
+            "unitSuffix": "座"
+          },
+          "ayam_unggas": {
+            "label": "家禽养殖场",
+            "unitSuffix": "座"
+          },
+          "sapi_perah": {
+            "label": "奶牛养殖场",
+            "unitSuffix": "座"
+          },
+          "sapi_potong": {
+            "label": "肉牛养殖场",
+            "unitSuffix": "座"
+          },
+          "domba_kambing": {
+            "label": "绵羊与山羊养殖场",
+            "unitSuffix": "座"
+          },
+          "padi": {
+            "label": "稻田",
+            "unitSuffix": "片"
+          },
+          "gandum": {
+            "label": "麦田",
+            "unitSuffix": "片"
+          },
+          "jagung": {
+            "label": "玉米地",
+            "unitSuffix": "片"
+          },
+          "sayur": {
+            "label": "蔬菜园",
+            "unitSuffix": "片"
+          },
+          "umbi": {
+            "label": "块茎作物园",
+            "unitSuffix": "片"
+          },
+          "kedelai": {
+            "label": "大豆田",
+            "unitSuffix": "片"
+          },
+          "kelapa_sawit": {
+            "label": "油棕种植园",
+            "unitSuffix": "片"
+          },
+          "kopi": {
+            "label": "咖啡种植园",
+            "unitSuffix": "片"
+          },
+          "teh": {
+            "label": "茶园",
+            "unitSuffix": "片"
+          },
+          "kakao": {
+            "label": "可可种植园",
+            "unitSuffix": "片"
+          },
+          "tebu": {
+            "label": "甘蔗种植园",
+            "unitSuffix": "片"
+          },
+          "karet": {
+            "label": "橡胶种植园",
+            "unitSuffix": "片"
+          },
+          "ikan": {
+            "label": "海洋捕捞渔业",
+            "unitSuffix": "支"
+          },
+          "udang": {
+            "label": "养虾塘",
+            "unitSuffix": "口"
+          },
+          "mutiara": {
+            "label": "珍珠养殖场",
+            "unitSuffix": "座"
+          },
+          "beras": {
+            "label": "大米加工厂",
+            "unitSuffix": "座"
+          },
+          "gula": {
+            "label": "制糖厂",
+            "unitSuffix": "座"
+          },
+          "roti": {
+            "label": "面包烘焙厂",
+            "unitSuffix": "座"
+          },
+          "mie_instan": {
+            "label": "方便面厂",
+            "unitSuffix": "座"
+          },
+          "minyak_goreng": {
+            "label": "食用油厂",
+            "unitSuffix": "座"
+          },
+          "susu": {
+            "label": "乳制品加工厂",
+            "unitSuffix": "座"
+          },
+          "pengolahan_daging": {
+            "label": "肉类加工厂",
+            "unitSuffix": "座"
+          },
+          "air_mineral": {
+            "label": "矿泉水厂",
+            "unitSuffix": "座"
+          },
+          "jalur_sepeda": {
+            "label": "自行车道",
+            "unitSuffix": "处"
+          },
+          "jalan_raya": {
+            "label": "国道公路",
+            "unitSuffix": "条"
+          },
+          "terminal_bus": {
+            "label": "公交枢纽站",
+            "unitSuffix": "座"
+          },
+          "stasiun_kereta_api": {
+            "label": "火车站",
+            "unitSuffix": "座"
+          },
+          "kereta_bawah_tanah": {
+            "label": "地铁（MRT）",
+            "unitSuffix": "条"
+          },
+          "pelabuhan": {
+            "label": "国际海港",
+            "unitSuffix": "座"
+          },
+          "bandara": {
+            "label": "国际机场",
+            "unitSuffix": "座"
+          },
+          "helipad": {
+            "label": "战术直升机停机坪",
+            "unitSuffix": "处"
+          },
+          "prasekolah": {
+            "label": "学前班 / 幼儿园",
+            "unitSuffix": "栋"
+          },
+          "dasar": {
+            "label": "小学",
+            "unitSuffix": "栋"
+          },
+          "menengah": {
+            "label": "初中",
+            "unitSuffix": "栋"
+          },
+          "lanjutan": {
+            "label": "高中",
+            "unitSuffix": "栋"
+          },
+          "universitas": {
+            "label": "大学",
+            "unitSuffix": "所"
+          },
+          "lembaga_pendidikan": {
+            "label": "职业教育学院",
+            "unitSuffix": "栋"
+          },
+          "laboratorium": {
+            "label": "科学实验室",
+            "unitSuffix": "座"
+          },
+          "observatorium": {
+            "label": "天文台",
+            "unitSuffix": "座"
+          },
+          "pusat_penelitian": {
+            "label": "国家研究中心",
+            "unitSuffix": "座"
+          },
+          "pusat_pengembangan": {
+            "label": "研发中心",
+            "unitSuffix": "座"
+          },
+          "rumah_sakit_besar": {
+            "label": "大型综合医院（中心医院）",
+            "unitSuffix": "栋"
+          },
+          "rumah_sakit_kecil": {
+            "label": "地区医院 / 诊所",
+            "unitSuffix": "栋"
+          },
+          "pusat_diagnostik": {
+            "label": "医学诊断中心",
+            "unitSuffix": "座"
+          },
+          "pusat_bantuan_hukum": {
+            "label": "法律援助中心",
+            "unitSuffix": "所"
+          },
+          "pengadilan": {
+            "label": "法院大楼",
+            "unitSuffix": "座"
+          },
+          "kejaksaan": {
+            "label": "检察院大楼",
+            "unitSuffix": "座"
+          },
+          "pos_polisi": {
+            "label": "警务站与警察局",
+            "unitSuffix": "处"
+          },
+          "akademi_polisi": {
+            "label": "警察学院",
+            "unitSuffix": "所"
+          },
+          "kolam_renang": {
+            "label": "水上运动游泳馆",
+            "unitSuffix": "座"
+          },
+          "sirkuit_balap": {
+            "label": "国际赛车场",
+            "unitSuffix": "座"
+          },
+          "stadion": {
+            "label": "体育场",
+            "unitSuffix": "座"
+          },
+          "stadion_internasional": {
+            "label": "国际体育场",
+            "unitSuffix": "座"
+          },
+          "gym": {
+            "label": "健身中心 / 健身房",
+            "unitSuffix": "座"
+          },
+          "golf": {
+            "label": "高尔夫球场",
+            "unitSuffix": "座"
+          },
+          "esports": {
+            "label": "电竞馆",
+            "unitSuffix": "座"
+          },
+          "gokart": {
+            "label": "卡丁车赛场",
+            "unitSuffix": "座"
+          },
+          "bioskop": {
+            "label": "现代电影院",
+            "unitSuffix": "栋"
+          },
+          "teater": {
+            "label": "剧院与艺术中心",
+            "unitSuffix": "栋"
+          },
+          "mall": {
+            "label": "购物中心（商场）",
+            "unitSuffix": "座"
+          },
+          "hotel": {
+            "label": "酒店与商业度假村",
+            "unitSuffix": "座"
+          },
+          "pusat_grosir_tekstil": {
+            "label": "纺织品批发中心",
+            "unitSuffix": "座"
+          },
+          "rumah_subsidi": {
+            "label": "保障性补贴住房",
+            "unitSuffix": "套",
+            "defaultUnit": "容量 5 人/套"
+          },
+          "apartemen": {
+            "label": "高层公寓",
+            "unitSuffix": "栋",
+            "defaultUnit": "容量 6,000 人/栋"
+          },
+          "mansion": {
+            "label": "豪华宅邸区",
+            "unitSuffix": "套",
+            "defaultUnit": "容量 10 人/套"
+          }
+        },
+        "militaryUnits": {
+          "barak": {
+            "label": "步兵部队",
+            "unitLabel": "兵力 / 容量"
+          },
+          "tank_tempur_utama": {
+            "label": "主战坦克",
+            "unitLabel": "辆"
+          },
+          "apc_ifv": {
+            "label": "装甲运兵车与步兵战车",
+            "unitLabel": "辆"
+          },
+          "artileri_berat": {
+            "label": "重型火炮",
+            "unitLabel": "门"
+          },
+          "sistem_peluncur_roket": {
+            "label": "火箭炮发射系统",
+            "unitLabel": "套"
+          },
+          "pertahanan_udara_mobile": {
+            "label": "机动防空系统",
+            "unitLabel": "套"
+          },
+          "kendaraan_taktis": {
+            "label": "战术车辆",
+            "unitLabel": "辆"
+          },
+          "kapal_induk": {
+            "label": "航空母舰",
+            "unitLabel": "艘"
+          },
+          "kapal_induk_nuklir": {
+            "label": "核动力航空母舰",
+            "unitLabel": "艘"
+          },
+          "kapal_destroyer": {
+            "label": "驱逐舰",
+            "unitLabel": "艘"
+          },
+          "kapal_korvet": {
+            "label": "护卫舰",
+            "unitLabel": "艘"
+          },
+          "kapal_selam_nuklir": {
+            "label": "核潜艇",
+            "unitLabel": "艘"
+          },
+          "kapal_selam_regular": {
+            "label": "常规潜艇",
+            "unitLabel": "艘"
+          },
+          "kapal_ranjau": {
+            "label": "扫雷舰",
+            "unitLabel": "艘"
+          },
+          "kapal_logistik": {
+            "label": "后勤补给舰",
+            "unitLabel": "艘"
+          },
+          "jet_tempur_siluman": {
+            "label": "隐形战斗机",
+            "unitLabel": "架"
+          },
+          "jet_tempur_interceptor": {
+            "label": "截击战斗机",
+            "unitLabel": "架"
+          },
+          "pesawat_pengebom": {
+            "label": "轰炸机",
+            "unitLabel": "架"
+          },
+          "helikopter_serang": {
+            "label": "武装直升机",
+            "unitLabel": "架"
+          },
+          "pesawat_pengintai": {
+            "label": "侦察机",
+            "unitLabel": "架"
+          },
+          "drone_intai_uav": {
+            "label": "侦察无人机",
+            "unitLabel": "架"
+          },
+          "drone_kamikaze": {
+            "label": "自杀式无人机",
+            "unitLabel": "架"
+          },
+          "pesawat_angkut": {
+            "label": "运输机",
+            "unitLabel": "架"
+          }
+        },
+        "militaryInfrastructures": {
+          "barak": {
+            "label": "军营",
+            "supportedUnitsLabel": "步兵部队"
+          },
+          "gudang_senjata": {
+            "label": "武器库",
+            "supportedUnitsLabel": "武器装备单位"
+          },
+          "hangar_tank": {
+            "label": "坦克机库",
+            "supportedUnitsLabel": "装甲战车单位"
+          },
+          "pangkalan_udara": {
+            "label": "空军基地",
+            "supportedUnitsLabel": "空军战机单位"
+          },
+          "pangkalan_laut": {
+            "label": "海军基地",
+            "supportedUnitsLabel": "海军舰艇单位"
+          }
+        }
+      }
+    }
+  }
+}

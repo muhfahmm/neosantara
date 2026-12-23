@@ -1,0 +1,34 @@
+{
+  "title": "Paramètres",
+  "backToPausedMenu": "Retour au menu pause",
+  "audio": {
+    "musicVolume": "Volume de la Musique ({value}%)",
+    "sfxVolume": "Effets Sonores ({value}%)"
+  },
+  "display": {
+    "resolution": "Résolution d'Écran"
+  },
+  "theme": {
+    "title": "Thème d'Affichage",
+    "dark": "Sombre",
+    "light": "Clair",
+    "storageError": "Les préférences de thème ne peuvent pas être lues ou enregistrées sur cet appareil."
+  },
+  "map": {
+    "title": "Affichage des Frontières & Villes",
+    "subtitle": "AFFICHAGE DE LA CARTE",
+    "bordersOnly": "Frontières Nationales Uniquement",
+    "all": "Tous les Détails",
+    "showProvinceBorders": "Frontières Provinciales",
+    "showMajorCities": "Grandes Villes",
+    "showCapitals": "Capitales"
+  },
+  "language": {
+    "title": "Paramètres de Langue",
+    "subtitle": "SÉLECTEUR DE LANGUE",
+    "selectDesc": "Choisissez la langue d'affichage de l'interface et des textes du jeu.",
+    "current": "Langue Active",
+    "saved": "Choix de la langue enregistré"
+  },
+  "themeStorageError": "Les préférences de thème ne peuvent pas être lues ou enregistrées sur cet appareil."
+}

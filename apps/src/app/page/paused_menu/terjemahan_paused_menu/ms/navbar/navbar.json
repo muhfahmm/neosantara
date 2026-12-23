@@ -1,0 +1,101 @@
+{
+  "menu": "Menu",
+  "profile": "Profil",
+  "statusBar": {
+    "gems": "GEMS",
+    "kesejahteraan": "KESEJAHTERAAN",
+    "peringkat": "KEDUDUKAN",
+    "kepuasan": "KEPUASAN",
+    "kasNegara": "PERBENDAHARAAN",
+    "populasi": "POPULASI",
+    "fpsMonitor": "PEMANTAU FPS"
+  },
+  "fpsDetails": {
+    "title": "Butiran Prestasi Peta",
+    "copyLog": "Salin Log",
+    "renderTime": "Masa Render",
+    "longTasks": "Tugas Panjang JavaScript",
+    "cityLabels": "Label Bandar",
+    "filledPolygons": "Poligon Diisi",
+    "zoomScale": "Skala Zum",
+    "canvas": "Kanvas (Lebar × Tinggi @ DPR)",
+    "cameraEvents": "Peristiwa Kamera",
+    "perSecond": "sesaat"
+  },
+  "tooltips": {
+    "gems": "Klik untuk membuka Kedai Gems",
+    "gemsTitle": "Baki Gems Pemain",
+    "gemsDesc": "Klik untuk membeli Gems di Kedai Permata.",
+    "kesejahteraan": "Klik untuk melihat butiran kesejahteraan",
+    "peringkat": "Klik untuk melihat butiran kedudukan",
+    "kepuasan": "Klik untuk melihat butiran kepuasan",
+    "kasNegara": "Klik untuk membuka Kedai Perbendaharaan Negara (NEO)",
+    "kasNegaraTitle": "Belanjawan Perbendaharaan Negara",
+    "kasNegaraDesc": "Klik untuk menambah perbendaharaan negara di Kedai NEO.",
+    "populasi": "Klik untuk melihat butiran populasi",
+    "populationTitle": "Butiran Demografi",
+    "births": "Kelahiran",
+    "deaths": "Kematian",
+    "netGrowth": "Pertumbuhan Bersih",
+    "fps": "Buka butiran pemantau FPS"
+  },
+  "actions": {
+    "quickSave": "Simpan Pantas",
+    "restart": "Mula Semula",
+    "openMenu": "Buka Menu Jeda",
+    "zoom": "Zum"
+  },
+  "navigation": {
+    "gameMenu": "Menu Permainan",
+    "mainMenu": "Navigasi menu utama",
+    "subMenu": "Navigasi submenu",
+    "mainMap": "Simulasi Utama",
+    "globalMap": "Peta Global",
+    "top": {
+      "groupLabel": "Navigasi paparan peta",
+      "map": "Peta Taktikal",
+      "diplomacy": "Hubungan Diplomatik",
+      "focusHome": "Fokus & Zum ke Negara Sendiri"
+    },
+    "main": {
+      "kepuasan": "Kepuasan",
+      "populasi": "Populasi",
+      "produksiKonsumsi": "Pengeluaran & Penggunaan",
+      "ekonomi": "Ekonomi",
+      "pembangunan": "Pembangunan",
+      "pertahanan": "Pertahanan",
+      "geopolitik": "Geopolitik",
+      "sosialBudaya": "Sosial & Budaya",
+      "kementerian": "Kementerian"
+    },
+    "sub": {
+      "kepuasanStatistics": "Statistik Kepuasan",
+      "increaseSatisfaction": "Tingkatkan Kepuasan",
+      "populationSummary": "Ringkasan Populasi",
+      "trade": "Perdagangan",
+      "tax": "Cukai",
+      "loans": "Pinjaman",
+      "income": "Pendapatan",
+      "purchasingPower": "Kuasa Beli",
+      "economicSystem": "Sistem Ekonomi",
+      "production": "Pengeluaran",
+      "publicFacilities": "Kemudahan Awam",
+      "housing": "Kediaman & Perumahan",
+      "nationalGrid": "Grid Nasional",
+      "foodIndustry": "Industri Makanan",
+      "attackCountry": "Serang Negara",
+      "intelligence": "Perisikan",
+      "capturedTerritory": "Wilayah yang Ditawan",
+      "fleet": "Armada",
+      "icbm": "Peluru Berpandu Balistik Antara Benua",
+      "un": "PBB",
+      "embassy": "Kedutaan Besar",
+      "internationalOrganizations": "Organisasi Antarabangsa",
+      "relationLevel": "Tahap Hubungan",
+      "religion": "Agama & Kepercayaan",
+      "nationalIdeology": "Ideologi Negara",
+      "opennessDoctrine": "Doktrin & Keterbukaan",
+      "ministry": "Kementerian"
+    }
+  }
+}

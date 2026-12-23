@@ -1,0 +1,15 @@
+{
+    "source":  "Origem",
+    "ongoingCount":  "{count} atividades em andamento",
+    "subtitle":  "ATIVIDADES DIPLOMÁTICAS \u0026 DE DEFESA",
+    "activeSince":  "Em andamento desde",
+    "eta":  "Previsão de Chegada",
+    "target":  "Destino",
+    "intercept":  "Interceptar / Cancelar",
+    "title":  "Rastreamento de Atividades",
+    "empty":  "Não há atividades em andamento.",
+    "actions": {
+        "open": "Abrir rastreamento de atividades",
+        "close": "Fechar rastreamento de atividades"
+    }
+}

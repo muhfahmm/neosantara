@@ -1,0 +1,18 @@
+{
+  "subtitle": "Chi tiết Quốc gia của Bạn",
+  "badge": "QUỐC GIA CỦA BẠN",
+  "capital": "Thủ đô",
+  "population": "Dân số",
+  "treasury": "Ngân khố Quốc gia",
+  "ideology": "Ý thức hệ",
+  "religion": "Tôn giáo Chính",
+  "dailyGdp": "GDP Hằng ngày",
+  "faithVictory": "Chiến thắng Tôn giáo",
+  "ideologyVictory": "Chiến thắng Ý thức hệ",
+  "militaryPower": "Tổng Sức mạnh Quân sự",
+  "land": "Lục quân",
+  "sea": "Hải quân",
+  "air": "Không quân",
+  "footer": "Đây là quốc gia mà bạn đang lãnh đạo",
+  "loadError": "Không thể tải dữ liệu quốc gia: {error}"
+}

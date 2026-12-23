@@ -1,0 +1,240 @@
+{
+  "title": "ร้านค้าในเกม",
+  "coins": "ไอเทม NEO (เหรียญ)",
+  "gems": "ไอเทม GEMS (เพชร)",
+  "premium": "หมวดหมู่เพิ่มเติม",
+  "buy": "ซื้อ",
+  "insufficientFunds": "ยอดคงเหลือไม่เพียงพอ",
+  "discounts": "โปรโมชั่นเวลาจำกัด",
+  "inDevelopment": "อยู่ระหว่างการพัฒนา",
+  "neoBalance": "คลังหลวง",
+  "gemBalance": "สกุลเงินพรีเมียม",
+  "gemUnit": "เพชร",
+  "badges": {
+    "popular": "ยอดนิยม",
+    "bestValue": "คุ้มที่สุด"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "ทุนยุทธวิธี",
+    "coin_pkg_2": "เงินอุดหนุนโครงการ",
+    "coin_pkg_3": "งบประมาณพัฒนา",
+    "coin_pkg_4": "เงินสำรองแห่งชาติ",
+    "coin_pkg_5": "พันธบัตรรัฐบาล",
+    "coin_pkg_6": "ธนาคารกลางฉุกเฉิน"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "ถุงเพชร",
+    "gem_pkg_2": "กองเพชร",
+    "gem_pkg_3": "กล่องเพชร",
+    "gem_pkg_4": "หีบสมบัติเพชร",
+    "gem_pkg_5": "คลังเพชร",
+    "gem_pkg_6": "ตู้นิรภัยแห่งชาติ"
+  },
+  "premiumItems": {
+    "title": "ไอเทมพรีเมียม",
+    "description": "เข้าถึงแพ็กเกจพิเศษและฟีเจอร์เฉพาะตัว"
+  },
+  "discountItems": {
+    "title": "ไอเทมลดราคา",
+    "description": "ข้อเสนอเวลาจำกัดและราคาพิเศษ"
+  },
+  "adItems": {
+    "title": "โฆษณารับรางวัล",
+    "description": "รับชมโฆษณาเพื่อรับโบนัส NEO หรือเพชรฟรี"
+  },
+  "ui": {
+    "accountWallet": "กระเป๋าเงินบัญชี",
+    "stateTreasury": "คลังหลวง",
+    "buyNow": "ซื้อเลย",
+    "oneTimePayment": "ชำระครั้งเดียว",
+    "alreadyOwned": "เป็นเจ้าของแล้ว",
+    "activeBadge": "เปิดใช้งาน",
+    "pbbSectionTitle": "เอกสิทธิ์สหประชาชาติและการทูต",
+    "eventRemovalSectionTitle": "การลบเหตุการณ์สุ่ม",
+    "otherSectionTitle": "ฟีเจอร์อื่น ๆ",
+    "packagesCount": "{count} แพ็กเกจ",
+    "flashSaleActive": "แฟลชเซลประจำวันเปิดใช้งานอยู่",
+    "autoDiscountSchedule": "ตารางส่วนลดอัตโนมัติ (WIB)"
+  },
+  "promos": {
+    "matchingDate": "โปรวันที่เลขเบิ้ล {day}.{month}",
+    "megaSale": "เมกะเซลวันที่เลขเบิ้ล {day}.{month}",
+    "payday": "โปรวันเงินเดือนออกประจำเดือน",
+    "nextMatchingDate": "วันที่เลขเบิ้ล {month}.{month} (ลด {percent}%)",
+    "discount": "ลด {percent}%",
+    "activeLine": "{label} กำลังจัดขึ้นอยู่!",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "โปรโมชั่นถัดไป: {label}",
+    "extra": "เพิ่มเติม {badge}",
+    "flashSale": "แฟลชเซล"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "คัดลอกไปยังคลิปบอร์ดไม่สำเร็จ",
+      "checkoutFailed": "สร้างรายการชำระเงินไม่สำเร็จ",
+      "loginRequired": "โปรดเข้าสู่ระบบ Google ก่อนทำการเติมเงิน"
+    },
+    "playStoreMessage": "การซื้อในแอปบน Google Play จะใช้ระบบการเรียกเก็บเงินของ Google Play Billing",
+    "backToShop": "กลับไปที่ร้านค้า",
+    "confirmTopUp": "ยืนยันการเติมเงิน",
+    "successTitle": "ชำระเงินสำเร็จ!",
+    "expiredTitle": "การชำระเงินหมดอายุ",
+    "failedTitle": "การชำระเงินล้มเหลว / ถูกยกเลิก",
+    "successMessage": "ยอด {amount} {unit} ถูกเพิ่มเข้าสู่กระเป๋าเงินบัญชีของคุณแล้ว",
+    "failedMessage": "การทำรายการไม่เสร็จสมบูรณ์ คุณสามารถสร้างคำสั่งชำระเงินใหม่ได้ทุกเมื่อ",
+    "createNewOrder": "สร้างคำสั่งซื้อใหม่",
+    "back": "ย้อนกลับ",
+    "timeRemaining": "เวลาที่เหลือ {countdown}",
+    "scanQris": "สแกนรหัส QRIS",
+    "qrisAlt": "รหัส QRIS สำหรับชำระเงิน",
+    "qrPreviewUnavailable": "ยังไม่ได้โหลดตัวอย่าง QR กรุณากดปุ่มเปิด QR ด้านล่าง",
+    "copied": "คัดลอกแล้ว",
+    "copyQr": "คัดลอก QR",
+    "openOrSaveQr": "เปิด / บันทึก QR",
+    "virtualAccount": "บัญชีเสมือน {bank}",
+    "copy": "คัดลอก",
+    "transferInstructions": "โอนเงินให้ตรงจำนวน {amount} ผ่านโมบายแบงกิ้ง หรือตู้ ATM ของธนาคาร {bank}",
+    "ewalletQrAlt": "รหัส QR กระเป๋าเงินดิจิทัล",
+    "openPaymentApp": "เปิดแอป {app}",
+    "totalUnits": "รวม {amount} {unit}",
+    "totalPayment": "ยอดชำระทั้งหมด",
+    "orderId": "รหัสคำสั่งซื้อ",
+    "copyOrderId": "คัดลอกรหัสคำสั่งซื้อ",
+    "paymentInstructionsTitle": "วิธีการชำระเงิน:",
+    "paymentInstructionSteps": {
+      "amount": "ดำเนินการชำระเงินตามยอดที่แสดงด้านบนให้ครบถ้วน",
+      "confirmation": "ยอดเงินจะเข้าอัตโนมัติหลังจาก Midtrans ยืนยันการชำระเงิน",
+      "checkStatus": "กด {action} หากคุณชำระเงินเรียบร้อยแล้ว"
+    },
+    "checkPaymentStatus": "ตรวจสอบสถานะการชำระเงิน",
+    "checkingStatus": "กำลังตรวจสอบสถานะ...",
+    "statusAutoRefresh": "สถานะจะรีเฟรชอัตโนมัติทุก {seconds} วินาที",
+    "chooseAnotherPackage": "เลือกแพ็กเกจอื่น",
+    "step": "ขั้นตอน {current} / {total}",
+    "bonusAmount": "+{amount} โบนัส",
+    "total": "รวมทั้งหมด",
+    "choosePaymentMethod": "เลือกวิธีการชำระเงิน",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "รองรับอีวอลเล็ตและโมบายแบงกิ้งทั้งหมด"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "ชำระผ่านแอป GoPay"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "ชำระผ่าน ShopeePay"
+      },
+      "bankTransfer": {
+        "label": "บัญชีเสมือน",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "เลือกธนาคารบัญชีเสมือน",
+    "processingPayment": "กำลังดำเนินการชำระเงิน...",
+    "payNow": "ชำระเงินตอนนี้ • {amount}",
+    "secureProcessing": "ดำเนินการอย่างปลอดภัยผ่าน Midtrans Core API"
+  },
+  "walletClaim": {
+    "invalidAmount": "โปรดกรอกจำนวน NEO ที่ถูกต้อง",
+    "exceedsBalance": "จำนวนเกินยอด NEO คงเหลือในกระเป๋าเงินบัญชี",
+    "success": "ถอน {amount} NEO เข้าสู่คลังหลวงสำเร็จแล้ว อย่าลืมบันทึกเกมของคุณ",
+    "failed": "ถอน NEO ไม่สำเร็จ",
+    "cancel": "ยกเลิก",
+    "open": "ถอนเข้าคลังหลวง",
+    "warning": "คำเตือน: NEO ที่ถอนออกมาจะเข้าสู่คลังหลวงของเซสชันนี้ และจะสูญหายหากคุณเริ่มเกมใหม่โดยไม่บันทึกเซสชัน",
+    "amountPlaceholder": "จำนวน NEO",
+    "all": "ทั้งหมด",
+    "processing": "กำลังถอน...",
+    "confirm": "ยืนยันการถอน"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "นั่งเก้าอี้ถาวรคณะมนตรีความมั่นคง UN",
+      "subtitle": "สิทธิ์ยับยั้ง (Veto) และที่นั่งถาวร",
+      "description": "ทำให้ประเทศของคุณเป็นสมาชิกถาวรของคณะมนตรีความมั่นคงแห่งสหประชาชาติทันที พร้อมสิทธิ์ยับยั้งมติเชิงยุทธศาสตร์",
+      "badge": "เอกสิทธิ์พิเศษ"
+    },
+    "un_vote_boost_50": {
+      "title": "เพิ่มคะแนนเสียงใน UN +50%",
+      "subtitle": "อิทธิพลในสมัชชาใหญ่",
+      "description": "เพิ่มน้ำหนักคะแนนเสียงรวมของประเทศคุณในสมัชชาใหญ่แห่งสหประชาชาติขึ้น +50% อย่างถาวร",
+      "badge": "ยอดนิยม"
+    },
+    "disable_event_disaster": {
+      "title": "ลบเหตุการณ์ภัยพิบัติทางธรรมชาติ",
+      "subtitle": "การป้องกันทางภูมิศาสตร์สมบูรณ์แบบ",
+      "description": "ลบการเกิดเหตุการณ์สุ่มภัยพิบัติทางธรรมชาติทั้งหมด (แผ่นดินไหว น้ำท่วม พายุ ภูเขาไฟระเบิด) ออกจากประเทศของคุณ",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "ลบเหตุการณ์โรคระบาดใหญ่และโรคระบาดท้องถิ่น",
+      "subtitle": "ภูมิคุ้มกันสาธารณสุขแห่งชาติ",
+      "description": "ปิดการทำงานตัวกระตุ้นเหตุการณ์การระบาดในท้องถิ่นและโรคระบาดใหญ่ระดับโลกที่มีผลต่อประชากรของคุณโดยสมบูรณ์",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "ลบเหตุการณ์กบฏ",
+      "subtitle": "เสถียรภาพภายในประเทศสูงสุด",
+      "description": "ขจัดความเสี่ยงของเหตุการณ์การแบ่งแยกดินแดนและการก่อกบฏติดอาวุธทั่วทั้งประเทศของคุณ",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "ปลดล็อกปุ่มความเร็ว 3x",
+      "subtitle": "เร่งความเร็วการจำลองสูงสุด",
+      "description": "ปลดล็อกตัวเลือกความเร็วการจำลอง 3x ในตัวควบคุมเวลาปฏิทิน เพื่อให้การก่อสร้างและการทูตดำเนินไปเร็วขึ้นมาก",
+      "badge": "แนะนำ"
+    },
+    "fast_construction_50": {
+      "title": "เร่งการก่อสร้างทั้งหมด",
+      "subtitle": "สิ่งปลูกสร้าง การผลิต และการทหาร เร็วขึ้น 2 เท่า",
+      "description": "เร่งระยะเวลาก่อสร้างอาคารสาธารณะ สิ่งอำนวยความสะดวกการผลิต รวมถึงโครงสร้างพื้นฐานและหน่วยทหารทั้งหมดให้เร็วขึ้น 2 เท่า (ลดระยะเวลา -50%)",
+      "badge": "ยอดฮิต"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "ข้อเสนอพิเศษเวลาจำกัด",
+      "confirmTitle": "ยืนยันข้อเสนอพิเศษ",
+      "gemsBadge": "ข้อเสนอพิเศษสำหรับเพชร",
+      "neoBadge": "ข้อเสนอพิเศษสำหรับเหรียญ NEO",
+      "description": "ข้อเสนอสุดพิเศษนี้จะปรากฏขึ้นเป็นครั้งคราวเมื่อคุณเล่นเซสชันเกมต่อ",
+      "later": "ไว้ทีหลัง",
+      "accept": "รับข้อเสนอ"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "ข้อเสนอพิเศษ 10,000 เพชร", "subtitle": "แพ็กเกจด่วนพิเศษเมื่อโหลดเกม", "saveBadge": "ประหยัด 33%"},
+    "offer_gem_15k": {"title": "ข้อเสนอพิเศษ 15,000 เพชร", "subtitle": "แพ็กเกจกลยุทธ์พิเศษเมื่อโหลดเกม", "saveBadge": "ประหยัด 35%"},
+    "offer_gem_20k": {"title": "ข้อเสนอพิเศษ 20,000 เพชร", "subtitle": "แพ็กเกจระดับพรีเมียมพิเศษเมื่อโหลดเกม", "saveBadge": "ประหยัด 37%"},
+    "offer_neo_50m": {"title": "ข้อเสนอพิเศษ 50 ล้าน NEO", "subtitle": "เงินอัดฉีดฉุกเฉินเข้าคลังหลวง", "saveBadge": "ประหยัด 38%"},
+    "offer_neo_75m": {"title": "ข้อเสนอพิเศษ 75 ล้าน NEO", "subtitle": "การขยายเศรษฐกิจและโครงสร้างพื้นฐานครั้งใหญ่", "saveBadge": "ประหยัด 39%"},
+    "offer_neo_100m": {"title": "ข้อเสนอพิเศษ 100 ล้าน NEO", "subtitle": "ทุนสำรองระหว่างประเทศระดับมหาอำนาจ", "saveBadge": "ประหยัด 42%"}
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "แฟลชเซล 250,000 NEO",
+      "subtitle": "แพ็กเกจประหยัดคลังหลวง",
+      "saveBadge": "ประหยัด 46%"
+    },
+    "discount_neo_mega": {
+      "title": "แฟลชเซล 1,500,000 NEO",
+      "subtitle": "แพ็กเกจขยายเศรษฐกิจอย่างรวดเร็ว",
+      "saveBadge": "ประหยัด 50%"
+    },
+    "discount_gem_starter": {
+      "title": "แฟลชเซล 500 เพชร",
+      "subtitle": "แพ็กเกจเพชรยอดนิยมลดราคา",
+      "saveBadge": "ประหยัด 48%"
+    },
+    "discount_gem_mega": {
+      "title": "แฟลชเซล 3,000 เพชร",
+      "subtitle": "แพ็กเกจเพชรระดับพรีเมียมลดครึ่งราคา",
+      "saveBadge": "ประหยัด 50%"
+    },
+    "bannerDefault": "แฟลชเซลประจำวันเปิดอยู่ — ส่วนลดพิเศษเวลาจำกัด",
+    "scheduleLine": "ตารางส่วนลดอัตโนมัติ (WIB): วันที่เลขเบิ้ล 1.1 – 10.10 (20%) • เมกะเซล 11.11 & 12.12 (30%) • โปรวันเงินเดือนออก วันที่ 25–28 (10%)"
+  }
+}

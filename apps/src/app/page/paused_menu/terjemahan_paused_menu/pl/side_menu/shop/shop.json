@@ -1,0 +1,240 @@
+{
+  "title": "Sklep w grze",
+  "coins": "Pakiety NEO (Monety)",
+  "gems": "Pakiety KLEJNOTÓW",
+  "premium": "Dodatkowe kategorie",
+  "buy": "Kup",
+  "insufficientFunds": "Niewystarczające saldo",
+  "discounts": "Ograniczone promocje",
+  "inDevelopment": "W trakcie tworzenia",
+  "neoBalance": "Skarb Państwa",
+  "gemBalance": "Waluta premium",
+  "gemUnit": "Klejnoty",
+  "badges": {
+    "popular": "Popularne",
+    "bestValue": "Najlepsza oferta"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "Fundusz taktyczny",
+    "coin_pkg_2": "Subsydium projektowe",
+    "coin_pkg_3": "Budżet rozwojowy",
+    "coin_pkg_4": "Krajowa rezerwa budżetowa",
+    "coin_pkg_5": "Obligacje skarbowe",
+    "coin_pkg_6": "Rezerwa kryzysowa Banku Centralnego"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "Sakiewka Klejnotów",
+    "gem_pkg_2": "Stos Klejnotów",
+    "gem_pkg_3": "Szkatułka Klejnotów",
+    "gem_pkg_4": "Skrzynia Skarbów Klejnotów",
+    "gem_pkg_5": "Skład Klejnotów",
+    "gem_pkg_6": "Skarbiec Narodowy"
+  },
+  "premiumItems": {
+    "title": "Przedmioty premium",
+    "description": "Dostęp do ekskluzywnych pakietów i funkcji specjalnych"
+  },
+  "discountItems": {
+    "title": "Przedmioty ze zniżką",
+    "description": "Oferty limitowane i ceny specjalne"
+  },
+  "adItems": {
+    "title": "Reklamy z nagrodami",
+    "description": "Obejrzyj reklamę, aby otrzymać darmowe NEO lub Klejnoty"
+  },
+  "ui": {
+    "accountWallet": "Portfel konta",
+    "stateTreasury": "Skarb Państwa",
+    "buyNow": "Kup teraz",
+    "oneTimePayment": "Płatność jednorazowa",
+    "alreadyOwned": "Już posiadane",
+    "activeBadge": "AKTYWNE",
+    "pbbSectionTitle": "Przywileje w ONZ i dyplomacji",
+    "eventRemovalSectionTitle": "Wyłączenie losowych wydarzeń",
+    "otherSectionTitle": "Inne funkcje",
+    "packagesCount": "{count} pakietów",
+    "flashSaleActive": "Codzienna błyskawiczna wyprzedaż aktywna",
+    "autoDiscountSchedule": "Harmonogram automatycznych zniżek (WIB)"
+  },
+  "promos": {
+    "matchingDate": "Promocja podwójnej daty {day}.{month}",
+    "megaSale": "Mega wyprzedaż podwójnej daty {day}.{month}",
+    "payday": "Miesięczna promocja wypłatowa",
+    "nextMatchingDate": "Podwójna data {month}.{month} (Zniżka {percent}%)",
+    "discount": "ZNIŻKA {percent}%",
+    "activeLine": "{label} już trwa!",
+    "activeLineWithBadge": "{label} ({badge})",
+    "nextLine": "Następna promocja: {label}",
+    "extra": "DODATKOWE {badge}",
+    "flashSale": "BŁYSKAWICZNA WYPRZEDAŻ"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "Nie udało się skopiować do schowka.",
+      "checkoutFailed": "Nie udało się utworzyć transakcji płatności.",
+      "loginRequired": "Zaloguj się najpierw na konto Google, aby doładować saldo."
+    },
+    "playStoreMessage": "Zakupy w aplikacji Google Play są realizowane przez Rozliczenia Google Play.",
+    "backToShop": "Powrót do sklepu",
+    "confirmTopUp": "POTWIERDŹ DOŁADOWANIE",
+    "successTitle": "Płatność zakończona sukcesem!",
+    "expiredTitle": "Płatność wygasła",
+    "failedTitle": "Płatność nieudana / anulowana",
+    "successMessage": "Saldo {amount} {unit} zostało dodane do portfela Twojego konta.",
+    "failedMessage": "Transakcja nie została sfinalizowana. Możesz utworzyć nowe zamówienie płatności w dowolnym momencie.",
+    "createNewOrder": "Utwórz nowe zamówienie",
+    "back": "Wstecz",
+    "timeRemaining": "Pozostały czas: {countdown}",
+    "scanQris": "Zeskanuj kod QRIS",
+    "qrisAlt": "Kod QRIS płatności",
+    "qrPreviewUnavailable": "Podgląd kodu QR nie został jeszcze wczytany. Kliknij przycisk Otwórz QR poniżej.",
+    "copied": "Skopiowano",
+    "copyQr": "Kopiuj QR",
+    "openOrSaveQr": "Otwórz / Zapisz QR",
+    "virtualAccount": "Konto wirtualne {bank}",
+    "copy": "Kopiuj",
+    "transferInstructions": "Przelej dokładnie kwotę {amount} przez bankowość mobilną lub bankomat {bank}.",
+    "ewalletQrAlt": "Kod QR portfela cyfrowego",
+    "openPaymentApp": "Otwórz aplikację {app}",
+    "totalUnits": "Łącznie {amount} {unit}",
+    "totalPayment": "Suma do zapłaty",
+    "orderId": "ID zamówienia",
+    "copyOrderId": "Kopiuj ID zamówienia",
+    "paymentInstructionsTitle": "Sposób płatności:",
+    "paymentInstructionSteps": {
+      "amount": "Dokończ płatność na dokładną kwotę podaną powyżej.",
+      "confirmation": "Saldo zostanie zaksięgowane automatycznie po potwierdzeniu przez Midtrans.",
+      "checkStatus": "Kliknij {action}, jeśli płatność została już dokonana."
+    },
+    "checkPaymentStatus": "Sprawdź status płatności",
+    "checkingStatus": "Sprawdzanie statusu...",
+    "statusAutoRefresh": "Status odświeża się automatycznie co {seconds} s",
+    "chooseAnotherPackage": "Wybierz inny pakiet",
+    "step": "Krok {current} / {total}",
+    "bonusAmount": "+{amount} bonusu",
+    "total": "Łącznie",
+    "choosePaymentMethod": "Wybierz metodę płatności",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "Wszystkie e-portfele i bankowość mobilna"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "Zapłać przez aplikację GoPay"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "Zapłać przez ShopeePay"
+      },
+      "bankTransfer": {
+        "label": "Konto wirtualne",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "Wybierz bank konta wirtualnego",
+    "processingPayment": "Przetwarzanie płatności...",
+    "payNow": "Zapłać teraz • {amount}",
+    "secureProcessing": "Bezpieczne przetwarzanie przez Midtrans Core API"
+  },
+  "walletClaim": {
+    "invalidAmount": "Wprowadź prawidłową kwotę NEO.",
+    "exceedsBalance": "Kwota przekracza saldo NEO w Portfelu konta.",
+    "success": "Pomyślnie przelano {amount} NEO do Skarbu Państwa. Nie zapomnij zapisać sesji gry.",
+    "failed": "Nie udało się przelać środków NEO.",
+    "cancel": "Anuluj",
+    "open": "Przelej do Skarbu Państwa",
+    "warning": "Uwaga: przelane środki NEO trafią do Skarbu Państwa w tej sesji i przepadną, jeśli rozpoczniesz Nową grę bez zapisania sesji.",
+    "amountPlaceholder": "Kwota NEO",
+    "all": "Wszystko",
+    "processing": "Przelewanie...",
+    "confirm": "Potwierdź przelew"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "Stałe miejsce w Radzie Bezpieczeństwa ONZ",
+      "subtitle": "Prawo weta i stałe miejsce",
+      "description": "Natychmiastowo czyni Twoje państwo stałym członkiem Rady Bezpieczeństwa ONZ wraz z prawem weta wobec strategicznych rezolucji.",
+      "badge": "EKSKLUZYWNE"
+    },
+    "un_vote_boost_50": {
+      "title": "+50% dodatkowych głosów w ONZ",
+      "subtitle": "Wpływ w Zgromadzeniu Ogólnym",
+      "description": "Na stałe zwiększa całkowitą wagę głosów Twojego państwa w Zgromadzeniu Ogólnym ONZ o +50%.",
+      "badge": "POPULARNE"
+    },
+    "disable_event_disaster": {
+      "title": "Wyłącz zdarzenia klęsk żywiołowych",
+      "subtitle": "Całkowita ochrona geograficzna",
+      "description": "Całkowicie wyłącza losowe zdarzenia klęsk żywiołowych (trzęsienia ziemi, powodzie, burze, erupcje wulkanów) w Twoim państwie.",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "Wyłącz zdarzenia pandemii i epidemii",
+      "subtitle": "Narodowa odporność zdrowotna",
+      "description": "Całkowicie wyłącza wyzwalanie lokalnych epidemii oraz globalnych pandemii zagrażających Twojej populacji.",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "Wyłącz zdarzenia buntów",
+      "subtitle": "Absolutna stabilność wewnętrzna",
+      "description": "Usuwa ryzyko wystąpienia separatyzmu i zbrojnych buntów na całym terytorium Twojego państwa.",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "Odblokuj przycisk prędkości 3x",
+      "subtitle": "Maksymalne przyspieszenie symulacji",
+      "description": "Odblokowuje opcję prędkości symulacji 3x w kontrolkach kalendarza, aby znacznie przyspieszyć postęp budowy i dyplomacji.",
+      "badge": "POLECANE"
+    },
+    "fast_construction_50": {
+      "title": "Całkowite przyspieszenie budowy",
+      "subtitle": "Budynki, produkcja i wojsko 2x szybciej",
+      "description": "Dwukrotnie przyspiesza czas budowy wszystkich budynków publicznych, zakładów produkcyjnych oraz infrastruktury i jednostek wojskowych (-50% czasu trwania).",
+      "badge": "ULUBIONE"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "SPECJALNA OFERTA LIMITOWANA",
+      "confirmTitle": "POTWIERDŹ OFERTĘ SPECJALNĄ",
+      "gemsBadge": "Oferta specjalna Klejnotów",
+      "neoBadge": "Oferta specjalna monet NEO",
+      "description": "Ta ekskluzywna oferta pojawia się tylko okazjonalnie po wznowieniu sesji gry.",
+      "later": "Może później",
+      "accept": "Skorzystaj z oferty"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "Oferta specjalna 10 000 Klejnotów", "subtitle": "Ekskluzywny pakiet błyskawiczny przy wczytaniu gry", "saveBadge": "OSZCZĘDŹ 33%"},
+    "offer_gem_15k": {"title": "Oferta specjalna 15 000 Klejnotów", "subtitle": "Ekskluzywny pakiet strategiczny przy wczytaniu gry", "saveBadge": "OSZCZĘDŹ 35%"},
+    "offer_gem_20k": {"title": "Oferta specjalna 20 000 Klejnotów", "subtitle": "Ekskluzywny pakiet królewski przy wczytaniu gry", "saveBadge": "OSZCZĘDŹ 37%"},
+    "offer_neo_50m": {"title": "Oferta specjalna 50 mln NEO", "subtitle": "Awaryjny zastrzyk środków dla Skarbu Państwa", "saveBadge": "OSZCZĘDŹ 38%"},
+    "offer_neo_75m": {"title": "Oferta specjalna 75 mln NEO", "subtitle": "Wielka ekspansja gospodarki i infrastruktury", "saveBadge": "OSZCZĘDŹ 39%"},
+    "offer_neo_100m": {"title": "Oferta specjalna 100 mln NEO", "subtitle": "Rezerwa dewizowa supermocarstwa narodowego", "saveBadge": "OSZCZĘDŹ 42%"}
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "Błyskawiczna wyprzedaż 250 000 NEO",
+      "subtitle": "Oszczędny pakiet Skarbu Państwa",
+      "saveBadge": "OSZCZĘDŹ 46%"
+    },
+    "discount_neo_mega": {
+      "title": "Błyskawiczna wyprzedaż 1 500 000 NEO",
+      "subtitle": "Pakiet szybkiej ekspansji gospodarczej",
+      "saveBadge": "OSZCZĘDŹ 50%"
+    },
+    "discount_gem_starter": {
+      "title": "Błyskawiczna wyprzedaż 500 Klejnotów",
+      "subtitle": "Popularny pakiet Klejnotów ze zniżką",
+      "saveBadge": "OSZCZĘDŹ 48%"
+    },
+    "discount_gem_mega": {
+      "title": "Błyskawiczna wyprzedaż 3 000 Klejnotów",
+      "subtitle": "Królewski pakiet Klejnotów za pół ceny",
+      "saveBadge": "OSZCZĘDŹ 50%"
+    },
+    "bannerDefault": "Codzienna błyskawiczna wyprzedaż aktywna — specjalne zniżki limitowane",
+    "scheduleLine": "Harmonogram automatycznych zniżek (WIB): Podwójne daty 1.1 – 10.10 (20%) • Mega wyprzedaż 11.11 i 12.12 (30%) • Promocja wypłatowa 25.–28. dnia miesiąca (10%)"
+  }
+}

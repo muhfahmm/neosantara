@@ -1,0 +1,40 @@
+{
+  "title": "Podatki",
+  "infoButton": "Informacje o polityce podatkowej",
+  "confirm": "Potwierdź",
+  "taxes": {
+    "policyTitle": "Polityka fiskalna i podatkowa",
+    "vat": "Podatek od wartości dodanej (VAT)",
+    "corporate": "Podatek od przedsiębiorstw",
+    "personalIncome": "Podatek dochodowy od osób fizycznych",
+    "excise": "Akcyza",
+    "environmental": "Podatek ekologiczny"
+  },
+  "bonuses": {
+    "orthodoxPersonal": "Premia prawosławia: wpływy z podatku dochodowego od osób fizycznych +{percent}%",
+    "buddhaEnvironmental": "Premia buddyzmu: wpływy z podatku ekologicznego +{percent}%",
+    "ministry": "Premia Ministerstwa Finansów: łączne wpływy podatkowe +{percent}% (+{amount} NEO)",
+    "democracy": "Premia demokracji: łączne wpływy podatkowe +{percent}%",
+    "capitalism": "Premia kapitalizmu: łączne wpływy podatkowe +{percent}%",
+    "liberalism": "Premia liberalizmu: łączne wpływy podatkowe +{percent}%",
+    "conservatism": "Premia konserwatyzmu: łączne wpływy podatkowe +{percent}%",
+    "fiscalHarmony": "Premia globalnej harmonizacji fiskalnej: łączne wpływy podatkowe +{percent}%"
+  },
+  "summary": {
+    "totalRevenue": "Łączne dochody podatkowe",
+    "bonus": "+ premia ({percent}%) =",
+    "populationImpact": "Wpływ podatków na populację: {percent}% / miesiąc"
+  },
+  "info": {
+    "title": "Informacje o polityce podatkowej",
+    "description": "Dostosuj krajowe stawki podatkowe, aby finansować wydatki wojskowe i infrastrukturę publiczną. Uważaj, wysokie podatki mogą wywołać protesty społeczne!",
+    "satisfaction": "Wskaźnik zadowolenia obywateli (Podatki)"
+  },
+  "confirmation": {
+    "title": "Potwierdzenie zmian podatkowych",
+    "changesApply": "Zmiany stawek podatkowych zostaną zastosowane zgodnie z Twoim wyborem. Kontynuować?",
+    "noChanges": "Brak zmian stawek. Potwierdź, aby wrócić do okna dialogowego.",
+    "back": "Wstecz",
+    "yes": "Tak, potwierdź"
+  }
+}

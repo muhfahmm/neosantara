@@ -1,0 +1,240 @@
+{
+  "title": "游戏商店",
+  "coins": "NEO 物品（金币）",
+  "gems": "GEMS 物品",
+  "premium": "附加分类",
+  "buy": "购买",
+  "insufficientFunds": "余额不足",
+  "discounts": "限时特惠",
+  "inDevelopment": "开发中",
+  "neoBalance": "国库",
+  "gemBalance": "高级货币",
+  "gemUnit": "宝石",
+  "badges": {
+    "popular": "热门",
+    "bestValue": "超值"
+  },
+  "coinPackages": {
+    "coin_pkg_1": "战术资金",
+    "coin_pkg_2": "项目补贴",
+    "coin_pkg_3": "发展预算",
+    "coin_pkg_4": "国家储备金",
+    "coin_pkg_5": "国家债券",
+    "coin_pkg_6": "央行应急资金"
+  },
+  "gemPackages": {
+    "gem_pkg_1": "宝石袋",
+    "gem_pkg_2": "宝石堆",
+    "gem_pkg_3": "宝石盒",
+    "gem_pkg_4": "宝石宝箱",
+    "gem_pkg_5": "宝石仓库",
+    "gem_pkg_6": "国家金库"
+  },
+  "premiumItems": {
+    "title": "高级特权物品",
+    "description": "解锁专属礼包与特殊功能"
+  },
+  "discountItems": {
+    "title": "折扣物品",
+    "description": "限时优惠与特惠价格"
+  },
+  "adItems": {
+    "title": "激励广告",
+    "description": "观看广告免费获取 NEO 或宝石奖励"
+  },
+  "ui": {
+    "accountWallet": "账户钱包",
+    "stateTreasury": "国库",
+    "buyNow": "立即购买",
+    "oneTimePayment": "一次性购买",
+    "alreadyOwned": "已拥有",
+    "activeBadge": "已启用",
+    "pbbSectionTitle": "联合国与外交特权",
+    "eventRemovalSectionTitle": "移除随机事件",
+    "otherSectionTitle": "其他功能",
+    "packagesCount": "{count} 个礼包",
+    "flashSaleActive": "每日闪购进行中",
+    "autoDiscountSchedule": "自动折扣时间表（WIB）"
+  },
+  "promos": {
+    "matchingDate": "双日特惠 {day}.{month}",
+    "megaSale": "双日超级大促 {day}.{month}",
+    "payday": "每月发薪日特惠",
+    "nextMatchingDate": "双日特惠 {month}.{month}（优惠 {percent}%）",
+    "discount": "立减 {percent}%",
+    "activeLine": "{label} 正在进行中！",
+    "activeLineWithBadge": "{label}（{badge}）",
+    "nextLine": "下一波优惠：{label}",
+    "extra": "额外 {badge}",
+    "flashSale": "限时闪购"
+  },
+  "paymentFlow": {
+    "errors": {
+      "clipboardFailed": "复制到剪贴板失败。",
+      "checkoutFailed": "创建支付交易失败。",
+      "loginRequired": "请先登录 Google 账号后再进行充值。"
+    },
+    "playStoreMessage": "Google Play 应用内购买使用 Google Play 结算系统。",
+    "backToShop": "返回商店",
+    "confirmTopUp": "确认充值",
+    "successTitle": "支付成功！",
+    "expiredTitle": "支付已过期",
+    "failedTitle": "支付失败 / 已取消",
+    "successMessage": "{amount} {unit} 已存入您的账户钱包。",
+    "failedMessage": "交易未完成。您可以随时创建新的支付订单。",
+    "createNewOrder": "创建新订单",
+    "back": "返回",
+    "timeRemaining": "剩余时间 {countdown}",
+    "scanQris": "扫描 QRIS 二维码",
+    "qrisAlt": "QRIS 支付二维码",
+    "qrPreviewUnavailable": "二维码预览尚未加载。请点击下方的打开二维码按钮。",
+    "copied": "已复制",
+    "copyQr": "复制二维码",
+    "openOrSaveQr": "打开 / 保存二维码",
+    "virtualAccount": "{bank} 虚拟账户",
+    "copy": "复制",
+    "transferInstructions": "请通过 {bank} 手机银行或 ATM 准确转账 {amount}。",
+    "ewalletQrAlt": "电子钱包二维码",
+    "openPaymentApp": "打开 {app}",
+    "totalUnits": "共 {amount} {unit}",
+    "totalPayment": "应付总额",
+    "orderId": "订单编号",
+    "copyOrderId": "复制订单编号",
+    "paymentInstructionsTitle": "支付方式：",
+    "paymentInstructionSteps": {
+      "amount": "请按上方显示的金额完成支付。",
+      "confirmation": "Midtrans 确认收款后，余额将自动到账。",
+      "checkStatus": "完成付款后，请点击{action}。"
+    },
+    "checkPaymentStatus": "查询支付状态",
+    "checkingStatus": "正在查询状态...",
+    "statusAutoRefresh": "状态每 {seconds} 秒自动刷新一次",
+    "chooseAnotherPackage": "选择其他礼包",
+    "step": "第 {current} / {total} 步",
+    "bonusAmount": "+{amount} 额外赠送",
+    "total": "总计",
+    "choosePaymentMethod": "选择支付方式",
+    "methods": {
+      "qris": {
+        "label": "QRIS",
+        "subtitle": "支持所有电子钱包与手机银行"
+      },
+      "gopay": {
+        "label": "GoPay",
+        "subtitle": "通过 GoPay 应用支付"
+      },
+      "shopeepay": {
+        "label": "ShopeePay",
+        "subtitle": "通过 ShopeePay 支付"
+      },
+      "bankTransfer": {
+        "label": "虚拟账户",
+        "subtitle": "BCA, BNI, BRI, Permata, CIMB"
+      }
+    },
+    "chooseVirtualAccountBank": "选择虚拟账户银行",
+    "processingPayment": "正在处理支付...",
+    "payNow": "立即支付 • {amount}",
+    "secureProcessing": "通过 Midtrans Core API 安全处理"
+  },
+  "walletClaim": {
+    "invalidAmount": "请输入有效的 NEO 数量。",
+    "exceedsBalance": "输入数量超出了账户钱包中的 NEO 余额。",
+    "success": "已成功提取 {amount} NEO 至国库。请勿忘记保存当前游戏存档。",
+    "failed": "提取 NEO 失败。",
+    "cancel": "取消",
+    "open": "提取至国库",
+    "warning": "警告：提取的 NEO 将进入当前游戏局的国库，若您在未保存的情况下开始新游戏，这些资金将会丢失。",
+    "amountPlaceholder": "NEO 数量",
+    "all": "全部",
+    "processing": "正在提取...",
+    "confirm": "确认提取"
+  },
+  "premiumCatalog": {
+    "un_permanent_seat": {
+      "title": "获得联合国安理会常任理事国席位",
+      "subtitle": "否决权与常任席位",
+      "description": "立即使您的国家成为联合国安理会常任理事国，并在战略决议中拥有一票否决权。",
+      "badge": "专属"
+    },
+    "un_vote_boost_50": {
+      "title": "+50% 联合国额外投票权",
+      "subtitle": "联合国大会影响力",
+      "description": "永久提升您的国家在联合国大会中的总投票权重 +50%。",
+      "badge": "热门"
+    },
+    "disable_event_disaster": {
+      "title": "移除自然灾害事件",
+      "subtitle": "全方位地理防护",
+      "description": "移除您的国家中所有随机自然灾害事件（地震、洪水、风暴、火山喷发）。",
+      "badge": ""
+    },
+    "disable_event_pandemic": {
+      "title": "移除大流行病与流行病事件",
+      "subtitle": "国民健康免疫",
+      "description": "彻底关闭影响您国民的局部流行病和全球大流行病事件触发机制。",
+      "badge": ""
+    },
+    "disable_event_rebellion": {
+      "title": "移除叛乱事件",
+      "subtitle": "绝对国内稳定",
+      "description": "消除您国家全境发生分裂主义和武装叛乱事件的风险。",
+      "badge": ""
+    },
+    "unlock_speed_3x": {
+      "title": "解锁 3 倍速按钮",
+      "subtitle": "极限模拟加速",
+      "description": "在日历时间控制中解锁 3 倍模拟速度选项，让建设与外交进程大幅加快。",
+      "badge": "推荐"
+    },
+    "fast_construction_50": {
+      "title": "全面加速建造",
+      "subtitle": "建筑、生产与军事设施建造快 2 倍",
+      "description": "将所有公共建筑、生产设施以及军事基础设施和部队的建造速度提升至 2 倍（耗时 -50%）。",
+      "badge": "精选"
+    }
+  },
+  "loadOffer": {
+    "ui": {
+      "modalTitle": "限时特别优惠",
+      "confirmTitle": "确认特别优惠",
+      "gemsBadge": "宝石专属优惠",
+      "neoBadge": "NEO 币专属优惠",
+      "description": "此专属优惠仅在您继续游戏存档时偶尔触发。",
+      "later": "稍后再说",
+      "accept": "领取优惠"
+    }
+  },
+  "loadOfferCatalog": {
+    "offer_gem_10k": {"title": "10,000 宝石特别优惠", "subtitle": "读档专属闪电礼包", "saveBadge": "省 33%"},
+    "offer_gem_15k": {"title": "15,000 宝石特别优惠", "subtitle": "读档专属战略礼包", "saveBadge": "省 35%"},
+    "offer_gem_20k": {"title": "20,000 宝石特别优惠", "subtitle": "读档专属至尊礼包", "saveBadge": "省 37%"},
+    "offer_neo_50m": {"title": "5000 万 NEO 特别优惠", "subtitle": "国库紧急注资", "saveBadge": "省 38%"},
+    "offer_neo_75m": {"title": "7500 万 NEO 特别优惠", "subtitle": "大型经济与基建扩张", "saveBadge": "省 39%"},
+    "offer_neo_100m": {"title": "1 亿 NEO 特别优惠", "subtitle": "超级大国级外汇储备", "saveBadge": "省 42%"}
+  },
+  "discountCatalog": {
+    "discount_neo_starter": {
+      "title": "限时闪购 250,000 NEO",
+      "subtitle": "国库超值礼包",
+      "saveBadge": "省 46%"
+    },
+    "discount_neo_mega": {
+      "title": "限时闪购 1,500,000 NEO",
+      "subtitle": "经济快速扩张礼包",
+      "saveBadge": "省 50%"
+    },
+    "discount_gem_starter": {
+      "title": "限时闪购 500 宝石",
+      "subtitle": "热门折扣宝石礼包",
+      "saveBadge": "省 48%"
+    },
+    "discount_gem_mega": {
+      "title": "限时闪购 3,000 宝石",
+      "subtitle": "半价至尊宝石礼包",
+      "saveBadge": "省 50%"
+    },
+    "bannerDefault": "每日闪购进行中 — 限时特惠折扣",
+    "scheduleLine": "自动折扣时间表（WIB）：双日特惠 1.1 – 10.10（8 折）• 超级大促 11.11 & 12.12（7 折）• 发薪日特惠 每月 25–28 日（9 折）"
+  }
+}

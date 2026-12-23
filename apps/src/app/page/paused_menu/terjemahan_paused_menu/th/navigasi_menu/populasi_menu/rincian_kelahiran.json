@@ -1,0 +1,17 @@
+{
+  "title": "รายละเอียดการเติบโตของประชากร",
+  "dailyNetGrowth": "การเติบโตสุทธิรายวัน",
+  "perHour": "/วัน",
+  "births": "การเกิด",
+  "deaths": "การเสียชีวิต",
+  "factors": "ปัจจัยที่มีผลกระทบ",
+  "basePopulation": "ประชากรพื้นฐาน",
+  "people": "คน",
+  "welfare": "สวัสดิการ",
+  "healthFacilities": "สถานพยาบาล",
+  "educationLevel": "ระดับการศึกษา",
+  "open": "เปิด",
+  "points": "คะแนน",
+  "index": "ดัชนี",
+  "ratio": "(อัตราส่วน {value})"
+}

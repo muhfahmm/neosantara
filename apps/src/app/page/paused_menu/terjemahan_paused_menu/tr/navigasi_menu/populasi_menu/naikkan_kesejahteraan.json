@@ -1,0 +1,19 @@
+{
+  "initiatives": {
+    "cashTransfer": "Doğrudan Nakit Desteği",
+    "foodSubsidy": "Temel Gıda Sübvansiyonu",
+    "studentAid": "Öğrenci Eğitim Desteği",
+    "healthCoverage": "Evrensel Sağlık Güvencesi",
+    "housingUpgrade": "Halk Konutlarının İyileştirilmesi",
+    "nationalMarket": "Ulusal Uygun Fiyatlı Pazar"
+  },
+  "success": "\"{title}\" girişimi başarıyla başlatıldı! Tahmini bitiş: {date}.",
+  "running": "Devam Ediyor",
+  "welfareBoost": "Refah Artışı: +%{value}",
+  "cost": "Maliyet:",
+  "duration": "Süre:",
+  "days": "{value} gün",
+  "active": "Aktif",
+  "launch": "Başlat",
+  "sponsor": "{title} Girişimini Finanse Et"
+}

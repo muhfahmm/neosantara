@@ -1,0 +1,109 @@
+{
+  "title": "Pożyczki i dług publiczny",
+  "infoButton": "Informacje o pożyczkach i długu",
+  "dayUnit": "dni",
+  "monthUnit": "mies.",
+  "tabs": { "bilateral": "Inne kraje", "multilateral": "Instytucje światowe", "history": "Historia" },
+  "search": { "placeholder": "Szukaj kraju pożyczkodawcy...", "ariaLabel": "Szukaj kraju pożyczkodawcy" },
+  "summary": {
+    "debtRatio": "Relacja długu do PKB",
+    "safeLimit": "Bezpieczny limit:",
+    "totalDebt": "Całkowite zadłużenie"
+  },
+  "institutions": { "imf": "Międzynarodowy Fundusz Walutowy (MFW)", "worldBank": "Bank Światowy" },
+  "bilateral": {
+    "noResults": "Brak krajów pasujących do wyszukiwania.",
+    "maximum": "Limit",
+    "gracePeriod": "Okres karencji",
+    "borrow": "Pożycz"
+  },
+  "institution": {
+    "restrictedBanner": "Pożyczki z MFW i Banku Światowego zablokowane: ideologia komunistyczna ze średnią nacjonalizacją sektorów powyżej 50%.",
+    "blocked": "Składanie wniosków zablokowane",
+    "available": "Dostępne teraz",
+    "cooldownRemaining": "Ponownie dostępne: {date}",
+    "interest": "Oprocentowanie {percent}%",
+    "amount": "Kwota pożyczki",
+    "decreaseAmount": "Zmniejsz o 1 mln",
+    "setMaximumAmount": "Ustaw 15 mln",
+    "repaymentTerm": "Okres spłaty",
+    "submit": "Złóż wniosek o kredyt",
+    "errors": {
+      "restricted": "Pożyczki MFW i Banku Światowego są niedostępne dla krajów komunistycznych ze średnią nacjonalizacją powyżej 50%.",
+      "cooldown": "Możesz ponownie złożyć wniosek o pożyczkę po {date}.",
+      "invalidAmount": "Wprowadź prawidłową kwotę pożyczki.",
+      "maximum": "Maksymalna kwota pożyczki dla instytucji {institution} wynosi {amount} NEO.",
+      "termRange": "Wybierz okres spłaty między 180 a 1825 dni."
+    }
+  },
+  "terms": {
+    "title": "Wybierz okres spłaty",
+    "selected": "Wybrano",
+    "shortDefault": "6 mies.",
+    "options": {
+      "sixMonths": "6 miesięcy",
+      "nineMonths": "9 miesięcy",
+      "oneYear": "1 rok",
+      "twoYears": "2 lata",
+      "threeYears": "3 lata",
+      "fourYears": "4 lata",
+      "fiveYears": "5 lat"
+    }
+  },
+  "history": {
+    "active": "Aktywne długi ({count})",
+    "paid": "Spłacone ({count})",
+    "emptyActive": "Brak aktywnych długów.",
+    "emptyPaid": "Brak spłaconych pożyczek.",
+    "paymentAria": "Potwierdź spłatę pożyczki od {source}",
+    "headers": {
+      "source": "Kraj",
+      "principal": "Kapitał pożyczki",
+      "interest": "Odsetki początkowe",
+      "paid": "Spłacono",
+      "penalty": "Kara",
+      "currentTotal": "Aktualna suma",
+      "dueDate": "Termin spłaty"
+    }
+  },
+  "confirmation": {
+    "title": "Potwierdzenie pożyczki",
+    "source": "Źródło pożyczki",
+    "amount": "Kwota pożyczki",
+    "interest": "Oprocentowanie",
+    "term": "Okres karencji",
+    "totalPayment": "Całkowita kwota do spłaty",
+    "summary": "Podsumowanie pożyczki",
+    "cashBalance": "Saldo skarbu państwa",
+    "outstanding": "Łączne zadłużenie",
+    "ready": "Pożyczka gotowa do potwierdzenia",
+    "approvalNote": "Po zatwierdzeniu kwota pożyczki zostanie natychmiast dodana do skarbu państwa.",
+    "cancel": "Anuluj",
+    "confirm": "Potwierdź pożyczkę"
+  },
+  "payment": {
+    "title": "Potwierdzenie spłaty",
+    "amountDue": "Zamierzasz zapłacić {amount}",
+    "sourceLabel": "za pożyczkę od",
+    "insufficientAlert": "Środki w skarbie państwa są niewystarczające do dokonania tej spłaty.",
+    "insufficient": "Za mało środków, aby w pełni spłacić tę pożyczkę",
+    "payNow": "Zapłać teraz"
+  },
+  "penalties": {
+    "generalTitle": "Wyjaśnienie kar za opóźnienie w spłacie",
+    "detailTitle": "Szczegóły kary za opóźnienie",
+    "loanData": "Dane pożyczki",
+    "accumulated": "Naliczona kara",
+    "missed": "Zaległa spłata",
+    "general": {
+      "paragraphOne": "Jeśli pożyczka stanie się wymagalna i nie można jej spłacić w całości, system spłaci tyle, ile to możliwe ze skarbu państwa.",
+      "paragraphTwo": "Jeśli pozostanie niespłacona kwota, pożyczka zostanie oznaczona jako zaległa, a co miesiąc będzie doliczana kara.",
+      "paragraphThree": "Zasada ta dotyczy zarówno pożyczek dwustronnych, jak i wielostronnych."
+    }
+  },
+  "info": {
+    "title": "Informacje o pożyczkach i długu",
+    "paragraphOne": "Pożyczki od innych krajów lub instytucji światowych zwiększają zarówno zasoby gotówki, jak i całkowity dług państwa. Każda pożyczka ma oprocentowanie oraz termin spłaty, dlatego sprawdź warunki przed jej zaakceptowaniem.",
+    "paragraphTwo": "Relacja długu do PKB porównuje całkowite zadłużenie z wielkością gospodarki kraju. Podstawowy bezpieczny limit wynosi 60% i może się zmieniać dzięki aktywnym premiom. Monitoruj historię pożyczek i spłacaj je przed terminem, aby uniknąć kar."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "Espionaje",
+    "targetFallback": "Objetivo",
+    "infoTitle": "Inteligencia",
+    "infoDescription": "Usa el Espionaje para recopilar información de otros países. Cada operación requiere presupuesto y puede tener consecuencias diplomáticas; elige los objetivos considerando los riesgos y los resultados esperados.",
+    "searchPlaceholder": "Buscar país objetivo...",
+    "searchAriaLabel": "Buscar país objetivo",
+    "spionageTab": "Espionaje",
+    "sabotageTab": "Sabotaje"
+  },
+  "table": {
+    "number": "N.º",
+    "country": "País",
+    "land": "Tierra",
+    "sea": "Mar",
+    "air": "Aire",
+    "totalPower": "Fuerza Total",
+    "actions": "Acciones",
+    "actionTitle": "Lanzar misión de espionaje",
+    "actionAria": "Lanzar misión de espionaje a {country}"
+  },
+  "confirmation": {
+    "title": "Confirmar Espionaje a {target}",
+    "operationTarget": "Objetivo de la Operación de Espionaje",
+    "personnelTitle": "Personal de Inteligencia",
+    "personnelCount": "Espías: {count}",
+    "recruit": "Reclutar",
+    "sendPersonnel": "Personal a enviar:",
+    "maximum": "Máximo ({count})",
+    "decrease": "Reducir personal de espionaje",
+    "increase": "Aumentar personal de espionaje",
+    "countAria": "Cantidad de personal de espionaje",
+    "cancel": "Cancelar",
+    "launch": "Lanzar Misión",
+    "depleted": "Sin Espías",
+    "insufficientPersonnel": "Hay {available} espías disponibles, pero la operación requiere {required} efectivos.",
+    "targets": {
+      "militer": {
+        "label": "Inteligencia Militar y Defensa",
+        "description": "Infiltrarse en el cuartel militar para revelar el tamaño de la flota, la tecnología de combate y la preparación de las tropas."
+      },
+      "ekonomi": {
+        "label": "Inteligencia Económica y Presupuestaria",
+        "description": "Revelar el saldo del presupuesto estatal, las tasas impositivas y los ingresos fiscales diarios estimados."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Costo de viaje",
+    "calculating": "Calculando...",
+    "barrels": "barriles de petróleo",
+    "stock": "Stock",
+    "remaining": "Restante",
+    "fallback": "Tarifas de la base de datos no disponibles; el costo usa una estimación temporal.",
+    "insufficient": "Reservas de petróleo insuficientes",
+    "warning": "Advertencia: el petróleo restante está por debajo del requerimiento diario de la central térmica ({amount} barriles)."
+  },
+  "recruit": {
+    "title": "Reclutar Espías",
+    "personnelNow": "Espías Actuales:",
+    "person": "efectivos",
+    "costPerPerson": "Costo Por Persona:",
+    "count": "Cantidad a Reclutar:",
+    "maximum": "Máximo ({count})",
+    "totalCost": "Costo Total de Reclutamiento:",
+    "availableBalance": "Tesoro / Saldo Disponible:",
+    "confirm": "Reclutar ({count})",
+    "insufficientFunds": "NEO Insuficiente"
+  },
+  "result": {
+    "title": "Resultado de la Operación de Espionaje",
+    "success": "Misión de Espionaje Exitosa",
+    "failure": "Misión de Espionaje Fallida",
+    "successMessage": "La operación de espionaje{operationTarget} se ejecutó con éxito en {target}. Nuestros agentes de inteligencia lograron recopilar información confidencial del objetivo.",
+    "failureMessage": "La operación de espionaje{operationTarget} fracasó en {target}. Los agentes de inteligencia fueron detectados por las autoridades de seguridad locales.",
+    "successChance": "Probabilidad de éxito al lanzar la operación:",
+    "close": "Cerrar"
+  },
+  "report": {
+    "fiscalTitle": "Informe Fiscal de {country}",
+    "budget": "Presupuesto Estatal",
+    "dailyTax": "Ingresos Fiscales Estimados",
+    "daily": "día",
+    "militaryTitle": "Informe de Fuerza Militar de {country}",
+    "land": "Tierra",
+    "air": "Aire",
+    "sea": "Mar",
+    "unitsAndPower": "{units} unidades · fuerza {power}",
+    "total": "Total: {units} unidades · fuerza {power} · PS {health}",
+    "noUnits": "No se detectaron unidades.",
+    "unit": "unidad",
+    "power": "fuerza",
+    "health": "PS",
+    "taxLabels": {
+      "income_tax": "Impuesto sobre la Renta Personal",
+      "corporate_tax": "Impuesto de Sociedades",
+      "vat": "Impuesto al Valor Agregado (IVA)",
+      "cigarette_tax": "Impuesto Especial",
+      "environment_tax": "Impuesto Ambiental"
+    }
+  }
+}

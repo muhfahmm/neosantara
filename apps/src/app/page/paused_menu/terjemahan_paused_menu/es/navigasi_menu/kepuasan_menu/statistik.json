@@ -1,0 +1,76 @@
+{
+  "title": "Satisfacción Pública",
+  "infoButton": "Información sobre estadísticas de satisfacción pública",
+  "civilSatisfaction": "Satisfacción Civil:",
+  "statisticsTab": "Estadísticas",
+  "increaseTab": "Aumentar Satisfacción",
+  "sectors": {
+    "tax": "Impuestos",
+    "goodsPrices": "Precios de Productos Básicos",
+    "foodProduction": "Producción de Alimentos",
+    "electricityProduction": "Producción de Electricidad",
+    "housing": "Vivienda y Asentamientos",
+    "publicServices": "Servicios Públicos e Instalaciones",
+    "doctrine": "Doctrina y Apertura",
+    "economicPolicy": "Política y Sistema Económico",
+    "subsidies": "Asignación y Política de Subsidios"
+  },
+  "info": {
+    "title": "Información de Estadísticas de Satisfacción Pública",
+    "description": "El puntaje de satisfacción resume las condiciones generales e indicadores sectoriales como impuestos, precios, alimentos y servicios públicos. Usa la pestaña Estadísticas para revisar las puntuaciones y accede al sector correspondiente para ver las políticas que lo afectan."
+  },
+  "rankingModal": {
+    "title": "Aprobación Presidencial",
+    "subtitle": "Desglose de las causas que modifican la puntuación de aprobación",
+    "currentScore": "Puntuación actual",
+    "calculatedDecay": "Deterioro calculado",
+    "counterPerMonth": "{value} contador/mes",
+    "normalEstimate": "Estimación normal: satisfacción {satisfaction}, apertura {openness}, {lowSectors} sectores bajos y bono de Cultura. Excluye contadores, crisis activas o presión por déficit de servicios.",
+    "allDirectSources": "Todas las fuentes directas de descenso",
+    "decayFactorsTitle": "Factores de deterioro y notas de implementación",
+    "satisfactionMultiplierLabel": "Multiplicador de satisfacción:",
+    "satisfactionMultiplierText": "25: 0.10 · 40: 0.30 · 65: 0.60 · 80: 0.85 · >80: 1.00.",
+    "currentDirectionLabel": "Efecto actual:",
+    "currentDirectionText": "una baja satisfacción, puntuaciones sectoriales o apertura, junto con el bono de Cultura, reducen el multiplicador y ralentizan el deterioro. Las penalizaciones por sector siguen aplicándose.",
+    "crisisLabel": "Crisis de 30 días:",
+    "crisisText": "un desastre o brote activo fuerza el multiplicador a 1.00, incluidos los eventos ya rechazados.",
+    "oldSaveLabel": "Partidas guardadas antiguas:",
+    "oldSaveText": "un umbral antiguo puede leerse como multiplicador y alterar el progreso del contador.",
+    "distinguishableImpactsTitle": "Impactos a distinguir",
+    "distinguishableImpactsP1": "Una penalización de 13 puntos por electricidad aparece en la notificación, pero su asistente de aplicación aún no está conectado. Aún pueden ocurrir efectos indirectos a través de la satisfacción o los sectores.",
+    "distinguishableImpactsP2": "La reputación diplomática es distinta de la aprobación. Una caída en la satisfacción no reduce directamente la aprobación.",
+    "rangeNote": "Rango de puntuación: 0–100; una puntuación de 1 puede provocar un golpe de Estado. Bonos: cumplir demandas de protesta +10, gestionar un desastre o brote +5, respuesta policial +2.",
+    "penalties": [
+      {
+        "title": "Deterioro automático con el tiempo",
+        "amount": "Cada contador entero = 1 punto perdido",
+        "detail": "El contador aumenta cada mes según el multiplicador. Varios meses seguidos pueden reducir varios puntos."
+      },
+      {
+        "title": "Sectores con baja satisfacción",
+        "amount": "2 por sector cada 6 meses (máximo 10)",
+        "detail": "Umbral <25 para 9 sectores: impuestos, precios, alimentos, electricidad, vivienda, servicios públicos, salud, leyes y apertura. Los valores iniciales de servicios públicos (11), salud (12) y leyes (5) ya están por debajo del umbral."
+      },
+      {
+        "title": "Manifestaciones sin resolver",
+        "amount": "1 por manifestación por día de simulación",
+        "detail": "Se cuenta mientras la protesta esté activa, ignorada o sin estado; no aplica a protestas resueltas o disturbios."
+      },
+      {
+        "title": "Dispersión de manifestaciones con fuerza",
+        "amount": "2 / 5 / 5 / 10 / 20; puede aumentar en 5",
+        "detail": "Orden de métodos: cañón de agua, gas lacrimógeno, toque de queda, brigada móvil, ejército. Un fallo que provoque disturbios suma 5."
+      },
+      {
+        "title": "Rechazar ayuda ante desastres o brotes",
+        "amount": "4 por rechazo",
+        "detail": "Se aplica cuando se rechaza o ignora la ayuda en una notificación de desastre natural o brote."
+      },
+      {
+        "title": "Desastre o brote expirado sin respuesta",
+        "amount": "1 por evento",
+        "detail": "Se aplica una vez cuando el evento termina sin atención ni rechazo registrado."
+      }
+    ]
+  }
+}

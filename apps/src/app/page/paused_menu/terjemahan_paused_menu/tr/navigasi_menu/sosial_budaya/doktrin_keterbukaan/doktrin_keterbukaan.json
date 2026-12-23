@@ -1,0 +1,94 @@
+{
+  "title": "Devlet Açıklık Doktrini",
+  "subtitle": "Sivil özgürlüklerin, medya ve bilgi kontrolünün ve jeopolitik sınırların düzenlenmesi.",
+  "ariaLabel": "Doktrin ve açıklık bölümü",
+  "scoreLabel": "Ulusal Açıklık Puanı",
+  "tabCivil": "Sivil Özgürlükler ve İnsan Hakları",
+  "tabMedia": "Medya ve Bilgi",
+  "tabGlobal": "Sınırlar ve Jeopolitik",
+  "thresholdLowLabel": "Sıkı Politika Etkisi (<%30)",
+  "thresholdHighLabel": "Açık Politika Etkisi (>%70)",
+  "regimes": {
+    "autarki": {
+      "label": "Tam İzole Devlet (Otarşi)",
+      "badge": "Aşırı İzolasyonist",
+      "desc": "Devlet kendini dış dünyadan tamamen kapatır; sıkı basın ve internet sansürü uygular, gösterileri yasaklar ve ekonomik otarşi yürütür."
+    },
+    "proteksionis": {
+      "label": "Korumacı ve Otoriter Devlet",
+      "badge": "Kısıtlı Tip",
+      "desc": "Hükûmet vatandaşların hareketliliğini ve göçü kısıtlar, kamu medya kanallarını sıkı denetler ve iktidar istikrarı için gösteri hakkını sınırlar."
+    },
+    "moderat": {
+      "label": "Ilımlı ve Karma Devlet",
+      "badge": "Ilımlı Tip",
+      "desc": "Devlet; sivil özgürlüklerin korunması, kamu düzeni kuralları ve dış ticarette ekonomik açıklık arasında denge kurar."
+    },
+    "demokratis": {
+      "label": "Açık ve Demokratik Devlet",
+      "badge": "Demokratik Tip",
+      "desc": "İfade ve basın özgürlüğü güvence altına alınır, sınırlar görece açıktır, internet erişimi serbesttir ve kamu bütçesi şeffaflığı yüksektir."
+    },
+    "globalis": {
+      "label": "Küreselci ve Serbest Piyasa Devleti",
+      "badge": "Serbest Piyasa Hegemonu",
+      "desc": "İnsan haklarının tam uygulanması, tam gazetecilik ve gösteri özgürlüğü, evrensel vizesiz seyahat politikası ve engelsiz serbest piyasa."
+    }
+  },
+  "indicators": {
+    "speechScore": {
+      "title": "Düşünce ve İfade Özgürlüğü",
+      "desc": "Vatandaşların cezai tehdit olmaksızın görüşlerini ifade etme, hükûmeti eleştirme ve siyasi fikirleri tartışma özgürlüğü düzeyi.",
+      "lowNotice": "İktidardaki rejime yönelik her türlü eleştiriye sıkı sansür uygulanır; siyasi muhaliflere yasal yaptırım tehdidi vardır.",
+      "highNotice": "Vatandaşlar sansür sınırı olmadan özgürce ifade hakkını kullanır; kamuoyundaki görüş çeşitliliği tam güvence altındadır."
+    },
+    "religionScore": {
+      "title": "Din ve İnanç Özgürlüğü",
+      "desc": "Her vatandaşın devlet ayrımcılığına uğramadan bir inancı benimseme, ibadet etme veya inancını değiştirme konusundaki anayasal güvencesi.",
+      "lowNotice": "Din, devlet kurumlarınca sıkı biçimde denetlenir; resmî olmayan akımlar gözetim altına alınır veya yasaklanır.",
+      "highNotice": "Ülkenin her yerinde din özgürlüğü ve azınlıkların ibadet hakları tam koruma altındadır."
+    },
+    "demoScore": {
+      "title": "Gösteri ve Yürüyüş Hakkı",
+      "desc": "Vatandaşların kamuoyu taleplerini dile getirmek için barışçıl biçimde toplanma ve gösteri düzenleme kolaylığı.",
+      "lowNotice": "Gösteriler kesin olarak yasaklanır ve güvenlik güçlerince zorla dağıtılır; öncülere ağır yaptırımlar uygulanır.",
+      "highNotice": "Barışçıl gösteriler kolluk kuvvetlerinden karmaşık izinler gerektirmeden yasalarla korunur."
+    },
+    "transparencyScore": {
+      "title": "Hükûmet Şeffaflığı ve Hesap Verebilirlik",
+      "desc": "Devlet bütçesinin açıklığı, kamu alım ihalelerinin şeffaflığı ve yolsuzluk soruşturma verilerine erişim kolaylığı.",
+      "lowNotice": "Harcama bütçeleri ve kamu işlemleri devlet sırrı statüsü altında sıkı biçimde gizli tutulur.",
+      "highNotice": "Tüm mali denetimler ve devlet harcamaları halka açık olarak yayımlanır."
+    },
+    "mediaScore": {
+      "title": "Basın ve Kitle İletişim Özgürlüğü",
+      "desc": "Yazılı basın, televizyon ve gazetecilerin sansür ve otorite müdahalesi olmadan araştırmacı habercilik yapma bağımsızlığı.",
+      "lowNotice": "Tüm televizyon kanalları ve haber ajansları enformasyon bakanlığının talimatı ve sansürü altında faaliyet gösterir.",
+      "highNotice": "Araştırmacı gazetecilik özgürce faaliyet gösterir ve her kamu politikasını müdahalesiz denetler."
+    },
+    "internetScore": {
+      "title": "İnternet Erişimi ve Dijital Bilgi Açıklığı",
+      "desc": "İnternet telekomünikasyon ağının dünya haber portallarına, sosyal medyaya ve küresel web trafiğine açıklık düzeyi.",
+      "lowNotice": "Devlet ulusal güvenlik duvarı ve kapalı intranet uygular; küresel internete erişim sıkı biçimde filtrelenir.",
+      "highNotice": "Güvenlik duvarı sansürü olmadan özgür internet erişimi; küresel standartlarda dijital ağ hızı."
+    },
+    "borderScore": {
+      "title": "Sınır Açıklığı ve Vize Politikası",
+      "desc": "Uluslararası turistler, gurbetçiler, yabancı iş gücü ve mülteciler için ulusal göç ve sınır politikası.",
+      "lowNotice": "Sınırlar askerî sınır muhafızlarıyla sıkı biçimde kapatılır; yabancı vizelerin onaylanması neredeyse imkânsızdır.",
+      "highNotice": "Turist ve yatırımcı çekmek amacıyla onlarca dost ülkeye vizesiz giriş uygulanır."
+    },
+    "tradeScore": {
+      "title": "Gümrük Tarifesi ve Uluslararası Ticaret Politikası",
+      "desc": "İthalat ve ihracat düzenlemelerinin, gümrük vergilerinin, sanayi koruma tarifelerinin ve ticaret kotalarının açıklık düzeyi.",
+      "lowNotice": "İthal ikamesini zorlamak için aşırı tarife korumacılığı ve sıkı kotalar uygulanır.",
+      "highNotice": "Ticaret tarifesi engelleri kaldırılır ve mümkün olan en geniş serbest ticaret bölgeleri açılır."
+    },
+    "diplomacyScore": {
+      "title": "Küresel İş Birliği ve Diplomasi Katılımı",
+      "desc": "Devletin uluslararası örgütlere, çok taraflı anlaşmalara, savunma paktlarına ve BM barış gücü misyonlarına diplomatik bağlılığı.",
+      "lowNotice": "Katı bağlantısız izolasyonist doktrin; uluslararası anlaşma ve sözleşmelere bağlanmayı reddeder.",
+      "highNotice": "Devlet, çok taraflılık girişimlerinin ve dünya barış misyonlarının başlıca itici gücü olarak aktif rol oynar."
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "Zajęte terytoria",
+    "infoTitle": "Zajęte terytoria",
+    "infoDescription": "Ta lista zawiera państwa, które zostały w pełni zaanektowane, oraz miasta wciąż zajmowane osobno. Dane odzwierciedlają zmiany kontroli na mapie.",
+    "emptyTitle": "Brak zajętych terytoriów",
+    "emptyDescription": "Terytoria lub miasta zajęte przez kraj {country} pojawią się tutaj.",
+    "countryFallback": "Państwo"
+  },
+  "summary": {
+    "description": "Terytoria pod kontrolą kraju {country}",
+    "annexedCountries": "Zaanektowane państwa: {count}",
+    "capturedCities": "Zajęte miasta: {count}"
+  },
+  "territory": {
+    "fullAnnexation": "Pełna aneksja",
+    "capturedCityCount": "Zajęte miasta: {count}",
+    "showCities": "Pokaż miasta ({count})"
+  }
+}

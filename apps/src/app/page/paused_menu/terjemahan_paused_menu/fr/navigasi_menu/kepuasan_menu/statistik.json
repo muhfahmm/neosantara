@@ -1,0 +1,76 @@
+{
+  "title": "Satisfaction publique",
+  "infoButton": "Informations sur les statistiques de satisfaction publique",
+  "civilSatisfaction": "Satisfaction civile :",
+  "statisticsTab": "Statistiques",
+  "increaseTab": "Augmenter la satisfaction",
+  "sectors": {
+    "tax": "Impôts",
+    "goodsPrices": "Prix des produits de base",
+    "foodProduction": "Production alimentaire",
+    "electricityProduction": "Production d'électricité",
+    "housing": "Logement et habitat",
+    "publicServices": "Services publics et équipements collectifs",
+    "doctrine": "Doctrine et ouverture",
+    "economicPolicy": "Politique et système économiques",
+    "subsidies": "Allocation et politique de subventions"
+  },
+  "info": {
+    "title": "Informations sur les statistiques de satisfaction publique",
+    "description": "Le score de satisfaction résume la situation générale et les indicateurs sectoriels tels que les impôts, les prix, l'alimentation et les services publics. Utilisez l'onglet Statistiques pour examiner les scores et accéder aux secteurs concernés afin de consulter les politiques qui les influencent."
+  },
+  "rankingModal": {
+    "title": "Cote de popularité du président",
+    "subtitle": "Détail des causes de variation de la cote de popularité",
+    "currentScore": "Score actuel",
+    "calculatedDecay": "Décroissance calculée",
+    "counterPerMonth": "{value} compteur/mois",
+    "normalEstimate": "Estimation normale : satisfaction {satisfaction}, ouverture {openness}, {lowSectors} secteurs faibles et bonus Culture. N'inclut pas les compteurs, les crises actives ni la pression liée au déficit des services.",
+    "allDirectSources": "Toutes les sources de baisse directe",
+    "decayFactorsTitle": "Facteurs de décroissance et notes d'implémentation",
+    "satisfactionMultiplierLabel": "Multiplicateur de satisfaction :",
+    "satisfactionMultiplierText": "25 : 0,10 · 40 : 0,30 · 65 : 0,60 · 80 : 0,85 · >80 : 1,00.",
+    "currentDirectionLabel": "Effets actuels :",
+    "currentDirectionText": "une faible satisfaction, des scores sectoriels ou une ouverture réduits, ainsi que le bonus Culture, diminuent le multiplicateur et ralentissent la décroissance. Les pénalités sectorielles restent applicables.",
+    "crisisLabel": "Crise de 30 jours :",
+    "crisisText": "une catastrophe ou une épidémie active force le multiplicateur à 1,00, y compris pour les événements déjà refusés.",
+    "oldSaveLabel": "Anciennes sauvegardes :",
+    "oldSaveText": "un ancien seuil peut être interprété comme multiplicateur et modifier la progression du compteur.",
+    "distinguishableImpactsTitle": "Impacts à distinguer",
+    "distinguishableImpactsP1": "Une pénalité d'électricité de 13 points figure dans la notification, mais son assistant d'application n'est pas encore relié. Des effets indirects via la satisfaction ou les secteurs restent possibles.",
+    "distinguishableImpactsP2": "La réputation diplomatique est distincte de la cote de popularité. Une baisse de satisfaction ne réduit pas directement cette cote.",
+    "rangeNote": "Plage de valeurs : 0–100 ; un score de 1 peut déclencher un coup d'État. Bonus : répondre aux revendications d'une manifestation +10, gérer une catastrophe ou épidémie +5, intervention policière +2.",
+    "penalties": [
+      {
+        "title": "Décroissance automatique au fil du temps",
+        "amount": "Compteur entier = 1 point perdu",
+        "detail": "Le compteur augmente chaque mois selon le multiplicateur. Plusieurs mois cumulés peuvent réduire le score de plusieurs points."
+      },
+      {
+        "title": "Secteurs à faible satisfaction",
+        "amount": "2 par secteur tous les 6 mois (maximum 10)",
+        "detail": "Seuil <25 pour 9 secteurs : impôts, prix, alimentation, électricité, logement, services publics, santé, justice, ouverture. Les valeurs initiales des services publics (11), de la santé (12) et de la justice (5) sont déjà sous le seuil."
+      },
+      {
+        "title": "Manifestations non gérées",
+        "amount": "1 par manifestation et par jour de simulation",
+        "detail": "Comptabilisé tant que la manifestation est active, ignorée ou sans statut ; ne s'applique pas aux manifestations résolues ou aux émeutes."
+      },
+      {
+        "title": "Dispersion de manifestations par la force",
+        "amount": "2 / 5 / 5 / 10 / 20 ; peut augmenter de 5",
+        "detail": "Ordre des méthodes : canon à eau, gaz lacrymogène, couvre-feu, brigade mobile, armée. Un échec déclenchant une émeute ajoute 5."
+      },
+      {
+        "title": "Refus d'aide face à une catastrophe ou une épidémie",
+        "amount": "4 par refus",
+        "detail": "Appliqué lorsque l'aide proposée dans une notification de catastrophe naturelle ou d'épidémie est refusée ou ignorée."
+      },
+      {
+        "title": "Catastrophe ou épidémie expirée sans traitement",
+        "amount": "1 par événement",
+        "detail": "Appliqué une fois lorsqu'un événement prend fin sans prise en charge ni refus enregistré."
+      }
+    ]
+  }
+}

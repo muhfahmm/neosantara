@@ -1,0 +1,271 @@
+{
+  "header": {
+    "title": "内阁部长会议",
+    "close": "关闭内阁部长会议菜单",
+    "info": "内阁会议信息与指南",
+    "sections": "内阁部长会议板块"
+  },
+  "capital": {
+    "change": "迁移 / 更换国家首都",
+    "changeShort": "更改",
+    "relocationTitle": "迁都与首都变更",
+    "search": "搜索城市",
+    "searchPlaceholder": "搜索城市...",
+    "noCityMatch": "没有与“{query}”匹配的城市。",
+    "current": "当前首都",
+    "select": "选择首都",
+    "confirmClose": "关闭迁都确认",
+    "confirmTitle": "确认迁都",
+    "old": "原首都",
+    "new": "新首都",
+    "relocationCost": "官方迁都费用：",
+    "currentTreasury": "当前国库资金：",
+    "estimatedTreasury": "预计剩余资金：",
+    "cooldownPolicy": "冷却期规定为 {years} 年。",
+    "cooldownNotice": "设定新首都后，在以下时间之前您无法再次迁都：",
+    "insufficientFunds": "国库资金不足，无法支付 {cost} NEO 的迁都费用。",
+    "set": "设为首都"
+  },
+  "tabs": {
+    "kementerian": "各部委",
+    "keamanan": "安全部门",
+    "layanan": "公共服务"
+  },
+  "level": "等级 {level}/{max}",
+  "dailyCost": "每日 {cost} NEO",
+  "tooltips": {
+    "currentLevel": "当前等级",
+    "downgrade": "点击降至 {level} 级（降级）",
+    "jump": "直接升至 {level} 级：{cost} NEO",
+    "negativeDaily": "此升级将导致每日净收入变为负数",
+    "insufficientCash": "当前国库现金不足以升至 {level} 级（需要 {cost} NEO）",
+    "unsupported": "当前国库现金与每日收入无法支撑此次升级"
+  },
+  "candidate": {
+    "select": "选择部长人选",
+    "upgradeNext": "选择部长人选并升 1 级：{cost} NEO",
+    "selectFor": "为 {name} 选择部长人选",
+    "title": "部长人选",
+    "close": "关闭部长人选",
+    "insufficientIncome": "国家每日净收入不足。该人选需要从净收入中支出 {cost} NEO。",
+    "active": "{tier}人选已在任，提供 {effect}% 的加成。",
+    "tier": "{tier}部长",
+    "serving": "在任中",
+    "recruitmentCost": "招募费用",
+    "replace": "更换部长",
+    "netInsufficient": "净收入不足",
+    "hire": "任命部长"
+  },
+  "guide": {
+    "title": "内阁会议指南",
+    "description": "通过任命部长和提升部门等级来管理国家部委、安全部门和公共服务。内阁配置会影响每日预算、各项加成及国家服务水平。点击任意等级方格可直接跳升至该等级，费用将按跳过的所有等级累计。点击已填充的方格可降低等级并减少每日运营成本。",
+    "understand": "明白"
+  },
+  "department": {
+    "info": "{name}信息",
+    "closeInfo": "关闭{name}信息",
+    "levelInfo": "等级信息",
+    "currentEffect": "当前效果",
+    "nextLevel": "下一等级",
+    "upgradeToLevel": "升级至 {level} 级",
+    "levelShortcut": "点击任意等级方格即可直接跳转至对应等级。",
+    "maxLevel": "该部门已达到最高等级（{max}）。",
+    "effects": "效果影响"
+  },
+  "confirm": {
+    "upgrade": "升级",
+    "cancel": "取消",
+    "costFromTo": "从 {from} 级升至 {to} 级的费用：",
+    "totalCost": "总费用：",
+    "currentTreasury": "当前国库资金：",
+    "treasuryAfterUpgrade": "升级后国库资金：",
+    "levelTransition": "{from} 级 → {to} 级",
+    "downgradeDescription": "您即将把该部门从 {from} 级降至 {to} 级。每日运营成本将按新等级相应减少。",
+    "dailyCostCurrent": "当前每日费用（{level} 级）：",
+    "dailyCostNew": "新每日费用（{level} 级）：",
+    "downgrade": "降低等级"
+  },
+  "common": {
+    "close": "关闭",
+    "cancel": "取消",
+    "active": "已激活"
+  },
+  "effects": {
+    "none": "无特定效果",
+    "level": "{value} {label}",
+    "trade": "出售价格 +{sell}% 且购买价格 -{buy}%"
+  },
+  "effectLabels": {
+    "infrastruktur": "建设速度",
+    "pendidikan": "粮食与自然资源产量",
+    "sains": "科研耗时（加快）",
+    "kesehatan": "大流行病与流行病死亡率",
+    "olahraga": "活动满意度提升效果",
+    "kehakiman": "犯罪率",
+    "pertahanan": "军事实力（陆/海/空）",
+    "luar-negeri": "与他国缔约成功率",
+    "kebudayaan": "总统支持率跌幅",
+    "pariwisata": "旅游景点收入",
+    "lingkungan": "自然灾害发生概率与破坏程度",
+    "perumahan": "住房容量",
+    "pembangunan": "建设速度",
+    "perdagangan": "出售与购买价格",
+    "keuangan": "税收收入",
+    "polisi": "犯罪率",
+    "garda-nasional": "占领区/人口区分离主义",
+    "komandan-angkatan-darat": "陆军战力",
+    "komandan-armada": "海军战力",
+    "layanan-darurat": "自然灾害死亡人数",
+    "bank-sentral": "贷款安全上限"
+  },
+  "departments": {
+    "infrastruktur": {
+      "name": "基础设施部",
+      "description": "负责管理国家道路、桥梁及基础设施项目的建设。",
+      "effects": [
+        "建设速度：每级 +1%"
+      ]
+    },
+    "pendidikan": {
+      "name": "教育部",
+      "description": "统筹教学大纲、学校建设以及提升粮食与自然资源生产力。",
+      "effects": [
+        "提升粮食与自然资源产量：每级 +1%"
+      ]
+    },
+    "sains": {
+      "name": "科学与研究部",
+      "description": "资助技术研发、国家创新并提高科研时间效率。",
+      "effects": [
+        "缩短科研时间/速度：每级 -1%"
+      ]
+    },
+    "kesehatan": {
+      "name": "卫生部",
+      "description": "管理医院、疫苗接种以及疫情和大流行病的防控。",
+      "effects": [
+        "降低大流行病与流行病死亡率：每级 -1%"
+      ]
+    },
+    "olahraga": {
+      "name": "体育部",
+      "description": "建设国家体育设施并提升满意度促进活动的效果百分比。",
+      "effects": [
+        "活动满意度提升效果：每级 +1%"
+      ]
+    },
+    "kehakiman": {
+      "name": "司法部",
+      "description": "维护国家法治与司法公正体系。",
+      "effects": [
+        "犯罪率：每级 -1%"
+      ]
+    },
+    "pertahanan": {
+      "name": "国防部",
+      "description": "统筹国家军事力量与国防安全。",
+      "effects": [
+        "军事实力：每级 +1%（陆军/海军/空军）"
+      ]
+    },
+    "luar-negeri": {
+      "name": "外交部",
+      "description": "负责外交关系与国际间合作事务。",
+      "effects": [
+        "提升与他国缔约成功率：每级 +1%"
+      ]
+    },
+    "kebudayaan": {
+      "name": "文化部",
+      "description": "保护传统文化、国家认同以及领导层声望。",
+      "effects": [
+        "减缓总统支持率下降：每级 -1%"
+      ]
+    },
+    "pariwisata": {
+      "name": "旅游部",
+      "description": "发展旅游产业并优化景区外汇创收。",
+      "effects": [
+        "旅游景点收入：每级 +1%"
+      ]
+    },
+    "lingkungan": {
+      "name": "环境部",
+      "description": "管理生态保护以及水文气象与地质灾害风险缓解。",
+      "effects": [
+        "降低自然灾害发生概率与破坏程度：每级 -1%"
+      ]
+    },
+    "perumahan": {
+      "name": "住房部",
+      "description": "负责住房供给并扩大居民区的居住容量。",
+      "effects": [
+        "住房容量：每级 +1%"
+      ]
+    },
+    "pembangunan": {
+      "name": "发展建设部",
+      "description": "监督国家大型建设工程及国土空间规划。",
+      "effects": [
+        "建设速度：每级 +1%"
+      ]
+    },
+    "perdagangan": {
+      "name": "商业部",
+      "description": "制定进出口政策并管理国际贸易关系。",
+      "effects": [
+        "出售价格：每级 +1%",
+        "购买价格：每级 -1%"
+      ]
+    },
+    "keuangan": {
+      "name": "财政部",
+      "description": "管理国家预算、税收以及国家财政政策。",
+      "effects": [
+        "税收收入：每级 +1%"
+      ]
+    },
+    "polisi": {
+      "name": "警察部门",
+      "description": "维护公共秩序及日常执法工作。",
+      "effects": [
+        "犯罪率：每级 -1%"
+      ]
+    },
+    "garda-nasional": {
+      "name": "国民警卫队",
+      "description": "维护国内稳定并应对人口聚居区的分离主义活动。",
+      "effects": [
+        "降低人口区分离主义：每级 -1%"
+      ]
+    },
+    "komandan-angkatan-darat": {
+      "name": "陆军司令",
+      "description": "指挥国家地面部队执行领土防卫任务。",
+      "effects": [
+        "陆军战力：每级 +1%"
+      ]
+    },
+    "komandan-armada": {
+      "name": "海军舰队司令",
+      "description": "指挥海军部队并守卫国家海域。",
+      "effects": [
+        "海军战力：每级 +1%"
+      ]
+    },
+    "layanan-darurat": {
+      "name": "应急救援部门",
+      "description": "负责快速医疗撤离响应并减少自然灾害造成的人员伤亡。",
+      "effects": [
+        "减少自然灾害死亡人数：每级 -1%"
+      ]
+    },
+    "bank-sentral": {
+      "name": "中央银行行长",
+      "description": "调控货币政策、国家借贷能力及国债安全上限。",
+      "effects": [
+        "提高贷款安全上限：每级 +1%"
+      ]
+    }
+  }
+}

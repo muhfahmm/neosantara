@@ -1,0 +1,328 @@
+{
+  "title": "Conquistas do Presidente",
+  "tabMisi": "Missões",
+  "tabPencapaian": "Conquistas",
+  "totalUnlocked": "Desbloqueadas",
+  "filterAll": "Todas",
+  "filterLocked": "Bloqueadas",
+  "filterUnlocked": "Desbloqueadas",
+  "filterCategory": "Categoria",
+  "rewardClaimed": "Resgatada",
+  "rewardLocked": "Bloqueada",
+  "progress": "Progresso",
+  "claimedToast": "Parabéns! Recompensa da conquista \"{title}\" resgatada com sucesso: {reward}!",
+  "categories": {
+    "all": "Todas as Categorias",
+    "kepuasan": "Satisfação e Bem-Estar",
+    "populasi": "População",
+    "produksi": "Produção e Consumo",
+    "ekonomi": "Economia",
+    "pembangunan": "Construção",
+    "penelitian": "Pesquisa",
+    "kementerian": "Ministérios e Gabinete",
+    "geopolitik": "Geopolítica e Diplomacia",
+    "sosial_budaya": "Social e Cultura",
+    "pertahanan": "Defesa",
+    "tanggap_darurat": "Resposta a Emergências"
+  },
+  "items": {
+    "negara_sejahtera": {
+      "title": "Nação Próspera",
+      "description": "Aumente o índice de bem-estar nacional em +10 a partir da meta anterior até atingir a meta máxima de 100/100."
+    },
+    "kebahagiaan_merata": {
+      "title": "Felicidade Geral",
+      "description": "Aumente o índice de satisfação popular em +10 a partir das metas graduais até atingir a satisfação máxima de 100%."
+    },
+    "rumah_untuk_semua": {
+      "title": "Moradia para Todos",
+      "description": "Resolva o déficit habitacional ou reduza o número de cidadãos sem-teto ao mínimo."
+    },
+    "layanan_untuk_semua": {
+      "title": "Serviços para Todos",
+      "description": "Atenda às necessidades básicas da população, como alimentos, eletricidade, moradia e espaços públicos."
+    },
+    "penduduk_sehat": {
+      "title": "População Saudável",
+      "description": "Mantenha a saúde pública e minimize a taxa de mortalidade por surtos ou doenças para menos de 20%."
+    },
+    "pertumbuhan_terjaga": {
+      "title": "Crescimento Sustentado",
+      "description": "Mantenha a taxa de crescimento populacional em superávit (+) por 6 meses consecutivos sem sofrer déficit (-). Dica: garanta o abastecimento de alimentos, moradias e estabilidade de segurança para evitar queda populacional."
+    },
+    "mandiri_energi": {
+      "title": "Autossuficiência Energética",
+      "description": "Atenda à demanda nacional de eletricidade sem déficit por vários meses no jogo."
+    },
+    "lumbung_pangan": {
+      "title": "Celeiro Nacional",
+      "description": "Atenda às necessidades alimentares dos cidadãos e alcance um superávit de produção."
+    },
+    "anggaran_sehat": {
+      "title": "Orçamento Saudável",
+      "description": "Registre superávit orçamentário e receita estável no tesouro nacional durante o período de {periodText} (meta de avaliação: {targetDate})."
+    },
+    "bebas_utang": {
+      "title": "Livre de Dívidas",
+      "description": "Quite todos os empréstimos nacionais em andamento."
+    },
+    "mitra_dagang_dunia": {
+      "title": "Parceiro Comercial Global",
+      "description": "Realize transações no Mercado de Comércio Global clicando em Vender, Comprar ou Vender Tudo para aumentar o tesouro nacional e expandir o comércio global."
+    },
+    "daya_beli_terjaga": {
+      "title": "Poder de Compra Protegido",
+      "description": "Mantenha o Índice de Satisfação Popular com os Preços dos Bens Básicos acima das metas graduais: 65, 75 e 80. Resgate a recompensa atual para ativar a próxima meta!"
+    },
+    "pembangun_bangsa": {
+      "title": "Construtor da Nação",
+      "description": "Construa instalações de produção, serviços públicos e moradias."
+    },
+    "kota_terhubung": {
+      "title": "Cidades Conectadas",
+      "description": "Construa diversos tipos de infraestrutura de transporte."
+    },
+    "pelayanan_publik_lengkap": {
+      "title": "Serviço Público Completo",
+      "description": "Construa instalações de educação, saúde e outros serviços públicos."
+    },
+    "penjaga_negeri": {
+      "title": "Guardião da Pátria",
+      "description": "Construa infraestrutura de defesa e aumente a prontidão da frota."
+    },
+    "mata_telinga_negara": {
+      "title": "Olhos e Ouvidos da Nação",
+      "description": "Conclua operações de inteligência com sucesso."
+    },
+    "wilayah_terkelola": {
+      "title": "Território Administrado",
+      "description": "Estabilize territórios conquistados ou anexados."
+    },
+    "kesiapan_strategis": {
+      "title": "Prontidão Estratégica",
+      "description": "Conclua metas avançadas de construção ou pesquisa de defesa."
+    },
+    "tanggap_bencana": {
+      "title": "Resposta a Desastres",
+      "description": "Dica: envie ajuda e conclua o atendimento a 100 eventos de desastres naturais que atingirem o país."
+    },
+    "bangun_kelistrikan": {
+      "title": "Construção de Eletricidade",
+      "description": "Dica: construa instalações de Eletricidade até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_mineral_energi": {
+      "title": "Construção de Minerais e Energia",
+      "description": "Dica: construa instalações de Minerais e Energia até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_manufaktur": {
+      "title": "Construção de Manufatura",
+      "description": "Dica: construa instalações de Manufatura até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_peternakan": {
+      "title": "Construção de Pecuária",
+      "description": "Dica: construa instalações de Pecuária até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_agrikultur": {
+      "title": "Construção de Agricultura",
+      "description": "Dica: construa instalações de Agricultura até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_perikanan": {
+      "title": "Construção de Pesca",
+      "description": "Dica: construa instalações de Pesca até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_olahan_pangan": {
+      "title": "Construção de Alimentos Processados",
+      "description": "Dica: construa instalações de Alimentos Processados até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_infrastruktur": {
+      "title": "Construção de Infraestrutura",
+      "description": "Dica: construa instalações de Infraestrutura até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_pendidikan": {
+      "title": "Construção de Educação",
+      "description": "Dica: construa instalações de Educação até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_kesehatan": {
+      "title": "Construção de Saúde",
+      "description": "Dica: construa instalações de Saúde até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_penegakan_hukum": {
+      "title": "Construção de Segurança Pública",
+      "description": "Dica: construa instalações de Segurança Pública até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_olahraga_hiburan": {
+      "title": "Construção de Esportes e Lazer",
+      "description": "Dica: construa instalações de Esportes e Lazer até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_komersial": {
+      "title": "Construção Comercial",
+      "description": "Dica: construa instalações Comerciais até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_rumah_subsidi": {
+      "title": "Construção de Casas Subsidiadas",
+      "description": "Dica: construa instalações de Casas Subsidiadas até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_apartemen": {
+      "title": "Construção de Apartamentos",
+      "description": "Dica: construa instalações de Apartamentos até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_mansion": {
+      "title": "Construção de Mansões",
+      "description": "Dica: construa instalações de Mansões até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "bangun_infrastruktur_militer": {
+      "title": "Construção de Infraestrutura Militar",
+      "description": "Dica: construa instalações de Infraestrutura Militar até atingir a meta de 100 edifícios nacionais para fortalecer a soberania do país."
+    },
+    "riset_ekonomi_industri": {
+      "title": "Pesquisa de Economia e Indústria",
+      "description": "Dica: conclua todos os 12 projetos de pesquisa no setor de Pesquisa de Economia e Indústria no Centro Nacional de Pesquisa e Desenvolvimento."
+    },
+    "riset_militer_pertahanan": {
+      "title": "Pesquisa Militar e de Defesa",
+      "description": "Dica: conclua todos os 18 projetos de pesquisa no setor de Pesquisa Militar e de Defesa no Centro Nacional de Pesquisa e Desenvolvimento."
+    },
+    "riset_diplomasi_intelijen": {
+      "title": "Pesquisa de Diplomacia e Inteligência",
+      "description": "Dica: conclua todos os 25 projetos de pesquisa no setor de Pesquisa de Diplomacia e Inteligência no Centro Nacional de Pesquisa e Desenvolvimento."
+    },
+    "kementerian_sempurna": {
+      "title": "Ministérios no Máximo",
+      "description": "Dica: aprimore todos os 15 ministérios na aba Ministérios até o Nível 20/20 (todos os 20 espaços preenchidos)."
+    },
+    "keamanan_sempurna": {
+      "title": "Segurança Implacável",
+      "description": "Dica: aprimore todos os 4 departamentos de segurança na aba Segurança até o Nível 20/20 (todos os 20 espaços preenchidos)."
+    },
+    "layanan_sempurna": {
+      "title": "Serviços de Excelência",
+      "description": "Dica: aprimore todas as 2 instituições de serviço na aba Serviços até o Nível 20/20 (todos os 20 espaços preenchidos)."
+    },
+    "membangun_kedutaan_besar": {
+      "title": "Construir Embaixadas",
+      "description": "Dica: construa embaixadas oficiais em todos os {target} países parceiros no mundo."
+    },
+    "pakta_non_agresi": {
+      "title": "Pacto de Não Agressão",
+      "description": "Dica: negocie e assine acordos de pacto de não agressão com todos os {target} países parceiros no mundo."
+    },
+    "aliansi_pertahanan": {
+      "title": "Aliança de Defesa",
+      "description": "Dica: forme um pacto de aliança de defesa militar com todos os {target} países parceiros no mundo."
+    },
+    "perjanjian_dagang": {
+      "title": "Tratado Comercial",
+      "description": "Dica: estabeleça parcerias econômicas e ratifique tratados comerciais bilaterais com todos os {target} países parceiros no mundo."
+    },
+    "kontrak_penelitian": {
+      "title": "Contrato de Pesquisa",
+      "description": "Dica: firme contratos bilaterais de cooperação científica e de pesquisa com todos os {target} países parceiros no mundo."
+    },
+    "beri_tentara": {
+      "title": "Enviar Tropas",
+      "description": "Dica: envie contribuições de apoio com tropas militares para todos os {target} países parceiros no mundo."
+    },
+    "beri_hadiah": {
+      "title": "Enviar Presentes",
+      "description": "Dica: envie fundos de auxílio e doações diplomáticas para todos os {target} países parceiros no mundo."
+    },
+    "tingkatkan_hubungan": {
+      "title": "Melhorar Relações",
+      "description": "Dica: conduza diplomacia bilateral intensiva para melhorar as relações com todos os {target} países parceiros no mundo."
+    },
+    "minta_bantuan": {
+      "title": "Solicitar Ajuda",
+      "description": "Dica: solicite e receba pedidos de auxílio diplomático de todos os {target} países parceiros no mundo."
+    },
+    "berikan_wilayah": {
+      "title": "Ceder Território",
+      "description": "Dica: conclua acordos geopolíticos de transferência territorial com {target} países parceiros no mundo."
+    },
+    "kesamaan_agama": {
+      "title": "Solidariedade Religiosa Global",
+      "description": "Construa harmonia com os países do mundo que seguem a mesma religião que o seu país."
+    },
+    "kesamaan_ideologi": {
+      "title": "Parceria Ideológica Global",
+      "description": "Construa união doutrinária com os países do mundo que seguem a mesma ideologia que o seu país."
+    },
+    "tanggap_pandemi": {
+      "title": "Combate à Pandemia",
+      "description": "Dica: responda, aplique medidas de quarentena e recupere a saúde nacional de 100 crises de pandemia global."
+    },
+    "tanggap_epidemi": {
+      "title": "Controle de Epidemias",
+      "description": "Dica: envie ajuda médica emergencial e contenha 100 surtos epidêmicos locais até controlar sua propagação."
+    }
+  },
+  "dynamicBadges": {
+    "welfareTarget": "Meta de bem-estar: {target}/100",
+    "satisfactionTarget": "Meta de satisfação: {target}%",
+    "diseaseMortality": "Mortalidade por doenças: {rate}%",
+    "estimatedLivesAtRisk": "Vidas em risco estimadas: {count}",
+    "currentSurplusMonths": "Superávit atual: {current} / 6 meses",
+    "targetDuration": "Duração da meta: 1 ano (até {date})",
+    "recordedSurplusMonths": "Superávit registrado: {current} / 12 meses",
+    "marketComplete": "Transação no mercado global: concluída",
+    "marketPending": "Nenhuma transação global ainda",
+    "priceTierTarget": "Meta da etapa {stage}: {target}/100",
+    "priceSatisfactionIndex": "Índice de satisfação de preços básicos: {value}/100",
+    "totalFacilities": "Total de instalações: {count}",
+    "researchComplete": "Setor concluído ({current}/{target})",
+    "researchTarget": "Meta: concluir {target} pesquisas",
+    "researchProgress": "Progresso da pesquisa: {current} / {target} concluídas",
+    "allSlotsComplete": "Todos os 20 espaços preenchidos ({current}/{target})",
+    "managementTarget": "Meta: {count} {unit} no nível 20/20",
+    "departmentsMaxed": "Máximo 20/20: {current} / {total} departamentos",
+    "goalComplete": "Concluído ({current}/{target})",
+    "transferComplete": "Transferência concluída ({current}/{target})",
+    "targetCountries": "Meta: {target} países",
+    "countryProgress": "Progresso: {current} / {target} países",
+    "religion": "Religião: {name}",
+    "sameReligion": "Mesma religião: {current} / {target} países",
+    "ideology": "Ideologia: {name}",
+    "sameIdeology": "Mesma ideologia: {current} / {target} países",
+    "disasterComplete": "Desastres superados ({current}/{target})",
+    "disasterTarget": "Meta: {target} desastres",
+    "pandemicComplete": "Pandemias superadas ({current}/{target})",
+    "pandemicTarget": "Meta: {target} pandemias",
+    "epidemicComplete": "Epidemias controladas ({current}/{target})",
+    "epidemicTarget": "Meta: {target} epidemias",
+    "progress": "Progresso: {current} / {target}",
+    "managementUnits": {
+      "ministries": "ministérios",
+      "security": "departamentos de segurança",
+      "services": "instituições de serviço"
+    }
+  },
+  "building_achievements": {
+    "title_template": "Construção de {name}",
+    "desc_template": "Dica: construa +{target} novas instalações nacionais de {name} (progresso a partir de novos edifícios construídos).",
+    "badge_template": "Meta da Etapa {stage}: +{target} Novos Edifícios",
+    "progress_badge": "Novos Edifícios: {current} / {target}",
+    "finished_desc": "Parabéns! Você concluiu todas as etapas de expansão nacional de {name} (+{target} novos edifícios).",
+    "finished_badge": "Construção Concluída (+5.000 Edifícios)",
+    "names": {
+      "kelistrikan": "Eletricidade",
+      "mineral_energi": "Minerais e Energia",
+      "manufaktur": "Manufatura",
+      "peternakan": "Pecuária",
+      "agrikultur": "Agricultura",
+      "perikanan": "Pesca",
+      "olahan_pangan": "Alimentos Processados",
+      "infrastruktur": "Infraestrutura",
+      "pendidikan": "Educação",
+      "kesehatan": "Saúde",
+      "penegakan_hukum": "Segurança Pública",
+      "olahraga_hiburan": "Esportes e Lazer",
+      "komersial": "Comercial",
+      "rumah_subsidi": "Casas Subsidiadas",
+      "apartemen": "Apartamentos",
+      "mansion": "Mansões",
+      "infrastruktur_militer": "Infraestrutura Militar"
+    },
+    "total_facilities": "Total de Instalações Nacionais: {total}"
+  },
+  "noAchievements": "Nenhuma conquista corresponde ao filtro.",
+  "oneYear": "1 Ano"
+}

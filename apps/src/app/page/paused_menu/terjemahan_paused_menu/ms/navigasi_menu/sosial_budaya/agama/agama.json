@@ -1,0 +1,66 @@
+{
+  "title": "Agama & Kepercayaan Negara",
+  "tabCountry": "Agama Negara",
+  "tabWorld": "Dunia",
+  "searchPlaceholder": "Cari agama atau negara...",
+  "sortDefault": "Lalai",
+  "sortAvailableFirst": "Tersedia Dahulu",
+  "sortAZ": "Nama A-Z",
+  "sortZA": "Nama Z-A",
+  "currentReligionBadge": "Sedang Dianuti",
+  "scheduledBadge": "Perubahan Dijadualkan",
+  "scheduledFinishNotice": "Selesai dalam {days} hari ({date})",
+  "instantCostNotice": "Kos Segera: {cost} NEO",
+  "colCountry": "Negara",
+  "colReligion": "Agama Majoriti",
+  "noData": "Tiada data agama.",
+  "religions": {
+    "islam": "Islam",
+    "katolik": "Katolik",
+    "protestan": "Protestan",
+    "kristen_ortodoks": "Kristian Ortodoks",
+    "hindu": "Hindu",
+    "buddha": "Buddha",
+    "yahudi": "Yahudi",
+    "shinto": "Shinto",
+    "ateisme": "Ateisme"
+  },
+  "bonuses": {
+    "islam": "Jumlah makanan dan sumber: +10%",
+    "katolik": "Pengaruh Undian Negara di PBB: +10",
+    "protestan": "Harga jualan: +5%, Harga belian: -5%",
+    "kristen_ortodoks": "Hasil Cukai Pendapatan Peribadi: +5%",
+    "hindu": "Kadar Pertumbuhan Populasi: +8%",
+    "buddha": "Hasil Cukai Alam Sekitar: +10%",
+    "yahudi": "Masa pembinaan kilang dan lombong: -10%",
+    "shinto": "Pengeluaran Elektrik: +10%",
+    "ateisme": "Kelajuan Penyelidikan Sains: +15%"
+  },
+  "confirmModal": {
+    "titleInfo": "Kesan Agama",
+    "titleConfirm": "Sahkan Perubahan Agama",
+    "activeEffects": "Kesan agama yang sedang aktif",
+    "warningText": "Perubahan kepercayaan rasmi negara memerlukan penyesuaian sosial selama 7 hari atau kos segera untuk peralihan pantas.",
+    "btnGradual": "Laksanakan Berperingkat (7 Hari)",
+    "btnInstant": "Laksanakan Segera ({cost} NEO)",
+    "btnCancel": "Batal"
+  },
+  "fundsModal": {
+    "title": "Dana Tidak Mencukupi!",
+    "desc": "Anda memerlukan {cost} NEO untuk melakukan perubahan segera ini.",
+    "currentTreasury": "Perbendaharaan negara anda ketika ini: {money} NEO",
+    "btnTakeLoan": "Ambil Pinjaman",
+    "btnClose": "Tutup"
+  },
+  "noSpecificBonus": "Tiada bonus khusus",
+  "feedback": {
+    "pendingChange": "Perubahan agama lain masih menunggu penyelesaian. Tunggu sehingga selesai sebelum menjadualkan perubahan baharu.",
+    "invalidDate": "Tarikh perubahan agama tidak sah."
+  },
+  "changeMessages": {
+    "instant": "Agama negara terus ditukar kepada {religion}. Kos perubahan {cost} NEO.",
+    "instantCanceled": "Agama negara terus ditukar kepada {religion}. Jadual perubahan sebelum ini dibatalkan. Kos perubahan {cost} NEO.",
+    "scheduled": "Perubahan agama kepada {religion} dijadualkan dalam {days} hari. Kos {cost} NEO telah ditolak."
+  },
+  "ariaLabel": "Bahagian agama dan kepercayaan"
+}

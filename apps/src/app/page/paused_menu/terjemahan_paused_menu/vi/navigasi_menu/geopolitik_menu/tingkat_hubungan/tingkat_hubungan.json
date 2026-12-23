@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "Mức độ Quan hệ Ngoại giao",
+    "infoTitle": "Mức độ Quan hệ",
+    "infoDescription": "Xem mức độ quan hệ ngoại giao với các quốc gia khác, duyệt danh sách quốc gia theo quan hệ và sử dụng các hành động ngoại giao hiện có để cải thiện quan hệ. Quan hệ có thể ảnh hưởng đến hợp tác song phương cũng như phản ứng của các quốc gia khác."
+  },
+  "toolbar": {
+    "legend": "Chú giải Quan hệ",
+    "improveAllAria": "Cải thiện quan hệ với tất cả quốc gia",
+    "improveAllTitle": "Cải thiện Quan hệ Toàn bộ Quốc gia",
+    "searchAria": "Tìm quốc gia hoặc châu lục",
+    "searchPlaceholder": "Tìm quốc gia / châu lục..."
+  },
+  "table": {
+    "number": "STT",
+    "country": "Tên Quốc gia",
+    "continent": "Châu lục",
+    "embassies": "Đại sứ quán",
+    "relation": "Mức độ Quan hệ",
+    "sortNumber": "Sắp xếp theo số thứ tự",
+    "sortCountry": "Sắp xếp theo tên quốc gia",
+    "sortContinent": "Sắp xếp theo châu lục",
+    "sortEmbassies": "Sắp xếp theo trạng thái đại sứ quán",
+    "sortRelation": "Sắp xếp theo mức độ quan hệ",
+    "emptySearch": "Không có dữ liệu nào khớp với tìm kiếm \"{query}\".",
+    "embassyPresent": "Có Đại sứ quán",
+    "embassyAbsent": "Không có"
+  },
+  "legend": {
+    "title": "Chỉ báo Quan hệ Ngoại giao",
+    "countryCount": "({count} quốc gia)"
+  },
+  "statuses": {
+    "veryPoor": "Rất Tệ",
+    "poor": "Tệ",
+    "neutral": "Trung lập",
+    "good": "Tốt",
+    "veryGood": "Rất Tốt"
+  },
+  "continents": {
+    "asia": "Châu Á",
+    "africa": "Châu Phi",
+    "europe": "Châu Âu",
+    "northAmerica": "Bắc Mỹ",
+    "southAmerica": "Nam Mỹ",
+    "oceania": "Châu Đại Dương",
+    "other": "Khác"
+  },
+  "diplomacy": {
+    "choosePath": "Chọn Con đường Ngoại giao",
+    "moneyPath": "Con đường Tiền bạc (NEO)",
+    "commodityGiftPath": "Con đường Tặng Hàng hóa",
+    "allCountries": "Tất cả Quốc gia"
+  },
+  "humanitarianAid": {
+    "title": "Chương trình Viện trợ Nhân đạo",
+    "inDevelopmentLine1": "Đang trong",
+    "inDevelopmentLine2": "Quá trình Phát triển",
+    "description": "Hệ thống gửi viện trợ nhân đạo quốc tế đang trong giai đoạn xây dựng. Hãy tiếp tục theo dõi tiến độ để củng cố uy tín và vị thế dẫn dắt nhân đạo của bạn.",
+    "comingSoon": "Sắp Ra mắt"
+  }
+}

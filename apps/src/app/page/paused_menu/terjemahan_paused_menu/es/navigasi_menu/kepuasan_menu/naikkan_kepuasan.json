@@ -1,0 +1,50 @@
+{
+  "title": "Satisfacción Pública",
+  "infoButton": "Información sobre cómo aumentar la satisfacción pública",
+  "civilSatisfaction": "Satisfacción Civil:",
+  "statisticsTab": "Estadísticas",
+  "increaseTab": "Aumentar Satisfacción",
+  "events": {
+    "concert": "Concierto",
+    "festival": "Festival",
+    "carnival": "Carnaval",
+    "davisCup": "Copa Davis",
+    "rugbyWorldCup": "Copa Mundial de Rugby",
+    "olympics": "Juegos Olímpicos",
+    "fifaWorldCup": "Copa Mundial de la FIFA",
+    "f1Race": "Carrera de F1"
+  },
+  "finished": "Finalizado: {date}",
+  "satisfactionBonus": "+{value}% Satisfacción",
+  "sportsBonus": "+Bono del Ministerio de Deportes ({value}%)",
+  "duration": "Duración: {days} días",
+  "ongoing": "En curso",
+  "chooseEvent": "Elegir Evento",
+  "feedback": {
+    "success": "¡El presidente lanzó el programa {title}! El presupuesto se redujo en -{cost} NEO. El evento dura {duration} días y finalizará aumentando la satisfacción el {endDate}."
+  },
+  "info": {
+    "title": "Información sobre el Aumento de la Satisfacción Pública",
+    "statisticsTitle": "Pestaña Estadísticas",
+    "statisticsDescription": "Muestra un panel completo del estado actual de la satisfacción pública. Incluye gráficos históricos, factores que influyen en la satisfacción (economía, seguridad, servicios públicos) y proyecciones de tendencia para los próximos días.",
+    "statisticsUse": "Ideal para: un análisis en profundidad antes de tomar decisiones estratégicas.",
+    "increaseTitle": "Pestaña Aumentar Satisfacción",
+    "increaseDescription": "Muestra la lista de eventos y programas públicos que el presidente puede lanzar para aumentar la satisfacción ciudadana. Cada evento tiene su propio costo, duración y aumento de satisfacción.",
+    "eventCompletion": "Los eventos transcurren según su duración; el aumento de satisfacción se aplica al finalizar el evento.",
+    "singleEvent": "Solo puede haber un evento activo a la vez.",
+    "diplomacyBonus": "El bono de investigación de Diplomacia de Eventos puede aumentar significativamente el efecto del evento.",
+    "tip": "Consejo: Revisa primero la pestaña Estadísticas para ver el nivel actual de satisfacción y luego elige el evento más adecuado en la pestaña Aumentar Satisfacción.",
+    "understood": "Entendido"
+  },
+  "insufficientFunds": {
+    "title": "Fondos Insuficientes",
+    "closeLabel": "Cerrar ventana de fondos insuficientes",
+    "failed": "¡{action} falló!",
+    "description": "El tesoro nacional no tiene fondos suficientes para realizar esta acción.",
+    "required": "Fondos requeridos:",
+    "available": "Tesoro disponible:",
+    "shortage": "Déficit de fondos:",
+    "takeLoan": "Solicitar Préstamo",
+    "sponsor": "Patrocinar {title}"
+  }
+}

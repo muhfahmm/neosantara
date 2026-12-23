@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "Kontrol Edilen Bölgeler",
+    "infoTitle": "Kontrol Edilen Bölgeler",
+    "infoDescription": "Bu liste tamamen ilhak edilmiş ülkeleri ve ayrı olarak kontrol edilen şehirleri içerir. Veriler haritadaki kontrol değişikliklerini takip eder.",
+    "emptyTitle": "Henüz kontrol edilen bölge yok",
+    "emptyDescription": "{country} tarafından kontrol edilen bölgeler veya şehirler burada görünecektir.",
+    "countryFallback": "Ülke"
+  },
+  "summary": {
+    "description": "{country} kontrolündeki bölgeler",
+    "annexedCountries": "İlhak edilen ülkeler: {count}",
+    "capturedCities": "Ele geçirilen şehirler: {count}"
+  },
+  "territory": {
+    "fullAnnexation": "Tam ilhak",
+    "capturedCityCount": "{count} şehir ele geçirildi",
+    "showCities": "Şehirleri gör ({count})"
+  }
+}

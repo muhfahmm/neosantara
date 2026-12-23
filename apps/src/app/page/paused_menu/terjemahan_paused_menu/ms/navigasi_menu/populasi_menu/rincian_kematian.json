@@ -1,0 +1,23 @@
+{
+  "title": "Perincian Kadar Kematian",
+  "dailyDeaths": "Kematian Harian",
+  "perHour": "/jam",
+  "factors": "Faktor yang Mempengaruhi",
+  "lifeExpectancy": "Jangka Hayat",
+  "years": "tahun",
+  "lifeExpectancyDescription": "Semakin tinggi jangka hayat, semakin rendah kadar kematian.",
+  "security": "Tahap Keselamatan",
+  "securityDescription": "Persekitaran yang selamat mengurangkan kematian akibat kemalangan & jenayah.",
+  "homeless": "Gelandangan",
+  "homelessCount": "{count} orang ({ratio}%)",
+  "homelessDescription": "Setiap 1% gelandangan meningkatkan kematian sebanyak 5%.",
+  "healthFacilities": "Kemudahan Kesihatan",
+  "open": "Buka",
+  "points": "MATA",
+  "ratio": "(nisbah {value})",
+  "healthDescription": "Ketersediaan hospital mengurangkan kematian akibat penyakit yang boleh dirawat.",
+  "foodSecurity": "Jaminan Makanan",
+  "foodDescription": "Ketersediaan makanan yang mencukupi mengurangkan risiko kekurangan zat makanan.",
+  "lawEnforcement": "Penguatkuasaan Undang-Undang",
+  "lawDescription": "Kepuasan undang-undang & kepolisan daripada Indeks Kesejahteraan."
+}

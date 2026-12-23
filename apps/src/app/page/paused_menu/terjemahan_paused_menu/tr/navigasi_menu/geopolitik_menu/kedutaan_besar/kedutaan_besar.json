@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "Yabancı Büyükelçilik Ofisleri"
+  },
+  "info": {
+    "title": "Büyükelçilikler",
+    "description": "Diplomatik temsilcilikleri yönetin ve ülkeniz için kayıtlı büyükelçilikleri veya ortakları görüntüleyin. Büyükelçilik ilişkileri ülkeler arası iletişimi destekler; büyükelçiliklere yönelik işlemler ilişkileri ve iş birliğini etkileyebilir."
+  },
+  "empty": {
+    "title": "Henüz kayıtlı yabancı büyükelçilik yok.",
+    "description": "Diplomatik ilişki kurmaya başlamak için ülke detay sayfasından bir büyükelçilik inşa edin."
+  },
+  "status": {
+    "active": "Aktif"
+  },
+  "types": {
+    "embassy": "Büyükelçilik",
+    "trade": "Ticaret"
+  },
+  "labels": {
+    "continent": "Kıta"
+  },
+  "actions": {
+    "viewDetails": "Detayları Gör",
+    "destroyEmbassy": "Büyükelçiliği Yık",
+    "close": "Kapat"
+  },
+  "confirm": {
+    "title": "Büyükelçilik Yıkımını Onayla",
+    "message": "{country} ülkesindeki Büyükelçiliği yıkmak istediğinizden emin misiniz? Bu işlem geri alınamaz ve diplomatik ilişkileri koparacaktır."
+  },
+  "success": {
+    "title": "Başarılı",
+    "message": "{country} ülkesindeki Büyükelçilik yıkıldı."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "Ambassades étrangères"
+  },
+  "info": {
+    "title": "Ambassades",
+    "description": "Gérez vos représentations diplomatiques et consultez les ambassades ou partenaires enregistrés pour votre pays. Les relations d'ambassade soutiennent la communication entre nations ; toute action envers une ambassade peut affecter les relations et la coopération."
+  },
+  "empty": {
+    "title": "Aucune ambassade étrangère enregistrée pour le moment.",
+    "description": "Établissez une ambassade depuis la page de détails d'un pays pour commencer à nouer des relations diplomatiques."
+  },
+  "status": {
+    "active": "Active"
+  },
+  "types": {
+    "embassy": "Ambassade",
+    "trade": "Commerce"
+  },
+  "labels": {
+    "continent": "Continent"
+  },
+  "actions": {
+    "viewDetails": "Voir les détails",
+    "destroyEmbassy": "Détruire l'ambassade",
+    "close": "Fermer"
+  },
+  "confirm": {
+    "title": "Confirmer la destruction de l'ambassade",
+    "message": "Voulez-vous vraiment détruire l'ambassade située en/au {country} ? Cette action est irréversible et rompra les relations diplomatiques."
+  },
+  "success": {
+    "title": "Succès",
+    "message": "L'ambassade en/au {country} a été détruite."
+  }
+}

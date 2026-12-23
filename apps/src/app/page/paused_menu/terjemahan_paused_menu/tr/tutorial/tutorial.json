@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "advisorAlt": "Devlet Danışmanı",
+    "message": "Hoş geldiniz, {playerName}. Bugün devlet başkanı olarak ilk gününüz.",
+    "skip": "BİTİR",
+    "continue": "DEVAM ET"
+  },
+  "overlay": {
+    "stepCount": "{total} adımdan {current}. adım",
+    "skip": "Atla",
+    "previous": "Geri",
+    "next": "İleri",
+    "finish": "Bitir"
+  },
+  "steps": {
+    "tampilanUtama": {
+      "title": "Ana Ekran",
+      "body": "Harita ülke topraklarını gösterir; simülasyon tarihi oyun içi zamanı belirtir. Bütçe hazineyi ve net bakiyeyi, nüfus toplam kişi sayısını, memnuniyet ise halkın değerlendirmesini yansıtır."
+    },
+    "aturWaktu": {
+      "title": "Zamanı Ayarla",
+      "body": "Simülasyonu kontrol etmek için başlat/duraklat düğmesini ve hız ayarını kullanın; zaman ilerledikçe ülkenin durumu değişir. Başlatıp duraklatmayı deneyin veya okuduktan sonra devam edin."
+    },
+    "kondisiEkonomi": {
+      "title": "Ekonomik Durum",
+      "body": "Ülkenin gelir ve giderlerini incelemek için Ekonomi menüsünü açın. Net bütçe bakiyenizin artıda mı yoksa ekside mi olduğunu görmek için ikisini karşılaştırın."
+    },
+    "pembangunanSederhana": {
+      "title": "Temel İnşaat",
+      "body": "İnşaat menüsünü açın ve kurmak istediğiniz tesisi veya üretimi seçin. Bir birim inşa etmeden önce maliyetini ve malzeme gereksinimlerini kontrol edin. Bu adım isteğe bağlıdır, herhangi bir satın alma zorunlu değildir."
+    },
+    "simpanPermainan": {
+      "title": "Oyunu Kaydet",
+      "body": "Bir kayıt yuvası seçmek için Oyun Menüsü veya Kaydet düğmesi üzerinden oyunu kaydedin. İlerlemenize daha sonra devam edebilirsiniz; bundan sonra ülkeyi tek başınıza yönetmeye hazırsınız."
+    }
+  }
+}

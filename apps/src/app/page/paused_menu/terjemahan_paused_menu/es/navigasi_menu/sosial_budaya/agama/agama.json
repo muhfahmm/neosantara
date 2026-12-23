@@ -1,0 +1,66 @@
+{
+  "title": "Religión y Creencias Nacionales",
+  "tabCountry": "Religión Nacional",
+  "tabWorld": "Mundo",
+  "searchPlaceholder": "Buscar religión o país...",
+  "sortDefault": "Predeterminado",
+  "sortAvailableFirst": "Disponibles Primero",
+  "sortAZ": "Nombre A-Z",
+  "sortZA": "Nombre Z-A",
+  "currentReligionBadge": "Actualmente Practicada",
+  "scheduledBadge": "Cambio Programado",
+  "scheduledFinishNotice": "Finaliza en {days} días ({date})",
+  "instantCostNotice": "Costo Instantáneo: {cost} NEO",
+  "colCountry": "País",
+  "colReligion": "Religión Mayoritaria",
+  "noData": "No hay datos de religión.",
+  "religions": {
+    "islam": "Islam",
+    "katolik": "Catolicismo",
+    "protestan": "Protestantismo",
+    "kristen_ortodoks": "Cristianismo Ortodoxo",
+    "hindu": "Hinduismo",
+    "buddha": "Budismo",
+    "yahudi": "Judaísmo",
+    "shinto": "Sintoísmo",
+    "ateisme": "Ateísmo"
+  },
+  "bonuses": {
+    "islam": "Cantidad de alimentos y recursos: +10%",
+    "katolik": "Influencia de voto del país en la ONU: +10",
+    "protestan": "Precios de venta: +5%, precios de compra: -5%",
+    "kristen_ortodoks": "Ingresos por Impuesto sobre la Renta Personal: +5%",
+    "hindu": "Tasa de Crecimiento Poblacional: +8%",
+    "buddha": "Ingresos por Impuestos Ambientales: +10%",
+    "yahudi": "Tiempo de construcción de fábricas y minas: -10%",
+    "shinto": "Producción de Electricidad: +10%",
+    "ateisme": "Velocidad de Investigación Científica: +15%"
+  },
+  "confirmModal": {
+    "titleInfo": "Efectividad de la Religión",
+    "titleConfirm": "Confirmar Cambio de Religión",
+    "activeEffects": "Efectos religiosos actualmente activos",
+    "warningText": "Cambiar la creencia oficial del país requiere una adaptación social de 7 días o un costo instantáneo para una transición inmediata.",
+    "btnGradual": "Aplicar Gradualmente (7 Días)",
+    "btnInstant": "Aplicar al Instante ({cost} NEO)",
+    "btnCancel": "Cancelar"
+  },
+  "fundsModal": {
+    "title": "¡Fondos Insuficientes!",
+    "desc": "Necesitas {cost} NEO para realizar este cambio instantáneo.",
+    "currentTreasury": "Tu tesoro nacional actual: {money} NEO",
+    "btnTakeLoan": "Pedir un Préstamo",
+    "btnClose": "Cerrar"
+  },
+  "noSpecificBonus": "Sin bonificación específica",
+  "feedback": {
+    "pendingChange": "Otro cambio de religión aún está pendiente de completarse. Espera a que finalice antes de programar un nuevo cambio.",
+    "invalidDate": "La fecha de cambio de religión no es válida."
+  },
+  "changeMessages": {
+    "instant": "La religión nacional se ha cambiado al instante a {religion}. Costo del cambio: {cost} NEO.",
+    "instantCanceled": "La religión nacional se ha cambiado al instante a {religion}. Se canceló el cambio programado anteriormente. Costo del cambio: {cost} NEO.",
+    "scheduled": "El cambio de religión a {religion} está programado en {days} días. Se han descontado {cost} NEO."
+  },
+  "ariaLabel": "Sección de religión y creencias"
+}

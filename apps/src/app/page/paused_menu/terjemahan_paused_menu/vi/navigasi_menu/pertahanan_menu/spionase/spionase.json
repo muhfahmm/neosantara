@@ -1,0 +1,103 @@
+{
+  "menu": {
+    "title": "Gián Điệp",
+    "targetFallback": "Mục tiêu",
+    "infoTitle": "Tình Báo",
+    "infoDescription": "Sử dụng Gián Điệp để thu thập thông tin của quốc gia khác. Mỗi chiến dịch đều tiêu tốn ngân sách và có thể gây hệ lụy ngoại giao; hãy cân nhắc rủi ro và kết quả kỳ vọng trước khi chọn mục tiêu.",
+    "searchPlaceholder": "Tìm quốc gia mục tiêu...",
+    "searchAriaLabel": "Tìm quốc gia mục tiêu",
+    "spionageTab": "Gián Điệp",
+    "sabotageTab": "Phá Hoại"
+  },
+  "table": {
+    "number": "STT",
+    "country": "Quốc Gia",
+    "land": "Lục quân",
+    "sea": "Hải quân",
+    "air": "Không quân",
+    "totalPower": "Tổng Sức Mạnh",
+    "actions": "Hành Động",
+    "actionTitle": "Phát động nhiệm vụ gián điệp",
+    "actionAria": "Phát động nhiệm vụ gián điệp tới {country}"
+  },
+  "confirmation": {
+    "title": "Xác Nhận Gián Điệp {target}",
+    "operationTarget": "Mục Đích Chiến Dịch Gián Điệp",
+    "personnelTitle": "Nhân Sự Tình Báo",
+    "personnelCount": "Điệp viên: {count}",
+    "recruit": "Tuyển dụng",
+    "sendPersonnel": "Nhân sự cử đi:",
+    "maximum": "Tối đa ({count})",
+    "decrease": "Giảm nhân sự gián điệp",
+    "increase": "Tăng nhân sự gián điệp",
+    "countAria": "Số lượng nhân sự gián điệp",
+    "cancel": "Hủy",
+    "launch": "Phát Động Nhiệm Vụ",
+    "depleted": "Hết Điệp Viên",
+    "insufficientPersonnel": "Hiện có {available} điệp viên, nhưng chiến dịch yêu cầu {required} nhân sự.",
+    "targets": {
+      "militer": {
+        "label": "Tình Báo Quân Sự & Quốc Phòng",
+        "description": "Xâm nhập bộ chỉ huy quân sự để tiết lộ số lượng lực lượng, công nghệ tác chiến và mức độ sẵn sàng chiến đấu."
+      },
+      "ekonomi": {
+        "label": "Tình Báo Kinh Tế & Ngân Sách",
+        "description": "Tiết lộ số dư ngân sách quốc gia, thuế suất và ước tính thu thuế hàng ngày."
+      }
+    }
+  },
+  "fuel": {
+    "label": "Chi phí di chuyển",
+    "calculating": "Đang tính toán...",
+    "barrels": "thùng dầu",
+    "stock": "Tồn kho",
+    "remaining": "Còn lại",
+    "fallback": "Chưa có biểu phí cơ sở dữ liệu; chi phí đang dùng mức ước tính tạm thời.",
+    "insufficient": "Lượng dầu mỏ tồn kho không đủ",
+    "warning": "Cảnh báo: lượng dầu còn lại thấp hơn nhu cầu hàng ngày của nhà máy nhiệt điện hơi nước ({amount} thùng)."
+  },
+  "recruit": {
+    "title": "Tuyển Điệp Viên",
+    "personnelNow": "Điệp Viên Hiện Có:",
+    "person": "nhân sự",
+    "costPerPerson": "Chi Phí Mỗi Người:",
+    "count": "Số Lượng Tuyển:",
+    "maximum": "Tối đa ({count})",
+    "totalCost": "Tổng Chi Phí Tuyển:",
+    "availableBalance": "Ngân Khố / Số Dư Hiện Có:",
+    "confirm": "Tuyển ({count})",
+    "insufficientFunds": "Không Đủ NEO"
+  },
+  "result": {
+    "title": "Kết Quả Chiến Dịch Gián Điệp",
+    "success": "Nhiệm Vụ Gián Điệp Thành Công",
+    "failure": "Nhiệm Vụ Gián Điệp Thất Bại",
+    "successMessage": "Chiến dịch gián điệp{operationTarget} tại {target} đã thành công. Đặc vụ tình báo của chúng ta đã thu thập được thông tin mật của mục tiêu.",
+    "failureMessage": "Chiến dịch gián điệp{operationTarget} tại {target} đã thất bại. Đặc vụ tình báo bị cơ quan an ninh sở tại phát hiện.",
+    "successChance": "Tỷ lệ thành công khi phát động chiến dịch:",
+    "close": "Đóng"
+  },
+  "report": {
+    "fiscalTitle": "Báo Cáo Tài Khóa {country}",
+    "budget": "Ngân Sách Quốc Gia",
+    "dailyTax": "Ước Tính Thu Thuế",
+    "daily": "ngày",
+    "militaryTitle": "Báo Cáo Sức Mạnh Quân Sự {country}",
+    "land": "Lục quân",
+    "air": "Không quân",
+    "sea": "Hải quân",
+    "unitsAndPower": "{units} đơn vị · sức mạnh {power}",
+    "total": "Tổng: {units} đơn vị · sức mạnh {power} · HP {health}",
+    "noUnits": "Không phát hiện đơn vị nào.",
+    "unit": "đơn vị",
+    "power": "sức mạnh",
+    "health": "HP",
+    "taxLabels": {
+      "income_tax": "Thuế Thu Nhập Cá Nhân",
+      "corporate_tax": "Thuế Doanh Nghiệp",
+      "vat": "Thuế Giá Trị Gia Tăng (VAT)",
+      "cigarette_tax": "Thuế Tiêu Thụ Đặc Biệt",
+      "environment_tax": "Thuế Môi Trường"
+    }
+  }
+}

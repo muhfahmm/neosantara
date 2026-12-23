@@ -1,0 +1,19 @@
+{
+  "initiatives": {
+    "cashTransfer": "Bantuan Tunai Terus",
+    "foodSubsidy": "Subsidi Makanan Asas",
+    "studentAid": "Bantuan Pendidikan Pelajar",
+    "healthCoverage": "Jaminan Kesihatan Sejagat",
+    "housingUpgrade": "Penambahbaikan Perumahan Rakyat",
+    "nationalMarket": "Pasar Murah Kebangsaan"
+  },
+  "success": "Inisiatif \"{title}\" berjaya dilancarkan! Sasaran siap: {date}.",
+  "running": "Sedang Berjalan",
+  "welfareBoost": "Lonjakan Kesejahteraan: +{value}%",
+  "cost": "Kos:",
+  "duration": "Tempoh:",
+  "days": "{value} hari",
+  "active": "Aktif",
+  "launch": "Lancarkan",
+  "sponsor": "Biayai {title}"
+}

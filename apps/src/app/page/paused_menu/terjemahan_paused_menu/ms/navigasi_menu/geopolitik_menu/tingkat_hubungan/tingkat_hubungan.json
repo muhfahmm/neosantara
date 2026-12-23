@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "Tahap Hubungan Diplomatik",
+    "infoTitle": "Tahap Hubungan",
+    "infoDescription": "Lihat tahap hubungan diplomatik dengan negara lain, semak negara mengikut hubungan, dan gunakan tindakan diplomasi yang tersedia untuk memperbaikinya. Hubungan boleh mempengaruhi kerjasama dua hala serta tindak balas negara lain."
+  },
+  "toolbar": {
+    "legend": "Petunjuk Hubungan",
+    "improveAllAria": "Tingkatkan hubungan semua negara",
+    "improveAllTitle": "Tingkatkan Hubungan Semua Negara",
+    "searchAria": "Cari negara atau benua",
+    "searchPlaceholder": "Cari negara / benua..."
+  },
+  "table": {
+    "number": "No",
+    "country": "Nama Negara",
+    "continent": "Benua",
+    "embassies": "Kedutaan Besar",
+    "relation": "Tahap Hubungan",
+    "sortNumber": "Susun mengikut nombor",
+    "sortCountry": "Susun mengikut nama negara",
+    "sortContinent": "Susun mengikut benua",
+    "sortEmbassies": "Susun mengikut status kedutaan",
+    "sortRelation": "Susun mengikut tahap hubungan",
+    "emptySearch": "Tiada data yang sepadan dengan carian \"{query}\".",
+    "embassyPresent": "Ada Kedutaan",
+    "embassyAbsent": "Tiada"
+  },
+  "legend": {
+    "title": "Petunjuk Hubungan Diplomatik",
+    "countryCount": "({count} negara)"
+  },
+  "statuses": {
+    "veryPoor": "Sangat Buruk",
+    "poor": "Buruk",
+    "neutral": "Neutral",
+    "good": "Baik",
+    "veryGood": "Sangat Baik"
+  },
+  "continents": {
+    "asia": "Asia",
+    "africa": "Afrika",
+    "europe": "Eropah",
+    "northAmerica": "Amerika Utara",
+    "southAmerica": "Amerika Selatan",
+    "oceania": "Oceania",
+    "other": "Lain-lain"
+  },
+  "diplomacy": {
+    "choosePath": "Pilih Laluan Diplomasi",
+    "moneyPath": "Laluan Wang (NEO)",
+    "commodityGiftPath": "Laluan Hadiah Komoditi",
+    "allCountries": "Semua Negara"
+  },
+  "humanitarianAid": {
+    "title": "Program Bantuan Kemanusiaan",
+    "inDevelopmentLine1": "Dalam",
+    "inDevelopmentLine2": "Pembangunan",
+    "description": "Sistem penghantaran bantuan kemanusiaan antarabangsa sedang dalam peringkat pembangunan. Nantikan perkembangannya untuk memperkukuh reputasi dan pengaruh kemanusiaan anda.",
+    "comingSoon": "Akan Datang"
+  }
+}

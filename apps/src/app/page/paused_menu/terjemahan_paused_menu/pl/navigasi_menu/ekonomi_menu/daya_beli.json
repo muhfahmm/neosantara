@@ -1,0 +1,156 @@
+{
+  "title": "Kontrola cen artykułów pierwszej potrzeby",
+  "monthUnit": "miesiąc",
+  "tabs": {
+    "essentials": "Ceny artykułów pierwszej potrzeby",
+    "subsidyPolicy": "Polityka dotacji"
+  },
+  "subsidy": {
+    "title": "Alokacja i polityka dotacji",
+    "infoButton": "Informacje o alokacji i polityce dotacji",
+    "confirm": "Potwierdź",
+    "categories": {
+      "all": "Wszystkie sektory"
+    },
+    "summary": {
+      "totalBudget": "Łączne obciążenie budżetu dotacjami",
+      "activeSectors": "Aktywne sektory / Łącznie",
+      "sectorCount": "{active} z {total} sektorów",
+      "approvalSupport": "Wsparcie zadowolenia obywateli",
+      "approvalValue": "+{percent}% poziomu poparcia",
+      "populationImpact": "Wpływ netto na populację",
+      "saved": "Alokacja dotacji została pomyślnie zaktualizowana!"
+    },
+    "sidebarLabel": "Kategorie polityki dotacji",
+    "viewDetails": "Zobacz szczegóły polityki",
+    "viewItemDetails": "Zobacz szczegóły dotacji {item}",
+    "enableItem": "Włącz dotację {item}",
+    "disableItem": "Wyłącz dotację {item}",
+    "changes": {
+      "reinstated": "{name}: dotacja przywrócona/włączona",
+      "revoked": "{name}: dotacja cofnięta"
+    },
+    "info": {
+      "title": "Informacje o alokacji i polityce dotacji",
+      "description": "Wybierz programy dotacji dla różnych sektorów i sprawdź ich miesięczny koszt przed zmianą alokacji. Dotacje obciążają budżet państwa oraz mogą wpływać na poparcie społeczne i przyrost populacji.",
+      "satisfaction": "Wskaźnik zadowolenia obywateli (Dotacje)"
+    },
+    "confirmation": {
+      "title": "Potwierdzenie polityki dotacji",
+      "description": "Zmiany w alokacji dotacji zostaną zastosowane. Kontynuować?",
+      "back": "Wstecz",
+      "confirm": "Tak, potwierdź"
+    }
+  },
+  "infoButton": "Informacje o kontroli cen artykułów pierwszej potrzeby",
+  "confirm": "Potwierdź",
+  "loading": "Ładowanie danych cenowych kraju...",
+  "noData": "Brak dostępnych danych cenowych dla tego kraju.",
+  "currentValue": "Aktualna wartość",
+  "populationImpact": "Wpływ na populację",
+  "subsidyActive": "Dotacja do artykułów podstawowych: aktywna",
+  "errors": {
+    "loadFailed": "Nie udało się załadować danych cenowych z bazy danych."
+  },
+  "commodities": {
+    "rice": "Ryż",
+    "beef": "Wołowina",
+    "chicken": "Drób",
+    "cookingOil": "Olej spożywczy",
+    "sugar": "Cukier",
+    "eggs": "Jaja",
+    "electricity": "Energia elektryczna",
+    "water": "Woda"
+  },
+  "info": {
+    "title": "Informacje o kontroli cen artykułów pierwszej potrzeby",
+    "description": "Ustal krajowe ceny dla każdego artykułu pierwszej potrzeby. Ceny wpływają na zadowolenie obywateli oraz na populację.",
+    "satisfaction": "Wskaźnik zadowolenia obywateli (Ceny podstawowe)",
+    "populationImpact": "Wpływ cen podstawowych na populację: {percent}% / miesiąc"
+  },
+  "confirmation": {
+    "title": "Potwierdzenie polityki cenowej",
+    "changesApply": "Zmiany cen artykułów pierwszej potrzeby zostaną zastosowane. Kontynuować?",
+    "noChanges": "Brak zmian cen. Potwierdź, aby wrócić do okna dialogowego.",
+    "back": "Wstecz",
+    "yes": "Tak, potwierdź"
+  },
+  "subsidyDetail": {
+    "title": "Szczegóły polityki dotacji",
+    "sectorBadge": "SEKTOR: {category}",
+    "policyDescription": "Opis polityki",
+    "budgetCost": "Obciążenie budżetu",
+    "approvalBonus": "Premia do zadowolenia",
+    "approvalUnit": "Poparcie",
+    "inflationReduction": "Redukcja inflacji",
+    "inflationUnit": "Inflacja",
+    "revocationRisk": "Ryzyko cofnięcia",
+    "currentAllocationStatus": "Aktualny status alokacji",
+    "statusActive": "Dotacja aktywna",
+    "statusInactive": "Nieaktywna",
+    "revokeSubsidy": "Cofnij dotację",
+    "activateSubsidy": "Włącz dotację",
+    "revocationRiskLevels": {
+      "low": "Niskie",
+      "medium": "Średnie",
+      "high": "Wysokie",
+      "critical": "Krytyczne"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Utrzymuje przystępne ceny paliwa dla floty transportu publicznego, dystrybucji logistycznej i obywateli."
+      },
+      "sub_listrik": {
+        "description": "Wsparcie taryf energii elektrycznej specjalnie dla gospodarstw domowych o niskich dochodach oraz obiektów użyteczności publicznej."
+      },
+      "sub_lpg": {
+        "description": "Zapewnia dostępność dotowanych butli gazowych do gotowania dla uboższych rodzin i mikroprzedsiębiorstw."
+      },
+      "sub_pdam": {
+        "description": "Dotowane taryfy zaopatrzenia w wodę pitną dla gęsto zaludnionych osiedli oraz regionów zagrożonych niedoborem wody."
+      },
+      "sub_pupuk": {
+        "description": "Alokacja dotowanych nawozów i nasion w celu obniżenia kosztów produkcji rolnej i zabezpieczenia krajowych dostaw żywności."
+      },
+      "sub_sembako": {
+        "description": "Interwencja rynkowa w zakresie dostaw pszenicy, ryżu, oleju spożywczego i cukru podczas gwałtownego wzrostu inflacji."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Bezpłatna comiesięczna dystrybucja paczek z podstawowymi produktami spożywczymi dla rodzin objętych pomocą społeczną."
+      },
+      "sub_pendidikan": {
+        "description": "Zwolnienie z opłat za szkoły publiczne oraz pełne stypendia dla zdolnych uczniów i studentów z uboższych rodzin."
+      },
+      "sub_bpjs": {
+        "description": "Opłacanie składek publicznego ubezpieczenia zdrowotnego dla osób w trudnej sytuacji materialnej i pracowników sektora nieformalnego."
+      },
+      "sub_vaksin": {
+        "description": "Program podstawowych szczepień dzieci oraz bezpłatnych szczepień ochronnych we wszystkich lokalnych przychodniach i szpitalach."
+      },
+      "sub_transport_publik": {
+        "description": "Zniżki na bilety kolei aglomeracyjnej i autobusów miejskich w celu ograniczenia emisji oraz wydatków mieszkańców."
+      },
+      "sub_perumahan": {
+        "description": "Niskooprocentowane wsparcie i zachęty dla mieszkań dotowanych przeznaczonych dla rodzin o niskich dochodach."
+      },
+      "sub_ev": {
+        "description": "Obniżki cen i ulgi podatkowe wspierające wdrażanie pojazdów silnikowych opartych na ekologicznej energii."
+      },
+      "sub_kur": {
+        "description": "Wsparcie niskim oprocentowaniem pożyczek na kapitał obrotowy dla małych firm, niezależnych handlowców i lokalnej przedsiębiorczości."
+      },
+      "sub_pajak_umkm": {
+        "description": "Zwolnienie z obowiązku podatku dochodowego dla rozwijających się mikroprzedsiębiorstw."
+      },
+      "sub_blt": {
+        "description": "Bezpośrednie transfery gotówkowe dla najuboższej grupy społecznej w celu utrzymania jej siły nabywczej."
+      },
+      "sub_pensiun": {
+        "description": "Zapomogi emerytalne i comiesięczne zabezpieczenie socjalne dla seniorów oraz weteranów."
+      },
+      "sub_bencana": {
+        "description": "Fundusz rezerwowy na odbudowę infrastruktury publicznej i sieć bezpieczeństwa socjalnego w czasie kryzysów lub klęsk żywiołowych."
+      }
+    }
+  }
+}

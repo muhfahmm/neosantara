@@ -1,0 +1,50 @@
+{
+  "title": "Kepuasan Rakyat",
+  "infoButton": "Maklumat peningkatan kepuasan rakyat",
+  "civilSatisfaction": "Kepuasan Awam:",
+  "statisticsTab": "Statistik",
+  "increaseTab": "Tingkatkan Kepuasan",
+  "events": {
+    "concert": "Konsert",
+    "festival": "Festival",
+    "carnival": "Karnival",
+    "davisCup": "Piala Davis",
+    "rugbyWorldCup": "Piala Dunia Ragbi",
+    "olympics": "Sukan Olimpik",
+    "fifaWorldCup": "Piala Dunia FIFA",
+    "f1Race": "Perlumbaan F1"
+  },
+  "finished": "Tamat: {date}",
+  "satisfactionBonus": "+{value}% Kepuasan",
+  "sportsBonus": "+Bonus Kementerian Sukan ({value}%)",
+  "duration": "Tempoh: {days} hari",
+  "ongoing": "Sedang Berlangsung",
+  "chooseEvent": "Pilih Acara",
+  "feedback": {
+    "success": "Presiden melancarkan program {title}! Belanjawan berkurang -{cost} NEO. Acara berlangsung selama {duration} hari dan akan tamat serta meningkatkan kepuasan pada {endDate}."
+  },
+  "info": {
+    "title": "Maklumat Peningkatan Kepuasan Rakyat",
+    "statisticsTitle": "Tab Statistik",
+    "statisticsDescription": "Memaparkan papan pemuka lengkap keadaan kepuasan rakyat semasa. Mengandungi graf sejarah, faktor-faktor yang mempengaruhi kepuasan (ekonomi, keselamatan, perkhidmatan awam), serta unjuran trend beberapa hari ke hadapan.",
+    "statisticsUse": "Sesuai untuk: analisis mendalam sebelum membuat keputusan strategik.",
+    "increaseTitle": "Tab Tingkatkan Kepuasan",
+    "increaseDescription": "Memaparkan senarai acara dan program awam yang boleh dilancarkan oleh presiden untuk meningkatkan kepuasan rakyat. Setiap acara mempunyai kos, tempoh, dan peningkatan kepuasan tersendiri.",
+    "eventCompletion": "Acara berjalan mengikut tempoh; peningkatan kepuasan berkuat kuasa selepas acara tamat.",
+    "singleEvent": "Hanya satu acara boleh aktif pada satu-satu masa.",
+    "diplomacyBonus": "Bonus penyelidikan Diplomasi Acara boleh meningkatkan kesan acara dengan ketara.",
+    "tip": "Petua: Semak tab Statistik terlebih dahulu untuk melihat keadaan kepuasan semasa, kemudian pilih acara yang paling sesuai di tab Tingkatkan Kepuasan.",
+    "understood": "Faham"
+  },
+  "insufficientFunds": {
+    "title": "Dana Tidak Mencukupi",
+    "closeLabel": "Tutup tetingkap dana tidak mencukupi",
+    "failed": "{action} gagal!",
+    "description": "Perbendaharaan negara tidak mencukupi untuk melaksanakan tindakan ini.",
+    "required": "Dana diperlukan:",
+    "available": "Dana tersedia:",
+    "shortage": "Kekurangan dana:",
+    "takeLoan": "Ambil Pinjaman",
+    "sponsor": "Taja {title}"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "menu": "Menu",
+  "profile": "Profil",
+  "statusBar": {
+    "gems": "KLEJNOTY",
+    "kesejahteraan": "DOBROBYT",
+    "peringkat": "RANKING",
+    "kepuasan": "ZADOWOLENIE",
+    "kasNegara": "SKARB PAŃSTWA",
+    "populasi": "POPULACJA",
+    "fpsMonitor": "MONITOR FPS"
+  },
+  "fpsDetails": {
+    "title": "Szczegóły wydajności mapy",
+    "copyLog": "Kopiuj dziennik",
+    "renderTime": "Czas renderowania",
+    "longTasks": "Długie zadania JavaScript",
+    "cityLabels": "Etykiety miast",
+    "filledPolygons": "Wypełnione wielokąty",
+    "zoomScale": "Skala powiększenia",
+    "canvas": "Canvas (Szerokość × Wysokość @ DPR)",
+    "cameraEvents": "Zdarzenia kamery",
+    "perSecond": "na sekundę"
+  },
+  "tooltips": {
+    "gems": "Kliknij, aby otworzyć Sklep z Klejnotami",
+    "gemsTitle": "Saldo Klejnotów gracza",
+    "gemsDesc": "Kliknij, aby kupić Klejnoty w Sklepie z Klejnotami.",
+    "kesejahteraan": "Kliknij, aby zobaczyć szczegóły dobrobytu",
+    "peringkat": "Kliknij, aby zobaczyć szczegóły rankingu",
+    "kepuasan": "Kliknij, aby zobaczyć szczegóły zadowolenia",
+    "kasNegara": "Kliknij, aby otworzyć Sklep Skarbu Państwa (NEO)",
+    "kasNegaraTitle": "Budżet Skarbu Państwa",
+    "kasNegaraDesc": "Kliknij, aby zasilić Skarb Państwa w Sklepie NEO.",
+    "populasi": "Kliknij, aby zobaczyć szczegóły populacji",
+    "populationTitle": "Szczegóły demograficzne",
+    "births": "Urodzenia",
+    "deaths": "Zgony",
+    "netGrowth": "Przyrost naturalny",
+    "fps": "Otwórz szczegóły monitora FPS"
+  },
+  "actions": {
+    "quickSave": "Szybki zapis",
+    "restart": "Uruchom ponownie",
+    "openMenu": "Otwórz menu pauzy",
+    "zoom": "Powiększenie"
+  },
+  "navigation": {
+    "gameMenu": "Menu gry",
+    "mainMenu": "Nawigacja menu głównego",
+    "subMenu": "Nawigacja podmenu",
+    "mainMap": "Główna symulacja",
+    "globalMap": "Mapa świata",
+    "top": {
+      "groupLabel": "Nawigacja widoku mapy",
+      "map": "Mapa taktyczna",
+      "diplomacy": "Relacje dyplomatyczne",
+      "focusHome": "Wyśrodkuj i przybliż na własny kraj"
+    },
+    "main": {
+      "kepuasan": "Zadowolenie",
+      "populasi": "Populacja",
+      "produksiKonsumsi": "Produkcja i konsumpcja",
+      "ekonomi": "Gospodarka",
+      "pembangunan": "Budownictwo",
+      "pertahanan": "Obronność",
+      "geopolitik": "Geopolityka",
+      "sosialBudaya": "Społeczeństwo i kultura",
+      "kementerian": "Ministerstwa"
+    },
+    "sub": {
+      "kepuasanStatistics": "Statystyki zadowolenia",
+      "increaseSatisfaction": "Zwiększ zadowolenie",
+      "populationSummary": "Podsumowanie populacji",
+      "trade": "Handel",
+      "tax": "Podatki",
+      "loans": "Pożyczki",
+      "income": "Dochody",
+      "purchasingPower": "Siła nabywcza",
+      "economicSystem": "System gospodarczy",
+      "production": "Produkcja",
+      "publicFacilities": "Obiekty publiczne",
+      "housing": "Mieszkalnictwo",
+      "nationalGrid": "Krajowa sieć energetyczna",
+      "foodIndustry": "Przemysł spożywczy",
+      "attackCountry": "Atakuj kraj",
+      "intelligence": "Wywiad",
+      "capturedTerritory": "Przejęte terytoria",
+      "fleet": "Flota",
+      "icbm": "Międzykontynentalne pociski balistyczne",
+      "un": "ONZ",
+      "embassy": "Ambasada",
+      "internationalOrganizations": "Organizacje międzynarodowe",
+      "relationLevel": "Poziom relacji",
+      "religion": "Religia i wierzenia",
+      "nationalIdeology": "Ideologia państwa",
+      "opennessDoctrine": "Doktryna i otwartość",
+      "ministry": "Ministerstwa"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "menu": {
+    "title": "Territoires conquis",
+    "infoTitle": "Territoires conquis",
+    "infoDescription": "Cette liste recense les pays entièrement annexés ainsi que les villes encore occupées séparément. Les données suivent les changements de contrôle sur la carte.",
+    "emptyTitle": "Aucun territoire conquis pour le moment",
+    "emptyDescription": "Les territoires ou villes conquis par {country} apparaîtront ici.",
+    "countryFallback": "Pays"
+  },
+  "summary": {
+    "description": "Territoires sous le contrôle de {country}",
+    "annexedCountries": "Pays annexés : {count}",
+    "capturedCities": "Villes conquises : {count}"
+  },
+  "territory": {
+    "fullAnnexation": "Annexion totale",
+    "capturedCityCount": "{count} villes conquises",
+    "showCities": "Voir les villes ({count})"
+  }
+}

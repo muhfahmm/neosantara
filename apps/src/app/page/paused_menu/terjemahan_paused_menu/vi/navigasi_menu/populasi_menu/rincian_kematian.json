@@ -1,0 +1,23 @@
+{
+  "title": "Chi tiết Tỷ lệ Tử vong",
+  "dailyDeaths": "Tử vong Hằng ngày",
+  "perHour": "/ngày",
+  "factors": "Các Yếu tố Ảnh hưởng",
+  "lifeExpectancy": "Tuổi thọ Trung bình",
+  "years": "năm",
+  "lifeExpectancyDescription": "Tuổi thọ càng cao, tỷ lệ tử vong càng thấp.",
+  "security": "Mức độ An ninh",
+  "securityDescription": "Môi trường an toàn giúp giảm tử vong do tai nạn & tội phạm.",
+  "homeless": "Người vô gia cư",
+  "homelessCount": "{count} người ({ratio}%)",
+  "homelessDescription": "Mỗi 1% người vô gia cư làm tăng tỷ lệ tử vong thêm 5%.",
+  "healthFacilities": "Cơ sở Y tế",
+  "open": "Mở",
+  "points": "ĐIỂM",
+  "ratio": "(tỷ lệ {value})",
+  "healthDescription": "Sự sẵn có của bệnh viện giúp giảm tử vong từ các bệnh có thể điều trị.",
+  "foodSecurity": "An ninh Lương thực",
+  "foodDescription": "Nguồn lương thực đầy đủ giúp giảm nguy cơ suy dinh dưỡng.",
+  "lawEnforcement": "Thực thi Pháp luật",
+  "lawDescription": "Mức độ hài lòng về pháp luật & cảnh sát từ Chỉ số Phúc lợi."
+}

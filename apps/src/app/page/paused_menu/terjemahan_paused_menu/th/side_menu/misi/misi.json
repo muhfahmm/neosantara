@@ -1,0 +1,813 @@
+{
+  "title": "ภารกิจประธานาธิบดี",
+  "mainMissions": "ภารกิจที่กำลังดำเนินอยู่",
+  "claimReward": "รับรางวัล",
+  "completed": "เสร็จสิ้น",
+  "dailyMissions": "ภารกิจรายวัน",
+  "progress": "ความคืบหน้า",
+  "noActiveMissions": "ไม่มีภารกิจที่กำลังดำเนินอยู่ในขณะนี้",
+  "expTotal": "ค่าประสบการณ์รวม",
+  "xpUnit": "XP",
+  "suggestedReward": "รางวัลแนะนำ",
+  "start": "เริ่ม",
+  "previousRewards": "รางวัลภารกิจก่อนหน้า",
+  "unclaimed": "ยังไม่ได้รับ",
+  "instructions": {
+    "kepuasan_target": "เพิ่มดัชนีความพึงพอใจของประชาชนให้ถึงอย่างน้อย 80% ผ่านการจัดงานเทศกาลหรือนโยบายสาธารณะ",
+    "event": "เปิดเมนูความพึงพอใจของประชาชน จากนั้นเลือกและจัดงาน \"{title}\" เพื่อสร้างความสุขให้พลเมือง",
+    "kesejahteraan": "เปิดเมนูประชากรและสวัสดิการ จากนั้นเปิดตัวโครงการ \"{title}\" เพื่อยกระดับคุณภาพชีวิตของประชาชน",
+    "pinjam_negara": "เปิดเมนูการเงินและหนี้สิน จากนั้นยื่นคำขอกู้ยืมเงินทุนทวิภาคีจากประเทศพันธมิตร",
+    "pinjam_bank": "เปิดเมนูการเงินและหนี้สิน จากนั้นยื่นคำขอกู้ยืมเงินทุนฉุกเฉินจากธนาคารระหว่างประเทศ",
+    "hutang_lunas": "เปิดเมนูการเงินและหนี้สิน จากนั้นชำระและปิดยอดเงินกู้ของประเทศที่ค้างอยู่",
+    "pajak": "เปิดเมนูภาษีแห่งชาติ จากนั้นปรับอัตราภาษีแห่งชาติตามแนวทางที่กำหนด",
+    "ekonomi_default": "เปิดเมนูเศรษฐกิจและงบประมาณแห่งชาติ จากนั้นดำเนินมาตรการนโยบาย \"{title}\"",
+    "plt_target": "เปิดเมนูการผลิตไฟฟ้า จากนั้นก่อสร้างโรงไฟฟ้า {title} อย่างน้อย {target} แห่ง",
+    "sda_target": "เปิดเมนูการผลิตทรัพยากรธรรมชาติ จากนั้นก่อสร้างสิ่งอำนวยความสะดวก {title} อย่างน้อย {target} แห่ง",
+    "pabrik_target": "เปิดเมนูอุตสาหกรรมและการผลิต จากนั้นก่อตั้ง {title} อย่างน้อย {target} แห่ง",
+    "peternakan_target": "เปิดภาคปศุสัตว์ จากนั้นพัฒนาสิ่งอำนวยความสะดวก {title} อย่างน้อย {target} แห่ง",
+    "agrikultur_target": "เปิดภาคเกษตรกรรม จากนั้นก่อสร้าง {title} อย่างน้อย {target} แห่ง",
+    "perikanan_target": "เปิดภาคประมง จากนั้นพัฒนาสิ่งอำนวยความสะดวก {title} อย่างน้อย {target} แห่ง",
+    "pangan_target": "เปิดเมนูการผลิตอาหาร จากนั้นก่อตั้ง {title} อย่างน้อย {target} แห่ง",
+    "plt": "เปิดเมนูการผลิตไฟฟ้า จากนั้นก่อสร้างหน่วยโรงไฟฟ้า {title}",
+    "produksi_default": "เปิดเมนูการผลิตแห่งชาติ จากนั้นก่อสร้างสิ่งอำนวยความสะดวก {title}",
+    "infra": "เปิดเมนูสิ่งอำนวยความสะดวกสาธารณะ จากนั้นก่อสร้างและจัดเตรียมโครงสร้างพื้นฐานด้านการขนส่ง {title} {targetText}",
+    "hukum": "เปิดเมนูการบังคับใช้กฎหมายและความมั่นคง จากนั้นก่อตั้งสิ่งอำนวยความสะดวก {title} {targetText}เพื่อความสงบเรียบร้อย",
+    "sport": "เปิดเมนูกีฬาและความบันเทิง จากนั้นก่อสร้างสถานพักผ่อนหย่อนใจ {title} {targetText}สำหรับประชาชน",
+    "komersial": "เปิดภาคพาณิชย์สาธารณะ จากนั้นพัฒนาศูนย์กลางธุรกิจ {title} {targetText}",
+    "layanan_default": "เปิดเมนูสถานที่สาธารณะ จากนั้นก่อสร้างสิ่งอำนวยความสะดวก {title} {targetText}",
+    "hunian": "เปิดเมนูที่อยู่อาศัยและชุมชน จากนั้นก่อสร้างโครงการที่อยู่อาศัย {title} อย่างน้อย {target} แห่ง",
+    "penelitian": "เปิดเมนูห้องปฏิบัติการวิจัยและเทคโนโลยี จากนั้นพัฒนาโครงการนวัตกรรม {title}",
+    "pertahanan": "เปิดเมนูการป้องกันประเทศและการทหาร จากนั้นดำเนินปฏิบัติการเชิงยุทธศาสตร์ {title}",
+    "geopolitik": "เปิดเมนูการทูตและสถานทูต จากนั้นดำเนินความร่วมมือทวิภาคีในรูปแบบ {title}",
+    "pbb": "เปิดเวทีการประชุมสหประชาชาติ จากนั้นเสนอหรือเข้าร่วมการลงมติในวาระ \"{title}\"",
+    "organisasi_pbb": "เปิดเมนูความสัมพันธ์ระหว่างประเทศ จากนั้นสร้างความร่วมมือหรือสมัครเป็นสมาชิกของหน่วยงาน {title}",
+    "organisasi_regional": "เปิดเมนูองค์กรระดับภูมิภาค จากนั้นเปิดใช้งานความสัมพันธ์ทางการทูตหรือความร่วมมือกับกลุ่ม {title}",
+    "ideologi": "เปิดเมนูค่านิยมและอุดมการณ์แห่งชาติ จากนั้นดำเนินการเสริมสร้างหรือปรับปรุงปรัชญาแห่งรัฐ",
+    "agama": "เปิดเมนูวิถีชีวิตทางศาสนา จากนั้นบริหารจัดการความสมานฉันท์และนโยบายความเชื่อของรัฐ",
+    "sosial_default": "เปิดเมนูสังคมและวัฒนธรรม จากนั้นบังคับใช้นโยบาย {title}",
+    "kementerian": "เปิดเมนูคณะรัฐมนตรีและกระทรวง จากนั้นดำเนินการแต่งตั้งหรือยกระดับขีดความสามารถใน {title}",
+    "krisis": "เปิดแผงการตอบสนองฉุกเฉิน จากนั้นดำเนินการรับมือวิกฤต \"{title}\"",
+    "populasi": "เปิดตัวชี้วัดประชากร จากนั้นจัดทำโครงการนโยบายสำหรับ {title}",
+    "default": "ดำเนินการ \"{title}\" ผ่านเมนูที่เกี่ยวข้องเพื่อทำภารกิจนี้ให้สำเร็จ",
+    "unitMin": "อย่างน้อย {target} แห่ง"
+  },
+  "missions": {
+    "aliansi_pertahanan": {
+      "title": "ก่อตั้งพันธมิตรป้องกันประเทศทางทหาร"
+    },
+    "angka_kelahiran": {
+      "title": "เพิ่มอัตราการเกิดระดับชาติ"
+    },
+    "bangun_barak": {
+      "title": "ค่ายทหาร"
+    },
+    "bangun_gudang_senjata": {
+      "title": "คลังแสงอาวุธ"
+    },
+    "bangun_hangar_tank": {
+      "title": "โรงเก็บรถถัง"
+    },
+    "bangun_kedubes": {
+      "title": "ก่อสร้างสถานเอกอัครราชทูตทวิภาคี"
+    },
+    "bangun_pangkalan_laut": {
+      "title": "ฐานทัพเรือ"
+    },
+    "bangun_pangkalan_udara": {
+      "title": "ฐานทัพอากาศ"
+    },
+    "bangun_plta": {
+      "title": "โรงไฟฟ้าพลังน้ำ"
+    },
+    "bangun_pltb": {
+      "title": "โรงไฟฟ้าพลังงานลม"
+    },
+    "bangun_pltfn": {
+      "title": "โรงไฟฟ้านิวเคลียร์ฟิวชัน"
+    },
+    "bangun_pltg": {
+      "title": "โรงไฟฟ้าก๊าซธรรมชาติ"
+    },
+    "bangun_pltgl": {
+      "title": "โรงไฟฟ้าพลังงานคลื่นทะเล"
+    },
+    "bangun_plth": {
+      "title": "โรงไฟฟ้าไฮโดรเจน"
+    },
+    "bangun_pltn": {
+      "title": "โรงไฟฟ้านิวเคลียร์"
+    },
+    "bangun_pltp": {
+      "title": "โรงไฟฟ้าพลังงานความร้อนใต้พิภพ"
+    },
+    "bangun_plts": {
+      "title": "โรงไฟฟ้าพลังงานแสงอาทิตย์"
+    },
+    "bangun_pltu": {
+      "title": "โรงไฟฟ้าพลังความร้อนไอน้ำ"
+    },
+    "budidaya_mutiara": {
+      "title": "ฟาร์มเพาะเลี้ยงไข่มุก"
+    },
+    "dk_bantuan_logistik": {
+      "title": "ความช่วยเหลือด้านโลจิสติกส์"
+    },
+    "dk_blokade_ekonomi": {
+      "title": "การปิดล้อมทางเศรษฐกิจ"
+    },
+    "dk_blokade_laut": {
+      "title": "การปิดล้อมทางทะเล"
+    },
+    "dk_blokade_penuh": {
+      "title": "การปิดล้อมโดยสมบูรณ์"
+    },
+    "dk_dukung_negara": {
+      "title": "สนับสนุนประเทศ"
+    },
+    "dk_invasi_militer": {
+      "title": "การรุกรานทางทหาร"
+    },
+    "doktrin_keterbukaan": {
+      "title": "เปลี่ยนหลักนิยมและความเปิดกว้างของประเทศ"
+    },
+    "edukasi_dasar": {
+      "title": "โรงเรียนประถมศึกษา"
+    },
+    "edukasi_laboratorium": {
+      "title": "ห้องปฏิบัติการวิจัย"
+    },
+    "edukasi_lanjutan": {
+      "title": "โรงเรียนมัธยมศึกษาตอนปลาย"
+    },
+    "edukasi_lembaga": {
+      "title": "สถาบันการศึกษาพิเศษ"
+    },
+    "edukasi_menengah": {
+      "title": "โรงเรียนมัธยมศึกษา"
+    },
+    "edukasi_observatorium": {
+      "title": "หอดูดาวดาราศาสตร์"
+    },
+    "edukasi_prasekolah": {
+      "title": "ศูนย์เด็กเล็กและอนุบาล"
+    },
+    "edukasi_pusat_kembang": {
+      "title": "ศูนย์พัฒนาเทคโนโลยี"
+    },
+    "edukasi_pusat_riset": {
+      "title": "ศูนย์วิจัยแห่งชาติ"
+    },
+    "edukasi_universitas": {
+      "title": "มหาวิทยาลัยของรัฐ"
+    },
+    "ekspor_perdagangan": {
+      "title": "ส่งออกสินค้าโภคภัณฑ์การค้า"
+    },
+    "event_balap_f1": {
+      "title": "การแข่งขันรถสูตรหนึ่ง F1"
+    },
+    "event_festival": {
+      "title": "เทศกาล"
+    },
+    "event_karnaval": {
+      "title": "ขบวนคาร์นิวัล"
+    },
+    "event_konser": {
+      "title": "คอนเสิร์ต"
+    },
+    "event_olimpiade": {
+      "title": "โอลิมปิก"
+    },
+    "event_piala_davis": {
+      "title": "เดวิสคัพ"
+    },
+    "event_piala_fifa": {
+      "title": "ฟุตบอลโลก FIFA"
+    },
+    "event_piala_rugbi": {
+      "title": "รักบี้ชิงแชมป์โลก"
+    },
+    "ganti_agama": {
+      "title": "เปลี่ยนศาสนา / ความเชื่อทางการของประเทศ"
+    },
+    "ganti_ideologi": {
+      "title": "เปลี่ยนอุดมการณ์ของประเทศ"
+    },
+    "hapus_tunawisma": {
+      "title": "จัดหาที่อยู่อาศัยที่เหมาะสมให้ผู้ไร้บ้าน"
+    },
+    "harga_pokok": {
+      "title": "ปรับราคาสินค้าอุปโภคบริโภคพื้นฐาน"
+    },
+    "hukum_akademi_polisi": {
+      "title": "โรงเรียนนายร้อยตำรวจ"
+    },
+    "hukum_bantuan": {
+      "title": "ศูนย์ช่วยเหลือทางกฎหมาย"
+    },
+    "hukum_kejaksaan": {
+      "title": "สำนักงานอัยการสูงสุด"
+    },
+    "hukum_pengadilan": {
+      "title": "ศาลยุติธรรม"
+    },
+    "hukum_pos_polisi": {
+      "title": "ป้อมตำรวจ"
+    },
+    "hunian_apartemen": {
+      "title": "อพาร์ตเมนต์ทันสมัยและอาคารสูง"
+    },
+    "hunian_mansion": {
+      "title": "โครงการคฤหาสน์หรู"
+    },
+    "hunian_subsidi": {
+      "title": "โครงการบ้านเอื้ออาทรสำหรับประชาชน"
+    },
+    "hutang_lunas": {
+      "title": "ชำระคืนเงินกู้และหนี้สิน"
+    },
+    "ideologi_negara": {
+      "title": "เสริมสร้างรากฐานอุดมการณ์แห่งชาติ"
+    },
+    "impor_perdagangan": {
+      "title": "นำเข้าสินค้าพื้นฐานที่จำเป็น"
+    },
+    "indeks_kesejahteraan": {
+      "title": "บรรลุดัชนีสวัสดิการประชาชน 75%"
+    },
+    "infra_bandara": {
+      "title": "สนามบินนานาชาติ"
+    },
+    "infra_helipad": {
+      "title": "ลานจอดเฮลิคอปเตอร์และสนามบินพลเรือน"
+    },
+    "infra_jalan_raya": {
+      "title": "ทางหลวงแผ่นดิน"
+    },
+    "infra_jalur_sepeda": {
+      "title": "เลนจักรยาน"
+    },
+    "infra_kereta_bawah": {
+      "title": "รถไฟใต้ดิน"
+    },
+    "infra_pelabuhan": {
+      "title": "ท่าเรือนานาชาติ"
+    },
+    "infra_stasiun_kereta": {
+      "title": "สถานีรถไฟ"
+    },
+    "infra_terminal_bus": {
+      "title": "สถานีขนส่งผู้โดยสาร"
+    },
+    "kebijakan_bank_sentral": {
+      "title": "ปรับปรุงขีดจำกัดความปลอดภัยของธนาคารกลาง"
+    },
+    "kebun_kakao": {
+      "title": "สวนโกโก้"
+    },
+    "kebun_karet": {
+      "title": "สวนยางพารา"
+    },
+    "kebun_kopi": {
+      "title": "ไร่กาแฟ"
+    },
+    "kebun_sawit": {
+      "title": "สวนปาล์มน้ำมัน"
+    },
+    "kebun_sayur": {
+      "title": "แปลงปลูกผัก"
+    },
+    "kebun_tebu": {
+      "title": "ไร่อ้อย"
+    },
+    "kebun_teh": {
+      "title": "ไร่ชา"
+    },
+    "kepuasan_target": {
+      "title": "บรรลุดัชนีความพึงพอใจของประชาชน 80%"
+    },
+    "kes_bantuan_pendidikan": {
+      "title": "ทุนการศึกษาสำหรับนักเรียน"
+    },
+    "kes_bantuan_tunai": {
+      "title": "เงินช่วยเหลือโดยตรง"
+    },
+    "kes_jaminan_kesehatan": {
+      "title": "หลักประกันสุขภาพถ้วนหน้า"
+    },
+    "kes_pasar_murah": {
+      "title": "ตลาดสินค้าราคาประหยัดแห่งชาติ"
+    },
+    "kes_perbaikan_rumah": {
+      "title": "ปรับปรุงซ่อมแซมที่อยู่อาศัยประชาชน"
+    },
+    "kes_subsidi_pangan": {
+      "title": "เงินอุดหนุนอาหารพื้นฐาน"
+    },
+    "kilang_gas_alam": {
+      "title": "โรงแยกก๊าซธรรมชาติ"
+    },
+    "kilang_minyak_bumi": {
+      "title": "โรงกลั่นน้ำมันดิบ"
+    },
+    "komersial_grosir": {
+      "title": "ศูนย์ค้าส่งสิ่งทอ"
+    },
+    "komersial_hotel": {
+      "title": "โรงแรมระดับดาว"
+    },
+    "komersial_mall": {
+      "title": "ห้างสรรพสินค้าและศูนย์การค้า"
+    },
+    "komersial_restoran": {
+      "title": "ศูนย์รวมร้านอาหารและโภชนาการ"
+    },
+    "kontrak_penelitian": {
+      "title": "ความร่วมมือสัญญาวิจัยระหว่างประเทศ"
+    },
+    "krisis_bencana_alam": {
+      "title": "ส่งมอบความช่วยเหลือฉุกเฉินภัยพิบัติทางธรรมชาติ"
+    },
+    "krisis_klaim_hadiah": {
+      "title": "รับรางวัลความช่วยเหลือทรัพยากรธรรมชาติรายวัน"
+    },
+    "krisis_operasi_polisi": {
+      "title": "สนับสนุนงบปฏิบัติการปราบปรามอาชญากรรม"
+    },
+    "krisis_separatisme": {
+      "title": "ระงับความตึงเครียดกลุ่มแบ่งแยกดินแดนในจังหวัด"
+    },
+    "krisis_wabah_penyakit": {
+      "title": "รับมือโรคระบาดและจัดสรรวัคซีน"
+    },
+    "ladang_gandum": {
+      "title": "ไร่ข้าวสาลี"
+    },
+    "ladang_jagung": {
+      "title": "ไร่ข้าวโพด"
+    },
+    "ladang_kedelai": {
+      "title": "ไร่ถั่วเหลือง"
+    },
+    "ladang_umbi": {
+      "title": "ไร่พืชหัว"
+    },
+    "layanan_darurat": {
+      "title": "ความพร้อมของหน่วยบริการการแพทย์ฉุกเฉิน"
+    },
+    "medis_pusat_diagnostik": {
+      "title": "ศูนย์วินิจฉัยโรค"
+    },
+    "medis_rs_besar": {
+      "title": "โรงพยาบาลขนาดใหญ่"
+    },
+    "medis_rs_kecil": {
+      "title": "โรงพยาบาลขนาดเล็ก"
+    },
+    "menteri_rekrut_kesehatan": {
+      "title": "แต่งตั้งรัฐมนตรีว่าการกระทรวงสาธารณสุขผู้เชี่ยวชาญ"
+    },
+    "menteri_rekrut_keuangan": {
+      "title": "แต่งตั้งรัฐมนตรีว่าการกระทรวงการคลังมืออาชีพ"
+    },
+    "menteri_rekrut_pendidikan": {
+      "title": "แต่งตั้งรัฐมนตรีว่าการกระทรวงศึกษาธิการผู้ทรงคุณวุฒิ"
+    },
+    "menteri_rekrut_pertahanan": {
+      "title": "แต่งตั้งรัฐมนตรีว่าการกระทรวงกลาโหมทหารผ่านศึก"
+    },
+    "menteri_rekrut_polisi": {
+      "title": "แต่งตั้งผู้บัญชาการตำรวจผู้ซื่อสัตย์สุจริต"
+    },
+    "menteri_rekrut_tier_tinggi": {
+      "title": "สรรหาบุคลากรรัฐมนตรีผู้มีศักยภาพสูง (ระดับ IV / V)"
+    },
+    "naikkan_hubungan": {
+      "title": "ยกระดับความสัมพันธ์ทวิภาคีเชิงบวก"
+    },
+    "operasi_sabotase": {
+      "title": "ปฏิบัติการก่อวินาศกรรมโครงสร้างพื้นฐานศัตรู"
+    },
+    "operasi_serang_negara": {
+      "title": "ประกาศการรุกรานทางทหาร"
+    },
+    "operasi_spionase": {
+      "title": "ปฏิบัติการจารกรรมลับ"
+    },
+    "pabrik_air_mineral": {
+      "title": "โรงงานน้ำแร่"
+    },
+    "pabrik_beras": {
+      "title": "โรงสีข้าว"
+    },
+    "pabrik_besi": {
+      "title": "โรงงานเหล็กกล้า"
+    },
+    "pabrik_daging": {
+      "title": "โรงงานแปรรูปเนื้อสัตว์"
+    },
+    "pabrik_gula": {
+      "title": "โรงงานน้ำตาล"
+    },
+    "pabrik_kayu": {
+      "title": "โรงงานแปรรูปไม้"
+    },
+    "pabrik_mesin": {
+      "title": "โรงงานเครื่องยนต์รถยนต์และรถจักรยานยนต์"
+    },
+    "pabrik_mie_instan": {
+      "title": "โรงงานบะหมี่กึ่งสำเร็จรูป"
+    },
+    "pabrik_minyak_goreng": {
+      "title": "โรงงานน้ำมันพืช"
+    },
+    "pabrik_roti": {
+      "title": "โรงงานขนมปัง"
+    },
+    "pabrik_semen_beton": {
+      "title": "โรงงานปูนซีเมนต์และคอนกรีต"
+    },
+    "pabrik_semikonduktor": {
+      "title": "โรงงานเซมิคอนดักเตอร์"
+    },
+    "pabrik_susu": {
+      "title": "โรงงานนมและผลิตภัณฑ์นม"
+    },
+    "pajak_kelola": {
+      "title": "การบริหารจัดการนโยบายภาษี"
+    },
+    "pajak_naik": {
+      "title": "ปรับขึ้นอัตราภาษี"
+    },
+    "pajak_turun": {
+      "title": "ปรับลดอัตราภาษี"
+    },
+    "pakta_non_agresi": {
+      "title": "ให้สัตยาบันสนธิสัญญาไม่รุกราน"
+    },
+    "pbb_fao": {
+      "title": "FAO - องค์การอาหารและเกษตรแห่งสหประชาชาติ"
+    },
+    "pbb_ilo": {
+      "title": "ILO - องค์การแรงงานระหว่างประเทศ"
+    },
+    "pbb_imf": {
+      "title": "IMF - กองทุนการเงินระหว่างประเทศ"
+    },
+    "pbb_imo": {
+      "title": "IMO - องค์การทางทะเลระหว่างประเทศ"
+    },
+    "pbb_interpol": {
+      "title": "ตำรวจสากล (Interpol)"
+    },
+    "pbb_itu": {
+      "title": "ITU - สหภาพโทรคมนาคมระหว่างประเทศ"
+    },
+    "pbb_unesco": {
+      "title": "UNESCO - องค์การการศึกษา วิทยาศาสตร์ และวัฒนธรรมแห่งสหประชาชาติ"
+    },
+    "pbb_unhcr": {
+      "title": "UNHCR - สำนักงานข้าหลวงใหญ่ผู้ลี้ภัยแห่งสหประชาชาติ"
+    },
+    "pbb_unicef": {
+      "title": "UNICEF - กองทุนเพื่อเด็กแห่งสหประชาชาติ"
+    },
+    "pbb_who": {
+      "title": "WHO - องค์การอนามัยโลก"
+    },
+    "pbb_wmo": {
+      "title": "WMO - องค์การอุตุนิยมวิทยาโลก"
+    },
+    "pbb_world_bank": {
+      "title": "ธนาคารโลก - สถาบันการเงินโลก"
+    },
+    "pbb_wto": {
+      "title": "WTO - องค์การการค้าโลก"
+    },
+    "pdb_ranking": {
+      "title": "ยกระดับอันดับ GDP แห่งชาติ"
+    },
+    "perikanan_ikan": {
+      "title": "ฟาร์มปลาและกองเรือประมง"
+    },
+    "pertahankan_wilayah": {
+      "title": "บริหารจัดการดินแดนที่ยึดครอง / ผนวกดินแดน"
+    },
+    "peternakan_ayam": {
+      "title": "ฟาร์มเลี้ยงสัตว์ปีก"
+    },
+    "peternakan_domba": {
+      "title": "ฟาร์มเลี้ยงแกะและแพะ"
+    },
+    "peternakan_sapi_perah": {
+      "title": "ฟาร์มโคนม"
+    },
+    "peternakan_sapi_potong": {
+      "title": "ฟาร์มโคเนื้อ"
+    },
+    "pinjam_bank": {
+      "title": "กู้ยืมจากธนาคารระหว่างประเทศ"
+    },
+    "pinjam_negara": {
+      "title": "กู้ยืมจากประเทศอื่น"
+    },
+    "program_icbm": {
+      "title": "การพัฒนาฐานยิงขีปนาวุธ ICBM"
+    },
+    "reg_arab_league": {
+      "title": "สันนิบาตอาหรับ - พันธมิตรภูมิภาคอาหรับ"
+    },
+    "reg_asean": {
+      "title": "อาเซียน (ASEAN) - เอเชียตะวันออกเฉียงใต้"
+    },
+    "reg_au": {
+      "title": "สหภาพแอฟริกา - การบูรณาการทวีปแอฟริกา"
+    },
+    "reg_brics": {
+      "title": "BRICS - กลุ่มเศรษฐกิจตลาดเกิดใหม่"
+    },
+    "reg_eu": {
+      "title": "สหภาพยุโรป (EU) - ตลาดเดียวยุโรป"
+    },
+    "reg_g20": {
+      "title": "G20 - กลุ่มประเทศเศรษฐกิจขนาดใหญ่ 20 ประเทศ"
+    },
+    "reg_liga_arab": {
+      "title": "สันนิบาตอาหรับ"
+    },
+    "reg_nato": {
+      "title": "นาโต (NATO) - องค์การสนธิสัญญาป้องกันแอตแลนติกเหนือ"
+    },
+    "reg_oas": {
+      "title": "OAS - องค์การนานารัฐอเมริกา"
+    },
+    "reg_oki": {
+      "title": "OIC - องค์การความร่วมมืออิสลาม"
+    },
+    "reg_opec": {
+      "title": "OPEC - กลุ่มประเทศผู้ส่งออกน้ำมัน"
+    },
+    "reg_uni_afrika": {
+      "title": "สหภาพแอฟริกา (AU)"
+    },
+    "resolusi_embargo_ekonomi": {
+      "title": "การคว่ำบาตรทางเศรษฐกิจ"
+    },
+    "resolusi_embargo_senjata": {
+      "title": "การห้ามค้าอาวุธ"
+    },
+    "resolusi_invasi": {
+      "title": "ข้อมติการรุกราน"
+    },
+    "resolusi_larangan_perang": {
+      "title": "ข้อห้ามการทำสงคราม"
+    },
+    "resolusi_larangan_produksi": {
+      "title": "ข้อห้ามการผลิต"
+    },
+    "riset_agrikultur_cerdas": {
+      "title": "การวิจัยเกษตรอัจฉริยะหลายสินค้า"
+    },
+    "riset_aliansi_tahan": {
+      "title": "การวิจัยพิธีสารพันธมิตรป้องกันประเทศ"
+    },
+    "riset_diplomasi_kedubes": {
+      "title": "การวิจัยเพิ่มประสิทธิภาพประโยชน์สถานทูต"
+    },
+    "riset_drone_otonom": {
+      "title": "การวิจัยโดรนลาดตระเวนทางยุทธวิธี"
+    },
+    "riset_eksplorasi_sda": {
+      "title": "การวิจัยสำรวจแร่ธาตุและพลังงาน"
+    },
+    "riset_harmonisasi_fiskal": {
+      "title": "การวิจัยการประสานนโยบายการคลังโลก"
+    },
+    "riset_jet_tempur": {
+      "title": "การวิจัยเครื่องบินขับไล่ครองอากาศ"
+    },
+    "riset_mitigasi_bencana": {
+      "title": "การวิจัยบรรเทาภัยพิบัติทางธรรมชาติโลก"
+    },
+    "riset_otomasi": {
+      "title": "การวิจัยระบบอัตโนมัติการผลิตและเซมิคอนดักเตอร์"
+    },
+    "riset_pangan_dasar": {
+      "title": "การวิจัยแปรรูปอาหารพื้นฐาน"
+    },
+    "riset_perikanan_terpadu": {
+      "title": "การวิจัยเพาะเลี้ยงสัตว์น้ำแบบบูรณาการ"
+    },
+    "riset_peternakan_presisi": {
+      "title": "การวิจัยปศุสัตว์แม่นยำสมัยใหม่"
+    },
+    "riset_pos_perbatasan": {
+      "title": "การวิจัยด่านป้องกันชายแดน"
+    },
+    "riset_radar_pesisir": {
+      "title": "การวิจัยเรดาร์ชายฝั่งทะเล"
+    },
+    "riset_rekayasa_material": {
+      "title": "การวิจัยวิศวกรรมวัสดุอุตสาหกรรมการผลิต"
+    },
+    "riset_senjata_presisi": {
+      "title": "การวิจัยปืนเล็กยาวจู่โจมความแม่นยำสูง"
+    },
+    "riset_tank_gen5": {
+      "title": "การวิจัยรถถังประจัญบานยุคที่ 5"
+    },
+    "riset_tank_komposit": {
+      "title": "การวิจัยรถถังประจัญบานเกราะคอมโพสิต"
+    },
+    "riset_upgrade_card": {
+      "title": "อัปเกรดการ์ดวิจัยเป็นระดับ II / III"
+    },
+    "sawah_padi": {
+      "title": "นาข้าว"
+    },
+    "silo_nuklir": {
+      "title": "ความพร้อมในการปล่อยหัวรบนิวเคลียร์"
+    },
+    "sistem_ekonomi": {
+      "title": "การเปลี่ยนแปลงระบบเศรษฐกิจ"
+    },
+    "sport_bioskop": {
+      "title": "โรงภาพยนตร์และซินีมา"
+    },
+    "sport_esports": {
+      "title": "สนามกีฬาอีสปอร์ต"
+    },
+    "sport_gokart": {
+      "title": "สนามแข่งโกคาร์ท"
+    },
+    "sport_golf": {
+      "title": "สนามกอล์ฟ"
+    },
+    "sport_gym": {
+      "title": "ฟิตเนสและศูนย์ออกกำลังกาย"
+    },
+    "sport_kolam_renang": {
+      "title": "สระว่ายน้ำสาธารณะ"
+    },
+    "sport_sirkuit_balap": {
+      "title": "สนามแข่งรถ"
+    },
+    "sport_stadion": {
+      "title": "สนามกีฬาแห่งชาติ"
+    },
+    "sport_stadion_intl": {
+      "title": "สนามกีฬานานาชาติ"
+    },
+    "sport_teater": {
+      "title": "โรงละคร"
+    },
+    "subsidi": {
+      "title": "การจัดสรรและนโยบายเงินอุดหนุน"
+    },
+    "surplus_apbn": {
+      "title": "บรรลุงบประมาณแผ่นดินเกินดุล"
+    },
+    "tambak_udang": {
+      "title": "ฟาร์มเลี้ยงกุ้ง"
+    },
+    "tambang_batu_bara": {
+      "title": "เหมืองถ่านหิน"
+    },
+    "tambang_bijih_besi": {
+      "title": "เหมืองแร่เหล็ก"
+    },
+    "tambang_emas": {
+      "title": "เหมืองทองคำ"
+    },
+    "tambang_garam": {
+      "title": "นาเกลือ / เหมืองเกลือ"
+    },
+    "tambang_litium": {
+      "title": "เหมืองลิเทียม"
+    },
+    "tambang_ltj": {
+      "title": "เหมืองแร่ธาตุหายาก"
+    },
+    "tambang_uranium": {
+      "title": "เหมืองยูเรเนียม"
+    },
+    "tekan_kematian": {
+      "title": "ลดอัตราการเสียชีวิตและโรคระบาด"
+    },
+    "toleransi_agama": {
+      "title": "ความสมานฉันท์และวิถีชีวิตทางศาสนา"
+    },
+    "upgrade_darat": {
+      "title": "ยกระดับกำลังรบทางบก"
+    },
+    "upgrade_garda_nasional": {
+      "title": "เสริมสร้างศักยภาพกองกำลังพิทักษ์ชาติ"
+    },
+    "upgrade_kemendag": {
+      "title": "อัปเกรดกระทรวงพาณิชย์"
+    },
+    "upgrade_kemendikbud": {
+      "title": "อัปเกรดกระทรวงศึกษาธิการ"
+    },
+    "upgrade_kemenhan": {
+      "title": "อัปเกรดกระทรวงกลาโหม"
+    },
+    "upgrade_kemenkes": {
+      "title": "อัปเกรดกระทรวงสาธารณสุข"
+    },
+    "upgrade_kemenkeu": {
+      "title": "อัปเกรดกระทรวงการคลัง"
+    },
+    "upgrade_kemenkumham": {
+      "title": "อัปเกรดกระทรวงยุติธรรม"
+    },
+    "upgrade_kemenlh": {
+      "title": "อัปเกรดกระทรวงสิ่งแวดล้อม"
+    },
+    "upgrade_kemenpar": {
+      "title": "อัปเกรดกระทรวงการท่องเที่ยว"
+    },
+    "upgrade_kemensains": {
+      "title": "อัปเกรดกระทรวงวิทยาศาสตร์และวิจัย"
+    },
+    "upgrade_laut": {
+      "title": "ยกระดับกำลังรบทางเรือ"
+    },
+    "upgrade_polisi": {
+      "title": "เพิ่มประสิทธิภาพสำนักงานตำรวจ"
+    },
+    "upgrade_udara": {
+      "title": "ยกระดับกำลังรบทางอากาศ"
+    }
+  },
+  "categories": {
+    "ekonomi": "เศรษฐกิจและภาษี",
+    "event": "จัดกิจกรรม",
+    "geopolitik": "ภูมิรัฐศาสตร์และการทูต",
+    "hunian": "ที่อยู่อาศัยและชุมชน",
+    "kabinet": "คณะรัฐมนตรีและรัฐมนตรี",
+    "kementerian": "กระทรวงและความมั่นคง",
+    "kesejahteraan": "สังคมสงเคราะห์และสวัสดิการ",
+    "krisis": "การจัดการวิกฤตและเหตุฉุกเฉิน",
+    "layanan_publik": "บริการสาธารณะและสิ่งอำนวยความสะดวก",
+    "organisasi_pbb": "หน่วยงานและองค์กรสหประชาชาติ",
+    "organisasi_regional": "องค์กรระดับภูมิภาคระหว่างประเทศ",
+    "pangan": "อาหารและเกษตรกรรม",
+    "penelitian": "การวิจัยและห้องปฏิบัติการ",
+    "pertahanan": "การป้องกันประเทศและการทหาร",
+    "populasi": "ประชากรและประชากรศาสตร์",
+    "produksi": "การผลิตทรัพยากรและพลังงาน",
+    "resolusi_dk_pbb": "คณะมนตรีความมั่นคง UN",
+    "resolusi_pbb": "สมัชชาใหญ่ UN",
+    "sosial_budaya": "สังคมวัฒนธรรมและอุดมการณ์"
+  },
+  "labels": {
+    "Agama": "ศาสนา",
+    "Agrikultur": "เกษตรกรรม",
+    "Armada Aktif": "กองกำลังประจำการ",
+    "Badan PBB": "หน่วยงาน UN",
+    "Bank Sentral": "ธนาคารกลาง",
+    "Bantuan Sosial": "ความช่วยเหลือทางสังคม",
+    "Dewan Keamanan": "คณะมนตรีความมั่นคง",
+    "Diplomasi": "การทูต",
+    "Gelar Acara": "จัดกิจกรรม",
+    "Hunian": "ที่อยู่อาศัย",
+    "Ideologi": "อุดมการณ์",
+    "Infrastruktur": "โครงสร้างพื้นฐาน",
+    "Infrastruktur Militer": "โครงสร้างพื้นฐานทางทหาร",
+    "Intelijen": "ข่าวกรอง",
+    "Keamanan": "ความมั่นคง",
+    "Keamanan Nasional": "ความมั่นคงแห่งชาติ",
+    "Kedutaan Besar": "สถานเอกอัครราชทูต",
+    "Kelistrikan": "การไฟฟ้า",
+    "Kementerian": "กระทรวง",
+    "Kesehatan": "สาธารณสุข",
+    "Keterbukaan": "ความเปิดกว้าง",
+    "Komersial": "พาณิชยกรรม",
+    "Layanan Darurat": "บริการฉุกเฉิน",
+    "Logistik": "โลจิสติกส์",
+    "Manufaktur": "การผลิตอุตสาหกรรม",
+    "Mineral & Energi": "แร่ธาตุและพลังงาน",
+    "Olahan Pangan": "อาหารแปรรูป",
+    "Olahraga & Hiburan": "กีฬาและความบันเทิง",
+    "Operasi Militer": "ปฏิบัติการทางทหาร",
+    "Pendidikan": "การศึกษา",
+    "Penegakan Hukum": "การบังคับใช้กฎหมาย",
+    "Perikanan": "การประมง",
+    "Peternakan": "ปศุสัตว์",
+    "Populasi": "ประชากร",
+    "Regional": "ภูมิภาค",
+    "Rekrutmen Menteri": "สรรหารัฐมนตรี",
+    "Resolusi PBB": "ข้อมติ UN",
+    "Riset Diplomasi": "วิจัยการทูต",
+    "Riset Ekonomi": "วิจัยเศรษฐกิจ",
+    "Riset Militer": "วิจัยการทหาร",
+    "Riset Umum": "วิจัยทั่วไป",
+    "Senjata Strategis": "อาวุธเชิงยุทธศาสตร์",
+    "Sistem Ekonomi": "ระบบเศรษฐกิจ",
+    "Tanggap Darurat": "การตอบสนองฉุกเฉิน",
+    "Tingkat Hubungan": "ระดับความสัมพันธ์",
+    "Wilayah Kependudukan": "พื้นที่ประชากร"
+  },
+  "claimSuccess": "ยินดีด้วย! รับรางวัลภารกิจ \"{title}\" สำเร็จ: {reward}!"
+}

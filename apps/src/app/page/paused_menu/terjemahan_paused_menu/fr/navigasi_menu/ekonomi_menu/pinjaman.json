@@ -1,0 +1,109 @@
+{
+  "title": "Prêts & Dettes",
+  "infoButton": "Informations sur les prêts et les dettes",
+  "dayUnit": "jours",
+  "monthUnit": "mois",
+  "tabs": { "bilateral": "Autres pays", "multilateral": "Institutions mondiales", "history": "Historique" },
+  "search": { "placeholder": "Rechercher un pays prêteur...", "ariaLabel": "Rechercher un pays prêteur" },
+  "summary": {
+    "debtRatio": "Ratio dette / PIB",
+    "safeLimit": "Seuil de sécurité :",
+    "totalDebt": "Charge totale de la dette"
+  },
+  "institutions": { "imf": "Fonds monétaire international (FMI)", "worldBank": "Banque mondiale" },
+  "bilateral": {
+    "noResults": "Aucun pays ne correspond à votre recherche.",
+    "maximum": "Plafond",
+    "gracePeriod": "Délai de grâce",
+    "borrow": "Emprunter"
+  },
+  "institution": {
+    "restrictedBanner": "Prêts du FMI et de la Banque mondiale bloqués : idéologie communiste avec une nationalisation moyenne des secteurs supérieure à 50 %.",
+    "blocked": "Demande bloquée",
+    "available": "Emprunt disponible maintenant",
+    "cooldownRemaining": "Disponible à nouveau le {date}",
+    "interest": "Intérêt {percent}%",
+    "amount": "Montant du prêt",
+    "decreaseAmount": "Réduire de 1 million",
+    "setMaximumAmount": "Définir à 15 millions",
+    "repaymentTerm": "Durée de remboursement",
+    "submit": "Demander un crédit",
+    "errors": {
+      "restricted": "Les prêts du FMI et de la Banque mondiale ne sont pas disponibles pour les pays communistes dont la nationalisation moyenne dépasse 50 %.",
+      "cooldown": "Vous pourrez demander un nouveau prêt après le {date}.",
+      "invalidAmount": "Saisissez un montant de prêt valide.",
+      "maximum": "Le prêt maximal pour {institution} est de {amount} NEO.",
+      "termRange": "Choisissez une durée comprise entre 180 et 1825 jours."
+    }
+  },
+  "terms": {
+    "title": "Choisir la durée",
+    "selected": "Sélectionné",
+    "shortDefault": "6 mois",
+    "options": {
+      "sixMonths": "6 mois",
+      "nineMonths": "9 mois",
+      "oneYear": "1 an",
+      "twoYears": "2 ans",
+      "threeYears": "3 ans",
+      "fourYears": "4 ans",
+      "fiveYears": "5 ans"
+    }
+  },
+  "history": {
+    "active": "Dettes actives ({count})",
+    "paid": "Remboursées ({count})",
+    "emptyActive": "Aucune dette active.",
+    "emptyPaid": "Aucun prêt remboursé pour le moment.",
+    "paymentAria": "Confirmer le paiement du prêt de {source}",
+    "headers": {
+      "source": "Pays",
+      "principal": "Capital emprunté",
+      "interest": "Intérêts initiaux",
+      "paid": "Déjà remboursé",
+      "penalty": "Pénalités",
+      "currentTotal": "Total actuel",
+      "dueDate": "Échéance"
+    }
+  },
+  "confirmation": {
+    "title": "Confirmation du prêt",
+    "source": "Source du prêt",
+    "amount": "Montant du prêt",
+    "interest": "Intérêts",
+    "term": "Délai de grâce",
+    "totalPayment": "Remboursement total",
+    "summary": "Résumé du prêt",
+    "cashBalance": "Solde de la trésorerie",
+    "outstanding": "Total dû",
+    "ready": "Prêt prêt à être confirmé",
+    "approvalNote": "Le montant du prêt sera immédiatement ajouté à la trésorerie nationale dès approbation.",
+    "cancel": "Annuler",
+    "confirm": "Confirmer le prêt"
+  },
+  "payment": {
+    "title": "Confirmation du remboursement",
+    "amountDue": "Vous allez payer {amount}",
+    "sourceLabel": "pour le prêt provenant de",
+    "insufficientAlert": "La trésorerie nationale est insuffisante pour effectuer ce remboursement.",
+    "insufficient": "Fonds insuffisants pour rembourser intégralement ce prêt",
+    "payNow": "Payer maintenant"
+  },
+  "penalties": {
+    "generalTitle": "Explication des pénalités de retard",
+    "detailTitle": "Détails de la pénalité de retard",
+    "loanData": "Données du prêt",
+    "accumulated": "Pénalités accumulées",
+    "missed": "Échéances manquées",
+    "general": {
+      "paragraphOne": "Si un prêt arrive à échéance et ne peut pas être remboursé intégralement, le système prélève le maximum possible dans la trésorerie nationale.",
+      "paragraphTwo": "S'il reste un solde impayé, le prêt est marqué en retard et des pénalités s'ajoutent chaque mois.",
+      "paragraphThree": "Ce calcul s'applique aux prêts bilatéraux et multilatéraux."
+    }
+  },
+  "info": {
+    "title": "Informations sur les prêts & dettes",
+    "paragraphOne": "Les prêts contractés auprès d'autres pays ou d'institutions mondiales augmentent à la fois la trésorerie et la dette totale de l'État. Chaque prêt comporte des intérêts et une date d'échéance ; vérifiez donc les conditions avant d'accepter.",
+    "paragraphTwo": "Le ratio dette/PIB compare la dette totale à la taille de l'économie nationale. Son seuil de sécurité de base est de 60 % et peut varier selon les bonus actifs. Surveillez l'historique de vos prêts et effectuez vos paiements avant l'échéance pour éviter les pénalités."
+  }
+}

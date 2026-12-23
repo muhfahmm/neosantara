@@ -1,0 +1,34 @@
+{
+  "title": "Einstellungen",
+  "backToPausedMenu": "Zurück zum Pausenmenü",
+  "audio": {
+    "musicVolume": "Musiklautstärke ({value} %)",
+    "sfxVolume": "Soundeffekte ({value} %)"
+  },
+  "display": {
+    "resolution": "Bildschirmauflösung"
+  },
+  "theme": {
+    "title": "Erscheinungsbild",
+    "dark": "Dunkel",
+    "light": "Hell",
+    "storageError": "Designeinstellungen konnten auf diesem Gerät nicht gelesen oder gespeichert werden."
+  },
+  "map": {
+    "title": "Kartengrenzen & Städteanzeige",
+    "subtitle": "KARTENANZEIGE",
+    "bordersOnly": "Nur Landesgrenzen",
+    "all": "Alle Details",
+    "showProvinceBorders": "Provinzgrenzen",
+    "showMajorCities": "Großstädte",
+    "showCapitals": "Hauptstädte"
+  },
+  "language": {
+    "title": "Spracheinstellungen",
+    "subtitle": "SPRACHAUSWAHL",
+    "selectDesc": "Wählen Sie die Anzeigesprache für Benutzeroberfläche und Spieltexte.",
+    "current": "Aktive Sprache",
+    "saved": "Sprachauswahl gespeichert"
+  },
+  "themeStorageError": "Designeinstellungen konnten auf diesem Gerät nicht gelesen oder gespeichert werden."
+}

@@ -1,0 +1,19 @@
+{
+  "initiatives": {
+    "cashTransfer": "Bezpośrednie wsparcie finansowe",
+    "foodSubsidy": "Dopłaty do podstawowej żywności",
+    "studentAid": "Pomoc edukacyjna dla uczniów",
+    "healthCoverage": "Powszechne ubezpieczenie zdrowotne",
+    "housingUpgrade": "Modernizacja budownictwa mieszkaniowego",
+    "nationalMarket": "Krajowy program tanich rynków"
+  },
+  "success": "Inicjatywa „{title}” została uruchomiona! Planowane zakończenie: {date}.",
+  "running": "W toku",
+  "welfareBoost": "Wzrost dobrobytu: +{value}%",
+  "cost": "Koszt:",
+  "duration": "Czas trwania:",
+  "days": "{value} dn.",
+  "active": "Aktywna",
+  "launch": "Uruchom",
+  "sponsor": "Sfinansuj: {title}"
+}

@@ -1,0 +1,36 @@
+{
+  "header": {
+    "title": "Pejabat Kedutaan Besar Asing"
+  },
+  "info": {
+    "title": "Kedutaan Besar",
+    "description": "Uruskan perwakilan diplomatik dan lihat kedutaan atau rakan yang direkodkan bagi negara anda. Hubungan kedutaan menyokong komunikasi antara negara; tindakan terhadap kedutaan boleh menjejaskan hubungan serta kerjasama."
+  },
+  "empty": {
+    "title": "Belum ada kedutaan asing yang didaftarkan.",
+    "description": "Bina kedutaan melalui halaman butiran negara untuk mula menambah hubungan diplomatik."
+  },
+  "status": {
+    "active": "Aktif"
+  },
+  "types": {
+    "embassy": "Kedutaan Besar",
+    "trade": "Perdagangan"
+  },
+  "labels": {
+    "continent": "Benua"
+  },
+  "actions": {
+    "viewDetails": "Lihat Butiran",
+    "destroyEmbassy": "Musnahkan Kedutaan",
+    "close": "Tutup"
+  },
+  "confirm": {
+    "title": "Pengesahan Pemusnahan Kedutaan",
+    "message": "Adakah anda pasti mahu memusnahkan Kedutaan Besar di {country}? Tindakan ini tidak boleh dibatalkan dan akan memutuskan hubungan diplomatik."
+  },
+  "success": {
+    "title": "Berjaya",
+    "message": "Kedutaan Besar di {country} telah dimusnahkan."
+  }
+}

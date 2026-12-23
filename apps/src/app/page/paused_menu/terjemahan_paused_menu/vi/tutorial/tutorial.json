@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "advisorAlt": "Cố Vấn Quốc Gia",
+    "message": "Chào mừng, {playerName}. Hôm nay là ngày đầu tiên của bạn trên cương vị nguyên thủ quốc gia.",
+    "skip": "KẾT THÚC",
+    "continue": "TIẾP TỤC"
+  },
+  "overlay": {
+    "stepCount": "Bước {current} trên {total}",
+    "skip": "Bỏ qua",
+    "previous": "Quay lại",
+    "next": "Tiếp theo",
+    "finish": "Hoàn tất"
+  },
+  "steps": {
+    "tampilanUtama": {
+      "title": "Giao Diện Chính",
+      "body": "Bản đồ hiển thị lãnh thổ quốc gia; ngày mô phỏng hiển thị thời gian trong trò chơi. Ngân sách thể hiện ngân khố và số dư ròng, dân số cho biết tổng số người dân, còn mức độ hài lòng phản ánh đánh giá của nhân dân."
+    },
+    "aturWaktu": {
+      "title": "Điều Chỉnh Thời Gian",
+      "body": "Sử dụng nút bắt đầu/tạm dừng và bộ điều chỉnh tốc độ để kiểm soát mô phỏng; tình hình đất nước sẽ thay đổi khi thời gian trôi qua. Hãy thử bắt đầu rồi tạm dừng, hoặc tiếp tục sau khi đọc xong."
+    },
+    "kondisiEkonomi": {
+      "title": "Tình Hình Kinh Tế",
+      "body": "Mở menu Kinh tế để kiểm tra thu nhập và chi tiêu của quốc gia. So sánh cả hai để xem số dư ngân sách ròng của bạn đang dương hay âm."
+    },
+    "pembangunanSederhana": {
+      "title": "Xây Dựng Cơ Bản",
+      "body": "Mở menu Xây dựng, sau đó chọn cơ sở hạ tầng hoặc công trình sản xuất bạn muốn xây. Kiểm tra chi phí và nhu cầu vật liệu trước khi xây một đơn vị. Bước này không bắt buộc, không có giao dịch mua nào là bắt buộc."
+    },
+    "simpanPermainan": {
+      "title": "Lưu Trò Chơi",
+      "body": "Lưu trò chơi thông qua Menu Trò chơi hoặc nút Lưu để chọn ô lưu trữ. Tiến trình có thể được tiếp tục sau này; sau bước này, bạn đã sẵn sàng tự mình điều hành đất nước."
+    }
+  }
+}

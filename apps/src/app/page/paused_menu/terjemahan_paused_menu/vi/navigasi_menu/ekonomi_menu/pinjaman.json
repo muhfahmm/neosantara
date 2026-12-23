@@ -1,0 +1,109 @@
+{
+  "title": "Vay & Nợ công",
+  "infoButton": "Thông tin vay và nợ công",
+  "dayUnit": "ngày",
+  "monthUnit": "tháng",
+  "tabs": { "bilateral": "Quốc gia Khác", "multilateral": "Tổ chức Quốc tế", "history": "Lịch sử" },
+  "search": { "placeholder": "Tìm tên quốc gia cho vay...", "ariaLabel": "Tìm tên quốc gia cho vay" },
+  "summary": {
+    "debtRatio": "Tỷ lệ Nợ trên GDP",
+    "safeLimit": "Ngưỡng An toàn:",
+    "totalDebt": "Tổng Gánh nặng Nợ"
+  },
+  "institutions": { "imf": "Quỹ Tiền tệ Quốc tế (IMF)", "worldBank": "Ngân hàng Thế giới" },
+  "bilateral": {
+    "noResults": "Không có quốc gia nào khớp với tìm kiếm.",
+    "maximum": "Hạn mức",
+    "gracePeriod": "Thời gian Ân hạn",
+    "borrow": "Vay"
+  },
+  "institution": {
+    "restrictedBanner": "Khoản vay từ IMF và Ngân hàng Thế giới bị chặn: ý thức hệ Cộng sản với tỷ lệ quốc hữu hóa trung bình các ngành trên 50%.",
+    "blocked": "Đơn đăng ký bị chặn",
+    "available": "Có thể vay ngay",
+    "cooldownRemaining": "Khả dụng trở lại vào {date}",
+    "interest": "Lãi suất {percent}%",
+    "amount": "Số tiền Vay",
+    "decreaseAmount": "Giảm 1 triệu",
+    "setMaximumAmount": "Đặt 15 triệu",
+    "repaymentTerm": "Kỳ hạn Trả nợ",
+    "submit": "Đăng ký Khoản vay",
+    "errors": {
+      "restricted": "Khoản vay từ IMF và Ngân hàng Thế giới không khả dụng đối với quốc gia Cộng sản có mức quốc hữu hóa trung bình trên 50%.",
+      "cooldown": "Bạn có thể đăng ký vay lại sau {date}.",
+      "invalidAmount": "Vui lòng nhập số tiền vay hợp lệ.",
+      "maximum": "Khoản vay tối đa cho {institution} là {amount} NEO.",
+      "termRange": "Vui lòng chọn kỳ hạn từ 180 đến 1825 ngày."
+    }
+  },
+  "terms": {
+    "title": "Chọn Kỳ hạn",
+    "selected": "Đã chọn",
+    "shortDefault": "6 tháng",
+    "options": {
+      "sixMonths": "6 Tháng",
+      "nineMonths": "9 Tháng",
+      "oneYear": "1 Năm",
+      "twoYears": "2 Năm",
+      "threeYears": "3 Năm",
+      "fourYears": "4 Năm",
+      "fiveYears": "5 Năm"
+    }
+  },
+  "history": {
+    "active": "Khoản nợ Đang hoạt động ({count})",
+    "paid": "Đã Tất toán ({count})",
+    "emptyActive": "Không có khoản nợ nào đang hoạt động.",
+    "emptyPaid": "Chưa có khoản vay nào được tất toán.",
+    "paymentAria": "Xác nhận thanh toán khoản vay {source}",
+    "headers": {
+      "source": "Quốc gia",
+      "principal": "Nợ gốc",
+      "interest": "Lãi suất Ban đầu",
+      "paid": "Đã Thanh toán",
+      "penalty": "Tiền phạt",
+      "currentTotal": "Tổng Hiện tại",
+      "dueDate": "Ngày Đáo hạn"
+    }
+  },
+  "confirmation": {
+    "title": "Xác nhận Khoản vay",
+    "source": "Nguồn Vay",
+    "amount": "Số tiền Vay",
+    "interest": "Lãi suất",
+    "term": "Thời gian Ân hạn",
+    "totalPayment": "Tổng Thanh toán",
+    "summary": "Tóm tắt Khoản vay",
+    "cashBalance": "Số dư Ngân khố Quốc gia",
+    "outstanding": "Tổng Dư nợ",
+    "ready": "Khoản vay đã sẵn sàng xác nhận",
+    "approvalNote": "Khoản vay sẽ được cộng trực tiếp vào ngân khố quốc gia ngay khi được phê duyệt.",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận Khoản vay"
+  },
+  "payment": {
+    "title": "Xác nhận Thanh toán",
+    "amountDue": "Bạn sẽ thanh toán {amount}",
+    "sourceLabel": "cho khoản vay từ",
+    "insufficientAlert": "Ngân khố quốc gia không đủ để thực hiện thanh toán này.",
+    "insufficient": "Không đủ tiền để thanh toán toàn bộ khoản vay này",
+    "payNow": "Thanh toán Ngay"
+  },
+  "penalties": {
+    "generalTitle": "Giải thích Phạt Trả chậm",
+    "detailTitle": "Chi tiết Phạt Trả chậm",
+    "loanData": "Dữ liệu Khoản vay",
+    "accumulated": "Tiền phạt tích lũy",
+    "missed": "Đã quá hạn",
+    "general": {
+      "paragraphOne": "Nếu khoản vay đến hạn mà không thể thanh toán đủ, hệ thống sẽ trích trả tối đa số tiền có thể từ ngân khố quốc gia.",
+      "paragraphTwo": "Nếu vẫn còn dư nợ, khoản vay sẽ bị đánh dấu quá hạn và tiền phạt sẽ được cộng thêm mỗi tháng.",
+      "paragraphThree": "Cách tính này áp dụng cho cả khoản vay song phương và đa phương."
+    }
+  },
+  "info": {
+    "title": "Thông tin Vay & Nợ công",
+    "paragraphOne": "Các khoản vay từ quốc gia khác hoặc tổ chức quốc tế giúp tăng ngân khố đồng thời làm tăng tổng nợ quốc gia. Mỗi khoản vay đều có lãi suất và ngày đáo hạn, vì vậy hãy kiểm tra kỹ các điều khoản trước khi chấp thuận.",
+    "paragraphTwo": "Tỷ lệ nợ trên GDP so sánh tổng nợ với quy mô nền kinh tế quốc gia. Ngưỡng an toàn cơ bản là 60% và có thể thay đổi nhờ các phần thưởng đang kích hoạt. Hãy theo dõi lịch sử vay và thanh toán trước hạn để tránh bị phạt."
+  }
+}

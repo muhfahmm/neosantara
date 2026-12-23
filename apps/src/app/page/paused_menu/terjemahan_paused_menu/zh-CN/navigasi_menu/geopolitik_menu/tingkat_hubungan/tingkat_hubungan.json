@@ -1,0 +1,62 @@
+{
+  "menu": {
+    "title": "外交关系等级",
+    "infoTitle": "关系等级",
+    "infoDescription": "查看与其他国家的外交关系等级、按关系状态浏览国家，并使用可用的外交行动来改善双边关系。关系等级将影响双边合作及他国对贵国的反应。"
+  },
+  "toolbar": {
+    "legend": "关系图例",
+    "improveAllAria": "改善与所有国家的关系",
+    "improveAllTitle": "改善与所有国家的关系",
+    "searchAria": "搜索国家或大洲",
+    "searchPlaceholder": "搜索国家 / 大洲..."
+  },
+  "table": {
+    "number": "序号",
+    "country": "国家名称",
+    "continent": "大洲",
+    "embassies": "大使馆",
+    "relation": "关系等级",
+    "sortNumber": "按序号排序",
+    "sortCountry": "按国家名称排序",
+    "sortContinent": "按大洲排序",
+    "sortEmbassies": "按大使馆状态排序",
+    "sortRelation": "按关系等级排序",
+    "emptySearch": "没有符合“{query}”的搜索结果。",
+    "embassyPresent": "设有大使馆",
+    "embassyAbsent": "无"
+  },
+  "legend": {
+    "title": "外交关系指标",
+    "countryCount": "（{count} 个国家）"
+  },
+  "statuses": {
+    "veryPoor": "极差",
+    "poor": "较差",
+    "neutral": "中立",
+    "good": "良好",
+    "veryGood": "极佳"
+  },
+  "continents": {
+    "asia": "亚洲",
+    "africa": "非洲",
+    "europe": "欧洲",
+    "northAmerica": "北美洲",
+    "southAmerica": "南美洲",
+    "oceania": "大洋洲",
+    "other": "其他"
+  },
+  "diplomacy": {
+    "choosePath": "选择外交途径",
+    "moneyPath": "资金援助（NEO）",
+    "commodityGiftPath": "商品馈赠",
+    "allCountries": "所有国家"
+  },
+  "humanitarianAid": {
+    "title": "人道主义援助计划",
+    "inDevelopmentLine1": "正在",
+    "inDevelopmentLine2": "开发中",
+    "description": "国际人道主义援助输送系统正在研发中。敬请期待后续更新，以提升贵国的国际声誉与人道主义影响力。",
+    "comingSoon": "敬请期待"
+  }
+}

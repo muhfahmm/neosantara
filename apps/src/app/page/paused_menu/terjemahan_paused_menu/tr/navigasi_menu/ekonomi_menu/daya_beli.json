@@ -1,0 +1,156 @@
+{
+  "title": "Temel İhtiyaç Fiyat Kontrolü",
+  "monthUnit": "ay",
+  "tabs": {
+    "essentials": "Temel İhtiyaç Fiyatları",
+    "subsidyPolicy": "Sübvansiyon Politikası"
+  },
+  "subsidy": {
+    "title": "Sübvansiyon Tahsisi ve Politikası",
+    "infoButton": "Sübvansiyon tahsisi ve politikası bilgisi",
+    "confirm": "Onayla",
+    "categories": {
+      "all": "Tüm Sektörler"
+    },
+    "summary": {
+      "totalBudget": "Toplam Sübvansiyon Bütçe Yükü",
+      "activeSectors": "Aktif / Toplam Sektör",
+      "sectorCount": "{total} sektörden {active} tanesi",
+      "approvalSupport": "Halk Memnuniyeti Desteği",
+      "approvalValue": "+%{percent} onay oranı",
+      "populationImpact": "Net Nüfus Etkisi",
+      "saved": "Sübvansiyon Tahsisi Başarıyla Güncellendi!"
+    },
+    "sidebarLabel": "Sübvansiyon politikası kategorileri",
+    "viewDetails": "Politika Detaylarını Gör",
+    "viewItemDetails": "{item} sübvansiyon detaylarını gör",
+    "enableItem": "{item} sübvansiyonunu etkinleştir",
+    "disableItem": "{item} sübvansiyonunu devre dışı bırak",
+    "changes": {
+      "reinstated": "{name}: sübvansiyon yeniden başlatıldı/etkinleştirildi",
+      "revoked": "{name}: sübvansiyon kaldırıldı"
+    },
+    "info": {
+      "title": "Sübvansiyon Tahsisi ve Politikası Bilgisi",
+      "description": "Çeşitli sektörler için sübvansiyon programları seçin ve tahsisi değiştirmeden önce aylık maliyetlerini inceleyin. Sübvansiyonlar devlet bütçesini kullanır ve halk memnuniyeti desteğini ve nüfus artışını etkileyebilir.",
+      "satisfaction": "Halk Memnuniyeti Endeksi (Sübvansiyon)"
+    },
+    "confirmation": {
+      "title": "Sübvansiyon politikasını onayla",
+      "description": "Sübvansiyon tahsisindeki değişiklikler uygulanacaktır. Devam edilsin mi?",
+      "back": "Geri",
+      "confirm": "Evet, onayla"
+    }
+  },
+  "infoButton": "Temel ihtiyaç fiyat kontrolü bilgisi",
+  "confirm": "Onayla",
+  "loading": "Ülke fiyat verileri yükleniyor...",
+  "noData": "Bu ülke için henüz kullanılabilir fiyat verisi yok.",
+  "currentValue": "Mevcut değer",
+  "populationImpact": "Nüfus etkisi",
+  "subsidyActive": "Temel ürün sübvansiyonu: aktif",
+  "errors": {
+    "loadFailed": "Fiyat verileri veritabanından yüklenemedi."
+  },
+  "commodities": {
+    "rice": "Pirinç",
+    "beef": "Sığır Eti",
+    "chicken": "Tavuk",
+    "cookingOil": "Yemeklik Yağ",
+    "sugar": "Şeker",
+    "eggs": "Yumurta",
+    "electricity": "Elektrik",
+    "water": "Su"
+  },
+  "info": {
+    "title": "Temel İhtiyaç Fiyat Kontrolü Bilgisi",
+    "description": "Her temel ihtiyaç ürünü için ulusal fiyatı belirleyin. Fiyatlar halk memnuniyetini ve nüfus etkisini belirler.",
+    "satisfaction": "Halk Memnuniyeti Endeksi (Temel Fiyatlar)",
+    "populationImpact": "Temel fiyatların nüfus etkisi: %{percent} / ay"
+  },
+  "confirmation": {
+    "title": "Fiyat politikasını onayla",
+    "changesApply": "Temel ihtiyaç fiyatlarındaki değişiklikler uygulanacaktır. Devam edilsin mi?",
+    "noChanges": "Henüz bir fiyat değişikliği yapılmadı. İletişim penceresine dönmek için onaylayın.",
+    "back": "Geri",
+    "yes": "Evet, onayla"
+  },
+  "subsidyDetail": {
+    "title": "Sübvansiyon Politikası Detayları",
+    "sectorBadge": "{category} SEKTÖRÜ",
+    "policyDescription": "Politika Açıklaması",
+    "budgetCost": "Bütçe Yükü",
+    "approvalBonus": "Memnuniyet Bonusu",
+    "approvalUnit": "Onay",
+    "inflationReduction": "Enflasyon Düşüşü",
+    "inflationUnit": "Enflasyon",
+    "revocationRisk": "Kaldırma Riski",
+    "currentAllocationStatus": "Mevcut Tahsis Durumu",
+    "statusActive": "Sübvansiyon Aktif",
+    "statusInactive": "Pasif",
+    "revokeSubsidy": "Sübvansiyonu Kaldır",
+    "activateSubsidy": "Sübvansiyonu Etkinleştir",
+    "revocationRiskLevels": {
+      "low": "Düşük",
+      "medium": "Orta",
+      "high": "Yüksek",
+      "critical": "Kritik"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Toplu taşıma filosu araçları, lojistik dağıtımı ve halk için akaryakıt fiyatlarını erişilebilir seviyede tutar."
+      },
+      "sub_listrik": {
+        "description": "Düşük gelirli haneler ve kamu hizmeti tesisleri için özel elektrik tarifesi desteği."
+      },
+      "sub_lpg": {
+        "description": "Dar gelirli ailelerin ve mikro işletmelerin yemek pişirme ihtiyaçları için sübvansiyonlu tüp gaz erişimini güvence altına alır."
+      },
+      "sub_pdam": {
+        "description": "Yoğun yerleşim bölgeleri ve su krizi riski taşıyan alanlar için sübvansiyonlu içme suyu tarifesi."
+      },
+      "sub_pupuk": {
+        "description": "Tarımsal üretim maliyetlerini düşürmek ve ulusal gıda arzını korumak için sübvansiyonlu gübre ve tohum tahsisi."
+      },
+      "sub_sembako": {
+        "description": "Enflasyon sıçramalarında buğday, pirinç, yemeklik yağ ve şeker arzına yönelik piyasa müdahalesi."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Sosyal yardım alan ailelere her ay ücretsiz temel gıda paketi dağıtımı."
+      },
+      "sub_pendidikan": {
+        "description": "Devlet okullarında öğrenim ücretlerinin kaldırılması ve başarılı dar gelirli öğrencilere tam burs sağlanması."
+      },
+      "sub_bpjs": {
+        "description": "Dar gelirli vatandaşlar ve kayıt dışı sektör çalışanları için ücretsiz kamu sağlık sigortası primi ödemesi."
+      },
+      "sub_vaksin": {
+        "description": "Tüm bölge kliniklerinde ve hastanelerinde çocuklar için ücretsiz temel bağışıklama ve halk aşılaması programı."
+      },
+      "sub_transport_publik": {
+        "description": "Emisyonları ve vatandaşların ulaşım harcamalarını azaltmak için halk banliyö treni ve şehir içi otobüs tarifelerinde indirim."
+      },
+      "sub_perumahan": {
+        "description": "Düşük gelirli aileler için düşük faiz oranı desteği ve sübvansiyonlu konut teşvikleri."
+      },
+      "sub_ev": {
+        "description": "Çevre dostu enerjiyle çalışan motorlu taşıtların benimsenmesi için fiyat indirimleri ve vergi teşvikleri."
+      },
+      "sub_kur": {
+        "description": "Küçük işletme sermayesi kredileri, bağımsız esnaf ve yerel girişimcilik için düşük faiz desteği."
+      },
+      "sub_pajak_umkm": {
+        "description": "Yeni gelişen mikro ölçekli işletmeler için gelir vergisi yükümlülüğünden muafiyet."
+      },
+      "sub_blt": {
+        "description": "Alım gücünü korumak amacıyla en alt gelir grubundaki vatandaşlara doğrudan nakit para transferi."
+      },
+      "sub_pensiun": {
+        "description": "Yaşlılar ve gaziler için aylık emeklilik fonu desteği ve sosyal güvence."
+      },
+      "sub_bencana": {
+        "description": "Kriz veya afet durumlarında kamu altyapısının onarımı ve sosyal güvenlik ağı için acil durum fonu."
+      }
+    }
+  }
+}

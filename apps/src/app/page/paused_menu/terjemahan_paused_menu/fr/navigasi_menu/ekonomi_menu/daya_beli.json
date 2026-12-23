@@ -1,0 +1,156 @@
+{
+  "title": "Contrôle des prix des produits de première nécessité",
+  "monthUnit": "mois",
+  "tabs": {
+    "essentials": "Prix des produits de base",
+    "subsidyPolicy": "Politique de subventions"
+  },
+  "subsidy": {
+    "title": "Allocation et politique de subventions",
+    "infoButton": "Informations sur l'allocation et la politique de subventions",
+    "confirm": "Confirmer",
+    "categories": {
+      "all": "Tous les secteurs"
+    },
+    "summary": {
+      "totalBudget": "Charge budgétaire totale des subventions",
+      "activeSectors": "Secteurs actifs / Total",
+      "sectorCount": "{active} sur {total} secteurs",
+      "approvalSupport": "Soutien à la satisfaction populaire",
+      "approvalValue": "+{percent}% taux d'approbation",
+      "populationImpact": "Impact démographique net",
+      "saved": "Allocation des subventions mise à jour avec succès !"
+    },
+    "sidebarLabel": "Catégories de politiques de subventions",
+    "viewDetails": "Voir les détails de la politique",
+    "viewItemDetails": "Voir les détails de la subvention {item}",
+    "enableItem": "Activer la subvention {item}",
+    "disableItem": "Désactiver la subvention {item}",
+    "changes": {
+      "reinstated": "{name} : subvention rétablie/activée",
+      "revoked": "{name} : subvention supprimée"
+    },
+    "info": {
+      "title": "Informations sur l'allocation et la politique de subventions",
+      "description": "Sélectionnez des programmes de subventions pour différents secteurs et examinez leur coût mensuel avant de modifier l'allocation. Les subventions puisent dans le budget national et peuvent influencer la satisfaction populaire ainsi que la croissance démographique.",
+      "satisfaction": "Indice de satisfaction populaire (Subventions)"
+    },
+    "confirmation": {
+      "title": "Confirmation de la politique de subventions",
+      "description": "Les modifications de l'allocation des subventions seront appliquées. Continuer ?",
+      "back": "Retour",
+      "confirm": "Oui, confirmer"
+    }
+  },
+  "infoButton": "Informations sur le contrôle des prix des produits de base",
+  "confirm": "Confirmer",
+  "loading": "Chargement des données de prix du pays...",
+  "noData": "Aucune donnée de prix n'est encore disponible pour ce pays.",
+  "currentValue": "Valeur actuelle",
+  "populationImpact": "Impact démographique",
+  "subsidyActive": "Subvention des produits de base : active",
+  "errors": {
+    "loadFailed": "Échec du chargement des données de prix depuis la base de données."
+  },
+  "commodities": {
+    "rice": "Riz",
+    "beef": "Bœuf",
+    "chicken": "Poulet",
+    "cookingOil": "Huile de cuisson",
+    "sugar": "Sucre",
+    "eggs": "Œufs",
+    "electricity": "Électricité",
+    "water": "Eau"
+  },
+  "info": {
+    "title": "Informations sur le contrôle des prix des produits de base",
+    "description": "Fixez les prix nationaux de chaque produit de première nécessité. Les prix influencent la satisfaction populaire et la démographie.",
+    "satisfaction": "Indice de satisfaction populaire (Produits de base)",
+    "populationImpact": "Impact démographique des prix : {percent}% / mois"
+  },
+  "confirmation": {
+    "title": "Confirmation de la politique des prix",
+    "changesApply": "Les modifications des prix des produits de base seront appliquées. Continuer ?",
+    "noChanges": "Aucune modification de prix n'a été effectuée. Confirmez pour revenir à la boîte de dialogue.",
+    "back": "Retour",
+    "yes": "Oui, confirmer"
+  },
+  "subsidyDetail": {
+    "title": "Détails de la politique de subventions",
+    "sectorBadge": "SECTEUR {category}",
+    "policyDescription": "Description de la politique",
+    "budgetCost": "Charge budgétaire",
+    "approvalBonus": "Bonus de satisfaction",
+    "approvalUnit": "Approbation",
+    "inflationReduction": "Réduction de l'inflation",
+    "inflationUnit": "Inflation",
+    "revocationRisk": "Risque de suppression",
+    "currentAllocationStatus": "Statut actuel de l'allocation",
+    "statusActive": "Subvention active",
+    "statusInactive": "Inactive",
+    "revokeSubsidy": "Supprimer la subvention",
+    "activateSubsidy": "Activer la subvention",
+    "revocationRiskLevels": {
+      "low": "Faible",
+      "medium": "Moyen",
+      "high": "Élevé",
+      "critical": "Critique"
+    },
+    "items": {
+      "sub_bbm": {
+        "description": "Maintient les prix du carburant à un niveau abordable pour les transports publics, la distribution logistique et les citoyens."
+      },
+      "sub_listrik": {
+        "description": "Aide tarifaire sur l'électricité destinée aux ménages à faibles revenus et aux services publics."
+      },
+      "sub_lpg": {
+        "description": "Garantit la disponibilité de bouteilles de gaz subventionnées pour la cuisine des ménages défavorisés et des microentreprises."
+      },
+      "sub_pdam": {
+        "description": "Tarifs subventionnés pour l'approvisionnement en eau potable dans les zones résidentielles denses et les régions exposées au stress hydrique."
+      },
+      "sub_pupuk": {
+        "description": "Allocation d'engrais et de semences subventionnés pour réduire les coûts de production agricole et sécuriser l'approvisionnement alimentaire national."
+      },
+      "sub_sembako": {
+        "description": "Intervention sur le marché pour l'approvisionnement en blé, riz, huile de cuisson et sucre lors des pics d'inflation."
+      },
+      "sub_bantuan_pangan": {
+        "description": "Distribution mensuelle gratuite de colis alimentaires de base aux familles bénéficiaires d'aides sociales."
+      },
+      "sub_pendidikan": {
+        "description": "Gratuité des frais de scolarité publics et bourses complètes pour les élèves et étudiants méritants issus de milieux modestes."
+      },
+      "sub_bpjs": {
+        "description": "Prise en charge gratuite des cotisations d'assurance maladie publique pour les personnes défavorisées et les travailleurs du secteur informel."
+      },
+      "sub_vaksin": {
+        "description": "Programme gratuit de vaccination infantile de base et de vaccination de santé publique dans toutes les cliniques et hôpitaux régionaux."
+      },
+      "sub_transport_publik": {
+        "description": "Réduction des tarifs des trains de banlieue publics et des réseaux de bus urbains afin de limiter les émissions et les dépenses des ménages."
+      },
+      "sub_perumahan": {
+        "description": "Bonification de taux d'intérêt et incitations au logement subventionné pour les familles à faibles revenus."
+      },
+      "sub_ev": {
+        "description": "Remises et incitations fiscales pour l'adoption de véhicules motorisés respectueux de l'environnement."
+      },
+      "sub_kur": {
+        "description": "Prêts bonifiés à taux réduit pour le fonds de roulement des petites entreprises, commerçants indépendants et entrepreneurs locaux."
+      },
+      "sub_pajak_umkm": {
+        "description": "Exonération de l'impôt sur le revenu pour les microentreprises émergentes."
+      },
+      "sub_blt": {
+        "description": "Transferts directs en espèces pour les ménages les plus modestes afin de préserver leur pouvoir d'achat."
+      },
+      "sub_pensiun": {
+        "description": "Aides aux pensions de retraite et sécurité sociale mensuelle pour les personnes âgées et les anciens combattants."
+      },
+      "sub_bencana": {
+        "description": "Fonds d'urgence pour la reconstruction des infrastructures publiques et le filet de sécurité sociale lors de crises ou de catastrophes."
+      }
+    }
+  }
+}

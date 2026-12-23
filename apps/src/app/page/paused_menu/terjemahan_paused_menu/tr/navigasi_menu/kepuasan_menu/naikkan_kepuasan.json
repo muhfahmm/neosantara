@@ -1,0 +1,50 @@
+{
+  "title": "Halk Memnuniyeti",
+  "infoButton": "Halk memnuniyeti artırma bilgileri",
+  "civilSatisfaction": "Sivil Memnuniyet:",
+  "statisticsTab": "İstatistikler",
+  "increaseTab": "Memnuniyeti Artır",
+  "events": {
+    "concert": "Konser",
+    "festival": "Festival",
+    "carnival": "Karnaval",
+    "davisCup": "Davis Kupası",
+    "rugbyWorldCup": "Dünya Ragbi Kupası",
+    "olympics": "Olimpiyatlar",
+    "fifaWorldCup": "FIFA Dünya Kupası",
+    "f1Race": "F1 Yarışı"
+  },
+  "finished": "Tamamlandı: {date}",
+  "satisfactionBonus": "+%{value} Memnuniyet",
+  "sportsBonus": "+Spor Bakanlığı Bonusu (%{value})",
+  "duration": "Süre: {days} gün",
+  "ongoing": "Devam Ediyor",
+  "chooseEvent": "Etkinlik Seç",
+  "feedback": {
+    "success": "Başkan {title} programını başlattı! Bütçe -{cost} NEO azaldı. Etkinlik {duration} gün sürecek ve {endDate} tarihinde tamamlanarak memnuniyeti artıracak."
+  },
+  "info": {
+    "title": "Halk Memnuniyeti Artırma Bilgileri",
+    "statisticsTitle": "İstatistikler Sekmesi",
+    "statisticsDescription": "Mevcut halk memnuniyeti durumunun kapsamlı kontrol panelini gösterir. Geçmiş grafiklerini, memnuniyeti etkileyen faktörleri (ekonomi, güvenlik, kamu hizmetleri) ve önümüzdeki günler için eğilim tahminlerini içerir.",
+    "statisticsUse": "Şunun için uygundur: stratejik kararlar almadan önce derinlemesine analiz.",
+    "increaseTitle": "Memnuniyeti Artır Sekmesi",
+    "increaseDescription": "Başkanın halk memnuniyetini artırmak için başlatabileceği etkinliklerin ve kamu programlarının listesini gösterir. Her etkinliğin kendine özgü maliyeti, süresi ve memnuniyet artışı vardır.",
+    "eventCompletion": "Etkinlik süresi boyunca devam eder; memnuniyet artışı etkinlik tamamlandıktan sonra uygulanır.",
+    "singleEvent": "Aynı anda yalnızca bir etkinlik aktif olabilir.",
+    "diplomacyBonus": "Etkinlik Diplomasisi araştırma bonusu, etkinliklerin etkisini önemli ölçüde artırabilir.",
+    "tip": "İpucu: Mevcut memnuniyet durumunu görmek için önce İstatistikler sekmesini kontrol edin, ardından Memnuniyeti Artır sekmesinden en uygun etkinliği seçin.",
+    "understood": "Anlaşıldı"
+  },
+  "insufficientFunds": {
+    "title": "Yetersiz Bütçe",
+    "closeLabel": "Yetersiz bütçe penceresini kapat",
+    "failed": "{action} başarısız oldu!",
+    "description": "Devlet hazinesi bu eylemi gerçekleştirmek için yeterli değil.",
+    "required": "Gereken bütçe:",
+    "available": "Mevcut hazine:",
+    "shortage": "Bütçe açığı:",
+    "takeLoan": "Kredi Çek",
+    "sponsor": "{title} Sponsoru Ol"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "menu": {
+    "title": "破坏行动",
+    "targetFallback": "目标",
+    "infoTitle": "情报",
+    "infoDescription": "使用破坏行动对其他国家执行秘密任务。每次行动都需要预算，并可能引发外交后果；请权衡风险与预期收益后再选择目标。",
+    "searchPlaceholder": "搜索目标国家...",
+    "searchAriaLabel": "搜索目标国家",
+    "spionageTab": "间谍",
+    "sabotageTab": "破坏"
+  },
+  "table": {
+    "number": "序号",
+    "country": "国家",
+    "land": "陆军",
+    "sea": "海军",
+    "air": "空军",
+    "totalPower": "总战力",
+    "actions": "操作",
+    "actionTitle": "发起破坏行动",
+    "actionAria": "在{country}发起破坏行动"
+  },
+  "confirmation": {
+    "title": "确认对{target}实施破坏",
+    "operationTarget": "破坏设施目标",
+    "personnelTitle": "破坏行动人员",
+    "personnelCount": "破坏特工：{count}",
+    "recruit": "招募",
+    "sendPersonnel": "派遣人员数量：",
+    "maximum": "最大（{count}）",
+    "decrease": "减少破坏人员",
+    "increase": "增加破坏人员",
+    "countAria": "破坏人员数量",
+    "cancel": "取消",
+    "launch": "发起破坏",
+    "depleted": "破坏特工已耗尽",
+    "insufficientPersonnel": "可用破坏特工为 {available} 名，但行动需要 {required} 名人员。",
+    "targets": {
+      "pabrik_militer": {
+        "label": "军事设施与军工厂",
+        "legacyLabel": "军事设施",
+        "description": "炸毁敌方弹药库、坦克工厂、飞机库或军舰船坞。"
+      },
+      "infrastruktur_energi": {
+        "label": "电力与能源基础设施",
+        "description": "瘫痪发电厂变电站、炼油厂或核电反应堆设施。"
+      },
+      "rantai_pasok": {
+        "label": "破坏粮食生产",
+        "description": "摧毁目标 5% 的畜牧业、农业、渔业及食品加工生产建筑（每类至少 1 座）。"
+      },
+      "manufaktur": {
+        "label": "破坏制造业",
+        "description": "摧毁目标 5% 的半导体、机械、钢铁、水泥和木材工厂建筑（每类至少 1 座）。"
+      }
+    }
+  },
+  "fuel": {
+    "label": "出行消耗",
+    "calculating": "计算中...",
+    "barrels": "桶石油",
+    "stock": "库存",
+    "remaining": "剩余",
+    "fallback": "数据库费率不可用；费用采用临时估算。",
+    "insufficient": "石油库存不足",
+    "warning": "警告：剩余石油低于蒸汽发电厂每日需求（{amount} 桶）。"
+  },
+  "recruit": {
+    "title": "招募破坏特工",
+    "personnelNow": "当前破坏特工：",
+    "person": "名人员",
+    "costPerPerson": "每人费用：",
+    "count": "招募数量：",
+    "maximum": "最大（{count}）",
+    "totalCost": "招募总费用：",
+    "availableBalance": "可用国库 / 余额：",
+    "confirm": "招募（{count}）",
+    "insufficientFunds": "NEO 不足"
+  },
+  "result": {
+    "title": "破坏行动结果",
+    "success": "破坏行动成功",
+    "failure": "破坏行动失败",
+    "successMessage": "在{target}的破坏行动{operationTarget}已成功执行。目标设施已被成功炸毁或瘫痪。",
+    "failureMessage": "在{target}的破坏行动{operationTarget}执行失败。破坏小组被敌方安全系统拦截。",
+    "lossTitleMilitary": "敌方军事设施装备损失",
+    "lossTitleEnergy": "敌方能源基础设施损失",
+    "lossTitleFood": "敌方粮食生产建筑损失",
+    "lossTitleManufacturing": "敌方制造业建筑损失",
+    "lossDescriptionMilitary": "破坏行动成功瘫痪了目标 5% 的军事装备设施。被摧毁单位明细：",
+    "lossDescriptionEnergy": "破坏行动摧毁了目标 5% 的电力和能源矿产建筑（每类至少 1 座）。损失明细：",
+    "lossDescriptionFood": "破坏行动摧毁了目标四个粮食生产选项卡中 5% 的建筑（每类至少 1 座）。被摧毁建筑明细：",
+    "lossDescriptionManufacturing": "破坏行动摧毁了目标制造业类别中 5% 的建筑（每类至少 1 座）。被摧毁建筑明细：",
+    "successChance": "行动发起时的成功概率：",
+    "close": "关闭"
+  }
+}

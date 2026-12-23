@@ -1,0 +1,109 @@
+{
+  "title": "贷款与债务",
+  "infoButton": "贷款与债务信息",
+  "dayUnit": "天",
+  "monthUnit": "个月",
+  "tabs": { "bilateral": "其他国家", "multilateral": "国际机构", "history": "记录" },
+  "search": { "placeholder": "搜索放贷国家名称...", "ariaLabel": "搜索放贷国家名称" },
+  "summary": {
+    "debtRatio": "债务占 GDP 比率",
+    "safeLimit": "安全上限：",
+    "totalDebt": "总债务负担"
+  },
+  "institutions": { "imf": "国际货币基金组织（IMF）", "worldBank": "世界银行" },
+  "bilateral": {
+    "noResults": "没有符合搜索条件的国家。",
+    "maximum": "最高额度",
+    "gracePeriod": "宽限期",
+    "borrow": "借款"
+  },
+  "institution": {
+    "restrictedBanner": "IMF 与世界银行贷款已被封锁：共产主义意识形态且各行业平均国有化率超过 50%。",
+    "blocked": "申请已被封锁",
+    "available": "当前可借款",
+    "cooldownRemaining": "将于 {date} 恢复可用",
+    "interest": "利率 {percent}%",
+    "amount": "贷款金额",
+    "decreaseAmount": "减少 100 万",
+    "setMaximumAmount": "设为 1500 万",
+    "repaymentTerm": "还款期限",
+    "submit": "申请信贷",
+    "errors": {
+      "restricted": "IMF 与世界银行不向平均国有化率超过 50% 的共产主义国家提供贷款。",
+      "cooldown": "您可以在 {date} 之后再次申请贷款。",
+      "invalidAmount": "请输入有效的贷款金额。",
+      "maximum": "{institution} 的最高贷款额为 {amount} NEO。",
+      "termRange": "请选择 180 至 1825 天之间的还款期限。"
+    }
+  },
+  "terms": {
+    "title": "选择期限",
+    "selected": "已选择",
+    "shortDefault": "6个月",
+    "options": {
+      "sixMonths": "6 个月",
+      "nineMonths": "9 个月",
+      "oneYear": "1 年",
+      "twoYears": "2 年",
+      "threeYears": "3 年",
+      "fourYears": "4 年",
+      "fiveYears": "5 年"
+    }
+  },
+  "history": {
+    "active": "未偿债务（{count}）",
+    "paid": "已还清（{count}）",
+    "emptyActive": "暂无未偿债务。",
+    "emptyPaid": "暂无已还清的贷款。",
+    "paymentAria": "确认偿还来自 {source} 的贷款",
+    "headers": {
+      "source": "国家",
+      "principal": "贷款本金",
+      "interest": "初始利息",
+      "paid": "已还金额",
+      "penalty": "罚金",
+      "currentTotal": "当前总额",
+      "dueDate": "到期日"
+    }
+  },
+  "confirmation": {
+    "title": "确认贷款",
+    "source": "贷款来源",
+    "amount": "贷款金额",
+    "interest": "利息",
+    "term": "宽限期",
+    "totalPayment": "还款总额",
+    "summary": "贷款摘要",
+    "cashBalance": "国库现金余额",
+    "outstanding": "待偿总额",
+    "ready": "贷款已准备就绪，可确认",
+    "approvalNote": "批准后贷款金额将立即汇入国库。",
+    "cancel": "取消",
+    "confirm": "确认贷款"
+  },
+  "payment": {
+    "title": "确认还款",
+    "amountDue": "您将支付 {amount}",
+    "sourceLabel": "用于偿还贷款来源：",
+    "insufficientAlert": "国库资金不足，无法完成此次还款。",
+    "insufficient": "资金不足，无法全额偿还此笔贷款",
+    "payNow": "立即还款"
+  },
+  "penalties": {
+    "generalTitle": "逾期罚金说明",
+    "detailTitle": "逾期罚金详情",
+    "loanData": "贷款数据",
+    "accumulated": "累计罚金",
+    "missed": "已逾期",
+    "general": {
+      "paragraphOne": "如果贷款到期但无法全额偿还，系统将尽最大可能从国库中扣除可用资金进行偿还。",
+      "paragraphTwo": "若仍有剩余欠款，该笔贷款将被标记为逾期，并每月累加罚金。",
+      "paragraphThree": "此计算规则适用于双边和多边贷款。"
+    }
+  },
+  "info": {
+    "title": "贷款与债务信息",
+    "paragraphOne": "向其他国家或国际机构贷款会增加国库现金，但也会增加国家总债务。每笔贷款均有利息和到期日，请在批准前仔细核对条款。",
+    "paragraphTwo": "债务占 GDP 比率用于比较国家总债务与经济体量。基础安全上限为 60%，并可能因生效的加成而变化。请密切关注贷款记录并在到期前还款，以避免产生罚金。"
+  }
+}

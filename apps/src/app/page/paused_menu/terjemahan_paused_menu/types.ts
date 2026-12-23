@@ -55,7 +55,7 @@ import type idTutorial from './id/tutorial/tutorial.json';
 
 export type TextDirection = 'ltr' | 'rtl';
 
-export type LanguageCode = 'id' | 'en' | 'ko' | 'ar' | 'jp' | 'ru';
+export type LanguageCode = 'id' | 'en' | 'ko' | 'ar' | 'jp' | 'ru' | 'es' | 'zh-CN' | 'pt-BR' | 'de' | 'fr' | 'pl' | 'tr' | 'vi' | 'th' | 'ms';
 
 export interface LanguageMeta {
   code: LanguageCode;
@@ -72,6 +72,16 @@ export const SUPPORTED_LANGUAGES: readonly LanguageMeta[] = [
   { code: 'ar', nativeName: 'العربية', nameEn: 'Arabic', flagCode: 'sa', dir: 'rtl' },
   { code: 'jp', nativeName: '日本語', nameEn: 'Japanese', flagCode: 'jp', dir: 'ltr' },
   { code: 'ru', nativeName: 'Русский', nameEn: 'Russian', flagCode: 'ru', dir: 'ltr' },
+  { code: 'es', nativeName: 'Español', nameEn: 'Spanish', flagCode: 'es', dir: 'ltr' },
+  { code: 'zh-CN', nativeName: '简体中文', nameEn: 'Chinese (Simplified)', flagCode: 'cn', dir: 'ltr' },
+  { code: 'pt-BR', nativeName: 'Português (Brasil)', nameEn: 'Portuguese (Brazil)', flagCode: 'br', dir: 'ltr' },
+  { code: 'de', nativeName: 'Deutsch', nameEn: 'German', flagCode: 'de', dir: 'ltr' },
+  { code: 'fr', nativeName: 'Français', nameEn: 'French', flagCode: 'fr', dir: 'ltr' },
+  { code: 'pl', nativeName: 'Polski', nameEn: 'Polish', flagCode: 'pl', dir: 'ltr' },
+  { code: 'tr', nativeName: 'Türkçe', nameEn: 'Turkish', flagCode: 'tr', dir: 'ltr' },
+  { code: 'vi', nativeName: 'Tiếng Việt', nameEn: 'Vietnamese', flagCode: 'vn', dir: 'ltr' },
+  { code: 'th', nativeName: 'ไทย', nameEn: 'Thai', flagCode: 'th', dir: 'ltr' },
+  { code: 'ms', nativeName: 'Bahasa Melayu', nameEn: 'Malay', flagCode: 'my', dir: 'ltr' },
 ] as const;
 
 export const DEFAULT_LANGUAGE: LanguageCode = 'id';

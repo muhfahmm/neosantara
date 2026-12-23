@@ -1,0 +1,101 @@
+{
+  "menu": "Menü",
+  "profile": "Profil",
+  "statusBar": {
+    "gems": "ELMAS",
+    "kesejahteraan": "REFAH",
+    "peringkat": "SIRALAMA",
+    "kepuasan": "MEMNUNİYET",
+    "kasNegara": "DEVLET HAZİNESİ",
+    "populasi": "NÜFUS",
+    "fpsMonitor": "FPS MONİTÖRÜ"
+  },
+  "fpsDetails": {
+    "title": "Harita Performans Detayları",
+    "copyLog": "Günlüğü Kopyala",
+    "renderTime": "İşleme Süresi",
+    "longTasks": "Uzun JavaScript Görevleri",
+    "cityLabels": "Şehir Etiketleri",
+    "filledPolygons": "Doldurulan Çokgenler",
+    "zoomScale": "Yakınlaştırma Ölçeği",
+    "canvas": "Tuval (Genişlik × Yükseklik @ DPR)",
+    "cameraEvents": "Kamera Olayları",
+    "perSecond": "saniyede"
+  },
+  "tooltips": {
+    "gems": "Elmas Mağazasını açmak için tıklayın",
+    "gemsTitle": "Oyuncu Elmas Bakiyesi",
+    "gemsDesc": "Elmas Mağazasından Elmas satın almak için tıklayın.",
+    "kesejahteraan": "Refah detaylarını görmek için tıklayın",
+    "peringkat": "Sıralama detaylarını görmek için tıklayın",
+    "kepuasan": "Memnuniyet detaylarını görmek için tıklayın",
+    "kasNegara": "Devlet Hazinesi (NEO) Mağazasını açmak için tıklayın",
+    "kasNegaraTitle": "Devlet Hazinesi Bütçesi",
+    "kasNegaraDesc": "NEO Mağazasından devlet hazinesini artırmak için tıklayın.",
+    "populasi": "Nüfus detaylarını görmek için tıklayın",
+    "populationTitle": "Demografik Detaylar",
+    "births": "Doğumlar",
+    "deaths": "Ölümler",
+    "netGrowth": "Net Büyüme",
+    "fps": "FPS monitörü detaylarını aç"
+  },
+  "actions": {
+    "quickSave": "Hızlı Kaydet",
+    "restart": "Yeniden Başlat",
+    "openMenu": "Duraklatma Menüsünü Aç",
+    "zoom": "Yakınlaştır"
+  },
+  "navigation": {
+    "gameMenu": "Oyun Menüsü",
+    "mainMenu": "Ana menü gezinmesi",
+    "subMenu": "Alt menü gezinmesi",
+    "mainMap": "Ana Simülasyon",
+    "globalMap": "Küresel Harita",
+    "top": {
+      "groupLabel": "Harita görünümü gezinmesi",
+      "map": "Taktik Harita",
+      "diplomacy": "Diplomatik İlişkiler",
+      "focusHome": "Kendi Ülkenize Odaklan ve Yakınlaş"
+    },
+    "main": {
+      "kepuasan": "Memnuniyet",
+      "populasi": "Nüfus",
+      "produksiKonsumsi": "Üretim ve Tüketim",
+      "ekonomi": "Ekonomi",
+      "pembangunan": "Kalkınma",
+      "pertahanan": "Savunma",
+      "geopolitik": "Jeopolitik",
+      "sosialBudaya": "Sosyal ve Kültür",
+      "kementerian": "Bakanlıklar"
+    },
+    "sub": {
+      "kepuasanStatistics": "Memnuniyet İstatistikleri",
+      "increaseSatisfaction": "Memnuniyeti Artır",
+      "populationSummary": "Nüfus Özeti",
+      "trade": "Ticaret",
+      "tax": "Vergi",
+      "loans": "Krediler",
+      "income": "Gelirler",
+      "purchasingPower": "Alım Gücü",
+      "economicSystem": "Ekonomik Sistem",
+      "production": "Üretim",
+      "publicFacilities": "Kamu Tesisleri",
+      "housing": "Konut ve Yerleşim",
+      "nationalGrid": "Ulusal Şebeke",
+      "foodIndustry": "Gıda Endüstrisi",
+      "attackCountry": "Ülkeye Saldır",
+      "intelligence": "İstihbarat",
+      "capturedTerritory": "Ele Geçirilen Topraklar",
+      "fleet": "Filo",
+      "icbm": "Kıtalararası Balistik Füze",
+      "un": "BM",
+      "embassy": "Büyükelçilik",
+      "internationalOrganizations": "Uluslararası Kuruluşlar",
+      "relationLevel": "İlişki Düzeyi",
+      "religion": "Din ve İnanç",
+      "nationalIdeology": "Ulusal İdeoloji",
+      "opennessDoctrine": "Doktrin ve Açıklık",
+      "ministry": "Bakanlıklar"
+    }
+  }
+}

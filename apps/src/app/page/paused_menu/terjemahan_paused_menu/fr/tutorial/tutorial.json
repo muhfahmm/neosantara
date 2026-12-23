@@ -1,0 +1,37 @@
+{
+  "welcome": {
+    "advisorAlt": "Conseiller d'État",
+    "message": "Bienvenue, {playerName}. Aujourd'hui est votre premier jour en tant que chef d'État.",
+    "skip": "PASSER",
+    "continue": "CONTINUER"
+  },
+  "overlay": {
+    "stepCount": "Étape {current} sur {total}",
+    "skip": "Passer",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "finish": "Terminer"
+  },
+  "steps": {
+    "tampilanUtama": {
+      "title": "Vue principale",
+      "body": "La carte indique le territoire du pays ; la date de simulation affiche l'heure en jeu. Le budget présente la trésorerie et le solde net, la population indique le nombre d'habitants, tandis que la satisfaction reflète l'appréciation du peuple."
+    },
+    "aturWaktu": {
+      "title": "Gérer le temps",
+      "body": "Utilisez les boutons lecture/pause et le sélecteur de vitesse pour contrôler la simulation ; la situation du pays évolue au fil du temps. Essayez de lancer puis de mettre en pause, ou continuez après avoir lu."
+    },
+    "kondisiEkonomi": {
+      "title": "Situation économique",
+      "body": "Ouvrez le menu Économie pour consulter les recettes et les dépenses de l'État. Comparez-les pour voir si le solde net de votre budget est positif ou négatif."
+    },
+    "pembangunanSederhana": {
+      "title": "Construction simple",
+      "body": "Ouvrez le menu Développement, puis sélectionnez une installation ou une unité de production à construire. Vérifiez le coût et les matériaux requis avant de construire une unité. Cette étape est facultative, aucun achat n'est obligatoire."
+    },
+    "simpanPermainan": {
+      "title": "Sauvegarder la partie",
+      "body": "Sauvegardez votre partie via le Menu du jeu ou le bouton Sauvegarder pour choisir un emplacement de sauvegarde. Votre progression pourra être reprise plus tard ; après cela, vous serez prêt à gouverner votre pays."
+    }
+  }
+}
