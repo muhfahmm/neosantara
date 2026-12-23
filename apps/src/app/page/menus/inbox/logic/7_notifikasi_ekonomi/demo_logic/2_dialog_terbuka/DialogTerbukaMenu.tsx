@@ -548,22 +548,27 @@ export default function DialogTerbukaMenu({
  </div>
 
  {/* --- PANEL INPUT BAWAH --- */}
- <div className="p-4 sm:p-6 bg-root-canvas border-t border-root-accent/20 shrink-0">
- 
- <div className="flex flex-wrap gap-2">
+ <div className="p-4 sm:p-5 bg-root-canvas border-t border-root-accent/20 shrink-0 space-y-3">
+ <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
  {choices.map(option => (
- <button key={option.choice} onClick={() => handleChoice(option)} disabled={loading || status !== 'ongoing'} className="px-3 py-2 rounded-lg bg-root-surface border border-root-accent/30 text-xs font-semibold text-slate-300 hover:text-root-accent hover:border-root-accent transition-all disabled:opacity-50">
- {option.choice === 'HARD_POWER' && <Flame className="inline w-3.5 h-3.5 mr-1 text-rose-400" />}
- {option.choice === 'SOFT_POWER' && <ShieldAlert className="inline w-3.5 h-3.5 mr-1 text-emerald-400" />}
- {option.choice === 'CONCESSION' && <Target className="inline w-3.5 h-3.5 mr-1 text-blue-400" />}
- {translateNegotiationText(option.text, t)}
+ <button
+ key={option.choice}
+ onClick={() => handleChoice(option)}
+ disabled={loading || status !== 'ongoing'}
+ className="flex items-start gap-2 text-left px-3 py-2.5 rounded-lg bg-root-surface border border-root-accent/30 text-xs font-semibold text-slate-200 hover:text-root-accent hover:border-root-accent transition-all disabled:opacity-50 cursor-pointer"
+ >
+ {option.choice === 'HARD_POWER' && <Flame className="w-3.5 h-3.5 shrink-0 mt-0.5 text-rose-400" />}
+ {option.choice === 'SOFT_POWER' && <ShieldAlert className="w-3.5 h-3.5 shrink-0 mt-0.5 text-emerald-400" />}
+ {option.choice === 'CONCESSION' && <Target className="w-3.5 h-3.5 shrink-0 mt-0.5 text-blue-400" />}
+ <span className="leading-snug">{translateNegotiationText(option.text, t)}</span>
  </button>
  ))}
  </div>
- <button onClick={regenerateChoices} disabled={refreshCount >= 3 || loading || status !== 'ongoing'} className="mt-3 inline-flex items-center gap-1 rounded-lg border border-root-accent/30 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-root-accent hover:text-root-accent disabled:cursor-not-allowed disabled:opacity-40">
+ <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+ <button onClick={regenerateChoices} disabled={refreshCount >= 3 || loading || status !== 'ongoing'} className="inline-flex items-center gap-1.5 rounded-lg border border-root-accent/30 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-root-accent hover:text-root-accent disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer">
  <RefreshCw className="h-3.5 w-3.5" /> {t('side_inbox.demo.refreshChoices')} ({3 - refreshCount})
  </button>
- <button 
+ <button
  type="button"
  onClick={() => {
  if (onOpenBubarkanMassa) {
@@ -571,13 +576,14 @@ export default function DialogTerbukaMenu({
  } else {
  setIsBubarkanModalOpen(true);
  }
- }} 
- disabled={loading} 
- className="mt-3 ml-2 inline-flex items-center gap-1 rounded-lg border border-rose-500/40 px-3 py-1.5 text-xs font-semibold text-rose-300 hover:border-rose-400 hover:text-rose-200 transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+ }}
+ disabled={loading}
+ className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/40 px-3 py-1.5 text-xs font-semibold text-rose-300 hover:border-rose-400 hover:text-rose-200 transition-colors disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
  >
  <Flame className="h-3.5 w-3.5 text-rose-400" /> {t('side_inbox.demo.disperseWithPolice')}
  </button>
- {events.map((event, index) => <p key={`${event.key}-${index}`} className="mt-3 text-xs font-semibold text-rose-300">{t('side_inbox.demo.warningLabel')}: {translateNegotiationText(event, t)}</p>)}
+ </div>
+ {events.map((event, index) => <p key={`${event.key}-${index}`} className="text-xs font-semibold text-rose-300">{t('side_inbox.demo.warningLabel')}: {translateNegotiationText(event, t)}</p>)}
  </div>
  
  </section>
