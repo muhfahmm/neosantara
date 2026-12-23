@@ -137,7 +137,6 @@ export default function PlayMenuPage() {
 
     const handleDeleteSave = async (id: number, e: React.MouseEvent) => {
         e.stopPropagation();
-        if (!window.confirm(t('menu_utama.confirm_delete_save'))) return;
         try {
             const response = await fetchWithFirebaseAuth(`/api/game-save?id=${id}`, { method: 'DELETE' });
             if (response.ok) {

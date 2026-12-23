@@ -88,6 +88,8 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
     const [sfxVol, setSfxVol] = useState(() => soundManager ? soundManager.getSfxVolume() : 70);
     const [resolution, setResolution] = useState('1920x1080');
     const [showMainMenuConfirm, setShowMainMenuConfirm] = useState(false);
+    const [modalError, setModalError] = useState<string | null>(null);
+    const [pendingDeleteSaveId, setPendingDeleteSaveId] = useState<number | null>(null);
     const isAndroidTauri = mounted && isTauri() && /android/i.test(navigator.userAgent);
 
     useEffect(() => {
@@ -222,16 +224,20 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
 
     const handleDeleteSave = async (id: number, e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
-        if (!window.confirm(t('paused_menu.loadGameModal.confirmDelete'))) {
-            return;
-        }
+        setPendingDeleteSaveId(id);
+    };
+
+    const confirmDeleteSave = async () => {
+        if (pendingDeleteSaveId === null) return;
+        const targetId = pendingDeleteSaveId;
+        setPendingDeleteSaveId(null);
 
         try {
-            await deleteGameSave(id);
-            setSaveFiles(prev => prev.filter(save => save.id !== id));
+            await deleteGameSave(targetId);
+            setSaveFiles(prev => prev.filter(save => save.id !== targetId));
         } catch (error) {
             console.error("Error deleting save:", error);
-            alert(t('paused_menu.loadGameModal.deleteError'));
+            setModalError(t('paused_menu.loadGameModal.deleteError'));
         }
     };
 
@@ -240,7 +246,7 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
             await loadGameSave(save);
         } catch (error) {
             console.error('Error loading save:', error);
-            alert(t('paused_menu.loadGameModal.loadError'));
+            setModalError(t('paused_menu.loadGameModal.loadError'));
         }
     };
 
@@ -574,6 +580,44 @@ export function GameMenuModal({ isOpen, onClose, onSaveGameClick, onRestartClick
                 message={t('paused_menu.exitModal.mainMenuMessage')}
                 confirmText={t('paused_menu.exitModal.mainMenuConfirm')}
             />
+            {pendingDeleteSaveId !== null && (
+                <div
+                    className="fixed inset-0 z-[9999999999] flex items-center justify-center bg-black/70 backdrop-blur-[2px] p-4"
+                    role="dialog"
+                    aria-modal="true"
+                    onClick={() => setPendingDeleteSaveId(null)}
+                >
+                    <div
+                        className="w-full max-w-md rounded-lg border border-slate-800 bg-[#0f1622] p-6 sm:p-8 text-slate-100 shadow-2xl space-y-6"
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        <div className="space-y-2">
+                            <h2 className="text-lg font-semibold text-slate-100">
+                                {t('menu_utama.delete_save_title')}
+                            </h2>
+                            <p className="text-sm leading-relaxed text-slate-400">
+                                {t('paused_menu.loadGameModal.confirmDelete')}
+                            </p>
+                        </div>
+                        <div className="flex items-center justify-end gap-4 pt-2">
+                            <button
+                                type="button"
+                                onClick={() => setPendingDeleteSaveId(null)}
+                                className="px-4 py-2 text-sm text-slate-400 hover:text-white transition-colors cursor-pointer"
+                            >
+                                {t('paused_menu.exitModal.backLabel')}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={confirmDeleteSave}
+                                className="px-5 py-2 rounded-md bg-red-600 hover:bg-red-500 text-sm font-medium text-white transition-colors cursor-pointer"
+                            >
+                                {t('menu_utama.delete_save_title')}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </React.Fragment>,
         document.body
     );

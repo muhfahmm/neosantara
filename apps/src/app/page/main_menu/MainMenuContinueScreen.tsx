@@ -38,6 +38,7 @@ export function MainMenuContinueScreen({
   const { t, language } = useLanguage();
   const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [pendingDeleteSave, setPendingDeleteSave] = useState<MainMenuSave | null>(null);
 
   const handleGoogleSignIn = async () => {
     setIsLoggingIn(true);
@@ -194,7 +195,10 @@ export function MainMenuContinueScreen({
                 </button>
                 <button
                   type="button"
-                  onClick={(event) => onDelete(save.id, event)}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setPendingDeleteSave(save);
+                  }}
                   title={t('menu_utama.delete_save_title')}
                   aria-label={`${t('menu_utama.delete_save_title')}: ${save.save_name}`}
                   className="shrink-0 p-2 text-slate-500 hover:text-red-400 transition-colors cursor-pointer"
@@ -206,6 +210,49 @@ export function MainMenuContinueScreen({
           </div>
         )}
       </section>
+
+      {pendingDeleteSave && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-[2px] p-4"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setPendingDeleteSave(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-lg border border-slate-800 bg-[#0f1622] p-6 sm:p-8 text-slate-100 shadow-2xl space-y-6"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="space-y-2">
+              <h2 className="text-lg font-semibold text-slate-100">
+                {t('menu_utama.delete_save_title')}
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-400">
+                {t('menu_utama.confirm_delete_save')}
+              </p>
+            </div>
+            <div className="flex items-center justify-end gap-4 pt-2">
+              <button
+                type="button"
+                onClick={() => setPendingDeleteSave(null)}
+                className="px-4 py-2 text-sm text-slate-400 hover:text-white transition-colors cursor-pointer"
+              >
+                {t('paused_menu.exitModal.backLabel')}
+              </button>
+              <button
+                type="button"
+                onClick={(event) => {
+                  const target = pendingDeleteSave;
+                  setPendingDeleteSave(null);
+                  onDelete(target.id, event);
+                }}
+                className="px-5 py-2 rounded-md bg-red-600 hover:bg-red-500 text-sm font-medium text-white transition-colors cursor-pointer"
+              >
+                {t('menu_utama.delete_save_title')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

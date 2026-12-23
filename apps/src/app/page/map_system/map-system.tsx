@@ -11717,8 +11717,10 @@ export default function MapPage() {
                 setSaveAuthModalMessage(t('paused_menu.saveAuthModal.accessRequired'));
                 setShowSaveAuthModal(true);
             } else {
-                console.error('Error saving game:', error);
-                alert(apiMessage || t('game.notification.saveGameFailed'));
+                console.warn('Error saving game:', error);
+                setIsSaveModalOpen(false);
+                setSaveAuthModalMessage(apiMessage || t('game.notification.saveGameFailed'));
+                setShowSaveAuthModal(true);
             }
         } finally {
             timeManager?.setPaused(wasPaused);
